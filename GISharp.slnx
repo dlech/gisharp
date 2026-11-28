@@ -12,6 +12,7 @@
     <Project Path="src/Lib/GLibUnix-2.0/GLibUnix-2.0.csproj" />
     <Project Path="src/Lib/GModule-2.0/GModule-2.0.csproj" />
     <Project Path="src/Lib/GObject-2.0/GObject-2.0.csproj" />
+    <Project Path="src/Lib/Gdk-4.0/Gdk-4.0.csproj" />
     <Project Path="src/Lib/GdkPixbuf-2.0/GdkPixbuf-2.0.csproj" />
     <Project Path="src/Lib/Gio-2.0/Gio-2.0.csproj" />
     <Project Path="src/Lib/Gtk-4.0/Gtk-4.0.csproj" />
