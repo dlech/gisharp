@@ -53,7 +53,7 @@ normally be in use but we were unable to connect to the bus.
 </para>
 <para>
 This function must not be called before the application has been
-registered.  See <see cref="Application.GetIsRegistered()"/>.
+registered.  See <see cref="Application.IsRegistered"/>.
 </para>
 </remarks>
 </member>
@@ -114,7 +114,7 @@ performed by the primary instance.
 <para>
 The value of this property cannot be accessed before
 <see cref="Application.Register(GISharp.Lib.Gio.Cancellable)"/> has been called.  See
-<see cref="Application.GetIsRegistered()"/>.
+<see cref="Application.IsRegistered"/>.
 </para>
 </remarks>
 </member>
@@ -125,7 +125,7 @@ Gets the resource base path of this instance.
 </summary>
 <remarks>
 <para>
-See <see cref="Application.SetResourceBasePath(string)"/> for more information.
+See <see cref="Application.ResourceBasePath"/> for more information.
 </para>
 </remarks>
 </member>
@@ -187,7 +187,7 @@ a <see cref="ApplicationCommandLine"/> representing the
 </param>
 <returns>
 An integer that is set as the exit status for the calling
-  process. See <see cref="ApplicationCommandLine.SetExitStatus(int)"/>.
+  process. See <see cref="ApplicationCommandLine.ExitStatus"/>.
 </returns>
 </member>
 
@@ -216,7 +216,7 @@ decide to perform certain actions, including direct local handling
 In the event that the application is marked
 <see cref="ApplicationFlags.HandlesCommandLine"/> the "normal processing" will
 send the <paramref name="options"/> dictionary to the primary instance where it can be
-read with <see cref="ApplicationCommandLine.GetOptions()"/>.  The signal
+read with <see cref="ApplicationCommandLine.Options"/>.  The signal
 handler can modify the dictionary before returning, and the
 modified dictionary will be sent.
 </para>
@@ -344,7 +344,7 @@ Checks if <paramref name="applicationId"/> is a valid application identifier.
 <remarks>
 <para>
 A valid ID is required for calls to <see cref="Application.Application(string,GISharp.Lib.Gio.ApplicationFlags)"/> and
-<see cref="Application.SetApplicationId(string)"/>.
+<see cref="Application.ApplicationId"/>.
 </para>
 <para>
 Application identifiers follow the same format as
@@ -483,7 +483,7 @@ argument in question being packed into a #GVariantDict which is also
 passed to <see cref="Application"/>::handle-local-options, where it can be
 inspected and modified.  If <see cref="ApplicationFlags.HandlesCommandLine"/> is
 set, then the resulting dictionary is sent to the primary instance,
-where <see cref="ApplicationCommandLine.GetOptions()"/> will return it.
+where <see cref="ApplicationCommandLine.Options"/> will return it.
 As it has been passed outside the process at this point, the types of all
 values in the options dict must be checked before being used.
 This "packing" is done according to the type of the argument --
@@ -728,7 +728,7 @@ is set appropriately.
 <para>
 Note: the return value of this function is not an indicator that this
 instance is or is not the primary instance of the application.  See
-<see cref="Application.GetIsRemote()"/> for that.
+<see cref="Application.IsRemote"/> for that.
 </para>
 </remarks>
 <param name="cancellable">
@@ -814,7 +814,7 @@ If the <see cref="ApplicationFlags.IsService"/> flag is set, then the service wi
 run for as much as 10 seconds with a use count of zero while waiting
 for the message that caused the activation to arrive.  After that,
 if the use count falls to zero the application will exit immediately,
-except in the case that <see cref="Application.SetInactivityTimeout(uint)"/> is in
+except in the case that <see cref="Application.InactivityTimeout"/> is in
 use.
 </para>
 <para>
@@ -866,7 +866,7 @@ a <see cref="IActionGroup"/>, or <c>null</c>
 <member name='Application.SetDefault()'>
 <summary>
 Sets or unsets the default application for the process, as returned
-by <see cref="Application.GetDefault()"/>.
+by <see cref="Application.Default"/>.
 </summary>
 <remarks>
 <para>

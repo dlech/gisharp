@@ -8,7 +8,7 @@ similar to g_object_newv() but also initializes the object asynchronously.
 <remarks>
 <para>
 When the initialization is finished, <paramref name="callback"/> will be called. You can
-then call <see cref="AsyncInitable.NewFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the new object and check
+then call <see cref="IAsyncInitable.NewFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the new object and check
 for any errors.
 </para>
 </remarks>

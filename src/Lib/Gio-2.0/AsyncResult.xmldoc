@@ -81,4 +81,16 @@ an application-defined tag
 </returns>
 </member>
 
+<member name='AsyncResult.SourceObject'>
+<summary>
+Gets the source object from a [iface<c>gio</c>.AsyncResult].
+</summary>
+</member>
+
+<member name='AsyncResult.UserData'>
+<summary>
+Gets the user data from a [iface<c>gio</c>.AsyncResult].
+</summary>
+</member>
+
 </declaration>

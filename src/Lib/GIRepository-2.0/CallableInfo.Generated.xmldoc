@@ -41,7 +41,7 @@ flag on the <see cref="FunctionInfo"/>.
 </summary>
 <remarks>
 <para>
-Concretely, this function returns whether <see cref="CallableInfo.GetNArgs()"/>
+Concretely, this function returns whether <see cref="CallableInfo.NArgs"/>
 matches the number of arguments in the raw C method. For methods, there
 is one more C argument than is exposed by introspection: the "self"
 or "this" object.

@@ -67,7 +67,7 @@ Prepends <paramref name="directory"/> to the typelib search path.
 </summary>
 <remarks>
 <para>
-See also: <see cref="Repository.GetSearchPath()"/>.
+See also: <see cref="Repository.SearchPath"/>.
 </para>
 </remarks>
 <param name="directory">

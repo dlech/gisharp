@@ -2,21 +2,21 @@
 
 <member name='OptionContext.Description'>
 <summary>
-Returns the description. See <see cref="OptionContext.SetDescription(string)"/>.
+Returns the description. See <see cref="OptionContext.Description"/>.
 </summary>
 </member>
 
 <member name='OptionContext.HelpEnabled'>
 <summary>
 Returns whether automatic `--help` generation
-is turned on for this instance. See <see cref="OptionContext.SetHelpEnabled(bool)"/>.
+is turned on for this instance. See <see cref="OptionContext.HelpEnabled"/>.
 </summary>
 </member>
 
 <member name='OptionContext.IgnoreUnknownOptions'>
 <summary>
 Returns whether unknown options are ignored or not. See
-<see cref="OptionContext.SetIgnoreUnknownOptions(bool)"/>.
+<see cref="OptionContext.IgnoreUnknownOptions"/>.
 </summary>
 </member>
 
@@ -32,14 +32,14 @@ Returns whether strict POSIX code is enabled.
 </summary>
 <remarks>
 <para>
-See <see cref="OptionContext.SetStrictPosix(bool)"/> for more information.
+See <see cref="OptionContext.StrictPosix"/> for more information.
 </para>
 </remarks>
 </member>
 
 <member name='OptionContext.Summary'>
 <summary>
-Returns the summary. See <see cref="OptionContext.SetSummary(string)"/>.
+Returns the summary. See <see cref="OptionContext.Summary"/>.
 </summary>
 </member>
 
@@ -85,8 +85,8 @@ strings are not translated.
 <para>
 Note that option groups have their own translation functions,
 this function only affects the <c>parameterString</c> (see <see cref="OptionContext.OptionContext(string)"/>),
-the summary (see <see cref="OptionContext.SetSummary(string)"/>) and the description
-(see <see cref="OptionContext.SetDescription(string)"/>).
+the summary (see <see cref="OptionContext.Summary"/>) and the description
+(see <see cref="OptionContext.Description"/>).
 </para>
 <para>
 If you are using gettext(), you only need to set the translation

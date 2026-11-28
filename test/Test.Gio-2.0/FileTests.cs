@@ -33,8 +33,8 @@ namespace GISharp.Test.Gio
         {
             // a GLocalFile, whose class is private to GIO
             using var file = IFile.NewForPath(Path.Combine(dir, "src"));
-            Assert.That(file.GetPath()?.ToString(), Is.EqualTo(Path.Combine(dir, "src")));
-            Assert.That(file.GetBasename()?.ToString(), Is.EqualTo("src"));
+            Assert.That(file.Path?.ToString(), Is.EqualTo(Path.Combine(dir, "src")));
+            Assert.That(file.Basename?.ToString(), Is.EqualTo("src"));
         }
 
         [Test]

@@ -278,7 +278,7 @@ the <c>constructor</c> virtual function, the <see cref="ParamSpecOverride"/> is 
 instead, so that the <c>paramId</c> field of the <see cref="ParamSpec"/> will be
 correct.  For virtually all uses, this makes no difference. If you
 need to get the overridden property, you can call
-<see cref="ParamSpec.GetRedirectTarget()"/>.
+<see cref="ParamSpec.RedirectTarget"/>.
 </para>
 </remarks>
 <param name="propertyId">

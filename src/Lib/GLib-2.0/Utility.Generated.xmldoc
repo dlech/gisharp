@@ -3,11 +3,11 @@
 <member name='Utility.ApplicationName'>
 <summary>
 Gets a human-readable name for the application, as set by
-<see cref="Utility.SetApplicationName(string)"/>. This name should be localized if
+<see cref="Utility.ApplicationName"/>. This name should be localized if
 possible, and is intended for display to the user.  Contrast with
-<see cref="Utility.GetProgramName()"/>, which gets a non-localized name. If
-<see cref="Utility.SetApplicationName(string)"/> has not been called, returns the result of
-<see cref="Utility.GetProgramName()"/> (which may be <c>null</c> if <see cref="Utility.SetProgramName(string)"/> has also not
+<see cref="Utility.ProgramName"/>, which gets a non-localized name. If
+<see cref="Utility.ApplicationName"/> has not been called, returns the result of
+<see cref="Utility.ProgramName"/> (which may be <c>null</c> if <see cref="Utility.ProgramName"/> has also not
 been called).
 </summary>
 </member>
@@ -15,7 +15,7 @@ been called).
 <member name='Utility.ProgramName'>
 <summary>
 Gets the name of the program. This name should not be localized,
-in contrast to <see cref="Utility.GetApplicationName()"/>.
+in contrast to <see cref="Utility.ApplicationName"/>.
 </summary>
 <remarks>
 <para>

@@ -5143,4 +5143,128 @@ On error
 </exception>
 </member>
 
+<member name='File.Basename'>
+<summary>
+Gets the base name (the last component of the path) for a given <see cref="IFile"/>.
+</summary>
+<remarks>
+<para>
+If called for the top level of a system (such as the filesystem root
+or a uri like sftp://host/) it will return a single directory separator
+(and on Windows, possibly a drive letter).
+</para>
+<para>
+The base name is a byte string (not UTF-8). It has no defined encoding
+or rules other than it may not contain zero bytes.  If you want to use
+filenames in a user interface you should use the display name that you
+can get by requesting the <see cref="FileAttribute.StandardDisplayName"/>
+attribute with <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.Parent'>
+<summary>
+Gets the parent directory for the this instance.
+If the this instance represents the root directory of the
+file system, then <c>null</c> will be returned.
+</summary>
+<remarks>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.ParseName'>
+<summary>
+Gets the parse name of the this instance.
+A parse name is a UTF-8 string that describes the
+file such that one can get the <see cref="IFile"/> back using
+<see cref="IFile.ParseName(string)"/>.
+</summary>
+<remarks>
+<para>
+This is generally used to show the <see cref="IFile"/> as a nice
+full-pathname kind of string in a user interface,
+like in a location entry.
+</para>
+<para>
+For local files with names that can safely be converted
+to UTF-8 the pathname is used, otherwise the IRI is used
+(a form of URI that allows UTF-8 characters unescaped).
+</para>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.Path'>
+<summary>
+Gets the local pathname for <see cref="IFile"/>, if one exists. If non-<c>null</c>, this is
+guaranteed to be an absolute, canonical path. It might contain symlinks.
+</summary>
+<remarks>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.Uri'>
+<summary>
+Gets the URI for the this instance.
+</summary>
+<remarks>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.UriScheme'>
+<summary>
+Gets the URI scheme for a <see cref="IFile"/>.
+RFC 3986 decodes the scheme as:
+|[
+URI = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
+]|
+Common schemes include "file", "http", "ftp", etc.
+</summary>
+<remarks>
+<para>
+The scheme can be different from the one used to construct the <see cref="IFile"/>,
+in that it might be replaced with one that is logically equivalent to the <see cref="IFile"/>.
+</para>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.IsNative'>
+<summary>
+Checks to see if a file is native to the platform.
+</summary>
+<remarks>
+<para>
+A native file is one expressed in the platform-native filename format,
+e.g. "C:\Windows" or "/usr/bin/". This does not mean the file is local,
+as it might be on a locally mounted remote filesystem.
+</para>
+<para>
+On some systems non-native files may be available using the native
+filesystem via a userspace filesystem (FUSE), in these cases this call
+will return <c>false</c>, but <see cref="File.extension(GISharp.Lib.Gio.IFile).Path"/> will still return a native path.
+</para>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
 </declaration>

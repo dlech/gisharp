@@ -295,7 +295,7 @@ is on the top of the stack).
 <member name='Cancellable.PushCurrent()'>
 <summary>
 Pushes this instance onto the cancellable stack. The current
-cancellable can then be received using <see cref="Cancellable.GetCurrent()"/>.
+cancellable can then be received using <see cref="Cancellable.Current"/>.
 </summary>
 <remarks>
 <para>
@@ -311,7 +311,7 @@ so you rarely have to call this yourself.
 
 <member name='Cancellable.ReleaseFd()'>
 <summary>
-Releases a resources previously allocated by <see cref="Cancellable.GetFd()"/>
+Releases a resources previously allocated by <see cref="Cancellable.Fd"/>
 or <see cref="Cancellable.TryMakePollfd(out GISharp.Lib.GLib.PollFD)"/>.
 </summary>
 <remarks>

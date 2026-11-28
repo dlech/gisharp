@@ -98,7 +98,7 @@ It is an error to call this if the <see cref="FileInfo"/> does not contain
 <member name='FileInfo.FileType'>
 <summary>
 Gets a file's type (whether it is a regular file, symlink, etc).
-This is different from the file's content type, see <see cref="FileInfo.GetContentType()"/>.
+This is different from the file's content type, see <see cref="FileInfo.ContentType"/>.
 </summary>
 <remarks>
 <para>

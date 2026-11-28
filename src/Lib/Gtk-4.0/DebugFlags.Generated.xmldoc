@@ -140,7 +140,7 @@ Information about session saving.
 
 <member name='DebugFlags'>
 <summary>
-Flags to use with <see cref="DebugFlags.SetCurrent(GISharp.Lib.Gtk.DebugFlags)"/>.
+Flags to use with <see cref="DebugFlags.Current"/>.
 </summary>
 <remarks>
 <para>

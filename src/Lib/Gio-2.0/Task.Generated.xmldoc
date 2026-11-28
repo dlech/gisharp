@@ -9,7 +9,7 @@ Gets this instance's <see cref="Cancellable"/>
 <member name='Task.CheckCancellable'>
 <summary>
 Gets this instance's check-cancellable flag. See
-<see cref="Task.SetCheckCancellable(bool)"/> for more details.
+<see cref="Task.CheckCancellable"/> for more details.
 </summary>
 </member>
 
@@ -38,7 +38,7 @@ context is the default #GMainContext.
 
 <member name='Task.Name'>
 <summary>
-Gets this instance’s name. See <see cref="Task.SetName(string)"/>.
+Gets this instance’s name. See <see cref="Task.Name"/>.
 </summary>
 </member>
 
@@ -58,13 +58,13 @@ Gets this instance's return-on-cancel flag. See
 <member name='Task.SourceObject'>
 <summary>
 Gets the source object from this instance. Like
-<see cref="AsyncResult.GetSourceObject(GISharp.Lib.Gio.IAsyncResult)"/>, but does not ref the object.
+<see cref="AsyncResult.extension(GISharp.Lib.Gio.IAsyncResult).SourceObject"/>, but does not ref the object.
 </summary>
 </member>
 
 <member name='Task.SourceTag'>
 <summary>
-Gets this instance's source tag. See <see cref="Task.SetSourceTag(System.IntPtr)"/>.
+Gets this instance's source tag. See <see cref="Task.SourceTag"/>.
 </summary>
 </member>
 
@@ -85,7 +85,7 @@ used to invoke <paramref name="callback"/> in the current thread-default main co
 Call this in the "start" method of your asynchronous method, and
 pass the <see cref="Task"/> around throughout the asynchronous operation. You
 can use <see cref="Task.SetTaskData(System.IntPtr,GISharp.Lib.GLib.DestroyNotify)"/> to attach task-specific data to the
-object, which you can retrieve later via <see cref="Task.GetTaskData()"/>.
+object, which you can retrieve later via <see cref="Task.TaskData"/>.
 </para>
 <para>
 By default, if <paramref name="cancellable"/> is cancelled, then the return value of
@@ -94,7 +94,7 @@ already completed before the cancellation. This allows for
 simplified handling in cases where cancellation may imply that
 other objects that the task depends on have been destroyed. If you
 do not want this behavior, you can use
-<see cref="Task.SetCheckCancellable(bool)"/> to change it.
+<see cref="Task.CheckCancellable"/> to change it.
 </para>
 </remarks>
 <param name="sourceObject">

@@ -141,29 +141,16 @@ an application-defined tag
 </returns>
 </member>
 
-<member name='AsyncResult.GetSourceObject(GISharp.Lib.Gio.IAsyncResult)'>
+<member name='AsyncResult.SourceObject'>
 <summary>
 Gets the source object from a [iface<c>gio</c>.AsyncResult].
 </summary>
-<param name="res">
-a [iface<c>gio</c>.AsyncResult]
-</param>
-<returns>
-a new reference to the source
-   object for the <paramref name="res"/>, or `NULL` if there is none.
-</returns>
 </member>
 
-<member name='AsyncResult.GetUserData(GISharp.Lib.Gio.IAsyncResult)'>
+<member name='AsyncResult.UserData'>
 <summary>
 Gets the user data from a [iface<c>gio</c>.AsyncResult].
 </summary>
-<param name="res">
-a [iface<c>gio</c>.AsyncResult].
-</param>
-<returns>
-the user data for <paramref name="res"/>.
-</returns>
 </member>
 
 <member name='AsyncResult.IsTagged(GISharp.Lib.Gio.IAsyncResult,System.IntPtr)'>

@@ -21,7 +21,7 @@ Generate a <see cref="IIcon"/> instance from <paramref name="str"/>. This functi
 <para>
 If your application or library provides one or more <see cref="IIcon"/>
 implementations you need to ensure that each #GType is registered
-with the type system prior to calling <see cref="Icon.NewForString(string)"/>.
+with the type system prior to calling <see cref="IIcon.NewForString(string)"/>.
 </para>
 </remarks>
 <param name="str">
@@ -104,7 +104,7 @@ a #guint containing a hash for the this instance, suitable for
 <member name='IIconImplementation.DoSerialize()'>
 <summary>
 Serializes a <see cref="IIcon"/> into a #GVariant. An equivalent <see cref="IIcon"/> can be retrieved
-back by calling <see cref="Icon.Deserialize(GISharp.Lib.GLib.Variant)"/> on the returned value.
+back by calling <see cref="IIcon.Deserialize(GISharp.Lib.GLib.Variant)"/> on the returned value.
 As serialization will avoid using raw icon data when possible, it only
 makes sense to transfer the #GVariant between processes on the same machine,
 (as opposed to over the network), and within the same file system namespace.
@@ -117,7 +117,7 @@ a #GVariant, or <c>null</c> when serialization fails. The #GVariant will not be 
 <member name='IIconImplementation.DoTryToTokens(GISharp.Lib.GLib.WeakPtrArray&lt;GISharp.Runtime.Utf8&gt;,int)'>
 <summary>
 Serializes the this instance into string tokens.
-This is can be invoked when <see cref="Icon.NewForString(string)"/> is called.
+This is can be invoked when <see cref="IIcon.NewForString(string)"/> is called.
 </summary>
 <param name="tokens">
 
@@ -162,7 +162,7 @@ a #guint containing a hash for the <paramref name="icon"/>, suitable for
 <member name='Icon.Serialize(GISharp.Lib.Gio.IIcon)'>
 <summary>
 Serializes a <see cref="IIcon"/> into a #GVariant. An equivalent <see cref="IIcon"/> can be retrieved
-back by calling <see cref="Icon.Deserialize(GISharp.Lib.GLib.Variant)"/> on the returned value.
+back by calling <see cref="IIcon.Deserialize(GISharp.Lib.GLib.Variant)"/> on the returned value.
 As serialization will avoid using raw icon data when possible, it only
 makes sense to transfer the #GVariant between processes on the same machine,
 (as opposed to over the network), and within the same file system namespace.
@@ -179,7 +179,7 @@ a #GVariant, or <c>null</c> when serialization fails. The #GVariant will not be 
 <summary>
 Generates a textual representation of <paramref name="icon"/> that can be used for
 serialization such as when passing <paramref name="icon"/> to a different process or
-saving it to persistent storage. Use <see cref="Icon.NewForString(string)"/> to
+saving it to persistent storage. Use <see cref="IIcon.NewForString(string)"/> to
 get <paramref name="icon"/> back from the returned string.
 </summary>
 <remarks>
@@ -191,7 +191,7 @@ in the following two cases
 - If <paramref name="icon"/> is a <see cref="IFile"/>Icon, the returned string is a native path
   (such as `/path/to/my icon.png`) without escaping
   if the <see cref="IFile"/> for <paramref name="icon"/> is a native file.  If the file is not
-  native, the returned string is the result of <see cref="File.GetUri(GISharp.Lib.Gio.IFile)"/>
+  native, the returned string is the result of <see cref="File.extension(GISharp.Lib.Gio.IFile).Uri"/>
   (such as `sftp://path/to/my%20icon.png`).
 </para>
 <para>

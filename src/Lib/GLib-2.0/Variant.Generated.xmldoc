@@ -112,7 +112,7 @@ serialized data).
 <summary>
 Returns a pointer to the serialized form of a <see cref="Variant"/> instance.
 The semantics of this function are exactly the same as
-<see cref="Variant.GetData()"/>, except that the returned <see cref="Bytes"/> holds
+<see cref="Variant.Data"/>, except that the returned <see cref="Bytes"/> holds
 a reference to the variant data.
 </summary>
 </member>
@@ -877,7 +877,7 @@ bytes and containers containing only these things (recursively).
 <para>
 While this function can safely handle untrusted, non-normal data, it is
 recommended to check whether the input is in normal form beforehand, using
-<see cref="Variant.GetIsNormalForm()"/>, and to reject non-normal inputs if your
+<see cref="Variant.IsNormalForm"/>, and to reject non-normal inputs if your
 application can be strict about what inputs it rejects.
 </para>
 <para>

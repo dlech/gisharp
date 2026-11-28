@@ -144,7 +144,7 @@ namespace GISharp.Test.Gio
         {
             using var obj = TestAction.New();
             Assume.That(obj.GetStateHintCallbackCount, Is.EqualTo(0));
-            var actual = obj.GetStateHint();
+            var actual = obj.StateHint;
             Assert.That(actual, Is.Null);
             Assert.That(obj.GetStateHintCallbackCount, Is.EqualTo(1));
         }

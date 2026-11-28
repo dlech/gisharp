@@ -91,7 +91,7 @@ in the value of a single environment variable.
 <member name='ApplicationCommandLine.ExitStatus'>
 <summary>
 Gets the exit status of this instance.  See
-<see cref="ApplicationCommandLine.SetExitStatus(int)"/> for more information.
+<see cref="ApplicationCommandLine.ExitStatus"/> for more information.
 </summary>
 </member>
 
@@ -170,7 +170,7 @@ of the invocation of this instance.
 </summary>
 <remarks>
 <para>
-This differs from <see cref="File.NewForCommandlineArg(GISharp.Runtime.Filename)"/> in that it
+This differs from <see cref="IFile.NewForCommandlineArg(GISharp.Runtime.Filename)"/> in that it
 resolves relative pathnames using the current working directory of
 the invoking process rather than the local process.
 </para>
@@ -199,7 +199,7 @@ This method should be called in the [signal<c>gio</c>.Application::command-line]
 handler, after the exit status is set and all messages are printed.
 </para>
 <para>
-After this call, <see cref="ApplicationCommandLine.SetExitStatus(int)"/> has no effect.
+After this call, <see cref="ApplicationCommandLine.ExitStatus"/> has no effect.
 Subsequent calls to this method are no-ops.
 </para>
 <para>
@@ -284,7 +284,7 @@ This method should be called in the [signal<c>gio</c>.Application::command-line]
 handler, after the exit status is set and all messages are printed.
 </para>
 <para>
-After this call, <see cref="ApplicationCommandLine.SetExitStatus(int)"/> has no effect.
+After this call, <see cref="ApplicationCommandLine.ExitStatus"/> has no effect.
 Subsequent calls to this method are no-ops.
 </para>
 <para>

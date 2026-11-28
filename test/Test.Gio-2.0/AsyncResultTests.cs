@@ -35,7 +35,7 @@ namespace GISharp.Test.Gio
         {
             using var source = new Object();
             using var ar = TestAsyncResult.New(source);
-            Assert.That(ar.GetSourceObject(), Is.SameAs(source));
+            Assert.That(ar.SourceObject, Is.SameAs(source));
         }
     }
 

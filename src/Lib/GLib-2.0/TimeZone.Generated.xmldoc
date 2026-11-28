@@ -136,7 +136,7 @@ Offsets are time values to be added to the local time to get
 Coordinated Universal Time (UTC).
 </para>
 <para>
-<see cref="TimeZone.GetLocal()"/> calls this function with the value of the
+<see cref="TimeZone.Local"/> calls this function with the value of the
 `TZ` environment variable. This function itself is independent of
 the value of `TZ`, but if <paramref name="identifier"/> is <c>null</c> then `/etc/localtime`
 will be consulted to discover the correct time zone on UNIX and the

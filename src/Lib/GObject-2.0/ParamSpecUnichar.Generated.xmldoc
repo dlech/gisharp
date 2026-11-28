@@ -16,7 +16,7 @@ default value for the property specified
 <summary>
 Creates a new <see cref="ParamSpecUnichar"/> instance specifying a %G_TYPE_UINT
 property. <see cref="Value"/> structures for this property can be accessed with
-<see cref="Value.SetUInt(uint)"/> and <see cref="Value.GetUInt()"/>.
+<see cref="Value.UInt"/> and <see cref="Value.UInt"/>.
 </summary>
 <remarks>
 <para>

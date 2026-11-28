@@ -985,6 +985,29 @@ namespace GISharp.Lib.Gio
         {
         }
 
+        extension(GISharp.Lib.Gio.IFile file)
+        {
+            /// <include file="File.xmldoc" path="declaration/member[@name='File.Basename']/*" />
+            public GISharp.Runtime.Filename? Basename { get => GetBasename(file); }
+
+            /// <include file="File.xmldoc" path="declaration/member[@name='File.Parent']/*" />
+            public GISharp.Lib.Gio.IFile? Parent { get => GetParent(file); }
+
+            /// <include file="File.xmldoc" path="declaration/member[@name='File.ParseName']/*" />
+            public string ParseName { get => GetParseName(file); }
+
+            /// <include file="File.xmldoc" path="declaration/member[@name='File.Path']/*" />
+            public GISharp.Runtime.Filename? Path { get => GetPath(file); }
+
+            /// <include file="File.xmldoc" path="declaration/member[@name='File.Uri']/*" />
+            public string Uri { get => GetUri(file); }
+
+            /// <include file="File.xmldoc" path="declaration/member[@name='File.UriScheme']/*" />
+            public string? UriScheme { get => GetUriScheme(file); }
+
+            /// <include file="File.xmldoc" path="declaration/member[@name='File.IsNative']/*" />
+            public bool IsNative { get => GetIsNative(file); }
+        }
         /// <summary>
         /// Gets an output stream for appending data to the file.
         /// If the file doesn't already exist it is created.
@@ -2547,8 +2570,7 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.File.UnmanagedStruct* file);
         static partial void CheckGetBasenameArgs(this GISharp.Lib.Gio.IFile file);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='File.GetBasename(GISharp.Lib.Gio.IFile)']/*" />
-        public static GISharp.Runtime.Filename? GetBasename(this GISharp.Lib.Gio.IFile file)
+        private static GISharp.Runtime.Filename? GetBasename(this GISharp.Lib.Gio.IFile file)
         {
             CheckGetBasenameArgs(file);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
@@ -2706,8 +2728,7 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.File.UnmanagedStruct* file);
         static partial void CheckGetParentArgs(this GISharp.Lib.Gio.IFile file);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='File.GetParent(GISharp.Lib.Gio.IFile)']/*" />
-        public static GISharp.Lib.Gio.IFile? GetParent(this GISharp.Lib.Gio.IFile file)
+        private static GISharp.Lib.Gio.IFile? GetParent(this GISharp.Lib.Gio.IFile file)
         {
             CheckGetParentArgs(file);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
@@ -2756,8 +2777,7 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.File.UnmanagedStruct* file);
         static partial void CheckGetParseNameArgs(this GISharp.Lib.Gio.IFile file);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='File.GetParseName(GISharp.Lib.Gio.IFile)']/*" />
-        public static string GetParseName(this GISharp.Lib.Gio.IFile file)
+        private static string GetParseName(this GISharp.Lib.Gio.IFile file)
         {
             CheckGetParseNameArgs(file);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
@@ -2794,8 +2814,7 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.File.UnmanagedStruct* file);
         static partial void CheckGetPathArgs(this GISharp.Lib.Gio.IFile file);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='File.GetPath(GISharp.Lib.Gio.IFile)']/*" />
-        public static GISharp.Runtime.Filename? GetPath(this GISharp.Lib.Gio.IFile file)
+        private static GISharp.Runtime.Filename? GetPath(this GISharp.Lib.Gio.IFile file)
         {
             CheckGetPathArgs(file);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
@@ -2878,8 +2897,7 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.File.UnmanagedStruct* file);
         static partial void CheckGetUriArgs(this GISharp.Lib.Gio.IFile file);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='File.GetUri(GISharp.Lib.Gio.IFile)']/*" />
-        public static string GetUri(this GISharp.Lib.Gio.IFile file)
+        private static string GetUri(this GISharp.Lib.Gio.IFile file)
         {
             CheckGetUriArgs(file);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
@@ -2924,8 +2942,7 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.File.UnmanagedStruct* file);
         static partial void CheckGetUriSchemeArgs(this GISharp.Lib.Gio.IFile file);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='File.GetUriScheme(GISharp.Lib.Gio.IFile)']/*" />
-        public static string? GetUriScheme(this GISharp.Lib.Gio.IFile file)
+        private static string? GetUriScheme(this GISharp.Lib.Gio.IFile file)
         {
             CheckGetUriSchemeArgs(file);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
@@ -3164,12 +3181,11 @@ namespace GISharp.Lib.Gio
         /* <type name="File" type="GFile*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gio.File.UnmanagedStruct* file);
-        static partial void CheckIsNativeArgs(this GISharp.Lib.Gio.IFile file);
+        static partial void CheckGetIsNativeArgs(this GISharp.Lib.Gio.IFile file);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='File.IsNative(GISharp.Lib.Gio.IFile)']/*" />
-        public static bool IsNative(this GISharp.Lib.Gio.IFile file)
+        private static bool GetIsNative(this GISharp.Lib.Gio.IFile file)
         {
-            CheckIsNativeArgs(file);
+            CheckGetIsNativeArgs(file);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
             var ret_ = g_file_is_native(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();

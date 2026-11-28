@@ -8,7 +8,7 @@ time zone.
 <remarks>
 <para>
 This is equivalent to calling <see cref="DateTime.GetNow(GISharp.Lib.GLib.TimeZone)"/> with the time
-zone returned by <see cref="TimeZone.GetLocal()"/>.
+zone returned by <see cref="TimeZone.Local"/>.
 </para>
 </remarks>
 </member>
@@ -20,7 +20,7 @@ Creates a <see cref="DateTime"/> corresponding to this exact instant in UTC.
 <remarks>
 <para>
 This is equivalent to calling <see cref="DateTime.GetNow(GISharp.Lib.GLib.TimeZone)"/> with the time
-zone returned by <see cref="TimeZone.GetUtc()"/>.
+zone returned by <see cref="TimeZone.Utc"/>.
 </para>
 </remarks>
 </member>
@@ -128,13 +128,13 @@ this instance falls.
 </summary>
 <remarks>
 <para>
-This function, taken together with <see cref="DateTime.GetWeekOfYear()"/> and
-<see cref="DateTime.GetDayOfWeek()"/> can be used to determine the full ISO
+This function, taken together with <see cref="DateTime.WeekOfYear"/> and
+<see cref="DateTime.DayOfWeek"/> can be used to determine the full ISO
 week date on which this instance falls.
 </para>
 <para>
 This is usually equal to the normal Gregorian year (as returned by
-<see cref="DateTime.GetYear()"/>), except as detailed below:
+<see cref="DateTime.Year"/>), except as detailed below:
 </para>
 <para>
 For Thursday, the week-numbering year is always equal to the usual
@@ -505,7 +505,7 @@ the local time zone.
 <remarks>
 <para>
 This call is equivalent to calling <see cref="DateTime.DateTime(GISharp.Lib.GLib.TimeZone,int,int,int,int,int,double)"/> with the time
-zone returned by <see cref="TimeZone.GetLocal()"/>.
+zone returned by <see cref="TimeZone.Local"/>.
 </para>
 </remarks>
 <param name="year">
@@ -563,7 +563,7 @@ UTC.
 <remarks>
 <para>
 This call is equivalent to calling <see cref="DateTime.DateTime(GISharp.Lib.GLib.TimeZone,int,int,int,int,int,double)"/> with the time
-zone returned by <see cref="TimeZone.GetUtc()"/>.
+zone returned by <see cref="TimeZone.Utc"/>.
 </para>
 </remarks>
 <param name="year">
@@ -860,7 +860,7 @@ The following format specifiers are supported:
    Monday being 1. This works well with `%G` and `%V`.
 - `%V`: the ISO 8601 standard week number of the current year as a decimal
   number, range 01 to 53, where week 1 is the first week that has at
-  least 4 days in the new year. See <see cref="DateTime.GetWeekOfYear()"/>.
+  least 4 days in the new year. See <see cref="DateTime.WeekOfYear"/>.
   This works well with `%G` and `%u`.
 - `%w`: the day of the week as a decimal, range 0 to 6, Sunday being 0.
   This is not the ISO 8601 standard format — use `%u` instead.
@@ -996,7 +996,7 @@ this instance, but in the local time zone.
 <remarks>
 <para>
 This call is equivalent to calling <see cref="DateTime.ToTimezone(GISharp.Lib.GLib.TimeZone)"/> with the
-time zone returned by <see cref="TimeZone.GetLocal()"/>.
+time zone returned by <see cref="TimeZone.Local"/>.
 </para>
 </remarks>
 <returns>
@@ -1094,7 +1094,7 @@ this instance, but in UTC.
 <remarks>
 <para>
 This call is equivalent to calling <see cref="DateTime.ToTimezone(GISharp.Lib.GLib.TimeZone)"/> with the
-time zone returned by <see cref="TimeZone.GetUtc()"/>.
+time zone returned by <see cref="TimeZone.Utc"/>.
 </para>
 </remarks>
 <returns>

@@ -8,7 +8,7 @@ separator for filenames.
 <remarks>
 <para>
 Using this function is equivalent to calling g_build_filenamev(),
-followed by <see cref="File.NewForPath(GISharp.Runtime.Filename)"/> on the result.
+followed by <see cref="IFile.NewForPath(GISharp.Runtime.Filename)"/> on the result.
 </para>
 </remarks>
 <param name="args">
@@ -55,7 +55,7 @@ Creates a <see cref="IFile"/> with the given argument from the command line.
 </summary>
 <remarks>
 <para>
-This function is similar to <see cref="File.NewForCommandlineArg(GISharp.Runtime.Filename)"/> except
+This function is similar to <see cref="IFile.NewForCommandlineArg(GISharp.Runtime.Filename)"/> except
 that it allows for passing the current working directory as an
 argument instead of using the current working directory of the
 process.
@@ -147,7 +147,7 @@ On error
 <member name='IFile.NewTmpAsync(GISharp.Runtime.Filename?,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Asynchronously opens a file in the preferred directory for temporary files
- (as returned by g_get_tmp_dir()) as <see cref="File.NewTmp(GISharp.Runtime.Filename,out GISharp.Lib.Gio.FileIOStream)"/>.
+ (as returned by g_get_tmp_dir()) as <see cref="IFile.NewTmp(GISharp.Runtime.Filename,out GISharp.Lib.Gio.FileIOStream)"/>.
 </summary>
 <remarks>
 <para>
@@ -195,7 +195,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore
 <member name='IFile.ParseName(string)'>
 <summary>
 Constructs a <see cref="IFile"/> with the given <paramref name="parseName"/> (i.e. something
-given by <see cref="File.GetParseName(GISharp.Lib.Gio.IFile)"/>). This operation never fails,
+given by <see cref="File.extension(GISharp.Lib.Gio.IFile).ParseName"/>). This operation never fails,
 but the returned object might not support any I/O operation if
 the <paramref name="parseName"/> cannot be parsed.
 </summary>
@@ -1008,7 +1008,7 @@ a <see cref="IFile"/> structure to the
 Gets the parse name of the this instance.
 A parse name is a UTF-8 string that describes the
 file such that one can get the <see cref="IFile"/> back using
-<see cref="File.ParseName(string)"/>.
+<see cref="IFile.ParseName(string)"/>.
 </summary>
 <remarks>
 <para>
@@ -1160,7 +1160,7 @@ as it might be on a locally mounted remote filesystem.
 <para>
 On some systems non-native files may be available using the native
 filesystem via a userspace filesystem (FUSE), in these cases this call
-will return <c>false</c>, but <see cref="File.GetPath(GISharp.Lib.Gio.IFile)"/> will still return a native path.
+will return <c>false</c>, but <see cref="File.extension(GISharp.Lib.Gio.IFile).Path"/> will still return a native path.
 </para>
 <para>
 This call does no blocking I/O.
@@ -2144,7 +2144,7 @@ If you pass in a non-<c>null</c> <paramref name="etag"/> value and this instance
 this value is compared to the current entity tag of the file, and if
 they differ an <see cref="IOErrorEnum.WrongEtag"/> error is returned. This
 generally means that the file has been changed since you last read
-it. You can get the new etag from <see cref="FileOutputStream.GetEtag()"/>
+it. You can get the new etag from <see cref="FileOutputStream.Etag"/>
 after you've finished writing and closed the <see cref="FileOutputStream"/>. When
 you load a new file you can use <see cref="FileInputStream.QueryInfo(string,GISharp.Lib.Gio.Cancellable)"/> to
 get the etag of the file.
@@ -2733,6 +2733,130 @@ On error
 </exception>
 </member>
 
+<member name='File.Basename'>
+<summary>
+Gets the base name (the last component of the path) for a given <see cref="IFile"/>.
+</summary>
+<remarks>
+<para>
+If called for the top level of a system (such as the filesystem root
+or a uri like sftp://host/) it will return a single directory separator
+(and on Windows, possibly a drive letter).
+</para>
+<para>
+The base name is a byte string (not UTF-8). It has no defined encoding
+or rules other than it may not contain zero bytes.  If you want to use
+filenames in a user interface you should use the display name that you
+can get by requesting the <see cref="FileAttribute.StandardDisplayName"/>
+attribute with <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.Parent'>
+<summary>
+Gets the parent directory for the this instance.
+If the this instance represents the root directory of the
+file system, then <c>null</c> will be returned.
+</summary>
+<remarks>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.ParseName'>
+<summary>
+Gets the parse name of the this instance.
+A parse name is a UTF-8 string that describes the
+file such that one can get the <see cref="IFile"/> back using
+<see cref="IFile.ParseName(string)"/>.
+</summary>
+<remarks>
+<para>
+This is generally used to show the <see cref="IFile"/> as a nice
+full-pathname kind of string in a user interface,
+like in a location entry.
+</para>
+<para>
+For local files with names that can safely be converted
+to UTF-8 the pathname is used, otherwise the IRI is used
+(a form of URI that allows UTF-8 characters unescaped).
+</para>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.Path'>
+<summary>
+Gets the local pathname for <see cref="IFile"/>, if one exists. If non-<c>null</c>, this is
+guaranteed to be an absolute, canonical path. It might contain symlinks.
+</summary>
+<remarks>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.Uri'>
+<summary>
+Gets the URI for the this instance.
+</summary>
+<remarks>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.UriScheme'>
+<summary>
+Gets the URI scheme for a <see cref="IFile"/>.
+RFC 3986 decodes the scheme as:
+|[
+URI = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
+]|
+Common schemes include "file", "http", "ftp", etc.
+</summary>
+<remarks>
+<para>
+The scheme can be different from the one used to construct the <see cref="IFile"/>,
+in that it might be replaced with one that is logically equivalent to the <see cref="IFile"/>.
+</para>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
+<member name='File.IsNative'>
+<summary>
+Checks to see if a file is native to the platform.
+</summary>
+<remarks>
+<para>
+A native file is one expressed in the platform-native filename format,
+e.g. "C:\Windows" or "/usr/bin/". This does not mean the file is local,
+as it might be on a locally mounted remote filesystem.
+</para>
+<para>
+On some systems non-native files may be available using the native
+filesystem via a userspace filesystem (FUSE), in these cases this call
+will return <c>false</c>, but <see cref="File.extension(GISharp.Lib.Gio.IFile).Path"/> will still return a native path.
+</para>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+</member>
+
 <member name='File.AppendTo(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Gets an output stream for appending data to the file.
@@ -3302,37 +3426,6 @@ the second <see cref="IFile"/>
 </returns>
 </member>
 
-<member name='File.GetBasename(GISharp.Lib.Gio.IFile)'>
-<summary>
-Gets the base name (the last component of the path) for a given <see cref="IFile"/>.
-</summary>
-<remarks>
-<para>
-If called for the top level of a system (such as the filesystem root
-or a uri like sftp://host/) it will return a single directory separator
-(and on Windows, possibly a drive letter).
-</para>
-<para>
-The base name is a byte string (not UTF-8). It has no defined encoding
-or rules other than it may not contain zero bytes.  If you want to use
-filenames in a user interface you should use the display name that you
-can get by requesting the <see cref="FileAttribute.StandardDisplayName"/>
-attribute with <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>.
-</para>
-<para>
-This call does no blocking I/O.
-</para>
-</remarks>
-<param name="file">
-input <see cref="IFile"/>
-</param>
-<returns>
-string containing the <see cref="IFile"/>'s
-  base name, or <c>null</c> if given <see cref="IFile"/> is invalid. The returned string
-  should be freed with g_free() when no longer needed.
-</returns>
-</member>
-
 <member name='File.GetChild(GISharp.Lib.Gio.IFile,GISharp.Runtime.Filename)'>
 <summary>
 Gets a child of <paramref name="file"/> with basename equal to <paramref name="name"/>.
@@ -3389,79 +3482,6 @@ On error
 </exception>
 </member>
 
-<member name='File.GetParent(GISharp.Lib.Gio.IFile)'>
-<summary>
-Gets the parent directory for the <paramref name="file"/>.
-If the <paramref name="file"/> represents the root directory of the
-file system, then <c>null</c> will be returned.
-</summary>
-<remarks>
-<para>
-This call does no blocking I/O.
-</para>
-</remarks>
-<param name="file">
-input <see cref="IFile"/>
-</param>
-<returns>
-a <see cref="IFile"/> structure to the
-  parent of the given <see cref="IFile"/> or <c>null</c> if there is no parent. Free
-  the returned object with g_object_unref().
-</returns>
-</member>
-
-<member name='File.GetParseName(GISharp.Lib.Gio.IFile)'>
-<summary>
-Gets the parse name of the <paramref name="file"/>.
-A parse name is a UTF-8 string that describes the
-file such that one can get the <see cref="IFile"/> back using
-<see cref="File.ParseName(string)"/>.
-</summary>
-<remarks>
-<para>
-This is generally used to show the <see cref="IFile"/> as a nice
-full-pathname kind of string in a user interface,
-like in a location entry.
-</para>
-<para>
-For local files with names that can safely be converted
-to UTF-8 the pathname is used, otherwise the IRI is used
-(a form of URI that allows UTF-8 characters unescaped).
-</para>
-<para>
-This call does no blocking I/O.
-</para>
-</remarks>
-<param name="file">
-input <see cref="IFile"/>
-</param>
-<returns>
-a string containing the <see cref="IFile"/>'s parse name.
-  The returned string should be freed with g_free()
-  when no longer needed.
-</returns>
-</member>
-
-<member name='File.GetPath(GISharp.Lib.Gio.IFile)'>
-<summary>
-Gets the local pathname for <see cref="IFile"/>, if one exists. If non-<c>null</c>, this is
-guaranteed to be an absolute, canonical path. It might contain symlinks.
-</summary>
-<remarks>
-<para>
-This call does no blocking I/O.
-</para>
-</remarks>
-<param name="file">
-input <see cref="IFile"/>
-</param>
-<returns>
-string containing the <see cref="IFile"/>'s path,
-  or <c>null</c> if no such path exists. The returned string should be freed
-  with g_free() when no longer needed.
-</returns>
-</member>
-
 <member name='File.GetRelativePath(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile)'>
 <summary>
 Gets the path for <paramref name="descendant"/> relative to <paramref name="parent"/>.
@@ -3482,54 +3502,6 @@ string with the relative path from
   <paramref name="descendant"/> to <paramref name="parent"/>, or <c>null</c> if <paramref name="descendant"/> doesn't have <paramref name="parent"/> as
   prefix. The returned string should be freed with g_free() when
   no longer needed.
-</returns>
-</member>
-
-<member name='File.GetUri(GISharp.Lib.Gio.IFile)'>
-<summary>
-Gets the URI for the <paramref name="file"/>.
-</summary>
-<remarks>
-<para>
-This call does no blocking I/O.
-</para>
-</remarks>
-<param name="file">
-input <see cref="IFile"/>
-</param>
-<returns>
-a string containing the <see cref="IFile"/>'s URI. If the <see cref="IFile"/> was constructed
-  with an invalid URI, an invalid URI is returned.
-  The returned string should be freed with g_free()
-  when no longer needed.
-</returns>
-</member>
-
-<member name='File.GetUriScheme(GISharp.Lib.Gio.IFile)'>
-<summary>
-Gets the URI scheme for a <see cref="IFile"/>.
-RFC 3986 decodes the scheme as:
-|[
-URI = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
-]|
-Common schemes include "file", "http", "ftp", etc.
-</summary>
-<remarks>
-<para>
-The scheme can be different from the one used to construct the <see cref="IFile"/>,
-in that it might be replaced with one that is logically equivalent to the <see cref="IFile"/>.
-</para>
-<para>
-This call does no blocking I/O.
-</para>
-</remarks>
-<param name="file">
-input <see cref="IFile"/>
-</param>
-<returns>
-a string containing the URI scheme for the given
-  <see cref="IFile"/> or <c>null</c> if the <see cref="IFile"/> was constructed with an invalid URI. The
-  returned string should be freed with g_free() when no longer needed.
 </returns>
 </member>
 
@@ -3629,33 +3601,6 @@ This call does no blocking I/O.
   integer that can be used as hash value for the <see cref="IFile"/>.
   This function is intended for easily hashing a <see cref="IFile"/> to
   add to a #GHashTable or similar data structure.
-</returns>
-</member>
-
-<member name='File.IsNative(GISharp.Lib.Gio.IFile)'>
-<summary>
-Checks to see if a file is native to the platform.
-</summary>
-<remarks>
-<para>
-A native file is one expressed in the platform-native filename format,
-e.g. "C:\Windows" or "/usr/bin/". This does not mean the file is local,
-as it might be on a locally mounted remote filesystem.
-</para>
-<para>
-On some systems non-native files may be available using the native
-filesystem via a userspace filesystem (FUSE), in these cases this call
-will return <c>false</c>, but <see cref="File.GetPath(GISharp.Lib.Gio.IFile)"/> will still return a native path.
-</para>
-<para>
-This call does no blocking I/O.
-</para>
-</remarks>
-<param name="file">
-input <see cref="IFile"/>
-</param>
-<returns>
-<c>true</c> if <paramref name="file"/> is native
 </returns>
 </member>
 
@@ -4236,7 +4181,7 @@ optional <see cref="Cancellable"/> object,
 
 <member name='File.PeekPath(GISharp.Lib.Gio.IFile)'>
 <summary>
-Exactly like <see cref="File.GetPath(GISharp.Lib.Gio.IFile)"/>, but caches the result via
+Exactly like <see cref="File.extension(GISharp.Lib.Gio.IFile).Path"/>, but caches the result via
 g_object_set_qdata_full().  This is useful for example in C
 applications which mix `g_file_*` APIs with native ones.  It
 also avoids an extra duplicated string when possible, so will be
@@ -4729,7 +4674,7 @@ If you pass in a non-<c>null</c> <paramref name="etag"/> value and <paramref nam
 this value is compared to the current entity tag of the file, and if
 they differ an <see cref="IOErrorEnum.WrongEtag"/> error is returned. This
 generally means that the file has been changed since you last read
-it. You can get the new etag from <see cref="FileOutputStream.GetEtag()"/>
+it. You can get the new etag from <see cref="FileOutputStream.Etag"/>
 after you've finished writing and closed the <see cref="FileOutputStream"/>. When
 you load a new file you can use <see cref="FileInputStream.QueryInfo(string,GISharp.Lib.Gio.Cancellable)"/> to
 get the etag of the file.
