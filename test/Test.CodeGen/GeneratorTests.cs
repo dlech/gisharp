@@ -218,5 +218,22 @@ namespace GISharp.Test.CodeGen
             Assert.That(declaration, Does.Contain("System.IntPtr Snapshot;"));
             Assert.That(field.IsNotGenerated(), Is.True);
         }
+
+        [Test]
+        public void TestSignalOfInterfaceOfParent()
+        {
+            var ns = NewNamespace();
+            static string[] getEvents(Class @class) =>
+                @class
+                    .GetClassMembers()
+                    .OfType<EventDeclarationSyntax>()
+                    .Select(x => x.Identifier.Text)
+                    .ToArray();
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            Assert.That(getEvents(texture), Does.Contain("InvalidateSignal"));
+            // not again in the subclass
+            var memoryTexture = ns.Classes.Single(x => x.GirName == "MemoryTexture");
+            Assert.That(getEvents(memoryTexture), Does.Not.Contain("InvalidateSignal"));
+        }
     }
 }

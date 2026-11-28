@@ -66,6 +66,21 @@ namespace GISharp.CodeGen.Syntax
             return BaseList(list);
         }
 
+        // an interface that a parent class implements too (e.g. GdkMemoryTexture
+        // lists GdkPaintable, like GdkTexture), whose signals the parent has
+        static bool IsImplementedByParent(this Class @class, Implements implements)
+        {
+            var name = implements.Interface.GetManagedType();
+            for (var parent = @class.ParentType; parent is not null; parent = parent.ParentType)
+            {
+                if (parent.Implements.Any(x => x.Interface.GetManagedType() == name))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         /// <summary>
         /// Gets the C# class member declarations for a GIR class
         /// </summary>
@@ -79,7 +94,11 @@ namespace GISharp.CodeGen.Syntax
                 .AddIf(!@class.IsCustomDefaultConstructor, () => @class.GetDefaultConstructor())
                 .AddRange(@class.Constructors.GetMemberDeclarations())
                 .AddRange(@class.Signals.GetMemberDeclarations())
-                .AddRange(@class.Implements.GetSignalMemberDeclarations())
+                .AddRange(
+                    @class
+                        .Implements.Where(x => !@class.IsImplementedByParent(x))
+                        .GetSignalMemberDeclarations()
+                )
                 .AddRange(@class.Functions.GetMemberDeclarations())
                 .AddRange(@class.Methods.GetMemberDeclarations())
                 .AddRange(@class.VirtualMethods.GetMemberDeclarations());
