@@ -906,7 +906,9 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Variant);
         }
 
+#pragma warning disable CA1822 // the generated declaration is an instance method
         partial void CheckInitArgs(GType gType)
+#pragma warning restore CA1822
         {
             if (gType == GType.Invalid)
             {

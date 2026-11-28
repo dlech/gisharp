@@ -16,6 +16,33 @@ dotnet_diagnostic.IDE0047.severity = suggestion # Parentheses can be removed
 dotnet_diagnostic.IDE0060.severity = silent # Remove unused parameter
 dotnet_diagnostic.IDE0230.severity = silent # Use UTF-8 string literal
 
+# Names follow GIR and GObject, not .NET naming conventions
+dotnet_diagnostic.CA1708.severity = none # names differ only by case (e.g. length field and Length property)
+dotnet_diagnostic.CA1711.severity = none # suffixes like Enum, Flags, Attribute
+dotnet_diagnostic.CA1715.severity = none # GInterface<T> is named after the GObject concept
+dotnet_diagnostic.CA1716.severity = none # names that are keywords in other languages (Error, Module)
+dotnet_diagnostic.CA1720.severity = none # names that contain type names (Int, Pointer)
+
+# Design choices of the bindings
+dotnet_diagnostic.CA1000.severity = none # static members on generic types
+dotnet_diagnostic.CA1036.severity = none # comparison operators for IComparable types
+dotnet_diagnostic.CA1051.severity = none # Opaque.handle is a protected field for subclasses
+dotnet_diagnostic.CA1710.severity = none # collection type name suffixes
+dotnet_diagnostic.CA1859.severity = suggestion # doesn't apply to iterators
+
+[tools/**.cs]
+# CodeGen is a build tool: logging speed doesn't matter
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1873.severity = none
+# it runs with InvariantGlobalization, so the culture is always invariant
+dotnet_diagnostic.CA1304.severity = none
+dotnet_diagnostic.CA1305.severity = none
+dotnet_diagnostic.CA1311.severity = none
+
+[test/**.cs]
+# readability of expected values matters more than allocations in tests
+dotnet_diagnostic.CA1861.severity = none
+
 [*.yml]
 end_of_line = lf
 indent_size = 2

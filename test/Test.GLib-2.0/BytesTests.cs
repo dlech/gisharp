@@ -138,7 +138,9 @@ namespace GISharp.Test.GLib
             Assert.That(expected, Is.EqualTo(4));
 
             bytes.Dispose();
+#pragma warning disable CA1860 // enumerating is what is tested
             Assert.That(() => bytes.Any(), Throws.TypeOf<ObjectDisposedException>());
+#pragma warning restore CA1860
         }
     }
 }
