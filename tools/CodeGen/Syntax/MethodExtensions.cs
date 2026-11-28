@@ -347,9 +347,7 @@ namespace GISharp.CodeGen.Syntax
 
         static SyntaxList<StatementSyntax> GetFinishMethodStatements(this Method method)
         {
-            return List(
-                method.GetFinishMethodStatements(method.FinishForFunction, method.CIdentifier)
-            );
+            return List(method.GetFinishMethodStatements(method.CIdentifier));
         }
 
         /// <summary>

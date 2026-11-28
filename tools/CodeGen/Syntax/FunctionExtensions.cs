@@ -182,9 +182,7 @@ namespace GISharp.CodeGen.Syntax
 
         static SyntaxList<StatementSyntax> GetFinishMethodStatements(this Function function)
         {
-            return List(
-                function.GetFinishMethodStatements(function.FinishForFunction, function.CIdentifier)
-            );
+            return List(function.GetFinishMethodStatements(function.CIdentifier));
         }
 
         /// <summary>

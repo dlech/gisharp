@@ -584,7 +584,6 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         internal static IEnumerable<StatementSyntax> GetFinishMethodStatements(
             this GICallable callable,
-            GICallable asyncCallable,
             string invokeMethod
         )
         {

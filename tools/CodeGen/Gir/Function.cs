@@ -14,12 +14,6 @@ namespace GISharp.CodeGen.Gir
         /// </summary>
         public bool IsCompare => Element.Attribute(gs + "special-func").AsString() == "compare";
 
-        /// <summary>
-        /// Gets the async function that this function finishes, if any
-        /// </summary>
-        public GIFunction FinishForFunction => _FinishForFunction.Value;
-        readonly Lazy<GIFunction> _FinishForFunction;
-
         public Function(XElement element, GirNode parent)
             : base(element, parent)
         {
@@ -27,15 +21,6 @@ namespace GISharp.CodeGen.Gir
             {
                 throw new ArgumentException("Requrires <function> element", nameof(element));
             }
-            _FinishForFunction = new(LazyGetFinishForFunction);
         }
-
-        GIFunction LazyGetFinishForFunction =>
-            (GIFunction)GetNode(
-                Element
-                    .Parent.Elements(gi + "function")
-                    .Concat(Element.Parent.Elements(gi + "method"))
-                    .FirstOrDefault(x => x.Attribute("async-finish")?.Value == GirName)
-            );
     }
 }

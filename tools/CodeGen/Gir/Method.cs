@@ -49,12 +49,6 @@ namespace GISharp.CodeGen.Gir
         /// </summary>
         public bool IsToString { get; }
 
-        /// <summary>
-        /// Gets the async function that this method finishes, if any
-        /// </summary>
-        public GIFunction FinishForFunction => _FinishForFunction.Value;
-        readonly Lazy<GIFunction> _FinishForFunction;
-
         public Method(XElement element, GirNode parent)
             : base(element, parent)
         {
@@ -65,15 +59,6 @@ namespace GISharp.CodeGen.Gir
             IsHash = Element.Attribute(gs + "hash").AsBool();
             IsEqual = Element.Attribute(gs + "equal").AsBool();
             IsToString = Element.Attribute(gs + "to-string").AsBool();
-            _FinishForFunction = new(LazyGetFinishForFunction);
         }
-
-        GIFunction LazyGetFinishForFunction =>
-            (GIFunction)GetNode(
-                Element
-                    .Parent.Elements(gi + "function")
-                    .Concat(Element.Parent.Elements(gi + "method"))
-                    .FirstOrDefault(x => x.Attribute("async-finish")?.Value == ManagedName)
-            );
     }
 }

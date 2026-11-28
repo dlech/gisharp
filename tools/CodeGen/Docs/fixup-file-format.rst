@@ -56,6 +56,21 @@ Attributes
     Values
         ``1`` (true), ``0`` (false)
 
+``gs:async-finish``
+    Description
+        Names the finish function or method of an async function or method.
+        The finish function is otherwise the one that the GIR names with the
+        ``glib:finish-func`` attribute, else the one whose name is that of
+        the async function with ``_finish`` in place of ``_async``. The
+        generator replaces the value with the managed name of the finish
+        function. It only applies to the functions that the generator takes
+        as async: those whose name ends with ``_async`` or that have
+        ``glib:finish-func`` (which a fixup can set instead), and that have a
+        ``GAsyncReadyCallback`` parameter, unless ``gs:async`` is ``0`` or
+        ``gs:pinvoke-only`` is set.
+    Values
+        The name or C identifier of a function or method of the same type.
+
 ``gs:custom-constructor``
     Description
         Specifies that a constructor should not be automatically generated. This
@@ -77,12 +92,6 @@ Attributes
         ``parameter`` elements.
     Values
         Any valid C# constant expression
-
-``gs:finish-for``
-    Description
-        Links an async finish function or method to an async function or method.
-    Values
-        The name of a function or method in the same type with ``async="1"`` set.
 
 ``gs:hash-code``
     Description
