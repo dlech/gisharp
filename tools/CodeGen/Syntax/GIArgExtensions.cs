@@ -139,7 +139,21 @@ namespace GISharp.CodeGen.Syntax
                         }
                         type = "System.Span";
                     }
-                    else if (!isZeroTerminated && arg.TransferOwnership == "none")
+                    // (also when a returned array that has a length is
+                    // zero-terminated too, e.g. the return value of
+                    // gdk_content_formats_get_gtypes(), but not an array that
+                    // is passed or returned to C, e.g. by a callback, since a C
+                    // function may look for the end)
+                    else if (
+                        (
+                            !isZeroTerminated
+                            || (
+                                arg is ReturnValue { Callable: Function or Method }
+                                && arg.Type is Gir.Array { LengthIndex: >= 0 }
+                            )
+                        )
+                        && arg.TransferOwnership == "none"
+                    )
                     {
                         type = "System.ReadOnlySpan";
                     }

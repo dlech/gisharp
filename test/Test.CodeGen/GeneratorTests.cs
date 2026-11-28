@@ -180,5 +180,16 @@ namespace GISharp.Test.CodeGen
             var docs = texture.Doc.GetDocCommentTrivia().ToFullString();
             Assert.That(docs, Does.Contain("See <c>Gen.Texture.download</c>."));
         }
+
+        [Test]
+        public void TestZeroTerminatedArrayWithLength()
+        {
+            var ns = NewNamespace();
+            var method = (GICallable)ns.FindNodeByCIdentifier("test_texture_get_points");
+            Assert.That(
+                method.ReturnValue.GetSpecializedManagedType(),
+                Is.EqualTo("System.ReadOnlySpan<int>")
+            );
+        }
     }
 }
