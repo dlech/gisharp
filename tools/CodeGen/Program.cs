@@ -292,7 +292,13 @@ namespace GISharp.CodeGen
 
             logger.LogInformation("Applying fixup data...");
 
-            girXml.ApplyFixup(commands);
+            var misses = girXml.ApplyFixup(commands);
+            if (misses > 0)
+            {
+                // the GIR changed, so a fixup may silently do nothing
+                logger.LogError("{Count} fixup(s) matched nothing; update or remove them", misses);
+                return 1;
+            }
             girXml.ApplyBuiltinFixup();
             girXml.Validate();
 

@@ -124,7 +124,14 @@ namespace GISharp.CodeGen
             return commands;
         }
 
-        public static void ApplyFixup(this XDocument document, IEnumerable<Command> commands)
+        /// <summary>
+        /// Applies the fixup commands to the GIR XML.
+        /// </summary>
+        /// <returns>
+        /// The number of fixups that didn't match anything (e.g. because the
+        /// GIR changed). Each one is logged as a warning.
+        /// </returns>
+        public static int ApplyFixup(this XDocument document, IEnumerable<Command> commands)
         {
             if (document is null)
             {
@@ -137,6 +144,7 @@ namespace GISharp.CodeGen
             }
 
             commands = commands.ToList();
+            var misses = 0;
 
             // The allowlist is applied first so that it only depends on the
             // names in the original GIR file.
@@ -173,6 +181,7 @@ namespace GISharp.CodeGen
                 foreach (var name in unused.Order())
                 {
                     logger.LogWarning("!generate: '{Name}' not found in GIR", name);
+                    misses++;
                 }
             }
 
@@ -191,6 +200,7 @@ namespace GISharp.CodeGen
                                 "Could not find element at '{XPath}'",
                                 addElement.Xpath
                             );
+                            misses++;
                             break;
                         }
                         addParent.Add(newElement);
@@ -213,6 +223,7 @@ namespace GISharp.CodeGen
                                 "Could not find any elements matching '{XPath}'",
                                 setAttr.Xpath
                             );
+                            misses++;
                             break;
                         }
                         foreach (var element in setAttrElements)
@@ -249,6 +260,7 @@ namespace GISharp.CodeGen
                                 "Could not find any elements matching '{XPath}'",
                                 changeAttr.Xpath
                             );
+                            misses++;
                             break;
                         }
                         foreach (var element in changeAttrElements)
@@ -284,6 +296,7 @@ namespace GISharp.CodeGen
                                 "Could not find elements matching '{XPath}'",
                                 changeElement.Xpath
                             );
+                            misses++;
                             break;
                         }
                         foreach (var element in elementsToChange)
@@ -314,6 +327,7 @@ namespace GISharp.CodeGen
                                 "Could not find any elements matching '{XPath}'",
                                 moveElement.Xpath
                             );
+                            misses++;
                         }
                         var moveParent = document.XPathSelectElement(
                             moveElement.NewParentXpath,
@@ -325,6 +339,7 @@ namespace GISharp.CodeGen
                                 "Could not find element at '{XPath}'",
                                 moveElement.NewParentXpath
                             );
+                            misses++;
                             break;
                         }
                         foreach (var element in moveElements)
@@ -343,6 +358,7 @@ namespace GISharp.CodeGen
                                 "Could not find any elements matching '{XPath}'",
                                 removeElement.Xpath
                             );
+                            misses++;
                         }
                         foreach (var element in removeElements)
                         {
@@ -356,6 +372,7 @@ namespace GISharp.CodeGen
             {
                 CheckFieldTypesAreGenerated(document, allowedElements);
             }
+            return misses;
         }
 
         /// <summary>
