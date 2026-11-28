@@ -16,9 +16,11 @@ namespace GISharp.Lib.GModule
                 // REVISIT: should we check the return value and throw an
                 // exception if closing failed?
                 g_module_close((UnmanagedStruct*)handle);
-                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
+            // zero the handle first so that it is not freed again (by the
+            // finalizer) if this throws
             base.Dispose(disposing);
+            GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
         }
 
         partial void CheckCloseReturn(bool ret)

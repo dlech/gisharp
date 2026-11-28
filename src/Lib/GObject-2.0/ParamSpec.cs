@@ -81,9 +81,11 @@ namespace GISharp.Lib.GObject
                     IntPtr.Zero
                 );
                 g_param_spec_unref((UnmanagedStruct*)handle);
-                GMarshal.PopUnhandledException(disposing);
             }
+            // zero the handle first so that it is not freed again (by the
+            // finalizer) if this throws
             base.Dispose(disposing);
+            GMarshal.PopUnhandledException(disposing);
         }
 
         private protected static readonly GType[] paramSpecTypes;

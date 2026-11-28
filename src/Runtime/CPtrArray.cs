@@ -245,9 +245,11 @@ namespace GISharp.Runtime
             if (handle != IntPtr.Zero)
             {
                 GMarshal.Free(handle);
-                GMarshal.PopUnhandledException(disposing);
             }
+            // zero the handle first so that it is not freed again (by the
+            // finalizer) if this throws
             base.Dispose(disposing);
+            GMarshal.PopUnhandledException(disposing);
         }
 
         /// <summary>

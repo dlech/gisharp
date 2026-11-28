@@ -88,8 +88,16 @@ namespace GISharp.Runtime
         /// </remarks>
         public void Dispose()
         {
-            Dispose(true);
-            GC.SuppressFinalize(this);
+            try
+            {
+                Dispose(true);
+            }
+            finally
+            {
+                // Dispose(bool) clears the handle before it can throw (e.g. for
+                // exceptions from callbacks), so there is nothing left to finalize.
+                GC.SuppressFinalize(this);
+            }
         }
 
         /// <inheritdoc />

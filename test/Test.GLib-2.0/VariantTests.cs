@@ -641,5 +641,17 @@ namespace GISharp.Test.GLib
         {
             return (bool)isFloatingProp.GetValue(variant)!;
         }
+
+        [Test]
+        public void TestDisposeThrowingDoesNotLeaveHandle()
+        {
+            var v = new Variant(1);
+            // as if a callback threw while the object was being freed
+            GMarshal.PushUnhandledException(new InvalidOperationException("test"));
+            Assert.That(() => v.Dispose(), Throws.TypeOf<UnhandledException>());
+            // the handle must be cleared even though Dispose() threw, otherwise
+            // the finalizer would free it again
+            Assert.That(() => v.UnsafeHandle, Throws.TypeOf<ObjectDisposedException>());
+        }
     }
 }

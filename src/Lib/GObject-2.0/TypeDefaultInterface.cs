@@ -31,10 +31,12 @@ namespace GISharp.Lib.GObject
             if (handle != IntPtr.Zero)
             {
                 g_type_default_interface_unref((TypeInterface.UnmanagedStruct*)handle);
-                GMarshal.PopUnhandledException(disposing);
             }
 
+            // zero the handle first so that it is not freed again (by the
+            // finalizer) if this throws
             base.Dispose(disposing);
+            GMarshal.PopUnhandledException(disposing);
         }
     }
 }

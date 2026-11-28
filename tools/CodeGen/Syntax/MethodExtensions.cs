@@ -123,15 +123,17 @@ namespace GISharp.CodeGen.Syntax
                                             ParseExpression(
                                                 $"{method.CIdentifier}((UnmanagedStruct*)handle)"
                                             )
-                                        ),
-                                        ExpressionStatement(
-                                            ParseExpression(
-                                                "GISharp.Runtime.GMarshal.PopUnhandledException(disposing)"
-                                            )
                                         )
                                     )
                                 ),
-                                ExpressionStatement(ParseExpression("base.Dispose(disposing)"))
+                                // zero the handle before raising exceptions so
+                                // that it is not freed again by the finalizer
+                                ExpressionStatement(ParseExpression("base.Dispose(disposing)")),
+                                ExpressionStatement(
+                                    ParseExpression(
+                                        "GISharp.Runtime.GMarshal.PopUnhandledException(disposing)"
+                                    )
+                                )
                             )
                         )
                         .WithLeadingTrivia(
