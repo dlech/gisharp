@@ -55,9 +55,29 @@ namespace GISharp.Test.CodeGen
                         <doc xml:space="preserve">The zero-text.&#10;</doc>
                         <type name="utf8"/>
                       </property>
-                      <property name="count" writable="1" transfer-ownership="none" default-value="9223372036854775807">
+                      <property name="count" writable="1" transfer-ownership="none" default-value="9007199254740993">
                         <doc xml:space="preserve">The count.&#10;</doc>
                         <type name="gint64"/>
+                      </property>
+                      <property name="max-count" writable="1" transfer-ownership="none" default-value="9223372036854775807">
+                        <doc xml:space="preserve">The max-count.</doc>
+                        <type name="gint64"/>
+                      </property>
+                      <property name="max-size" writable="1" transfer-ownership="none" default-value="4294967295">
+                        <doc xml:space="preserve">The max-size.</doc>
+                        <type name="guint"/>
+                      </property>
+                      <property name="min-offset" writable="1" transfer-ownership="none" default-value="-2147483648">
+                        <doc xml:space="preserve">The min-offset.</doc>
+                        <type name="gint"/>
+                      </property>
+                      <property name="max-ratio" writable="1" transfer-ownership="none" default-value="179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.000000">
+                        <doc xml:space="preserve">The max-ratio.</doc>
+                        <type name="gdouble"/>
+                      </property>
+                      <property name="min-scale" writable="1" transfer-ownership="none" default-value="-340282346638528859811704183484516925440.000000">
+                        <doc xml:space="preserve">The min-scale.</doc>
+                        <type name="gfloat"/>
                       </property>
                       <property name="ratio" writable="1" transfer-ownership="none" default-value="0.500000">
                         <doc xml:space="preserve">The ratio.&#10;</doc>
@@ -139,7 +159,13 @@ namespace GISharp.Test.CodeGen
         // not the default of the C# type (null)
         [TestCase("zero-text", "The default value is <c>\"0\"</c>.")]
         // not rounded to a double
-        [TestCase("count", "The default value is 9223372036854775807.")]
+        [TestCase("count", "The default value is 9007199254740993.")]
+        // the C# constants for the limits
+        [TestCase("max-count", "The default value is <see cref=\"long.MaxValue\"/>.")]
+        [TestCase("max-size", "The default value is <see cref=\"uint.MaxValue\"/>.")]
+        [TestCase("min-offset", "The default value is <see cref=\"int.MinValue\"/>.")]
+        [TestCase("max-ratio", "The default value is <see cref=\"double.MaxValue\"/>.")]
+        [TestCase("min-scale", "The default value is <see cref=\"float.MinValue\"/>.")]
         [TestCase("ratio", "The default value is 0.5.")]
         [TestCase("color", null)]
         [TestCase("shade", "The default value is <see cref=\"Color.DarkRed\"/>.")]

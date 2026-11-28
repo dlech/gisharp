@@ -303,7 +303,7 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
-            ReplaceDefaultStringValue(builder, doc);
+            ReplaceDefaultValue(builder, doc);
 
             var trivia = ParseLeadingTrivia(builder.ToString());
             return trivia;
@@ -645,13 +645,15 @@ namespace GISharp.CodeGen.Syntax
                 return "";
             }
             var typeName = property.Element.Element(gi + "type")?.Attribute("name")?.Value;
-            if (typeName is "utf8" or "filename")
+            if (typeName is "utf8" or "filename" && value == "NULL")
             {
-                // a string, which is not GIR markup, so it is put in the docs
-                // after they are converted (see DefaultStringValuePlaceholder)
-                return value == "NULL"
-                    ? ""
-                    : $"\n\nThe default value is {DefaultStringValuePlaceholder}.";
+                return "";
+            }
+            if (GetDefaultValueXml(property) is not null)
+            {
+                // not GIR markup, so it is put in the docs after they are
+                // converted (see DefaultValuePlaceholder)
+                return $"\n\nThe default value is {DefaultValuePlaceholder}.";
             }
             if (string.IsNullOrWhiteSpace(value))
             {
@@ -710,16 +712,16 @@ namespace GISharp.CodeGen.Syntax
         }
 
         /// <summary>
-        /// Stands in for the default value of a string property in the docs
-        /// until they are converted, which it passes through unchanged.
+        /// Stands in for the default value of a property in the docs until
+        /// they are converted, which pass it through unchanged.
         /// </summary>
-        const string DefaultStringValuePlaceholder = "GISHARP_DEFAULT_STRING_VALUE";
+        const string DefaultValuePlaceholder = "GISHARP_DEFAULT_VALUE";
 
         /// <summary>
-        /// Replaces <see cref="DefaultStringValuePlaceholder"/> with the
-        /// default value of a string property, as a C# literal.
+        /// Replaces <see cref="DefaultValuePlaceholder"/> with
+        /// <see cref="GetDefaultValueXml"/>.
         /// </summary>
-        static void ReplaceDefaultStringValue(StringBuilder builder, Doc doc)
+        static void ReplaceDefaultValue(StringBuilder builder, Doc doc)
         {
             var property = doc.ParentNode switch
             {
@@ -727,13 +729,79 @@ namespace GISharp.CodeGen.Syntax
                 ManagedProperty m => m.GObjectProperty,
                 _ => null,
             };
-            var value = property?.Element.Attribute("default-value")?.Value;
+            if (property is not null && GetDefaultValueXml(property) is string xml)
+            {
+                builder.Replace(DefaultValuePlaceholder, xml);
+            }
+        }
+
+        // the limits of the integer types, with the C# constants for them (the
+        // GIR has the values of e.g. G_MAXINT, which are hard to recognize)
+        static readonly Dictionary<string, (string Type, string Min, string Max)> integerLimits =
+            new()
+            {
+                ["gint8"] = ("sbyte", "-128", "127"),
+                ["guint8"] = ("byte", "0", "255"),
+                ["guchar"] = ("byte", "0", "255"),
+                ["gshort"] = ("short", "-32768", "32767"),
+                ["gint16"] = ("short", "-32768", "32767"),
+                ["gushort"] = ("ushort", "0", "65535"),
+                ["guint16"] = ("ushort", "0", "65535"),
+                ["gint"] = ("int", "-2147483648", "2147483647"),
+                ["gint32"] = ("int", "-2147483648", "2147483647"),
+                ["guint"] = ("uint", "0", "4294967295"),
+                ["guint32"] = ("uint", "0", "4294967295"),
+                ["gint64"] = ("long", "-9223372036854775808", "9223372036854775807"),
+                ["guint64"] = ("ulong", "0", "18446744073709551615"),
+            };
+
+        /// <summary>
+        /// Gets the default value of a property as doc comment XML, for the
+        /// values that are not GIR markup: strings (as C# literals) and the
+        /// limits of numeric types (as C# constants, e.g. int.MaxValue), or
+        /// <c>null</c> for other values.
+        /// </summary>
+        static string GetDefaultValueXml(Property property)
+        {
+            var value = property.Element.Attribute("default-value")?.Value;
+            var typeName = property.Element.Element(gi + "type")?.Attribute("name")?.Value;
             if (value is null)
             {
-                return;
+                return null;
             }
-            var literal = ToCSharpLiteral(CUnescape(value));
-            builder.Replace(DefaultStringValuePlaceholder, $"<c>{new XText(literal)}</c>");
+            if (typeName is "utf8" or "filename")
+            {
+                return value == "NULL"
+                    ? null
+                    : $"<c>{new XText(ToCSharpLiteral(CUnescape(value)))}</c>";
+            }
+            string constant(string type, string name) => $"<see cref=\"{type}.{name}\"/>";
+            if (integerLimits.TryGetValue(typeName ?? "", out var limits))
+            {
+                // the minimum of an unsigned type is 0, the C# default
+                return value == limits.Max ? constant(limits.Type, "MaxValue")
+                    : value == limits.Min && limits.Min != "0" ? constant(limits.Type, "MinValue")
+                    : null;
+            }
+            if (
+                typeName is "gdouble" or "gfloat"
+                && double.TryParse(
+                    value,
+                    System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    out var number
+                )
+            )
+            {
+                var (type, max) =
+                    typeName == "gdouble"
+                        ? ("double", double.MaxValue)
+                        : ("float", (double)float.MaxValue);
+                return number == max ? constant(type, "MaxValue")
+                    : number == -max ? constant(type, "MinValue")
+                    : null;
+            }
+            return null;
         }
 
         /// <summary>
