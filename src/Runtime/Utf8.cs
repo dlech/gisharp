@@ -63,9 +63,6 @@ namespace GISharp.Runtime
         /// <param name="length">
         /// The length of the string or <c>-1</c> if the length is unknown.
         /// </param>
-        /// <exception name="ArgumentNullException">
-        /// <paramref name="handle"/> is <see cref="IntPtr.Zero"/>.
-        /// </exception>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public UnownedUtf8(IntPtr handle, int length)
         {
@@ -83,9 +80,6 @@ namespace GISharp.Runtime
         /// <param name="handle">
         /// Pointer to the unmanaged UTF-8 string.
         /// </param>
-        /// <exception name="ArgumentNullException">
-        /// <paramref name="handle"/> is <c>null</c>.
-        /// </exception>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public unsafe UnownedUtf8(byte* handle)
             : this((IntPtr)handle, -1) { }
@@ -353,7 +347,7 @@ namespace GISharp.Runtime
         /// Gets the value of this instance if it has been assigned a valid
         /// underlying value.
         /// </summary>
-        /// <exception name="InvalidOperationException">
+        /// <exception cref="InvalidOperationException">
         /// The <see cref="HasValue"/> property is <c>false</c>.
         /// </exception>
         public UnownedUtf8 Value
@@ -777,14 +771,10 @@ namespace GISharp.Runtime
         /// Creates a new <see cref="Utf8"/> from <paramref name="value"/>.
         /// </summary>
         /// <param name="value">
-        /// A managed UTF-16 string.
+        /// An unowned UTF-8 string.
         /// </param>
-        /// <exception name="ArgumentNullException">
-        /// <paramref name="value"/> is <c>null</c>.
-        /// </exception>
         /// <remarks>
-        /// <paramref name="value"/> is converted from UTF-16 to UTF-8 and stored
-        /// in unmanaged memory.
+        /// <paramref name="value"/> is copied.
         /// </remarks>
         public Utf8(UnownedUtf8 value)
             : this(value.UnsafeHandle, value.MaybeLength, Transfer.None) { }
@@ -825,10 +815,10 @@ namespace GISharp.Runtime
         /// <param name="value">
         /// A managed UTF-16 string.
         /// </param>
-        /// <exception name="ArgumentNullException">
+        /// <exception cref="ArgumentNullException">
         /// <paramref name="value"/> is <c>null</c>.
         /// </exception>
-        /// <exception name="ArgumentException">
+        /// <exception cref="ArgumentException">
         /// <paramref name="value"/> is not valid UTF-16 (e.g. it has a lone
         /// surrogate).
         /// </exception>
