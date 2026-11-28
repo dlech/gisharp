@@ -2,6 +2,7 @@
 // Copyright (c) 2018-2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Runtime.CompilerServices;
 using GISharp.Lib.Gio;
 using GISharp.Lib.GLib;
 using NUnit.Framework;
@@ -70,6 +71,35 @@ namespace GISharp.Test.Gio
             Assert.That(task.CheckCancellable, Is.True);
             c.Cancel();
             Assert.That(task.ReturnErrorIfCancelled(), Is.True);
+        }
+
+        [Test]
+        public void TestAsyncCallbackThatThrowsIsReleased()
+        {
+            var target = StartTaskWithThrowingCallback();
+            Assert.That(
+                () => MainContext.Default.Iteration(false),
+                Throws.Exception.With.InnerException.With.Message.EqualTo("test")
+            );
+
+            // the callback is only called once, so it must not stay rooted
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            Assert.That(target.IsAlive, Is.False);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static WeakReference StartTaskWithThrowingCallback()
+        {
+            var target = new object();
+            using var task = new Task(null, (sourceObject, result) =>
+            {
+                GC.KeepAlive(target);
+                throw new Exception("test");
+            });
+            task.ReturnBoolean(true);
+            return new WeakReference(target);
         }
     }
 }
