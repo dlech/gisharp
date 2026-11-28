@@ -384,7 +384,7 @@ namespace GISharp.CodeGen.Syntax
             if (callable is Constructor)
             {
                 // constructors are special
-                method = parent.GirName;
+                method = parent.GetDeclarationName();
             }
             // getters and setters of properties are private:
             // refer to the property
@@ -408,7 +408,7 @@ namespace GISharp.CodeGen.Syntax
                 var receiver = callable is Method { IsExtensionMethod: true } extensionMethod
                     ? $"extension({extensionMethod.Parameters.InstanceParameter.GetSpecializedManagedType()})."
                     : "";
-                return $"{qualifier}{parent.GirName}.{receiver}{propertyName}";
+                return $"{qualifier}{parent.GetDeclarationName(staticClass: true)}.{receiver}{propertyName}";
             }
             static string getManagedType(GIArg arg)
             {
@@ -451,8 +451,9 @@ namespace GISharp.CodeGen.Syntax
             method += $"({string.Join(",", parameters.Select(x => getManagedType(x)))})";
             // static functions of interfaces are members of the
             // interface, its methods of its static class
-            var owner =
-                parent is Interface && callable is Function ? parent.ManagedName : parent.GirName;
+            var owner = parent.GetDeclarationName(
+                staticClass: !(parent is Interface && callable is Function)
+            );
             return $"{qualifier}{owner}.{method}";
         }
 
@@ -645,7 +646,7 @@ namespace GISharp.CodeGen.Syntax
             }
             var qualifier =
                 constant.Namespace.Name == current.Name ? "" : $"{constant.Namespace.Name}.";
-            return $"{qualifier}{parent.ManagedName}.{constant.ManagedName}";
+            return $"{qualifier}{parent.GetDeclarationName()}.{constant.ManagedName}";
         }
 
         /// <summary>
@@ -671,7 +672,7 @@ namespace GISharp.CodeGen.Syntax
                 return null;
             }
             var qualifier = type.Namespace.Name == current.Name ? "" : $"{type.Namespace.Name}.";
-            return $"{qualifier}{type.ManagedName}";
+            return $"{qualifier}{type.GetDeclarationName()}";
         }
 
         static string GetCallableCrefByCIdentifier(

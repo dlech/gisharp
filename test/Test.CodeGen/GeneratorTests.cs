@@ -1,0 +1,162 @@
+// SPDX-License-Identifier: MIT
+
+using System.Linq;
+using System.Text;
+using System.Xml.Linq;
+using GISharp.CodeGen;
+using GISharp.CodeGen.Gir;
+using GISharp.CodeGen.Syntax;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using NUnit.Framework;
+
+namespace GISharp.Test.CodeGen
+{
+    public class GeneratorTests
+    {
+        static readonly XNamespace gi = "http://www.gtk.org/introspection/core/1.0";
+
+        // (one, since the type resolver keeps the first repository of a
+        // namespace, and another name than the other tests)
+        static readonly System.Lazy<Namespace> @namespace = new(() =>
+        {
+            var gir = XDocument.Parse(
+                """
+                <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0">
+                  <namespace name="Gen" version="1.0" shared-library="libtest.so.0" c:identifier-prefixes="Test" c:symbol-prefixes="test">
+                    <!-- a boxed type whose managed name is not its GIR name -->
+                    <record name="RGBA" c:type="TestRGBA" glib:type-name="TestRGBA" glib:get-type="test_rgba_get_type" c:symbol-prefix="rgba">
+                      <field name="red" writable="1"><type name="gfloat"/></field>
+                      <method name="copy" c:identifier="test_rgba_copy">
+                        <return-value transfer-ownership="full"><type name="RGBA" c:type="TestRGBA*"/></return-value>
+                        <parameters>
+                          <instance-parameter name="rgba" transfer-ownership="none"><type name="RGBA" c:type="const TestRGBA*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <method name="free" c:identifier="test_rgba_free">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="rgba" transfer-ownership="none"><type name="RGBA" c:type="TestRGBA*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <method name="parse" c:identifier="test_rgba_parse">
+                        <return-value transfer-ownership="none"><type name="gboolean"/></return-value>
+                        <parameters>
+                          <instance-parameter name="rgba" transfer-ownership="none"><type name="RGBA" c:type="TestRGBA*"/></instance-parameter>
+                          <parameter name="spec" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </method>
+                    </record>
+                    <!-- a plain struct -->
+                    <record name="Point" c:type="TestPoint">
+                      <field name="x" writable="1"><type name="gint"/></field>
+                    </record>
+                    <interface name="Paintable" c:symbol-prefix="paintable" c:type="TestPaintable" glib:type-name="TestPaintable" glib:get-type="test_paintable_get_type" glib:type-struct="PaintableInterface">
+                      <method name="draw" c:identifier="test_paintable_draw">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                          <parameter name="point" transfer-ownership="none"><type name="Point" c:type="TestPoint"/></parameter>
+                        </parameters>
+                      </method>
+                      <glib:signal name="invalidate" when="last">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                      </glib:signal>
+                    </interface>
+                    <record name="PaintableInterface" c:type="TestPaintableInterface" glib:is-gtype-struct-for="Paintable">
+                      <!-- a virtual method with a type that can't be resolved -->
+                      <field name="snapshot">
+                        <callback name="snapshot">
+                          <return-value transfer-ownership="none"><type name="none"/></return-value>
+                          <parameters>
+                            <parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></parameter>
+                            <parameter name="snapshot" transfer-ownership="none"><type name="Missing" c:type="TestMissing*"/></parameter>
+                          </parameters>
+                        </callback>
+                      </field>
+                    </record>
+                    <class name="Texture" c:symbol-prefix="texture" c:type="TestTexture" abstract="1" glib:type-name="TestTexture" glib:get-type="test_texture_get_type">
+                      <doc xml:space="preserve">See [method@Gen.Texture.download].</doc>
+                      <implements name="Paintable"/>
+                      <constructor name="new_for_point" c:identifier="test_texture_new_for_point">
+                        <return-value transfer-ownership="full"><type name="Texture" c:type="TestTexture*"/></return-value>
+                        <parameters>
+                          <parameter name="point" transfer-ownership="none"><type name="Point" c:type="TestPoint"/></parameter>
+                        </parameters>
+                      </constructor>
+                      <!-- the size of the buffer is in other parameters -->
+                      <method name="download" c:identifier="test_texture_download">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="data" transfer-ownership="none">
+                            <array zero-terminated="0" c:type="guchar*"><type name="guint8" c:type="guchar"/></array>
+                          </parameter>
+                        </parameters>
+                      </method>
+                      <!-- has a length and is zero-terminated too -->
+                      <method name="get_points" c:identifier="test_texture_get_points">
+                        <return-value transfer-ownership="none" nullable="1">
+                          <array length="0" zero-terminated="1" c:type="const gint*"><type name="gint" c:type="gint"/></array>
+                        </return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="n_points" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1"><type name="gsize" c:type="gsize*"/></parameter>
+                        </parameters>
+                      </method>
+                    </class>
+                    <!-- implements the interface of its parent too -->
+                    <class name="MemoryTexture" c:symbol-prefix="memory_texture" c:type="TestMemoryTexture" parent="Texture" glib:type-name="TestMemoryTexture" glib:get-type="test_memory_texture_get_type">
+                      <implements name="Paintable"/>
+                    </class>
+                  </namespace>
+                </repository>
+                """
+            );
+            gir.ApplyBuiltinFixup();
+            var repository = new Repository(gir);
+            TypeResolver.AddRepository(repository);
+            return repository.Namespace;
+        });
+
+        static Namespace NewNamespace() => @namespace.Value;
+
+        static GIArg GetParameter(Namespace ns, string identifier, string name) =>
+            ((GICallable)ns.FindNodeByCIdentifier(identifier)).Parameters.Single(x =>
+                x.GirName == name
+            );
+
+        [Test]
+        public void TestTypeNames()
+        {
+            var ns = NewNamespace();
+            // the declaration of a boxed type has the managed name
+            var rgba = GetParameter(ns, "test_rgba_parse", "rgba");
+            Assert.That(rgba.Type.GetManagedType(), Is.EqualTo("GISharp.Lib.Gen.Rgba"));
+            Assert.That(
+                rgba.Type.GetUnmanagedType(),
+                Is.EqualTo("GISharp.Lib.Gen.Rgba.UnmanagedStruct*")
+            );
+            // the unmanaged struct of an interface is in its static class
+            var paintable = GetParameter(ns, "test_paintable_draw", "paintable");
+            Assert.That(paintable.Type.GetManagedType(), Is.EqualTo("GISharp.Lib.Gen.IPaintable"));
+            Assert.That(
+                paintable.Type.GetUnmanagedType(),
+                Is.EqualTo("GISharp.Lib.Gen.Paintable.UnmanagedStruct*")
+            );
+            // a record is declared with its GIR name
+            var point = GetParameter(ns, "test_paintable_draw", "point");
+            Assert.That(point.Type.GetManagedType(), Is.EqualTo("GISharp.Lib.Gen.Point"));
+        }
+
+        [Test]
+        public void TestCrefOfBoxedMethod()
+        {
+            var builder = new StringBuilder("[method@Gen.RGBA.parse]");
+            DocExtensions.ConvertGiDocgenLinks(builder, NewNamespace());
+            Assert.That(builder.ToString(), Is.EqualTo("<see cref=\"Rgba.Parse(string)\"/>"));
+        }
+    }
+}

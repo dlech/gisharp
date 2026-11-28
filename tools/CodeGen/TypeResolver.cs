@@ -97,8 +97,8 @@ namespace GISharp.CodeGen
                             && alias.Type.Interface is Callback callback =>
                         callback.GetUnmanagedType(),
                     var t when t.Interface is Callback callback => callback.GetUnmanagedType(),
-                    var t when t.IsValueType() => $"GISharp.Lib.{type.GirName}{pointer}",
-                    _ => $"GISharp.Lib.{type.GirName}.UnmanagedStruct{pointer}",
+                    var t when t.IsValueType() => $"{t.GetLibTypeName()}{pointer}",
+                    var t => $"{t.GetLibTypeName(unmanagedStruct: true)}.UnmanagedStruct{pointer}",
                 },
                 var n when n is null && type is Gir.Array array =>
                     $"{array.TypeParameters.Single().GetUnmanagedType()}*",
@@ -111,10 +111,8 @@ namespace GISharp.CodeGen
                     var t when t.Interface is Alias alias && alias.Type.GirName == "utf8" =>
                         "byte*",
                     var t when t.Interface is Callback callback => callback.GetUnmanagedType(),
-                    var t when t.IsValueType() =>
-                        $"GISharp.Lib.{type.Namespace.Name}.{type.GirName}{pointer}",
-                    _ =>
-                        $"GISharp.Lib.{type.Namespace.Name}.{type.GirName}.UnmanagedStruct{pointer}",
+                    var t when t.IsValueType() => $"{t.GetLibTypeName()}{pointer}",
+                    var t => $"{t.GetLibTypeName(unmanagedStruct: true)}.UnmanagedStruct{pointer}",
                 },
             };
 
@@ -169,26 +167,56 @@ namespace GISharp.CodeGen
                     ? "GISharp.Runtime.CArray"
                     : "GISharp.Runtime.CPtrArray",
                 var n when n is not null && n.EndsWith("Private") => "System.IntPtr",
-                var n when n is not null && n.Contains('.') => $"GISharp.Lib.{type.GirName}",
-                _ => $"GISharp.Lib.{type.Namespace.Name}.{type.GirName}",
+                _ => type.GetLibTypeName(),
             };
-
-            // inject "I" for interface
-            if (type.Interface is Interface)
-            {
-                var lastDot = name.LastIndexOf('.') + 1;
-                name = $"{name[..lastDot]}I{name[lastDot..]}";
-            }
 
             type.Element.AddAnnotation(new ManagedType(name));
             return name;
         }
 
-        public static string GetManagedType(this GIRegisteredType type)
+        public static string GetManagedType(this GIRegisteredType type) =>
+            $"GISharp.Lib.{type.Namespace.Name}.{type.ManagedName}";
+
+        /// <summary>
+        /// Gets the fully qualified name of the declaration of a type of a
+        /// GIR namespace.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <param name="unmanagedStruct">
+        /// For an interface, the static class that has its unmanaged struct
+        /// instead of the interface.
+        /// </param>
+        /// <remarks>
+        /// This is the name that the declaration has, which is not always the
+        /// GIR name, e.g. <c>Rgba</c> for the boxed type <c>RGBA</c>.
+        /// </remarks>
+        private static string GetLibTypeName(this GIType type, bool unmanagedStruct = false)
         {
-            var interfacePrefix = type is Interface ? "I" : "";
-            return $"GISharp.Lib.{type.Namespace.Name}.{interfacePrefix}{type.GirName}";
+            var dot = type.GirName.IndexOf('.');
+            var @namespace = dot < 0 ? type.Namespace.Name : type.GirName[..dot];
+            var name = type.Interface?.GetDeclarationName(staticClass: unmanagedStruct)
+                ?? type.GirName[(dot + 1)..];
+            return $"GISharp.Lib.{@namespace}.{name}";
         }
+
+        /// <summary>
+        /// Gets the name of the C# declaration of a type, which is not always
+        /// its managed name.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <param name="staticClass">
+        /// For an interface, the static class (that has its methods and its
+        /// unmanaged struct) instead of the interface.
+        /// </param>
+        public static string GetDeclarationName(this GIBase type, bool staticClass = false) =>
+            type switch
+            {
+                // (declared with the GIR name)
+                Record or Union => type.GirName,
+                // (the interface has an "I" prefix, the static class has not)
+                Interface when staticClass => type.ManagedName[1..],
+                _ => type.ManagedName,
+            };
 
         /// <summary>
         /// Tests if the managed type is a value type.
