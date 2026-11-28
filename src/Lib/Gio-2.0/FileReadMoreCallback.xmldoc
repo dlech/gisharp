@@ -7,6 +7,9 @@ it may become necessary to determine if any more data from the file should be lo
 A <see cref="FileReadMoreCallback"/> function facilitates this by returning <c>true</c> if more data
 should be read, or <c>false</c> otherwise.
 </summary>
+<param name="fileContents">
+The data that has been read so far.
+</param>
 </member>
 
 </declaration>
