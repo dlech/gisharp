@@ -250,18 +250,28 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* domain);
-        partial void CheckSetTranslationDomainArgs(GISharp.Runtime.UnownedUtf8 domain);
+        partial void CheckSetTranslationDomainArgs(string domain);
 
-        /// <include file="OptionGroup.xmldoc" path="declaration/member[@name='OptionGroup.SetTranslationDomain(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="OptionGroup.xmldoc" path="declaration/member[@name='OptionGroup.SetTranslationDomain(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetTranslationDomain(GISharp.Runtime.UnownedUtf8 domain)
+        public void SetTranslationDomain(string domain)
         {
+            System.ArgumentNullException.ThrowIfNull(domain, nameof(domain));
             CheckSetTranslationDomainArgs(domain);
             var group_ = (GISharp.Lib.GLib.OptionGroup.UnmanagedStruct*)UnsafeHandle;
-            var domain_ = (byte*)domain.UnsafeHandle;
-            g_option_group_set_translation_domain(group_, domain_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn domainMarshaller_ = new();
+            domainMarshaller_.FromManaged(domain, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var domain_ = (byte*)domainMarshaller_.ToUnmanaged();
+            try
+            {
+                g_option_group_set_translation_domain(group_, domain_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                domainMarshaller_.Free();
+            }
         }
 
         /// <summary>

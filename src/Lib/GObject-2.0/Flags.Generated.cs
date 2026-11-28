@@ -115,19 +115,29 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        static partial void CheckGetValueByNameArgs(GISharp.Lib.GObject.FlagsClass flagsClass, GISharp.Runtime.UnownedUtf8 name);
+        static partial void CheckGetValueByNameArgs(GISharp.Lib.GObject.FlagsClass flagsClass, string name);
 
-        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.GetValueByName(GISharp.Lib.GObject.FlagsClass,GISharp.Runtime.UnownedUtf8)']/*" />
-        public static ref readonly GISharp.Lib.GObject.FlagsValue GetValueByName(GISharp.Lib.GObject.FlagsClass flagsClass, GISharp.Runtime.UnownedUtf8 name)
+        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.GetValueByName(GISharp.Lib.GObject.FlagsClass,string)']/*" />
+        public static ref readonly GISharp.Lib.GObject.FlagsValue GetValueByName(GISharp.Lib.GObject.FlagsClass flagsClass, string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckGetValueByNameArgs(flagsClass, name);
             var flagsClass_ = (GISharp.Lib.GObject.FlagsClass.UnmanagedStruct*)flagsClass.UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_flags_get_value_by_name(flagsClass_,name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.FlagsValue>(ret_);
-            System.GC.KeepAlive(flagsClass);
-            return ref ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_flags_get_value_by_name(flagsClass_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.FlagsValue>(ret_);
+                System.GC.KeepAlive(flagsClass);
+                return ref ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -153,19 +163,29 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* nick);
-        static partial void CheckGetValueByNickArgs(GISharp.Lib.GObject.FlagsClass flagsClass, GISharp.Runtime.UnownedUtf8 nick);
+        static partial void CheckGetValueByNickArgs(GISharp.Lib.GObject.FlagsClass flagsClass, string nick);
 
-        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.GetValueByNick(GISharp.Lib.GObject.FlagsClass,GISharp.Runtime.UnownedUtf8)']/*" />
-        public static ref readonly GISharp.Lib.GObject.FlagsValue GetValueByNick(GISharp.Lib.GObject.FlagsClass flagsClass, GISharp.Runtime.UnownedUtf8 nick)
+        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.GetValueByNick(GISharp.Lib.GObject.FlagsClass,string)']/*" />
+        public static ref readonly GISharp.Lib.GObject.FlagsValue GetValueByNick(GISharp.Lib.GObject.FlagsClass flagsClass, string nick)
         {
+            System.ArgumentNullException.ThrowIfNull(nick, nameof(nick));
             CheckGetValueByNickArgs(flagsClass, nick);
             var flagsClass_ = (GISharp.Lib.GObject.FlagsClass.UnmanagedStruct*)flagsClass.UnsafeHandle;
-            var nick_ = (byte*)nick.UnsafeHandle;
-            var ret_ = g_flags_get_value_by_nick(flagsClass_,nick_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.FlagsValue>(ret_);
-            System.GC.KeepAlive(flagsClass);
-            return ref ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nickMarshaller_ = new();
+            nickMarshaller_.FromManaged(nick, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var nick_ = (byte*)nickMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_flags_get_value_by_nick(flagsClass_,nick_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.FlagsValue>(ret_);
+                System.GC.KeepAlive(flagsClass);
+                return ref ret;
+            }
+            finally
+            {
+                nickMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -202,20 +222,30 @@ namespace GISharp.Lib.GObject
 * </array> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.FlagsValue* constStaticValues);
-        static partial void CheckRegisterStaticArgs(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.FlagsValue> constStaticValues);
+        static partial void CheckRegisterStaticArgs(string name, GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.FlagsValue> constStaticValues);
 
-        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.RegisterStatic(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedZeroTerminatedCArray&lt;GISharp.Lib.GObject.FlagsValue&gt;)']/*" />
-        public static GISharp.Runtime.GType RegisterStatic(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.FlagsValue> constStaticValues)
+        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.RegisterStatic(string,GISharp.Runtime.UnownedZeroTerminatedCArray&lt;GISharp.Lib.GObject.FlagsValue&gt;)']/*" />
+        public static GISharp.Runtime.GType RegisterStatic(string name, GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.FlagsValue> constStaticValues)
         {
             fixed (GISharp.Lib.GObject.FlagsValue* constStaticValuesData_ = constStaticValues)
             {
+                System.ArgumentNullException.ThrowIfNull(name, nameof(name));
                 CheckRegisterStaticArgs(name, constStaticValues);
-                var name_ = (byte*)name.UnsafeHandle;
                 var constStaticValues_ = (GISharp.Lib.GObject.FlagsValue*)constStaticValuesData_;
-                var ret_ = g_flags_register_static(name_,constStaticValues_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = (GISharp.Runtime.GType)ret_;
-                return ret;
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+                nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+                try
+                {
+                    var ret_ = g_flags_register_static(name_,constStaticValues_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = (GISharp.Runtime.GType)ret_;
+                    return ret;
+                }
+                finally
+                {
+                    nameMarshaller_.Free();
+                }
             }
         }
 
@@ -253,14 +283,14 @@ namespace GISharp.Lib.GObject
 
         /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.ToString(GISharp.Runtime.GType,uint)']/*" />
         [GISharp.Runtime.SinceAttribute("2.54")]
-        public static GISharp.Runtime.Utf8 ToString(GISharp.Runtime.GType flagsType, uint value)
+        public static string ToString(GISharp.Runtime.GType flagsType, uint value)
         {
             CheckToStringArgs(flagsType, value);
             var flagsType_ = (GISharp.Runtime.GType)flagsType;
             var value_ = (uint)value;
             var ret_ = g_flags_to_string(flagsType_,value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
             return ret;
         }
     }

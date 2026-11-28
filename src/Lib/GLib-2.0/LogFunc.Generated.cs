@@ -42,7 +42,7 @@ namespace GISharp.Lib.GLib
     System.IntPtr userData);
 
     /// <include file="LogFunc.xmldoc" path="declaration/member[@name='LogFunc']/*" />
-    public delegate void LogFunc(GISharp.Runtime.NullableUnownedUtf8 logDomain, GISharp.Lib.GLib.LogLevelFlags logLevel, GISharp.Runtime.NullableUnownedUtf8 message);
+    public delegate void LogFunc(string? logDomain, GISharp.Lib.GLib.LogLevelFlags logLevel, string? message);
 
     /// <summary>
     /// Class for marshalling <see cref="LogFunc"/> methods.
@@ -54,13 +54,25 @@ namespace GISharp.Lib.GLib
         /// </summary>
         public static GISharp.Lib.GLib.LogFunc FromPointer(delegate* unmanaged[Cdecl]<byte*, GISharp.Lib.GLib.LogLevelFlags, byte*, System.IntPtr, void> callback_, System.IntPtr userData_)
         {
-            void managedCallback(GISharp.Runtime.NullableUnownedUtf8 logDomain, GISharp.Lib.GLib.LogLevelFlags logLevel, GISharp.Runtime.NullableUnownedUtf8 message)
+            void managedCallback(string? logDomain, GISharp.Lib.GLib.LogLevelFlags logLevel, string? message)
             {
-                var logDomain_ = (byte*)logDomain.UnsafeHandle;
                 var logLevel_ = (GISharp.Lib.GLib.LogLevelFlags)logLevel;
-                var message_ = (byte*)message.UnsafeHandle;
-                callback_(logDomain_, logLevel_, message_, userData_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn logDomainMarshaller_ = new();
+                logDomainMarshaller_.FromManaged(logDomain, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var logDomain_ = (byte*)logDomainMarshaller_.ToUnmanaged();
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn messageMarshaller_ = new();
+                messageMarshaller_.FromManaged(message, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var message_ = (byte*)messageMarshaller_.ToUnmanaged();
+                try
+                {
+                    callback_(logDomain_, logLevel_, message_, userData_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                }
+                finally
+                {
+                    logDomainMarshaller_.Free();
+                    messageMarshaller_.Free();
+                }
             }
 
             return managedCallback;
@@ -78,9 +90,9 @@ namespace GISharp.Lib.GLib
                 var (userData, userDataScope) = ((LogFunc, GISharp.Runtime.CallbackScope))userDataHandle.Target!;
                 try
                 {
-                    var logDomain = new GISharp.Runtime.NullableUnownedUtf8(logDomain_);
+                    var logDomain = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)logDomain_);
                     var logLevel = (GISharp.Lib.GLib.LogLevelFlags)logLevel_;
-                    var message = new GISharp.Runtime.NullableUnownedUtf8(message_);
+                    var message = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)message_);
                     userData.Invoke(logDomain, logLevel, message);
                 }
                 finally

@@ -40,7 +40,7 @@ action is stateless. This is immutable.
 </summary>
 </member>
 
-<member name='IAction.NameIsValid(GISharp.Runtime.UnownedUtf8)'>
+<member name='IAction.NameIsValid(string)'>
 <summary>
 Checks if <paramref name="actionName"/> is valid.
 </summary>
@@ -62,7 +62,7 @@ a potential action name
 </returns>
 </member>
 
-<member name='IAction.ParseDetailedName(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.Utf8,GISharp.Lib.GLib.Variant?)'>
+<member name='IAction.ParseDetailedName(string,string,GISharp.Lib.GLib.Variant?)'>
 <summary>
 Parses a detailed action name into its separate name and target
 components.
@@ -118,7 +118,7 @@ On error
 </exception>
 </member>
 
-<member name='IAction.PrintDetailedName(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant?)'>
+<member name='IAction.PrintDetailedName(string,GISharp.Lib.GLib.Variant?)'>
 <summary>
 Formats a detailed action name from <paramref name="actionName"/> and <paramref name="targetValue"/>.
 </summary>

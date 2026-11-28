@@ -204,7 +204,7 @@ This function may only be used with a dictionary entry type.
 </remarks>
 </member>
 
-<member name='VariantType.VariantType(GISharp.Runtime.UnownedUtf8)'>
+<member name='VariantType.VariantType(string)'>
 <summary>
 Creates a new [type<c>gLib</c>.VariantType] corresponding to the type string given
 by <paramref name="typeString"/>.
@@ -305,13 +305,13 @@ Since 2.24
 </returns>
 </member>
 
-<member name='VariantType.Checked(GISharp.Runtime.UnownedUtf8)'>
+<member name='VariantType.Checked(string)'>
 </member>
 
-<member name='VariantType.StringGetDepth(GISharp.Runtime.UnownedUtf8)'>
+<member name='VariantType.StringGetDepth(string)'>
 </member>
 
-<member name='VariantType.StringIsValid(GISharp.Runtime.UnownedUtf8)'>
+<member name='VariantType.StringIsValid(string)'>
 <summary>
 Checks if <paramref name="typeString"/> is a valid
 [GVariant type string](./struct.VariantType.html#gvariant-type-strings).
@@ -331,7 +331,7 @@ Since 2.24
 </returns>
 </member>
 
-<member name='VariantType.TryStringScan(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='VariantType.TryStringScan(string,string?,string)'>
 <summary>
 Scan for a single complete and valid GVariant type string in <paramref name="string"/>.
 </summary>

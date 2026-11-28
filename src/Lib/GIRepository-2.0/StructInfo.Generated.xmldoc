@@ -50,7 +50,7 @@ from generated public APIs.
 </summary>
 </member>
 
-<member name='StructInfo.FindField(GISharp.Runtime.UnownedUtf8)'>
+<member name='StructInfo.FindField(string)'>
 <summary>
 Obtain the type information for field named <paramref name="name"/>.
 </summary>
@@ -63,7 +63,7 @@ free it with <see cref="BaseInfo.Unref()"/> when done.
 </returns>
 </member>
 
-<member name='StructInfo.FindMethod(GISharp.Runtime.UnownedUtf8)'>
+<member name='StructInfo.FindMethod(string)'>
 <summary>
 Obtain the type information for method named <paramref name="name"/>.
 </summary>

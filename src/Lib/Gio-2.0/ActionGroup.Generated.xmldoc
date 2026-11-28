@@ -141,7 +141,7 @@ calls to [method<c>gio</c>.ActionGroup.query_action].
 </remarks>
 </member>
 
-<member name='IActionGroupImplementation.DoActionAdded(GISharp.Runtime.UnownedUtf8)'>
+<member name='IActionGroupImplementation.DoActionAdded(string)'>
 <summary>
 Emits the [signal<c>gio</c>.ActionGroup::action-added] signal on this instance.
 </summary>
@@ -155,7 +155,7 @@ the name of an action in the group
 </param>
 </member>
 
-<member name='IActionGroupImplementation.DoActionEnabledChanged(GISharp.Runtime.UnownedUtf8,bool)'>
+<member name='IActionGroupImplementation.DoActionEnabledChanged(string,bool)'>
 <summary>
 Emits the [signal<c>gio</c>.ActionGroup::action-enabled-changed] signal on this instance.
 </summary>
@@ -172,7 +172,7 @@ whether the action is now enabled
 </param>
 </member>
 
-<member name='IActionGroupImplementation.DoActionRemoved(GISharp.Runtime.UnownedUtf8)'>
+<member name='IActionGroupImplementation.DoActionRemoved(string)'>
 <summary>
 Emits the [signal<c>gio</c>.ActionGroup::action-removed] signal on this instance.
 </summary>
@@ -186,7 +186,7 @@ the name of an action in the group
 </param>
 </member>
 
-<member name='IActionGroupImplementation.DoActionStateChanged(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)'>
+<member name='IActionGroupImplementation.DoActionStateChanged(string,GISharp.Lib.GLib.Variant)'>
 <summary>
 Emits the [signal<c>gio</c>.ActionGroup::action-state-changed] signal on this instance.
 </summary>
@@ -203,7 +203,7 @@ the new state of the named action
 </param>
 </member>
 
-<member name='IActionGroupImplementation.DoActivateAction(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant?)'>
+<member name='IActionGroupImplementation.DoActivateAction(string,GISharp.Lib.GLib.Variant?)'>
 <summary>
 Activate the named action within this instance.
 </summary>
@@ -256,7 +256,7 @@ parameters to the activation
 </param>
 </member>
 
-<member name='IActionGroupImplementation.DoChangeActionState(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)'>
+<member name='IActionGroupImplementation.DoChangeActionState(string,GISharp.Lib.GLib.Variant)'>
 <summary>
 Request for the state of the named action within this instance to be
 changed to <paramref name="value"/>.
@@ -283,7 +283,7 @@ the new state
 </param>
 </member>
 
-<member name='IActionGroupImplementation.DoGetActionEnabled(GISharp.Runtime.UnownedUtf8)'>
+<member name='IActionGroupImplementation.DoGetActionEnabled(string)'>
 <summary>
 Checks if the named action within this instance is currently enabled.
 </summary>
@@ -301,7 +301,7 @@ whether the action is currently enabled
 </returns>
 </member>
 
-<member name='IActionGroupImplementation.DoGetActionParameterType(GISharp.Runtime.UnownedUtf8)'>
+<member name='IActionGroupImplementation.DoGetActionParameterType(string)'>
 <summary>
 Queries the type of the parameter that must be given when activating
 the named action within this instance.
@@ -330,7 +330,7 @@ the parameter type
 </returns>
 </member>
 
-<member name='IActionGroupImplementation.DoGetActionState(GISharp.Runtime.UnownedUtf8)'>
+<member name='IActionGroupImplementation.DoGetActionState(string)'>
 <summary>
 Queries the current state of the named action within this instance.
 </summary>
@@ -353,7 +353,7 @@ the current state of the action
 </returns>
 </member>
 
-<member name='IActionGroupImplementation.DoGetActionStateHint(GISharp.Runtime.UnownedUtf8)'>
+<member name='IActionGroupImplementation.DoGetActionStateHint(string)'>
 <summary>
 Requests a hint about the valid range of values for the state of the
 named action within this instance.
@@ -388,7 +388,7 @@ the state range hint
 </returns>
 </member>
 
-<member name='IActionGroupImplementation.DoGetActionStateType(GISharp.Runtime.UnownedUtf8)'>
+<member name='IActionGroupImplementation.DoGetActionStateType(string)'>
 <summary>
 Queries the type of the state of the named action within
 this instance.
@@ -420,7 +420,7 @@ the state type, if the action is stateful
 </returns>
 </member>
 
-<member name='IActionGroupImplementation.DoHasAction(GISharp.Runtime.UnownedUtf8)'>
+<member name='IActionGroupImplementation.DoHasAction(string)'>
 <summary>
 Checks if the named action exists within this instance.
 </summary>
@@ -448,7 +448,7 @@ a `NULL`-terminated array
 </returns>
 </member>
 
-<member name='ActionGroup.ActionAdded(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)'>
+<member name='ActionGroup.ActionAdded(GISharp.Lib.Gio.IActionGroup,string)'>
 <summary>
 Emits the [signal<c>gio</c>.ActionGroup::action-added] signal on <paramref name="actionGroup"/>.
 </summary>
@@ -465,7 +465,7 @@ the name of an action in the group
 </param>
 </member>
 
-<member name='ActionGroup.ActionEnabledChanged(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,bool)'>
+<member name='ActionGroup.ActionEnabledChanged(GISharp.Lib.Gio.IActionGroup,string,bool)'>
 <summary>
 Emits the [signal<c>gio</c>.ActionGroup::action-enabled-changed] signal on <paramref name="actionGroup"/>.
 </summary>
@@ -485,7 +485,7 @@ whether the action is now enabled
 </param>
 </member>
 
-<member name='ActionGroup.ActionRemoved(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)'>
+<member name='ActionGroup.ActionRemoved(GISharp.Lib.Gio.IActionGroup,string)'>
 <summary>
 Emits the [signal<c>gio</c>.ActionGroup::action-removed] signal on <paramref name="actionGroup"/>.
 </summary>
@@ -502,7 +502,7 @@ the name of an action in the group
 </param>
 </member>
 
-<member name='ActionGroup.ActionStateChanged(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)'>
+<member name='ActionGroup.ActionStateChanged(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)'>
 <summary>
 Emits the [signal<c>gio</c>.ActionGroup::action-state-changed] signal on <paramref name="actionGroup"/>.
 </summary>
@@ -522,7 +522,7 @@ the new state of the named action
 </param>
 </member>
 
-<member name='ActionGroup.ActivateAction(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant?)'>
+<member name='ActionGroup.ActivateAction(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant?)'>
 <summary>
 Activate the named action within <paramref name="actionGroup"/>.
 </summary>
@@ -578,7 +578,7 @@ parameters to the activation
 </param>
 </member>
 
-<member name='ActionGroup.ChangeActionState(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)'>
+<member name='ActionGroup.ChangeActionState(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)'>
 <summary>
 Request for the state of the named action within <paramref name="actionGroup"/> to be
 changed to <paramref name="value"/>.
@@ -608,7 +608,7 @@ the new state
 </param>
 </member>
 
-<member name='ActionGroup.GetActionEnabled(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)'>
+<member name='ActionGroup.GetActionEnabled(GISharp.Lib.Gio.IActionGroup,string)'>
 <summary>
 Checks if the named action within <paramref name="actionGroup"/> is currently enabled.
 </summary>
@@ -629,7 +629,7 @@ whether the action is currently enabled
 </returns>
 </member>
 
-<member name='ActionGroup.GetActionParameterType(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)'>
+<member name='ActionGroup.GetActionParameterType(GISharp.Lib.Gio.IActionGroup,string)'>
 <summary>
 Queries the type of the parameter that must be given when activating
 the named action within <paramref name="actionGroup"/>.
@@ -661,7 +661,7 @@ the parameter type
 </returns>
 </member>
 
-<member name='ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)'>
+<member name='ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,string)'>
 <summary>
 Queries the current state of the named action within <paramref name="actionGroup"/>.
 </summary>
@@ -687,7 +687,7 @@ the current state of the action
 </returns>
 </member>
 
-<member name='ActionGroup.GetActionStateHint(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)'>
+<member name='ActionGroup.GetActionStateHint(GISharp.Lib.Gio.IActionGroup,string)'>
 <summary>
 Requests a hint about the valid range of values for the state of the
 named action within <paramref name="actionGroup"/>.
@@ -725,7 +725,7 @@ the state range hint
 </returns>
 </member>
 
-<member name='ActionGroup.GetActionStateType(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)'>
+<member name='ActionGroup.GetActionStateType(GISharp.Lib.Gio.IActionGroup,string)'>
 <summary>
 Queries the type of the state of the named action within
 <paramref name="actionGroup"/>.
@@ -760,7 +760,7 @@ the state type, if the action is stateful
 </returns>
 </member>
 
-<member name='ActionGroup.HasAction(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)'>
+<member name='ActionGroup.HasAction(GISharp.Lib.Gio.IActionGroup,string)'>
 <summary>
 Checks if the named action exists within <paramref name="actionGroup"/>.
 </summary>
@@ -794,7 +794,7 @@ a `NULL`-terminated array
 </returns>
 </member>
 
-<member name='ActionGroup.TryQueryAction(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,bool,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.Variant,GISharp.Lib.GLib.Variant)'>
+<member name='ActionGroup.TryQueryAction(GISharp.Lib.Gio.IActionGroup,string,bool,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.Variant,GISharp.Lib.GLib.Variant)'>
 <summary>
 Queries all aspects of the named action within an <paramref name="actionGroup"/>.
 </summary>

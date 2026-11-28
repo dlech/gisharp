@@ -27,7 +27,7 @@ namespace GISharp.Lib.GLib
 
         /// <include file="TimeZone.xmldoc" path="declaration/member[@name='TimeZone.Identifier']/*" />
         [GISharp.Runtime.SinceAttribute("2.58")]
-        public GISharp.Runtime.UnownedUtf8 Identifier { get => GetIdentifier(); }
+        public string Identifier { get => GetIdentifier(); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -67,25 +67,34 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* identifier);
-        static partial void CheckNewArgs(GISharp.Runtime.NullableUnownedUtf8 identifier);
+        static partial void CheckNewArgs(string? identifier);
 
         [System.ObsoleteAttribute("Use g_time_zone_new_identifier() instead, as it provides\n    error reporting. Change your code to handle a potentially %NULL return\n    value.")]
         [GISharp.Runtime.DeprecatedSinceAttribute("2.68")]
         [GISharp.Runtime.SinceAttribute("2.26")]
-        static GISharp.Lib.GLib.TimeZone.UnmanagedStruct* New(GISharp.Runtime.NullableUnownedUtf8 identifier)
+        static GISharp.Lib.GLib.TimeZone.UnmanagedStruct* New(string? identifier)
         {
             CheckNewArgs(identifier);
-            var identifier_ = (byte*)identifier.UnsafeHandle;
-            var ret_ = g_time_zone_new(identifier_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn identifierMarshaller_ = new();
+            identifierMarshaller_.FromManaged(identifier, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var identifier_ = (byte*)identifierMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_time_zone_new(identifier_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                return ret_;
+            }
+            finally
+            {
+                identifierMarshaller_.Free();
+            }
         }
 
-        /// <include file="TimeZone.xmldoc" path="declaration/member[@name='TimeZone.TimeZone(GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="TimeZone.xmldoc" path="declaration/member[@name='TimeZone.TimeZone(string?)']/*" />
         [System.ObsoleteAttribute("Use g_time_zone_new_identifier() instead, as it provides\n    error reporting. Change your code to handle a potentially %NULL return\n    value.")]
         [GISharp.Runtime.DeprecatedSinceAttribute("2.68")]
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public TimeZone(GISharp.Runtime.NullableUnownedUtf8 identifier) : this((System.IntPtr)New(identifier), GISharp.Runtime.Transfer.Full)
+        public TimeZone(string? identifier) : this((System.IntPtr)New(identifier), GISharp.Runtime.Transfer.Full)
         {
         }
 
@@ -231,18 +240,27 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* identifier);
-        static partial void CheckGetIdentifierArgs(GISharp.Runtime.NullableUnownedUtf8 identifier);
+        static partial void CheckGetIdentifierArgs(string? identifier);
 
-        /// <include file="TimeZone.xmldoc" path="declaration/member[@name='TimeZone.GetIdentifier(GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="TimeZone.xmldoc" path="declaration/member[@name='TimeZone.GetIdentifier(string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.68")]
-        public static GISharp.Lib.GLib.TimeZone? GetIdentifier(GISharp.Runtime.NullableUnownedUtf8 identifier)
+        public static GISharp.Lib.GLib.TimeZone? GetIdentifier(string? identifier)
         {
             CheckGetIdentifierArgs(identifier);
-            var identifier_ = (byte*)identifier.UnsafeHandle;
-            var ret_ = g_time_zone_new_identifier(identifier_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.TimeZone.GetInstance<GISharp.Lib.GLib.TimeZone>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn identifierMarshaller_ = new();
+            identifierMarshaller_.FromManaged(identifier, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var identifier_ = (byte*)identifierMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_time_zone_new_identifier(identifier_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.TimeZone.GetInstance<GISharp.Lib.GLib.TimeZone>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                return ret;
+            }
+            finally
+            {
+                identifierMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -489,14 +507,14 @@ namespace GISharp.Lib.GLib
 
         /// <include file="TimeZone.xmldoc" path="declaration/member[@name='TimeZone.GetAbbreviation(int)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public GISharp.Runtime.UnownedUtf8 GetAbbreviation(int interval)
+        public string GetAbbreviation(int interval)
         {
             CheckGetAbbreviationArgs(interval);
             var tz_ = (GISharp.Lib.GLib.TimeZone.UnmanagedStruct*)UnsafeHandle;
             var interval_ = (int)interval;
             var ret_ = g_time_zone_get_abbreviation(tz_,interval_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -531,13 +549,13 @@ namespace GISharp.Lib.GLib
         partial void CheckGetIdentifierArgs();
 
         [GISharp.Runtime.SinceAttribute("2.58")]
-        private GISharp.Runtime.UnownedUtf8 GetIdentifier()
+        private string GetIdentifier()
         {
             CheckGetIdentifierArgs();
             var tz_ = (GISharp.Lib.GLib.TimeZone.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_time_zone_get_identifier(tz_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }

@@ -79,23 +79,33 @@ namespace GISharp.Lib.Gio
         /* <type name="GLib.VariantType" type="const GVariantType*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GLib.VariantType.UnmanagedStruct* parameterType);
-        static partial void CheckNewArgs(GISharp.Runtime.UnownedUtf8 name, GISharp.Lib.GLib.VariantType? parameterType);
+        static partial void CheckNewArgs(string name, GISharp.Lib.GLib.VariantType? parameterType);
 
         [GISharp.Runtime.SinceAttribute("2.28")]
-        static GISharp.Lib.Gio.SimpleAction.UnmanagedStruct* New(GISharp.Runtime.UnownedUtf8 name, GISharp.Lib.GLib.VariantType? parameterType)
+        static GISharp.Lib.Gio.SimpleAction.UnmanagedStruct* New(string name, GISharp.Lib.GLib.VariantType? parameterType)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckNewArgs(name, parameterType);
-            var name_ = (byte*)name.UnsafeHandle;
             var parameterType_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(parameterType?.UnsafeHandle ?? System.IntPtr.Zero);
-            var ret_ = g_simple_action_new(name_,parameterType_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(parameterType);
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_simple_action_new(name_,parameterType_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(parameterType);
+                return ret_;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
-        /// <include file="SimpleAction.xmldoc" path="declaration/member[@name='SimpleAction.SimpleAction(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.VariantType?)']/*" />
+        /// <include file="SimpleAction.xmldoc" path="declaration/member[@name='SimpleAction.SimpleAction(string,GISharp.Lib.GLib.VariantType?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public SimpleAction(GISharp.Runtime.UnownedUtf8 name, GISharp.Lib.GLib.VariantType? parameterType) : this((System.IntPtr)New(name, parameterType), GISharp.Runtime.Transfer.Full)
+        public SimpleAction(string name, GISharp.Lib.GLib.VariantType? parameterType) : this((System.IntPtr)New(name, parameterType), GISharp.Runtime.Transfer.Full)
         {
         }
 
@@ -138,25 +148,35 @@ namespace GISharp.Lib.Gio
         /* <type name="GLib.Variant" type="GVariant*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Variant.UnmanagedStruct* state);
-        static partial void CheckNewStatefulArgs(GISharp.Runtime.UnownedUtf8 name, GISharp.Lib.GLib.VariantType? parameterType, GISharp.Lib.GLib.Variant state);
+        static partial void CheckNewStatefulArgs(string name, GISharp.Lib.GLib.VariantType? parameterType, GISharp.Lib.GLib.Variant state);
 
         [GISharp.Runtime.SinceAttribute("2.28")]
-        static GISharp.Lib.Gio.SimpleAction.UnmanagedStruct* NewStateful(GISharp.Runtime.UnownedUtf8 name, GISharp.Lib.GLib.VariantType? parameterType, GISharp.Lib.GLib.Variant state)
+        static GISharp.Lib.Gio.SimpleAction.UnmanagedStruct* NewStateful(string name, GISharp.Lib.GLib.VariantType? parameterType, GISharp.Lib.GLib.Variant state)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckNewStatefulArgs(name, parameterType, state);
-            var name_ = (byte*)name.UnsafeHandle;
             var parameterType_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(parameterType?.UnsafeHandle ?? System.IntPtr.Zero);
             var state_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)state.UnsafeHandle;
-            var ret_ = g_simple_action_new_stateful(name_,parameterType_,state_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(parameterType);
-            System.GC.KeepAlive(state);
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_simple_action_new_stateful(name_,parameterType_,state_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(parameterType);
+                System.GC.KeepAlive(state);
+                return ret_;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
-        /// <include file="SimpleAction.xmldoc" path="declaration/member[@name='SimpleAction.SimpleAction(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.VariantType?,GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="SimpleAction.xmldoc" path="declaration/member[@name='SimpleAction.SimpleAction(string,GISharp.Lib.GLib.VariantType?,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public SimpleAction(GISharp.Runtime.UnownedUtf8 name, GISharp.Lib.GLib.VariantType? parameterType, GISharp.Lib.GLib.Variant state) : this((System.IntPtr)NewStateful(name, parameterType, state), GISharp.Runtime.Transfer.Full)
+        public SimpleAction(string name, GISharp.Lib.GLib.VariantType? parameterType, GISharp.Lib.GLib.Variant state) : this((System.IntPtr)NewStateful(name, parameterType, state), GISharp.Runtime.Transfer.Full)
         {
         }
 

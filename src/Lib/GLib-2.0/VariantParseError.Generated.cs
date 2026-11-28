@@ -116,20 +116,30 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* sourceStr);
-        static partial void CheckPrintContextArgs(GISharp.Lib.GLib.Error error, GISharp.Runtime.UnownedUtf8 sourceStr);
+        static partial void CheckPrintContextArgs(GISharp.Lib.GLib.Error error, string sourceStr);
 
-        /// <include file="VariantParseError.xmldoc" path="declaration/member[@name='VariantParseErrorDomain.PrintContext(GISharp.Lib.GLib.Error,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="VariantParseError.xmldoc" path="declaration/member[@name='VariantParseErrorDomain.PrintContext(GISharp.Lib.GLib.Error,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.40")]
-        public static GISharp.Runtime.Utf8 PrintContext(GISharp.Lib.GLib.Error error, GISharp.Runtime.UnownedUtf8 sourceStr)
+        public static string PrintContext(GISharp.Lib.GLib.Error error, string sourceStr)
         {
+            System.ArgumentNullException.ThrowIfNull(sourceStr, nameof(sourceStr));
             CheckPrintContextArgs(error, sourceStr);
             var error_ = (GISharp.Lib.GLib.Error.UnmanagedStruct*)error.UnsafeHandle;
-            var sourceStr_ = (byte*)sourceStr.UnsafeHandle;
-            var ret_ = g_variant_parse_error_print_context(error_,sourceStr_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(error);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn sourceStrMarshaller_ = new();
+            sourceStrMarshaller_.FromManaged(sourceStr, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var sourceStr_ = (byte*)sourceStrMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_variant_parse_error_print_context(error_,sourceStr_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(error);
+                return ret;
+            }
+            finally
+            {
+                sourceStrMarshaller_.Free();
+            }
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]

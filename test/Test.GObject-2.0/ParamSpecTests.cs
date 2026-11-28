@@ -386,5 +386,39 @@ namespace GISharp.Test.GObject
             var ptr = Marshal.ReadIntPtr(data_, IntPtr.Size * index);
             return ParamSpec.GetInstance<ParamSpecBoolean>(ptr, Transfer.None)!;
         }
+
+        [TestCase(ParamFlags.StaticName)]
+        [TestCase(ParamFlags.StaticNick)]
+        [TestCase(ParamFlags.StaticBlurb)]
+        [TestCase(ParamFlags.StaticName | ParamFlags.StaticNick | ParamFlags.StaticBlurb)]
+        public void TestStaticStringsThrow(ParamFlags staticFlags)
+        {
+            // the param spec would keep pointers to temporary copies of the
+            // managed strings
+            Assert.That(
+                () =>
+                    new ParamSpecString(
+                        "name",
+                        "nick",
+                        "blurb",
+                        null,
+                        ParamFlags.Readwrite | staticFlags
+                    ),
+                Throws.ArgumentException.With.Property("ParamName").EqualTo("flags")
+            );
+            Assert.That(
+                () =>
+                    new ParamSpecInt(
+                        "name",
+                        "nick",
+                        "blurb",
+                        0,
+                        1,
+                        0,
+                        ParamFlags.Readwrite | staticFlags
+                    ),
+                Throws.ArgumentException.With.Property("ParamName").EqualTo("flags")
+            );
+        }
     }
 }

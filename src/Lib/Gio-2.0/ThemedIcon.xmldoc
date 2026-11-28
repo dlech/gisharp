@@ -50,7 +50,7 @@ an array of strings containing icon names.
 </param>
 </member>
 
-<member name='ThemedIcon.AppendName(GISharp.Runtime.UnownedUtf8)'>
+<member name='ThemedIcon.AppendName(string)'>
 <summary>
 Append a name to the list of icons from within this instance.
 </summary>
@@ -65,7 +65,7 @@ name of icon to append to list of icons from within this instance.
 </param>
 </member>
 
-<member name='ThemedIcon.PrependName(GISharp.Runtime.UnownedUtf8)'>
+<member name='ThemedIcon.PrependName(string)'>
 <summary>
 Prepend a name to the list of icons from within this instance.
 </summary>

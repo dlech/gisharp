@@ -68,20 +68,30 @@ namespace GISharp.Lib.GIRepository
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        static partial void CheckDumpArgs(GISharp.Runtime.UnownedUtf8 arg);
+        static partial void CheckDumpArgs(string arg);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.Dump(GISharp.Runtime.UnownedUtf8)']/*" />
-        public static void Dump(GISharp.Runtime.UnownedUtf8 arg)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.Dump(string)']/*" />
+        public static void Dump(string arg)
         {
+            System.ArgumentNullException.ThrowIfNull(arg, nameof(arg));
             CheckDumpArgs(arg);
-            var arg_ = (byte*)arg.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            g_irepository_dump(arg_, &error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn argMarshaller_ = new();
+            argMarshaller_.FromManaged(arg, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var arg_ = (byte*)argMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                g_irepository_dump(arg_, &error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
+            }
+            finally
+            {
+                argMarshaller_.Free();
             }
         }
 
@@ -150,15 +160,25 @@ namespace GISharp.Lib.GIRepository
 /* <type name="utf8" type="const char*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
 byte* directory);
-        static partial void CheckPrependLibraryPathArgs(GISharp.Runtime.UnownedUtf8 directory);
+        static partial void CheckPrependLibraryPathArgs(string directory);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.PrependLibraryPath(GISharp.Runtime.UnownedUtf8)']/*" />
-        public static void PrependLibraryPath(GISharp.Runtime.UnownedUtf8 directory)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.PrependLibraryPath(string)']/*" />
+        public static void PrependLibraryPath(string directory)
         {
+            System.ArgumentNullException.ThrowIfNull(directory, nameof(directory));
             CheckPrependLibraryPathArgs(directory);
-            var directory_ = (byte*)directory.UnsafeHandle;
-            g_irepository_prepend_library_path(directory_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn directoryMarshaller_ = new();
+            directoryMarshaller_.FromManaged(directory, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var directory_ = (byte*)directoryMarshaller_.ToUnmanaged();
+            try
+            {
+                g_irepository_prepend_library_path(directory_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
+            finally
+            {
+                directoryMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -222,19 +242,29 @@ byte* directory);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* @namespace);
-        partial void CheckEnumerateVersionsArgs(GISharp.Runtime.UnownedUtf8 @namespace);
+        partial void CheckEnumerateVersionsArgs(string @namespace);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.EnumerateVersions(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Lib.GLib.List<GISharp.Runtime.Utf8> EnumerateVersions(GISharp.Runtime.UnownedUtf8 @namespace)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.EnumerateVersions(string)']/*" />
+        public GISharp.Lib.GLib.List<GISharp.Runtime.Utf8> EnumerateVersions(string @namespace)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckEnumerateVersionsArgs(@namespace);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var ret_ = g_irepository_enumerate_versions(repository_,@namespace_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>.GetInstance<GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_enumerate_versions(repository_,@namespace_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>.GetInstance<GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -356,20 +386,34 @@ byte* directory);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckFindByNameArgs(GISharp.Runtime.UnownedUtf8 @namespace, GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckFindByNameArgs(string @namespace, string name);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.FindByName(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Lib.GIRepository.BaseInfo FindByName(GISharp.Runtime.UnownedUtf8 @namespace, GISharp.Runtime.UnownedUtf8 name)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.FindByName(string,string)']/*" />
+        public GISharp.Lib.GIRepository.BaseInfo FindByName(string @namespace, string name)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckFindByNameArgs(@namespace, name);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_irepository_find_by_name(repository_,@namespace_,name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GIRepository.BaseInfo.GetInstance<GISharp.Lib.GIRepository.BaseInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_find_by_name(repository_,@namespace_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GIRepository.BaseInfo.GetInstance<GISharp.Lib.GIRepository.BaseInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -403,19 +447,29 @@ byte* directory);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* @namespace);
-        partial void CheckGetCPrefixArgs(GISharp.Runtime.UnownedUtf8 @namespace);
+        partial void CheckGetCPrefixArgs(string @namespace);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetCPrefix(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Runtime.UnownedUtf8 GetCPrefix(GISharp.Runtime.UnownedUtf8 @namespace)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetCPrefix(string)']/*" />
+        public string GetCPrefix(string @namespace)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckGetCPrefixArgs(@namespace);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var ret_ = g_irepository_get_c_prefix(repository_,@namespace_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_get_c_prefix(repository_,@namespace_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -458,19 +512,29 @@ byte* directory);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* @namespace);
-        partial void CheckGetDependenciesArgs(GISharp.Runtime.UnownedUtf8 @namespace);
+        partial void CheckGetDependenciesArgs(string @namespace);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetDependencies(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetDependencies(GISharp.Runtime.UnownedUtf8 @namespace)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetDependencies(string)']/*" />
+        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetDependencies(string @namespace)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckGetDependenciesArgs(@namespace);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var ret_ = g_irepository_get_dependencies(repository_,@namespace_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_get_dependencies(repository_,@namespace_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -511,20 +575,30 @@ byte* directory);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* @namespace);
-        partial void CheckGetImmediateDependenciesArgs(GISharp.Runtime.UnownedUtf8 @namespace);
+        partial void CheckGetImmediateDependenciesArgs(string @namespace);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetImmediateDependencies(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetImmediateDependencies(string)']/*" />
         [GISharp.Runtime.SinceAttribute("1.44")]
-        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetImmediateDependencies(GISharp.Runtime.UnownedUtf8 @namespace)
+        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetImmediateDependencies(string @namespace)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckGetImmediateDependenciesArgs(@namespace);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var ret_ = g_irepository_get_immediate_dependencies(repository_,@namespace_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_get_immediate_dependencies(repository_,@namespace_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -560,19 +634,29 @@ byte* directory);
         /* <type name="gint" type="gint" /> */
         /* transfer-ownership:none direction:in */
         int index);
-        partial void CheckGetInfoArgs(GISharp.Runtime.UnownedUtf8 @namespace, int index);
+        partial void CheckGetInfoArgs(string @namespace, int index);
 
-        private GISharp.Lib.GIRepository.BaseInfo GetInfo(GISharp.Runtime.UnownedUtf8 @namespace, int index)
+        private GISharp.Lib.GIRepository.BaseInfo GetInfo(string @namespace, int index)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckGetInfoArgs(@namespace, index);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
             var index_ = (int)index;
-            var ret_ = g_irepository_get_info(repository_,@namespace_,index_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GIRepository.BaseInfo.GetInstance<GISharp.Lib.GIRepository.BaseInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_get_info(repository_,@namespace_,index_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GIRepository.BaseInfo.GetInstance<GISharp.Lib.GIRepository.BaseInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -632,18 +716,28 @@ byte* directory);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* @namespace);
-        partial void CheckGetNInfosArgs(GISharp.Runtime.UnownedUtf8 @namespace);
+        partial void CheckGetNInfosArgs(string @namespace);
 
-        private int GetNInfos(GISharp.Runtime.UnownedUtf8 @namespace)
+        private int GetNInfos(string @namespace)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckGetNInfosArgs(@namespace);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var ret_ = g_irepository_get_n_infos(repository_,@namespace_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_get_n_infos(repository_,@namespace_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (int)ret_;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -743,19 +837,29 @@ byte* directory);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* @namespace);
-        partial void CheckGetSharedLibraryArgs(GISharp.Runtime.UnownedUtf8 @namespace);
+        partial void CheckGetSharedLibraryArgs(string @namespace);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetSharedLibrary(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Runtime.NullableUnownedUtf8 GetSharedLibrary(GISharp.Runtime.UnownedUtf8 @namespace)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetSharedLibrary(string)']/*" />
+        public string? GetSharedLibrary(string @namespace)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckGetSharedLibraryArgs(@namespace);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var ret_ = g_irepository_get_shared_library(repository_,@namespace_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_get_shared_library(repository_,@namespace_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -784,19 +888,29 @@ byte* directory);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* @namespace);
-        partial void CheckGetTypelibPathArgs(GISharp.Runtime.UnownedUtf8 @namespace);
+        partial void CheckGetTypelibPathArgs(string @namespace);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetTypelibPath(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Runtime.UnownedUtf8 GetTypelibPath(GISharp.Runtime.UnownedUtf8 @namespace)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetTypelibPath(string)']/*" />
+        public string GetTypelibPath(string @namespace)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckGetTypelibPathArgs(@namespace);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var ret_ = g_irepository_get_typelib_path(repository_,@namespace_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_get_typelib_path(repository_,@namespace_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -829,19 +943,29 @@ byte* directory);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* @namespace);
-        partial void CheckGetVersionArgs(GISharp.Runtime.UnownedUtf8 @namespace);
+        partial void CheckGetVersionArgs(string @namespace);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetVersion(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Runtime.UnownedUtf8 GetVersion(GISharp.Runtime.UnownedUtf8 @namespace)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.GetVersion(string)']/*" />
+        public string GetVersion(string @namespace)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckGetVersionArgs(@namespace);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var ret_ = g_irepository_get_version(repository_,@namespace_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_get_version(repository_,@namespace_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -878,20 +1002,33 @@ byte* directory);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* version);
-        partial void CheckIsRegisteredArgs(GISharp.Runtime.UnownedUtf8 @namespace, GISharp.Runtime.NullableUnownedUtf8 version);
+        partial void CheckIsRegisteredArgs(string @namespace, string? version);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.IsRegistered(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)']/*" />
-        public bool IsRegistered(GISharp.Runtime.UnownedUtf8 @namespace, GISharp.Runtime.NullableUnownedUtf8 version)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.IsRegistered(string,string?)']/*" />
+        public bool IsRegistered(string @namespace, string? version)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckIsRegisteredArgs(@namespace, version);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var version_ = (byte*)version.UnsafeHandle;
-            var ret_ = g_irepository_is_registered(repository_,@namespace_,version_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn versionMarshaller_ = new();
+            versionMarshaller_.FromManaged(version, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var version_ = (byte*)versionMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_irepository_is_registered(repository_,@namespace_,version_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+                versionMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -929,7 +1066,7 @@ byte* directory);
         partial void CheckLoadTypelibArgs(GISharp.Lib.GIRepository.Typelib typelib, GISharp.Lib.GIRepository.RepositoryLoadFlags flags);
 
         /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.LoadTypelib(GISharp.Lib.GIRepository.Typelib,GISharp.Lib.GIRepository.RepositoryLoadFlags)']/*" />
-        public GISharp.Runtime.UnownedUtf8 LoadTypelib(GISharp.Lib.GIRepository.Typelib typelib, GISharp.Lib.GIRepository.RepositoryLoadFlags flags)
+        public string LoadTypelib(GISharp.Lib.GIRepository.Typelib typelib, GISharp.Lib.GIRepository.RepositoryLoadFlags flags)
         {
             CheckLoadTypelibArgs(typelib, flags);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
@@ -944,7 +1081,7 @@ byte* directory);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
 
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(typelib);
             return ret;
@@ -995,26 +1132,39 @@ byte* directory);
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckRequireArgs(GISharp.Runtime.UnownedUtf8 @namespace, GISharp.Runtime.NullableUnownedUtf8 version, GISharp.Lib.GIRepository.RepositoryLoadFlags flags = default);
+        partial void CheckRequireArgs(string @namespace, string? version, GISharp.Lib.GIRepository.RepositoryLoadFlags flags = default);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.Require(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)']/*" />
-        public void Require(GISharp.Runtime.UnownedUtf8 @namespace, GISharp.Runtime.NullableUnownedUtf8 version, GISharp.Lib.GIRepository.RepositoryLoadFlags flags = default)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.Require(string,string?,GISharp.Lib.GIRepository.RepositoryLoadFlags)']/*" />
+        public void Require(string @namespace, string? version, GISharp.Lib.GIRepository.RepositoryLoadFlags flags = default)
         {
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckRequireArgs(@namespace, version, flags);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var version_ = (byte*)version.UnsafeHandle;
             var flags_ = (GISharp.Lib.GIRepository.RepositoryLoadFlags)flags;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            g_irepository_require(repository_, @namespace_, version_, flags_, &error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn versionMarshaller_ = new();
+            versionMarshaller_.FromManaged(version, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var version_ = (byte*)versionMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                g_irepository_require(repository_, @namespace_, version_, flags_, &error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            System.GC.KeepAlive(this);
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                @namespaceMarshaller_.Free();
+                versionMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1068,27 +1218,44 @@ byte* directory);
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckRequirePrivateArgs(GISharp.Runtime.UnownedUtf8 typelibDir, GISharp.Runtime.UnownedUtf8 @namespace, GISharp.Runtime.NullableUnownedUtf8 version, GISharp.Lib.GIRepository.RepositoryLoadFlags flags = default);
+        partial void CheckRequirePrivateArgs(string typelibDir, string @namespace, string? version, GISharp.Lib.GIRepository.RepositoryLoadFlags flags = default);
 
-        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.RequirePrivate(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)']/*" />
-        public void RequirePrivate(GISharp.Runtime.UnownedUtf8 typelibDir, GISharp.Runtime.UnownedUtf8 @namespace, GISharp.Runtime.NullableUnownedUtf8 version, GISharp.Lib.GIRepository.RepositoryLoadFlags flags = default)
+        /// <include file="Repository.xmldoc" path="declaration/member[@name='Repository.RequirePrivate(string,string,string?,GISharp.Lib.GIRepository.RepositoryLoadFlags)']/*" />
+        public void RequirePrivate(string typelibDir, string @namespace, string? version, GISharp.Lib.GIRepository.RepositoryLoadFlags flags = default)
         {
+            System.ArgumentNullException.ThrowIfNull(typelibDir, nameof(typelibDir));
+            System.ArgumentNullException.ThrowIfNull(@namespace, nameof(@namespace));
             CheckRequirePrivateArgs(typelibDir, @namespace, version, flags);
             var repository_ = (GISharp.Lib.GIRepository.Repository.UnmanagedStruct*)UnsafeHandle;
-            var typelibDir_ = (byte*)typelibDir.UnsafeHandle;
-            var @namespace_ = (byte*)@namespace.UnsafeHandle;
-            var version_ = (byte*)version.UnsafeHandle;
             var flags_ = (GISharp.Lib.GIRepository.RepositoryLoadFlags)flags;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            g_irepository_require_private(repository_, typelibDir_, @namespace_, version_, flags_, &error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn typelibDirMarshaller_ = new();
+            typelibDirMarshaller_.FromManaged(typelibDir, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var typelibDir_ = (byte*)typelibDirMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @namespaceMarshaller_ = new();
+            @namespaceMarshaller_.FromManaged(@namespace, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @namespace_ = (byte*)@namespaceMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn versionMarshaller_ = new();
+            versionMarshaller_.FromManaged(version, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var version_ = (byte*)versionMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                g_irepository_require_private(repository_, typelibDir_, @namespace_, version_, flags_, &error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            System.GC.KeepAlive(this);
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                typelibDirMarshaller_.Free();
+                @namespaceMarshaller_.Free();
+                versionMarshaller_.Free();
+            }
         }
     }
 }

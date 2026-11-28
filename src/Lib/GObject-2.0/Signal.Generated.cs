@@ -250,22 +250,32 @@ namespace GISharp.Lib.GObject
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean after);
-        static partial void CheckConnectArgs(GISharp.Lib.GObject.Object instance, GISharp.Runtime.UnownedUtf8 detailedSignal, GISharp.Lib.GObject.Closure closure, bool after = false);
+        static partial void CheckConnectArgs(GISharp.Lib.GObject.Object instance, string detailedSignal, GISharp.Lib.GObject.Closure closure, bool after = false);
 
-        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.Connect(GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Closure,bool)']/*" />
-        public static System.Runtime.InteropServices.CULong Connect(GISharp.Lib.GObject.Object instance, GISharp.Runtime.UnownedUtf8 detailedSignal, GISharp.Lib.GObject.Closure closure, bool after = false)
+        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.Connect(GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.Closure,bool)']/*" />
+        public static System.Runtime.InteropServices.CULong Connect(GISharp.Lib.GObject.Object instance, string detailedSignal, GISharp.Lib.GObject.Closure closure, bool after = false)
         {
+            System.ArgumentNullException.ThrowIfNull(detailedSignal, nameof(detailedSignal));
             CheckConnectArgs(instance, detailedSignal, closure, after);
             var instance_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)instance.UnsafeHandle;
-            var detailedSignal_ = (byte*)detailedSignal.UnsafeHandle;
             var closure_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)closure.UnsafeHandle;
             var after_ = GISharp.Runtime.BooleanExtensions.ToBoolean(after);
-            var ret_ = g_signal_connect_closure(instance_,detailedSignal_,closure_,after_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (System.Runtime.InteropServices.CULong)ret_;
-            System.GC.KeepAlive(instance);
-            System.GC.KeepAlive(closure);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn detailedSignalMarshaller_ = new();
+            detailedSignalMarshaller_.FromManaged(detailedSignal, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var detailedSignal_ = (byte*)detailedSignalMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_signal_connect_closure(instance_,detailedSignal_,closure_,after_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (System.Runtime.InteropServices.CULong)ret_;
+                System.GC.KeepAlive(instance);
+                System.GC.KeepAlive(closure);
+                return ret;
+            }
+            finally
+            {
+                detailedSignalMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1053,18 +1063,28 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        static partial void CheckIsValidNameArgs(GISharp.Runtime.UnownedUtf8 name);
+        static partial void CheckIsValidNameArgs(string name);
 
-        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.IsValidName(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.IsValidName(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.66")]
-        public static bool IsValidName(GISharp.Runtime.UnownedUtf8 name)
+        public static bool IsValidName(string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckIsValidNameArgs(name);
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_signal_is_valid_name(name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_signal_is_valid_name(name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1144,18 +1164,28 @@ namespace GISharp.Lib.GObject
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.GType itype);
-        static partial void CheckLookupArgs(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.GType itype);
+        static partial void CheckLookupArgs(string name, GISharp.Runtime.GType itype);
 
-        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.Lookup(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.GType)']/*" />
-        public static uint Lookup(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.GType itype)
+        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.Lookup(string,GISharp.Runtime.GType)']/*" />
+        public static uint Lookup(string name, GISharp.Runtime.GType itype)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckLookupArgs(name, itype);
-            var name_ = (byte*)name.UnsafeHandle;
             var itype_ = (GISharp.Runtime.GType)itype;
-            var ret_ = g_signal_lookup(name_,itype_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (uint)ret_;
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_signal_lookup(name_,itype_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (uint)ret_;
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1182,13 +1212,13 @@ namespace GISharp.Lib.GObject
         static partial void CheckNameArgs(uint signalId);
 
         /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.Name(uint)']/*" />
-        public static GISharp.Runtime.NullableUnownedUtf8 Name(uint signalId)
+        public static string? Name(uint signalId)
         {
             CheckNameArgs(signalId);
             var signalId_ = (uint)signalId;
             var ret_ = g_signal_name(signalId_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             return ret;
         }
 
@@ -1372,23 +1402,33 @@ namespace GISharp.Lib.GObject
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean forceDetailQuark);
-        static partial void CheckTryParseNameArgs(GISharp.Runtime.UnownedUtf8 detailedSignal, GISharp.Runtime.GType itype, bool forceDetailQuark = false);
+        static partial void CheckTryParseNameArgs(string detailedSignal, GISharp.Runtime.GType itype, bool forceDetailQuark = false);
 
-        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.TryParseName(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.GType,uint,GISharp.Lib.GLib.Quark,bool)']/*" />
-        public static bool TryParseName(GISharp.Runtime.UnownedUtf8 detailedSignal, GISharp.Runtime.GType itype, out uint signalIdP, out GISharp.Lib.GLib.Quark detailP, bool forceDetailQuark = false)
+        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.TryParseName(string,GISharp.Runtime.GType,uint,GISharp.Lib.GLib.Quark,bool)']/*" />
+        public static bool TryParseName(string detailedSignal, GISharp.Runtime.GType itype, out uint signalIdP, out GISharp.Lib.GLib.Quark detailP, bool forceDetailQuark = false)
         {
+            System.ArgumentNullException.ThrowIfNull(detailedSignal, nameof(detailedSignal));
             CheckTryParseNameArgs(detailedSignal, itype, forceDetailQuark);
-            var detailedSignal_ = (byte*)detailedSignal.UnsafeHandle;
             var itype_ = (GISharp.Runtime.GType)itype;
             var forceDetailQuark_ = GISharp.Runtime.BooleanExtensions.ToBoolean(forceDetailQuark);
-            uint signalIdP_;
-            GISharp.Lib.GLib.Quark detailP_;
-            var ret_ = g_signal_parse_name(detailedSignal_,itype_,&signalIdP_,&detailP_,forceDetailQuark_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            signalIdP = (uint)signalIdP_;
-            detailP = (GISharp.Lib.GLib.Quark)detailP_;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn detailedSignalMarshaller_ = new();
+            detailedSignalMarshaller_.FromManaged(detailedSignal, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var detailedSignal_ = (byte*)detailedSignalMarshaller_.ToUnmanaged();
+            try
+            {
+                uint signalIdP_;
+                GISharp.Lib.GLib.Quark detailP_;
+                var ret_ = g_signal_parse_name(detailedSignal_,itype_,&signalIdP_,&detailP_,forceDetailQuark_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                signalIdP = (uint)signalIdP_;
+                detailP = (GISharp.Lib.GLib.Quark)detailP_;
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
+            finally
+            {
+                detailedSignalMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1536,17 +1576,27 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* detailedSignal);
-        static partial void CheckStopEmissionArgs(GISharp.Lib.GObject.Object instance, GISharp.Runtime.UnownedUtf8 detailedSignal);
+        static partial void CheckStopEmissionArgs(GISharp.Lib.GObject.Object instance, string detailedSignal);
 
-        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.StopEmission(GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8)']/*" />
-        public static void StopEmission(GISharp.Lib.GObject.Object instance, GISharp.Runtime.UnownedUtf8 detailedSignal)
+        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.StopEmission(GISharp.Lib.GObject.Object,string)']/*" />
+        public static void StopEmission(GISharp.Lib.GObject.Object instance, string detailedSignal)
         {
+            System.ArgumentNullException.ThrowIfNull(detailedSignal, nameof(detailedSignal));
             CheckStopEmissionArgs(instance, detailedSignal);
             var instance_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)instance.UnsafeHandle;
-            var detailedSignal_ = (byte*)detailedSignal.UnsafeHandle;
-            g_signal_stop_emission_by_name(instance_, detailedSignal_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(instance);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn detailedSignalMarshaller_ = new();
+            detailedSignalMarshaller_.FromManaged(detailedSignal, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var detailedSignal_ = (byte*)detailedSignalMarshaller_.ToUnmanaged();
+            try
+            {
+                g_signal_stop_emission_by_name(instance_, detailedSignal_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(instance);
+            }
+            finally
+            {
+                detailedSignalMarshaller_.Free();
+            }
         }
 
         /// <summary>

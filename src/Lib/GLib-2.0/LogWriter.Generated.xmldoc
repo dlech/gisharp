@@ -29,7 +29,7 @@ If `TRUE`, use `stderr` for log messages that would
 </param>
 </member>
 
-<member name='LogWriter.DefaultWouldDrop(GISharp.Lib.GLib.LogLevelFlags,GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='LogWriter.DefaultWouldDrop(GISharp.Lib.GLib.LogLevelFlags,string?)'>
 <summary>
 Check whether [func<c>gLib</c>.log_writer_default] and [func<c>gLib</c>.log_default_handler] would
 ignore a message with the given domain and level.

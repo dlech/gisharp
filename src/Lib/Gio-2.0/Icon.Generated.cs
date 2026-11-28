@@ -75,25 +75,35 @@ namespace GISharp.Lib.Gio
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        static partial void CheckNewForStringArgs(GISharp.Runtime.UnownedUtf8 str);
+        static partial void CheckNewForStringArgs(string str);
 
-        /// <include file="Icon.xmldoc" path="declaration/member[@name='IIcon.NewForString(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Icon.xmldoc" path="declaration/member[@name='IIcon.NewForString(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.20")]
-        public static GISharp.Lib.Gio.IIcon NewForString(GISharp.Runtime.UnownedUtf8 str)
+        public static GISharp.Lib.Gio.IIcon NewForString(string str)
         {
+            System.ArgumentNullException.ThrowIfNull(str, nameof(str));
             CheckNewForStringArgs(str);
-            var str_ = (byte*)str.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_icon_new_for_string(str_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn strMarshaller_ = new();
+            strMarshaller_.FromManaged(str, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var str_ = (byte*)strMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_icon_new_for_string(str_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            return ret;
+                var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                return ret;
+            }
+            finally
+            {
+                strMarshaller_.Free();
+            }
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -297,13 +307,13 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Icon.xmldoc" path="declaration/member[@name='Icon.ToString(GISharp.Lib.Gio.IIcon)']/*" />
         [GISharp.Runtime.SinceAttribute("2.20")]
-        public static GISharp.Runtime.Utf8? ToString(this GISharp.Lib.Gio.IIcon icon)
+        public static string? ToString(this GISharp.Lib.Gio.IIcon icon)
         {
             CheckToStringArgs(icon);
             var icon_ = (GISharp.Lib.Gio.Icon.UnmanagedStruct*)icon.UnsafeHandle;
             var ret_ = g_icon_to_string(icon_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
             System.GC.KeepAlive(icon);
             return ret;
         }

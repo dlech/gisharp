@@ -69,21 +69,31 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* message);
-        static partial void CheckNewLiteralArgs(GISharp.Lib.GLib.Quark domain, int code, GISharp.Runtime.UnownedUtf8 message);
+        static partial void CheckNewLiteralArgs(GISharp.Lib.GLib.Quark domain, int code, string message);
 
-        static GISharp.Lib.GLib.Error.UnmanagedStruct* NewLiteral(GISharp.Lib.GLib.Quark domain, int code, GISharp.Runtime.UnownedUtf8 message)
+        static GISharp.Lib.GLib.Error.UnmanagedStruct* NewLiteral(GISharp.Lib.GLib.Quark domain, int code, string message)
         {
+            System.ArgumentNullException.ThrowIfNull(message, nameof(message));
             CheckNewLiteralArgs(domain, code, message);
             var domain_ = (GISharp.Lib.GLib.Quark)domain;
             var code_ = (int)code;
-            var message_ = (byte*)message.UnsafeHandle;
-            var ret_ = g_error_new_literal(domain_,code_,message_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn messageMarshaller_ = new();
+            messageMarshaller_.FromManaged(message, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var message_ = (byte*)messageMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_error_new_literal(domain_,code_,message_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                return ret_;
+            }
+            finally
+            {
+                messageMarshaller_.Free();
+            }
         }
 
-        /// <include file="Error.xmldoc" path="declaration/member[@name='Error.Error(GISharp.Lib.GLib.Quark,int,GISharp.Runtime.UnownedUtf8)']/*" />
-        public Error(GISharp.Lib.GLib.Quark domain, int code, GISharp.Runtime.UnownedUtf8 message) : this((System.IntPtr)NewLiteral(domain, code, message), GISharp.Runtime.Transfer.Full)
+        /// <include file="Error.xmldoc" path="declaration/member[@name='Error.Error(GISharp.Lib.GLib.Quark,int,string)']/*" />
+        public Error(GISharp.Lib.GLib.Quark domain, int code, string message) : this((System.IntPtr)NewLiteral(domain, code, message), GISharp.Runtime.Transfer.Full)
         {
         }
 

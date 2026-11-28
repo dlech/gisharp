@@ -27,7 +27,7 @@ true if <paramref name="strv1"/> and <paramref name="strv2"/> are equal
 </returns>
 </member>
 
-<member name='Strv.Contains(GISharp.Runtime.UnownedUtf8)'>
+<member name='Strv.Contains(string)'>
 <summary>
 Checks if an array of strings contains the string <paramref name="str"/> according to
 [func<c>gLib</c>.str_equal]. this instance must not be `NULL`.

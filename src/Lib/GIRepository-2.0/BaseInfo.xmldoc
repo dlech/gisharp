@@ -84,7 +84,7 @@ a <see cref="BaseInfo"/>
 </returns>
 </member>
 
-<member name='BaseInfo.GetAttribute(GISharp.Runtime.UnownedUtf8)'>
+<member name='BaseInfo.GetAttribute(string)'>
 <summary>
 Retrieve an arbitrary attribute associated with this node.
 </summary>
@@ -104,8 +104,8 @@ accessible through the <see cref="Repository"/> API.
 <remarks>
 <para>
 <see cref="BaseInfo"/> structuress are normally accessed by calling either
-<see cref="Repository.FindByName(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)"/>, <see cref="Repository.FindByGtype(GISharp.Runtime.GType)"/> or
-<see cref="Repository.GetInfo(GISharp.Runtime.UnownedUtf8,int)"/>.
+<see cref="Repository.FindByName(string,string)"/>, <see cref="Repository.FindByGtype(GISharp.Runtime.GType)"/> or
+<see cref="Repository.GetInfo(string,int)"/>.
 </para>
 <para>
 |[&lt;!-- language="C" --&gt;

@@ -34,17 +34,17 @@ namespace GISharp.Lib.Gio
     /// </summary>
     public unsafe partial interface ILoadableIconImplementation : GISharp.Lib.Gio.ILoadableIcon
     {
-        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoad(int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoad(int,string,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoad))]
-        GISharp.Lib.Gio.InputStream DoLoad(int size, out GISharp.Runtime.Utf8 type, GISharp.Lib.Gio.Cancellable? cancellable = null);
+        GISharp.Lib.Gio.InputStream DoLoad(int size, out string type, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoadAsync))]
         void DoLoadAsync(int size, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,GISharp.Runtime.Utf8)']/*" />
+        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,string)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoadFinish))]
-        GISharp.Lib.Gio.InputStream DoLoadFinish(GISharp.Lib.Gio.IAsyncResult res, out GISharp.Runtime.Utf8 type);
+        GISharp.Lib.Gio.InputStream DoLoadFinish(GISharp.Lib.Gio.IAsyncResult res, out string type);
     }
 
     /// <summary>
@@ -104,8 +104,8 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
         static partial void CheckLoadArgs(this GISharp.Lib.Gio.ILoadableIcon icon, int size, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)']/*" />
-        public static GISharp.Lib.Gio.InputStream Load(this GISharp.Lib.Gio.ILoadableIcon icon, int size, out GISharp.Runtime.Utf8 type, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,string,GISharp.Lib.Gio.Cancellable?)']/*" />
+        public static GISharp.Lib.Gio.InputStream Load(this GISharp.Lib.Gio.ILoadableIcon icon, int size, out string type, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             CheckLoadArgs(icon, size, cancellable);
             var icon_ = (GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct*)icon.UnsafeHandle;
@@ -121,7 +121,7 @@ namespace GISharp.Lib.Gio
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
 
-            type = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)type_, GISharp.Runtime.Transfer.Full)!;
+            type = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)type_)!;
             var ret = GISharp.Lib.Gio.InputStream.GetInstance<GISharp.Lib.Gio.InputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(icon);
             System.GC.KeepAlive(cancellable);
@@ -171,13 +171,13 @@ namespace GISharp.Lib.Gio
         static partial void CheckLoadAsyncArgs(this GISharp.Lib.Gio.ILoadableIcon icon, int size, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='LoadableIcon.LoadAsync(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Lib.Gio.Cancellable?)']/*" />
-        public static System.Threading.Tasks.Task<System.ValueTuple<GISharp.Lib.Gio.InputStream, GISharp.Runtime.Utf8>> LoadAsync(this GISharp.Lib.Gio.ILoadableIcon icon, int size, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        public static System.Threading.Tasks.Task<System.ValueTuple<GISharp.Lib.Gio.InputStream, string>> LoadAsync(this GISharp.Lib.Gio.ILoadableIcon icon, int size, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             CheckLoadAsyncArgs(icon, size, cancellable);
             var icon_ = (GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct*)icon.UnsafeHandle;
             var size_ = (int)size;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
-            var completionSource = new System.Threading.Tasks.TaskCompletionSource<System.ValueTuple<GISharp.Lib.Gio.InputStream, GISharp.Runtime.Utf8>>();
+            var completionSource = new System.Threading.Tasks.TaskCompletionSource<System.ValueTuple<GISharp.Lib.Gio.InputStream, string>>();
             var callback_ = (delegate* unmanaged[Cdecl] <GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&LoadFinish;
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_loadable_icon_load_async(icon_, size_, cancellable_, callback_, userData_);
@@ -230,7 +230,7 @@ namespace GISharp.Lib.Gio
             {
                 var icon_ = (GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct*)sourceObject_;
                 var userData = (System.Runtime.InteropServices.GCHandle)userData_;
-                var completionSource = (System.Threading.Tasks.TaskCompletionSource<System.ValueTuple<GISharp.Lib.Gio.InputStream, GISharp.Runtime.Utf8>>)userData.Target!;
+                var completionSource = (System.Threading.Tasks.TaskCompletionSource<System.ValueTuple<GISharp.Lib.Gio.InputStream, string>>)userData.Target!;
                 userData.Free();
                 byte* type_;
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
@@ -241,7 +241,7 @@ namespace GISharp.Lib.Gio
                     completionSource.SetException(new GISharp.Lib.GLib.Error.Exception(error));
                     return;
                 }
-                var type = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)type_, GISharp.Runtime.Transfer.Full)!;
+                var type = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)type_)!;
                 var ret = GISharp.Lib.Gio.InputStream.GetInstance<GISharp.Lib.Gio.InputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
                 completionSource.SetResult((ret, type));
             }

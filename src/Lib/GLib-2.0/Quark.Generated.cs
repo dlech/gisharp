@@ -60,17 +60,26 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* @string);
-        static partial void CheckFromStringArgs(GISharp.Runtime.NullableUnownedUtf8 @string);
+        static partial void CheckFromStringArgs(string? @string);
 
-        /// <include file="Quark.xmldoc" path="declaration/member[@name='Quark.FromString(GISharp.Runtime.NullableUnownedUtf8)']/*" />
-        public static GISharp.Lib.GLib.Quark FromString(GISharp.Runtime.NullableUnownedUtf8 @string)
+        /// <include file="Quark.xmldoc" path="declaration/member[@name='Quark.FromString(string?)']/*" />
+        public static GISharp.Lib.GLib.Quark FromString(string? @string)
         {
             CheckFromStringArgs(@string);
-            var @string_ = (byte*)@string.UnsafeHandle;
-            var ret_ = g_quark_from_string(@string_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (GISharp.Lib.GLib.Quark)ret_;
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @stringMarshaller_ = new();
+            @stringMarshaller_.FromManaged(@string, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @string_ = (byte*)@stringMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_quark_from_string(@string_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (GISharp.Lib.GLib.Quark)ret_;
+                return ret;
+            }
+            finally
+            {
+                @stringMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -101,17 +110,26 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* @string);
-        static partial void CheckTryStringArgs(GISharp.Runtime.NullableUnownedUtf8 @string);
+        static partial void CheckTryStringArgs(string? @string);
 
-        /// <include file="Quark.xmldoc" path="declaration/member[@name='Quark.TryString(GISharp.Runtime.NullableUnownedUtf8)']/*" />
-        public static GISharp.Lib.GLib.Quark TryString(GISharp.Runtime.NullableUnownedUtf8 @string)
+        /// <include file="Quark.xmldoc" path="declaration/member[@name='Quark.TryString(string?)']/*" />
+        public static GISharp.Lib.GLib.Quark TryString(string? @string)
         {
             CheckTryStringArgs(@string);
-            var @string_ = (byte*)@string.UnsafeHandle;
-            var ret_ = g_quark_try_string(@string_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (GISharp.Lib.GLib.Quark)ret_;
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @stringMarshaller_ = new();
+            @stringMarshaller_.FromManaged(@string, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @string_ = (byte*)@stringMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_quark_try_string(@string_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (GISharp.Lib.GLib.Quark)ret_;
+                return ret;
+            }
+            finally
+            {
+                @stringMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -139,7 +157,7 @@ namespace GISharp.Lib.GLib
             var quark_ = this;
             var ret_ = g_quark_to_string(quark_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             return ret;
         }
     }

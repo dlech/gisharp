@@ -38,7 +38,7 @@ Return the list of currently loaded namespaces.
 </summary>
 </member>
 
-<member name='Repository.Dump(GISharp.Runtime.UnownedUtf8)'>
+<member name='Repository.Dump(string)'>
 <summary>
 </summary>
 <remarks>
@@ -58,7 +58,7 @@ On error
 </exception>
 </member>
 
-<member name='Repository.PrependLibraryPath(GISharp.Runtime.UnownedUtf8)'>
+<member name='Repository.PrependLibraryPath(string)'>
 </member>
 
 <member name='Repository.PrependSearchPath(GISharp.Runtime.Filename)'>
@@ -76,7 +76,7 @@ directory name to prepend to the typelib
 </param>
 </member>
 
-<member name='Repository.EnumerateVersions(GISharp.Runtime.UnownedUtf8)'>
+<member name='Repository.EnumerateVersions(string)'>
 <summary>
 Obtain an unordered list of versions (either currently loaded or
 available) for <paramref name="namespace"/> in this this instance.
@@ -93,7 +93,7 @@ the array of versions.
 <summary>
 Searches for the enum type corresponding to the given #GError
 domain. Before calling this function for a particular namespace,
-you must call <see cref="Repository.Require(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> once to load the namespace, or
+you must call <see cref="Repository.Require(string,string,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> once to load the namespace, or
 otherwise ensure the namespace has already been loaded.
 </summary>
 <param name="domain">
@@ -122,11 +122,11 @@ GType to search for
 </returns>
 </member>
 
-<member name='Repository.FindByName(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='Repository.FindByName(string,string)'>
 <summary>
 Searches for a particular entry in a namespace.  Before calling
 this function for a particular namespace, you must call
-<see cref="Repository.Require(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> once to load the namespace, or otherwise
+<see cref="Repository.Require(string,string,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> once to load the namespace, or otherwise
 ensure the namespace has already been loaded.
 </summary>
 <param name="namespace">
@@ -140,7 +140,7 @@ Entry name to find
 </returns>
 </member>
 
-<member name='Repository.GetCPrefix(GISharp.Runtime.UnownedUtf8)'>
+<member name='Repository.GetCPrefix(string)'>
 <summary>
 This function returns the "C prefix", or the C level namespace
 associated with the given introspection namespace.  Each C symbol
@@ -149,7 +149,7 @@ starts with this prefix, as well each #GType in the library.
 <remarks>
 <para>
 Note: The namespace must have already been loaded using a function
-such as <see cref="Repository.Require(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> before calling this function.
+such as <see cref="Repository.Require(string,string,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> before calling this function.
 </para>
 </remarks>
 <param name="namespace">
@@ -160,7 +160,7 @@ C namespace prefix, or <c>null</c> if none associated
 </returns>
 </member>
 
-<member name='Repository.GetDependencies(GISharp.Runtime.UnownedUtf8)'>
+<member name='Repository.GetDependencies(string)'>
 <summary>
 Retrieves all (transitive) versioned dependencies for
 <paramref name="namespace"/>.
@@ -171,11 +171,11 @@ The strings are of the form `namespace-version`.
 </para>
 <para>
 Note: <paramref name="namespace"/> must have already been loaded using a function
-such as <see cref="Repository.Require(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> before calling this function.
+such as <see cref="Repository.Require(string,string,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> before calling this function.
 </para>
 <para>
 To get only the immediate dependencies for <paramref name="namespace"/>, use
-<see cref="Repository.GetImmediateDependencies(GISharp.Runtime.UnownedUtf8)"/>.
+<see cref="Repository.GetImmediateDependencies(string)"/>.
 </para>
 </remarks>
 <param name="namespace">
@@ -187,7 +187,7 @@ all versioned
 </returns>
 </member>
 
-<member name='Repository.GetImmediateDependencies(GISharp.Runtime.UnownedUtf8)'>
+<member name='Repository.GetImmediateDependencies(string)'>
 <summary>
 Return an array of the immediate versioned dependencies for <paramref name="namespace"/>.
 Returned strings are of the form `namespace-version`.
@@ -195,11 +195,11 @@ Returned strings are of the form `namespace-version`.
 <remarks>
 <para>
 Note: <paramref name="namespace"/> must have already been loaded using a function
-such as <see cref="Repository.Require(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> before calling this function.
+such as <see cref="Repository.Require(string,string,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> before calling this function.
 </para>
 <para>
 To get the transitive closure of dependencies for <paramref name="namespace"/>, use
-<see cref="Repository.GetDependencies(GISharp.Runtime.UnownedUtf8)"/>.
+<see cref="Repository.GetDependencies(string)"/>.
 </para>
 </remarks>
 <param name="namespace">
@@ -236,7 +236,7 @@ Interfaces for <paramref name="gtype"/>
 </param>
 </member>
 
-<member name='Repository.GetSharedLibrary(GISharp.Runtime.UnownedUtf8)'>
+<member name='Repository.GetSharedLibrary(string)'>
 <summary>
 This function returns a comma-separated list of paths to the
 shared C libraries associated with the given namespace <paramref name="namespace"/>.
@@ -246,7 +246,7 @@ function will return <c>null</c>.
 <remarks>
 <para>
 Note: The namespace must have already been loaded using a function
-such as <see cref="Repository.Require(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> before calling this function.
+such as <see cref="Repository.Require(string,string,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> before calling this function.
 </para>
 </remarks>
 <param name="namespace">
@@ -258,7 +258,7 @@ Comma-separated list of paths to shared libraries,
 </returns>
 </member>
 
-<member name='Repository.GetTypelibPath(GISharp.Runtime.UnownedUtf8)'>
+<member name='Repository.GetTypelibPath(string)'>
 <summary>
 If namespace <paramref name="namespace"/> is loaded, return the full path to the
 .typelib file it was loaded from.  If the typelib for
@@ -273,7 +273,7 @@ Filesystem path (or $lt;builtin$gt;) if successful, <c>null</c> if namespace is 
 </returns>
 </member>
 
-<member name='Repository.GetVersion(GISharp.Runtime.UnownedUtf8)'>
+<member name='Repository.GetVersion(string)'>
 <summary>
 This function returns the loaded version associated with the given
 namespace <paramref name="namespace"/>.
@@ -281,7 +281,7 @@ namespace <paramref name="namespace"/>.
 <remarks>
 <para>
 Note: The namespace must have already been loaded using a function
-such as <see cref="Repository.Require(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> before calling this function.
+such as <see cref="Repository.Require(string,string,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/> before calling this function.
 </para>
 </remarks>
 <param name="namespace">
@@ -292,12 +292,12 @@ Loaded version
 </returns>
 </member>
 
-<member name='Repository.IsRegistered(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='Repository.IsRegistered(string,string?)'>
 <summary>
 Check whether a particular namespace (and optionally, a specific
 version thereof) is currently loaded.  This function is likely to
 only be useful in unusual circumstances; in order to act upon
-metadata in the namespace, you should call <see cref="Repository.Require(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/>
+metadata in the namespace, you should call <see cref="Repository.Require(string,string,GISharp.Lib.GIRepository.RepositoryLoadFlags)"/>
 instead which will ensure the namespace is loaded, and return as
 quickly as this function will if it has already been loaded.
 </summary>
@@ -327,7 +327,7 @@ On error
 </exception>
 </member>
 
-<member name='Repository.Require(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)'>
+<member name='Repository.Require(string,string?,GISharp.Lib.GIRepository.RepositoryLoadFlags)'>
 <summary>
 Force the namespace <paramref name="namespace"/> to be loaded if it isn't already.
 If <paramref name="namespace"/> is not loaded, this function will search for a
@@ -349,7 +349,7 @@ On error
 </exception>
 </member>
 
-<member name='Repository.RequirePrivate(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GIRepository.RepositoryLoadFlags)'>
+<member name='Repository.RequirePrivate(string,string,string?,GISharp.Lib.GIRepository.RepositoryLoadFlags)'>
 <summary>
 Force the namespace <paramref name="namespace"/> to be loaded if it isn't already.
 If <paramref name="namespace"/> is not loaded, this function will search for a

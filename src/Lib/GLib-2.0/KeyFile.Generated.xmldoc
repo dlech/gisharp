@@ -255,7 +255,7 @@ read an existing key file.
 </remarks>
 </member>
 
-<member name='KeyFile.GetBoolean(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetBoolean(string,string)'>
 <summary>
 Returns the value associated with <paramref name="key"/> under <paramref name="groupName"/> as a
 boolean.
@@ -282,7 +282,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetBooleanList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetBooleanList(string,string)'>
 <summary>
 Returns the values associated with <paramref name="key"/> under <paramref name="groupName"/> as
 booleans.
@@ -311,7 +311,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetComment(GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='KeyFile.GetComment(string?,string?)'>
 <summary>
 Retrieves a comment above <paramref name="key"/> from <paramref name="groupName"/>.
 </summary>
@@ -341,7 +341,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetDouble(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetDouble(string,string)'>
 <summary>
 Returns the value associated with <paramref name="key"/> under <paramref name="groupName"/> as a double.
 </summary>
@@ -367,7 +367,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetDoubleList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetDoubleList(string,string)'>
 <summary>
 Returns the values associated with <paramref name="key"/> under <paramref name="groupName"/> as
 doubles.
@@ -396,7 +396,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetInt64(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetInt64(string,string)'>
 <summary>
 Returns the value associated with <paramref name="key"/> under <paramref name="groupName"/> as a signed
 64-bit integer.
@@ -422,7 +422,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetInteger(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetInteger(string,string)'>
 <summary>
 Returns the value associated with <paramref name="key"/> under <paramref name="groupName"/> as an
 integer.
@@ -450,7 +450,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetIntegerList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetIntegerList(string,string)'>
 <summary>
 Returns the values associated with <paramref name="key"/> under <paramref name="groupName"/> as
 integers.
@@ -480,7 +480,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetKeys(GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetKeys(string)'>
 <summary>
 Returns all keys for the group name <paramref name="groupName"/>.
 </summary>
@@ -503,7 +503,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetLocaleForKey(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='KeyFile.GetLocaleForKey(string,string,string?)'>
 <summary>
 Returns the actual locale which the result of
 [method<c>gLib</c>.KeyFile.get_locale_string] or
@@ -533,7 +533,7 @@ the locale from the file, or `NULL` if the key was not
 </returns>
 </member>
 
-<member name='KeyFile.GetLocaleString(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='KeyFile.GetLocaleString(string,string,string?)'>
 <summary>
 Returns the value associated with <paramref name="key"/> under <paramref name="groupName"/>
 translated in the given <paramref name="locale"/> if available.
@@ -576,7 +576,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetLocaleStringList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='KeyFile.GetLocaleStringList(string,string,string?)'>
 <summary>
 Returns the values associated with <paramref name="key"/> under <paramref name="groupName"/>
 translated in the given <paramref name="locale"/> if available.
@@ -622,7 +622,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetString(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetString(string,string)'>
 <summary>
 Returns the string value associated with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -652,7 +652,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetStringList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetStringList(string,string)'>
 <summary>
 Returns the values associated with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -679,7 +679,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetUint64(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetUint64(string,string)'>
 <summary>
 Returns the value associated with <paramref name="key"/> under <paramref name="groupName"/> as an unsigned
 64-bit integer.
@@ -705,7 +705,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.GetValue(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.GetValue(string,string)'>
 <summary>
 Returns the raw value associated with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -734,7 +734,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.HasGroup(GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.HasGroup(string)'>
 <summary>
 Looks whether the key file has the group <paramref name="groupName"/>.
 </summary>
@@ -767,7 +767,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.LoadFromData(GISharp.Runtime.UnownedUtf8,int,GISharp.Lib.GLib.KeyFileFlags)'>
+<member name='KeyFile.LoadFromData(string,int,GISharp.Lib.GLib.KeyFileFlags)'>
 <summary>
 Loads a key file from memory into an empty [struct<c>gLib</c>.KeyFile] structure.
 </summary>
@@ -888,7 +888,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.RemoveComment(GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='KeyFile.RemoveComment(string?,string?)'>
 <summary>
 Removes a comment above <paramref name="key"/> from <paramref name="groupName"/>.
 </summary>
@@ -910,7 +910,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.RemoveGroup(GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.RemoveGroup(string)'>
 <summary>
 Removes the specified group, <paramref name="groupName"/>,
 from the key file.
@@ -923,7 +923,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.RemoveKey(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.RemoveKey(string,string)'>
 <summary>
 Removes <paramref name="key"/> in <paramref name="groupName"/> from the key file.
 </summary>
@@ -938,7 +938,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.SaveToFile(GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.SaveToFile(string)'>
 <summary>
 Writes the contents of this instance to <paramref name="filename"/> using
 [func<c>gLib</c>.file_set_contents].
@@ -963,7 +963,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.SetBoolean(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,bool)'>
+<member name='KeyFile.SetBoolean(string,string,bool)'>
 <summary>
 Associates a new boolean value with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -983,7 +983,7 @@ true or false
 </param>
 </member>
 
-<member name='KeyFile.SetBooleanList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,System.ReadOnlySpan&lt;GISharp.Runtime.Boolean&gt;)'>
+<member name='KeyFile.SetBooleanList(string,string,System.ReadOnlySpan&lt;GISharp.Runtime.Boolean&gt;)'>
 <summary>
 Associates a list of boolean values with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -1003,7 +1003,7 @@ an array of boolean values
 </param>
 </member>
 
-<member name='KeyFile.SetComment(GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.SetComment(string?,string?,string)'>
 <summary>
 Places a comment above <paramref name="key"/> from <paramref name="groupName"/>.
 </summary>
@@ -1038,7 +1038,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.SetDouble(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,double)'>
+<member name='KeyFile.SetDouble(string,string,double)'>
 <summary>
 Associates a new double value with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -1058,7 +1058,7 @@ a double value
 </param>
 </member>
 
-<member name='KeyFile.SetDoubleList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,System.ReadOnlySpan&lt;double&gt;)'>
+<member name='KeyFile.SetDoubleList(string,string,System.ReadOnlySpan&lt;double&gt;)'>
 <summary>
 Associates a list of double values with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -1078,7 +1078,7 @@ an array of double values
 </param>
 </member>
 
-<member name='KeyFile.SetInt64(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,long)'>
+<member name='KeyFile.SetInt64(string,string,long)'>
 <summary>
 Associates a new integer value with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -1098,7 +1098,7 @@ an integer value
 </param>
 </member>
 
-<member name='KeyFile.SetInteger(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,int)'>
+<member name='KeyFile.SetInteger(string,string,int)'>
 <summary>
 Associates a new integer value with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -1118,7 +1118,7 @@ an integer value
 </param>
 </member>
 
-<member name='KeyFile.SetIntegerList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,System.ReadOnlySpan&lt;int&gt;)'>
+<member name='KeyFile.SetIntegerList(string,string,System.ReadOnlySpan&lt;int&gt;)'>
 <summary>
 Associates a list of integer values with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -1153,7 +1153,7 @@ the separator
 </param>
 </member>
 
-<member name='KeyFile.SetLocaleString(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.SetLocaleString(string,string,string,string)'>
 <summary>
 Associates a string value for <paramref name="key"/> and <paramref name="locale"/> under <paramref name="groupName"/>.
 </summary>
@@ -1179,7 +1179,7 @@ a string
 </param>
 </member>
 
-<member name='KeyFile.SetLocaleStringList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<member name='KeyFile.SetLocaleStringList(string,string,string,GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
 <summary>
 Associates a list of string values for <paramref name="key"/> and <paramref name="locale"/> under
 <paramref name="groupName"/>.
@@ -1207,7 +1207,7 @@ a `NULL`-terminated array of
 </param>
 </member>
 
-<member name='KeyFile.SetString(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.SetString(string,string,string)'>
 <summary>
 Associates a new string value with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -1230,7 +1230,7 @@ a string
 </param>
 </member>
 
-<member name='KeyFile.SetStringList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<member name='KeyFile.SetStringList(string,string,GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
 <summary>
 Associates a list of string values for <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -1252,7 +1252,7 @@ an array
 </param>
 </member>
 
-<member name='KeyFile.SetUint64(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,ulong)'>
+<member name='KeyFile.SetUint64(string,string,ulong)'>
 <summary>
 Associates a new integer value with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>
@@ -1272,7 +1272,7 @@ an integer value
 </param>
 </member>
 
-<member name='KeyFile.SetValue(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='KeyFile.SetValue(string,string,string)'>
 <summary>
 Associates a new value with <paramref name="key"/> under <paramref name="groupName"/>.
 </summary>

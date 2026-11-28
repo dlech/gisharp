@@ -26,7 +26,7 @@ namespace GISharp.Lib.GLib
     GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
     /// <include file="OptionArgFunc.xmldoc" path="declaration/member[@name='OptionArgFunc']/*" />
-    public delegate void OptionArgFunc(GISharp.Runtime.UnownedUtf8 optionName, GISharp.Runtime.UnownedUtf8 value);
+    public delegate void OptionArgFunc(string optionName, string value);
 
     /// <summary>
     /// Class for marshalling <see cref="OptionArgFunc"/> methods.
@@ -39,17 +39,31 @@ namespace GISharp.Lib.GLib
         public static GISharp.Lib.GLib.OptionArgFunc FromPointer(delegate* unmanaged[Cdecl]<byte*, byte*, System.IntPtr, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean> callback_, System.IntPtr userData_)
         {
             var data_ = userData_;
-            void managedCallback(GISharp.Runtime.UnownedUtf8 optionName, GISharp.Runtime.UnownedUtf8 value)
+            void managedCallback(string optionName, string value)
             {
-                var optionName_ = (byte*)optionName.UnsafeHandle;
-                var value_ = (byte*)value.UnsafeHandle;
-                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-                callback_(optionName_, value_, data_, &error_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                if (error_ is not null)
+                System.ArgumentNullException.ThrowIfNull(optionName, nameof(optionName));
+                System.ArgumentNullException.ThrowIfNull(value, nameof(value));
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn optionNameMarshaller_ = new();
+                optionNameMarshaller_.FromManaged(optionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var optionName_ = (byte*)optionNameMarshaller_.ToUnmanaged();
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn valueMarshaller_ = new();
+                valueMarshaller_.FromManaged(value, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var value_ = (byte*)valueMarshaller_.ToUnmanaged();
+                try
                 {
-                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                    var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                    callback_(optionName_, value_, data_, &error_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    if (error_ is not null)
+                    {
+                        var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                        throw new GISharp.Lib.GLib.Error.Exception(error);
+                    }
+                }
+                finally
+                {
+                    optionNameMarshaller_.Free();
+                    valueMarshaller_.Free();
                 }
             }
 
@@ -68,8 +82,8 @@ namespace GISharp.Lib.GLib
                 var (data, dataScope) = ((OptionArgFunc, GISharp.Runtime.CallbackScope))dataHandle.Target!;
                 try
                 {
-                    var optionName = new GISharp.Runtime.UnownedUtf8(optionName_);
-                    var value = new GISharp.Runtime.UnownedUtf8(value_);
+                    var optionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)optionName_)!;
+                    var value = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)value_)!;
                     data.Invoke(optionName, value);
                     return GISharp.Runtime.Boolean.True;
                 }

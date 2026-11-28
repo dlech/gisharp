@@ -242,7 +242,7 @@ the value of the variable, or <c>null</c> if unset or unsent
 </returns>
 </member>
 
-<member name='ApplicationCommandLine.PrintLiteral(GISharp.Runtime.UnownedUtf8)'>
+<member name='ApplicationCommandLine.PrintLiteral(string)'>
 <summary>
 Prints a message using the stdout print handler in the invoking process.
 </summary>
@@ -258,7 +258,7 @@ the message
 </param>
 </member>
 
-<member name='ApplicationCommandLine.PrinterrLiteral(GISharp.Runtime.UnownedUtf8)'>
+<member name='ApplicationCommandLine.PrinterrLiteral(string)'>
 <summary>
 Prints a message using the stderr print handler in the invoking process.
 </summary>
@@ -323,7 +323,7 @@ a <see cref="InputStream"/> for stdin
 </returns>
 </member>
 
-<member name='ApplicationCommandLine.DoPrintLiteral(GISharp.Runtime.UnownedUtf8)'>
+<member name='ApplicationCommandLine.DoPrintLiteral(string)'>
 <summary>
 Prints a message using the stdout print handler in the invoking process.
 </summary>
@@ -339,7 +339,7 @@ the message
 </param>
 </member>
 
-<member name='ApplicationCommandLine.DoPrinterrLiteral(GISharp.Runtime.UnownedUtf8)'>
+<member name='ApplicationCommandLine.DoPrinterrLiteral(string)'>
 <summary>
 Prints a message using the stderr print handler in the invoking process.
 </summary>

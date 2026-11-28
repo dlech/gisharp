@@ -579,14 +579,14 @@ namespace GISharp.Lib.Gio
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.GetEnvironmentVariable(GISharp.Runtime.Filename)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public GISharp.Runtime.NullableUnownedUtf8 GetEnvironmentVariable(GISharp.Runtime.Filename name)
+        public string? GetEnvironmentVariable(GISharp.Runtime.Filename name)
         {
             CheckGetEnvironmentVariableArgs(name);
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
             var name_ = (byte*)name.UnsafeHandle;
             var ret_ = g_application_command_line_getenv(cmdline_,name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -618,18 +618,28 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* message);
-        partial void CheckPrintLiteralArgs(GISharp.Runtime.UnownedUtf8 message);
+        partial void CheckPrintLiteralArgs(string message);
 
-        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.PrintLiteral(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.PrintLiteral(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
-        public void PrintLiteral(GISharp.Runtime.UnownedUtf8 message)
+        public void PrintLiteral(string message)
         {
+            System.ArgumentNullException.ThrowIfNull(message, nameof(message));
             CheckPrintLiteralArgs(message);
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
-            var message_ = (byte*)message.UnsafeHandle;
-            g_application_command_line_print_literal(cmdline_, message_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn messageMarshaller_ = new();
+            messageMarshaller_.FromManaged(message, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var message_ = (byte*)messageMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_command_line_print_literal(cmdline_, message_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                messageMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -659,18 +669,28 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* message);
-        partial void CheckPrinterrLiteralArgs(GISharp.Runtime.UnownedUtf8 message);
+        partial void CheckPrinterrLiteralArgs(string message);
 
-        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.PrinterrLiteral(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.PrinterrLiteral(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
-        public void PrinterrLiteral(GISharp.Runtime.UnownedUtf8 message)
+        public void PrinterrLiteral(string message)
         {
+            System.ArgumentNullException.ThrowIfNull(message, nameof(message));
             CheckPrinterrLiteralArgs(message);
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
-            var message_ = (byte*)message.UnsafeHandle;
-            g_application_command_line_printerr_literal(cmdline_, message_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn messageMarshaller_ = new();
+            messageMarshaller_.FromManaged(message, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var message_ = (byte*)messageMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_command_line_printerr_literal(cmdline_, message_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                messageMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -759,28 +779,48 @@ namespace GISharp.Lib.Gio
             return ret;
         }
 
-        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoPrintLiteral(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoPrintLiteral(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedPrintLiteral))]
-        protected virtual void DoPrintLiteral(GISharp.Runtime.UnownedUtf8 message)
+        protected virtual void DoPrintLiteral(string message)
         {
+            System.ArgumentNullException.ThrowIfNull(message, nameof(message));
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
-            var message_ = (byte*)message.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedPrintLiteral>(_GType)!(cmdline_, message_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn messageMarshaller_ = new();
+            messageMarshaller_.FromManaged(message, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var message_ = (byte*)messageMarshaller_.ToUnmanaged();
+            try
+            {
+                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedPrintLiteral>(_GType)!(cmdline_, message_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                messageMarshaller_.Free();
+            }
         }
 
-        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoPrinterrLiteral(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoPrinterrLiteral(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedPrinterrLiteral))]
-        protected virtual void DoPrinterrLiteral(GISharp.Runtime.UnownedUtf8 message)
+        protected virtual void DoPrinterrLiteral(string message)
         {
+            System.ArgumentNullException.ThrowIfNull(message, nameof(message));
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
-            var message_ = (byte*)message.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedPrinterrLiteral>(_GType)!(cmdline_, message_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn messageMarshaller_ = new();
+            messageMarshaller_.FromManaged(message, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var message_ = (byte*)messageMarshaller_.ToUnmanaged();
+            try
+            {
+                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedPrinterrLiteral>(_GType)!(cmdline_, message_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                messageMarshaller_.Free();
+            }
         }
     }
 }

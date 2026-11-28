@@ -9842,7 +9842,7 @@ the [struct@GObject.Value] contains.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_interned_string" c:identifier="g_value_set_interned_string" version="2.66" gs:dll-name="gobject-2.0" gs:managed-name="SetInternedString">
+      <method name="set_interned_string" c:identifier="g_value_set_interned_string" version="2.66" gs:pinvoke-only="1" gs:dll-name="gobject-2.0" gs:managed-name="SetInternedString">
         <doc xml:space="preserve" filename="gobject/gvaluetypes.c" line="1070">Set the contents of a %G_TYPE_STRING #GValue to @v_string.  The string is
 assumed to be static and interned (canonical, for example from
 g_intern_string()), and is thus not duplicated when setting the #GValue.</doc>
@@ -10018,7 +10018,7 @@ when setting the #GValue.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_static_string" c:identifier="g_value_set_static_string" gs:dll-name="gobject-2.0" gs:managed-name="SetStaticString">
+      <method name="set_static_string" c:identifier="g_value_set_static_string" gs:pinvoke-only="1" gs:dll-name="gobject-2.0" gs:managed-name="SetStaticString">
         <doc xml:space="preserve" filename="gobject/gvaluetypes.c" line="1046">Set the contents of a %G_TYPE_STRING #GValue to @v_string.
 The string is assumed to be static, and is thus not duplicated
 when setting the #GValue.

@@ -8,7 +8,7 @@ namespace GISharp.Lib.GLib
 {
     partial class VariantParseErrorDomain
     {
-        static partial void CheckPrintContextArgs(Error error, UnownedUtf8 sourceStr)
+        static partial void CheckPrintContextArgs(Error error, string sourceStr)
         {
             if (error.Domain != Quark)
             {

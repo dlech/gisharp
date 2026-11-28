@@ -123,7 +123,7 @@ Returns whether pixbufs can be saved in the given format.
 </summary>
 </member>
 
-<member name='PixbufFormat.IsSaveOptionSupported(GISharp.Runtime.UnownedUtf8)'>
+<member name='PixbufFormat.IsSaveOptionSupported(string)'>
 <summary>
 Returns `TRUE` if the save option specified by <paramref name="optionKey"/> is supported when
 saving a pixbuf using the module implementing this instance.

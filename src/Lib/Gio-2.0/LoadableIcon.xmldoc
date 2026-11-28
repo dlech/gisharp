@@ -1,6 +1,6 @@
 <declaration>
 
-<member name='ILoadableIconImplementation.DoLoad(int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)'>
+<member name='ILoadableIconImplementation.DoLoad(int,string,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Loads a loadable icon. For the asynchronous version of this function,
 see <see cref="LoadableIcon.LoadAsync(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Lib.Gio.Cancellable)"/>.
@@ -31,7 +31,7 @@ Loads an icon asynchronously.
 <remarks>
 <para>
 For the synchronous, blocking
-version of this function, see <see cref="LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,out GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable)"/>.
+version of this function, see <see cref="LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,out string,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 </remarks>
 <param name="size">
@@ -46,7 +46,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 </param>
 </member>
 
-<member name='ILoadableIconImplementation.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,GISharp.Runtime.Utf8)'>
+<member name='ILoadableIconImplementation.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,string)'>
 <summary>
 Finishes an asynchronous icon load started in <see cref="LoadableIcon.LoadAsync(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Lib.Gio.Cancellable)"/>.
 </summary>
@@ -72,7 +72,7 @@ load icons from streams.
 </summary>
 </member>
 
-<member name='LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)'>
+<member name='LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,string,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Loads a loadable icon. For the asynchronous version of this function,
 see <see cref="LoadableIcon.LoadAsync(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Lib.Gio.Cancellable)"/>.
@@ -106,7 +106,7 @@ Loads an icon asynchronously.
 <remarks>
 <para>
 For the synchronous, blocking
-version of this function, see <see cref="LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,out GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable)"/>.
+version of this function, see <see cref="LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,out string,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 </remarks>
 <param name="icon">

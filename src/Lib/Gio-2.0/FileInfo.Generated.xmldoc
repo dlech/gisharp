@@ -14,7 +14,7 @@ precision.
 </para>
 <para>
 If nanosecond precision is needed, <see cref="FileAttribute.TimeAccessNsec"/> must
-be queried separately using <see cref="FileInfo.GetAttributeUint32(GISharp.Runtime.UnownedUtf8)"/>.
+be queried separately using <see cref="FileInfo.GetAttributeUint32(string)"/>.
 </para>
 </remarks>
 </member>
@@ -45,7 +45,7 @@ precision.
 </para>
 <para>
 If nanosecond precision is needed, <see cref="FileAttribute.TimeCreatedNsec"/> must
-be queried separately using <see cref="FileInfo.GetAttributeUint32(GISharp.Runtime.UnownedUtf8)"/>.
+be queried separately using <see cref="FileInfo.GetAttributeUint32(string)"/>.
 </para>
 </remarks>
 </member>
@@ -176,7 +176,7 @@ precision.
 </para>
 <para>
 If nanosecond precision is needed, <see cref="FileAttribute.TimeModifiedNsec"/> must
-be queried separately using <see cref="FileInfo.GetAttributeUint32(GISharp.Runtime.UnownedUtf8)"/>.
+be queried separately using <see cref="FileInfo.GetAttributeUint32(string)"/>.
 </para>
 </remarks>
 </member>
@@ -275,7 +275,7 @@ a duplicate <see cref="FileInfo"/> of this instance.
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeAsString(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeAsString(string)'>
 <summary>
 Gets the value of an attribute, formatted as a human readable string.
 </summary>
@@ -311,7 +311,7 @@ a UTF-8 string associated with the given <paramref name="attribute"/>, or
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeBoolean(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeBoolean(string)'>
 <summary>
 Gets the value of a boolean attribute. If the attribute does not
 contain a boolean value, <c>false</c> will be returned.
@@ -324,7 +324,7 @@ the boolean value contained within the attribute.
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeByteString(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeByteString(string)'>
 <summary>
 Gets the value of a byte string attribute. If the attribute does
 not contain a byte string, <c>null</c> will be returned.
@@ -338,7 +338,7 @@ the contents of the <paramref name="attribute"/> value as a byte string, or
 </returns>
 </member>
 
-<member name='FileInfo.TryGetAttributeData(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileAttributeType,System.IntPtr,GISharp.Lib.Gio.FileAttributeStatus)'>
+<member name='FileInfo.TryGetAttributeData(string,GISharp.Lib.Gio.FileAttributeType,System.IntPtr,GISharp.Lib.Gio.FileAttributeStatus)'>
 <summary>
 Gets the attribute type, value and status for an attribute key.
 </summary>
@@ -361,7 +361,7 @@ return location for the attribute status, or <c>null</c>
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeFilePath(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeFilePath(string)'>
 <summary>
 Gets the value of a byte string attribute as a file path.
 </summary>
@@ -383,7 +383,7 @@ a file path, or <c>null</c> otherwise.
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeInt32(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeInt32(string)'>
 <summary>
 Gets a signed 32-bit integer contained within the attribute. If the
 attribute does not contain a signed 32-bit integer, or is invalid,
@@ -397,7 +397,7 @@ a signed 32-bit integer from the attribute.
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeInt64(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeInt64(string)'>
 <summary>
 Gets a signed 64-bit integer contained within the attribute. If the
 attribute does not contain a signed 64-bit integer, or is invalid,
@@ -411,7 +411,7 @@ a signed 64-bit integer from the attribute.
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeObject(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeObject(string)'>
 <summary>
 Gets the value of a #GObject attribute. If the attribute does
 not contain a #GObject, <c>null</c> will be returned.
@@ -425,7 +425,7 @@ or <c>null</c> otherwise.
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeStatus(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeStatus(string)'>
 <summary>
 Gets the attribute status for an attribute key.
 </summary>
@@ -438,7 +438,7 @@ a <see cref="FileAttributeStatus"/> for the given <paramref name="attribute"/>, 
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeString(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeString(string)'>
 <summary>
 Gets the value of a string attribute. If the attribute does
 not contain a string, <c>null</c> will be returned.
@@ -452,7 +452,7 @@ or <c>null</c> otherwise.
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeStringv(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeStringv(string)'>
 <summary>
 Gets the value of a stringv attribute. If the attribute does
 not contain a stringv, <c>null</c> will be returned.
@@ -466,7 +466,7 @@ or <c>null</c> otherwise. Do not free. These returned strings are UTF-8.
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeType(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeType(string)'>
 <summary>
 Gets the attribute type for an attribute key.
 </summary>
@@ -479,7 +479,7 @@ a <see cref="FileAttributeType"/> for the given <paramref name="attribute"/>, or
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeUint32(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeUint32(string)'>
 <summary>
 Gets an unsigned 32-bit integer contained within the attribute. If the
 attribute does not contain an unsigned 32-bit integer, or is invalid,
@@ -493,7 +493,7 @@ an unsigned 32-bit integer from the attribute.
 </returns>
 </member>
 
-<member name='FileInfo.GetAttributeUint64(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.GetAttributeUint64(string)'>
 <summary>
 Gets a unsigned 64-bit integer contained within the attribute. If the
 attribute does not contain an unsigned 64-bit integer, or is invalid,
@@ -524,7 +524,7 @@ a #GTimeVal.
 </param>
 </member>
 
-<member name='FileInfo.HasAttribute(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.HasAttribute(string)'>
 <summary>
 Checks if a file info structure has an attribute named <paramref name="attribute"/>.
 </summary>
@@ -537,7 +537,7 @@ a file attribute key.
 </returns>
 </member>
 
-<member name='FileInfo.HasNamespace(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.HasNamespace(string)'>
 <summary>
 Checks if a file info structure has an attribute in the
 specified <paramref name="nameSpace"/>.
@@ -551,7 +551,7 @@ a file attribute namespace.
 </returns>
 </member>
 
-<member name='FileInfo.ListAttributes(GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='FileInfo.ListAttributes(string?)'>
 <summary>
 Lists the file info structure's attributes.
 </summary>
@@ -566,7 +566,7 @@ types for the given <paramref name="nameSpace"/>, or <c>null</c> on error.
 </returns>
 </member>
 
-<member name='FileInfo.RemoveAttribute(GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.RemoveAttribute(string)'>
 <summary>
 Removes all cases of <paramref name="attribute"/> from this instance if it exists.
 </summary>
@@ -575,7 +575,7 @@ a file attribute key.
 </param>
 </member>
 
-<member name='FileInfo.SetAttribute(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileAttributeType,System.IntPtr)'>
+<member name='FileInfo.SetAttribute(string,GISharp.Lib.Gio.FileAttributeType,System.IntPtr)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given value, if possible. To unset the
 attribute, use <see cref="FileAttributeType.Invalid"/> for <paramref name="type"/>.
@@ -591,7 +591,7 @@ pointer to the value
 </param>
 </member>
 
-<member name='FileInfo.SetAttributeBoolean(GISharp.Runtime.UnownedUtf8,bool)'>
+<member name='FileInfo.SetAttributeBoolean(string,bool)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
 if possible.
@@ -604,7 +604,7 @@ a boolean value.
 </param>
 </member>
 
-<member name='FileInfo.SetAttributeByteString(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.SetAttributeByteString(string,string)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
 if possible.
@@ -617,7 +617,7 @@ a byte string.
 </param>
 </member>
 
-<member name='FileInfo.SetAttributeFilePath(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.Filename)'>
+<member name='FileInfo.SetAttributeFilePath(string,GISharp.Runtime.Filename)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
 if possible.
@@ -636,7 +636,7 @@ a file path.
 </param>
 </member>
 
-<member name='FileInfo.SetAttributeInt32(GISharp.Runtime.UnownedUtf8,int)'>
+<member name='FileInfo.SetAttributeInt32(string,int)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
 if possible.
@@ -649,7 +649,7 @@ a signed 32-bit integer
 </param>
 </member>
 
-<member name='FileInfo.SetAttributeInt64(GISharp.Runtime.UnownedUtf8,long)'>
+<member name='FileInfo.SetAttributeInt64(string,long)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
 if possible.
@@ -671,7 +671,7 @@ a <see cref="FileAttributeMatcher"/>.
 </param>
 </member>
 
-<member name='FileInfo.SetAttributeObject(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Object)'>
+<member name='FileInfo.SetAttributeObject(string,GISharp.Lib.GObject.Object)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
 if possible.
@@ -684,7 +684,7 @@ a #GObject.
 </param>
 </member>
 
-<member name='FileInfo.SetAttributeStatus(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileAttributeStatus)'>
+<member name='FileInfo.SetAttributeStatus(string,GISharp.Lib.Gio.FileAttributeStatus)'>
 <summary>
 Sets the attribute status for an attribute key. This is only
 needed by external code that implement <see cref="File.SetAttributesFromInfo(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileInfo,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>
@@ -707,7 +707,7 @@ a <see cref="FileAttributeStatus"/>
 </returns>
 </member>
 
-<member name='FileInfo.SetAttributeString(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
+<member name='FileInfo.SetAttributeString(string,string)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
 if possible.
@@ -720,7 +720,7 @@ a UTF-8 string.
 </param>
 </member>
 
-<member name='FileInfo.SetAttributeStringv(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<member name='FileInfo.SetAttributeStringv(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
 if possible.
@@ -739,7 +739,7 @@ a <c>null</c>
 </param>
 </member>
 
-<member name='FileInfo.SetAttributeUint32(GISharp.Runtime.UnownedUtf8,uint)'>
+<member name='FileInfo.SetAttributeUint32(string,uint)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
 if possible.
@@ -752,7 +752,7 @@ an unsigned 32-bit integer.
 </param>
 </member>
 
-<member name='FileInfo.SetAttributeUint64(GISharp.Runtime.UnownedUtf8,ulong)'>
+<member name='FileInfo.SetAttributeUint64(string,ulong)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
 if possible.

@@ -38,7 +38,7 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="LoadableIconIface.xmldoc" path="declaration/member[@name='_Load']/*" />
-        public delegate GISharp.Lib.Gio.InputStream _Load(int size, out GISharp.Runtime.Utf8 type, GISharp.Lib.Gio.Cancellable? cancellable = null);
+        public delegate GISharp.Lib.Gio.InputStream _Load(int size, out string type, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <summary>
         /// Unmanaged callback
@@ -83,7 +83,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doLoad = (_Load)methodInfo.CreateDelegate(typeof(_Load), icon);
                         var ret = doLoad(size,out var type, cancellable);
-                        *type_ = (byte*)type.Take();
+                        *type_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(type);
                         var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)ret.Take();
                         return ret_;
                     }
@@ -162,7 +162,7 @@ System.IntPtr userData);
         }
 
         /// <include file="LoadableIconIface.xmldoc" path="declaration/member[@name='_LoadFinish']/*" />
-        public delegate GISharp.Lib.Gio.InputStream _LoadFinish(GISharp.Lib.Gio.IAsyncResult res, out GISharp.Runtime.Utf8 type);
+        public delegate GISharp.Lib.Gio.InputStream _LoadFinish(GISharp.Lib.Gio.IAsyncResult res, out string type);
 
         /// <summary>
         /// Unmanaged callback
@@ -203,7 +203,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                         var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doLoadFinish = (_LoadFinish)methodInfo.CreateDelegate(typeof(_LoadFinish), icon);
                         var ret = doLoadFinish(res,out var type);
-                        *type_ = (byte*)type.Take();
+                        *type_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(type);
                         var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)ret.Take();
                         return ret_;
                     }

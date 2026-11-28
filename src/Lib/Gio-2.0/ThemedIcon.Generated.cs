@@ -57,15 +57,25 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* iconname);
-        static partial void CheckNewArgs(GISharp.Runtime.UnownedUtf8 iconname);
+        static partial void CheckNewArgs(string iconname);
 
-        static GISharp.Lib.Gio.ThemedIcon.UnmanagedStruct* New(GISharp.Runtime.UnownedUtf8 iconname)
+        static GISharp.Lib.Gio.ThemedIcon.UnmanagedStruct* New(string iconname)
         {
+            System.ArgumentNullException.ThrowIfNull(iconname, nameof(iconname));
             CheckNewArgs(iconname);
-            var iconname_ = (byte*)iconname.UnsafeHandle;
-            var ret_ = g_themed_icon_new(iconname_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn iconnameMarshaller_ = new();
+            iconnameMarshaller_.FromManaged(iconname, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var iconname_ = (byte*)iconnameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_themed_icon_new(iconname_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                return ret_;
+            }
+            finally
+            {
+                iconnameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -147,15 +157,25 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* iconname);
-        static partial void CheckNewWithDefaultFallbacksArgs(GISharp.Runtime.UnownedUtf8 iconname);
+        static partial void CheckNewWithDefaultFallbacksArgs(string iconname);
 
-        static GISharp.Lib.Gio.ThemedIcon.UnmanagedStruct* NewWithDefaultFallbacks(GISharp.Runtime.UnownedUtf8 iconname)
+        static GISharp.Lib.Gio.ThemedIcon.UnmanagedStruct* NewWithDefaultFallbacks(string iconname)
         {
+            System.ArgumentNullException.ThrowIfNull(iconname, nameof(iconname));
             CheckNewWithDefaultFallbacksArgs(iconname);
-            var iconname_ = (byte*)iconname.UnsafeHandle;
-            var ret_ = g_themed_icon_new_with_default_fallbacks(iconname_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn iconnameMarshaller_ = new();
+            iconnameMarshaller_.FromManaged(iconname, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var iconname_ = (byte*)iconnameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_themed_icon_new_with_default_fallbacks(iconname_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                return ret_;
+            }
+            finally
+            {
+                iconnameMarshaller_.Free();
+            }
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -188,17 +208,27 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* iconname);
-        partial void CheckAppendNameArgs(GISharp.Runtime.UnownedUtf8 iconname);
+        partial void CheckAppendNameArgs(string iconname);
 
-        /// <include file="ThemedIcon.xmldoc" path="declaration/member[@name='ThemedIcon.AppendName(GISharp.Runtime.UnownedUtf8)']/*" />
-        public void AppendName(GISharp.Runtime.UnownedUtf8 iconname)
+        /// <include file="ThemedIcon.xmldoc" path="declaration/member[@name='ThemedIcon.AppendName(string)']/*" />
+        public void AppendName(string iconname)
         {
+            System.ArgumentNullException.ThrowIfNull(iconname, nameof(iconname));
             CheckAppendNameArgs(iconname);
             var icon_ = (GISharp.Lib.Gio.ThemedIcon.UnmanagedStruct*)UnsafeHandle;
-            var iconname_ = (byte*)iconname.UnsafeHandle;
-            g_themed_icon_append_name(icon_, iconname_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn iconnameMarshaller_ = new();
+            iconnameMarshaller_.FromManaged(iconname, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var iconname_ = (byte*)iconnameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_themed_icon_append_name(icon_, iconname_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                iconnameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -258,18 +288,28 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* iconname);
-        partial void CheckPrependNameArgs(GISharp.Runtime.UnownedUtf8 iconname);
+        partial void CheckPrependNameArgs(string iconname);
 
-        /// <include file="ThemedIcon.xmldoc" path="declaration/member[@name='ThemedIcon.PrependName(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ThemedIcon.xmldoc" path="declaration/member[@name='ThemedIcon.PrependName(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.18")]
-        public void PrependName(GISharp.Runtime.UnownedUtf8 iconname)
+        public void PrependName(string iconname)
         {
+            System.ArgumentNullException.ThrowIfNull(iconname, nameof(iconname));
             CheckPrependNameArgs(iconname);
             var icon_ = (GISharp.Lib.Gio.ThemedIcon.UnmanagedStruct*)UnsafeHandle;
-            var iconname_ = (byte*)iconname.UnsafeHandle;
-            g_themed_icon_prepend_name(icon_, iconname_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn iconnameMarshaller_ = new();
+            iconnameMarshaller_.FromManaged(iconname, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var iconname_ = (byte*)iconnameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_themed_icon_prepend_name(icon_, iconname_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                iconnameMarshaller_.Free();
+            }
         }
     }
 }

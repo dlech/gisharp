@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.Marshalling;
 using GISharp.Runtime;
 using Microsoft.Extensions.Logging;
 
@@ -176,15 +177,36 @@ namespace GISharp.Lib.GLib
         /// the message
         /// </param>
         public static void DefaultHandler(
-            NullableUnownedUtf8 logDomain,
+            string? logDomain,
             LogLevelFlags logLevel,
-            NullableUnownedUtf8 message
+            string? message
         )
         {
-            var logDomain_ = (byte*)logDomain.UnsafeHandle;
-            var message_ = (byte*)message.UnsafeHandle;
-            g_log_default_handler(logDomain_, logLevel, message_, IntPtr.Zero);
-            GMarshal.PopUnhandledException();
+            scoped Utf8StringMarshaller.ManagedToUnmanagedIn logDomainMarshaller = new();
+            logDomainMarshaller.FromManaged(
+                logDomain,
+                stackalloc byte[Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]
+            );
+            scoped Utf8StringMarshaller.ManagedToUnmanagedIn messageMarshaller = new();
+            messageMarshaller.FromManaged(
+                message,
+                stackalloc byte[Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]
+            );
+            try
+            {
+                g_log_default_handler(
+                    logDomainMarshaller.ToUnmanaged(),
+                    logLevel,
+                    messageMarshaller.ToUnmanaged(),
+                    IntPtr.Zero
+                );
+                GMarshal.PopUnhandledException();
+            }
+            finally
+            {
+                logDomainMarshaller.Free();
+                messageMarshaller.Free();
+            }
         }
 
         static GCHandle defaultHandler;
@@ -398,7 +420,7 @@ namespace GISharp.Lib.GLib
         }
 
         static partial void CheckVariantArgs(
-            NullableUnownedUtf8 logDomain,
+            string? logDomain,
             LogLevelFlags logLevel,
             Variant fields
         )

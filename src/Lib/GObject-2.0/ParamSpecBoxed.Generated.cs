@@ -72,23 +72,39 @@ namespace GISharp.Lib.GObject
         /* <type name="ParamFlags" type="GParamFlags" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.ParamFlags flags);
-        static partial void CheckNewArgs(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.NullableUnownedUtf8 nick, GISharp.Runtime.NullableUnownedUtf8 blurb, GISharp.Runtime.GType boxedType, GISharp.Lib.GObject.ParamFlags flags);
+        static partial void CheckNewArgs(string name, string? nick, string? blurb, GISharp.Runtime.GType boxedType, GISharp.Lib.GObject.ParamFlags flags);
 
-        static GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* New(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.NullableUnownedUtf8 nick, GISharp.Runtime.NullableUnownedUtf8 blurb, GISharp.Runtime.GType boxedType, GISharp.Lib.GObject.ParamFlags flags)
+        static GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* New(string name, string? nick, string? blurb, GISharp.Runtime.GType boxedType, GISharp.Lib.GObject.ParamFlags flags)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckNewArgs(name, nick, blurb, boxedType, flags);
-            var name_ = (byte*)name.UnsafeHandle;
-            var nick_ = (byte*)nick.UnsafeHandle;
-            var blurb_ = (byte*)blurb.UnsafeHandle;
             var boxedType_ = (GISharp.Runtime.GType)boxedType;
             var flags_ = (GISharp.Lib.GObject.ParamFlags)flags;
-            var ret_ = g_param_spec_boxed(name_,nick_,blurb_,boxedType_,flags_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nickMarshaller_ = new();
+            nickMarshaller_.FromManaged(nick, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var nick_ = (byte*)nickMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn blurbMarshaller_ = new();
+            blurbMarshaller_.FromManaged(blurb, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var blurb_ = (byte*)blurbMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_param_spec_boxed(name_,nick_,blurb_,boxedType_,flags_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                return ret_;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+                nickMarshaller_.Free();
+                blurbMarshaller_.Free();
+            }
         }
 
-        /// <include file="ParamSpecBoxed.xmldoc" path="declaration/member[@name='ParamSpecBoxed.ParamSpecBoxed(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.GType,GISharp.Lib.GObject.ParamFlags)']/*" />
-        public ParamSpecBoxed(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.NullableUnownedUtf8 nick, GISharp.Runtime.NullableUnownedUtf8 blurb, GISharp.Runtime.GType boxedType, GISharp.Lib.GObject.ParamFlags flags) : this((System.IntPtr)New(name, nick, blurb, boxedType, flags), GISharp.Runtime.Transfer.None)
+        /// <include file="ParamSpecBoxed.xmldoc" path="declaration/member[@name='ParamSpecBoxed.ParamSpecBoxed(string,string?,string?,GISharp.Runtime.GType,GISharp.Lib.GObject.ParamFlags)']/*" />
+        public ParamSpecBoxed(string name, string? nick, string? blurb, GISharp.Runtime.GType boxedType, GISharp.Lib.GObject.ParamFlags flags) : this((System.IntPtr)New(name, nick, blurb, boxedType, flags), GISharp.Runtime.Transfer.None)
         {
         }
     }

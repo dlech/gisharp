@@ -35916,7 +35916,7 @@ set, for convenience.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_static_name" c:identifier="g_task_set_static_name" version="2.76" gs:dll-name="gio-2.0" gs:managed-name="SetStaticName">
+      <method name="set_static_name" c:identifier="g_task_set_static_name" version="2.76" gs:pinvoke-only="1" gs:dll-name="gio-2.0" gs:managed-name="SetStaticName">
         <doc xml:space="preserve" filename="gio/gtask.c" line="1148">Sets @task’s name, used in debugging and profiling.
 
 This is a variant of g_task_set_name() that avoids copying @name.

@@ -87,25 +87,41 @@ namespace GISharp.Lib.GObject
         /* <type name="ParamFlags" type="GParamFlags" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.ParamFlags flags);
-        static partial void CheckNewArgs(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.NullableUnownedUtf8 nick, GISharp.Runtime.NullableUnownedUtf8 blurb, byte minimum, byte maximum, byte defaultValue, GISharp.Lib.GObject.ParamFlags flags);
+        static partial void CheckNewArgs(string name, string? nick, string? blurb, byte minimum, byte maximum, byte defaultValue, GISharp.Lib.GObject.ParamFlags flags);
 
-        static GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* New(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.NullableUnownedUtf8 nick, GISharp.Runtime.NullableUnownedUtf8 blurb, byte minimum, byte maximum, byte defaultValue, GISharp.Lib.GObject.ParamFlags flags)
+        static GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* New(string name, string? nick, string? blurb, byte minimum, byte maximum, byte defaultValue, GISharp.Lib.GObject.ParamFlags flags)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckNewArgs(name, nick, blurb, minimum, maximum, defaultValue, flags);
-            var name_ = (byte*)name.UnsafeHandle;
-            var nick_ = (byte*)nick.UnsafeHandle;
-            var blurb_ = (byte*)blurb.UnsafeHandle;
             var minimum_ = (byte)minimum;
             var maximum_ = (byte)maximum;
             var defaultValue_ = (byte)defaultValue;
             var flags_ = (GISharp.Lib.GObject.ParamFlags)flags;
-            var ret_ = g_param_spec_uchar(name_,nick_,blurb_,minimum_,maximum_,defaultValue_,flags_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nickMarshaller_ = new();
+            nickMarshaller_.FromManaged(nick, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var nick_ = (byte*)nickMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn blurbMarshaller_ = new();
+            blurbMarshaller_.FromManaged(blurb, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var blurb_ = (byte*)blurbMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_param_spec_uchar(name_,nick_,blurb_,minimum_,maximum_,defaultValue_,flags_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                return ret_;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+                nickMarshaller_.Free();
+                blurbMarshaller_.Free();
+            }
         }
 
-        /// <include file="ParamSpecUChar.xmldoc" path="declaration/member[@name='ParamSpecUChar.ParamSpecUChar(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,byte,byte,byte,GISharp.Lib.GObject.ParamFlags)']/*" />
-        public ParamSpecUChar(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.NullableUnownedUtf8 nick, GISharp.Runtime.NullableUnownedUtf8 blurb, byte minimum, byte maximum, byte defaultValue, GISharp.Lib.GObject.ParamFlags flags) : this((System.IntPtr)New(name, nick, blurb, minimum, maximum, defaultValue, flags), GISharp.Runtime.Transfer.None)
+        /// <include file="ParamSpecUChar.xmldoc" path="declaration/member[@name='ParamSpecUChar.ParamSpecUChar(string,string?,string?,byte,byte,byte,GISharp.Lib.GObject.ParamFlags)']/*" />
+        public ParamSpecUChar(string name, string? nick, string? blurb, byte minimum, byte maximum, byte defaultValue, GISharp.Lib.GObject.ParamFlags flags) : this((System.IntPtr)New(name, nick, blurb, minimum, maximum, defaultValue, flags), GISharp.Runtime.Transfer.None)
         {
         }
     }

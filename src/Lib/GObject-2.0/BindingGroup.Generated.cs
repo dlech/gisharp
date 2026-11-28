@@ -109,22 +109,36 @@ namespace GISharp.Lib.GObject
         /* <type name="BindingFlags" type="GBindingFlags" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.BindingFlags flags);
-        partial void CheckBindArgs(GISharp.Runtime.UnownedUtf8 sourceProperty, GISharp.Lib.GObject.Object target, GISharp.Runtime.UnownedUtf8 targetProperty, GISharp.Lib.GObject.BindingFlags flags);
+        partial void CheckBindArgs(string sourceProperty, GISharp.Lib.GObject.Object target, string targetProperty, GISharp.Lib.GObject.BindingFlags flags);
 
-        /// <include file="BindingGroup.xmldoc" path="declaration/member[@name='BindingGroup.Bind(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.BindingFlags)']/*" />
+        /// <include file="BindingGroup.xmldoc" path="declaration/member[@name='BindingGroup.Bind(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags)']/*" />
         [GISharp.Runtime.SinceAttribute("2.72")]
-        public void Bind(GISharp.Runtime.UnownedUtf8 sourceProperty, GISharp.Lib.GObject.Object target, GISharp.Runtime.UnownedUtf8 targetProperty, GISharp.Lib.GObject.BindingFlags flags)
+        public void Bind(string sourceProperty, GISharp.Lib.GObject.Object target, string targetProperty, GISharp.Lib.GObject.BindingFlags flags)
         {
+            System.ArgumentNullException.ThrowIfNull(sourceProperty, nameof(sourceProperty));
+            System.ArgumentNullException.ThrowIfNull(targetProperty, nameof(targetProperty));
             CheckBindArgs(sourceProperty, target, targetProperty, flags);
             var self_ = (GISharp.Lib.GObject.BindingGroup.UnmanagedStruct*)UnsafeHandle;
-            var sourceProperty_ = (byte*)sourceProperty.UnsafeHandle;
             var target_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)target.UnsafeHandle;
-            var targetProperty_ = (byte*)targetProperty.UnsafeHandle;
             var flags_ = (GISharp.Lib.GObject.BindingFlags)flags;
-            g_binding_group_bind(self_, sourceProperty_, target_, targetProperty_, flags_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(target);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn sourcePropertyMarshaller_ = new();
+            sourcePropertyMarshaller_.FromManaged(sourceProperty, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var sourceProperty_ = (byte*)sourcePropertyMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn targetPropertyMarshaller_ = new();
+            targetPropertyMarshaller_.FromManaged(targetProperty, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var targetProperty_ = (byte*)targetPropertyMarshaller_.ToUnmanaged();
+            try
+            {
+                g_binding_group_bind(self_, sourceProperty_, target_, targetProperty_, flags_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(target);
+            }
+            finally
+            {
+                sourcePropertyMarshaller_.Free();
+                targetPropertyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -194,26 +208,40 @@ namespace GISharp.Lib.GObject
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GObject.Closure.UnmanagedStruct* transformFrom);
-        partial void CheckBindFullArgs(GISharp.Runtime.UnownedUtf8 sourceProperty, GISharp.Lib.GObject.Object target, GISharp.Runtime.UnownedUtf8 targetProperty, GISharp.Lib.GObject.BindingFlags flags, GISharp.Lib.GObject.Closure? transformTo, GISharp.Lib.GObject.Closure? transformFrom);
+        partial void CheckBindFullArgs(string sourceProperty, GISharp.Lib.GObject.Object target, string targetProperty, GISharp.Lib.GObject.BindingFlags flags, GISharp.Lib.GObject.Closure? transformTo, GISharp.Lib.GObject.Closure? transformFrom);
 
-        /// <include file="BindingGroup.xmldoc" path="declaration/member[@name='BindingGroup.BindFull(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.Closure?,GISharp.Lib.GObject.Closure?)']/*" />
+        /// <include file="BindingGroup.xmldoc" path="declaration/member[@name='BindingGroup.BindFull(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.Closure?,GISharp.Lib.GObject.Closure?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.72")]
-        public void BindFull(GISharp.Runtime.UnownedUtf8 sourceProperty, GISharp.Lib.GObject.Object target, GISharp.Runtime.UnownedUtf8 targetProperty, GISharp.Lib.GObject.BindingFlags flags, GISharp.Lib.GObject.Closure? transformTo, GISharp.Lib.GObject.Closure? transformFrom)
+        public void BindFull(string sourceProperty, GISharp.Lib.GObject.Object target, string targetProperty, GISharp.Lib.GObject.BindingFlags flags, GISharp.Lib.GObject.Closure? transformTo, GISharp.Lib.GObject.Closure? transformFrom)
         {
+            System.ArgumentNullException.ThrowIfNull(sourceProperty, nameof(sourceProperty));
+            System.ArgumentNullException.ThrowIfNull(targetProperty, nameof(targetProperty));
             CheckBindFullArgs(sourceProperty, target, targetProperty, flags, transformTo, transformFrom);
             var self_ = (GISharp.Lib.GObject.BindingGroup.UnmanagedStruct*)UnsafeHandle;
-            var sourceProperty_ = (byte*)sourceProperty.UnsafeHandle;
             var target_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)target.UnsafeHandle;
-            var targetProperty_ = (byte*)targetProperty.UnsafeHandle;
             var flags_ = (GISharp.Lib.GObject.BindingFlags)flags;
             var transformTo_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)(transformTo?.UnsafeHandle ?? System.IntPtr.Zero);
             var transformFrom_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)(transformFrom?.UnsafeHandle ?? System.IntPtr.Zero);
-            g_binding_group_bind_with_closures(self_, sourceProperty_, target_, targetProperty_, flags_, transformTo_, transformFrom_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(target);
-            System.GC.KeepAlive(transformTo);
-            System.GC.KeepAlive(transformFrom);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn sourcePropertyMarshaller_ = new();
+            sourcePropertyMarshaller_.FromManaged(sourceProperty, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var sourceProperty_ = (byte*)sourcePropertyMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn targetPropertyMarshaller_ = new();
+            targetPropertyMarshaller_.FromManaged(targetProperty, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var targetProperty_ = (byte*)targetPropertyMarshaller_.ToUnmanaged();
+            try
+            {
+                g_binding_group_bind_with_closures(self_, sourceProperty_, target_, targetProperty_, flags_, transformTo_, transformFrom_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(target);
+                System.GC.KeepAlive(transformTo);
+                System.GC.KeepAlive(transformFrom);
+            }
+            finally
+            {
+                sourcePropertyMarshaller_.Free();
+                targetPropertyMarshaller_.Free();
+            }
         }
 
         /// <summary>

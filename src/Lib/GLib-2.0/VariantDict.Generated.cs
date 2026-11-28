@@ -107,20 +107,30 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* key);
-        partial void CheckContainsArgs(GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckContainsArgs(string key);
 
-        /// <include file="VariantDict.xmldoc" path="declaration/member[@name='VariantDict.Contains(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="VariantDict.xmldoc" path="declaration/member[@name='VariantDict.Contains(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.40")]
-        public bool Contains(GISharp.Runtime.UnownedUtf8 key)
+        public bool Contains(string key)
         {
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckContainsArgs(key);
             var dict_ = (GISharp.Lib.GLib.VariantDict.UnmanagedStruct*)UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var ret_ = g_variant_dict_contains(dict_,key_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_variant_dict_contains(dict_,key_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -195,20 +205,30 @@ namespace GISharp.Lib.GLib
         /* <type name="Variant" type="GVariant*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Variant.UnmanagedStruct* value);
-        partial void CheckInsertArgs(GISharp.Runtime.UnownedUtf8 key, GISharp.Lib.GLib.Variant value);
+        partial void CheckInsertArgs(string key, GISharp.Lib.GLib.Variant value);
 
-        /// <include file="VariantDict.xmldoc" path="declaration/member[@name='VariantDict.Insert(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="VariantDict.xmldoc" path="declaration/member[@name='VariantDict.Insert(string,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.40")]
-        public void Insert(GISharp.Runtime.UnownedUtf8 key, GISharp.Lib.GLib.Variant value)
+        public void Insert(string key, GISharp.Lib.GLib.Variant value)
         {
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckInsertArgs(key, value);
             var dict_ = (GISharp.Lib.GLib.VariantDict.UnmanagedStruct*)UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.UnsafeHandle;
-            g_variant_dict_insert_value(dict_, key_, value_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(value);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
+            {
+                g_variant_dict_insert_value(dict_, key_, value_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(value);
+            }
+            finally
+            {
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -255,22 +275,32 @@ namespace GISharp.Lib.GLib
         /* <type name="VariantType" type="const GVariantType*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GLib.VariantType.UnmanagedStruct* expectedType);
-        partial void CheckLookupArgs(GISharp.Runtime.UnownedUtf8 key, GISharp.Lib.GLib.VariantType? expectedType = null);
+        partial void CheckLookupArgs(string key, GISharp.Lib.GLib.VariantType? expectedType = null);
 
-        /// <include file="VariantDict.xmldoc" path="declaration/member[@name='VariantDict.Lookup(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.VariantType?)']/*" />
+        /// <include file="VariantDict.xmldoc" path="declaration/member[@name='VariantDict.Lookup(string,GISharp.Lib.GLib.VariantType?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.40")]
-        public GISharp.Lib.GLib.Variant? Lookup(GISharp.Runtime.UnownedUtf8 key, GISharp.Lib.GLib.VariantType? expectedType = null)
+        public GISharp.Lib.GLib.Variant? Lookup(string key, GISharp.Lib.GLib.VariantType? expectedType = null)
         {
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckLookupArgs(key, expectedType);
             var dict_ = (GISharp.Lib.GLib.VariantDict.UnmanagedStruct*)UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
             var expectedType_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(expectedType?.UnsafeHandle ?? System.IntPtr.Zero);
-            var ret_ = g_variant_dict_lookup_value(dict_,key_,expectedType_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(expectedType);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_variant_dict_lookup_value(dict_,key_,expectedType_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(expectedType);
+                return ret;
+            }
+            finally
+            {
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -326,20 +356,30 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* key);
-        partial void CheckRemoveArgs(GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckRemoveArgs(string key);
 
-        /// <include file="VariantDict.xmldoc" path="declaration/member[@name='VariantDict.Remove(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="VariantDict.xmldoc" path="declaration/member[@name='VariantDict.Remove(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.40")]
-        public bool Remove(GISharp.Runtime.UnownedUtf8 key)
+        public bool Remove(string key)
         {
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckRemoveArgs(key);
             var dict_ = (GISharp.Lib.GLib.VariantDict.UnmanagedStruct*)UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var ret_ = g_variant_dict_remove(dict_,key_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_variant_dict_remove(dict_,key_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>

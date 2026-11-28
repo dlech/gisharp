@@ -67,19 +67,29 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* attributes);
-        static partial void CheckNewArgs(GISharp.Runtime.UnownedUtf8 attributes);
+        static partial void CheckNewArgs(string attributes);
 
-        static GISharp.Lib.Gio.FileAttributeMatcher.UnmanagedStruct* New(GISharp.Runtime.UnownedUtf8 attributes)
+        static GISharp.Lib.Gio.FileAttributeMatcher.UnmanagedStruct* New(string attributes)
         {
+            System.ArgumentNullException.ThrowIfNull(attributes, nameof(attributes));
             CheckNewArgs(attributes);
-            var attributes_ = (byte*)attributes.UnsafeHandle;
-            var ret_ = g_file_attribute_matcher_new(attributes_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn attributesMarshaller_ = new();
+            attributesMarshaller_.FromManaged(attributes, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var attributes_ = (byte*)attributesMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_file_attribute_matcher_new(attributes_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                return ret_;
+            }
+            finally
+            {
+                attributesMarshaller_.Free();
+            }
         }
 
-        /// <include file="FileAttributeMatcher.xmldoc" path="declaration/member[@name='FileAttributeMatcher.FileAttributeMatcher(GISharp.Runtime.UnownedUtf8)']/*" />
-        public FileAttributeMatcher(GISharp.Runtime.UnownedUtf8 attributes) : this((System.IntPtr)New(attributes), GISharp.Runtime.Transfer.Full)
+        /// <include file="FileAttributeMatcher.xmldoc" path="declaration/member[@name='FileAttributeMatcher.FileAttributeMatcher(string)']/*" />
+        public FileAttributeMatcher(string attributes) : this((System.IntPtr)New(attributes), GISharp.Runtime.Transfer.Full)
         {
         }
 
@@ -119,19 +129,29 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* ns);
-        partial void CheckEnumerateNamespaceArgs(GISharp.Runtime.UnownedUtf8 ns);
+        partial void CheckEnumerateNamespaceArgs(string ns);
 
-        /// <include file="FileAttributeMatcher.xmldoc" path="declaration/member[@name='FileAttributeMatcher.EnumerateNamespace(GISharp.Runtime.UnownedUtf8)']/*" />
-        public bool EnumerateNamespace(GISharp.Runtime.UnownedUtf8 ns)
+        /// <include file="FileAttributeMatcher.xmldoc" path="declaration/member[@name='FileAttributeMatcher.EnumerateNamespace(string)']/*" />
+        public bool EnumerateNamespace(string ns)
         {
+            System.ArgumentNullException.ThrowIfNull(ns, nameof(ns));
             CheckEnumerateNamespaceArgs(ns);
             var matcher_ = (GISharp.Lib.Gio.FileAttributeMatcher.UnmanagedStruct*)UnsafeHandle;
-            var ns_ = (byte*)ns.UnsafeHandle;
-            var ret_ = g_file_attribute_matcher_enumerate_namespace(matcher_,ns_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nsMarshaller_ = new();
+            nsMarshaller_.FromManaged(ns, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var ns_ = (byte*)nsMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_file_attribute_matcher_enumerate_namespace(matcher_,ns_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nsMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -154,13 +174,13 @@ namespace GISharp.Lib.Gio
         partial void CheckEnumerateNextArgs();
 
         /// <include file="FileAttributeMatcher.xmldoc" path="declaration/member[@name='FileAttributeMatcher.EnumerateNext()']/*" />
-        public GISharp.Runtime.NullableUnownedUtf8 EnumerateNext()
+        public string? EnumerateNext()
         {
             CheckEnumerateNextArgs();
             var matcher_ = (GISharp.Lib.Gio.FileAttributeMatcher.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_file_attribute_matcher_enumerate_next(matcher_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -189,19 +209,29 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* attribute);
-        partial void CheckMatchesArgs(GISharp.Runtime.UnownedUtf8 attribute);
+        partial void CheckMatchesArgs(string attribute);
 
-        /// <include file="FileAttributeMatcher.xmldoc" path="declaration/member[@name='FileAttributeMatcher.Matches(GISharp.Runtime.UnownedUtf8)']/*" />
-        public bool Matches(GISharp.Runtime.UnownedUtf8 attribute)
+        /// <include file="FileAttributeMatcher.xmldoc" path="declaration/member[@name='FileAttributeMatcher.Matches(string)']/*" />
+        public bool Matches(string attribute)
         {
+            System.ArgumentNullException.ThrowIfNull(attribute, nameof(attribute));
             CheckMatchesArgs(attribute);
             var matcher_ = (GISharp.Lib.Gio.FileAttributeMatcher.UnmanagedStruct*)UnsafeHandle;
-            var attribute_ = (byte*)attribute.UnsafeHandle;
-            var ret_ = g_file_attribute_matcher_matches(matcher_,attribute_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn attributeMarshaller_ = new();
+            attributeMarshaller_.FromManaged(attribute, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var attribute_ = (byte*)attributeMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_file_attribute_matcher_matches(matcher_,attribute_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                attributeMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -227,19 +257,29 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* attribute);
-        partial void CheckMatchesOnlyArgs(GISharp.Runtime.UnownedUtf8 attribute);
+        partial void CheckMatchesOnlyArgs(string attribute);
 
-        /// <include file="FileAttributeMatcher.xmldoc" path="declaration/member[@name='FileAttributeMatcher.MatchesOnly(GISharp.Runtime.UnownedUtf8)']/*" />
-        public bool MatchesOnly(GISharp.Runtime.UnownedUtf8 attribute)
+        /// <include file="FileAttributeMatcher.xmldoc" path="declaration/member[@name='FileAttributeMatcher.MatchesOnly(string)']/*" />
+        public bool MatchesOnly(string attribute)
         {
+            System.ArgumentNullException.ThrowIfNull(attribute, nameof(attribute));
             CheckMatchesOnlyArgs(attribute);
             var matcher_ = (GISharp.Lib.Gio.FileAttributeMatcher.UnmanagedStruct*)UnsafeHandle;
-            var attribute_ = (byte*)attribute.UnsafeHandle;
-            var ret_ = g_file_attribute_matcher_matches_only(matcher_,attribute_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn attributeMarshaller_ = new();
+            attributeMarshaller_.FromManaged(attribute, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var attribute_ = (byte*)attributeMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_file_attribute_matcher_matches_only(matcher_,attribute_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                attributeMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -345,7 +385,7 @@ namespace GISharp.Lib.Gio
             var matcher_ = (GISharp.Lib.Gio.FileAttributeMatcher.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_file_attribute_matcher_to_string(matcher_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }

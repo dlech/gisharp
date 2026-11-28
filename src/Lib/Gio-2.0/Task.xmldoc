@@ -407,20 +407,6 @@ whether the task returns automatically when
 </returns>
 </member>
 
-<member name='Task.SetStaticName(GISharp.Runtime.NullableUnownedUtf8)'>
-<summary>
-Sets this instance’s name, used in debugging and profiling.
-</summary>
-<remarks>
-<para>
-This is a variant of <see cref="Task.SetName(GISharp.Runtime.NullableUnownedUtf8)"/> that avoids copying <paramref name="name"/>.
-</para>
-</remarks>
-<param name="name">
-a human readable name for the task. Must be a string literal
-</param>
-</member>
-
 <member name='Task'>
 <summary>
 A <see cref="Task"/> represents and manages a cancellable "task".

@@ -196,21 +196,31 @@ namespace GISharp.Lib.GObject
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean after);
-        partial void CheckConnectClosureArgs(GISharp.Runtime.UnownedUtf8 detailedSignal, GISharp.Lib.GObject.Closure closure, bool after);
+        partial void CheckConnectClosureArgs(string detailedSignal, GISharp.Lib.GObject.Closure closure, bool after);
 
-        /// <include file="SignalGroup.xmldoc" path="declaration/member[@name='SignalGroup.ConnectClosure(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Closure,bool)']/*" />
+        /// <include file="SignalGroup.xmldoc" path="declaration/member[@name='SignalGroup.ConnectClosure(string,GISharp.Lib.GObject.Closure,bool)']/*" />
         [GISharp.Runtime.SinceAttribute("2.74")]
-        public void ConnectClosure(GISharp.Runtime.UnownedUtf8 detailedSignal, GISharp.Lib.GObject.Closure closure, bool after)
+        public void ConnectClosure(string detailedSignal, GISharp.Lib.GObject.Closure closure, bool after)
         {
+            System.ArgumentNullException.ThrowIfNull(detailedSignal, nameof(detailedSignal));
             CheckConnectClosureArgs(detailedSignal, closure, after);
             var self_ = (GISharp.Lib.GObject.SignalGroup.UnmanagedStruct*)UnsafeHandle;
-            var detailedSignal_ = (byte*)detailedSignal.UnsafeHandle;
             var closure_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)closure.UnsafeHandle;
             var after_ = GISharp.Runtime.BooleanExtensions.ToBoolean(after);
-            g_signal_group_connect_closure(self_, detailedSignal_, closure_, after_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(closure);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn detailedSignalMarshaller_ = new();
+            detailedSignalMarshaller_.FromManaged(detailedSignal, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var detailedSignal_ = (byte*)detailedSignalMarshaller_.ToUnmanaged();
+            try
+            {
+                g_signal_group_connect_closure(self_, detailedSignal_, closure_, after_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(closure);
+            }
+            finally
+            {
+                detailedSignalMarshaller_.Free();
+            }
         }
 
         /// <summary>

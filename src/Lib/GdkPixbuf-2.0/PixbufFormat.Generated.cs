@@ -47,7 +47,7 @@ namespace GISharp.Lib.GdkPixbuf
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.Description']/*" />
         [GISharp.Runtime.SinceAttribute("2.2")]
-        public GISharp.Runtime.Utf8? Description { get => GetDescription(); }
+        public string? Description { get => GetDescription(); }
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.Extensions']/*" />
         [GISharp.Runtime.SinceAttribute("2.2")]
@@ -55,7 +55,7 @@ namespace GISharp.Lib.GdkPixbuf
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.License']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Runtime.Utf8? License { get => GetLicense(); }
+        public string? License { get => GetLicense(); }
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.MimeTypes']/*" />
         [GISharp.Runtime.SinceAttribute("2.2")]
@@ -63,7 +63,7 @@ namespace GISharp.Lib.GdkPixbuf
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.Name']/*" />
         [GISharp.Runtime.SinceAttribute("2.2")]
-        public GISharp.Runtime.Utf8? Name { get => GetName(); }
+        public string? Name { get => GetName(); }
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.IsDisabled']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
@@ -161,13 +161,13 @@ namespace GISharp.Lib.GdkPixbuf
         partial void CheckGetDescriptionArgs();
 
         [GISharp.Runtime.SinceAttribute("2.2")]
-        private GISharp.Runtime.Utf8? GetDescription()
+        private string? GetDescription()
         {
             CheckGetDescriptionArgs();
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_pixbuf_format_get_description(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -233,13 +233,13 @@ namespace GISharp.Lib.GdkPixbuf
         partial void CheckGetLicenseArgs();
 
         [GISharp.Runtime.SinceAttribute("2.6")]
-        private GISharp.Runtime.Utf8? GetLicense()
+        private string? GetLicense()
         {
             CheckGetLicenseArgs();
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_pixbuf_format_get_license(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -297,13 +297,13 @@ namespace GISharp.Lib.GdkPixbuf
         partial void CheckGetNameArgs();
 
         [GISharp.Runtime.SinceAttribute("2.2")]
-        private GISharp.Runtime.Utf8? GetName()
+        private string? GetName()
         {
             CheckGetNameArgs();
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_pixbuf_format_get_name(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -373,20 +373,30 @@ namespace GISharp.Lib.GdkPixbuf
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* optionKey);
-        partial void CheckIsSaveOptionSupportedArgs(GISharp.Runtime.UnownedUtf8 optionKey);
+        partial void CheckIsSaveOptionSupportedArgs(string optionKey);
 
-        /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.IsSaveOptionSupported(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.IsSaveOptionSupported(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.36")]
-        public bool IsSaveOptionSupported(GISharp.Runtime.UnownedUtf8 optionKey)
+        public bool IsSaveOptionSupported(string optionKey)
         {
+            System.ArgumentNullException.ThrowIfNull(optionKey, nameof(optionKey));
             CheckIsSaveOptionSupportedArgs(optionKey);
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
-            var optionKey_ = (byte*)optionKey.UnsafeHandle;
-            var ret_ = gdk_pixbuf_format_is_save_option_supported(format_,optionKey_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn optionKeyMarshaller_ = new();
+            optionKeyMarshaller_.FromManaged(optionKey, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var optionKey_ = (byte*)optionKeyMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = gdk_pixbuf_format_is_save_option_supported(format_,optionKey_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                optionKeyMarshaller_.Free();
+            }
         }
 
         /// <summary>

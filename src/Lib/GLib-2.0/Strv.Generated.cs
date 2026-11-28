@@ -114,20 +114,30 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* str);
-        partial void CheckContainsArgs(GISharp.Runtime.UnownedUtf8 str);
+        partial void CheckContainsArgs(string str);
 
-        /// <include file="Strv.xmldoc" path="declaration/member[@name='Strv.Contains(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Strv.xmldoc" path="declaration/member[@name='Strv.Contains(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.44")]
-        public bool Contains(GISharp.Runtime.UnownedUtf8 str)
+        public bool Contains(string str)
         {
+            System.ArgumentNullException.ThrowIfNull(str, nameof(str));
             CheckContainsArgs(str);
             var strv_ = (GISharp.Lib.GLib.Strv.UnmanagedStruct*)UnsafeHandle;
-            var str_ = (byte*)str.UnsafeHandle;
-            var ret_ = g_strv_contains(strv_,str_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn strMarshaller_ = new();
+            strMarshaller_.FromManaged(str, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var str_ = (byte*)strMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_strv_contains(strv_,str_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                strMarshaller_.Free();
+            }
         }
 
         /// <summary>

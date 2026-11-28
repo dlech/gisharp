@@ -67,13 +67,13 @@ namespace GISharp.Test.Gio
 
             void IActionMapImplementation.DoAddAction(IAction action) { }
 
-            IAction? IActionMapImplementation.DoLookupAction(UnownedUtf8 actionName)
+            IAction? IActionMapImplementation.DoLookupAction(string actionName)
             {
                 LookupCount++;
                 return null;
             }
 
-            void IActionMapImplementation.DoRemoveAction(UnownedUtf8 actionName) { }
+            void IActionMapImplementation.DoRemoveAction(string actionName) { }
         }
 
         [GType]
@@ -86,13 +86,13 @@ namespace GISharp.Test.Gio
 
             void IActionMapImplementation.DoAddAction(IAction action) { }
 
-            IAction? IActionMapImplementation.DoLookupAction(UnownedUtf8 actionName)
+            IAction? IActionMapImplementation.DoLookupAction(string actionName)
             {
                 Which = 1;
                 return null;
             }
 
-            void IActionMapImplementation.DoRemoveAction(UnownedUtf8 actionName) { }
+            void IActionMapImplementation.DoRemoveAction(string actionName) { }
         }
 
         [GType]
@@ -108,13 +108,13 @@ namespace GISharp.Test.Gio
 
             void IActionMapImplementation.DoAddAction(IAction action) { }
 
-            IAction? IActionMapImplementation.DoLookupAction(UnownedUtf8 actionName)
+            IAction? IActionMapImplementation.DoLookupAction(string actionName)
             {
                 Which = 2;
                 return null;
             }
 
-            void IActionMapImplementation.DoRemoveAction(UnownedUtf8 actionName) { }
+            void IActionMapImplementation.DoRemoveAction(string actionName) { }
         }
 
         [GType]

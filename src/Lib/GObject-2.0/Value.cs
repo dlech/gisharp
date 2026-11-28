@@ -112,7 +112,7 @@ namespace GISharp.Lib.GObject
             }
             if (gtype == GType.String)
             {
-                return (Utf8?)String;
+                return String is string str ? (Utf8)str : null;
             }
             if (gtype == GType.Variant)
             {
@@ -851,7 +851,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.String);
         }
 
-        partial void CheckSetStringArgs(NullableUnownedUtf8 vString)
+        partial void CheckSetStringArgs(string? vString)
         {
             AssertType(GType.String);
         }

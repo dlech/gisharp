@@ -12,7 +12,7 @@ namespace GISharp.Lib.Gio
         internal static readonly GISharp.Runtime.GType _GType = g_action_group_get_type();
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionAddedSignalHandler']/*" />
-        public delegate void ActionAddedSignalHandler(GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        public delegate void ActionAddedSignalHandler(GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.ActionAddedSignal']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
@@ -25,7 +25,7 @@ namespace GISharp.Lib.Gio
             try
             {
                 var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
-                var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
+                var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
                 ((ActionAddedSignalHandler)userData.Callback)(actionGroup, actionName);
@@ -37,7 +37,7 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionEnabledChangedSignalHandler']/*" />
-        public delegate void ActionEnabledChangedSignalHandler(GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, bool enabled);
+        public delegate void ActionEnabledChangedSignalHandler(GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, bool enabled);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.ActionEnabledChangedSignal']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
@@ -50,7 +50,7 @@ namespace GISharp.Lib.Gio
             try
             {
                 var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
-                var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
+                var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
                 var enabled = GISharp.Runtime.BooleanExtensions.IsTrue(enabled_);
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
@@ -63,7 +63,7 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionRemovedSignalHandler']/*" />
-        public delegate void ActionRemovedSignalHandler(GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        public delegate void ActionRemovedSignalHandler(GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.ActionRemovedSignal']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
@@ -76,7 +76,7 @@ namespace GISharp.Lib.Gio
             try
             {
                 var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
-                var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
+                var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
                 ((ActionRemovedSignalHandler)userData.Callback)(actionGroup, actionName);
@@ -88,7 +88,7 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionStateChangedSignalHandler']/*" />
-        public delegate void ActionStateChangedSignalHandler(GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant value);
+        public delegate void ActionStateChangedSignalHandler(GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, GISharp.Lib.GLib.Variant value);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.ActionStateChangedSignal']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
@@ -101,7 +101,7 @@ namespace GISharp.Lib.Gio
             try
             {
                 var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
-                var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
+                var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
                 var value = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)value_, GISharp.Runtime.Transfer.None)!;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
@@ -136,65 +136,65 @@ namespace GISharp.Lib.Gio
     /// </summary>
     public unsafe partial interface IActionGroupImplementation : GISharp.Lib.Gio.IActionGroup
     {
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionAdded(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionAdded(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionAdded))]
-        void DoActionAdded(GISharp.Runtime.UnownedUtf8 actionName);
+        void DoActionAdded(string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionEnabledChanged(GISharp.Runtime.UnownedUtf8,bool)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionEnabledChanged(string,bool)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionEnabledChanged))]
-        void DoActionEnabledChanged(GISharp.Runtime.UnownedUtf8 actionName, bool enabled);
+        void DoActionEnabledChanged(string actionName, bool enabled);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionRemoved(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionRemoved(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionRemoved))]
-        void DoActionRemoved(GISharp.Runtime.UnownedUtf8 actionName);
+        void DoActionRemoved(string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionStateChanged(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionStateChanged(string,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionStateChanged))]
-        void DoActionStateChanged(GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant state);
+        void DoActionStateChanged(string actionName, GISharp.Lib.GLib.Variant state);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActivateAction(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant?)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActivateAction(string,GISharp.Lib.GLib.Variant?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActivateAction))]
-        void DoActivateAction(GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant? parameter);
+        void DoActivateAction(string actionName, GISharp.Lib.GLib.Variant? parameter);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoChangeActionState(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoChangeActionState(string,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedChangeActionState))]
-        void DoChangeActionState(GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant value);
+        void DoChangeActionState(string actionName, GISharp.Lib.GLib.Variant value);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionEnabled(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionEnabled(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionEnabled))]
-        bool DoGetActionEnabled(GISharp.Runtime.UnownedUtf8 actionName);
+        bool DoGetActionEnabled(string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionParameterType(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionParameterType(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionParameterType))]
-        GISharp.Lib.GLib.VariantType? DoGetActionParameterType(GISharp.Runtime.UnownedUtf8 actionName);
+        GISharp.Lib.GLib.VariantType? DoGetActionParameterType(string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionState(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionState(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionState))]
-        GISharp.Lib.GLib.Variant? DoGetActionState(GISharp.Runtime.UnownedUtf8 actionName);
+        GISharp.Lib.GLib.Variant? DoGetActionState(string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionStateHint(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionStateHint(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionStateHint))]
-        GISharp.Lib.GLib.Variant? DoGetActionStateHint(GISharp.Runtime.UnownedUtf8 actionName);
+        GISharp.Lib.GLib.Variant? DoGetActionStateHint(string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionStateType(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionStateType(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionStateType))]
-        GISharp.Lib.GLib.VariantType? DoGetActionStateType(GISharp.Runtime.UnownedUtf8 actionName);
+        GISharp.Lib.GLib.VariantType? DoGetActionStateType(string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoHasAction(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoHasAction(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedHasAction))]
-        bool DoHasAction(GISharp.Runtime.UnownedUtf8 actionName);
+        bool DoHasAction(string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoListActions()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
@@ -239,18 +239,28 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* actionName);
-        static partial void CheckActionAddedArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckActionAddedArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ActionAdded(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ActionAdded(GISharp.Lib.Gio.IActionGroup,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static void ActionAdded(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName)
+        public static void ActionAdded(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckActionAddedArgs(actionGroup, actionName);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            g_action_group_action_added(actionGroup_, actionName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(actionGroup);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_action_group_action_added(actionGroup_, actionName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(actionGroup);
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -284,19 +294,29 @@ namespace GISharp.Lib.Gio
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean enabled);
-        static partial void CheckActionEnabledChangedArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, bool enabled);
+        static partial void CheckActionEnabledChangedArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, bool enabled);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ActionEnabledChanged(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,bool)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ActionEnabledChanged(GISharp.Lib.Gio.IActionGroup,string,bool)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static void ActionEnabledChanged(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, bool enabled)
+        public static void ActionEnabledChanged(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, bool enabled)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckActionEnabledChangedArgs(actionGroup, actionName, enabled);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
             var enabled_ = GISharp.Runtime.BooleanExtensions.ToBoolean(enabled);
-            g_action_group_action_enabled_changed(actionGroup_, actionName_, enabled_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(actionGroup);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_action_group_action_enabled_changed(actionGroup_, actionName_, enabled_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(actionGroup);
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -324,18 +344,28 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* actionName);
-        static partial void CheckActionRemovedArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckActionRemovedArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ActionRemoved(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ActionRemoved(GISharp.Lib.Gio.IActionGroup,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static void ActionRemoved(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName)
+        public static void ActionRemoved(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckActionRemovedArgs(actionGroup, actionName);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            g_action_group_action_removed(actionGroup_, actionName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(actionGroup);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_action_group_action_removed(actionGroup_, actionName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(actionGroup);
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -369,20 +399,30 @@ namespace GISharp.Lib.Gio
         /* <type name="GLib.Variant" type="GVariant*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Variant.UnmanagedStruct* state);
-        static partial void CheckActionStateChangedArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant state);
+        static partial void CheckActionStateChangedArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, GISharp.Lib.GLib.Variant state);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ActionStateChanged(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ActionStateChanged(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static void ActionStateChanged(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant state)
+        public static void ActionStateChanged(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, GISharp.Lib.GLib.Variant state)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckActionStateChangedArgs(actionGroup, actionName, state);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
             var state_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)state.UnsafeHandle;
-            g_action_group_action_state_changed(actionGroup_, actionName_, state_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(actionGroup);
-            System.GC.KeepAlive(state);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_action_group_action_state_changed(actionGroup_, actionName_, state_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(actionGroup);
+                System.GC.KeepAlive(state);
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -452,20 +492,30 @@ namespace GISharp.Lib.Gio
         /* <type name="GLib.Variant" type="GVariant*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GLib.Variant.UnmanagedStruct* parameter);
-        static partial void CheckActivateActionArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant? parameter);
+        static partial void CheckActivateActionArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, GISharp.Lib.GLib.Variant? parameter);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ActivateAction(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant?)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ActivateAction(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static void ActivateAction(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant? parameter)
+        public static void ActivateAction(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, GISharp.Lib.GLib.Variant? parameter)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckActivateActionArgs(actionGroup, actionName, parameter);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
             var parameter_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(parameter?.UnsafeHandle ?? System.IntPtr.Zero);
-            g_action_group_activate_action(actionGroup_, actionName_, parameter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(actionGroup);
-            System.GC.KeepAlive(parameter);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_action_group_activate_action(actionGroup_, actionName_, parameter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(actionGroup);
+                System.GC.KeepAlive(parameter);
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -509,20 +559,30 @@ namespace GISharp.Lib.Gio
         /* <type name="GLib.Variant" type="GVariant*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Variant.UnmanagedStruct* value);
-        static partial void CheckChangeActionStateArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant value);
+        static partial void CheckChangeActionStateArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, GISharp.Lib.GLib.Variant value);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ChangeActionState(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.ChangeActionState(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static void ChangeActionState(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant value)
+        public static void ChangeActionState(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, GISharp.Lib.GLib.Variant value)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckChangeActionStateArgs(actionGroup, actionName, value);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.UnsafeHandle;
-            g_action_group_change_action_state(actionGroup_, actionName_, value_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(actionGroup);
-            System.GC.KeepAlive(value);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_action_group_change_action_state(actionGroup_, actionName_, value_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(actionGroup);
+                System.GC.KeepAlive(value);
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -554,20 +614,30 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* actionName);
-        static partial void CheckGetActionEnabledArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckGetActionEnabledArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.GetActionEnabled(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.GetActionEnabled(GISharp.Lib.Gio.IActionGroup,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static bool GetActionEnabled(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName)
+        public static bool GetActionEnabled(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckGetActionEnabledArgs(actionGroup, actionName);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            var ret_ = g_action_group_get_action_enabled(actionGroup_,actionName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(actionGroup);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_action_group_get_action_enabled(actionGroup_,actionName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(actionGroup);
+                return ret;
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -610,20 +680,30 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* actionName);
-        static partial void CheckGetActionParameterTypeArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckGetActionParameterTypeArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.GetActionParameterType(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.GetActionParameterType(GISharp.Lib.Gio.IActionGroup,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static GISharp.Lib.GLib.VariantType? GetActionParameterType(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName)
+        public static GISharp.Lib.GLib.VariantType? GetActionParameterType(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckGetActionParameterTypeArgs(actionGroup, actionName);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            var ret_ = g_action_group_get_action_parameter_type(actionGroup_,actionName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
-            System.GC.KeepAlive(actionGroup);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_action_group_get_action_parameter_type(actionGroup_,actionName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+                System.GC.KeepAlive(actionGroup);
+                return ret;
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -660,20 +740,30 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* actionName);
-        static partial void CheckGetActionStateArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckGetActionStateArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static GISharp.Lib.GLib.Variant? GetActionState(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName)
+        public static GISharp.Lib.GLib.Variant? GetActionState(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckGetActionStateArgs(actionGroup, actionName);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            var ret_ = g_action_group_get_action_state(actionGroup_,actionName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(actionGroup);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_action_group_get_action_state(actionGroup_,actionName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(actionGroup);
+                return ret;
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -722,20 +812,30 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* actionName);
-        static partial void CheckGetActionStateHintArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckGetActionStateHintArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.GetActionStateHint(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.GetActionStateHint(GISharp.Lib.Gio.IActionGroup,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static GISharp.Lib.GLib.Variant? GetActionStateHint(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName)
+        public static GISharp.Lib.GLib.Variant? GetActionStateHint(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckGetActionStateHintArgs(actionGroup, actionName);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            var ret_ = g_action_group_get_action_state_hint(actionGroup_,actionName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(actionGroup);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_action_group_get_action_state_hint(actionGroup_,actionName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(actionGroup);
+                return ret;
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -781,20 +881,30 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* actionName);
-        static partial void CheckGetActionStateTypeArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckGetActionStateTypeArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.GetActionStateType(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.GetActionStateType(GISharp.Lib.Gio.IActionGroup,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static GISharp.Lib.GLib.VariantType? GetActionStateType(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName)
+        public static GISharp.Lib.GLib.VariantType? GetActionStateType(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckGetActionStateTypeArgs(actionGroup, actionName);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            var ret_ = g_action_group_get_action_state_type(actionGroup_,actionName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
-            System.GC.KeepAlive(actionGroup);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_action_group_get_action_state_type(actionGroup_,actionName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+                System.GC.KeepAlive(actionGroup);
+                return ret;
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -820,20 +930,30 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* actionName);
-        static partial void CheckHasActionArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckHasActionArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.HasAction(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.HasAction(GISharp.Lib.Gio.IActionGroup,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public static bool HasAction(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName)
+        public static bool HasAction(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckHasActionArgs(actionGroup, actionName);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            var ret_ = g_action_group_has_action(actionGroup_,actionName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(actionGroup);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_action_group_has_action(actionGroup_,actionName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(actionGroup);
+                return ret;
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -963,30 +1083,40 @@ namespace GISharp.Lib.Gio
         /* <type name="GLib.Variant" type="GVariant**" is-pointer="1" /> */
         /* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
         GISharp.Lib.GLib.Variant.UnmanagedStruct** state);
-        static partial void CheckTryQueryActionArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckTryQueryActionArgs(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.TryQueryAction(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,bool,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.Variant,GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='ActionGroup.TryQueryAction(GISharp.Lib.Gio.IActionGroup,string,bool,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.Variant,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        public static bool TryQueryAction(this GISharp.Lib.Gio.IActionGroup actionGroup, GISharp.Runtime.UnownedUtf8 actionName, out bool enabled, out GISharp.Lib.GLib.VariantType parameterType, out GISharp.Lib.GLib.VariantType stateType, out GISharp.Lib.GLib.Variant stateHint, out GISharp.Lib.GLib.Variant state)
+        public static bool TryQueryAction(this GISharp.Lib.Gio.IActionGroup actionGroup, string actionName, out bool enabled, out GISharp.Lib.GLib.VariantType parameterType, out GISharp.Lib.GLib.VariantType stateType, out GISharp.Lib.GLib.Variant stateHint, out GISharp.Lib.GLib.Variant state)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckTryQueryActionArgs(actionGroup, actionName);
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)actionGroup.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            GISharp.Runtime.Boolean enabled_;
-            GISharp.Lib.GLib.VariantType.UnmanagedStruct* parameterType_;
-            GISharp.Lib.GLib.VariantType.UnmanagedStruct* stateType_;
-            GISharp.Lib.GLib.Variant.UnmanagedStruct* stateHint_;
-            GISharp.Lib.GLib.Variant.UnmanagedStruct* state_;
-            var ret_ = g_action_group_query_action(actionGroup_,actionName_,&enabled_,&parameterType_,&stateType_,&stateHint_,&state_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            enabled = GISharp.Runtime.BooleanExtensions.IsTrue(enabled_);
-            parameterType = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)parameterType_, GISharp.Runtime.Transfer.None)!;
-            stateType = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)stateType_, GISharp.Runtime.Transfer.None)!;
-            stateHint = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)stateHint_, GISharp.Runtime.Transfer.Full)!;
-            state = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)state_, GISharp.Runtime.Transfer.Full)!;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(actionGroup);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                GISharp.Runtime.Boolean enabled_;
+                GISharp.Lib.GLib.VariantType.UnmanagedStruct* parameterType_;
+                GISharp.Lib.GLib.VariantType.UnmanagedStruct* stateType_;
+                GISharp.Lib.GLib.Variant.UnmanagedStruct* stateHint_;
+                GISharp.Lib.GLib.Variant.UnmanagedStruct* state_;
+                var ret_ = g_action_group_query_action(actionGroup_,actionName_,&enabled_,&parameterType_,&stateType_,&stateHint_,&state_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                enabled = GISharp.Runtime.BooleanExtensions.IsTrue(enabled_);
+                parameterType = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)parameterType_, GISharp.Runtime.Transfer.None)!;
+                stateType = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)stateType_, GISharp.Runtime.Transfer.None)!;
+                stateHint = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)stateHint_, GISharp.Runtime.Transfer.Full)!;
+                state = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)state_, GISharp.Runtime.Transfer.Full)!;
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(actionGroup);
+                return ret;
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
     }
 }

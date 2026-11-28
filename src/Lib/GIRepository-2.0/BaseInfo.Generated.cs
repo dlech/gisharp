@@ -54,10 +54,10 @@ namespace GISharp.Lib.GIRepository
         public GISharp.Lib.GIRepository.BaseInfo Container { get => GetContainer(); }
 
         /// <include file="BaseInfo.xmldoc" path="declaration/member[@name='BaseInfo.Name']/*" />
-        public GISharp.Runtime.UnownedUtf8 Name { get => GetName(); }
+        public string Name { get => GetName(); }
 
         /// <include file="BaseInfo.xmldoc" path="declaration/member[@name='BaseInfo.Namespace']/*" />
-        public GISharp.Runtime.UnownedUtf8 Namespace { get => GetNamespace(); }
+        public string Namespace { get => GetNamespace(); }
 
         /// <include file="BaseInfo.xmldoc" path="declaration/member[@name='BaseInfo.InfoType']/*" />
         public GISharp.Lib.GIRepository.InfoType InfoType { get => GetInfoType(); }
@@ -180,19 +180,29 @@ namespace GISharp.Lib.GIRepository
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckGetAttributeArgs(GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckGetAttributeArgs(string name);
 
-        /// <include file="BaseInfo.xmldoc" path="declaration/member[@name='BaseInfo.GetAttribute(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Runtime.UnownedUtf8 GetAttribute(GISharp.Runtime.UnownedUtf8 name)
+        /// <include file="BaseInfo.xmldoc" path="declaration/member[@name='BaseInfo.GetAttribute(string)']/*" />
+        public string GetAttribute(string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckGetAttributeArgs(name);
             var info_ = (GISharp.Lib.GIRepository.BaseInfo.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_base_info_get_attribute(info_,name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_base_info_get_attribute(info_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -246,13 +256,13 @@ namespace GISharp.Lib.GIRepository
         GISharp.Lib.GIRepository.BaseInfo.UnmanagedStruct* info);
         partial void CheckGetNameArgs();
 
-        private GISharp.Runtime.UnownedUtf8 GetName()
+        private string GetName()
         {
             CheckGetNameArgs();
             var info_ = (GISharp.Lib.GIRepository.BaseInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_base_info_get_name(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -275,13 +285,13 @@ namespace GISharp.Lib.GIRepository
         GISharp.Lib.GIRepository.BaseInfo.UnmanagedStruct* info);
         partial void CheckGetNamespaceArgs();
 
-        private GISharp.Runtime.UnownedUtf8 GetNamespace()
+        private string GetNamespace()
         {
             CheckGetNamespaceArgs();
             var info_ = (GISharp.Lib.GIRepository.BaseInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_base_info_get_namespace(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -436,7 +446,7 @@ namespace GISharp.Lib.GIRepository
         byte** value);
         partial void CheckTryIterateAttributesArgs(ref GISharp.Lib.GIRepository.AttributeIter iterator);
 
-        private bool TryIterateAttributes(ref GISharp.Lib.GIRepository.AttributeIter iterator, out GISharp.Runtime.UnownedUtf8 name, out GISharp.Runtime.UnownedUtf8 value)
+        private bool TryIterateAttributes(ref GISharp.Lib.GIRepository.AttributeIter iterator, out string name, out string value)
         {
             fixed (GISharp.Lib.GIRepository.AttributeIter* iterator_ = &iterator)
             {
@@ -446,8 +456,8 @@ namespace GISharp.Lib.GIRepository
                 byte* value_;
                 var ret_ = g_base_info_iterate_attributes(info_,iterator_,&name_,&value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                name = new GISharp.Runtime.UnownedUtf8(name_);
-                value = new GISharp.Runtime.UnownedUtf8(value_);
+                name = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)name_)!;
+                value = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)value_)!;
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
                 System.GC.KeepAlive(this);
                 return ret;

@@ -199,12 +199,11 @@ namespace GISharp.Test.Gio
             IAction.ParseDetailedName("action", out var actionName, out var target);
             try
             {
-                Assert.That<string>(actionName, Is.EqualTo("action"));
+                Assert.That(actionName, Is.EqualTo("action"));
                 Assert.That(target, Is.Null);
             }
             finally
             {
-                actionName?.Dispose();
                 target?.Dispose();
             }
         }
@@ -215,12 +214,11 @@ namespace GISharp.Test.Gio
             IAction.ParseDetailedName("action::target", out var actionName, out var target);
             try
             {
-                Assert.That<string>(actionName, Is.EqualTo("action"));
+                Assert.That(actionName, Is.EqualTo("action"));
                 Assert.That((string)target!, Is.EqualTo("target"));
             }
             finally
             {
-                actionName?.Dispose();
                 target?.Dispose();
             }
         }
@@ -231,12 +229,11 @@ namespace GISharp.Test.Gio
             IAction.ParseDetailedName("action(42)", out var actionName, out var target);
             try
             {
-                Assert.That<string>(actionName, Is.EqualTo("action"));
+                Assert.That(actionName, Is.EqualTo("action"));
                 Assert.That((int)target!, Is.EqualTo(42));
             }
             finally
             {
-                actionName?.Dispose();
                 target?.Dispose();
             }
         }

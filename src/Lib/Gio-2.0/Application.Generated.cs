@@ -78,11 +78,11 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.ApplicationId']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public GISharp.Runtime.NullableUnownedUtf8 ApplicationId { get => GetApplicationId(); set => SetApplicationId(value); }
+        public string? ApplicationId { get => GetApplicationId(); set => SetApplicationId(value); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DbusObjectPath']/*" />
         [GISharp.Runtime.SinceAttribute("2.34")]
-        public GISharp.Runtime.NullableUnownedUtf8 DbusObjectPath { get => GetDbusObjectPath(); }
+        public string? DbusObjectPath { get => GetDbusObjectPath(); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Flags']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
@@ -106,11 +106,12 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.ResourceBasePath']/*" />
         [GISharp.Runtime.SinceAttribute("2.42")]
-        public GISharp.Runtime.NullableUnownedUtf8 ResourceBasePath { get => GetResourceBasePath(); set => SetResourceBasePath(value); }
+        public string? ResourceBasePath { get => GetResourceBasePath(); set => SetResourceBasePath(value); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Version']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
-        public GISharp.Runtime.NullableUnownedUtf8 Version { get => GetVersion(); set => SetVersion(value.Value); }
+        [System.Diagnostics.CodeAnalysis.DisallowNullAttribute]
+        public string? Version { get => GetVersion(); set => SetVersion(value!); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -152,20 +153,29 @@ namespace GISharp.Lib.Gio
         /* <type name="ApplicationFlags" type="GApplicationFlags" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gio.ApplicationFlags flags);
-        static partial void CheckNewArgs(GISharp.Runtime.NullableUnownedUtf8 applicationId, GISharp.Lib.Gio.ApplicationFlags flags);
+        static partial void CheckNewArgs(string? applicationId, GISharp.Lib.Gio.ApplicationFlags flags);
 
-        static GISharp.Lib.Gio.Application.UnmanagedStruct* New(GISharp.Runtime.NullableUnownedUtf8 applicationId, GISharp.Lib.Gio.ApplicationFlags flags)
+        static GISharp.Lib.Gio.Application.UnmanagedStruct* New(string? applicationId, GISharp.Lib.Gio.ApplicationFlags flags)
         {
             CheckNewArgs(applicationId, flags);
-            var applicationId_ = (byte*)applicationId.UnsafeHandle;
             var flags_ = (GISharp.Lib.Gio.ApplicationFlags)flags;
-            var ret_ = g_application_new(applicationId_,flags_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn applicationIdMarshaller_ = new();
+            applicationIdMarshaller_.FromManaged(applicationId, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var applicationId_ = (byte*)applicationIdMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_application_new(applicationId_,flags_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                return ret_;
+            }
+            finally
+            {
+                applicationIdMarshaller_.Free();
+            }
         }
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Application(GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.Gio.ApplicationFlags)']/*" />
-        public Application(GISharp.Runtime.NullableUnownedUtf8 applicationId, GISharp.Lib.Gio.ApplicationFlags flags) : this((System.IntPtr)New(applicationId, flags), GISharp.Runtime.Transfer.Full)
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Application(string?,GISharp.Lib.Gio.ApplicationFlags)']/*" />
+        public Application(string? applicationId, GISharp.Lib.Gio.ApplicationFlags flags) : this((System.IntPtr)New(applicationId, flags), GISharp.Runtime.Transfer.Full)
         {
         }
 
@@ -278,7 +288,7 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='OpenSignalHandler']/*" />
-        public delegate void OpenSignalHandler(GISharp.Lib.Gio.Application application, GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, GISharp.Runtime.UnownedUtf8 hint);
+        public delegate void OpenSignalHandler(GISharp.Lib.Gio.Application application, GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, string hint);
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.OpenSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("open", When = GISharp.Runtime.EmissionStage.Last)]
@@ -291,7 +301,7 @@ namespace GISharp.Lib.Gio
             {
                 var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
                 var files = new GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile>(files_, (int)nFiles_);
-                var hint = new GISharp.Runtime.UnownedUtf8(hint_);
+                var hint = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)hint_)!;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
                 ((OpenSignalHandler)userData.Callback)(application, files, hint);
@@ -465,17 +475,27 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* applicationId);
-        static partial void CheckIdIsValidArgs(GISharp.Runtime.UnownedUtf8 applicationId);
+        static partial void CheckIdIsValidArgs(string applicationId);
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.IdIsValid(GISharp.Runtime.UnownedUtf8)']/*" />
-        public static bool IdIsValid(GISharp.Runtime.UnownedUtf8 applicationId)
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.IdIsValid(string)']/*" />
+        public static bool IdIsValid(string applicationId)
         {
+            System.ArgumentNullException.ThrowIfNull(applicationId, nameof(applicationId));
             CheckIdIsValidArgs(applicationId);
-            var applicationId_ = (byte*)applicationId.UnsafeHandle;
-            var ret_ = g_application_id_is_valid(applicationId_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn applicationIdMarshaller_ = new();
+            applicationIdMarshaller_.FromManaged(applicationId, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var applicationId_ = (byte*)applicationIdMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_application_id_is_valid(applicationId_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
+            finally
+            {
+                applicationIdMarshaller_.Free();
+            }
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -587,23 +607,40 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* argDescription);
-        partial void CheckAddMainOptionArgs(GISharp.Runtime.UnownedUtf8 longName, sbyte shortName, GISharp.Lib.GLib.OptionFlags flags, GISharp.Lib.GLib.OptionArg arg, GISharp.Runtime.UnownedUtf8 description, GISharp.Runtime.NullableUnownedUtf8 argDescription);
+        partial void CheckAddMainOptionArgs(string longName, sbyte shortName, GISharp.Lib.GLib.OptionFlags flags, GISharp.Lib.GLib.OptionArg arg, string description, string? argDescription);
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.AddMainOption(GISharp.Runtime.UnownedUtf8,sbyte,GISharp.Lib.GLib.OptionFlags,GISharp.Lib.GLib.OptionArg,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.AddMainOption(string,sbyte,GISharp.Lib.GLib.OptionFlags,GISharp.Lib.GLib.OptionArg,string,string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.42")]
-        public void AddMainOption(GISharp.Runtime.UnownedUtf8 longName, sbyte shortName, GISharp.Lib.GLib.OptionFlags flags, GISharp.Lib.GLib.OptionArg arg, GISharp.Runtime.UnownedUtf8 description, GISharp.Runtime.NullableUnownedUtf8 argDescription)
+        public void AddMainOption(string longName, sbyte shortName, GISharp.Lib.GLib.OptionFlags flags, GISharp.Lib.GLib.OptionArg arg, string description, string? argDescription)
         {
+            System.ArgumentNullException.ThrowIfNull(longName, nameof(longName));
+            System.ArgumentNullException.ThrowIfNull(description, nameof(description));
             CheckAddMainOptionArgs(longName, shortName, flags, arg, description, argDescription);
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            var longName_ = (byte*)longName.UnsafeHandle;
             var shortName_ = (sbyte)shortName;
             var flags_ = (GISharp.Lib.GLib.OptionFlags)flags;
             var arg_ = (GISharp.Lib.GLib.OptionArg)arg;
-            var description_ = (byte*)description.UnsafeHandle;
-            var argDescription_ = (byte*)argDescription.UnsafeHandle;
-            g_application_add_main_option(application_, longName_, shortName_, flags_, arg_, description_, argDescription_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn longNameMarshaller_ = new();
+            longNameMarshaller_.FromManaged(longName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var longName_ = (byte*)longNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn descriptionMarshaller_ = new();
+            descriptionMarshaller_.FromManaged(description, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var description_ = (byte*)descriptionMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn argDescriptionMarshaller_ = new();
+            argDescriptionMarshaller_.FromManaged(argDescription, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var argDescription_ = (byte*)argDescriptionMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_add_main_option(application_, longName_, shortName_, flags_, arg_, description_, argDescription_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                longNameMarshaller_.Free();
+                descriptionMarshaller_.Free();
+                argDescriptionMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -810,20 +847,30 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* property);
-        partial void CheckBindBusyPropertyArgs(GISharp.Lib.GObject.Object @object, GISharp.Runtime.UnownedUtf8 property);
+        partial void CheckBindBusyPropertyArgs(GISharp.Lib.GObject.Object @object, string property);
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.BindBusyProperty(GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.BindBusyProperty(GISharp.Lib.GObject.Object,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.44")]
-        public void BindBusyProperty(GISharp.Lib.GObject.Object @object, GISharp.Runtime.UnownedUtf8 property)
+        public void BindBusyProperty(GISharp.Lib.GObject.Object @object, string property)
         {
+            System.ArgumentNullException.ThrowIfNull(property, nameof(property));
             CheckBindBusyPropertyArgs(@object, property);
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)@object.UnsafeHandle;
-            var property_ = (byte*)property.UnsafeHandle;
-            g_application_bind_busy_property(application_, @object_, property_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(@object);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn propertyMarshaller_ = new();
+            propertyMarshaller_.FromManaged(property, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var property_ = (byte*)propertyMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_bind_busy_property(application_, @object_, property_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(@object);
+            }
+            finally
+            {
+                propertyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -846,13 +893,13 @@ namespace GISharp.Lib.Gio
         partial void CheckGetApplicationIdArgs();
 
         [GISharp.Runtime.SinceAttribute("2.28")]
-        private GISharp.Runtime.NullableUnownedUtf8 GetApplicationId()
+        private string? GetApplicationId()
         {
             CheckGetApplicationIdArgs();
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_application_get_application_id(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -895,13 +942,13 @@ namespace GISharp.Lib.Gio
         partial void CheckGetDbusObjectPathArgs();
 
         [GISharp.Runtime.SinceAttribute("2.34")]
-        private GISharp.Runtime.NullableUnownedUtf8 GetDbusObjectPath()
+        private string? GetDbusObjectPath()
         {
             CheckGetDbusObjectPathArgs();
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_application_get_dbus_object_path(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1117,13 +1164,13 @@ namespace GISharp.Lib.Gio
         partial void CheckGetResourceBasePathArgs();
 
         [GISharp.Runtime.SinceAttribute("2.42")]
-        private GISharp.Runtime.NullableUnownedUtf8 GetResourceBasePath()
+        private string? GetResourceBasePath()
         {
             CheckGetResourceBasePathArgs();
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_application_get_resource_base_path(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1148,13 +1195,13 @@ namespace GISharp.Lib.Gio
         partial void CheckGetVersionArgs();
 
         [GISharp.Runtime.SinceAttribute("2.80")]
-        private GISharp.Runtime.NullableUnownedUtf8 GetVersion()
+        private string? GetVersion()
         {
             CheckGetVersionArgs();
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_application_get_version(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1291,22 +1338,32 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* hint);
-        partial void CheckOpenArgs(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, GISharp.Runtime.UnownedUtf8 hint);
+        partial void CheckOpenArgs(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, string hint);
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Open(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.Gio.IFile&gt;,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Open(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.Gio.IFile&gt;,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        public void Open(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, GISharp.Runtime.UnownedUtf8 hint)
+        public void Open(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, string hint)
         {
             fixed (System.IntPtr* filesData_ = files)
             {
+                System.ArgumentNullException.ThrowIfNull(hint, nameof(hint));
                 CheckOpenArgs(files, hint);
                 var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
                 var files_ = (GISharp.Lib.Gio.File.UnmanagedStruct**)filesData_;
                 var nFiles_ = (int)files.Length;
-                var hint_ = (byte*)hint.UnsafeHandle;
-                g_application_open(application_, files_, nFiles_, hint_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn hintMarshaller_ = new();
+                hintMarshaller_.FromManaged(hint, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var hint_ = (byte*)hintMarshaller_.ToUnmanaged();
+                try
+                {
+                    g_application_open(application_, files_, nFiles_, hint_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
+                finally
+                {
+                    hintMarshaller_.Free();
+                }
             }
         }
 
@@ -1685,17 +1742,26 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* applicationId);
-        partial void CheckSetApplicationIdArgs(GISharp.Runtime.NullableUnownedUtf8 applicationId);
+        partial void CheckSetApplicationIdArgs(string? applicationId);
 
         [GISharp.Runtime.SinceAttribute("2.28")]
-        private void SetApplicationId(GISharp.Runtime.NullableUnownedUtf8 applicationId)
+        private void SetApplicationId(string? applicationId)
         {
             CheckSetApplicationIdArgs(applicationId);
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            var applicationId_ = (byte*)applicationId.UnsafeHandle;
-            g_application_set_application_id(application_, applicationId_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn applicationIdMarshaller_ = new();
+            applicationIdMarshaller_.FromManaged(applicationId, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var applicationId_ = (byte*)applicationIdMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_set_application_id(application_, applicationId_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                applicationIdMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1845,18 +1911,27 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* description);
-        partial void CheckSetOptionContextDescriptionArgs(GISharp.Runtime.NullableUnownedUtf8 description);
+        partial void CheckSetOptionContextDescriptionArgs(string? description);
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.SetOptionContextDescription(GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.SetOptionContextDescription(string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.56")]
-        public void SetOptionContextDescription(GISharp.Runtime.NullableUnownedUtf8 description)
+        public void SetOptionContextDescription(string? description)
         {
             CheckSetOptionContextDescriptionArgs(description);
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            var description_ = (byte*)description.UnsafeHandle;
-            g_application_set_option_context_description(application_, description_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn descriptionMarshaller_ = new();
+            descriptionMarshaller_.FromManaged(description, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var description_ = (byte*)descriptionMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_set_option_context_description(application_, description_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                descriptionMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1889,18 +1964,27 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* parameterString);
-        partial void CheckSetOptionContextParameterStringArgs(GISharp.Runtime.NullableUnownedUtf8 parameterString);
+        partial void CheckSetOptionContextParameterStringArgs(string? parameterString);
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.SetOptionContextParameterString(GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.SetOptionContextParameterString(string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.56")]
-        public void SetOptionContextParameterString(GISharp.Runtime.NullableUnownedUtf8 parameterString)
+        public void SetOptionContextParameterString(string? parameterString)
         {
             CheckSetOptionContextParameterStringArgs(parameterString);
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            var parameterString_ = (byte*)parameterString.UnsafeHandle;
-            g_application_set_option_context_parameter_string(application_, parameterString_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn parameterStringMarshaller_ = new();
+            parameterStringMarshaller_.FromManaged(parameterString, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var parameterString_ = (byte*)parameterStringMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_set_option_context_parameter_string(application_, parameterString_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                parameterStringMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1929,18 +2013,27 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* summary);
-        partial void CheckSetOptionContextSummaryArgs(GISharp.Runtime.NullableUnownedUtf8 summary);
+        partial void CheckSetOptionContextSummaryArgs(string? summary);
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.SetOptionContextSummary(GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.SetOptionContextSummary(string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.56")]
-        public void SetOptionContextSummary(GISharp.Runtime.NullableUnownedUtf8 summary)
+        public void SetOptionContextSummary(string? summary)
         {
             CheckSetOptionContextSummaryArgs(summary);
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            var summary_ = (byte*)summary.UnsafeHandle;
-            g_application_set_option_context_summary(application_, summary_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn summaryMarshaller_ = new();
+            summaryMarshaller_.FromManaged(summary, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var summary_ = (byte*)summaryMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_set_option_context_summary(application_, summary_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                summaryMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2003,17 +2096,26 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* resourcePath);
-        partial void CheckSetResourceBasePathArgs(GISharp.Runtime.NullableUnownedUtf8 resourcePath);
+        partial void CheckSetResourceBasePathArgs(string? resourcePath);
 
         [GISharp.Runtime.SinceAttribute("2.42")]
-        private void SetResourceBasePath(GISharp.Runtime.NullableUnownedUtf8 resourcePath)
+        private void SetResourceBasePath(string? resourcePath)
         {
             CheckSetResourceBasePathArgs(resourcePath);
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            var resourcePath_ = (byte*)resourcePath.UnsafeHandle;
-            g_application_set_resource_base_path(application_, resourcePath_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn resourcePathMarshaller_ = new();
+            resourcePathMarshaller_.FromManaged(resourcePath, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var resourcePath_ = (byte*)resourcePathMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_set_resource_base_path(application_, resourcePath_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                resourcePathMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2043,17 +2145,27 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* version);
-        partial void CheckSetVersionArgs(GISharp.Runtime.UnownedUtf8 version);
+        partial void CheckSetVersionArgs(string version);
 
         [GISharp.Runtime.SinceAttribute("2.80")]
-        private void SetVersion(GISharp.Runtime.UnownedUtf8 version)
+        private void SetVersion(string version)
         {
+            System.ArgumentNullException.ThrowIfNull(version, nameof(version));
             CheckSetVersionArgs(version);
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            var version_ = (byte*)version.UnsafeHandle;
-            g_application_set_version(application_, version_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn versionMarshaller_ = new();
+            versionMarshaller_.FromManaged(version, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var version_ = (byte*)versionMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_set_version(application_, version_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                versionMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2084,20 +2196,30 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* property);
-        partial void CheckUnbindBusyPropertyArgs(GISharp.Lib.GObject.Object @object, GISharp.Runtime.UnownedUtf8 property);
+        partial void CheckUnbindBusyPropertyArgs(GISharp.Lib.GObject.Object @object, string property);
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.UnbindBusyProperty(GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.UnbindBusyProperty(GISharp.Lib.GObject.Object,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.44")]
-        public void UnbindBusyProperty(GISharp.Lib.GObject.Object @object, GISharp.Runtime.UnownedUtf8 property)
+        public void UnbindBusyProperty(GISharp.Lib.GObject.Object @object, string property)
         {
+            System.ArgumentNullException.ThrowIfNull(property, nameof(property));
             CheckUnbindBusyPropertyArgs(@object, property);
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)@object.UnsafeHandle;
-            var property_ = (byte*)property.UnsafeHandle;
-            g_application_unbind_busy_property(application_, @object_, property_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(@object);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn propertyMarshaller_ = new();
+            propertyMarshaller_.FromManaged(property, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var property_ = (byte*)propertyMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_unbind_busy_property(application_, @object_, property_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(@object);
+            }
+            finally
+            {
+                propertyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2174,18 +2296,28 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* id);
-        partial void CheckWithdrawNotificationArgs(GISharp.Runtime.UnownedUtf8 id);
+        partial void CheckWithdrawNotificationArgs(string id);
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.WithdrawNotification(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.WithdrawNotification(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.40")]
-        public void WithdrawNotification(GISharp.Runtime.UnownedUtf8 id)
+        public void WithdrawNotification(string id)
         {
+            System.ArgumentNullException.ThrowIfNull(id, nameof(id));
             CheckWithdrawNotificationArgs(id);
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            var id_ = (byte*)id.UnsafeHandle;
-            g_application_withdraw_notification(application_, id_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn idMarshaller_ = new();
+            idMarshaller_.FromManaged(id, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var id_ = (byte*)idMarshaller_.ToUnmanaged();
+            try
+            {
+                g_application_withdraw_notification(application_, id_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                idMarshaller_.Free();
+            }
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoActivate()']/*" />
@@ -2291,20 +2423,30 @@ namespace GISharp.Lib.Gio
             return ret;
         }
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoOpen(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.Gio.IFile&gt;,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoOpen(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.Gio.IFile&gt;,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedOpen))]
-        protected virtual void DoOpen(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, GISharp.Runtime.UnownedUtf8 hint)
+        protected virtual void DoOpen(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, string hint)
         {
             fixed (System.IntPtr* filesData_ = files)
             {
+                System.ArgumentNullException.ThrowIfNull(hint, nameof(hint));
                 var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
                 var files_ = (GISharp.Lib.Gio.File.UnmanagedStruct**)filesData_;
                 var nFiles_ = (int)files.Length;
-                var hint_ = (byte*)hint.UnsafeHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedOpen>(_GType)!(application_, files_, nFiles_, hint_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn hintMarshaller_ = new();
+                hintMarshaller_.FromManaged(hint, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var hint_ = (byte*)hintMarshaller_.ToUnmanaged();
+                try
+                {
+                    GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedOpen>(_GType)!(application_, files_, nFiles_, hint_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
+                finally
+                {
+                    hintMarshaller_.Free();
+                }
             }
         }
 

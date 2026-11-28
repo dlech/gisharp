@@ -25,7 +25,7 @@ the newly allocated path
 </returns>
 </member>
 
-<member name='FilenameExtensions.FromUri(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.Utf8?)'>
+<member name='FilenameExtensions.FromUri(string,string?)'>
 <summary>
 Converts an escaped ASCII-encoded URI to a local filename in the
 encoding used for filenames.
@@ -47,7 +47,7 @@ On error
 </exception>
 </member>
 
-<member name='FilenameExtensions.FromUtf8(GISharp.Runtime.UnownedUtf8,int,int,int)'>
+<member name='FilenameExtensions.FromUtf8(string,int,int,int)'>
 <summary>
 Converts a string from UTF-8 to the encoding GLib uses for
 filenames. Note that on Windows GLib uses UTF-8 for filenames;
@@ -237,7 +237,7 @@ a string containing
 </returns>
 </member>
 
-<member name='FilenameExtensions.ToUri(GISharp.Runtime.Filename,GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='FilenameExtensions.ToUri(GISharp.Runtime.Filename,string?)'>
 <summary>
 Converts an absolute filename to an escaped ASCII-encoded URI, with the path
 component following Section 3.3. of RFC 2396.

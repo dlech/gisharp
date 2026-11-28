@@ -359,7 +359,7 @@ true if a source was found and removed, false otherwise
 </returns>
 </member>
 
-<member name='Source.SetNameById(uint,GISharp.Runtime.UnownedUtf8)'>
+<member name='Source.SetNameById(uint,string)'>
 <summary>
 Sets the name of a source using its ID.
 </summary>
@@ -753,17 +753,6 @@ of this instance.
 </remarks>
 <param name="funcs">
 the new source functions
-</param>
-</member>
-
-<member name='Source.SetStaticName(GISharp.Runtime.UnownedUtf8)'>
-<summary>
-A variant of [method<c>gLib</c>.Source.set_name] that does not
-duplicate the <paramref name="name"/>, and can only be used with
-string literals.
-</summary>
-<param name="name">
-debug name for the source
 </param>
 </member>
 

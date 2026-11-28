@@ -67,7 +67,7 @@ context is the default #GMainContext.
 
 <member name='Task.Name'>
 <summary>
-Gets this instance’s name. See <see cref="Task.SetName(GISharp.Runtime.NullableUnownedUtf8)"/>.
+Gets this instance’s name. See <see cref="Task.SetName(string)"/>.
 </summary>
 </member>
 
@@ -342,7 +342,7 @@ the integer (#gssize) result of a task function.
 </param>
 </member>
 
-<member name='Task.ReturnNewErrorLiteral(GISharp.Lib.GLib.Quark,int,GISharp.Runtime.UnownedUtf8)'>
+<member name='Task.ReturnNewErrorLiteral(GISharp.Lib.GLib.Quark,int,string)'>
 <summary>
 Sets this instance’s result to a new [type<c>gLib</c>.Error] created from <paramref name="domain"/>, <paramref name="code"/>,
 <paramref name="message"/> and completes the task.
@@ -434,24 +434,6 @@ whether the task returns automatically when
   match <paramref name="returnOnCancel"/>. <c>false</c> if this instance has already been
   cancelled.
 </returns>
-</member>
-
-<member name='Task.SetStaticName(GISharp.Runtime.NullableUnownedUtf8)'>
-<summary>
-Sets this instance’s name, used in debugging and profiling.
-</summary>
-<remarks>
-<para>
-This is a variant of <see cref="Task.SetName(GISharp.Runtime.NullableUnownedUtf8)"/> that avoids copying <paramref name="name"/>.
-</para>
-<para>
-This function is called automatically by [method<c>gio</c>.Task.set_source_tag]
-unless a name is set.
-</para>
-</remarks>
-<param name="name">
-a human readable name for the task. Must be a string literal
-</param>
 </member>
 
 <member name='Task'>

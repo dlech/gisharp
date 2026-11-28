@@ -67,7 +67,7 @@ namespace GISharp.Lib.GLib
 
         /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.TimezoneAbbreviation']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public GISharp.Runtime.UnownedUtf8 TimezoneAbbreviation { get => GetTimezoneAbbreviation(); }
+        public string TimezoneAbbreviation { get => GetTimezoneAbbreviation(); }
 
         /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.UtcOffset']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
@@ -294,20 +294,30 @@ namespace GISharp.Lib.GLib
         /* <type name="TimeZone" type="GTimeZone*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GLib.TimeZone.UnmanagedStruct* defaultTz);
-        static partial void CheckFromIso8601Args(GISharp.Runtime.UnownedUtf8 text, GISharp.Lib.GLib.TimeZone? defaultTz);
+        static partial void CheckFromIso8601Args(string text, GISharp.Lib.GLib.TimeZone? defaultTz);
 
-        /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.FromIso8601(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.TimeZone?)']/*" />
+        /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.FromIso8601(string,GISharp.Lib.GLib.TimeZone?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.56")]
-        public static GISharp.Lib.GLib.DateTime? FromIso8601(GISharp.Runtime.UnownedUtf8 text, GISharp.Lib.GLib.TimeZone? defaultTz)
+        public static GISharp.Lib.GLib.DateTime? FromIso8601(string text, GISharp.Lib.GLib.TimeZone? defaultTz)
         {
+            System.ArgumentNullException.ThrowIfNull(text, nameof(text));
             CheckFromIso8601Args(text, defaultTz);
-            var text_ = (byte*)text.UnsafeHandle;
             var defaultTz_ = (GISharp.Lib.GLib.TimeZone.UnmanagedStruct*)(defaultTz?.UnsafeHandle ?? System.IntPtr.Zero);
-            var ret_ = g_date_time_new_from_iso8601(text_,defaultTz_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(defaultTz);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn textMarshaller_ = new();
+            textMarshaller_.FromManaged(text, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var text_ = (byte*)textMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_date_time_new_from_iso8601(text_,defaultTz_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(defaultTz);
+                return ret;
+            }
+            finally
+            {
+                textMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1621,20 +1631,30 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* format);
-        partial void CheckFormatArgs(GISharp.Runtime.UnownedUtf8 format);
+        partial void CheckFormatArgs(string format);
 
-        /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.Format(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.Format(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public GISharp.Runtime.Utf8? Format(GISharp.Runtime.UnownedUtf8 format)
+        public string? Format(string format)
         {
+            System.ArgumentNullException.ThrowIfNull(format, nameof(format));
             CheckFormatArgs(format);
             var datetime_ = (GISharp.Lib.GLib.DateTime.UnmanagedStruct*)UnsafeHandle;
-            var format_ = (byte*)format.UnsafeHandle;
-            var ret_ = g_date_time_format(datetime_,format_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn formatMarshaller_ = new();
+            formatMarshaller_.FromManaged(format, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var format_ = (byte*)formatMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_date_time_format(datetime_,format_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                formatMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1667,13 +1687,13 @@ namespace GISharp.Lib.GLib
 
         /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.FormatIso8601()']/*" />
         [GISharp.Runtime.SinceAttribute("2.62")]
-        public GISharp.Runtime.Utf8? FormatIso8601()
+        public string? FormatIso8601()
         {
             CheckFormatIso8601Args();
             var datetime_ = (GISharp.Lib.GLib.DateTime.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_date_time_format_iso8601(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -2023,13 +2043,13 @@ namespace GISharp.Lib.GLib
         partial void CheckGetTimezoneAbbreviationArgs();
 
         [GISharp.Runtime.SinceAttribute("2.26")]
-        private GISharp.Runtime.UnownedUtf8 GetTimezoneAbbreviation()
+        private string GetTimezoneAbbreviation()
         {
             CheckGetTimezoneAbbreviationArgs();
             var datetime_ = (GISharp.Lib.GLib.DateTime.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_date_time_get_timezone_abbreviation(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }

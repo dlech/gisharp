@@ -14,6 +14,28 @@ namespace GISharp.Lib.GObject
     {
         private static readonly GType _GType = GType.Param;
 
+        /// <summary>
+        /// Throws if <paramref name="flags"/> includes <see cref="ParamFlags.StaticName"/>,
+        /// <see cref="ParamFlags.StaticNick"/> or <see cref="ParamFlags.StaticBlurb"/>.
+        /// </summary>
+        /// <remarks>
+        /// With these flags, the parameter spec keeps pointers to the strings
+        /// instead of copying them, but managed strings are only copied for
+        /// the duration of the call that creates it.
+        /// </remarks>
+        internal static void ThrowIfStaticStrings(ParamFlags flags)
+        {
+            const ParamFlags staticStrings =
+                ParamFlags.StaticName | ParamFlags.StaticNick | ParamFlags.StaticBlurb;
+            if ((flags & staticStrings) != 0)
+            {
+                throw new ArgumentException(
+                    "Static strings are not supported for managed strings",
+                    nameof(flags)
+                );
+            }
+        }
+
         private static readonly Quark managedProxyGCHandleQuark = Quark.FromString(
             "gisharp-gobject-paramspec-managed-proxy-instance-quark"
         );

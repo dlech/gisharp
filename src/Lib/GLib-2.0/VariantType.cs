@@ -225,7 +225,7 @@ namespace GISharp.Lib.GLib
         public static VariantType VariantDictionary => new(vardict);
         static readonly Utf8 vardict = "a{sv}";
 
-        static partial void CheckNewArgs(UnownedUtf8 typeString)
+        static partial void CheckNewArgs(string typeString)
         {
             if (!StringIsValid(typeString))
             {

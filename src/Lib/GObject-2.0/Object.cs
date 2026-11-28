@@ -1016,7 +1016,7 @@ namespace GISharp.Lib.GObject
             try
             {
                 value_.Set(value);
-                SetProperty(propertyName, value_);
+                SetProperty(propertyName, in value_);
             }
             finally
             {

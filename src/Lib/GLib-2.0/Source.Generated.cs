@@ -75,7 +75,8 @@ namespace GISharp.Lib.GLib
 
         /// <include file="Source.xmldoc" path="declaration/member[@name='Source.Name']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public GISharp.Runtime.NullableUnownedUtf8 Name { get => GetName(); set => SetName(value.Value); }
+        [System.Diagnostics.CodeAnalysis.DisallowNullAttribute]
+        public string? Name { get => GetName(); set => SetName(value!); }
 
         /// <include file="Source.xmldoc" path="declaration/member[@name='Source.Priority']/*" />
         public int Priority { get => GetPriority(); set => SetPriority(value); }
@@ -338,17 +339,27 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        static partial void CheckSetNameByIdArgs(uint tag, GISharp.Runtime.UnownedUtf8 name);
+        static partial void CheckSetNameByIdArgs(uint tag, string name);
 
-        /// <include file="Source.xmldoc" path="declaration/member[@name='Source.SetNameById(uint,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Source.xmldoc" path="declaration/member[@name='Source.SetNameById(uint,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public static void SetNameById(uint tag, GISharp.Runtime.UnownedUtf8 name)
+        public static void SetNameById(uint tag, string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckSetNameByIdArgs(tag, name);
             var tag_ = (uint)tag;
-            var name_ = (byte*)name.UnsafeHandle;
-            g_source_set_name_by_id(tag_, name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_source_set_name_by_id(tag_, name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -885,13 +896,13 @@ namespace GISharp.Lib.GLib
         partial void CheckGetNameArgs();
 
         [GISharp.Runtime.SinceAttribute("2.26")]
-        private GISharp.Runtime.NullableUnownedUtf8 GetName()
+        private string? GetName()
         {
             CheckGetNameArgs();
             var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_source_get_name(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1644,17 +1655,27 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckSetNameArgs(GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckSetNameArgs(string name);
 
         [GISharp.Runtime.SinceAttribute("2.26")]
-        private void SetName(GISharp.Runtime.UnownedUtf8 name)
+        private void SetName(string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckSetNameArgs(name);
             var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            g_source_set_name(source_, name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_source_set_name(source_, name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1788,19 +1809,6 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckSetStaticNameArgs(GISharp.Runtime.UnownedUtf8 name);
-
-        /// <include file="Source.xmldoc" path="declaration/member[@name='Source.SetStaticName(GISharp.Runtime.UnownedUtf8)']/*" />
-        [GISharp.Runtime.SinceAttribute("2.70")]
-        public void SetStaticName(GISharp.Runtime.UnownedUtf8 name)
-        {
-            CheckSetStaticNameArgs(name);
-            var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            g_source_set_static_name(source_, name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-        }
 
         /// <summary>
         /// Decreases the reference count of a source by one.

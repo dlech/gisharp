@@ -81,7 +81,7 @@ namespace GISharp.Lib.GObject
 
     /// <include file="TypeValueLCopyFunc.xmldoc" path="declaration/member[@name='TypeValueLCopyFunc']/*" />
     [GISharp.Runtime.SinceAttribute("2.78")]
-    public delegate GISharp.Runtime.Utf8? TypeValueLCopyFunc(in GISharp.Lib.GObject.Value value, System.ReadOnlySpan<GISharp.Lib.GObject.TypeCValue> collectValues, uint collectFlags);
+    public delegate string? TypeValueLCopyFunc(in GISharp.Lib.GObject.Value value, System.ReadOnlySpan<GISharp.Lib.GObject.TypeCValue> collectValues, uint collectFlags);
 
     /// <summary>
     /// Class for marshalling <see cref="TypeValueLCopyFunc"/> methods.
@@ -93,7 +93,7 @@ namespace GISharp.Lib.GObject
         /// </summary>
         public static GISharp.Lib.GObject.TypeValueLCopyFunc FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Value*, uint, GISharp.Lib.GObject.TypeCValue*, uint, byte*> callback_, System.IntPtr userData_)
         {
-            GISharp.Runtime.Utf8? managedCallback(in GISharp.Lib.GObject.Value value, System.ReadOnlySpan<GISharp.Lib.GObject.TypeCValue> collectValues, uint collectFlags)
+            string? managedCallback(in GISharp.Lib.GObject.Value value, System.ReadOnlySpan<GISharp.Lib.GObject.TypeCValue> collectValues, uint collectFlags)
             {
                 fixed (GISharp.Lib.GObject.TypeCValue* collectValuesData_ = collectValues)
                 {
@@ -104,7 +104,7 @@ namespace GISharp.Lib.GObject
                         var collectFlags_ = (uint)collectFlags;
                         var ret_ = callback_(value_,nCollectValues_,collectValues_,collectFlags_);
                         GISharp.Runtime.GMarshal.PopUnhandledException();
-                        var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                        var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
                         return ret;
                     }
                 }

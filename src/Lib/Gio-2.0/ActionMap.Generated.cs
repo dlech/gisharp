@@ -40,15 +40,15 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedAddAction))]
         void DoAddAction(GISharp.Lib.Gio.IAction action);
 
-        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMapImplementation.DoLookupAction(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMapImplementation.DoLookupAction(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedLookupAction))]
-        GISharp.Lib.Gio.IAction? DoLookupAction(GISharp.Runtime.UnownedUtf8 actionName);
+        GISharp.Lib.Gio.IAction? DoLookupAction(string actionName);
 
-        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMapImplementation.DoRemoveAction(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMapImplementation.DoRemoveAction(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedRemoveAction))]
-        void DoRemoveAction(GISharp.Runtime.UnownedUtf8 actionName);
+        void DoRemoveAction(string actionName);
     }
 
     /// <summary>
@@ -135,20 +135,30 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* actionName);
-        static partial void CheckLookupActionArgs(this GISharp.Lib.Gio.IActionMap actionMap, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckLookupActionArgs(this GISharp.Lib.Gio.IActionMap actionMap, string actionName);
 
-        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='ActionMap.LookupAction(GISharp.Lib.Gio.IActionMap,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='ActionMap.LookupAction(GISharp.Lib.Gio.IActionMap,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        public static GISharp.Lib.Gio.IAction? LookupAction(this GISharp.Lib.Gio.IActionMap actionMap, GISharp.Runtime.UnownedUtf8 actionName)
+        public static GISharp.Lib.Gio.IAction? LookupAction(this GISharp.Lib.Gio.IActionMap actionMap, string actionName)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckLookupActionArgs(actionMap, actionName);
             var actionMap_ = (GISharp.Lib.Gio.ActionMap.UnmanagedStruct*)actionMap.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            var ret_ = g_action_map_lookup_action(actionMap_,actionName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction?>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
-            System.GC.KeepAlive(actionMap);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_action_map_lookup_action(actionMap_,actionName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction?>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+                System.GC.KeepAlive(actionMap);
+                return ret;
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -176,18 +186,28 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* actionName);
-        static partial void CheckRemoveActionArgs(this GISharp.Lib.Gio.IActionMap actionMap, GISharp.Runtime.UnownedUtf8 actionName);
+        static partial void CheckRemoveActionArgs(this GISharp.Lib.Gio.IActionMap actionMap, string actionName);
 
-        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='ActionMap.RemoveAction(GISharp.Lib.Gio.IActionMap,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='ActionMap.RemoveAction(GISharp.Lib.Gio.IActionMap,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        public static void RemoveAction(this GISharp.Lib.Gio.IActionMap actionMap, GISharp.Runtime.UnownedUtf8 actionName)
+        public static void RemoveAction(this GISharp.Lib.Gio.IActionMap actionMap, string actionName)
         {
+            System.ArgumentNullException.ThrowIfNull(actionName, nameof(actionName));
             CheckRemoveActionArgs(actionMap, actionName);
             var actionMap_ = (GISharp.Lib.Gio.ActionMap.UnmanagedStruct*)actionMap.UnsafeHandle;
-            var actionName_ = (byte*)actionName.UnsafeHandle;
-            g_action_map_remove_action(actionMap_, actionName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(actionMap);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn actionNameMarshaller_ = new();
+            actionNameMarshaller_.FromManaged(actionName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var actionName_ = (byte*)actionNameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_action_map_remove_action(actionMap_, actionName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(actionMap);
+            }
+            finally
+            {
+                actionNameMarshaller_.Free();
+            }
         }
     }
 }

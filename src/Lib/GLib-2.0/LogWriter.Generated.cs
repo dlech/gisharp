@@ -223,19 +223,28 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* logDomain);
-        static partial void CheckDefaultWouldDropArgs(GISharp.Lib.GLib.LogLevelFlags logLevel, GISharp.Runtime.NullableUnownedUtf8 logDomain);
+        static partial void CheckDefaultWouldDropArgs(GISharp.Lib.GLib.LogLevelFlags logLevel, string? logDomain);
 
-        /// <include file="LogWriter.xmldoc" path="declaration/member[@name='LogWriter.DefaultWouldDrop(GISharp.Lib.GLib.LogLevelFlags,GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="LogWriter.xmldoc" path="declaration/member[@name='LogWriter.DefaultWouldDrop(GISharp.Lib.GLib.LogLevelFlags,string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.68")]
-        public static bool DefaultWouldDrop(GISharp.Lib.GLib.LogLevelFlags logLevel, GISharp.Runtime.NullableUnownedUtf8 logDomain)
+        public static bool DefaultWouldDrop(GISharp.Lib.GLib.LogLevelFlags logLevel, string? logDomain)
         {
             CheckDefaultWouldDropArgs(logLevel, logDomain);
             var logLevel_ = (GISharp.Lib.GLib.LogLevelFlags)logLevel;
-            var logDomain_ = (byte*)logDomain.UnsafeHandle;
-            var ret_ = g_log_writer_default_would_drop(logLevel_,logDomain_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn logDomainMarshaller_ = new();
+            logDomainMarshaller_.FromManaged(logDomain, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var logDomain_ = (byte*)logDomainMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_log_writer_default_would_drop(logLevel_,logDomain_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
+            finally
+            {
+                logDomainMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -298,7 +307,7 @@ namespace GISharp.Lib.GLib
 
         /// <include file="LogWriter.xmldoc" path="declaration/member[@name='LogWriter.FormatFields(GISharp.Lib.GLib.LogLevelFlags,System.ReadOnlySpan&lt;GISharp.Lib.GLib.LogField&gt;,bool)']/*" />
         [GISharp.Runtime.SinceAttribute("2.50")]
-        public static GISharp.Runtime.Utf8 FormatFields(GISharp.Lib.GLib.LogLevelFlags logLevel, System.ReadOnlySpan<GISharp.Lib.GLib.LogField> fields, bool useColor)
+        public static string FormatFields(GISharp.Lib.GLib.LogLevelFlags logLevel, System.ReadOnlySpan<GISharp.Lib.GLib.LogField> fields, bool useColor)
         {
             fixed (GISharp.Lib.GLib.LogField* fieldsData_ = fields)
             {
@@ -309,7 +318,7 @@ namespace GISharp.Lib.GLib
                 var useColor_ = GISharp.Runtime.BooleanExtensions.ToBoolean(useColor);
                 var ret_ = g_log_writer_format_fields(logLevel_,fields_,nFields_,useColor_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
                 return ret;
             }
         }

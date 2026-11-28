@@ -14,7 +14,7 @@ namespace GISharp.Lib.GIRepository
         }
 
         /// <include file="Typelib.xmldoc" path="declaration/member[@name='Typelib.Namespace']/*" />
-        public GISharp.Runtime.UnownedUtf8 Namespace { get => GetNamespace(); }
+        public string Namespace { get => GetNamespace(); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -53,13 +53,13 @@ GISharp.Lib.GIRepository.Typelib.UnmanagedStruct* typelib);
 GISharp.Lib.GIRepository.Typelib.UnmanagedStruct* typelib);
         partial void CheckGetNamespaceArgs();
 
-        private GISharp.Runtime.UnownedUtf8 GetNamespace()
+        private string GetNamespace()
         {
             CheckGetNamespaceArgs();
             var typelib_ = (GISharp.Lib.GIRepository.Typelib.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_typelib_get_namespace(typelib_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -77,21 +77,31 @@ byte* symbolName,
 /* <type name="gpointer" type="gpointer*" is-pointer="1" /> */
 /* transfer-ownership:none nullable:1 allow-none:1 direction:out caller-allocates:1 */
 System.IntPtr* symbol);
-        partial void CheckTrySymbolArgs(GISharp.Runtime.UnownedUtf8 symbolName);
+        partial void CheckTrySymbolArgs(string symbolName);
 
-        /// <include file="Typelib.xmldoc" path="declaration/member[@name='Typelib.TrySymbol(GISharp.Runtime.UnownedUtf8,System.IntPtr)']/*" />
-        public bool TrySymbol(GISharp.Runtime.UnownedUtf8 symbolName, out System.IntPtr symbol)
+        /// <include file="Typelib.xmldoc" path="declaration/member[@name='Typelib.TrySymbol(string,System.IntPtr)']/*" />
+        public bool TrySymbol(string symbolName, out System.IntPtr symbol)
         {
             fixed (System.IntPtr* symbol_ = &symbol)
             {
+                System.ArgumentNullException.ThrowIfNull(symbolName, nameof(symbolName));
                 CheckTrySymbolArgs(symbolName);
                 var typelib_ = (GISharp.Lib.GIRepository.Typelib.UnmanagedStruct*)UnsafeHandle;
-                var symbolName_ = (byte*)symbolName.UnsafeHandle;
-                var ret_ = g_typelib_symbol(typelib_,symbolName_,symbol_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-                System.GC.KeepAlive(this);
-                return ret;
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn symbolNameMarshaller_ = new();
+                symbolNameMarshaller_.FromManaged(symbolName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var symbolName_ = (byte*)symbolNameMarshaller_.ToUnmanaged();
+                try
+                {
+                    var ret_ = g_typelib_symbol(typelib_,symbolName_,symbol_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                    System.GC.KeepAlive(this);
+                    return ret;
+                }
+                finally
+                {
+                    symbolNameMarshaller_.Free();
+                }
             }
         }
     }

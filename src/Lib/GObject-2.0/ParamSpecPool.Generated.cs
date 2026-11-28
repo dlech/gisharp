@@ -215,21 +215,31 @@ namespace GISharp.Lib.GObject
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean walkAncestors);
-        partial void CheckLookupArgs(GISharp.Runtime.UnownedUtf8 paramName, GISharp.Runtime.GType ownerType, bool walkAncestors);
+        partial void CheckLookupArgs(string paramName, GISharp.Runtime.GType ownerType, bool walkAncestors);
 
-        /// <include file="ParamSpecPool.xmldoc" path="declaration/member[@name='ParamSpecPool.Lookup(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.GType,bool)']/*" />
-        public GISharp.Lib.GObject.ParamSpec? Lookup(GISharp.Runtime.UnownedUtf8 paramName, GISharp.Runtime.GType ownerType, bool walkAncestors)
+        /// <include file="ParamSpecPool.xmldoc" path="declaration/member[@name='ParamSpecPool.Lookup(string,GISharp.Runtime.GType,bool)']/*" />
+        public GISharp.Lib.GObject.ParamSpec? Lookup(string paramName, GISharp.Runtime.GType ownerType, bool walkAncestors)
         {
+            System.ArgumentNullException.ThrowIfNull(paramName, nameof(paramName));
             CheckLookupArgs(paramName, ownerType, walkAncestors);
             var pool_ = (GISharp.Lib.GObject.ParamSpecPool.UnmanagedStruct*)UnsafeHandle;
-            var paramName_ = (byte*)paramName.UnsafeHandle;
             var ownerType_ = (GISharp.Runtime.GType)ownerType;
             var walkAncestors_ = GISharp.Runtime.BooleanExtensions.ToBoolean(walkAncestors);
-            var ret_ = g_param_spec_pool_lookup(pool_,paramName_,ownerType_,walkAncestors_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn paramNameMarshaller_ = new();
+            paramNameMarshaller_.FromManaged(paramName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var paramName_ = (byte*)paramNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_param_spec_pool_lookup(pool_,paramName_,ownerType_,walkAncestors_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                paramNameMarshaller_.Free();
+            }
         }
 
         /// <summary>

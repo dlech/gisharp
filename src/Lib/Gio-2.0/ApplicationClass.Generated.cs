@@ -202,7 +202,7 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
         }
 
         /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_Open']/*" />
-        public delegate void _Open(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, GISharp.Runtime.UnownedUtf8 hint);
+        public delegate void _Open(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, string hint);
 
         /// <summary>
         /// Unmanaged callback
@@ -243,7 +243,7 @@ byte* hint);
                     {
                         var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
                         var files = new GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile>(files_, (int)nFiles_);
-                        var hint = new GISharp.Runtime.UnownedUtf8(hint_);
+                        var hint = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)hint_)!;
                         var doOpen = (_Open)methodInfo.CreateDelegate(typeof(_Open), application);
                         doOpen(files, hint);
                     }

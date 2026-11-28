@@ -95,21 +95,31 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* typeString);
-        static partial void CheckNewArgs(GISharp.Runtime.UnownedUtf8 typeString);
+        static partial void CheckNewArgs(string typeString);
 
         [GISharp.Runtime.SinceAttribute("2.24")]
-        static GISharp.Lib.GLib.VariantType.UnmanagedStruct* New(GISharp.Runtime.UnownedUtf8 typeString)
+        static GISharp.Lib.GLib.VariantType.UnmanagedStruct* New(string typeString)
         {
+            System.ArgumentNullException.ThrowIfNull(typeString, nameof(typeString));
             CheckNewArgs(typeString);
-            var typeString_ = (byte*)typeString.UnsafeHandle;
-            var ret_ = g_variant_type_new(typeString_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn typeStringMarshaller_ = new();
+            typeStringMarshaller_.FromManaged(typeString, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var typeString_ = (byte*)typeStringMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_variant_type_new(typeString_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                return ret_;
+            }
+            finally
+            {
+                typeStringMarshaller_.Free();
+            }
         }
 
-        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.VariantType(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.VariantType(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.24")]
-        public VariantType(GISharp.Runtime.UnownedUtf8 typeString) : this((System.IntPtr)New(typeString), GISharp.Runtime.Transfer.Full)
+        public VariantType(string typeString) : this((System.IntPtr)New(typeString), GISharp.Runtime.Transfer.Full)
         {
         }
 
@@ -290,37 +300,57 @@ namespace GISharp.Lib.GLib
 /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
 byte* typeString);
-        static partial void CheckCheckedArgs(GISharp.Runtime.UnownedUtf8 typeString);
+        static partial void CheckCheckedArgs(string typeString);
 
-        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.Checked(GISharp.Runtime.UnownedUtf8)']/*" />
-        public static GISharp.Lib.GLib.VariantType Checked(GISharp.Runtime.UnownedUtf8 typeString)
+        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.Checked(string)']/*" />
+        public static GISharp.Lib.GLib.VariantType Checked(string typeString)
         {
+            System.ArgumentNullException.ThrowIfNull(typeString, nameof(typeString));
             CheckCheckedArgs(typeString);
-            var typeString_ = (byte*)typeString.UnsafeHandle;
-            var ret_ = g_variant_type_checked_(typeString_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn typeStringMarshaller_ = new();
+            typeStringMarshaller_.FromManaged(typeString, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var typeString_ = (byte*)typeStringMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_variant_type_checked_(typeString_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+                return ret;
+            }
+            finally
+            {
+                typeStringMarshaller_.Free();
+            }
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gsize" type="gsize" /> */
         /* transfer-ownership:none direction:in */
         private static extern nuint g_variant_type_string_get_depth_(
-/* <type name="utf8" type="const gchar*" is-pointer="1" /> */
-/* transfer-ownership:none direction:in */
-byte* typeString);
-        static partial void CheckStringGetDepthArgs(GISharp.Runtime.UnownedUtf8 typeString);
+            /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
+            /* transfer-ownership:none direction:in */
+            byte* typeString);
+        static partial void CheckStringGetDepthArgs(string typeString);
 
-        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.StringGetDepth(GISharp.Runtime.UnownedUtf8)']/*" />
-        public static int StringGetDepth(GISharp.Runtime.UnownedUtf8 typeString)
+        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.StringGetDepth(string)']/*" />
+        public static int StringGetDepth(string typeString)
         {
+            System.ArgumentNullException.ThrowIfNull(typeString, nameof(typeString));
             CheckStringGetDepthArgs(typeString);
-            var typeString_ = (byte*)typeString.UnsafeHandle;
-            var ret_ = g_variant_type_string_get_depth_(typeString_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn typeStringMarshaller_ = new();
+            typeStringMarshaller_.FromManaged(typeString, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var typeString_ = (byte*)typeStringMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_variant_type_string_get_depth_(typeString_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (int)ret_;
+                return ret;
+            }
+            finally
+            {
+                typeStringMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -347,17 +377,27 @@ byte* typeString);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* typeString);
-        static partial void CheckStringIsValidArgs(GISharp.Runtime.UnownedUtf8 typeString);
+        static partial void CheckStringIsValidArgs(string typeString);
 
-        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.StringIsValid(GISharp.Runtime.UnownedUtf8)']/*" />
-        public static bool StringIsValid(GISharp.Runtime.UnownedUtf8 typeString)
+        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.StringIsValid(string)']/*" />
+        public static bool StringIsValid(string typeString)
         {
+            System.ArgumentNullException.ThrowIfNull(typeString, nameof(typeString));
             CheckStringIsValidArgs(typeString);
-            var typeString_ = (byte*)typeString.UnsafeHandle;
-            var ret_ = g_variant_type_string_is_valid(typeString_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn typeStringMarshaller_ = new();
+            typeStringMarshaller_.FromManaged(typeString, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var typeString_ = (byte*)typeStringMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_variant_type_string_is_valid(typeString_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
+            finally
+            {
+                typeStringMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -408,21 +448,34 @@ byte* typeString);
         /* <type name="utf8" type="const gchar**" is-pointer="1" /> */
         /* direction:out caller-allocates:0 transfer-ownership:none optional:1 allow-none:1 */
         byte** endptr);
-        static partial void CheckTryStringScanArgs(GISharp.Runtime.UnownedUtf8 @string, GISharp.Runtime.NullableUnownedUtf8 limit);
+        static partial void CheckTryStringScanArgs(string @string, string? limit);
 
-        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.TryStringScan(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.TryStringScan(string,string?,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.24")]
-        public static bool TryStringScan(GISharp.Runtime.UnownedUtf8 @string, GISharp.Runtime.NullableUnownedUtf8 limit, out GISharp.Runtime.UnownedUtf8 endptr)
+        public static bool TryStringScan(string @string, string? limit, out string endptr)
         {
+            System.ArgumentNullException.ThrowIfNull(@string, nameof(@string));
             CheckTryStringScanArgs(@string, limit);
-            var @string_ = (byte*)@string.UnsafeHandle;
-            var limit_ = (byte*)limit.UnsafeHandle;
-            byte* endptr_;
-            var ret_ = g_variant_type_string_scan(@string_,limit_,&endptr_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            endptr = new GISharp.Runtime.UnownedUtf8(endptr_);
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @stringMarshaller_ = new();
+            @stringMarshaller_.FromManaged(@string, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @string_ = (byte*)@stringMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn limitMarshaller_ = new();
+            limitMarshaller_.FromManaged(limit, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var limit_ = (byte*)limitMarshaller_.ToUnmanaged();
+            try
+            {
+                byte* endptr_;
+                var ret_ = g_variant_type_string_scan(@string_,limit_,&endptr_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                endptr = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)endptr_)!;
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
+            finally
+            {
+                @stringMarshaller_.Free();
+                limitMarshaller_.Free();
+            }
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -480,13 +533,13 @@ byte* typeString);
         partial void CheckDupStringArgs();
 
         /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.DupString()']/*" />
-        public GISharp.Runtime.Utf8 DupString()
+        public string DupString()
         {
             CheckDupStringArgs();
             var type_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_variant_type_dup_string(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }

@@ -18,11 +18,11 @@ namespace GISharp.Lib.GIRepository
 
         /// <include file="StructInfo.xmldoc" path="declaration/member[@name='StructInfo.CopyFunction']/*" />
         [GISharp.Runtime.SinceAttribute("1.76")]
-        public GISharp.Runtime.NullableUnownedUtf8 CopyFunction { get => GetCopyFunction(); }
+        public string? CopyFunction { get => GetCopyFunction(); }
 
         /// <include file="StructInfo.xmldoc" path="declaration/member[@name='StructInfo.FreeFunction']/*" />
         [GISharp.Runtime.SinceAttribute("1.76")]
-        public GISharp.Runtime.NullableUnownedUtf8 FreeFunction { get => GetFreeFunction(); }
+        public string? FreeFunction { get => GetFreeFunction(); }
 
         /// <include file="StructInfo.xmldoc" path="declaration/member[@name='StructInfo.NFields']/*" />
         private int NFields { get => GetNFields(); }
@@ -71,20 +71,30 @@ namespace GISharp.Lib.GIRepository
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckFindFieldArgs(GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckFindFieldArgs(string name);
 
-        /// <include file="StructInfo.xmldoc" path="declaration/member[@name='StructInfo.FindField(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="StructInfo.xmldoc" path="declaration/member[@name='StructInfo.FindField(string)']/*" />
         [GISharp.Runtime.SinceAttribute("1.46")]
-        public GISharp.Lib.GIRepository.FieldInfo FindField(GISharp.Runtime.UnownedUtf8 name)
+        public GISharp.Lib.GIRepository.FieldInfo FindField(string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckFindFieldArgs(name);
             var info_ = (GISharp.Lib.GIRepository.StructInfo.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_struct_info_find_field(info_,name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GIRepository.FieldInfo.GetInstance<GISharp.Lib.GIRepository.FieldInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_struct_info_find_field(info_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GIRepository.FieldInfo.GetInstance<GISharp.Lib.GIRepository.FieldInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -110,19 +120,29 @@ namespace GISharp.Lib.GIRepository
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckFindMethodArgs(GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckFindMethodArgs(string name);
 
-        /// <include file="StructInfo.xmldoc" path="declaration/member[@name='StructInfo.FindMethod(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Lib.GIRepository.FunctionInfo FindMethod(GISharp.Runtime.UnownedUtf8 name)
+        /// <include file="StructInfo.xmldoc" path="declaration/member[@name='StructInfo.FindMethod(string)']/*" />
+        public GISharp.Lib.GIRepository.FunctionInfo FindMethod(string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckFindMethodArgs(name);
             var info_ = (GISharp.Lib.GIRepository.StructInfo.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_struct_info_find_method(info_,name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GIRepository.FunctionInfo.GetInstance<GISharp.Lib.GIRepository.FunctionInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_struct_info_find_method(info_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GIRepository.FunctionInfo.GetInstance<GISharp.Lib.GIRepository.FunctionInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -174,13 +194,13 @@ namespace GISharp.Lib.GIRepository
         partial void CheckGetCopyFunctionArgs();
 
         [GISharp.Runtime.SinceAttribute("1.76")]
-        private GISharp.Runtime.NullableUnownedUtf8 GetCopyFunction()
+        private string? GetCopyFunction()
         {
             CheckGetCopyFunctionArgs();
             var info_ = (GISharp.Lib.GIRepository.StructInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_struct_info_get_copy_function(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -242,13 +262,13 @@ namespace GISharp.Lib.GIRepository
         partial void CheckGetFreeFunctionArgs();
 
         [GISharp.Runtime.SinceAttribute("1.76")]
-        private GISharp.Runtime.NullableUnownedUtf8 GetFreeFunction()
+        private string? GetFreeFunction()
         {
             CheckGetFreeFunctionArgs();
             var info_ = (GISharp.Lib.GIRepository.StructInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_struct_info_get_free_function(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }

@@ -68,7 +68,7 @@ namespace GISharp.Lib.GObject
         public sbyte Char { get => GetChar(); set => SetChar(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.String']/*" />
-        public GISharp.Runtime.NullableUnownedUtf8 String { get => GetString(); set => SetString(value); }
+        public string? String { get => GetString(); set => SetString(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.UChar']/*" />
         public byte UChar { get => GetUChar(); set => SetUChar(value); }
@@ -336,7 +336,7 @@ namespace GISharp.Lib.GObject
         partial void CheckDupStringArgs();
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.DupString()']/*" />
-        public GISharp.Runtime.Utf8? DupString()
+        public string? DupString()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -344,7 +344,7 @@ namespace GISharp.Lib.GObject
                 var value_ = this_;
                 var ret_ = g_value_dup_string(value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
                 return ret;
             }
         }
@@ -864,7 +864,7 @@ namespace GISharp.Lib.GObject
         GISharp.Lib.GObject.Value* value);
         partial void CheckGetStringArgs();
 
-        private GISharp.Runtime.NullableUnownedUtf8 GetString()
+        private string? GetString()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -872,7 +872,7 @@ namespace GISharp.Lib.GObject
                 var value_ = this_;
                 var ret_ = g_value_get_string(value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
                 return ret;
             }
         }
@@ -1571,21 +1571,6 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* vString);
-        partial void CheckSetInternedStringArgs(GISharp.Runtime.NullableUnownedUtf8 vString);
-
-        /// <include file="Value.xmldoc" path="declaration/member[@name='Value.SetInternedString(GISharp.Runtime.NullableUnownedUtf8)']/*" />
-        [GISharp.Runtime.SinceAttribute("2.66")]
-        public void SetInternedString(GISharp.Runtime.NullableUnownedUtf8 vString)
-        {
-            fixed (GISharp.Lib.GObject.Value* this_ = &this)
-            {
-                CheckSetInternedStringArgs(vString);
-                var value_ = this_;
-                var vString_ = (byte*)vString.UnsafeHandle;
-                g_value_set_interned_string(value_, vString_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-            }
-        }
 
         /// <summary>
         /// Set the contents of a %G_TYPE_LONG #GValue to @v_long.
@@ -1823,20 +1808,6 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* vString);
-        partial void CheckSetStaticStringArgs(GISharp.Runtime.NullableUnownedUtf8 vString);
-
-        /// <include file="Value.xmldoc" path="declaration/member[@name='Value.SetStaticString(GISharp.Runtime.NullableUnownedUtf8)']/*" />
-        public void SetStaticString(GISharp.Runtime.NullableUnownedUtf8 vString)
-        {
-            fixed (GISharp.Lib.GObject.Value* this_ = &this)
-            {
-                CheckSetStaticStringArgs(vString);
-                var value_ = this_;
-                var vString_ = (byte*)vString.UnsafeHandle;
-                g_value_set_static_string(value_, vString_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-            }
-        }
 
         /// <summary>
         /// Set the contents of a %G_TYPE_STRING #GValue to a copy of @v_string.
@@ -1857,17 +1828,26 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* vString);
-        partial void CheckSetStringArgs(GISharp.Runtime.NullableUnownedUtf8 vString);
+        partial void CheckSetStringArgs(string? vString);
 
-        private void SetString(GISharp.Runtime.NullableUnownedUtf8 vString)
+        private void SetString(string? vString)
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
                 CheckSetStringArgs(vString);
                 var value_ = this_;
-                var vString_ = (byte*)vString.UnsafeHandle;
-                g_value_set_string(value_, vString_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn vStringMarshaller_ = new();
+                vStringMarshaller_.FromManaged(vString, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var vString_ = (byte*)vStringMarshaller_.ToUnmanaged();
+                try
+                {
+                    g_value_set_string(value_, vString_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                }
+                finally
+                {
+                    vStringMarshaller_.Free();
+                }
             }
         }
 
@@ -2096,7 +2076,7 @@ namespace GISharp.Lib.GObject
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.StealString()']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
-        public GISharp.Runtime.Utf8? StealString()
+        public string? StealString()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -2104,7 +2084,7 @@ namespace GISharp.Lib.GObject
                 var value_ = this_;
                 var ret_ = g_value_steal_string(value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
                 return ret;
             }
         }

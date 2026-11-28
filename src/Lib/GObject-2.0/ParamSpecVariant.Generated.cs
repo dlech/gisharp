@@ -102,28 +102,44 @@ namespace GISharp.Lib.GObject
         /* <type name="ParamFlags" type="GParamFlags" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.ParamFlags flags);
-        static partial void CheckNewArgs(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.NullableUnownedUtf8 nick, GISharp.Runtime.NullableUnownedUtf8 blurb, GISharp.Lib.GLib.VariantType type, GISharp.Lib.GLib.Variant? defaultValue, GISharp.Lib.GObject.ParamFlags flags);
+        static partial void CheckNewArgs(string name, string? nick, string? blurb, GISharp.Lib.GLib.VariantType type, GISharp.Lib.GLib.Variant? defaultValue, GISharp.Lib.GObject.ParamFlags flags);
 
         [GISharp.Runtime.SinceAttribute("2.26")]
-        static GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* New(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.NullableUnownedUtf8 nick, GISharp.Runtime.NullableUnownedUtf8 blurb, GISharp.Lib.GLib.VariantType type, GISharp.Lib.GLib.Variant? defaultValue, GISharp.Lib.GObject.ParamFlags flags)
+        static GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* New(string name, string? nick, string? blurb, GISharp.Lib.GLib.VariantType type, GISharp.Lib.GLib.Variant? defaultValue, GISharp.Lib.GObject.ParamFlags flags)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckNewArgs(name, nick, blurb, type, defaultValue, flags);
-            var name_ = (byte*)name.UnsafeHandle;
-            var nick_ = (byte*)nick.UnsafeHandle;
-            var blurb_ = (byte*)blurb.UnsafeHandle;
             var type_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)type.UnsafeHandle;
             var defaultValue_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(defaultValue?.Take() ?? System.IntPtr.Zero);
             var flags_ = (GISharp.Lib.GObject.ParamFlags)flags;
-            var ret_ = g_param_spec_variant(name_,nick_,blurb_,type_,defaultValue_,flags_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(type);
-            System.GC.KeepAlive(defaultValue);
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nickMarshaller_ = new();
+            nickMarshaller_.FromManaged(nick, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var nick_ = (byte*)nickMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn blurbMarshaller_ = new();
+            blurbMarshaller_.FromManaged(blurb, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var blurb_ = (byte*)blurbMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_param_spec_variant(name_,nick_,blurb_,type_,defaultValue_,flags_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(type);
+                System.GC.KeepAlive(defaultValue);
+                return ret_;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+                nickMarshaller_.Free();
+                blurbMarshaller_.Free();
+            }
         }
 
-        /// <include file="ParamSpecVariant.xmldoc" path="declaration/member[@name='ParamSpecVariant.ParamSpecVariant(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.Variant?,GISharp.Lib.GObject.ParamFlags)']/*" />
+        /// <include file="ParamSpecVariant.xmldoc" path="declaration/member[@name='ParamSpecVariant.ParamSpecVariant(string,string?,string?,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.Variant?,GISharp.Lib.GObject.ParamFlags)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public ParamSpecVariant(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.NullableUnownedUtf8 nick, GISharp.Runtime.NullableUnownedUtf8 blurb, GISharp.Lib.GLib.VariantType type, GISharp.Lib.GLib.Variant? defaultValue, GISharp.Lib.GObject.ParamFlags flags) : this((System.IntPtr)New(name, nick, blurb, type, defaultValue, flags), GISharp.Runtime.Transfer.None)
+        public ParamSpecVariant(string name, string? nick, string? blurb, GISharp.Lib.GLib.VariantType type, GISharp.Lib.GLib.Variant? defaultValue, GISharp.Lib.GObject.ParamFlags flags) : this((System.IntPtr)New(name, nick, blurb, type, defaultValue, flags), GISharp.Runtime.Transfer.None)
         {
         }
     }

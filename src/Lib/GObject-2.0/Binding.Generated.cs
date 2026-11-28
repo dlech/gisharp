@@ -54,7 +54,7 @@ namespace GISharp.Lib.GObject
 
         /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.SourceProperty']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public GISharp.Runtime.UnownedUtf8 SourceProperty { get => GetSourceProperty(); }
+        public string SourceProperty { get => GetSourceProperty(); }
 
         /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.Target']/*" />
         [System.ObsoleteAttribute("Use g_binding_dup_target() for a safer version of this\nfunction.")]
@@ -64,7 +64,7 @@ namespace GISharp.Lib.GObject
 
         /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.TargetProperty']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public GISharp.Runtime.UnownedUtf8 TargetProperty { get => GetTargetProperty(); }
+        public string TargetProperty { get => GetTargetProperty(); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -259,13 +259,13 @@ namespace GISharp.Lib.GObject
         partial void CheckGetSourcePropertyArgs();
 
         [GISharp.Runtime.SinceAttribute("2.26")]
-        private GISharp.Runtime.UnownedUtf8 GetSourceProperty()
+        private string GetSourceProperty()
         {
             CheckGetSourcePropertyArgs();
             var binding_ = (GISharp.Lib.GObject.Binding.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_binding_get_source_property(binding_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -339,13 +339,13 @@ namespace GISharp.Lib.GObject
         partial void CheckGetTargetPropertyArgs();
 
         [GISharp.Runtime.SinceAttribute("2.26")]
-        private GISharp.Runtime.UnownedUtf8 GetTargetProperty()
+        private string GetTargetProperty()
         {
             CheckGetTargetPropertyArgs();
             var binding_ = (GISharp.Lib.GObject.Binding.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_binding_get_target_property(binding_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }

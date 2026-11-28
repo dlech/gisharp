@@ -122,7 +122,7 @@ namespace GISharp.Lib.GLib
 
         /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.StartGroup']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Runtime.Utf8? StartGroup { get => GetStartGroup(); }
+        public string? StartGroup { get => GetStartGroup(); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -221,28 +221,42 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetBooleanArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetBooleanArgs(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetBoolean(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetBoolean(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public bool GetBoolean(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public bool GetBoolean(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetBooleanArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_boolean(keyFile_,groupName_,key_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_boolean(keyFile_,groupName_,key_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -299,29 +313,43 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetBooleanListArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetBooleanListArgs(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetBooleanList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetBooleanList(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Runtime.CArray<GISharp.Runtime.Boolean> GetBooleanList(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public GISharp.Runtime.CArray<GISharp.Runtime.Boolean> GetBooleanList(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetBooleanListArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            nuint length_;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_boolean_list(keyFile_,groupName_,key_,&length_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                nuint length_;
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_boolean_list(keyFile_,groupName_,key_,&length_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = new GISharp.Runtime.CArray<GISharp.Runtime.Boolean>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = new GISharp.Runtime.CArray<GISharp.Runtime.Boolean>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -371,28 +399,40 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetCommentArgs(GISharp.Runtime.NullableUnownedUtf8 groupName, GISharp.Runtime.NullableUnownedUtf8 key);
+        partial void CheckGetCommentArgs(string? groupName, string? key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetComment(GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetComment(string?,string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Runtime.Utf8 GetComment(GISharp.Runtime.NullableUnownedUtf8 groupName, GISharp.Runtime.NullableUnownedUtf8 key)
+        public string GetComment(string? groupName, string? key)
         {
             CheckGetCommentArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_comment(keyFile_,groupName_,key_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_comment(keyFile_,groupName_,key_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -438,28 +478,42 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetDoubleArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetDoubleArgs(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetDouble(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetDouble(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.12")]
-        public double GetDouble(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public double GetDouble(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetDoubleArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_double(keyFile_,groupName_,key_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_double(keyFile_,groupName_,key_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = (double)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = (double)ret_;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -516,29 +570,43 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetDoubleListArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetDoubleListArgs(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetDoubleList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetDoubleList(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.12")]
-        public GISharp.Runtime.CArray<double> GetDoubleList(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public GISharp.Runtime.CArray<double> GetDoubleList(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetDoubleListArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            nuint length_;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_double_list(keyFile_,groupName_,key_,&length_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                nuint length_;
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_double_list(keyFile_,groupName_,key_,&length_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = new GISharp.Runtime.CArray<double>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = new GISharp.Runtime.CArray<double>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -632,28 +700,42 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetInt64Args(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetInt64Args(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetInt64(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetInt64(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public long GetInt64(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public long GetInt64(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetInt64Args(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_int64(keyFile_,groupName_,key_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_int64(keyFile_,groupName_,key_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = (long)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = (long)ret_;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -701,28 +783,42 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetIntegerArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetIntegerArgs(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetInteger(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetInteger(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public int GetInteger(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public int GetInteger(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetIntegerArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_integer(keyFile_,groupName_,key_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_integer(keyFile_,groupName_,key_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = (int)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = (int)ret_;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -780,29 +876,43 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetIntegerListArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetIntegerListArgs(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetIntegerList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetIntegerList(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Runtime.CArray<int> GetIntegerList(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public GISharp.Runtime.CArray<int> GetIntegerList(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetIntegerListArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            nuint length_;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_integer_list(keyFile_,groupName_,key_,&length_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                nuint length_;
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_integer_list(keyFile_,groupName_,key_,&length_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = new GISharp.Runtime.CArray<int>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = new GISharp.Runtime.CArray<int>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -851,28 +961,38 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetKeysArgs(GISharp.Runtime.UnownedUtf8 groupName);
+        partial void CheckGetKeysArgs(string groupName);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetKeys(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetKeys(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetKeys(GISharp.Runtime.UnownedUtf8 groupName)
+        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetKeys(string groupName)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
             CheckGetKeysArgs(groupName);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            nuint length_;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_keys(keyFile_,groupName_,&length_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                nuint length_;
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_keys(keyFile_,groupName_,&length_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -922,22 +1042,39 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* locale);
-        partial void CheckGetLocaleForKeyArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.NullableUnownedUtf8 locale);
+        partial void CheckGetLocaleForKeyArgs(string groupName, string key, string? locale);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetLocaleForKey(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetLocaleForKey(string,string,string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.56")]
-        public GISharp.Runtime.Utf8? GetLocaleForKey(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.NullableUnownedUtf8 locale)
+        public string? GetLocaleForKey(string groupName, string key, string? locale)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetLocaleForKeyArgs(groupName, key, locale);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var locale_ = (byte*)locale.UnsafeHandle;
-            var ret_ = g_key_file_get_locale_for_key(keyFile_,groupName_,key_,locale_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn localeMarshaller_ = new();
+            localeMarshaller_.FromManaged(locale, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var locale_ = (byte*)localeMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_key_file_get_locale_for_key(keyFile_,groupName_,key_,locale_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+                localeMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1003,29 +1140,46 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetLocaleStringArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.NullableUnownedUtf8 locale);
+        partial void CheckGetLocaleStringArgs(string groupName, string key, string? locale);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetLocaleString(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetLocaleString(string,string,string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Runtime.Utf8 GetLocaleString(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.NullableUnownedUtf8 locale)
+        public string GetLocaleString(string groupName, string key, string? locale)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetLocaleStringArgs(groupName, key, locale);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var locale_ = (byte*)locale.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_locale_string(keyFile_,groupName_,key_,locale_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn localeMarshaller_ = new();
+            localeMarshaller_.FromManaged(locale, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var locale_ = (byte*)localeMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_locale_string(keyFile_,groupName_,key_,locale_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+                localeMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1103,30 +1257,47 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetLocaleStringListArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.NullableUnownedUtf8 locale);
+        partial void CheckGetLocaleStringListArgs(string groupName, string key, string? locale);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetLocaleStringList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetLocaleStringList(string,string,string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetLocaleStringList(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.NullableUnownedUtf8 locale)
+        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetLocaleStringList(string groupName, string key, string? locale)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetLocaleStringListArgs(groupName, key, locale);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var locale_ = (byte*)locale.UnsafeHandle;
-            nuint length_;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_locale_string_list(keyFile_,groupName_,key_,locale_,&length_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn localeMarshaller_ = new();
+            localeMarshaller_.FromManaged(locale, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var locale_ = (byte*)localeMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                nuint length_;
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_locale_string_list(keyFile_,groupName_,key_,locale_,&length_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+                localeMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1149,13 +1320,13 @@ namespace GISharp.Lib.GLib
         partial void CheckGetStartGroupArgs();
 
         [GISharp.Runtime.SinceAttribute("2.6")]
-        private GISharp.Runtime.Utf8? GetStartGroup()
+        private string? GetStartGroup()
         {
             CheckGetStartGroupArgs();
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_key_file_get_start_group(keyFile_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1207,28 +1378,42 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetStringArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetStringArgs(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetString(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetString(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Runtime.Utf8 GetString(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public string GetString(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetStringArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_string(keyFile_,groupName_,key_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_string(keyFile_,groupName_,key_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1284,29 +1469,43 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetStringListArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetStringListArgs(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetStringList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetStringList(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetStringList(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetStringList(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetStringListArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            nuint length_;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_string_list(keyFile_,groupName_,key_,&length_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                nuint length_;
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_string_list(keyFile_,groupName_,key_,&length_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1352,28 +1551,42 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetUint64Args(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetUint64Args(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetUint64(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetUint64(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public ulong GetUint64(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public ulong GetUint64(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetUint64Args(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_uint64(keyFile_,groupName_,key_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_uint64(keyFile_,groupName_,key_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = (ulong)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = (ulong)ret_;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1422,28 +1635,42 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetValueArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckGetValueArgs(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetValue(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.GetValue(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Runtime.Utf8 GetValue(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public string GetValue(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckGetValueArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_key_file_get_value(keyFile_,groupName_,key_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_key_file_get_value(keyFile_,groupName_,key_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(this);
-            return ret;
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1469,20 +1696,30 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* groupName);
-        partial void CheckHasGroupArgs(GISharp.Runtime.UnownedUtf8 groupName);
+        partial void CheckHasGroupArgs(string groupName);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.HasGroup(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.HasGroup(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public bool HasGroup(GISharp.Runtime.UnownedUtf8 groupName)
+        public bool HasGroup(string groupName)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
             CheckHasGroupArgs(groupName);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var ret_ = g_key_file_has_group(keyFile_,groupName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_key_file_has_group(keyFile_,groupName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1595,27 +1832,37 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckLoadFromDataArgs(GISharp.Runtime.UnownedUtf8 data, int length, GISharp.Lib.GLib.KeyFileFlags flags);
+        partial void CheckLoadFromDataArgs(string data, int length, GISharp.Lib.GLib.KeyFileFlags flags);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.LoadFromData(GISharp.Runtime.UnownedUtf8,int,GISharp.Lib.GLib.KeyFileFlags)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.LoadFromData(string,int,GISharp.Lib.GLib.KeyFileFlags)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void LoadFromData(GISharp.Runtime.UnownedUtf8 data, int length, GISharp.Lib.GLib.KeyFileFlags flags)
+        public void LoadFromData(string data, int length, GISharp.Lib.GLib.KeyFileFlags flags)
         {
+            System.ArgumentNullException.ThrowIfNull(data, nameof(data));
             CheckLoadFromDataArgs(data, length, flags);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var data_ = (byte*)data.UnsafeHandle;
             var length_ = (nuint)length;
             var flags_ = (GISharp.Lib.GLib.KeyFileFlags)flags;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            g_key_file_load_from_data(keyFile_, data_, length_, flags_, &error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn dataMarshaller_ = new();
+            dataMarshaller_.FromManaged(data, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var data_ = (byte*)dataMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                g_key_file_load_from_data(keyFile_, data_, length_, flags_, &error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            System.GC.KeepAlive(this);
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                dataMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1927,26 +2174,38 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckRemoveCommentArgs(GISharp.Runtime.NullableUnownedUtf8 groupName, GISharp.Runtime.NullableUnownedUtf8 key);
+        partial void CheckRemoveCommentArgs(string? groupName, string? key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.RemoveComment(GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.RemoveComment(string?,string?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void RemoveComment(GISharp.Runtime.NullableUnownedUtf8 groupName, GISharp.Runtime.NullableUnownedUtf8 key)
+        public void RemoveComment(string? groupName, string? key)
         {
             CheckRemoveCommentArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            g_key_file_remove_comment(keyFile_, groupName_, key_, &error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                g_key_file_remove_comment(keyFile_, groupName_, key_, &error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            System.GC.KeepAlive(this);
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1979,25 +2238,35 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckRemoveGroupArgs(GISharp.Runtime.UnownedUtf8 groupName);
+        partial void CheckRemoveGroupArgs(string groupName);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.RemoveGroup(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.RemoveGroup(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void RemoveGroup(GISharp.Runtime.UnownedUtf8 groupName)
+        public void RemoveGroup(string groupName)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
             CheckRemoveGroupArgs(groupName);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            g_key_file_remove_group(keyFile_, groupName_, &error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                g_key_file_remove_group(keyFile_, groupName_, &error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            System.GC.KeepAlive(this);
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2035,26 +2304,40 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckRemoveKeyArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key);
+        partial void CheckRemoveKeyArgs(string groupName, string key);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.RemoveKey(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.RemoveKey(string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void RemoveKey(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key)
+        public void RemoveKey(string groupName, string key)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckRemoveKeyArgs(groupName, key);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            g_key_file_remove_key(keyFile_, groupName_, key_, &error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                g_key_file_remove_key(keyFile_, groupName_, key_, &error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            System.GC.KeepAlive(this);
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2099,25 +2382,35 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckSaveToFileArgs(GISharp.Runtime.UnownedUtf8 filename);
+        partial void CheckSaveToFileArgs(string filename);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SaveToFile(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SaveToFile(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.40")]
-        public void SaveToFile(GISharp.Runtime.UnownedUtf8 filename)
+        public void SaveToFile(string filename)
         {
+            System.ArgumentNullException.ThrowIfNull(filename, nameof(filename));
             CheckSaveToFileArgs(filename);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var filename_ = (byte*)filename.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            g_key_file_save_to_file(keyFile_, filename_, &error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn filenameMarshaller_ = new();
+            filenameMarshaller_.FromManaged(filename, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var filename_ = (byte*)filenameMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                g_key_file_save_to_file(keyFile_, filename_, &error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            System.GC.KeepAlive(this);
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                filenameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2157,20 +2450,34 @@ namespace GISharp.Lib.GLib
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean value);
-        partial void CheckSetBooleanArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, bool value);
+        partial void CheckSetBooleanArgs(string groupName, string key, bool value);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetBoolean(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,bool)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetBoolean(string,string,bool)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetBoolean(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, bool value)
+        public void SetBoolean(string groupName, string key, bool value)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckSetBooleanArgs(groupName, key, value);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
             var value_ = GISharp.Runtime.BooleanExtensions.ToBoolean(value);
-            g_key_file_set_boolean(keyFile_, groupName_, key_, value_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
+            {
+                g_key_file_set_boolean(keyFile_, groupName_, key_, value_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2218,23 +2525,37 @@ namespace GISharp.Lib.GLib
         /* <type name="gsize" type="gsize" /> */
         /* transfer-ownership:none direction:in */
         nuint length);
-        partial void CheckSetBooleanListArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, System.ReadOnlySpan<GISharp.Runtime.Boolean> list);
+        partial void CheckSetBooleanListArgs(string groupName, string key, System.ReadOnlySpan<GISharp.Runtime.Boolean> list);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetBooleanList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,System.ReadOnlySpan&lt;GISharp.Runtime.Boolean&gt;)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetBooleanList(string,string,System.ReadOnlySpan&lt;GISharp.Runtime.Boolean&gt;)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetBooleanList(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, System.ReadOnlySpan<GISharp.Runtime.Boolean> list)
+        public void SetBooleanList(string groupName, string key, System.ReadOnlySpan<GISharp.Runtime.Boolean> list)
         {
             fixed (GISharp.Runtime.Boolean* listData_ = list)
             {
+                System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+                System.ArgumentNullException.ThrowIfNull(key, nameof(key));
                 CheckSetBooleanListArgs(groupName, key, list);
                 var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-                var groupName_ = (byte*)groupName.UnsafeHandle;
-                var key_ = (byte*)key.UnsafeHandle;
                 var list_ = (GISharp.Runtime.Boolean*)listData_;
                 var length_ = (nuint)list.Length;
-                g_key_file_set_boolean_list(keyFile_, groupName_, key_, list_, length_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+                groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+                keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+                try
+                {
+                    g_key_file_set_boolean_list(keyFile_, groupName_, key_, list_, length_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
+                finally
+                {
+                    groupNameMarshaller_.Free();
+                    keyMarshaller_.Free();
+                }
             }
         }
 
@@ -2296,27 +2617,43 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckSetCommentArgs(GISharp.Runtime.NullableUnownedUtf8 groupName, GISharp.Runtime.NullableUnownedUtf8 key, GISharp.Runtime.UnownedUtf8 comment);
+        partial void CheckSetCommentArgs(string? groupName, string? key, string comment);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetComment(GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetComment(string?,string?,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetComment(GISharp.Runtime.NullableUnownedUtf8 groupName, GISharp.Runtime.NullableUnownedUtf8 key, GISharp.Runtime.UnownedUtf8 comment)
+        public void SetComment(string? groupName, string? key, string comment)
         {
+            System.ArgumentNullException.ThrowIfNull(comment, nameof(comment));
             CheckSetCommentArgs(groupName, key, comment);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var comment_ = (byte*)comment.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            g_key_file_set_comment(keyFile_, groupName_, key_, comment_, &error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn commentMarshaller_ = new();
+            commentMarshaller_.FromManaged(comment, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var comment_ = (byte*)commentMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                g_key_file_set_comment(keyFile_, groupName_, key_, comment_, &error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            System.GC.KeepAlive(this);
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+                commentMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2356,20 +2693,34 @@ namespace GISharp.Lib.GLib
         /* <type name="gdouble" type="gdouble" /> */
         /* transfer-ownership:none direction:in */
         double value);
-        partial void CheckSetDoubleArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, double value);
+        partial void CheckSetDoubleArgs(string groupName, string key, double value);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetDouble(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,double)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetDouble(string,string,double)']/*" />
         [GISharp.Runtime.SinceAttribute("2.12")]
-        public void SetDouble(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, double value)
+        public void SetDouble(string groupName, string key, double value)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckSetDoubleArgs(groupName, key, value);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
             var value_ = (double)value;
-            g_key_file_set_double(keyFile_, groupName_, key_, value_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
+            {
+                g_key_file_set_double(keyFile_, groupName_, key_, value_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2417,23 +2768,37 @@ namespace GISharp.Lib.GLib
         /* <type name="gsize" type="gsize" /> */
         /* transfer-ownership:none direction:in */
         nuint length);
-        partial void CheckSetDoubleListArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, System.ReadOnlySpan<double> list);
+        partial void CheckSetDoubleListArgs(string groupName, string key, System.ReadOnlySpan<double> list);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetDoubleList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,System.ReadOnlySpan&lt;double&gt;)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetDoubleList(string,string,System.ReadOnlySpan&lt;double&gt;)']/*" />
         [GISharp.Runtime.SinceAttribute("2.12")]
-        public void SetDoubleList(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, System.ReadOnlySpan<double> list)
+        public void SetDoubleList(string groupName, string key, System.ReadOnlySpan<double> list)
         {
             fixed (double* listData_ = list)
             {
+                System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+                System.ArgumentNullException.ThrowIfNull(key, nameof(key));
                 CheckSetDoubleListArgs(groupName, key, list);
                 var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-                var groupName_ = (byte*)groupName.UnsafeHandle;
-                var key_ = (byte*)key.UnsafeHandle;
                 var list_ = (double*)listData_;
                 var length_ = (nuint)list.Length;
-                g_key_file_set_double_list(keyFile_, groupName_, key_, list_, length_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+                groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+                keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+                try
+                {
+                    g_key_file_set_double_list(keyFile_, groupName_, key_, list_, length_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
+                finally
+                {
+                    groupNameMarshaller_.Free();
+                    keyMarshaller_.Free();
+                }
             }
         }
 
@@ -2474,20 +2839,34 @@ namespace GISharp.Lib.GLib
         /* <type name="gint64" type="gint64" /> */
         /* transfer-ownership:none direction:in */
         long value);
-        partial void CheckSetInt64Args(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, long value);
+        partial void CheckSetInt64Args(string groupName, string key, long value);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetInt64(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,long)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetInt64(string,string,long)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public void SetInt64(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, long value)
+        public void SetInt64(string groupName, string key, long value)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckSetInt64Args(groupName, key, value);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
             var value_ = (long)value;
-            g_key_file_set_int64(keyFile_, groupName_, key_, value_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
+            {
+                g_key_file_set_int64(keyFile_, groupName_, key_, value_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2527,20 +2906,34 @@ namespace GISharp.Lib.GLib
         /* <type name="gint" type="gint" /> */
         /* transfer-ownership:none direction:in */
         int value);
-        partial void CheckSetIntegerArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, int value);
+        partial void CheckSetIntegerArgs(string groupName, string key, int value);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetInteger(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,int)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetInteger(string,string,int)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetInteger(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, int value)
+        public void SetInteger(string groupName, string key, int value)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckSetIntegerArgs(groupName, key, value);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
             var value_ = (int)value;
-            g_key_file_set_integer(keyFile_, groupName_, key_, value_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
+            {
+                g_key_file_set_integer(keyFile_, groupName_, key_, value_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2588,23 +2981,37 @@ namespace GISharp.Lib.GLib
         /* <type name="gsize" type="gsize" /> */
         /* transfer-ownership:none direction:in */
         nuint length);
-        partial void CheckSetIntegerListArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, System.ReadOnlySpan<int> list);
+        partial void CheckSetIntegerListArgs(string groupName, string key, System.ReadOnlySpan<int> list);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetIntegerList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,System.ReadOnlySpan&lt;int&gt;)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetIntegerList(string,string,System.ReadOnlySpan&lt;int&gt;)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetIntegerList(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, System.ReadOnlySpan<int> list)
+        public void SetIntegerList(string groupName, string key, System.ReadOnlySpan<int> list)
         {
             fixed (int* listData_ = list)
             {
+                System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+                System.ArgumentNullException.ThrowIfNull(key, nameof(key));
                 CheckSetIntegerListArgs(groupName, key, list);
                 var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-                var groupName_ = (byte*)groupName.UnsafeHandle;
-                var key_ = (byte*)key.UnsafeHandle;
                 var list_ = (int*)listData_;
                 var length_ = (nuint)list.Length;
-                g_key_file_set_integer_list(keyFile_, groupName_, key_, list_, length_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+                groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+                keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+                try
+                {
+                    g_key_file_set_integer_list(keyFile_, groupName_, key_, list_, length_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
+                finally
+                {
+                    groupNameMarshaller_.Free();
+                    keyMarshaller_.Free();
+                }
             }
         }
 
@@ -2694,21 +3101,43 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* @string);
-        partial void CheckSetLocaleStringArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.UnownedUtf8 locale, GISharp.Runtime.UnownedUtf8 @string);
+        partial void CheckSetLocaleStringArgs(string groupName, string key, string locale, string @string);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetLocaleString(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetLocaleString(string,string,string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetLocaleString(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.UnownedUtf8 locale, GISharp.Runtime.UnownedUtf8 @string)
+        public void SetLocaleString(string groupName, string key, string locale, string @string)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
+            System.ArgumentNullException.ThrowIfNull(locale, nameof(locale));
+            System.ArgumentNullException.ThrowIfNull(@string, nameof(@string));
             CheckSetLocaleStringArgs(groupName, key, locale, @string);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var locale_ = (byte*)locale.UnsafeHandle;
-            var @string_ = (byte*)@string.UnsafeHandle;
-            g_key_file_set_locale_string(keyFile_, groupName_, key_, locale_, @string_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn localeMarshaller_ = new();
+            localeMarshaller_.FromManaged(locale, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var locale_ = (byte*)localeMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @stringMarshaller_ = new();
+            @stringMarshaller_.FromManaged(@string, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @string_ = (byte*)@stringMarshaller_.ToUnmanaged();
+            try
+            {
+                g_key_file_set_locale_string(keyFile_, groupName_, key_, locale_, @string_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+                localeMarshaller_.Free();
+                @stringMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2767,24 +3196,42 @@ namespace GISharp.Lib.GLib
         /* <type name="gsize" type="gsize" /> */
         /* transfer-ownership:none direction:in */
         nuint length);
-        partial void CheckSetLocaleStringListArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.UnownedUtf8 locale, GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8> list);
+        partial void CheckSetLocaleStringListArgs(string groupName, string key, string locale, GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8> list);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetLocaleStringList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetLocaleStringList(string,string,string,GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetLocaleStringList(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.UnownedUtf8 locale, GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8> list)
+        public void SetLocaleStringList(string groupName, string key, string locale, GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8> list)
         {
             fixed (System.IntPtr* listData_ = list)
             {
+                System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+                System.ArgumentNullException.ThrowIfNull(key, nameof(key));
+                System.ArgumentNullException.ThrowIfNull(locale, nameof(locale));
                 CheckSetLocaleStringListArgs(groupName, key, locale, list);
                 var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-                var groupName_ = (byte*)groupName.UnsafeHandle;
-                var key_ = (byte*)key.UnsafeHandle;
-                var locale_ = (byte*)locale.UnsafeHandle;
                 var list_ = (byte**)listData_;
                 var length_ = (nuint)list.Length;
-                g_key_file_set_locale_string_list(keyFile_, groupName_, key_, locale_, list_, length_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+                groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+                keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn localeMarshaller_ = new();
+                localeMarshaller_.FromManaged(locale, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var locale_ = (byte*)localeMarshaller_.ToUnmanaged();
+                try
+                {
+                    g_key_file_set_locale_string_list(keyFile_, groupName_, key_, locale_, list_, length_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
+                finally
+                {
+                    groupNameMarshaller_.Free();
+                    keyMarshaller_.Free();
+                    localeMarshaller_.Free();
+                }
             }
         }
 
@@ -2828,20 +3275,38 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* @string);
-        partial void CheckSetStringArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.UnownedUtf8 @string);
+        partial void CheckSetStringArgs(string groupName, string key, string @string);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetString(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetString(string,string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetString(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.UnownedUtf8 @string)
+        public void SetString(string groupName, string key, string @string)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
+            System.ArgumentNullException.ThrowIfNull(@string, nameof(@string));
             CheckSetStringArgs(groupName, key, @string);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var @string_ = (byte*)@string.UnsafeHandle;
-            g_key_file_set_string(keyFile_, groupName_, key_, @string_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @stringMarshaller_ = new();
+            @stringMarshaller_.FromManaged(@string, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var @string_ = (byte*)@stringMarshaller_.ToUnmanaged();
+            try
+            {
+                g_key_file_set_string(keyFile_, groupName_, key_, @string_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+                @stringMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -2891,23 +3356,37 @@ namespace GISharp.Lib.GLib
         /* <type name="gsize" type="gsize" /> */
         /* transfer-ownership:none direction:in */
         nuint length);
-        partial void CheckSetStringListArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8> list);
+        partial void CheckSetStringListArgs(string groupName, string key, GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8> list);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetStringList(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetStringList(string,string,GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetStringList(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8> list)
+        public void SetStringList(string groupName, string key, GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8> list)
         {
             fixed (System.IntPtr* listData_ = list)
             {
+                System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+                System.ArgumentNullException.ThrowIfNull(key, nameof(key));
                 CheckSetStringListArgs(groupName, key, list);
                 var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-                var groupName_ = (byte*)groupName.UnsafeHandle;
-                var key_ = (byte*)key.UnsafeHandle;
                 var list_ = (byte**)listData_;
                 var length_ = (nuint)list.Length;
-                g_key_file_set_string_list(keyFile_, groupName_, key_, list_, length_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+                groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+                keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+                try
+                {
+                    g_key_file_set_string_list(keyFile_, groupName_, key_, list_, length_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
+                finally
+                {
+                    groupNameMarshaller_.Free();
+                    keyMarshaller_.Free();
+                }
             }
         }
 
@@ -2948,20 +3427,34 @@ namespace GISharp.Lib.GLib
         /* <type name="guint64" type="guint64" /> */
         /* transfer-ownership:none direction:in */
         ulong value);
-        partial void CheckSetUint64Args(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, ulong value);
+        partial void CheckSetUint64Args(string groupName, string key, ulong value);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetUint64(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,ulong)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetUint64(string,string,ulong)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public void SetUint64(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, ulong value)
+        public void SetUint64(string groupName, string key, ulong value)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
             CheckSetUint64Args(groupName, key, value);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
             var value_ = (ulong)value;
-            g_key_file_set_uint64(keyFile_, groupName_, key_, value_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            try
+            {
+                g_key_file_set_uint64(keyFile_, groupName_, key_, value_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -3004,20 +3497,38 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* value);
-        partial void CheckSetValueArgs(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.UnownedUtf8 value);
+        partial void CheckSetValueArgs(string groupName, string key, string value);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetValue(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetValue(string,string,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void SetValue(GISharp.Runtime.UnownedUtf8 groupName, GISharp.Runtime.UnownedUtf8 key, GISharp.Runtime.UnownedUtf8 value)
+        public void SetValue(string groupName, string key, string value)
         {
+            System.ArgumentNullException.ThrowIfNull(groupName, nameof(groupName));
+            System.ArgumentNullException.ThrowIfNull(key, nameof(key));
+            System.ArgumentNullException.ThrowIfNull(value, nameof(value));
             CheckSetValueArgs(groupName, key, value);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var groupName_ = (byte*)groupName.UnsafeHandle;
-            var key_ = (byte*)key.UnsafeHandle;
-            var value_ = (byte*)value.UnsafeHandle;
-            g_key_file_set_value(keyFile_, groupName_, key_, value_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn groupNameMarshaller_ = new();
+            groupNameMarshaller_.FromManaged(groupName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var groupName_ = (byte*)groupNameMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+            keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn valueMarshaller_ = new();
+            valueMarshaller_.FromManaged(value, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var value_ = (byte*)valueMarshaller_.ToUnmanaged();
+            try
+            {
+                g_key_file_set_value(keyFile_, groupName_, key_, value_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                groupNameMarshaller_.Free();
+                keyMarshaller_.Free();
+                valueMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -3059,7 +3570,7 @@ namespace GISharp.Lib.GLib
 
         /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.ToData(int)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Runtime.Utf8 ToData(out int length)
+        public string ToData(out int length)
         {
             CheckToDataArgs();
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
@@ -3074,7 +3585,7 @@ namespace GISharp.Lib.GLib
             }
 
             length = (int)length_;
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }

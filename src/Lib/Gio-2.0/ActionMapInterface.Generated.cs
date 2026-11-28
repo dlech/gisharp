@@ -39,7 +39,7 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="ActionMapInterface.xmldoc" path="declaration/member[@name='_LookupAction']/*" />
-        public delegate GISharp.Lib.Gio.IAction? _LookupAction(GISharp.Runtime.UnownedUtf8 actionName);
+        public delegate GISharp.Lib.Gio.IAction? _LookupAction(string actionName);
 
         /// <summary>
         /// Unmanaged callback
@@ -71,7 +71,7 @@ byte* actionName);
                     try
                     {
                         var actionMap = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionMap>((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
-                        var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
+                        var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
                         var doLookupAction = (_LookupAction)methodInfo.CreateDelegate(typeof(_LookupAction), actionMap);
                         var ret = doLookupAction(actionName);
                         var ret_ = (GISharp.Lib.Gio.Action.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -137,7 +137,7 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
         }
 
         /// <include file="ActionMapInterface.xmldoc" path="declaration/member[@name='_RemoveAction']/*" />
-        public delegate void _RemoveAction(GISharp.Runtime.UnownedUtf8 actionName);
+        public delegate void _RemoveAction(string actionName);
 
         /// <summary>
         /// Unmanaged callback
@@ -169,7 +169,7 @@ byte* actionName);
                     try
                     {
                         var actionMap = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionMap>((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
-                        var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
+                        var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
                         var doRemoveAction = (_RemoveAction)methodInfo.CreateDelegate(typeof(_RemoveAction), actionMap);
                         doRemoveAction(actionName);
                     }

@@ -343,13 +343,13 @@ GISharp.Lib.GObject.TypeClass.UnmanagedStruct* gClass);
         static partial void CheckNameFromClassArgs(GISharp.Lib.GObject.TypeClass gClass);
 
         /// <include file="TypeExtensions.xmldoc" path="declaration/member[@name='TypeExtensions.NameFromClass(GISharp.Lib.GObject.TypeClass)']/*" />
-        public static GISharp.Runtime.UnownedUtf8 NameFromClass(GISharp.Lib.GObject.TypeClass gClass)
+        public static string NameFromClass(GISharp.Lib.GObject.TypeClass gClass)
         {
             CheckNameFromClassArgs(gClass);
             var gClass_ = (GISharp.Lib.GObject.TypeClass.UnmanagedStruct*)gClass.UnsafeHandle;
             var ret_ = g_type_name_from_class(gClass_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(gClass);
             return ret;
         }
@@ -364,13 +364,13 @@ GISharp.Lib.GObject.TypeInstance.UnmanagedStruct* instance);
         static partial void CheckNameFromInstanceArgs(GISharp.Lib.GObject.TypeInstance instance);
 
         /// <include file="TypeExtensions.xmldoc" path="declaration/member[@name='TypeExtensions.NameFromInstance(GISharp.Lib.GObject.TypeInstance)']/*" />
-        public static GISharp.Runtime.UnownedUtf8 NameFromInstance(GISharp.Lib.GObject.TypeInstance instance)
+        public static string NameFromInstance(GISharp.Lib.GObject.TypeInstance instance)
         {
             CheckNameFromInstanceArgs(instance);
             var instance_ = (GISharp.Lib.GObject.TypeInstance.UnmanagedStruct*)instance.UnsafeHandle;
             var ret_ = g_type_name_from_instance(instance_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(instance);
             return ret;
         }
@@ -827,23 +827,33 @@ nuint privateSize);
         /* <type name="TypeFlags" type="GTypeFlags" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.TypeFlags flags);
-        static partial void CheckRegisterFundamentalArgs(this GISharp.Runtime.GType typeId, GISharp.Runtime.UnownedUtf8 typeName, in GISharp.Lib.GObject.TypeInfo info, in GISharp.Lib.GObject.TypeFundamentalInfo finfo, GISharp.Lib.GObject.TypeFlags flags);
+        static partial void CheckRegisterFundamentalArgs(this GISharp.Runtime.GType typeId, string typeName, in GISharp.Lib.GObject.TypeInfo info, in GISharp.Lib.GObject.TypeFundamentalInfo finfo, GISharp.Lib.GObject.TypeFlags flags);
 
-        /// <include file="TypeExtensions.xmldoc" path="declaration/member[@name='TypeExtensions.RegisterFundamental(GISharp.Runtime.GType,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.TypeInfo,GISharp.Lib.GObject.TypeFundamentalInfo,GISharp.Lib.GObject.TypeFlags)']/*" />
-        public static GISharp.Runtime.GType RegisterFundamental(this GISharp.Runtime.GType typeId, GISharp.Runtime.UnownedUtf8 typeName, in GISharp.Lib.GObject.TypeInfo info, in GISharp.Lib.GObject.TypeFundamentalInfo finfo, GISharp.Lib.GObject.TypeFlags flags)
+        /// <include file="TypeExtensions.xmldoc" path="declaration/member[@name='TypeExtensions.RegisterFundamental(GISharp.Runtime.GType,string,GISharp.Lib.GObject.TypeInfo,GISharp.Lib.GObject.TypeFundamentalInfo,GISharp.Lib.GObject.TypeFlags)']/*" />
+        public static GISharp.Runtime.GType RegisterFundamental(this GISharp.Runtime.GType typeId, string typeName, in GISharp.Lib.GObject.TypeInfo info, in GISharp.Lib.GObject.TypeFundamentalInfo finfo, GISharp.Lib.GObject.TypeFlags flags)
         {
             fixed (GISharp.Lib.GObject.TypeFundamentalInfo* finfo_ = &finfo)
             {
                 fixed (GISharp.Lib.GObject.TypeInfo* info_ = &info)
                 {
+                    System.ArgumentNullException.ThrowIfNull(typeName, nameof(typeName));
                     CheckRegisterFundamentalArgs(typeId, typeName, info, finfo, flags);
                     var typeId_ = (GISharp.Runtime.GType)typeId;
-                    var typeName_ = (byte*)typeName.UnsafeHandle;
                     var flags_ = (GISharp.Lib.GObject.TypeFlags)flags;
-                    var ret_ = g_type_register_fundamental(typeId_,typeName_,info_,finfo_,flags_);
-                    GISharp.Runtime.GMarshal.PopUnhandledException();
-                    var ret = (GISharp.Runtime.GType)ret_;
-                    return ret;
+                    scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn typeNameMarshaller_ = new();
+                    typeNameMarshaller_.FromManaged(typeName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                    var typeName_ = (byte*)typeNameMarshaller_.ToUnmanaged();
+                    try
+                    {
+                        var ret_ = g_type_register_fundamental(typeId_,typeName_,info_,finfo_,flags_);
+                        GISharp.Runtime.GMarshal.PopUnhandledException();
+                        var ret = (GISharp.Runtime.GType)ret_;
+                        return ret;
+                    }
+                    finally
+                    {
+                        typeNameMarshaller_.Free();
+                    }
                 }
             }
         }

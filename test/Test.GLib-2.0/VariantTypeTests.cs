@@ -243,6 +243,16 @@ namespace GISharp.Test.GLib
         }
 
         [Test]
+        public void TestNullString()
+        {
+            // a string that may not be null
+            Assert.That(
+                () => VariantType.StringIsValid(null!),
+                Throws.ArgumentNullException.With.Property("ParamName").EqualTo("typeString")
+            );
+        }
+
+        [Test]
         public void TestTryStringScan()
         {
             Assert.That(Scan("(ii)rest"), Is.EqualTo((true, "rest")));

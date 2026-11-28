@@ -17,7 +17,7 @@ namespace GISharp.Test.GLib
         {
             var fullPath = Path.GetFullPath("test");
             using var f = (Filename)fullPath;
-            using var baseName = f.DisplayBasename();
+            var baseName = f.DisplayBasename();
             Assert.That<string>(baseName, Is.EqualTo(Path.GetFileName(fullPath)));
         }
 
@@ -26,7 +26,7 @@ namespace GISharp.Test.GLib
         {
             var fullPath = Path.GetFullPath("test");
             using var f = (Filename)fullPath;
-            using var displayName = f.DisplayName();
+            var displayName = f.DisplayName();
             Assert.That<string>(displayName, Is.EqualTo(fullPath));
         }
 
@@ -62,7 +62,7 @@ namespace GISharp.Test.GLib
             var fullPath = Path.GetFullPath("test");
             using (var f = (Filename)fullPath)
             {
-                using var uri = f.ToUri();
+                var uri = f.ToUri();
                 Assert.That<string>(uri, Is.EqualTo(new Uri(fullPath)));
             }
         }

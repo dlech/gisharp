@@ -36,20 +36,30 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* propertyName);
-        static partial void CheckFindPropertyArgs(this GISharp.Lib.GObject.TypeInterface gIface, GISharp.Runtime.UnownedUtf8 propertyName);
+        static partial void CheckFindPropertyArgs(this GISharp.Lib.GObject.TypeInterface gIface, string propertyName);
 
-        /// <include file="ObjectInterface.xmldoc" path="declaration/member[@name='ObjectInterface.FindProperty(GISharp.Lib.GObject.TypeInterface,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ObjectInterface.xmldoc" path="declaration/member[@name='ObjectInterface.FindProperty(GISharp.Lib.GObject.TypeInterface,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.4")]
-        public static GISharp.Lib.GObject.ParamSpec? FindProperty(this GISharp.Lib.GObject.TypeInterface gIface, GISharp.Runtime.UnownedUtf8 propertyName)
+        public static GISharp.Lib.GObject.ParamSpec? FindProperty(this GISharp.Lib.GObject.TypeInterface gIface, string propertyName)
         {
+            System.ArgumentNullException.ThrowIfNull(propertyName, nameof(propertyName));
             CheckFindPropertyArgs(gIface, propertyName);
             var gIface_ = (GISharp.Lib.GObject.TypeInterface.UnmanagedStruct*)gIface.UnsafeHandle;
-            var propertyName_ = (byte*)propertyName.UnsafeHandle;
-            var ret_ = g_object_interface_find_property(gIface_,propertyName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
-            System.GC.KeepAlive(gIface);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn propertyNameMarshaller_ = new();
+            propertyNameMarshaller_.FromManaged(propertyName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var propertyName_ = (byte*)propertyNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_object_interface_find_property(gIface_,propertyName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+                System.GC.KeepAlive(gIface);
+                return ret;
+            }
+            finally
+            {
+                propertyNameMarshaller_.Free();
+            }
         }
 
         /// <summary>

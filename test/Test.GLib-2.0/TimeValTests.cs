@@ -34,7 +34,7 @@ namespace GISharp.Test.GLib
         public void TestToIso8601()
         {
             var tv = default(TimeVal);
-            using var iso8601 = tv.ToIso8601();
+            var iso8601 = tv.ToIso8601();
             Assert.That<string?>(iso8601!, Is.EqualTo("1970-01-01T00:00:00Z"));
         }
     }

@@ -25,7 +25,7 @@ namespace GISharp.Lib.Gio
     System.IntPtr callbackData);
 
     /// <include file="FileReadMoreCallback.xmldoc" path="declaration/member[@name='FileReadMoreCallback']/*" />
-    public delegate bool FileReadMoreCallback(GISharp.Runtime.UnownedUtf8 fileContents, long fileSize, System.IntPtr callbackData);
+    public delegate bool FileReadMoreCallback(string fileContents, long fileSize, System.IntPtr callbackData);
 
     /// <summary>
     /// Class for marshalling <see cref="FileReadMoreCallback"/> methods.
@@ -37,15 +37,25 @@ namespace GISharp.Lib.Gio
         /// </summary>
         public static GISharp.Lib.Gio.FileReadMoreCallback FromPointer(delegate* unmanaged[Cdecl]<byte*, long, System.IntPtr, GISharp.Runtime.Boolean> callback_, System.IntPtr userData_)
         {
-            bool managedCallback(GISharp.Runtime.UnownedUtf8 fileContents, long fileSize, System.IntPtr callbackData)
+            bool managedCallback(string fileContents, long fileSize, System.IntPtr callbackData)
             {
-                var fileContents_ = (byte*)fileContents.UnsafeHandle;
+                System.ArgumentNullException.ThrowIfNull(fileContents, nameof(fileContents));
                 var fileSize_ = (long)fileSize;
                 var callbackData_ = (System.IntPtr)callbackData;
-                var ret_ = callback_(fileContents_,fileSize_,callbackData_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-                return ret;
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn fileContentsMarshaller_ = new();
+                fileContentsMarshaller_.FromManaged(fileContents, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var fileContents_ = (byte*)fileContentsMarshaller_.ToUnmanaged();
+                try
+                {
+                    var ret_ = callback_(fileContents_,fileSize_,callbackData_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                    return ret;
+                }
+                finally
+                {
+                    fileContentsMarshaller_.Free();
+                }
             }
 
             return managedCallback;

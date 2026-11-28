@@ -17,10 +17,10 @@ namespace GISharp.Lib.GIRepository
         public GISharp.Runtime.GType GType { get => GetGType(); }
 
         /// <include file="RegisteredTypeInfo.xmldoc" path="declaration/member[@name='RegisteredTypeInfo.TypeInit']/*" />
-        public GISharp.Runtime.UnownedUtf8 TypeInit { get => GetTypeInit(); }
+        public string TypeInit { get => GetTypeInit(); }
 
         /// <include file="RegisteredTypeInfo.xmldoc" path="declaration/member[@name='RegisteredTypeInfo.TypeName']/*" />
-        public GISharp.Runtime.UnownedUtf8 TypeName { get => GetTypeName(); }
+        public string TypeName { get => GetTypeName(); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -84,13 +84,13 @@ namespace GISharp.Lib.GIRepository
         GISharp.Lib.GIRepository.RegisteredTypeInfo.UnmanagedStruct* info);
         partial void CheckGetTypeInitArgs();
 
-        private GISharp.Runtime.UnownedUtf8 GetTypeInit()
+        private string GetTypeInit()
         {
             CheckGetTypeInitArgs();
             var info_ = (GISharp.Lib.GIRepository.RegisteredTypeInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_registered_type_info_get_type_init(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -114,13 +114,13 @@ namespace GISharp.Lib.GIRepository
         GISharp.Lib.GIRepository.RegisteredTypeInfo.UnmanagedStruct* info);
         partial void CheckGetTypeNameArgs();
 
-        private GISharp.Runtime.UnownedUtf8 GetTypeName()
+        private string GetTypeName()
         {
             CheckGetTypeNameArgs();
             var info_ = (GISharp.Lib.GIRepository.RegisteredTypeInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_registered_type_info_get_type_name(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }

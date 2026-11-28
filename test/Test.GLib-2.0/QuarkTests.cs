@@ -27,7 +27,7 @@ namespace GISharp.Test.GLib
             Quark actual;
 
             // null always returns 0
-            actual = Quark.FromString(Utf8.Null);
+            actual = Quark.FromString(null);
             Assert.That(actual, Is.EqualTo(default(Quark)));
 
             // this creates a new quark if it does not exist
@@ -60,7 +60,7 @@ namespace GISharp.Test.GLib
             var quarkString = testQuarkPrefix + "test-try-string";
 
             // null always returns 0
-            actual = Quark.TryString(Utf8.Null);
+            actual = Quark.TryString(null);
             Assert.That(actual, Is.EqualTo(default(Quark)));
 
             // undefined quark returns 0
@@ -71,6 +71,17 @@ namespace GISharp.Test.GLib
             var quark = Quark.FromString(quarkString);
             actual = Quark.TryString(quarkString);
             Assert.That(actual, Is.EqualTo(quark));
+        }
+
+        [Test]
+        public void TestLongNonAsciiString()
+        {
+            // longer than the stack buffer used for passing strings, so that
+            // it is copied to the heap (and freed) instead
+            var quarkString = testQuarkPrefix + "é中😀-" + new string('x', 1000);
+            var quark = Quark.FromString(quarkString);
+            Assert.That(quark.ToString(), Is.EqualTo(quarkString));
+            Assert.That(Quark.TryString(quarkString), Is.EqualTo(quark));
         }
 
         [Test]

@@ -40,7 +40,7 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Task.xmldoc" path="declaration/member[@name='Task.Name']/*" />
         [GISharp.Runtime.SinceAttribute("2.60")]
-        public GISharp.Runtime.NullableUnownedUtf8 Name { get => GetName(); set => SetName(value); }
+        public string? Name { get => GetName(); set => SetName(value); }
 
         /// <include file="Task.xmldoc" path="declaration/member[@name='Task.Priority']/*" />
         [GISharp.Runtime.SinceAttribute("2.36")]
@@ -419,13 +419,13 @@ namespace GISharp.Lib.Gio
         partial void CheckGetNameArgs();
 
         [GISharp.Runtime.SinceAttribute("2.60")]
-        private GISharp.Runtime.NullableUnownedUtf8 GetName()
+        private string? GetName()
         {
             CheckGetNameArgs();
             var task_ = (GISharp.Lib.Gio.Task.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_task_get_name(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1044,20 +1044,30 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* message);
-        partial void CheckReturnNewErrorLiteralArgs(GISharp.Lib.GLib.Quark domain, int code, GISharp.Runtime.UnownedUtf8 message);
+        partial void CheckReturnNewErrorLiteralArgs(GISharp.Lib.GLib.Quark domain, int code, string message);
 
-        /// <include file="Task.xmldoc" path="declaration/member[@name='Task.ReturnNewErrorLiteral(GISharp.Lib.GLib.Quark,int,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="Task.xmldoc" path="declaration/member[@name='Task.ReturnNewErrorLiteral(GISharp.Lib.GLib.Quark,int,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
-        public void ReturnNewErrorLiteral(GISharp.Lib.GLib.Quark domain, int code, GISharp.Runtime.UnownedUtf8 message)
+        public void ReturnNewErrorLiteral(GISharp.Lib.GLib.Quark domain, int code, string message)
         {
+            System.ArgumentNullException.ThrowIfNull(message, nameof(message));
             CheckReturnNewErrorLiteralArgs(domain, code, message);
             var task_ = (GISharp.Lib.Gio.Task.UnmanagedStruct*)UnsafeHandle;
             var domain_ = (GISharp.Lib.GLib.Quark)domain;
             var code_ = (int)code;
-            var message_ = (byte*)message.UnsafeHandle;
-            g_task_return_new_error_literal(task_, domain_, code_, message_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn messageMarshaller_ = new();
+            messageMarshaller_.FromManaged(message, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var message_ = (byte*)messageMarshaller_.ToUnmanaged();
+            try
+            {
+                g_task_return_new_error_literal(task_, domain_, code_, message_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                messageMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1326,17 +1336,26 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* name);
-        partial void CheckSetNameArgs(GISharp.Runtime.NullableUnownedUtf8 name);
+        partial void CheckSetNameArgs(string? name);
 
         [GISharp.Runtime.SinceAttribute("2.60")]
-        private void SetName(GISharp.Runtime.NullableUnownedUtf8 name)
+        private void SetName(string? name)
         {
             CheckSetNameArgs(name);
             var task_ = (GISharp.Lib.Gio.Task.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            g_task_set_name(task_, name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_task_set_name(task_, name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -1533,19 +1552,6 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* name);
-        partial void CheckSetStaticNameArgs(GISharp.Runtime.NullableUnownedUtf8 name);
-
-        /// <include file="Task.xmldoc" path="declaration/member[@name='Task.SetStaticName(GISharp.Runtime.NullableUnownedUtf8)']/*" />
-        [GISharp.Runtime.SinceAttribute("2.76")]
-        public void SetStaticName(GISharp.Runtime.NullableUnownedUtf8 name)
-        {
-            CheckSetStaticNameArgs(name);
-            var task_ = (GISharp.Lib.Gio.Task.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            g_task_set_static_name(task_, name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-        }
 
         /// <summary>
         /// Sets @task's task data (freeing the existing task data, if any).

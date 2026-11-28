@@ -56,21 +56,21 @@ namespace GISharp.Lib.GObject
         private const int userShift = 8;
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.Blurb']/*" />
-        public GISharp.Runtime.NullableUnownedUtf8 Blurb { get => GetBlurb(); }
+        public string? Blurb { get => GetBlurb(); }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.DefaultValue']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         public ref readonly GISharp.Lib.GObject.Value DefaultValue { get => ref GetDefaultValue(); }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.Name']/*" />
-        public GISharp.Runtime.UnownedUtf8 Name { get => GetName(); }
+        public string Name { get => GetName(); }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.NameQuark']/*" />
         [GISharp.Runtime.SinceAttribute("2.46")]
         public GISharp.Lib.GLib.Quark NameQuark { get => GetNameQuark(); }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.Nick']/*" />
-        public GISharp.Runtime.UnownedUtf8 Nick { get => GetNick(); }
+        public string Nick { get => GetNick(); }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.RedirectTarget']/*" />
         [GISharp.Runtime.SinceAttribute("2.4")]
@@ -101,18 +101,28 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        static partial void CheckIsValidNameArgs(GISharp.Runtime.UnownedUtf8 name);
+        static partial void CheckIsValidNameArgs(string name);
 
-        /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.IsValidName(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.IsValidName(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.66")]
-        public static bool IsValidName(GISharp.Runtime.UnownedUtf8 name)
+        public static bool IsValidName(string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckIsValidNameArgs(name);
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_param_spec_is_valid_name(name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_param_spec_is_valid_name(name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -133,13 +143,13 @@ namespace GISharp.Lib.GObject
         GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
         partial void CheckGetBlurbArgs();
 
-        private GISharp.Runtime.NullableUnownedUtf8 GetBlurb()
+        private string? GetBlurb()
         {
             CheckGetBlurbArgs();
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_param_spec_get_blurb(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -204,13 +214,13 @@ namespace GISharp.Lib.GObject
         GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
         partial void CheckGetNameArgs();
 
-        private GISharp.Runtime.UnownedUtf8 GetName()
+        private string GetName()
         {
             CheckGetNameArgs();
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_param_spec_get_name(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -264,13 +274,13 @@ namespace GISharp.Lib.GObject
         GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
         partial void CheckGetNickArgs();
 
-        private GISharp.Runtime.UnownedUtf8 GetNick()
+        private string GetNick()
         {
             CheckGetNickArgs();
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_param_spec_get_nick(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }

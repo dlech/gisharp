@@ -16971,7 +16971,7 @@ Do not call this API on a [struct@GLib.Source] that you did not create.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_static_name" c:identifier="g_source_set_static_name" version="2.70" gs:dll-name="glib-2.0" gs:managed-name="SetStaticName">
+      <method name="set_static_name" c:identifier="g_source_set_static_name" version="2.70" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="SetStaticName">
         <doc xml:space="preserve" filename="glib/gmain.c" line="2254">A variant of [method@GLib.Source.set_name] that does not
 duplicate the @name, and can only be used with
 string literals.</doc>
@@ -27027,13 +27027,13 @@ right would require a more sophisticated collation function that
 takes case sensitivity into account. GLib does not currently
 provide such a function.</doc>
         <source-position filename="glib/gunicode.h" line="953" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/guniprop.c" line="1217">a newly allocated string, that is a
   case independent form of @str.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/guniprop.c" line="1202">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27043,7 +27043,7 @@ provide such a function.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/guniprop.c" line="1202">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27065,13 +27065,13 @@ If the two strings are not comparable due to being in different collation
 sequences, the result is undefined. This can happen if the strings are in
 different language scripts, for example.</doc>
         <source-position filename="glib/gunicode.h" line="997" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gunicollate.c" line="80">&lt; 0 if @str1 compares before @str2,
   0 if they compare equal, &gt; 0 if @str1 compares after @str2.</doc>
           <type name="gint" c:type="gint" />
         </return-value>
         <parameters>
-          <instance-parameter name="str1" transfer-ownership="none" gs:managed-name="str1" direction="in">
+          <instance-parameter name="str1" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str1" direction="in">
             <doc xml:space="preserve" filename="glib/gunicollate.c" line="66">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27081,7 +27081,7 @@ different language scripts, for example.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str1" transfer-ownership="none" gs:managed-name="str1" direction="in">
+          <instance-parameter name="str1" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str1" direction="in">
             <doc xml:space="preserve" filename="glib/gunicollate.c" line="66">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27106,14 +27106,14 @@ Note that the returned string is not guaranteed to be in any
 encoding, especially UTF-8. The returned value is meant to be
 used only for comparisons.</doc>
         <source-position filename="glib/gunicode.h" line="1000" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gunicollate.c" line="382">a newly allocated string.
   The contents of the string are only meant to be used when sorting.
   This string should be freed with g_free() when you are done with it.</doc>
           <type name="filename" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gunicollate.c" line="365">a UTF-8 encoded string.</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27123,7 +27123,7 @@ used only for comparisons.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gunicollate.c" line="365">a UTF-8 encoded string.</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27150,14 +27150,14 @@ Note that the returned string is not guaranteed to be in any
 encoding, especially UTF-8. The returned value is meant to be
 used only for comparisons.</doc>
         <source-position filename="glib/gunicode.h" line="1003" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gunicollate.c" line="516">a newly allocated string.
   The contents of the string are only meant to be used when sorting.
   This string should be freed with g_free() when you are done with it.</doc>
           <type name="filename" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gunicollate.c" line="497">a UTF-8 encoded string.</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27167,7 +27167,7 @@ used only for comparisons.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gunicollate.c" line="497">a UTF-8 encoded string.</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27189,13 +27189,13 @@ string is reached, a pointer to the terminating nul byte is returned. If
 @end is non-`NULL`, the return value will be `NULL` if the end of the string
 is reached.</doc>
         <source-position filename="glib/gunicode.h" line="854" />
-        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" nullable="1" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="175">a pointer to the found character or `NULL` if @end is
    set and is reached</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="160">a pointer to a position within a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27206,7 +27206,7 @@ is reached.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="160">a pointer to a position within a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27226,12 +27226,12 @@ UTF-8 characters are present in @str before @p.
 is made to see if the character found is actually valid other than
 it starts with an appropriate byte.</doc>
         <source-position filename="glib/gunicode.h" line="857" />
-        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" nullable="1" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="143">a pointer to the found character</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="132">pointer to the beginning of a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27241,7 +27241,7 @@ it starts with an appropriate byte.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="132">pointer to the beginning of a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27259,18 +27259,18 @@ are undefined. If you are not sure that the bytes are complete
 valid Unicode characters, you should use [func@GLib.utf8_get_char_validated]
 instead.</doc>
         <source-position filename="glib/gunicode.h" line="840" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="332">the resulting character</doc>
           <type name="gunichar" c:type="gunichar" />
         </return-value>
         <parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="323">a pointer to Unicode character encoded as UTF-8</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="323">a pointer to Unicode character encoded as UTF-8</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27287,7 +27287,7 @@ Note that [func@GLib.utf8_get_char_validated] returns `(gunichar)-2` if
 @max_len is positive and any of the bytes in the first UTF-8 character
 sequence are nul.</doc>
         <source-position filename="glib/gunicode.h" line="842" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="763">the resulting character. If @p points to a partial
   sequence at the end of a string that could begin a valid
   character (or if @max_len is zero), returns `(gunichar)-2`;
@@ -27296,7 +27296,7 @@ sequence are nul.</doc>
           <type name="gunichar" c:type="gunichar" />
         </return-value>
         <parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="750">a pointer to Unicode character encoded as UTF-8</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27306,7 +27306,7 @@ sequence are nul.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="750">a pointer to Unicode character encoded as UTF-8</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27327,12 +27327,12 @@ UTF-8 version of it that can be logged or displayed to the user, with the
 assumption that it is close enough to ASCII or UTF-8 to be mostly
 readable as-is.</doc>
         <source-position filename="glib/gunicode.h" line="1007" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="2392">a valid UTF-8 string whose content resembles @str</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="2378">string to coerce into UTF-8</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27343,7 +27343,7 @@ readable as-is.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="2378">string to coerce into UTF-8</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27381,14 +27381,14 @@ useful if you intend to convert the string to
 a legacy encoding or pass it to a system with
 less capable Unicode handling.</doc>
         <source-position filename="glib/gunicode.h" line="992" />
-        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" nullable="1" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gunidecomp.c" line="545">a newly allocated string, that
   is the normalized form of @str, or %NULL if @str
   is not valid UTF-8.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gunidecomp.c" line="515">a UTF-8 encoded string.</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27402,7 +27402,7 @@ less capable Unicode handling.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gunidecomp.c" line="515">a UTF-8 encoded string.</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27431,12 +27431,12 @@ before calling that function. Call [func@GLib.utf8_strlen] when unsure.
 This limitation exists as this function is called frequently during
 text rendering and therefore has to be as fast as possible.</doc>
         <source-position filename="glib/gunicode.h" line="846" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="368">the resulting pointer</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="351">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27446,7 +27446,7 @@ text rendering and therefore has to be as fast as possible.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="351">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27463,12 +27463,12 @@ character offset.
 Since 2.10, this function allows @pos to be before @str, and returns
 a negative offset in this case.</doc>
         <source-position filename="glib/gunicode.h" line="849" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="412">the resulting character offset</doc>
           <type name="glong" c:type="glong" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="403">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27478,7 +27478,7 @@ a negative offset in this case.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="403">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27497,18 +27497,18 @@ it starts with an appropriate byte. If @p might be the first
 character of the string, you must use [func@GLib.utf8_find_prev_char]
 instead.</doc>
         <source-position filename="glib/gunicode.h" line="852" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="208">a pointer to the found character</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="198">a pointer to a position within a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="198">a pointer to a position within a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27520,14 +27520,14 @@ in a UTF-8 encoded string, while limiting the search to @len bytes.
 
 If @len is `-1`, allow unbounded search.</doc>
         <source-position filename="glib/gunicode.h" line="881" />
-        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" nullable="1" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="611">`NULL` if the string does not contain
   the character, otherwise, a pointer to the start of the leftmost occurrence
   of the character in the string.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="602">a nul-terminated UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27541,7 +27541,7 @@ If @len is `-1`, allow unbounded search.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="602">a nul-terminated UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27561,13 +27561,13 @@ to lowercase. The exact manner that this is done depends
 on the current locale, and may result in the number of
 characters in the string changing.</doc>
         <source-position filename="glib/gunicode.h" line="950" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/guniprop.c" line="1172">a newly allocated string, with all characters
    converted to lowercase.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/guniprop.c" line="1164">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27577,7 +27577,7 @@ characters in the string changing.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/guniprop.c" line="1164">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27592,12 +27592,12 @@ characters in the string changing.</doc>
 the terminating nul character. If the @max’th byte falls in the
 middle of a character, the last (partial) character is not counted.</doc>
         <source-position filename="glib/gunicode.h" line="861" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="234">the length of the string in characters</doc>
           <type name="glong" c:type="glong" />
         </return-value>
         <parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="223">pointer to the start of a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27611,7 +27611,7 @@ middle of a character, the last (partial) character is not counted.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="223">pointer to the start of a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27636,12 +27636,12 @@ functions with it.)
 Note you must ensure @dest is at least 4 * @n + 1 to fit the
 largest possible UTF-8 characters</doc>
         <source-position filename="glib/gunicode.h" line="870" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="450">@dest</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="dest" transfer-ownership="none" gs:managed-name="dest" direction="in">
+          <instance-parameter name="dest" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="dest" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="436">buffer to fill with characters from @src</doc>
             <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27655,7 +27655,7 @@ largest possible UTF-8 characters</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="dest" transfer-ownership="none" gs:managed-name="dest" direction="in">
+          <instance-parameter name="dest" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="dest" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="436">buffer to fill with characters from @src</doc>
             <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27675,14 +27675,14 @@ in a UTF-8 encoded string, while limiting the search to @len bytes.
 
 If @len is `-1`, allow unbounded search.</doc>
         <source-position filename="glib/gunicode.h" line="885" />
-        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" nullable="1" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="640">`NULL` if the string does not contain
   the character, otherwise, a pointer to the start of the rightmost
   occurrence of the character in the string.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="631">a nul-terminated UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27696,7 +27696,7 @@ If @len is `-1`, allow unbounded search.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="p" transfer-ownership="none" gs:managed-name="p" direction="in">
+          <instance-parameter name="p" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="p" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="631">a nul-terminated UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27726,12 +27726,12 @@ Note that unlike [func@GLib.strreverse], this function returns
 newly-allocated memory, which should be freed with [func@GLib.free] when
 no longer needed.</doc>
         <source-position filename="glib/gunicode.h" line="889" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="2346">a newly-allocated string which is the reverse of @str</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="2327">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27742,7 +27742,7 @@ no longer needed.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="2327">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27760,13 +27760,13 @@ on the current locale, and may result in the number of
 characters in the string increasing. (For instance, the
 German ess-zet will be changed to SS.)</doc>
         <source-position filename="glib/gunicode.h" line="947" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/guniprop.c" line="975">a newly allocated string, with all characters
    converted to uppercase.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/guniprop.c" line="966">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27776,7 +27776,7 @@ German ess-zet will be changed to SS.)</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/guniprop.c" line="966">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27793,13 +27793,13 @@ The substring will contain @end_pos - @start_pos characters.
 Since GLib 2.72, `-1` can be passed to @end_pos to indicate the
 end of the string.</doc>
         <source-position filename="glib/gunicode.h" line="865" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="288">a newly allocated copy of the requested
   substring. Free with [func@GLib.free] when no longer needed.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="277">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27814,7 +27814,7 @@ end of the string.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="277">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27835,13 +27835,13 @@ end of the string.</doc>
 A trailing nul character (U+0000) will be added to the string after the
 converted text.</doc>
         <source-position filename="glib/gunicode.h" line="899" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="935">a pointer to a newly allocated UCS-4 string.
   This value must be freed with [func@GLib.free].</doc>
           <type name="gunichar" c:type="gunichar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="915">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27870,7 +27870,7 @@ converted text.</doc>
           </gs:error-parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="915">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27903,13 +27903,13 @@ This function is roughly twice as fast as [func@GLib.utf8_to_ucs4]
 but does no error checking on the input. A trailing nul character (U+0000)
 will be added to the string after the converted text.</doc>
         <source-position filename="glib/gunicode.h" line="905" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="810">a pointer to a newly allocated UCS-4 string.
   This value must be freed with [func@GLib.free].</doc>
           <type name="gunichar" c:type="gunichar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="797">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27925,7 +27925,7 @@ will be added to the string after the converted text.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="797">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27946,13 +27946,13 @@ will be added to the string after the converted text.</doc>
 
 A nul character (U+0000) will be added to the result after the converted text.</doc>
         <source-position filename="glib/gunicode.h" line="893" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="full" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="1389">a pointer to a newly allocated UTF-16 string.
   This value must be freed with [func@GLib.free].</doc>
           <type name="guint16" c:type="gunichar2*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="1370">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -27981,7 +27981,7 @@ A nul character (U+0000) will be added to the result after the converted text.</
           </gs:error-parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="1370">a UTF-8 encoded string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </instance-parameter>
@@ -28025,12 +28025,12 @@ routines require valid UTF-8 as input; so data read from a file
 or the network should be checked with `g_utf8_validate()` before
 doing anything else with it.</doc>
         <source-position filename="glib/gunicode.h" line="938" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="2249">`TRUE` if the text was valid UTF-8</doc>
           <type name="gboolean" c:type="gboolean" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="2227">a pointer to character data</doc>
             <array length="1" zero-terminated="0" c:type="const gchar*" gs:is-pointer="1">
               <type name="guint8" />
@@ -28048,7 +28048,7 @@ doing anything else with it.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="2227">a pointer to character data</doc>
             <array length="1" zero-terminated="0" c:type="const gchar*" gs:is-pointer="1">
               <type name="guint8" />
@@ -28072,12 +28072,12 @@ doing anything else with it.</doc>
 As with [func@GLib.utf8_validate], but @max_len must be set, and hence this
 function will always return `FALSE` if any of the bytes of @str are nul.</doc>
         <source-position filename="glib/gunicode.h" line="942" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" gs:native-utf8="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gutf8.c" line="2272">`TRUE` if the text was valid UTF-8</doc>
           <type name="gboolean" c:type="gboolean" />
         </return-value>
         <parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="2263">a pointer to character data</doc>
             <array length="1" zero-terminated="0" c:type="const gchar*" gs:is-pointer="1">
               <type name="guint8" />
@@ -28095,7 +28095,7 @@ function will always return `FALSE` if any of the bytes of @str are nul.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <instance-parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+          <instance-parameter name="str" transfer-ownership="none" gs:native-utf8="1" gs:managed-name="str" direction="in">
             <doc xml:space="preserve" filename="glib/gutf8.c" line="2263">a pointer to character data</doc>
             <array length="1" zero-terminated="0" c:type="const gchar*" gs:is-pointer="1">
               <type name="guint8" />

@@ -95,26 +95,36 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        static partial void CheckFromUriArgs(GISharp.Runtime.UnownedUtf8 uri);
+        static partial void CheckFromUriArgs(string uri);
 
-        /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.FromUri(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.Utf8?)']/*" />
-        public static GISharp.Runtime.Filename FromUri(GISharp.Runtime.UnownedUtf8 uri, out GISharp.Runtime.Utf8? hostname)
+        /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.FromUri(string,string?)']/*" />
+        public static GISharp.Runtime.Filename FromUri(string uri, out string? hostname)
         {
+            System.ArgumentNullException.ThrowIfNull(uri, nameof(uri));
             CheckFromUriArgs(uri);
-            var uri_ = (byte*)uri.UnsafeHandle;
-            byte* hostname_;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_filename_from_uri(uri_,&hostname_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn uriMarshaller_ = new();
+            uriMarshaller_.FromManaged(uri, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var uri_ = (byte*)uriMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                byte* hostname_;
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_filename_from_uri(uri_,&hostname_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            hostname = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)hostname_, GISharp.Runtime.Transfer.Full);
-            var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            return ret;
+                hostname = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)hostname_);
+                var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                return ret;
+            }
+            finally
+            {
+                uriMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -179,29 +189,39 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        static partial void CheckFromUtf8Args(GISharp.Runtime.UnownedUtf8 utf8string, int len);
+        static partial void CheckFromUtf8Args(string utf8string, int len);
 
-        /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.FromUtf8(GISharp.Runtime.UnownedUtf8,int,int,int)']/*" />
-        public static GISharp.Runtime.Filename FromUtf8(GISharp.Runtime.UnownedUtf8 utf8string, int len, out int bytesRead, out int bytesWritten)
+        /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.FromUtf8(string,int,int,int)']/*" />
+        public static GISharp.Runtime.Filename FromUtf8(string utf8string, int len, out int bytesRead, out int bytesWritten)
         {
+            System.ArgumentNullException.ThrowIfNull(utf8string, nameof(utf8string));
             CheckFromUtf8Args(utf8string, len);
-            var utf8string_ = (byte*)utf8string.UnsafeHandle;
             var len_ = (nint)len;
-            nuint bytesRead_;
-            nuint bytesWritten_;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_filename_from_utf8(utf8string_,len_,&bytesRead_,&bytesWritten_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn utf8stringMarshaller_ = new();
+            utf8stringMarshaller_.FromManaged(utf8string, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var utf8string_ = (byte*)utf8stringMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                nuint bytesRead_;
+                nuint bytesWritten_;
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_filename_from_utf8(utf8string_,len_,&bytesRead_,&bytesWritten_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            bytesRead = (int)bytesRead_;
-            bytesWritten = (int)bytesWritten_;
-            var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            return ret;
+                bytesRead = (int)bytesRead_;
+                bytesWritten = (int)bytesWritten_;
+                var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                return ret;
+            }
+            finally
+            {
+                utf8stringMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -370,13 +390,13 @@ namespace GISharp.Lib.GLib
 
         /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.DisplayBasename(GISharp.Runtime.Filename)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public static GISharp.Runtime.Utf8 DisplayBasename(this GISharp.Runtime.Filename filename)
+        public static string DisplayBasename(this GISharp.Runtime.Filename filename)
         {
             CheckDisplayBasenameArgs(filename);
             var filename_ = (byte*)filename.UnsafeHandle;
             var ret_ = g_filename_display_basename(filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
             return ret;
         }
 
@@ -421,13 +441,13 @@ namespace GISharp.Lib.GLib
 
         /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.DisplayName(GISharp.Runtime.Filename)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public static GISharp.Runtime.Utf8 DisplayName(this GISharp.Runtime.Filename filename)
+        public static string DisplayName(this GISharp.Runtime.Filename filename)
         {
             CheckDisplayNameArgs(filename);
             var filename_ = (byte*)filename.UnsafeHandle;
             var ret_ = g_filename_display_name(filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
             return ret;
         }
 
@@ -463,25 +483,34 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        static partial void CheckToUriArgs(this GISharp.Runtime.Filename filename, GISharp.Runtime.NullableUnownedUtf8 hostname = default);
+        static partial void CheckToUriArgs(this GISharp.Runtime.Filename filename, string? hostname = default);
 
-        /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.ToUri(GISharp.Runtime.Filename,GISharp.Runtime.NullableUnownedUtf8)']/*" />
-        public static GISharp.Runtime.Utf8 ToUri(this GISharp.Runtime.Filename filename, GISharp.Runtime.NullableUnownedUtf8 hostname = default)
+        /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.ToUri(GISharp.Runtime.Filename,string?)']/*" />
+        public static string ToUri(this GISharp.Runtime.Filename filename, string? hostname = default)
         {
             CheckToUriArgs(filename, hostname);
             var filename_ = (byte*)filename.UnsafeHandle;
-            var hostname_ = (byte*)hostname.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = g_filename_to_uri(filename_,hostname_,&error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn hostnameMarshaller_ = new();
+            hostnameMarshaller_.FromManaged(hostname, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var hostname_ = (byte*)hostnameMarshaller_.ToUnmanaged();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
-            }
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_filename_to_uri(filename_,hostname_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
 
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            return ret;
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                return ret;
+            }
+            finally
+            {
+                hostnameMarshaller_.Free();
+            }
         }
 
         /// <summary>

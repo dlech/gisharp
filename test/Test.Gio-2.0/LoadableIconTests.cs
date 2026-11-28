@@ -87,7 +87,7 @@ namespace GISharp.Test.Gio
 
         InputStream ILoadableIconImplementation.DoLoad(
             int size,
-            out Utf8 type,
+            out string type,
             Cancellable? cancellable
         )
         {
@@ -103,7 +103,7 @@ namespace GISharp.Test.Gio
 
         InputStream ILoadableIconImplementation.DoLoadFinish(
             Lib.Gio.IAsyncResult res,
-            out Utf8 type
+            out string type
         ) => throw new NotImplementedException();
     }
 
@@ -117,7 +117,7 @@ namespace GISharp.Test.Gio
 
         InputStream ILoadableIconImplementation.DoLoad(
             int size,
-            out Utf8 type,
+            out string type,
             Cancellable? cancellable
         )
         {
@@ -136,7 +136,7 @@ namespace GISharp.Test.Gio
 
         InputStream ILoadableIconImplementation.DoLoadFinish(
             Lib.Gio.IAsyncResult res,
-            out Utf8 type
+            out string type
         )
         {
             throw new NotImplementedException();

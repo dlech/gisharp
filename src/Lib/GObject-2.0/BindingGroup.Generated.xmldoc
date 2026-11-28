@@ -12,7 +12,7 @@ Creates a new <see cref="BindingGroup"/>.
 </summary>
 </member>
 
-<member name='BindingGroup.Bind(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.BindingFlags)'>
+<member name='BindingGroup.Bind(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags)'>
 <summary>
 Creates a binding between <paramref name="sourceProperty"/> on the source object
 and <paramref name="targetProperty"/> on <paramref name="target"/>. Whenever the <paramref name="sourceProperty"/>
@@ -21,7 +21,7 @@ The binding flag <see cref="BindingFlags.SyncCreate"/> is automatically specifie
 </summary>
 <remarks>
 <para>
-See <see cref="Object.BindProperty(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.BindingFlags)"/> for more information.
+See <see cref="Object.BindProperty(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags)"/> for more information.
 </para>
 </remarks>
 <param name="sourceProperty">
@@ -38,7 +38,7 @@ the flags used to create the <see cref="Binding"/>
 </param>
 </member>
 
-<member name='BindingGroup.BindFull(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.Closure?,GISharp.Lib.GObject.Closure?)'>
+<member name='BindingGroup.BindFull(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.Closure?,GISharp.Lib.GObject.Closure?)'>
 <summary>
 Creates a binding between <paramref name="sourceProperty"/> on the source object and
 <paramref name="targetProperty"/> on <paramref name="target"/>, allowing you to set the transformation
@@ -52,7 +52,7 @@ g_binding_group_bind_property_full(), using #GClosures
 instead of function pointers.
 </para>
 <para>
-See <see cref="Object.BindProperty(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.Closure,GISharp.Lib.GObject.Closure)"/> for more information.
+See <see cref="Object.BindProperty(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.Closure,GISharp.Lib.GObject.Closure)"/> for more information.
 </para>
 </remarks>
 <param name="sourceProperty">

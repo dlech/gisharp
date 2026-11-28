@@ -15,7 +15,7 @@ namespace GISharp.Lib.GLib
 
         /// <include file="OptionContext.xmldoc" path="declaration/member[@name='OptionContext.Description']/*" />
         [GISharp.Runtime.SinceAttribute("2.12")]
-        public GISharp.Runtime.NullableUnownedUtf8 Description { get => GetDescription(); set => SetDescription(value); }
+        public string? Description { get => GetDescription(); set => SetDescription(value); }
 
         /// <include file="OptionContext.xmldoc" path="declaration/member[@name='OptionContext.HelpEnabled']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
@@ -35,7 +35,7 @@ namespace GISharp.Lib.GLib
 
         /// <include file="OptionContext.xmldoc" path="declaration/member[@name='OptionContext.Summary']/*" />
         [GISharp.Runtime.SinceAttribute("2.12")]
-        public GISharp.Runtime.NullableUnownedUtf8 Summary { get => GetSummary(); set => SetSummary(value); }
+        public string? Summary { get => GetSummary(); set => SetSummary(value); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -88,16 +88,25 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* parameterString);
-        static partial void CheckNewArgs(GISharp.Runtime.NullableUnownedUtf8 parameterString);
+        static partial void CheckNewArgs(string? parameterString);
 
         [GISharp.Runtime.SinceAttribute("2.6")]
-        static GISharp.Lib.GLib.OptionContext.UnmanagedStruct* New(GISharp.Runtime.NullableUnownedUtf8 parameterString)
+        static GISharp.Lib.GLib.OptionContext.UnmanagedStruct* New(string? parameterString)
         {
             CheckNewArgs(parameterString);
-            var parameterString_ = (byte*)parameterString.UnsafeHandle;
-            var ret_ = g_option_context_new(parameterString_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            return ret_;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn parameterStringMarshaller_ = new();
+            parameterStringMarshaller_.FromManaged(parameterString, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var parameterString_ = (byte*)parameterStringMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_option_context_new(parameterString_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                return ret_;
+            }
+            finally
+            {
+                parameterStringMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -191,13 +200,13 @@ namespace GISharp.Lib.GLib
         partial void CheckGetDescriptionArgs();
 
         [GISharp.Runtime.SinceAttribute("2.12")]
-        private GISharp.Runtime.NullableUnownedUtf8 GetDescription()
+        private string? GetDescription()
         {
             CheckGetDescriptionArgs();
             var context_ = (GISharp.Lib.GLib.OptionContext.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_option_context_get_description(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -241,7 +250,7 @@ namespace GISharp.Lib.GLib
 
         /// <include file="OptionContext.xmldoc" path="declaration/member[@name='OptionContext.GetHelp(bool,GISharp.Lib.GLib.OptionGroup?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.14")]
-        public GISharp.Runtime.Utf8 GetHelp(bool mainHelp, GISharp.Lib.GLib.OptionGroup? group)
+        public string GetHelp(bool mainHelp, GISharp.Lib.GLib.OptionGroup? group)
         {
             CheckGetHelpArgs(mainHelp, group);
             var context_ = (GISharp.Lib.GLib.OptionContext.UnmanagedStruct*)UnsafeHandle;
@@ -249,7 +258,7 @@ namespace GISharp.Lib.GLib
             var group_ = (GISharp.Lib.GLib.OptionGroup.UnmanagedStruct*)(group?.UnsafeHandle ?? System.IntPtr.Zero);
             var ret_ = g_option_context_get_help(context_,mainHelp_,group_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(group);
             return ret;
@@ -408,13 +417,13 @@ namespace GISharp.Lib.GLib
         partial void CheckGetSummaryArgs();
 
         [GISharp.Runtime.SinceAttribute("2.12")]
-        private GISharp.Runtime.NullableUnownedUtf8 GetSummary()
+        private string? GetSummary()
         {
             CheckGetSummaryArgs();
             var context_ = (GISharp.Lib.GLib.OptionContext.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_option_context_get_summary(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -447,17 +456,26 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* description);
-        partial void CheckSetDescriptionArgs(GISharp.Runtime.NullableUnownedUtf8 description);
+        partial void CheckSetDescriptionArgs(string? description);
 
         [GISharp.Runtime.SinceAttribute("2.12")]
-        private void SetDescription(GISharp.Runtime.NullableUnownedUtf8 description)
+        private void SetDescription(string? description)
         {
             CheckSetDescriptionArgs(description);
             var context_ = (GISharp.Lib.GLib.OptionContext.UnmanagedStruct*)UnsafeHandle;
-            var description_ = (byte*)description.UnsafeHandle;
-            g_option_context_set_description(context_, description_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn descriptionMarshaller_ = new();
+            descriptionMarshaller_.FromManaged(description, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var description_ = (byte*)descriptionMarshaller_.ToUnmanaged();
+            try
+            {
+                g_option_context_set_description(context_, description_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                descriptionMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -668,17 +686,26 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* summary);
-        partial void CheckSetSummaryArgs(GISharp.Runtime.NullableUnownedUtf8 summary);
+        partial void CheckSetSummaryArgs(string? summary);
 
         [GISharp.Runtime.SinceAttribute("2.12")]
-        private void SetSummary(GISharp.Runtime.NullableUnownedUtf8 summary)
+        private void SetSummary(string? summary)
         {
             CheckSetSummaryArgs(summary);
             var context_ = (GISharp.Lib.GLib.OptionContext.UnmanagedStruct*)UnsafeHandle;
-            var summary_ = (byte*)summary.UnsafeHandle;
-            g_option_context_set_summary(context_, summary_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn summaryMarshaller_ = new();
+            summaryMarshaller_.FromManaged(summary, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var summary_ = (byte*)summaryMarshaller_.ToUnmanaged();
+            try
+            {
+                g_option_context_set_summary(context_, summary_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                summaryMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -765,18 +792,28 @@ namespace GISharp.Lib.GLib
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* domain);
-        partial void CheckSetTranslationDomainArgs(GISharp.Runtime.UnownedUtf8 domain);
+        partial void CheckSetTranslationDomainArgs(string domain);
 
-        /// <include file="OptionContext.xmldoc" path="declaration/member[@name='OptionContext.SetTranslationDomain(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="OptionContext.xmldoc" path="declaration/member[@name='OptionContext.SetTranslationDomain(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.12")]
-        public void SetTranslationDomain(GISharp.Runtime.UnownedUtf8 domain)
+        public void SetTranslationDomain(string domain)
         {
+            System.ArgumentNullException.ThrowIfNull(domain, nameof(domain));
             CheckSetTranslationDomainArgs(domain);
             var context_ = (GISharp.Lib.GLib.OptionContext.UnmanagedStruct*)UnsafeHandle;
-            var domain_ = (byte*)domain.UnsafeHandle;
-            g_option_context_set_translation_domain(context_, domain_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn domainMarshaller_ = new();
+            domainMarshaller_.FromManaged(domain, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var domain_ = (byte*)domainMarshaller_.ToUnmanaged();
+            try
+            {
+                g_option_context_set_translation_domain(context_, domain_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                domainMarshaller_.Free();
+            }
         }
     }
 }

@@ -509,19 +509,29 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* propertyName);
-        partial void CheckFindPropertyArgs(GISharp.Runtime.UnownedUtf8 propertyName);
+        partial void CheckFindPropertyArgs(string propertyName);
 
-        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='ObjectClass.FindProperty(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Lib.GObject.ParamSpec FindProperty(GISharp.Runtime.UnownedUtf8 propertyName)
+        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='ObjectClass.FindProperty(string)']/*" />
+        public GISharp.Lib.GObject.ParamSpec FindProperty(string propertyName)
         {
+            System.ArgumentNullException.ThrowIfNull(propertyName, nameof(propertyName));
             CheckFindPropertyArgs(propertyName);
             var oclass_ = (GISharp.Lib.GObject.ObjectClass.UnmanagedStruct*)UnsafeHandle;
-            var propertyName_ = (byte*)propertyName.UnsafeHandle;
-            var ret_ = g_object_class_find_property(oclass_,propertyName_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn propertyNameMarshaller_ = new();
+            propertyNameMarshaller_.FromManaged(propertyName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var propertyName_ = (byte*)propertyNameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_object_class_find_property(oclass_,propertyName_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                propertyNameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -785,19 +795,29 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckOverridePropertyArgs(uint propertyId, GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckOverridePropertyArgs(uint propertyId, string name);
 
-        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='ObjectClass.OverrideProperty(uint,GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='ObjectClass.OverrideProperty(uint,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.4")]
-        public void OverrideProperty(uint propertyId, GISharp.Runtime.UnownedUtf8 name)
+        public void OverrideProperty(uint propertyId, string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckOverridePropertyArgs(propertyId, name);
             var oclass_ = (GISharp.Lib.GObject.ObjectClass.UnmanagedStruct*)UnsafeHandle;
             var propertyId_ = (uint)propertyId;
-            var name_ = (byte*)name.UnsafeHandle;
-            g_object_class_override_property(oclass_, propertyId_, name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                g_object_class_override_property(oclass_, propertyId_, name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
     }
 }

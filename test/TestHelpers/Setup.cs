@@ -21,11 +21,7 @@ namespace GISharp.Test
     [SetUpFixture]
     public class Setup
     {
-        static void HandleLog(
-            NullableUnownedUtf8 logDomain,
-            LogLevelFlags logLevel,
-            NullableUnownedUtf8 message
-        )
+        static void HandleLog(string? logDomain, LogLevelFlags logLevel, string? message)
         {
             // FIXME: messages on the GC finalizer thread are lost
             TestContext.Error.WriteLine(TestContext.CurrentContext?.Test?.FullName);
@@ -37,7 +33,7 @@ namespace GISharp.Test
             )
             {
                 // this will trigger GISharp.Runtime.UnhandledException and should cause test to fail
-                throw new LogException(message.ToString());
+                throw new LogException(message ?? "");
             }
         }
 

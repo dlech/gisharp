@@ -137,19 +137,29 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        static partial void CheckGetValueByNameArgs(GISharp.Lib.GObject.EnumClass enumClass, GISharp.Runtime.UnownedUtf8 name);
+        static partial void CheckGetValueByNameArgs(GISharp.Lib.GObject.EnumClass enumClass, string name);
 
-        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.GetValueByName(GISharp.Lib.GObject.EnumClass,GISharp.Runtime.UnownedUtf8)']/*" />
-        public static ref readonly GISharp.Lib.GObject.EnumValue GetValueByName(GISharp.Lib.GObject.EnumClass enumClass, GISharp.Runtime.UnownedUtf8 name)
+        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.GetValueByName(GISharp.Lib.GObject.EnumClass,string)']/*" />
+        public static ref readonly GISharp.Lib.GObject.EnumValue GetValueByName(GISharp.Lib.GObject.EnumClass enumClass, string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckGetValueByNameArgs(enumClass, name);
             var enumClass_ = (GISharp.Lib.GObject.EnumClass.UnmanagedStruct*)enumClass.UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_enum_get_value_by_name(enumClass_,name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.EnumValue>(ret_);
-            System.GC.KeepAlive(enumClass);
-            return ref ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_enum_get_value_by_name(enumClass_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.EnumValue>(ret_);
+                System.GC.KeepAlive(enumClass);
+                return ref ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -176,19 +186,29 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* nick);
-        static partial void CheckGetValueByNickArgs(GISharp.Lib.GObject.EnumClass enumClass, GISharp.Runtime.UnownedUtf8 nick);
+        static partial void CheckGetValueByNickArgs(GISharp.Lib.GObject.EnumClass enumClass, string nick);
 
-        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.GetValueByNick(GISharp.Lib.GObject.EnumClass,GISharp.Runtime.UnownedUtf8)']/*" />
-        public static ref readonly GISharp.Lib.GObject.EnumValue GetValueByNick(GISharp.Lib.GObject.EnumClass enumClass, GISharp.Runtime.UnownedUtf8 nick)
+        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.GetValueByNick(GISharp.Lib.GObject.EnumClass,string)']/*" />
+        public static ref readonly GISharp.Lib.GObject.EnumValue GetValueByNick(GISharp.Lib.GObject.EnumClass enumClass, string nick)
         {
+            System.ArgumentNullException.ThrowIfNull(nick, nameof(nick));
             CheckGetValueByNickArgs(enumClass, nick);
             var enumClass_ = (GISharp.Lib.GObject.EnumClass.UnmanagedStruct*)enumClass.UnsafeHandle;
-            var nick_ = (byte*)nick.UnsafeHandle;
-            var ret_ = g_enum_get_value_by_nick(enumClass_,nick_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.EnumValue>(ret_);
-            System.GC.KeepAlive(enumClass);
-            return ref ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nickMarshaller_ = new();
+            nickMarshaller_.FromManaged(nick, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var nick_ = (byte*)nickMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_enum_get_value_by_nick(enumClass_,nick_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.EnumValue>(ret_);
+                System.GC.KeepAlive(enumClass);
+                return ref ret;
+            }
+            finally
+            {
+                nickMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -225,20 +245,30 @@ namespace GISharp.Lib.GObject
 * </array> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.EnumValue* constStaticValues);
-        static partial void CheckRegisterStaticArgs(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.EnumValue> constStaticValues);
+        static partial void CheckRegisterStaticArgs(string name, GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.EnumValue> constStaticValues);
 
-        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.RegisterStatic(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedZeroTerminatedCArray&lt;GISharp.Lib.GObject.EnumValue&gt;)']/*" />
-        public static GISharp.Runtime.GType RegisterStatic(GISharp.Runtime.UnownedUtf8 name, GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.EnumValue> constStaticValues)
+        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.RegisterStatic(string,GISharp.Runtime.UnownedZeroTerminatedCArray&lt;GISharp.Lib.GObject.EnumValue&gt;)']/*" />
+        public static GISharp.Runtime.GType RegisterStatic(string name, GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.EnumValue> constStaticValues)
         {
             fixed (GISharp.Lib.GObject.EnumValue* constStaticValuesData_ = constStaticValues)
             {
+                System.ArgumentNullException.ThrowIfNull(name, nameof(name));
                 CheckRegisterStaticArgs(name, constStaticValues);
-                var name_ = (byte*)name.UnsafeHandle;
                 var constStaticValues_ = (GISharp.Lib.GObject.EnumValue*)constStaticValuesData_;
-                var ret_ = g_enum_register_static(name_,constStaticValues_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = (GISharp.Runtime.GType)ret_;
-                return ret;
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+                nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+                try
+                {
+                    var ret_ = g_enum_register_static(name_,constStaticValues_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = (GISharp.Runtime.GType)ret_;
+                    return ret;
+                }
+                finally
+                {
+                    nameMarshaller_.Free();
+                }
             }
         }
 
@@ -275,14 +305,14 @@ namespace GISharp.Lib.GObject
 
         /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.ToString(GISharp.Runtime.GType,int)']/*" />
         [GISharp.Runtime.SinceAttribute("2.54")]
-        public static GISharp.Runtime.Utf8 ToString(GISharp.Runtime.GType gEnumType, int value)
+        public static string ToString(GISharp.Runtime.GType gEnumType, int value)
         {
             CheckToStringArgs(gEnumType, value);
             var gEnumType_ = (GISharp.Runtime.GType)gEnumType;
             var value_ = (int)value;
             var ret_ = g_enum_to_string(gEnumType_,value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
             return ret;
         }
     }

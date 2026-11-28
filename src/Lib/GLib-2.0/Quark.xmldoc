@@ -1,6 +1,6 @@
 <declaration>
 
-<member name='Quark.FromString(GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='Quark.FromString(string?)'>
 <summary>
 Gets the <see cref="Quark"/> identifying the given string. If the string does
 not currently have an associated <see cref="Quark"/>, a new <see cref="Quark"/> is created,
@@ -33,7 +33,7 @@ the string associated with the <see cref="Quark"/>
 </returns>
 </member>
 
-<member name='Quark.TryString(GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='Quark.TryString(string?)'>
 <summary>
 Gets the <see cref="Quark"/> associated with the given string, or <see cref="Quark.Zero"/> if string is
 <c>null</c> or it has no associated <see cref="Quark"/>.
@@ -41,7 +41,7 @@ Gets the <see cref="Quark"/> associated with the given string, or <see cref="Qua
 <remarks>
 <para>
 If you want the <see cref="Quark"/> to be created if it doesn't already exist,
-use <see cref="Quark.FromString(GISharp.Runtime.NullableUnownedUtf8)"/>.
+use <see cref="Quark.FromString(string)"/>.
 </para>
 <para>
 This function must not be used before library constructors have finished

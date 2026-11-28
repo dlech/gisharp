@@ -27,7 +27,7 @@ namespace GISharp.Lib.GIRepository
         public bool Fundamental { get => GetFundamental(); }
 
         /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.GetValueFunction']/*" />
-        public GISharp.Runtime.NullableUnownedUtf8 GetValueFunction { get => GetGetValueFunction(); }
+        public string? GetValueFunction { get => GetGetValueFunction(); }
 
         /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.NConstants']/*" />
         private int NConstants { get => GetNConstants(); }
@@ -54,19 +54,19 @@ namespace GISharp.Lib.GIRepository
         public GISharp.Lib.GIRepository.ObjectInfo? Parent { get => GetParent(); }
 
         /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.RefFunction']/*" />
-        public GISharp.Runtime.NullableUnownedUtf8 RefFunction { get => GetRefFunction(); }
+        public string? RefFunction { get => GetRefFunction(); }
 
         /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.SetValueFunction']/*" />
-        public GISharp.Runtime.NullableUnownedUtf8 SetValueFunction { get => GetSetValueFunction(); }
+        public string? SetValueFunction { get => GetSetValueFunction(); }
 
         /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.TypeInit']/*" />
-        public new GISharp.Runtime.UnownedUtf8 TypeInit { get => GetTypeInit(); }
+        public new string TypeInit { get => GetTypeInit(); }
 
         /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.TypeName']/*" />
-        public new GISharp.Runtime.UnownedUtf8 TypeName { get => GetTypeName(); }
+        public new string TypeName { get => GetTypeName(); }
 
         /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.UnrefFunction']/*" />
-        public GISharp.Runtime.NullableUnownedUtf8 UnrefFunction { get => GetUnrefFunction(); }
+        public string? UnrefFunction { get => GetUnrefFunction(); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -100,19 +100,29 @@ namespace GISharp.Lib.GIRepository
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckFindMethodArgs(GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckFindMethodArgs(string name);
 
-        /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.FindMethod(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Lib.GIRepository.FunctionInfo? FindMethod(GISharp.Runtime.UnownedUtf8 name)
+        /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.FindMethod(string)']/*" />
+        public GISharp.Lib.GIRepository.FunctionInfo? FindMethod(string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckFindMethodArgs(name);
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_object_info_find_method(info_,name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GIRepository.FunctionInfo.GetInstance<GISharp.Lib.GIRepository.FunctionInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_object_info_find_method(info_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GIRepository.FunctionInfo.GetInstance<GISharp.Lib.GIRepository.FunctionInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -152,21 +162,31 @@ namespace GISharp.Lib.GIRepository
         /* <type name="ObjectInfo" type="GIObjectInfo**" is-pointer="1" /> */
         /* direction:out caller-allocates:0 transfer-ownership:full */
         GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct** implementor);
-        partial void CheckFindMethodUsingInterfacesArgs(GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckFindMethodUsingInterfacesArgs(string name);
 
-        /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.FindMethodUsingInterfaces(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GIRepository.ObjectInfo)']/*" />
-        public GISharp.Lib.GIRepository.FunctionInfo? FindMethodUsingInterfaces(GISharp.Runtime.UnownedUtf8 name, out GISharp.Lib.GIRepository.ObjectInfo implementor)
+        /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.FindMethodUsingInterfaces(string,GISharp.Lib.GIRepository.ObjectInfo)']/*" />
+        public GISharp.Lib.GIRepository.FunctionInfo? FindMethodUsingInterfaces(string name, out GISharp.Lib.GIRepository.ObjectInfo implementor)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckFindMethodUsingInterfacesArgs(name);
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct* implementor_;
-            var ret_ = g_object_info_find_method_using_interfaces(info_,name_,&implementor_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            implementor = GISharp.Lib.GIRepository.ObjectInfo.GetInstance<GISharp.Lib.GIRepository.ObjectInfo>((System.IntPtr)implementor_, GISharp.Runtime.Transfer.Full)!;
-            var ret = GISharp.Lib.GIRepository.FunctionInfo.GetInstance<GISharp.Lib.GIRepository.FunctionInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct* implementor_;
+                var ret_ = g_object_info_find_method_using_interfaces(info_,name_,&implementor_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                implementor = GISharp.Lib.GIRepository.ObjectInfo.GetInstance<GISharp.Lib.GIRepository.ObjectInfo>((System.IntPtr)implementor_, GISharp.Runtime.Transfer.Full)!;
+                var ret = GISharp.Lib.GIRepository.FunctionInfo.GetInstance<GISharp.Lib.GIRepository.FunctionInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -191,19 +211,29 @@ namespace GISharp.Lib.GIRepository
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckFindSignalArgs(GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckFindSignalArgs(string name);
 
-        /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.FindSignal(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Lib.GIRepository.SignalInfo? FindSignal(GISharp.Runtime.UnownedUtf8 name)
+        /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.FindSignal(string)']/*" />
+        public GISharp.Lib.GIRepository.SignalInfo? FindSignal(string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckFindSignalArgs(name);
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_object_info_find_signal(info_,name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GIRepository.SignalInfo.GetInstance<GISharp.Lib.GIRepository.SignalInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_object_info_find_signal(info_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GIRepository.SignalInfo.GetInstance<GISharp.Lib.GIRepository.SignalInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -235,19 +265,29 @@ namespace GISharp.Lib.GIRepository
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckFindVFuncArgs(GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckFindVFuncArgs(string name);
 
-        /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.FindVFunc(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Lib.GIRepository.VFuncInfo? FindVFunc(GISharp.Runtime.UnownedUtf8 name)
+        /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.FindVFunc(string)']/*" />
+        public GISharp.Lib.GIRepository.VFuncInfo? FindVFunc(string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckFindVFuncArgs(name);
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_object_info_find_vfunc(info_,name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GIRepository.VFuncInfo.GetInstance<GISharp.Lib.GIRepository.VFuncInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_object_info_find_vfunc(info_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GIRepository.VFuncInfo.GetInstance<GISharp.Lib.GIRepository.VFuncInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -290,21 +330,31 @@ namespace GISharp.Lib.GIRepository
         /* <type name="ObjectInfo" type="GIObjectInfo**" is-pointer="1" /> */
         /* direction:out caller-allocates:0 transfer-ownership:full */
         GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct** implementor);
-        partial void CheckFindVFuncUsingInterfacesArgs(GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckFindVFuncUsingInterfacesArgs(string name);
 
-        /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.FindVFuncUsingInterfaces(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GIRepository.ObjectInfo)']/*" />
-        public GISharp.Lib.GIRepository.VFuncInfo? FindVFuncUsingInterfaces(GISharp.Runtime.UnownedUtf8 name, out GISharp.Lib.GIRepository.ObjectInfo implementor)
+        /// <include file="ObjectInfo.xmldoc" path="declaration/member[@name='ObjectInfo.FindVFuncUsingInterfaces(string,GISharp.Lib.GIRepository.ObjectInfo)']/*" />
+        public GISharp.Lib.GIRepository.VFuncInfo? FindVFuncUsingInterfaces(string name, out GISharp.Lib.GIRepository.ObjectInfo implementor)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckFindVFuncUsingInterfacesArgs(name);
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct* implementor_;
-            var ret_ = g_object_info_find_vfunc_using_interfaces(info_,name_,&implementor_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            implementor = GISharp.Lib.GIRepository.ObjectInfo.GetInstance<GISharp.Lib.GIRepository.ObjectInfo>((System.IntPtr)implementor_, GISharp.Runtime.Transfer.Full)!;
-            var ret = GISharp.Lib.GIRepository.VFuncInfo.GetInstance<GISharp.Lib.GIRepository.VFuncInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct* implementor_;
+                var ret_ = g_object_info_find_vfunc_using_interfaces(info_,name_,&implementor_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                implementor = GISharp.Lib.GIRepository.ObjectInfo.GetInstance<GISharp.Lib.GIRepository.ObjectInfo>((System.IntPtr)implementor_, GISharp.Runtime.Transfer.Full)!;
+                var ret = GISharp.Lib.GIRepository.VFuncInfo.GetInstance<GISharp.Lib.GIRepository.VFuncInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -526,13 +576,13 @@ namespace GISharp.Lib.GIRepository
         GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct* info);
         partial void CheckGetGetValueFunctionArgs();
 
-        private GISharp.Runtime.NullableUnownedUtf8 GetGetValueFunction()
+        private string? GetGetValueFunction()
         {
             CheckGetGetValueFunctionArgs();
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_object_info_get_get_value_function(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -902,13 +952,13 @@ namespace GISharp.Lib.GIRepository
         GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct* info);
         partial void CheckGetRefFunctionArgs();
 
-        private GISharp.Runtime.NullableUnownedUtf8 GetRefFunction()
+        private string? GetRefFunction()
         {
             CheckGetRefFunctionArgs();
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_object_info_get_ref_function(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -935,13 +985,13 @@ namespace GISharp.Lib.GIRepository
         GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct* info);
         partial void CheckGetSetValueFunctionArgs();
 
-        private GISharp.Runtime.NullableUnownedUtf8 GetSetValueFunction()
+        private string? GetSetValueFunction()
         {
             CheckGetSetValueFunctionArgs();
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_object_info_get_set_value_function(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1002,13 +1052,13 @@ namespace GISharp.Lib.GIRepository
         GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct* info);
         partial void CheckGetTypeInitArgs();
 
-        private GISharp.Runtime.UnownedUtf8 GetTypeInit()
+        private string GetTypeInit()
         {
             CheckGetTypeInitArgs();
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_object_info_get_type_init(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1031,13 +1081,13 @@ namespace GISharp.Lib.GIRepository
         GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct* info);
         partial void CheckGetTypeNameArgs();
 
-        private GISharp.Runtime.UnownedUtf8 GetTypeName()
+        private string GetTypeName()
         {
             CheckGetTypeNameArgs();
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_object_info_get_type_name(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1063,13 +1113,13 @@ namespace GISharp.Lib.GIRepository
         GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct* info);
         partial void CheckGetUnrefFunctionArgs();
 
-        private GISharp.Runtime.NullableUnownedUtf8 GetUnrefFunction()
+        private string? GetUnrefFunction()
         {
             CheckGetUnrefFunctionArgs();
             var info_ = (GISharp.Lib.GIRepository.ObjectInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_object_info_get_unref_function(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }

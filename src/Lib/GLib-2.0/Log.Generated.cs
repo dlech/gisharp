@@ -150,16 +150,26 @@ namespace GISharp.Lib.GLib
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
         uint handlerId);
-        static partial void CheckRemoveHandlerArgs(GISharp.Runtime.UnownedUtf8 logDomain, uint handlerId);
+        static partial void CheckRemoveHandlerArgs(string logDomain, uint handlerId);
 
-        /// <include file="Log.xmldoc" path="declaration/member[@name='Log.RemoveHandler(GISharp.Runtime.UnownedUtf8,uint)']/*" />
-        public static void RemoveHandler(GISharp.Runtime.UnownedUtf8 logDomain, uint handlerId)
+        /// <include file="Log.xmldoc" path="declaration/member[@name='Log.RemoveHandler(string,uint)']/*" />
+        public static void RemoveHandler(string logDomain, uint handlerId)
         {
+            System.ArgumentNullException.ThrowIfNull(logDomain, nameof(logDomain));
             CheckRemoveHandlerArgs(logDomain, handlerId);
-            var logDomain_ = (byte*)logDomain.UnsafeHandle;
             var handlerId_ = (uint)handlerId;
-            g_log_remove_handler(logDomain_, handlerId_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn logDomainMarshaller_ = new();
+            logDomainMarshaller_.FromManaged(logDomain, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var logDomain_ = (byte*)logDomainMarshaller_.ToUnmanaged();
+            try
+            {
+                g_log_remove_handler(logDomain_, handlerId_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
+            finally
+            {
+                logDomainMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -325,18 +335,28 @@ namespace GISharp.Lib.GLib
         /* <type name="LogLevelFlags" type="GLogLevelFlags" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.LogLevelFlags fatalMask);
-        static partial void CheckSetFatalMaskArgs(GISharp.Runtime.UnownedUtf8 logDomain, GISharp.Lib.GLib.LogLevelFlags fatalMask);
+        static partial void CheckSetFatalMaskArgs(string logDomain, GISharp.Lib.GLib.LogLevelFlags fatalMask);
 
-        /// <include file="Log.xmldoc" path="declaration/member[@name='Log.SetFatalMask(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.LogLevelFlags)']/*" />
-        public static GISharp.Lib.GLib.LogLevelFlags SetFatalMask(GISharp.Runtime.UnownedUtf8 logDomain, GISharp.Lib.GLib.LogLevelFlags fatalMask)
+        /// <include file="Log.xmldoc" path="declaration/member[@name='Log.SetFatalMask(string,GISharp.Lib.GLib.LogLevelFlags)']/*" />
+        public static GISharp.Lib.GLib.LogLevelFlags SetFatalMask(string logDomain, GISharp.Lib.GLib.LogLevelFlags fatalMask)
         {
+            System.ArgumentNullException.ThrowIfNull(logDomain, nameof(logDomain));
             CheckSetFatalMaskArgs(logDomain, fatalMask);
-            var logDomain_ = (byte*)logDomain.UnsafeHandle;
             var fatalMask_ = (GISharp.Lib.GLib.LogLevelFlags)fatalMask;
-            var ret_ = g_log_set_fatal_mask(logDomain_,fatalMask_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (GISharp.Lib.GLib.LogLevelFlags)ret_;
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn logDomainMarshaller_ = new();
+            logDomainMarshaller_.FromManaged(logDomain, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var logDomain_ = (byte*)logDomainMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_log_set_fatal_mask(logDomain_,fatalMask_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (GISharp.Lib.GLib.LogLevelFlags)ret_;
+                return ret;
+            }
+            finally
+            {
+                logDomainMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -394,23 +414,32 @@ namespace GISharp.Lib.GLib
         /* <type name="DestroyNotify" type="GDestroyNotify" /> */
         /* transfer-ownership:none scope:async direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
-        static partial void CheckSetHandlerArgs(GISharp.Runtime.NullableUnownedUtf8 logDomain, GISharp.Lib.GLib.LogLevelFlags logLevels, GISharp.Lib.GLib.LogFunc logFunc);
+        static partial void CheckSetHandlerArgs(string? logDomain, GISharp.Lib.GLib.LogLevelFlags logLevels, GISharp.Lib.GLib.LogFunc logFunc);
 
-        /// <include file="Log.xmldoc" path="declaration/member[@name='Log.SetHandler(GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GLib.LogLevelFlags,GISharp.Lib.GLib.LogFunc)']/*" />
+        /// <include file="Log.xmldoc" path="declaration/member[@name='Log.SetHandler(string?,GISharp.Lib.GLib.LogLevelFlags,GISharp.Lib.GLib.LogFunc)']/*" />
         [GISharp.Runtime.SinceAttribute("2.46")]
-        public static uint SetHandler(GISharp.Runtime.NullableUnownedUtf8 logDomain, GISharp.Lib.GLib.LogLevelFlags logLevels, GISharp.Lib.GLib.LogFunc logFunc)
+        public static uint SetHandler(string? logDomain, GISharp.Lib.GLib.LogLevelFlags logLevels, GISharp.Lib.GLib.LogFunc logFunc)
         {
             CheckSetHandlerArgs(logDomain, logLevels, logFunc);
-            var logDomain_ = (byte*)logDomain.UnsafeHandle;
             var logLevels_ = (GISharp.Lib.GLib.LogLevelFlags)logLevels;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn logDomainMarshaller_ = new();
+            logDomainMarshaller_.FromManaged(logDomain, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var logDomain_ = (byte*)logDomainMarshaller_.ToUnmanaged();
             var logFunc_ = (delegate* unmanaged[Cdecl]<byte*, GISharp.Lib.GLib.LogLevelFlags, byte*, System.IntPtr, void>)&GISharp.Lib.GLib.LogFuncMarshal.Callback;
             var logFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((logFunc, GISharp.Runtime.CallbackScope.Notified));
             var userData_ = (System.IntPtr)logFuncHandle;
             var destroy_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
-            var ret_ = g_log_set_handler_full(logDomain_,logLevels_,logFunc_,userData_,destroy_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (uint)ret_;
-            return ret;
+            try
+            {
+                var ret_ = g_log_set_handler_full(logDomain_,logLevels_,logFunc_,userData_,destroy_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (uint)ret_;
+                return ret;
+            }
+            finally
+            {
+                logDomainMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -523,19 +552,28 @@ namespace GISharp.Lib.GLib
         /* <type name="Variant" type="GVariant*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Variant.UnmanagedStruct* fields);
-        static partial void CheckVariantArgs(GISharp.Runtime.NullableUnownedUtf8 logDomain, GISharp.Lib.GLib.LogLevelFlags logLevel, GISharp.Lib.GLib.Variant fields);
+        static partial void CheckVariantArgs(string? logDomain, GISharp.Lib.GLib.LogLevelFlags logLevel, GISharp.Lib.GLib.Variant fields);
 
-        /// <include file="Log.xmldoc" path="declaration/member[@name='Log.Variant(GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GLib.LogLevelFlags,GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="Log.xmldoc" path="declaration/member[@name='Log.Variant(string?,GISharp.Lib.GLib.LogLevelFlags,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.50")]
-        public static void Variant(GISharp.Runtime.NullableUnownedUtf8 logDomain, GISharp.Lib.GLib.LogLevelFlags logLevel, GISharp.Lib.GLib.Variant fields)
+        public static void Variant(string? logDomain, GISharp.Lib.GLib.LogLevelFlags logLevel, GISharp.Lib.GLib.Variant fields)
         {
             CheckVariantArgs(logDomain, logLevel, fields);
-            var logDomain_ = (byte*)logDomain.UnsafeHandle;
             var logLevel_ = (GISharp.Lib.GLib.LogLevelFlags)logLevel;
             var fields_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)fields.UnsafeHandle;
-            g_log_variant(logDomain_, logLevel_, fields_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(fields);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn logDomainMarshaller_ = new();
+            logDomainMarshaller_.FromManaged(logDomain, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var logDomain_ = (byte*)logDomainMarshaller_.ToUnmanaged();
+            try
+            {
+                g_log_variant(logDomain_, logLevel_, fields_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(fields);
+            }
+            finally
+            {
+                logDomainMarshaller_.Free();
+            }
         }
     }
 }

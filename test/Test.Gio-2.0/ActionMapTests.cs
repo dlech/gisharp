@@ -80,13 +80,13 @@ namespace GISharp.Test.Gio
             Actions.Add(action);
         }
 
-        IAction? IActionMapImplementation.DoLookupAction(UnownedUtf8 actionName)
+        IAction? IActionMapImplementation.DoLookupAction(string actionName)
         {
             var match = actionName.ToString();
             return Actions.SingleOrDefault(a => a.Name == match);
         }
 
-        void IActionMapImplementation.DoRemoveAction(UnownedUtf8 actionName)
+        void IActionMapImplementation.DoRemoveAction(string actionName)
         {
             var match = actionName.ToString();
             Actions.RemoveWhere(a => a.Name == match);

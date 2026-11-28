@@ -182,53 +182,49 @@ namespace GISharp.Test.Gio
         public TestActionGroup(IntPtr handle, Transfer ownership)
             : base(handle, ownership) { }
 
-        void IActionGroupImplementation.DoActionAdded(UnownedUtf8 actionName)
+        void IActionGroupImplementation.DoActionAdded(string actionName)
         {
             // default signal handler
         }
 
-        void IActionGroupImplementation.DoActionEnabledChanged(UnownedUtf8 actionName, bool enabled)
+        void IActionGroupImplementation.DoActionEnabledChanged(string actionName, bool enabled)
         {
             // default signal handler
         }
 
-        void IActionGroupImplementation.DoActionRemoved(UnownedUtf8 actionName)
+        void IActionGroupImplementation.DoActionRemoved(string actionName)
         {
             // default signal handler
         }
 
-        void IActionGroupImplementation.DoActionStateChanged(UnownedUtf8 actionName, Variant state)
+        void IActionGroupImplementation.DoActionStateChanged(string actionName, Variant state)
         {
             // default signal handler
         }
 
         public event EventHandler<Variant?>? ActionActivated;
 
-        void IActionGroupImplementation.DoActivateAction(
-            UnownedUtf8 actionName,
-            Variant? parameter
-        ) => ActionActivated?.Invoke(this, parameter);
+        void IActionGroupImplementation.DoActivateAction(string actionName, Variant? parameter) =>
+            ActionActivated?.Invoke(this, parameter);
 
         public event EventHandler<Variant>? StateChanged;
 
-        void IActionGroupImplementation.DoChangeActionState(
-            UnownedUtf8 actionName,
-            Variant value
-        ) => StateChanged?.Invoke(this, value);
+        void IActionGroupImplementation.DoChangeActionState(string actionName, Variant value) =>
+            StateChanged?.Invoke(this, value);
 
-        bool IActionGroupImplementation.DoGetActionEnabled(UnownedUtf8 actionName) => false;
+        bool IActionGroupImplementation.DoGetActionEnabled(string actionName) => false;
 
-        VariantType? IActionGroupImplementation.DoGetActionParameterType(UnownedUtf8 actionName) =>
+        VariantType? IActionGroupImplementation.DoGetActionParameterType(string actionName) =>
             VariantType.Int32;
 
-        Variant? IActionGroupImplementation.DoGetActionState(UnownedUtf8 actionName) => new(2);
+        Variant? IActionGroupImplementation.DoGetActionState(string actionName) => new(2);
 
-        Variant? IActionGroupImplementation.DoGetActionStateHint(UnownedUtf8 actionName) => new(1);
+        Variant? IActionGroupImplementation.DoGetActionStateHint(string actionName) => new(1);
 
-        VariantType? IActionGroupImplementation.DoGetActionStateType(UnownedUtf8 actionName) =>
+        VariantType? IActionGroupImplementation.DoGetActionStateType(string actionName) =>
             VariantType.Boolean;
 
-        bool IActionGroupImplementation.DoHasAction(UnownedUtf8 actionName) => false;
+        bool IActionGroupImplementation.DoHasAction(string actionName) => false;
 
         Strv<Utf8> IActionGroupImplementation.DoListActions() => new("test-action-1");
     }

@@ -186,13 +186,13 @@ namespace GISharp.Lib.GIRepository
         static partial void CheckToStringArgs(this GISharp.Lib.GIRepository.TypeTag type);
 
         /// <include file="TypeTag.xmldoc" path="declaration/member[@name='TypeTagExtensions.ToString(GISharp.Lib.GIRepository.TypeTag)']/*" />
-        public static GISharp.Runtime.UnownedUtf8 ToString(this GISharp.Lib.GIRepository.TypeTag type)
+        public static string ToString(this GISharp.Lib.GIRepository.TypeTag type)
         {
             CheckToStringArgs(type);
             var type_ = (GISharp.Lib.GIRepository.TypeTag)type;
             var ret_ = g_type_tag_to_string(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
             return ret;
         }
     }

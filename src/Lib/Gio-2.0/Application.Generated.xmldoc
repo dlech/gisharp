@@ -33,7 +33,7 @@ Time (in milliseconds) to stay alive after becoming idle.
 <member name='Application.IsBusy_'>
 <summary>
 Whether the application is currently marked as busy through
-<see cref="Application.MarkBusy()"/> or <see cref="Application.BindBusyProperty(GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8)"/>.
+<see cref="Application.MarkBusy()"/> or <see cref="Application.BindBusyProperty(GISharp.Lib.GObject.Object,string)"/>.
 </summary>
 </member>
 
@@ -133,7 +133,7 @@ This is the amount of time (in milliseconds) after the last call to
 <member name='Application.IsBusy'>
 <summary>
 Gets the application's current busy state, as set through
-<see cref="Application.MarkBusy()"/> or <see cref="Application.BindBusyProperty(GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8)"/>.
+<see cref="Application.MarkBusy()"/> or <see cref="Application.BindBusyProperty(GISharp.Lib.GObject.Object,string)"/>.
 </summary>
 </member>
 
@@ -174,7 +174,7 @@ Gets the resource base path of this instance.
 </summary>
 <remarks>
 <para>
-See <see cref="Application.SetResourceBasePath(GISharp.Runtime.NullableUnownedUtf8)"/> for more information.
+See <see cref="Application.SetResourceBasePath(string)"/> for more information.
 </para>
 </remarks>
 </member>
@@ -185,14 +185,14 @@ Gets the version of this instance.
 </summary>
 </member>
 
-<member name='Application.Application(GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.Gio.ApplicationFlags)'>
+<member name='Application.Application(string?,GISharp.Lib.Gio.ApplicationFlags)'>
 <summary>
 Creates a new <see cref="Application"/> instance.
 </summary>
 <remarks>
 <para>
 If non-<c>null</c>, the application id must be valid.  See
-<see cref="Application.IdIsValid(GISharp.Runtime.UnownedUtf8)"/>.
+<see cref="Application.IdIsValid(string)"/>.
 </para>
 <para>
 If no application ID is given then some features of <see cref="Application"/>
@@ -274,12 +274,12 @@ In the event that <see cref="ApplicationFlags.HandlesCommandLine"/> is not set,
 "normal processing" will treat the remaining uncollected command
 line arguments as filenames or URIs.  If there are no arguments,
 the application is activated by <see cref="Application.Activate()"/>.  One or
-more arguments results in a call to <see cref="Application.Open(GISharp.Runtime.UnownedCPtrArray{GISharp.Lib.Gio.IFile},GISharp.Runtime.UnownedUtf8)"/>.
+more arguments results in a call to <see cref="Application.Open(GISharp.Runtime.UnownedCPtrArray{GISharp.Lib.Gio.IFile},string)"/>.
 </para>
 <para>
 If you want to handle the local commandline arguments for yourself
-by converting them to calls to <see cref="Application.Open(GISharp.Runtime.UnownedCPtrArray{GISharp.Lib.Gio.IFile},GISharp.Runtime.UnownedUtf8)"/> or
-<see cref="ActionGroup.ActivateAction(GISharp.Lib.Gio.IActionGroup,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)"/> then you must be sure to register
+by converting them to calls to <see cref="Application.Open(GISharp.Runtime.UnownedCPtrArray{GISharp.Lib.Gio.IFile},string)"/> or
+<see cref="ActionGroup.ActivateAction(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/> then you must be sure to register
 the application first.  You should probably not call
 <see cref="Application.Activate()"/> for yourself, however: just return -1 and
 allow the default handler to do it for you.  This will ensure that
@@ -341,7 +341,7 @@ the instance on which the signal was invoked
 <member name='OpenSignalHandler'>
 <summary>
 The ::open signal is emitted on the primary instance when there are
-files to open. See <see cref="Application.Open(GISharp.Runtime.UnownedCPtrArray{GISharp.Lib.Gio.IFile},GISharp.Runtime.UnownedUtf8)"/> for more information.
+files to open. See <see cref="Application.Open(GISharp.Runtime.UnownedCPtrArray{GISharp.Lib.Gio.IFile},string)"/> for more information.
 </summary>
 <param name="application">
 the instance on which the signal was invoked
@@ -386,14 +386,14 @@ the instance on which the signal was invoked
 <seealso cref="StartupSignalHandler"/>
 </member>
 
-<member name='Application.IdIsValid(GISharp.Runtime.UnownedUtf8)'>
+<member name='Application.IdIsValid(string)'>
 <summary>
 Checks if <paramref name="applicationId"/> is a valid application identifier.
 </summary>
 <remarks>
 <para>
-A valid ID is required for calls to <see cref="Application.Application(GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.Gio.ApplicationFlags)"/> and
-<see cref="Application.SetApplicationId(GISharp.Runtime.NullableUnownedUtf8)"/>.
+A valid ID is required for calls to <see cref="Application.Application(string,GISharp.Lib.Gio.ApplicationFlags)"/> and
+<see cref="Application.SetApplicationId(string)"/>.
 </para>
 <para>
 Application identifiers follow the same format as
@@ -469,7 +469,7 @@ The application must be registered before calling this function.
 </remarks>
 </member>
 
-<member name='Application.AddMainOption(GISharp.Runtime.UnownedUtf8,sbyte,GISharp.Lib.GLib.OptionFlags,GISharp.Lib.GLib.OptionArg,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='Application.AddMainOption(string,sbyte,GISharp.Lib.GLib.OptionFlags,GISharp.Lib.GLib.OptionArg,string,string?)'>
 <summary>
 Add an option to be handled by this instance.
 </summary>
@@ -625,7 +625,7 @@ a #GOptionGroup
 </param>
 </member>
 
-<member name='Application.BindBusyProperty(GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8)'>
+<member name='Application.BindBusyProperty(GISharp.Lib.GObject.Object,string)'>
 <summary>
 Marks this instance as busy (see <see cref="Application.MarkBusy()"/>) while
 <paramref name="property"/> on <paramref name="object"/> is <c>true</c>.
@@ -684,7 +684,7 @@ The application must be registered before calling this function.
 </remarks>
 </member>
 
-<member name='Application.Open(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.Gio.IFile&gt;,GISharp.Runtime.UnownedUtf8)'>
+<member name='Application.Open(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.Gio.IFile&gt;,string)'>
 <summary>
 Opens the given files.
 </summary>
@@ -926,7 +926,7 @@ back to <c>null</c>.
 </remarks>
 </member>
 
-<member name='Application.SetOptionContextDescription(GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='Application.SetOptionContextDescription(string?)'>
 <summary>
 Adds a description to the this instance option context.
 </summary>
@@ -941,7 +941,7 @@ a string to be shown in `--help` output
 </param>
 </member>
 
-<member name='Application.SetOptionContextParameterString(GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='Application.SetOptionContextParameterString(string?)'>
 <summary>
 Sets the parameter string to be used by the commandline handling of this instance.
 </summary>
@@ -960,7 +960,7 @@ a string which is displayed
 </param>
 </member>
 
-<member name='Application.SetOptionContextSummary(GISharp.Runtime.NullableUnownedUtf8)'>
+<member name='Application.SetOptionContextSummary(string?)'>
 <summary>
 Adds a summary to the this instance option context.
 </summary>
@@ -975,11 +975,11 @@ a string to be shown in `--help` output
 </param>
 </member>
 
-<member name='Application.UnbindBusyProperty(GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8)'>
+<member name='Application.UnbindBusyProperty(GISharp.Lib.GObject.Object,string)'>
 <summary>
 Destroys a binding between <paramref name="property"/> and the busy state of
 this instance that was previously created with
-<see cref="Application.BindBusyProperty(GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8)"/>.
+<see cref="Application.BindBusyProperty(GISharp.Lib.GObject.Object,string)"/>.
 </summary>
 <param name="object">
 a #GObject
@@ -1005,7 +1005,7 @@ call to <see cref="Application.MarkBusy()"/>.
 </remarks>
 </member>
 
-<member name='Application.WithdrawNotification(GISharp.Runtime.UnownedUtf8)'>
+<member name='Application.WithdrawNotification(string)'>
 <summary>
 Withdraws a notification that was sent with
 g_application_send_notification().
@@ -1117,7 +1117,7 @@ invoked when another instance is taking over the name. Since: 2.60
 </summary>
 </member>
 
-<member name='Application.DoOpen(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.Gio.IFile&gt;,GISharp.Runtime.UnownedUtf8)'>
+<member name='Application.DoOpen(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.Gio.IFile&gt;,string)'>
 <summary>
 Opens the given files.
 </summary>

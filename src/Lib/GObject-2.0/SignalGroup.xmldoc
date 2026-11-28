@@ -73,7 +73,7 @@ This blocked state will be kept across changes of the target instance.
 </remarks>
 </member>
 
-<member name='SignalGroup.ConnectClosure(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Closure,bool)'>
+<member name='SignalGroup.ConnectClosure(string,GISharp.Lib.GObject.Closure,bool)'>
 <summary>
 Connects <paramref name="closure"/> to the signal <paramref name="detailedSignal"/> on <see cref="SignalGroup"/>:target.
 </summary>

@@ -224,10 +224,10 @@ a <see cref="InputStream"/> for stdin
 </returns>
 </member>
 
-<member name='ApplicationCommandLine.DoPrintLiteral(GISharp.Runtime.UnownedUtf8)'>
+<member name='ApplicationCommandLine.DoPrintLiteral(string)'>
 </member>
 
-<member name='ApplicationCommandLine.DoPrinterrLiteral(GISharp.Runtime.UnownedUtf8)'>
+<member name='ApplicationCommandLine.DoPrinterrLiteral(string)'>
 </member>
 
 <member name='ApplicationCommandLine'>

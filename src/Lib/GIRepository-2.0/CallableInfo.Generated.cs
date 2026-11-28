@@ -229,19 +229,29 @@ namespace GISharp.Lib.GIRepository
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckGetReturnAttributeArgs(GISharp.Runtime.UnownedUtf8 name);
+        partial void CheckGetReturnAttributeArgs(string name);
 
-        /// <include file="CallableInfo.xmldoc" path="declaration/member[@name='CallableInfo.GetReturnAttribute(GISharp.Runtime.UnownedUtf8)']/*" />
-        public GISharp.Runtime.UnownedUtf8 GetReturnAttribute(GISharp.Runtime.UnownedUtf8 name)
+        /// <include file="CallableInfo.xmldoc" path="declaration/member[@name='CallableInfo.GetReturnAttribute(string)']/*" />
+        public string GetReturnAttribute(string name)
         {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckGetReturnAttributeArgs(name);
             var info_ = (GISharp.Lib.GIRepository.CallableInfo.UnmanagedStruct*)UnsafeHandle;
-            var name_ = (byte*)name.UnsafeHandle;
-            var ret_ = g_callable_info_get_return_attribute(info_,name_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.UnownedUtf8(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = g_callable_info_get_return_attribute(info_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
         }
 
         /// <summary>
@@ -436,7 +446,7 @@ namespace GISharp.Lib.GIRepository
         byte** value);
         partial void CheckTryIterateReturnAttributesArgs(ref GISharp.Lib.GIRepository.AttributeIter iterator);
 
-        private bool TryIterateReturnAttributes(ref GISharp.Lib.GIRepository.AttributeIter iterator, out GISharp.Runtime.UnownedUtf8 name, out GISharp.Runtime.UnownedUtf8 value)
+        private bool TryIterateReturnAttributes(ref GISharp.Lib.GIRepository.AttributeIter iterator, out string name, out string value)
         {
             fixed (GISharp.Lib.GIRepository.AttributeIter* iterator_ = &iterator)
             {
@@ -446,8 +456,8 @@ namespace GISharp.Lib.GIRepository
                 byte* value_;
                 var ret_ = g_callable_info_iterate_return_attributes(info_,iterator_,&name_,&value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                name = new GISharp.Runtime.UnownedUtf8(name_);
-                value = new GISharp.Runtime.UnownedUtf8(value_);
+                name = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)name_)!;
+                value = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)value_)!;
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
                 System.GC.KeepAlive(this);
                 return ret;
