@@ -310,10 +310,18 @@ namespace GISharp.CodeGen
 
             // load the .gir files from the dependencies
 
+            // includes form a graph with shared dependencies (e.g. most of
+            // them include GLib), so load each one only once
+            var loadedIncludes = new Generic.HashSet<string>(StringComparer.Ordinal);
+
             void resolveReferences(XDocument doc)
             {
                 foreach (var include in doc.GetIncludes())
                 {
+                    if (!loadedIncludes.Add(include))
+                    {
+                        continue;
+                    }
                     var includePath = Path.Combine(
                         FindProjectDirectory(Path.Combine(projectDirPath, ".."), include),
                         "gir.xml"
