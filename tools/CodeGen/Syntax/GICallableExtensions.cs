@@ -336,9 +336,12 @@ namespace GISharp.CodeGen.Syntax
 
             foreach (var arg in callable.Parameters.Where(x => x.Scope == "call"))
             {
-                StatementSyntax freeStatement = ExpressionStatement(
-                    ParseExpression($"{arg.ManagedName}Handle.Free()")
-                );
+                // other callbacks of async functions (e.g. progress callbacks)
+                // can be called until the async operation completes
+                var free = callable.IsAsync
+                    ? $"completionSource.Task.ContinueWith(_ => {arg.ManagedName}Handle.Free(), {typeof(TaskScheduler)}.Default)"
+                    : $"{arg.ManagedName}Handle.Free()";
+                StatementSyntax freeStatement = ExpressionStatement(ParseExpression(free));
                 if (arg.IsNullable)
                 {
                     freeStatement = IfStatement(

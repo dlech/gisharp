@@ -13,10 +13,12 @@
   value: replace_contents_async
   xpath: gi:repository/gi:namespace/gi:interface[@name='File']/gi:method[@name='replace_contents_bytes_async']
 
-# fix wrong scope
+# The progress callback is called until the operation completes. Use call
+# scope so that the callback isn't freed after the first progress report; the
+# generated Task-returning method frees it when the task completes.
 - !set-attribute
   name: scope
-  value: async
+  value: call
   xpath: gi:repository/gi:namespace/gi:interface[@name='File']/gi:method[@name='copy_async']/gi:parameters/gi:parameter[@name='progress_callback']
 
 # set default value for progress callback
