@@ -103,7 +103,7 @@ namespace GISharp.Lib.GObject
             paramSpecTypes = new GType[paramSpecTypeCount];
             for (int i = 0; i < paramSpecTypeCount; i++)
             {
-                paramSpecTypes[i] = Marshal.PtrToStructure<GType>(ptr + i * sizeof(GType));
+                paramSpecTypes[i] = ((GType*)ptr)[i];
             }
         }
 
@@ -207,7 +207,7 @@ namespace GISharp.Lib.GObject
 
             // get the exact type of the object
             ptr = Marshal.ReadIntPtr(handle);
-            var gtype = Marshal.PtrToStructure<GType>(ptr);
+            var gtype = *(GType*)ptr;
             var type = gtype.ToType();
 
             return (T)Activator.CreateInstance(type, handle, ownership)!;

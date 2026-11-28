@@ -89,8 +89,8 @@ namespace GISharp.Lib.GObject
             using var typeNameUtf8 = typeName.ToUtf8();
             var typeName_ = (byte*)typeNameUtf8.UnsafeHandle;
             // making a copy of info in unmanged memory that will never be freed
-            var info_ = (TypeInfo*)Marshal.AllocCoTaskMem(Marshal.SizeOf<TypeInfo>());
-            Marshal.StructureToPtr(info, (IntPtr)info_, false);
+            var info_ = (TypeInfo*)Marshal.AllocCoTaskMem(sizeof(TypeInfo));
+            *info_ = info;
             var ret = g_type_register_static(parentType, typeName_, info_, flags);
             GMarshal.PopUnhandledException();
 
@@ -444,8 +444,8 @@ namespace GISharp.Lib.GObject
         static void AddInterfaceStatic(GType instanceType, GType interfaceType, InterfaceInfo info)
         {
             // making a copy of info in unmanged memory that will never be freed
-            var info_ = (InterfaceInfo*)Marshal.AllocCoTaskMem(Marshal.SizeOf<InterfaceInfo>());
-            Marshal.StructureToPtr(info, (IntPtr)info_, false);
+            var info_ = (InterfaceInfo*)Marshal.AllocCoTaskMem(sizeof(InterfaceInfo));
+            *info_ = info;
 
             g_type_add_interface_static(instanceType, interfaceType, info_);
             GMarshal.PopUnhandledException();

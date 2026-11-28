@@ -201,11 +201,17 @@ namespace GISharp.CodeGen.Syntax
             var constructor = ConstructorDeclaration(record.GirName)
                 .AddModifiers(Token(StaticKeyword));
 
+            var virtualMethods = record.Fields.Where(x => x.Callback is not null).ToList();
+            if (virtualMethods.Count > 0)
+            {
+                // the field offsets are computed from the address of this local
+                constructor = constructor.AddBodyStatements(
+                    ParseStatement("var layout = default(UnmanagedStruct);")
+                        .WithTrailingTrivia(LineFeed)
+                );
+            }
             constructor = constructor.AddBodyStatements(
-                record
-                    .Fields.Where(x => x.Callback is not null)
-                    .SelectMany(x => x.GetVirtualMethodRegisterStatements())
-                    .ToArray()
+                virtualMethods.SelectMany(x => x.GetVirtualMethodRegisterStatements()).ToArray()
             );
 
             return constructor;

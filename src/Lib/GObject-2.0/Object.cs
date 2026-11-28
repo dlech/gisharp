@@ -993,7 +993,7 @@ namespace GISharp.Lib.GObject
 
                 // get the exact type of the object
                 var ptr = Marshal.ReadIntPtr(handle);
-                var gtype = Marshal.PtrToStructure<GType>(ptr);
+                var gtype = *(GType*)ptr;
                 var type = gtype.ToType();
 
                 try

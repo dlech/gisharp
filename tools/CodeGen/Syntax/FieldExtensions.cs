@@ -120,19 +120,15 @@ namespace GISharp.CodeGen.Syntax
         }
 
         // Gets a variable declaration like:
-        // IntPtr xxxOffset = Marshal.OffsetOf<Struct>(nameof(Struct.xxx));
+        // int xxxOffset = (int)((byte*)&layout.Xxx - (byte*)&layout);
+        // where layout is a local UnmanagedStruct (unlike Marshal.OffsetOf(),
+        // this needs no reflection or runtime marshalling)
         static VariableDeclarationSyntax GetOffsetDeclaration(this Field field)
         {
             var variableType = ParseTypeName("int");
             var variableName = field.ManagedName.ToCamelCase() + "Offset";
             var valueExpression = ParseExpression(
-                string.Format(
-                    "({0}){1}.{2}<UnmanagedStruct>(nameof(UnmanagedStruct.{3}))",
-                    variableType,
-                    typeof(Marshal),
-                    nameof(Marshal.OffsetOf),
-                    field.ManagedName
-                )
+                $"(int)((byte*)&layout.{field.ManagedName} - (byte*)&layout)"
             );
 
             var declaration = VariableDeclaration(variableType)

@@ -66,7 +66,7 @@ namespace GISharp.Lib.GObject
             }
         }
 
-        static readonly int sizeOfStruct = Marshal.SizeOf<UnmanagedStruct>();
+        static readonly int sizeOfStruct = sizeof(UnmanagedStruct);
 
         static partial void CheckNewObjectArgs(uint sizeofClosure, Object @object)
         {

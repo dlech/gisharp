@@ -144,7 +144,7 @@ namespace GISharp.Lib.GLib
 
             userData.Callbacks.Add(() =>
             {
-                var arg = Marshal.PtrToStructure<Runtime.Boolean>(arg_);
+                var arg = *(Runtime.Boolean*)arg_;
                 callback(arg.IsTrue());
             });
 
@@ -435,7 +435,7 @@ namespace GISharp.Lib.GLib
 
             userData.Callbacks.Add(() =>
             {
-                var arg = Marshal.PtrToStructure<double>(arg_);
+                var arg = *(double*)arg_;
                 callback(arg);
             });
 

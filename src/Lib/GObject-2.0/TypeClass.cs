@@ -35,7 +35,7 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Gets the GType of this type.
         /// </summary>
-        public GType GType => Marshal.PtrToStructure<GType>(UnsafeHandle);
+        public GType GType => *(GType*)UnsafeHandle;
 
         /// <summary>
         /// For internal runtime use only.
@@ -46,7 +46,7 @@ namespace GISharp.Lib.GObject
         {
             if (ownership == Transfer.None)
             {
-                var gtype = Marshal.PtrToStructure<GType>(handle);
+                var gtype = *(GType*)handle;
                 g_type_class_ref(gtype);
                 GMarshal.PopUnhandledException();
             }
