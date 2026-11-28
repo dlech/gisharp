@@ -108,7 +108,7 @@ if <paramref name="targetProperty"/> on <paramref name="target"/> changes then t
 will be updated as well.
 </para>
 <para>
-The binding will automatically be removed when either the this instance or the
+The binding will automatically be removed when either this instance or the
 <paramref name="target"/> instances are finalized. To remove the binding without affecting the
 this instance and the <paramref name="target"/> you can just call <see cref="Dispose"/> on the returned
 <see cref="Binding"/> instance.
@@ -161,11 +161,11 @@ the property on <paramref name="target"/> to bind
 </param>
 <param name="transformTo">
 a <see cref="Closure"/> wrapping the transformation function
-    from the this instance to the <paramref name="target"/>, or <c>null</c> to use the default
+    from this instance to the <paramref name="target"/>, or <c>null</c> to use the default
 </param>
 <param name="transformFrom">
 a <see cref="Closure"/> wrapping the transformation function
-    from the <paramref name="target"/> to the this instance, or <c>null</c> to use the default
+    from the <paramref name="target"/> to this instance, or <c>null</c> to use the default
 </param>
 <param name="flags">
 flags to pass to <see cref="Binding"/>
@@ -229,7 +229,7 @@ return location for the property value
 
 <member name='Object.GetProperties(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)'>
 <summary>
-Gets the length of <paramref name="names"/> properties for an this instance.
+Gets the length of <paramref name="names"/> properties for this instance.
 Obtained properties will be set to <paramref name="values"/>. All properties must be valid.
 Warnings will be emitted and undefined behaviour may result if invalid
 properties are passed in.

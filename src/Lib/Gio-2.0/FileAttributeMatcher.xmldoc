@@ -98,7 +98,7 @@ a matcher that supports those attributes.
 <remarks>
 <para>
 Note that currently it is not possible to remove a single
-attribute when the this instance matches the whole namespace - or remove
+attribute when this instance matches the whole namespace - or remove
 a namespace or attribute when the matcher matches everything. This
 is a limitation of the current implementation, but may be fixed
 in the future.

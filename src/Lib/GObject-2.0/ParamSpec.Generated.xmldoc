@@ -167,7 +167,7 @@ the user data pointer set, or <c>null</c>
 Sets an opaque, named pointer on a <see cref="ParamSpec"/>. The name is
 specified through a #GQuark (retrieved e.g. via
 g_quark_from_static_string()), and the pointer can be gotten back
-from the this instance with <see cref="ParamSpec.GetQdata(GISharp.Lib.GLib.Quark)"/>.  Setting a
+from this instance with <see cref="ParamSpec.GetQdata(GISharp.Lib.GLib.Quark)"/>.  Setting a
 previously set user data pointer, overrides (frees) the old pointer
 set, using <c>null</c> as pointer essentially removes the data stored.
 </summary>

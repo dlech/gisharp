@@ -2,7 +2,7 @@
 
 <member name='FunctionInfo.Flags'>
 <summary>
-Obtain the <see cref="FunctionInfoFlags"/> for the this instance.
+Obtain the <see cref="FunctionInfoFlags"/> for this instance.
 </summary>
 </member>
 

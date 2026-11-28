@@ -35,7 +35,7 @@
 
 <member name='BaseInfo.Container'>
 <summary>
-Obtain the container of the this instance. The container is the parent
+Obtain the container of this instance. The container is the parent
 GIBaseInfo. For instance, the parent of a <see cref="FunctionInfo"/> is an
 <see cref="ObjectInfo"/> or <see cref="InterfaceInfo"/>.
 </summary>
@@ -43,8 +43,8 @@ GIBaseInfo. For instance, the parent of a <see cref="FunctionInfo"/> is an
 
 <member name='BaseInfo.Name'>
 <summary>
-Obtain the name of the this instance. What the name represents depends on
-the <see cref="InfoType"/> of the this instance. For instance for <see cref="FunctionInfo"/> it is
+Obtain the name of this instance. What the name represents depends on
+the <see cref="InfoType"/> of this instance. For instance for <see cref="FunctionInfo"/> it is
 the name of the function.
 </summary>
 </member>
@@ -69,7 +69,7 @@ Obtain the typelib this this instance belongs to
 
 <member name='BaseInfo.IsDeprecated'>
 <summary>
-Obtain whether the this instance is represents a metadata which is
+Obtain whether this instance is represents a metadata which is
 deprecated or not.
 </summary>
 </member>

@@ -96,7 +96,7 @@ pointer to the second <see cref="IIcon"/>.
 Gets a hash for an icon.
 </summary>
 <returns>
-a #guint containing a hash for the this instance, suitable for
+a #guint containing a hash for this instance, suitable for
   use in a #GHashTable or similar data structure.
 </returns>
 </member>
@@ -116,7 +116,7 @@ a #GVariant, or <c>null</c> when serialization fails. The #GVariant will not be 
 
 <member name='IIconImplementation.DoTryToTokens(GISharp.Lib.GLib.WeakPtrArray&lt;GISharp.Runtime.Utf8&gt;,int)'>
 <summary>
-Serializes the this instance into string tokens.
+Serializes this instance into string tokens.
 This is can be invoked when <see cref="IIcon.NewForString(string)"/> is called.
 </summary>
 <param name="tokens">

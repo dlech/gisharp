@@ -596,7 +596,7 @@ Wake up this instance if it’s currently blocking in
 </summary>
 <remarks>
 <para>
-The this instance could be blocking waiting for a source to become ready.
+This instance could be blocking waiting for a source to become ready.
 Otherwise, if this instance is not currently blocking, this function causes the
 next invocation of [method<c>gLib</c>.MainContext.iteration] to return without
 blocking.

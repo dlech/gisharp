@@ -45,7 +45,7 @@ a file attribute query string.
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 </param>
 <returns>
-a <see cref="FileInfo"/> for the this instance, or <c>null</c> on error.
+a <see cref="FileInfo"/> for this instance, or <c>null</c> on error.
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -54,7 +54,7 @@ On error
 
 <member name='FileOutputStream.QueryInfoAsync(string,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
-Asynchronously queries the this instance for a <see cref="FileInfo"/>.
+Asynchronously queries this instance for a <see cref="FileInfo"/>.
 </summary>
 <remarks>
 <para>
@@ -121,7 +121,7 @@ a file attribute query string.
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 </param>
 <returns>
-a <see cref="FileInfo"/> for the this instance, or <c>null</c> on error.
+a <see cref="FileInfo"/> for this instance, or <c>null</c> on error.
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -130,7 +130,7 @@ On error
 
 <member name='FileOutputStream.DoQueryInfoAsync(string,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
-Asynchronously queries the this instance for a <see cref="FileInfo"/>. When completed,
+Asynchronously queries this instance for a <see cref="FileInfo"/>. When completed,
 <paramref name="callback"/> will be called with a <see cref="IAsyncResult"/> which can be used to
 finish the operation with <see cref="FileOutputStream.DoQueryInfoFinish(GISharp.Lib.Gio.IAsyncResult)"/>.
 </summary>

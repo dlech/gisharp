@@ -170,7 +170,7 @@ Ideally, <paramref name="elementSize"/> is a static constant (eg: `sizeof` a str
 <para>
 This function does careful bounds checking (including checking for
 arithmetic overflows) and returns a non-`NULL` pointer if the
-specified region lies entirely within the this instance. If the region is
+specified region lies entirely within this instance. If the region is
 in some way out of range, or if an overflow has occurred, then `NULL`
 is returned.
 </para>
@@ -187,7 +187,7 @@ in a zero-sized this instance, `NULL` effectively always means ‘error’.
 a non-zero element size
 </param>
 <param name="offset">
-an offset to the start of the region within the this instance
+an offset to the start of the region within this instance
 </param>
 <param name="nElements">
 the number of elements in the region

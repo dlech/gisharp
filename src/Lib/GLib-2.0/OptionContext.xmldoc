@@ -45,7 +45,7 @@ Returns the summary. See <see cref="OptionContext.SetSummary(string)"/>.
 
 <member name='OptionContext.AddGroup(GISharp.Lib.GLib.OptionGroup)'>
 <summary>
-Adds a <see cref="OptionGroup"/> to the this instance, so that parsing with this instance
+Adds a <see cref="OptionGroup"/> to this instance, so that parsing with this instance
 will recognize the options in the group. Note that this will take
 ownership of the <paramref name="group"/> and thus the <paramref name="group"/> should not be freed.
 </summary>

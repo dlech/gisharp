@@ -6,7 +6,7 @@ Returns the boolean value of this instance.
 </summary>
 <remarks>
 <para>
-It is an error to call this function with a this instance of any type
+It is an error to call this function with this instance of any type
 other than %G_VARIANT_TYPE_BOOLEAN.
 </para>
 </remarks>
@@ -18,7 +18,7 @@ Returns the byte value of this instance.
 </summary>
 <remarks>
 <para>
-It is an error to call this function with a this instance of any type
+It is an error to call this function with this instance of any type
 other than %G_VARIANT_TYPE_BYTE.
 </para>
 </remarks>
@@ -45,7 +45,7 @@ g_variant_get_fixed_array() should be used instead if the array contains
 arbitrary data that could not be nul-terminated or could contain nul bytes.
 </para>
 <para>
-It is an error to call this function with a this instance that is not an
+It is an error to call this function with this instance that is not an
 array of bytes.
 </para>
 <para>
@@ -123,7 +123,7 @@ Returns the double precision floating point value of this instance.
 </summary>
 <remarks>
 <para>
-It is an error to call this function with a this instance of any type
+It is an error to call this function with this instance of any type
 other than %G_VARIANT_TYPE_DOUBLE.
 </para>
 </remarks>
@@ -135,7 +135,7 @@ Returns the 32-bit signed integer value of this instance.
 </summary>
 <remarks>
 <para>
-It is an error to call this function with a this instance of any type other
+It is an error to call this function with this instance of any type other
 than %G_VARIANT_TYPE_HANDLE.
 </para>
 <para>
@@ -152,7 +152,7 @@ Returns the 16-bit signed integer value of this instance.
 </summary>
 <remarks>
 <para>
-It is an error to call this function with a this instance of any type
+It is an error to call this function with this instance of any type
 other than %G_VARIANT_TYPE_INT16.
 </para>
 </remarks>
@@ -164,7 +164,7 @@ Returns the 32-bit signed integer value of this instance.
 </summary>
 <remarks>
 <para>
-It is an error to call this function with a this instance of any type
+It is an error to call this function with this instance of any type
 other than %G_VARIANT_TYPE_INT32.
 </para>
 </remarks>
@@ -176,7 +176,7 @@ Returns the 64-bit signed integer value of this instance.
 </summary>
 <remarks>
 <para>
-It is an error to call this function with a this instance of any type
+It is an error to call this function with this instance of any type
 other than %G_VARIANT_TYPE_INT64.
 </para>
 </remarks>
@@ -310,7 +310,7 @@ Returns the 16-bit unsigned integer value of this instance.
 </summary>
 <remarks>
 <para>
-It is an error to call this function with a this instance of any type
+It is an error to call this function with this instance of any type
 other than %G_VARIANT_TYPE_UINT16.
 </para>
 </remarks>
@@ -322,7 +322,7 @@ Returns the 32-bit unsigned integer value of this instance.
 </summary>
 <remarks>
 <para>
-It is an error to call this function with a this instance of any type
+It is an error to call this function with this instance of any type
 other than %G_VARIANT_TYPE_UINT32.
 </para>
 </remarks>
@@ -334,7 +334,7 @@ Returns the 64-bit unsigned integer value of this instance.
 </summary>
 <remarks>
 <para>
-It is an error to call this function with a this instance of any type
+It is an error to call this function with this instance of any type
 other than %G_VARIANT_TYPE_UINT64.
 </para>
 </remarks>

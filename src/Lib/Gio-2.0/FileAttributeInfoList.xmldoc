@@ -20,7 +20,7 @@ Creates a new file attribute info list.
 
 <member name='FileAttributeInfoList.Add(string,GISharp.Lib.Gio.FileAttributeType,GISharp.Lib.Gio.FileAttributeInfoFlags)'>
 <summary>
-Adds a new attribute with <paramref name="name"/> to the this instance, setting
+Adds a new attribute with <paramref name="name"/> to this instance, setting
 its <paramref name="type"/> and <paramref name="flags"/>.
 </summary>
 <param name="name">

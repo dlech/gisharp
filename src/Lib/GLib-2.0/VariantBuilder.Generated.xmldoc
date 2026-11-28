@@ -35,7 +35,7 @@ a variant, etc.
 </para>
 <para>
 If <paramref name="value"/> is a floating reference (see <see cref="Variant.RefSink()"/>),
-the this instance instance takes ownership of <paramref name="value"/>.
+this instance instance takes ownership of <paramref name="value"/>.
 </para>
 </remarks>
 <param name="value">

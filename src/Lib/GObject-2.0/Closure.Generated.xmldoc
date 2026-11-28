@@ -38,7 +38,7 @@ been invalidated before).
 
 <member name='Closure.Invoke(GISharp.Lib.GObject.Value,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;,System.IntPtr)'>
 <summary>
-Invokes the closure, i.e. executes the callback represented by the this instance.
+Invokes the closure, i.e. executes the callback represented by this instance.
 </summary>
 <param name="returnValue">
 a <see cref="Value"/> to store the return

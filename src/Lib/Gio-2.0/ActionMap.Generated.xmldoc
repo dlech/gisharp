@@ -22,7 +22,7 @@ name.
 
 <member name='IActionMapImplementation.DoAddAction(GISharp.Lib.Gio.IAction)'>
 <summary>
-Adds an action to the this instance.
+Adds an action to this instance.
 </summary>
 <remarks>
 <para>

@@ -6,7 +6,7 @@ Gets the source object from a <see cref="IAsyncResult"/>.
 </summary>
 <returns>
 a new reference to the source
-   object for the this instance, or <c>null</c> if there is none.
+   object for this instance, or <c>null</c> if there is none.
 </returns>
 </member>
 

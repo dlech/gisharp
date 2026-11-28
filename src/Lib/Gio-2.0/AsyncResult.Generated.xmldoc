@@ -114,7 +114,7 @@ Gets the source object from a [iface<c>gio</c>.AsyncResult].
 </summary>
 <returns>
 a new reference to the source
-   object for the this instance, or `NULL` if there is none.
+   object for this instance, or `NULL` if there is none.
 </returns>
 </member>
 

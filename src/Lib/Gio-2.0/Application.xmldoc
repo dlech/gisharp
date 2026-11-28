@@ -870,7 +870,7 @@ back to <c>null</c>.
 
 <member name='Application.SetOptionContextDescription(string?)'>
 <summary>
-Adds a description to the this instance option context.
+Adds a description to this instance option context.
 </summary>
 <remarks>
 <para>
@@ -904,7 +904,7 @@ a string which is displayed
 
 <member name='Application.SetOptionContextSummary(string?)'>
 <summary>
-Adds a summary to the this instance option context.
+Adds a summary to this instance option context.
 </summary>
 <remarks>
 <para>

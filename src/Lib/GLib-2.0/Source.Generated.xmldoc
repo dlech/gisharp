@@ -403,7 +403,7 @@ it will cause this instance to dispatch (in addition to calling its own callback
 and when this instance is destroyed, it will destroy <paramref name="childSource"/> as well.
 </para>
 <para>
-The this instance will also still be dispatched if its own prepare/check functions
+This instance will also still be dispatched if its own prepare/check functions
 indicate that it is ready.
 </para>
 <para>
@@ -412,7 +412,7 @@ triggers, you can call `g_source_set_dummy_callback()` on it to set a
 callback that does nothing (except return true if appropriate).
 </para>
 <para>
-The this instance will hold a reference on <paramref name="childSource"/> while <paramref name="childSource"/>
+This instance will hold a reference on <paramref name="childSource"/> while <paramref name="childSource"/>
 is attached to it.
 </para>
 <para>

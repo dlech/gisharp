@@ -440,7 +440,7 @@ that this callback will be called after all data has been transferred with
 the total number of bytes copied during the operation.
 </para>
 <para>
-If the this instance file does not exist, then the <see cref="IOErrorEnum.NotFound"/> error
+If this instance file does not exist, then the <see cref="IOErrorEnum.NotFound"/> error
 is returned, independent on the status of the <paramref name="destination"/>.
 </para>
 <para>
@@ -733,7 +733,7 @@ On error
 
 <member name='IFileImplementation.DoDeleteFile(GISharp.Lib.Gio.Cancellable?)'>
 <summary>
-Deletes a file. If the this instance is a directory, it will only be
+Deletes a file. If this instance is a directory, it will only be
 deleted if it is empty. This has the same semantics as g_unlink().
 </summary>
 <remarks>
@@ -773,7 +773,7 @@ On error
 
 <member name='IFileImplementation.DoDeleteFileAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
-Asynchronously delete a file. If the this instance is a directory, it will
+Asynchronously delete a file. If this instance is a directory, it will
 only be deleted if it is empty.  This has the same semantics as
 g_unlink().
 </summary>
@@ -837,7 +837,7 @@ g_file_eject_mountable().
 a <see cref="IAsyncResult"/>
 </param>
 <returns>
-<c>true</c> if the this instance was ejected successfully.
+<c>true</c> if this instance was ejected successfully.
   <c>false</c> otherwise.
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
@@ -854,7 +854,7 @@ g_file_eject_mountable_with_operation().
 a <see cref="IAsyncResult"/>
 </param>
 <returns>
-<c>true</c> if the this instance was ejected successfully.
+<c>true</c> if this instance was ejected successfully.
   <c>false</c> otherwise.
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
@@ -987,8 +987,8 @@ On error
 
 <member name='IFileImplementation.DoGetParent()'>
 <summary>
-Gets the parent directory for the this instance.
-If the this instance represents the root directory of the
+Gets the parent directory for this instance.
+If this instance represents the root directory of the
 file system, then <c>null</c> will be returned.
 </summary>
 <remarks>
@@ -1005,7 +1005,7 @@ a <see cref="IFile"/> structure to the
 
 <member name='IFileImplementation.DoGetParseName()'>
 <summary>
-Gets the parse name of the this instance.
+Gets the parse name of this instance.
 A parse name is a UTF-8 string that describes the
 file such that one can get the <see cref="IFile"/> back using
 <see cref="IFile.ParseName(string)"/>.
@@ -1071,7 +1071,7 @@ string with the relative path from
 
 <member name='IFileImplementation.DoGetUri()'>
 <summary>
-Gets the URI for the this instance.
+Gets the URI for this instance.
 </summary>
 <remarks>
 <para>
@@ -1455,7 +1455,7 @@ guaranteed that this callback will be called after all data has been
 transferred with the total number of bytes copied during the operation.
 </para>
 <para>
-If the this instance file does not exist, then the <see cref="IOErrorEnum.NotFound"/>
+If this instance file does not exist, then the <see cref="IOErrorEnum.NotFound"/>
 error is returned, independent on the status of the <paramref name="destination"/>.
 </para>
 <para>
@@ -1695,7 +1695,7 @@ equality, use <see cref="File.Equals(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile
 </para>
 <para>
 This call does no I/O, as it works purely on names. As such it can
-sometimes return <c>false</c> even if <paramref name="file"/> is inside a this instance (from a
+sometimes return <c>false</c> even if <paramref name="file"/> is inside this instance (from a
 filesystem point of view), because the prefix of <paramref name="file"/> is an alias
 of this instance.
 </para>
@@ -1756,7 +1756,7 @@ optional <see cref="Cancellable"/> object,
 <member name='IFileImplementation.DoQueryFilesystemInfo(string,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Similar to <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>, but obtains information
-about the filesystem the this instance is on, rather than the file itself.
+about the filesystem this instance is on, rather than the file itself.
 For instance the amount of space available and the type of
 the filesystem.
 </summary>
@@ -2498,7 +2498,7 @@ Renames this instance to the specified display name.
 <remarks>
 <para>
 The display name is converted from UTF-8 to the correct encoding
-for the target filesystem if possible and the this instance is renamed to this.
+for the target filesystem if possible and this instance is renamed to this.
 </para>
 <para>
 If you want to implement a rename operation in the user interface the
@@ -2758,8 +2758,8 @@ This call does no blocking I/O.
 
 <member name='File.Parent'>
 <summary>
-Gets the parent directory for the this instance.
-If the this instance represents the root directory of the
+Gets the parent directory for this instance.
+If this instance represents the root directory of the
 file system, then <c>null</c> will be returned.
 </summary>
 <remarks>
@@ -2771,7 +2771,7 @@ This call does no blocking I/O.
 
 <member name='File.ParseName'>
 <summary>
-Gets the parse name of the this instance.
+Gets the parse name of this instance.
 A parse name is a UTF-8 string that describes the
 file such that one can get the <see cref="IFile"/> back using
 <see cref="IFile.ParseName(string)"/>.
@@ -2807,7 +2807,7 @@ This call does no blocking I/O.
 
 <member name='File.Uri'>
 <summary>
-Gets the URI for the this instance.
+Gets the URI for this instance.
 </summary>
 <remarks>
 <para>

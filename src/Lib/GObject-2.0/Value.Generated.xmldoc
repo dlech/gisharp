@@ -297,8 +297,8 @@ This calls the [callback<c>gObject</c>.TypeValueCollectFunc] function for the ty
 the [struct<c>gObject</c>.Value] contains.
 </para>
 <para>
-Note: The this instance will be initialised with the exact type of
-<paramref name="instance"/>.  If you wish to set the this instance’s type to a different
+Note: This instance will be initialised with the exact type of
+<paramref name="instance"/>.  If you wish to set this instance’s type to a different
 [type<c>gObject</c>.Type] (such as a parent class type), you need to manually call
 [method<c>gObject</c>.Value.init] and [method<c>gObject</c>.Value.set_instance].
 </para>

@@ -145,7 +145,7 @@ planning to connect to it.)
 <para>
 This function is thread-safe. In other words, you can safely call
 it from a thread other than the one running the operation that was
-passed the this instance.
+passed this instance.
 </para>
 <para>
 If this instance is <c>null</c>, this function returns immediately for convenience.
@@ -235,7 +235,7 @@ If this function returns <c>false</c>, either no this instance was given or
 resource limits prevent this function from allocating the necessary
 structures for polling. (On Linux, you will likely have reached
 the maximum number of file descriptors.) The suggested way to handle
-these cases is to ignore the this instance.
+these cases is to ignore this instance.
 </para>
 <para>
 You are not supposed to read from the fd yourself, just check for
@@ -285,7 +285,7 @@ or <see cref="Cancellable.TryMakePollfd(out GISharp.Lib.GLib.PollFD)"/>.
 <para>
 For compatibility reasons with older releases, calling this function
 is not strictly required, the resources will be automatically freed
-when the this instance is finalized. However, the this instance will
+when this instance is finalized. However, this instance will
 block scarce file descriptors until it is finalized if this function
 is not called. This can cause the application to run out of file
 descriptors when many #GCancellables are used at the same time.
@@ -315,7 +315,7 @@ create a fresh cancellable for further async operations.
 
 <member name='Cancellable.ThrowIfCancelled()'>
 <summary>
-If the this instance is cancelled, sets the error to notify
+If this instance is cancelled, sets the error to notify
 that the operation was cancelled.
 </summary>
 <exception name="GISharp.Lib.GLib.Error.Exception">
