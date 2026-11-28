@@ -109,7 +109,7 @@ target property; for instance, the following binding:
 </para>
 <para>
 will cause the property named "property-b" of <c>object2</c> to be updated
-every time [method<c>gObject</c>.set] or the specific accessor changes the value of
+every time <c>GObject.set</c> or the specific accessor changes the value of
 the property "property-a" of <c>object1</c>.
 </para>
 <para>
@@ -170,8 +170,8 @@ might lead to an infinite loop. The loop, in this particular case,
 can be avoided if the objects emit the `GObject::notify` signal only
 if the value has effectively been changed. A binding is implemented
 using the `GObject::notify` signal, so it is susceptible to all the
-various ways of blocking a signal emission, like [func<c>gObject</c>.signal_stop_emission]
-or [func<c>gObject</c>.signal_handler_block].
+various ways of blocking a signal emission, like <see cref="Signal.StopEmission(GISharp.Lib.GObject.Object,uint,GISharp.Lib.GLib.Quark)"/>
+or <see cref="Signal.HandlerBlock(GISharp.Lib.GObject.Object,System.Runtime.InteropServices.CULong)"/>.
 </para>
 <para>
 A binding will be severed, and the resources it allocates freed, whenever
@@ -180,7 +180,7 @@ the <see cref="Binding"/> instance loses its last reference.
 </para>
 <para>
 Bindings for languages with garbage collection can use
-[method<c>gObject</c>.Binding.unbind] to explicitly release a binding between the source
+<c>GObject.Binding.unbind</c> to explicitly release a binding between the source
 and target properties, instead of relying on the last reference on the
 binding, source, and target instances to drop.
 </para>

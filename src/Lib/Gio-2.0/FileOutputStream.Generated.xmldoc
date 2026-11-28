@@ -56,7 +56,7 @@ On error
 <summary>
 Asynchronously queries this instance for a <see cref="FileInfo"/>. When completed,
 <paramref name="callback"/> will be called with a <see cref="IAsyncResult"/> which can be used to
-finish the operation with <see cref="FileOutputStream.QueryInfoFinish(GISharp.Lib.Gio.IAsyncResult)"/>.
+finish the operation with g_file_output_stream_query_info_finish().
 </summary>
 <remarks>
 <para>
@@ -135,7 +135,7 @@ On error
 <summary>
 Asynchronously queries this instance for a <see cref="FileInfo"/>. When completed,
 <paramref name="callback"/> will be called with a <see cref="IAsyncResult"/> which can be used to
-finish the operation with <see cref="FileOutputStream.QueryInfoFinish(GISharp.Lib.Gio.IAsyncResult)"/>.
+finish the operation with g_file_output_stream_query_info_finish().
 </summary>
 <remarks>
 <para>
@@ -196,18 +196,18 @@ content to a file.
 </summary>
 <remarks>
 <para>
-`GFileOutputStream` implements [iface<c>gio</c>.Seekable], which allows the output
+`GFileOutputStream` implements <see cref="ISeekable"/>, which allows the output
 stream to jump to arbitrary positions in the file and to truncate
 the file, provided the filesystem of the file supports these
 operations.
 </para>
 <para>
-To find the position of a file output stream, use [method<c>gio</c>.Seekable.tell].
+To find the position of a file output stream, use <see cref="Seekable.Tell(GISharp.Lib.Gio.ISeekable)"/>.
 To find out if a file output stream supports seeking, use
-[method<c>gio</c>.Seekable.can_seek].To position a file output stream, use
-[method<c>gio</c>.Seekable.seek]. To find out if a file output stream supports
-truncating, use [method<c>gio</c>.Seekable.can_truncate]. To truncate a file output
-stream, use [method<c>gio</c>.Seekable.truncate].
+<see cref="Seekable.CanSeek(GISharp.Lib.Gio.ISeekable)"/>.To position a file output stream, use
+<see cref="Seekable.Seek(GISharp.Lib.Gio.ISeekable,long,GISharp.Lib.GLib.SeekType,GISharp.Lib.Gio.Cancellable)"/>. To find out if a file output stream supports
+truncating, use <see cref="Seekable.CanTruncate(GISharp.Lib.Gio.ISeekable)"/>. To truncate a file output
+stream, use <see cref="Seekable.Truncate(GISharp.Lib.Gio.ISeekable,long,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 </remarks>
 </member>

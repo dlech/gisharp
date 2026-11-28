@@ -20,7 +20,7 @@ These flags indicate various properties of a `GtkTreeModel`.
 </summary>
 <remarks>
 <para>
-They are returned by [method<c>gtk</c>.TreeModel.get_flags], and must be
+They are returned by <c>Gtk.TreeModel.get_flags</c>, and must be
 static for the lifetime of the object. A more complete description
 of <see cref="TreeModelFlags.ItersPersist"/> can be found in the overview of
 this section.

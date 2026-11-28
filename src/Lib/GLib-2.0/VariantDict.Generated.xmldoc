@@ -6,7 +6,7 @@ Allocates and initialises a new <see cref="VariantDict"/>.
 </summary>
 <remarks>
 <para>
-You should call <see cref="VariantDict.Unref()"/> on the return value when it
+You should call g_variant_dict_unref() on the return value when it
 is no longer needed.  The memory will not be automatically freed by
 any other call.
 </para>
@@ -136,14 +136,14 @@ g_variant_dict_clear().
 </para>
 <para>
 Heap-allocated <see cref="VariantDict"/> follows normal refcounting rules: you
-allocate it with <see cref="VariantDict.VariantDict(GISharp.Lib.GLib.Variant)"/> and use <see cref="VariantDict.Ref()"/>
-and <see cref="VariantDict.Unref()"/>.
+allocate it with <see cref="VariantDict.VariantDict(GISharp.Lib.GLib.Variant)"/> and use g_variant_dict_ref()
+and g_variant_dict_unref().
 </para>
 <para>
 <see cref="VariantDict.End()"/> is used to convert the <see cref="VariantDict"/> back into a
 dictionary-type <see cref="Variant"/>.  When used with stack-allocated instances,
 this also implicitly frees all associated memory, but for
-heap-allocated instances, you must still call <see cref="VariantDict.Unref()"/>
+heap-allocated instances, you must still call g_variant_dict_unref()
 afterwards.
 </para>
 <para>

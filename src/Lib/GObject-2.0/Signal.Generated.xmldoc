@@ -43,7 +43,7 @@ Connects a closure to a signal for a particular object.
 </summary>
 <remarks>
 <para>
-If <paramref name="closure"/> is a floating reference (see <see cref="Closure.Sink()"/>), this function
+If <paramref name="closure"/> is a floating reference (see g_closure_sink()), this function
 takes ownership of <paramref name="closure"/>.
 </para>
 <para>
@@ -81,7 +81,7 @@ Connects a closure to a signal for a particular object.
 </summary>
 <remarks>
 <para>
-If <paramref name="closure"/> is a floating reference (see <see cref="Closure.Sink()"/>), this function
+If <paramref name="closure"/> is a floating reference (see g_closure_sink()), this function
 takes ownership of <paramref name="closure"/>.
 </para>
 <para>
@@ -291,7 +291,7 @@ which need to be validated at run-time before actually trying to create them.
 </summary>
 <remarks>
 <para>
-See [func<c>gObject</c>.signal_new] for details of the rules for valid names.
+See <c>GObject.signal_new</c> for details of the rules for valid names.
 The rules for signal names are the same as those for property names.
 </para>
 </remarks>

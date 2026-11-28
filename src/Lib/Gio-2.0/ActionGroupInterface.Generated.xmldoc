@@ -5,85 +5,85 @@
 
 <member name='UnmanagedStruct.HasAction'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.ActionGroup.has_action]
+the virtual function pointer for <see cref="ActionGroup.HasAction(GISharp.Lib.Gio.IActionGroup,string)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.ListActions'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.ActionGroup.list_actions]
+the virtual function pointer for <see cref="ActionGroup.ListActions(GISharp.Lib.Gio.IActionGroup)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.GetActionEnabled'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.ActionGroup.get_action_enabled]
+the virtual function pointer for <see cref="ActionGroup.GetActionEnabled(GISharp.Lib.Gio.IActionGroup,string)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.GetActionParameterType'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.ActionGroup.get_action_parameter_type]
+the virtual function pointer for <see cref="ActionGroup.GetActionParameterType(GISharp.Lib.Gio.IActionGroup,string)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.GetActionStateType'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.ActionGroup.get_action_state_type]
+the virtual function pointer for <see cref="ActionGroup.GetActionStateType(GISharp.Lib.Gio.IActionGroup,string)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.GetActionStateHint'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.ActionGroup.get_action_state_hint]
+the virtual function pointer for <see cref="ActionGroup.GetActionStateHint(GISharp.Lib.Gio.IActionGroup,string)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.GetActionState'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.ActionGroup.get_action_state]
+the virtual function pointer for <see cref="ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,string)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.ChangeActionState'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.ActionGroup.change_action_state]
+the virtual function pointer for <see cref="ActionGroup.ChangeActionState(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.ActivateAction'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.ActionGroup.activate_action]
+the virtual function pointer for <see cref="ActionGroup.ActivateAction(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.ActionAdded'>
 <summary>
-the class closure for the [signal<c>gio</c>.ActionGroup::action-added] signal
+the class closure for the <see cref="IActionGroup.ActionAddedSignal"/> signal
 </summary>
 </member>
 
 <member name='UnmanagedStruct.ActionRemoved'>
 <summary>
-the class closure for the [signal<c>gio</c>.ActionGroup::action-removed] signal
+the class closure for the <see cref="IActionGroup.ActionRemovedSignal"/> signal
 </summary>
 </member>
 
 <member name='UnmanagedStruct.ActionEnabledChanged'>
 <summary>
-the class closure for the [signal<c>gio</c>.ActionGroup::action-enabled-changed] signal
+the class closure for the <see cref="IActionGroup.ActionEnabledChangedSignal"/> signal
 </summary>
 </member>
 
 <member name='UnmanagedStruct.ActionStateChanged'>
 <summary>
-the class closure for the [signal<c>gio</c>.ActionGroup::action-enabled-changed] signal
+the class closure for the <see cref="IActionGroup.ActionEnabledChangedSignal"/> signal
 </summary>
 </member>
 
 <member name='UnmanagedStruct.QueryAction'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.ActionGroup.query_action]
+the virtual function pointer for <see cref="ActionGroup.TryQueryAction(GISharp.Lib.Gio.IActionGroup,string,out bool,out GISharp.Lib.GLib.VariantType,out GISharp.Lib.GLib.VariantType,out GISharp.Lib.GLib.Variant,out GISharp.Lib.GLib.Variant)"/>
 </summary>
 </member>
 
@@ -128,7 +128,7 @@ the virtual function pointer for [method<c>gio</c>.ActionGroup.query_action]
 
 <member name='ActionGroupInterface'>
 <summary>
-The virtual function table for [type<c>gio</c>.ActionGroup].
+The virtual function table for <see cref="IActionGroup"/>.
 </summary>
 </member>
 

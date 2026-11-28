@@ -23,7 +23,7 @@ another character offset within <paramref name="str"/>,
 </param>
 <returns>
 a newly allocated copy of the requested
-  substring. Free with [func<c>gLib</c>.free] when no longer needed.
+  substring. Free with <c>GLib.free</c> when no longer needed.
 </returns>
 </member>
 

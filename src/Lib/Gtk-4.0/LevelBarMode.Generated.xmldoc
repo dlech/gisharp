@@ -14,7 +14,7 @@ the bar has a discrete mode
 
 <member name='LevelBarMode'>
 <summary>
-Describes how [class<c>levelBar</c>] contents should be rendered.
+Describes how <c>LevelBar</c> contents should be rendered.
 </summary>
 <remarks>
 <para>

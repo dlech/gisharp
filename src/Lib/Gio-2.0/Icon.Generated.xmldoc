@@ -46,34 +46,34 @@ serializing an icon to and from strings.
 <para>
 `GIcon` does not provide the actual pixmap for the icon as this is out
 of GIO's scope, however implementations of `GIcon` may contain the name
-of an icon (see [class<c>gio</c>.ThemedIcon]), or the path to an icon
-(see [iface<c>gio</c>.LoadableIcon]).
+of an icon (see <see cref="ThemedIcon"/>), or the path to an icon
+(see <see cref="ILoadableIcon"/>).
 </para>
 <para>
-To obtain a hash of a `GIcon`, see [method<c>gio</c>.Icon.hash].
+To obtain a hash of a `GIcon`, see <see cref="Icon.GetHashCode(GISharp.Lib.Gio.IIcon)"/>.
 </para>
 <para>
-To check if two `GIcon`s are equal, see [method<c>gio</c>.Icon.equal].
+To check if two `GIcon`s are equal, see <see cref="Icon.Equals(GISharp.Lib.Gio.IIcon,GISharp.Lib.Gio.IIcon)"/>.
 </para>
 <para>
-For serializing a `GIcon`, use [method<c>gio</c>.Icon.serialize] and
-[func<c>gio</c>.Icon.deserialize].
+For serializing a `GIcon`, use <see cref="Icon.Serialize(GISharp.Lib.Gio.IIcon)"/> and
+<see cref="IIcon.Deserialize(GISharp.Lib.GLib.Variant)"/>.
 </para>
 <para>
 If you want to consume `GIcon` (for example, in a toolkit) you must
 be prepared to handle at least the three following cases:
-[iface<c>gio</c>.LoadableIcon], [class<c>gio</c>.ThemedIcon] and [class<c>gio</c>.EmblemedIcon].
+<see cref="ILoadableIcon"/>, <see cref="ThemedIcon"/> and <c>Gio.EmblemedIcon</c>.
 It may also make sense to have fast-paths for other cases (like handling
 [`GdkPixbuf`](https://docs.gtk.org/gdk-pixbuf/class.Pixbuf.html) directly,
 for example) but all compliant `GIcon` implementations outside of GIO must
-implement [iface<c>gio</c>.LoadableIcon].
+implement <see cref="ILoadableIcon"/>.
 </para>
 <para>
 If your application or library provides one or more `GIcon`
 implementations you need to ensure that your new implementation also
-implements [iface<c>gio</c>.LoadableIcon].  Additionally, you must provide an
-implementation of [method<c>gio</c>.Icon.serialize] that gives a result that is
-understood by [func<c>gio</c>.Icon.deserialize], yielding one of the built-in
+implements <see cref="ILoadableIcon"/>.  Additionally, you must provide an
+implementation of <see cref="Icon.Serialize(GISharp.Lib.Gio.IIcon)"/> that gives a result that is
+understood by <see cref="IIcon.Deserialize(GISharp.Lib.GLib.Variant)"/>, yielding one of the built-in
 icon types.
 </para>
 </remarks>

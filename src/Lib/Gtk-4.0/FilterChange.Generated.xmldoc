@@ -25,27 +25,27 @@ The filter is more strict than
 
 <member name='FilterChange.DifferentRewatch'>
 <summary>
-Similar to [enum<c>gtk</c>.FilterChange.DIFFERENT],
+Similar to <see cref="FilterChange.Different"/>,
 but signs that item watches should be recreated. This is used by
-[class<c>gtk</c>.FilterListModel] to keep the list up-to-date when items
+<c>Gtk.FilterListModel</c> to keep the list up-to-date when items
 change.
 </summary>
 </member>
 
 <member name='FilterChange.LessStrictRewatch'>
 <summary>
-Similar to [enum<c>gtk</c>.FilterChange.LESS_STRICT],
+Similar to <see cref="FilterChange.LessStrict"/>,
 but signs that item watches should be recreated. This is used by
-[class<c>gtk</c>.FilterListModel] to keep the list up-to-date when items
+<c>Gtk.FilterListModel</c> to keep the list up-to-date when items
 change.
 </summary>
 </member>
 
 <member name='FilterChange.MoreStrictRewatch'>
 <summary>
-Similar to [enum<c>gtk</c>.FilterChange.MORE_STRICT],
+Similar to <see cref="FilterChange.MoreStrict"/>,
 but signs that item watches should be recreated. This is used by
-[class<c>gtk</c>.FilterListModel] to keep the list up-to-date when items
+<c>Gtk.FilterListModel</c> to keep the list up-to-date when items
 change.
 </summary>
 </member>

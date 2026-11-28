@@ -29,14 +29,14 @@ If the two properties being bound are
   booleans, setting one to <c>true</c> will result in the other being
   set to <c>false</c> and vice versa. This flag will only work for
   boolean properties, and cannot be used when passing custom
-  transformation functions to <see cref="Object.BindPropertyFull(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.BindingTransformFunc,GISharp.Lib.GObject.BindingTransformFunc)"/>.
+  transformation functions to g_object_bind_property_full().
 </summary>
 </member>
 
 <member name='BindingFlags'>
 <summary>
 Flags to be passed to <see cref="Object.BindProperty(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags)"/> or
-<see cref="Object.BindPropertyFull(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.BindingTransformFunc,GISharp.Lib.GObject.BindingTransformFunc)"/>.
+g_object_bind_property_full().
 </summary>
 <remarks>
 <para>

@@ -41,15 +41,15 @@
 
 <member name='Source.Continue'>
 <summary>
-Use this macro as the return value of a [callback<c>gLib</c>.SourceFunc] to leave
-the [struct<c>gLib</c>.Source] in the main loop.
+Use this macro as the return value of a <see cref="SourceFunc"/> to leave
+the <see cref="Source"/> in the main loop.
 </summary>
 </member>
 
 <member name='Source.Remove'>
 <summary>
-Use this macro as the return value of a [callback<c>gLib</c>.SourceFunc] to remove
-the [struct<c>gLib</c>.Source] from the main loop.
+Use this macro as the return value of a <see cref="SourceFunc"/> to remove
+the <see cref="Source"/> from the main loop.
 </summary>
 </member>
 
@@ -59,28 +59,28 @@ Checks whether a source is allowed to be called recursively.
 </summary>
 <remarks>
 <para>
-See [method<c>gLib</c>.Source.set_can_recurse].
+See <see cref="Source.CanRecurse"/>.
 </para>
 </remarks>
 </member>
 
 <member name='Source.Context'>
 <summary>
-Gets the [struct<c>gLib</c>.MainContext] with which the source is associated.
+Gets the <see cref="MainContext"/> with which the source is associated.
 </summary>
 <remarks>
 <para>
 You can call this on a source that has been destroyed, provided
-that the [struct<c>gLib</c>.MainContext] it was attached to still exists (in which
-case it will return that [struct<c>gLib</c>.MainContext]). In particular, you can
+that the <see cref="MainContext"/> it was attached to still exists (in which
+case it will return that <see cref="MainContext"/>). In particular, you can
 always call this function on the source returned from
-[func<c>gLib</c>.main_current_source]. But calling this function on a source
-whose [struct<c>gLib</c>.MainContext] has been destroyed is an error.
+<see cref="Source.Current"/>. But calling this function on a source
+whose <see cref="MainContext"/> has been destroyed is an error.
 </para>
 <para>
-If the associated [struct<c>gLib</c>.MainContext] could be destroy concurrently from
+If the associated <see cref="MainContext"/> could be destroy concurrently from
 a different thread, then this function is not safe to call and
-[method<c>gLib</c>.Source.dup_context] should be used instead.
+<see cref="Source.DupContext()"/> should be used instead.
 </para>
 </remarks>
 </member>
@@ -94,14 +94,14 @@ Returns the numeric ID for a particular source.
 The ID of a source
 is a positive integer which is unique within a particular main loop
 context. The reverse mapping from ID to source is done by
-[method<c>gLib</c>.MainContext.find_source_by_id].
+<see cref="MainContext.FindSourceById(uint)"/>.
 </para>
 <para>
 You can only call this function while the source is associated to a
-[struct<c>gLib</c>.MainContext] instance; calling this function before
-[method<c>gLib</c>.Source.attach] or after [method<c>gLib</c>.Source.destroy] yields
+<see cref="MainContext"/> instance; calling this function before
+<see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/> or after <see cref="Source.Destroy()"/> yields
 undefined behavior. The ID returned is unique within the
-[struct<c>gLib</c>.MainContext] instance passed to [method<c>gLib</c>.Source.attach].
+<see cref="MainContext"/> instance passed to <see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/>.
 </para>
 </remarks>
 </member>
@@ -113,7 +113,7 @@ Gets a name for the source, used in debugging and profiling.
 <remarks>
 <para>
 The
-name may be `NULL` if it has never been set with [method<c>gLib</c>.Source.set_name].
+name may be `NULL` if it has never been set with <see cref="Source.Name"/>.
 </para>
 </remarks>
 </member>
@@ -127,7 +127,7 @@ Gets the priority of a source.
 <member name='Source.ReadyTime'>
 <summary>
 Gets the ‘ready time’ of this instance, as set by
-[method<c>gLib</c>.Source.set_ready_time].
+<see cref="Source.ReadyTime"/>.
 </summary>
 <remarks>
 <para>
@@ -144,13 +144,13 @@ Gets the time to be used when checking this source.
 <remarks>
 <para>
 The advantage of
-calling this function over calling [func<c>gLib</c>.get_monotonic_time] directly is
+calling this function over calling <c>GLib.get_monotonic_time</c> directly is
 that when checking multiple sources, GLib can cache a single value
 instead of having to repeatedly get the system monotonic time.
 </para>
 <para>
 The time here is the system monotonic time, if available, or some
-other reasonable alternative otherwise.  See [func<c>gLib</c>.get_monotonic_time].
+other reasonable alternative otherwise.  See <c>GLib.get_monotonic_time</c>.
 </para>
 </remarks>
 </member>
@@ -240,7 +240,7 @@ idle_callback (gpointer data)
 </para>
 <para>
 Calls to this function from a thread other than the one acquired by the
-[struct<c>gLib</c>.MainContext] the [struct<c>gLib</c>.Source] is attached to are typically
+<see cref="MainContext"/> the <see cref="Source"/> is attached to are typically
 redundant, as the source could be destroyed immediately after this function
 returns. However, once a source is destroyed it cannot be un-destroyed, so
 this function can be used for opportunistic checks from any thread.
@@ -256,18 +256,18 @@ Returns the currently firing source for this thread.
 
 <member name='Source.Source(GISharp.Lib.GLib.SourceFuncs,uint)'>
 <summary>
-Creates a new [struct<c>gLib</c>.Source] structure.
+Creates a new <see cref="Source"/> structure.
 </summary>
 <remarks>
 <para>
 The size is specified to
-allow creating structures derived from [struct<c>gLib</c>.Source] that contain
+allow creating structures derived from <see cref="Source"/> that contain
 additional data. The size passed in must be at least
 `sizeof (GSource)`.
 </para>
 <para>
-The source will not initially be associated with any [struct<c>gLib</c>.MainContext]
-and must be added to one with [method<c>gLib</c>.Source.attach] before it will be
+The source will not initially be associated with any <see cref="MainContext"/>
+and must be added to one with <see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/> before it will be
 executed.
 </para>
 </remarks>
@@ -276,7 +276,7 @@ structure containing functions that implement
   the source‘s behavior
 </param>
 <param name="structSize">
-size of the [struct<c>gLib</c>.Source] structure to create, in bytes
+size of the <see cref="Source"/> structure to create, in bytes
 </param>
 </member>
 
@@ -287,15 +287,15 @@ Removes the source with the given ID from the default main context.
 <remarks>
 <para>
 You must
-use [method<c>gLib</c>.Source.destroy] for sources added to a non-default main context.
+use <see cref="Source.Destroy()"/> for sources added to a non-default main context.
 </para>
 <para>
-The ID of a [struct<c>gLib</c>.Source] is given by [method<c>gLib</c>.Source.get_id], or will be
-returned by the functions [method<c>gLib</c>.Source.attach], [func<c>gLib</c>.idle_add],
-[func<c>gLib</c>.idle_add_full], [func<c>gLib</c>.timeout_add],
-[func<c>gLib</c>.timeout_add_full], [func<c>gLib</c>.child_watch_add],
-[func<c>gLib</c>.child_watch_add_full], [func<c>gLib</c>.io_add_watch], and
-[func<c>gLib</c>.io_add_watch_full].
+The ID of a <see cref="Source"/> is given by <see cref="Source.Id"/>, or will be
+returned by the functions <see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/>, <c>GLib.idle_add</c>,
+<see cref="Idle.Add(GISharp.Lib.GLib.SourceFunc,int)"/>, <c>GLib.timeout_add</c>,
+<see cref="Timeout.Add(uint,GISharp.Lib.GLib.SourceFunc,int)"/>, <c>GLib.child_watch_add</c>,
+<c>GLib.child_watch_add_full</c>, <c>GLib.io_add_watch</c>, and
+<c>GLib.io_add_watch_full</c>.
 </para>
 <para>
 It is a programmer error to attempt to remove a non-existent source.
@@ -304,7 +304,7 @@ It is a programmer error to attempt to remove a non-existent source.
 More specifically: source IDs can be reissued after a source has been
 destroyed and therefore it is never valid to use this function with a
 source ID which may have already been removed.  An example is when
-scheduling an idle to run in another thread with [func<c>gLib</c>.idle_add]: the
+scheduling an idle to run in another thread with <c>GLib.idle_add</c>: the
 idle may already have run and been removed by the time this function
 is called on its (now invalid) source ID.  This source ID may have
 been reissued, leading to the operation being performed against the
@@ -331,7 +331,7 @@ one will be destroyed.
 </para>
 </remarks>
 <param name="funcs">
-the <c>sourceFuncs</c> passed to [ctor<c>gLib</c>.Source.new]
+the <c>sourceFuncs</c> passed to <see cref="Source.Source(ref GISharp.Lib.GLib.SourceFuncs,uint)"/>
 </param>
 <param name="userData">
 the user data for the callback
@@ -366,7 +366,7 @@ Sets the name of a source using its ID.
 <remarks>
 <para>
 This is a convenience utility to set source names from the return
-value of [func<c>gLib</c>.idle_add], [func<c>gLib</c>.timeout_add], etc.
+value of <c>GLib.idle_add</c>, <c>GLib.timeout_add</c>, etc.
 </para>
 <para>
 It is a programmer error to attempt to set the name of a non-existent
@@ -376,7 +376,7 @@ source.
 More specifically: source IDs can be reissued after a source has been
 destroyed and therefore it is never valid to use this function with a
 source ID which may have already been removed.  An example is when
-scheduling an idle to run in another thread with [func<c>gLib</c>.idle_add]: the
+scheduling an idle to run in another thread with <c>GLib.idle_add</c>: the
 idle may already have run and been removed by the time this function
 is called on its (now invalid) source ID.  This source ID may have
 been reissued, leading to the operation being performed against the
@@ -397,7 +397,7 @@ Adds <paramref name="childSource"/> to this instance as a ‘polled’ source.
 </summary>
 <remarks>
 <para>
-When this instance is added to a [struct<c>gLib</c>.MainContext], <paramref name="childSource"/> will be
+When this instance is added to a <see cref="MainContext"/>, <paramref name="childSource"/> will be
 automatically added with the same priority. When <paramref name="childSource"/> is triggered,
 it will cause this instance to dispatch (in addition to calling its own callback),
 and when this instance is destroyed, it will destroy <paramref name="childSource"/> as well.
@@ -416,8 +416,8 @@ This instance will hold a reference on <paramref name="childSource"/> while <par
 is attached to it.
 </para>
 <para>
-This API is only intended to be used by implementations of [struct<c>gLib</c>.Source].
-Do not call this API on a [struct<c>gLib</c>.Source] that you did not create.
+This API is only intended to be used by implementations of <see cref="Source"/>.
+Do not call this API on a <see cref="Source"/> that you did not create.
 </para>
 </remarks>
 <param name="childSource">
@@ -432,14 +432,14 @@ this source.
 </summary>
 <remarks>
 <para>
-This is usually combined with [ctor<c>gLib</c>.Source.new] to add an
+This is usually combined with <see cref="Source.Source(ref GISharp.Lib.GLib.SourceFuncs,uint)"/> to add an
 event source. The event source’s check function will typically test
-the <c>revents</c> field in the [struct<c>gLib</c>.PollFD] struct and return true if
+the <c>revents</c> field in the <see cref="PollFD"/> struct and return true if
 events need to be processed.
 </para>
 <para>
-This API is only intended to be used by implementations of [struct<c>gLib</c>.Source].
-Do not call this API on a [struct<c>gLib</c>.Source] that you did not create.
+This API is only intended to be used by implementations of <see cref="Source"/>.
+Do not call this API on a <see cref="Source"/> that you did not create.
 </para>
 <para>
 Using this API forces the linear scanning of event sources on each
@@ -448,7 +448,7 @@ main loop iteration.  Newly-written event sources should try to use
 </para>
 </remarks>
 <param name="fd">
-a [struct<c>gLib</c>.PollFD] structure holding information about a file
+a <see cref="PollFD"/> structure holding information about a file
   descriptor to watch
 </param>
 </member>
@@ -460,16 +460,16 @@ Monitors <paramref name="fd"/> for the IO events in <paramref name="events"/>.
 <remarks>
 <para>
 The tag returned by this function can be used to remove or modify the
-monitoring of the <paramref name="fd"/> using [method<c>gLib</c>.Source.remove_unix_fd] or
-[method<c>gLib</c>.Source.modify_unix_fd].
+monitoring of the <paramref name="fd"/> using <see cref="Source.RemoveUnixFd(System.IntPtr)"/> or
+<see cref="Source.ModifyUnixFd(System.IntPtr,GISharp.Lib.GLib.IOCondition)"/>.
 </para>
 <para>
 It is not necessary to remove the file descriptor before destroying the
 source; it will be cleaned up automatically.
 </para>
 <para>
-This API is only intended to be used by implementations of [struct<c>gLib</c>.Source].
-Do not call this API on a [struct<c>gLib</c>.Source] that you did not create.
+This API is only intended to be used by implementations of <see cref="Source"/>.
+Do not call this API on a <see cref="Source"/> that you did not create.
 </para>
 <para>
 As the name suggests, this function is not available on Windows.
@@ -488,12 +488,12 @@ an opaque tag
 
 <member name='Source.Attach(GISharp.Lib.GLib.MainContext?)'>
 <summary>
-Adds a [struct<c>gLib</c>.Source] to a <paramref name="context"/> so that it will be executed within
+Adds a <see cref="Source"/> to a <paramref name="context"/> so that it will be executed within
 that context.
 </summary>
 <remarks>
 <para>
-Remove it by calling [method<c>gLib</c>.Source.destroy].
+Remove it by calling <see cref="Source.Destroy()"/>.
 </para>
 <para>
 This function is safe to call from any thread, regardless of which thread
@@ -506,13 +506,13 @@ a main context (if `NULL`, the global-default
 </param>
 <returns>
 the ID (greater than 0) for the source within the
-  [struct<c>gLib</c>.MainContext]
+  <see cref="MainContext"/>
 </returns>
 </member>
 
 <member name='Source.Destroy()'>
 <summary>
-Removes a source from its [struct<c>gLib</c>.MainContext], if any, and marks it as
+Removes a source from its <see cref="MainContext"/>, if any, and marks it as
 destroyed.
 </summary>
 <remarks>
@@ -522,36 +522,36 @@ context. It is safe to call this on sources which have already been
 removed from their context.
 </para>
 <para>
-This does not unref the [struct<c>gLib</c>.Source]: if you still hold a reference,
-use [method<c>gLib</c>.Source.unref] to drop it.
+This does not unref the <see cref="Source"/>: if you still hold a reference,
+use <c>GLib.Source.unref</c> to drop it.
 </para>
 <para>
 This function is safe to call from any thread, regardless of which thread
-the [struct<c>gLib</c>.MainContext] is running in.
+the <see cref="MainContext"/> is running in.
 </para>
 <para>
-If the source is currently attached to a [struct<c>gLib</c>.MainContext],
+If the source is currently attached to a <see cref="MainContext"/>,
 destroying it will effectively unset the callback similar to calling
-[method<c>gLib</c>.Source.set_callback]. This can mean, that the data’s
-[callback<c>gLib</c>.DestroyNotify] gets called right away.
+<see cref="Source.SetCallback(GISharp.Lib.GLib.SourceFunc)"/>. This can mean, that the data’s
+<see cref="DestroyNotify"/> gets called right away.
 </para>
 </remarks>
 </member>
 
 <member name='Source.DupContext()'>
 <summary>
-Gets a reference to the [struct<c>gLib</c>.MainContext] with which the source is
+Gets a reference to the <see cref="MainContext"/> with which the source is
 associated.
 </summary>
 <remarks>
 <para>
 You can call this on a source that has been destroyed. You can
 always call this function on the source returned from
-[func<c>gLib</c>.main_current_source].
+<see cref="Source.Current"/>.
 </para>
 </remarks>
 <returns>
-the [struct<c>gLib</c>.MainContext] with which
+the <see cref="MainContext"/> with which
   the source is associated, or `NULL` if the context has not yet been added
   to a source
 </returns>
@@ -560,10 +560,10 @@ the [struct<c>gLib</c>.MainContext] with which
 <member name='Source.GetCurrentTime(GISharp.Lib.GLib.TimeVal)'>
 <summary>
 This function ignores this instance and is otherwise the same as
-[func<c>gLib</c>.get_current_time].
+<c>GLib.get_current_time</c>.
 </summary>
 <param name="timeval">
-[struct<c>gLib</c>.TimeVal] structure in which to store current time
+<see cref="TimeVal"/> structure in which to store current time
 </param>
 </member>
 
@@ -573,22 +573,22 @@ Updates the event mask to watch for the file descriptor identified by <paramref 
 </summary>
 <remarks>
 <para>
-The <paramref name="tag"/> is the tag returned from [method<c>gLib</c>.Source.add_unix_fd].
+The <paramref name="tag"/> is the tag returned from <see cref="Source.AddUnixFd(int,GISharp.Lib.GLib.IOCondition)"/>.
 </para>
 <para>
 If you want to remove a file descriptor, don’t set its event mask to zero.
-Instead, call [method<c>gLib</c>.Source.remove_unix_fd].
+Instead, call <see cref="Source.RemoveUnixFd(System.IntPtr)"/>.
 </para>
 <para>
-This API is only intended to be used by implementations of [struct<c>gLib</c>.Source].
-Do not call this API on a [struct<c>gLib</c>.Source] that you did not create.
+This API is only intended to be used by implementations of <see cref="Source"/>.
+Do not call this API on a <see cref="Source"/> that you did not create.
 </para>
 <para>
 As the name suggests, this function is not available on Windows.
 </para>
 </remarks>
 <param name="tag">
-the tag from [method<c>gLib</c>.Source.add_unix_fd]
+the tag from <see cref="Source.AddUnixFd(int,GISharp.Lib.GLib.IOCondition)"/>
 </param>
 <param name="newEvents">
 the new event mask to watch
@@ -606,15 +606,15 @@ The return value of this function is only defined when the function
 is called from the check or dispatch functions for this instance.
 </para>
 <para>
-This API is only intended to be used by implementations of [struct<c>gLib</c>.Source].
-Do not call this API on a [struct<c>gLib</c>.Source] that you did not create.
+This API is only intended to be used by implementations of <see cref="Source"/>.
+Do not call this API on a <see cref="Source"/> that you did not create.
 </para>
 <para>
 As the name suggests, this function is not available on Windows.
 </para>
 </remarks>
 <param name="tag">
-the tag from [method<c>gLib</c>.Source.add_unix_fd]
+the tag from <see cref="Source.AddUnixFd(int,GISharp.Lib.GLib.IOCondition)"/>
 </param>
 <returns>
 the conditions reported on the file descriptor
@@ -627,13 +627,13 @@ Detaches <paramref name="childSource"/> from this instance and destroys it.
 </summary>
 <remarks>
 <para>
-This API is only intended to be used by implementations of [struct<c>gLib</c>.Source].
-Do not call this API on a [struct<c>gLib</c>.Source] that you did not create.
+This API is only intended to be used by implementations of <see cref="Source"/>.
+Do not call this API on a <see cref="Source"/> that you did not create.
 </para>
 </remarks>
 <param name="childSource">
 a source previously passed to
-  [method<c>gLib</c>.Source.add_child_source]
+  <see cref="Source.AddChildSource(GISharp.Lib.GLib.Source)"/>
 </param>
 </member>
 
@@ -644,19 +644,19 @@ this source.
 </summary>
 <remarks>
 <para>
-This API is only intended to be used by implementations of [struct<c>gLib</c>.Source].
-Do not call this API on a [struct<c>gLib</c>.Source] that you did not create.
+This API is only intended to be used by implementations of <see cref="Source"/>.
+Do not call this API on a <see cref="Source"/> that you did not create.
 </para>
 </remarks>
 <param name="fd">
-a [struct<c>gLib</c>.PollFD] structure previously passed to
-  [method<c>gLib</c>.Source.add_poll]
+a <see cref="PollFD"/> structure previously passed to
+  <see cref="Source.AddPoll(ref GISharp.Lib.GLib.PollFD)"/>
 </param>
 </member>
 
 <member name='Source.RemoveUnixFd(System.IntPtr)'>
 <summary>
-Reverses the effect of a previous call to [method<c>gLib</c>.Source.add_unix_fd].
+Reverses the effect of a previous call to <see cref="Source.AddUnixFd(int,GISharp.Lib.GLib.IOCondition)"/>.
 </summary>
 <remarks>
 <para>
@@ -665,15 +665,15 @@ watched while keeping the same source around.  In the normal case you
 will just want to destroy the source.
 </para>
 <para>
-This API is only intended to be used by implementations of [struct<c>gLib</c>.Source].
-Do not call this API on a [struct<c>gLib</c>.Source] that you did not create.
+This API is only intended to be used by implementations of <see cref="Source"/>.
+Do not call this API on a <see cref="Source"/> that you did not create.
 </para>
 <para>
 As the name suggests, this function is not available on Windows.
 </para>
 </remarks>
 <param name="tag">
-the tag from [method<c>gLib</c>.Source.add_unix_fd]
+the tag from <see cref="Source.AddUnixFd(int,GISharp.Lib.GLib.IOCondition)"/>
 </param>
 </member>
 
@@ -686,7 +686,7 @@ called from the source’s dispatch function.
 <para>
 The exact type of <paramref name="func"/> depends on the type of source; ie. you
 should not count on <paramref name="func"/> being called with <paramref name="data"/> as its first
-parameter. Cast <paramref name="func"/> with [func<c>gLib</c>.SOURCE_FUNC] to avoid warnings about
+parameter. Cast <paramref name="func"/> with <c>GLib.SOURCE_FUNC</c> to avoid warnings about
 incompatible function types.
 </para>
 <para>
@@ -695,8 +695,8 @@ on how to handle memory management of <paramref name="data"/>.
 </para>
 <para>
 Typically, you won’t use this function. Instead use functions specific
-to the type of source you are using, such as [func<c>gLib</c>.idle_add] or
-[func<c>gLib</c>.timeout_add].
+to the type of source you are using, such as <c>GLib.idle_add</c> or
+<c>GLib.timeout_add</c>.
 </para>
 <para>
 It is safe to call this function multiple times on a source which has already
@@ -704,7 +704,7 @@ been attached to a context. The changes will take effect for the next time
 the source is dispatched after this call returns.
 </para>
 <para>
-Note that [method<c>gLib</c>.Source.destroy] for a currently attached source has the effect
+Note that <see cref="Source.Destroy()"/> for a currently attached source has the effect
 of also unsetting the callback.
 </para>
 </remarks>
@@ -721,7 +721,7 @@ Sets the callback function storing the data as a reference counted callback
 <remarks>
 <para>
 This is used internally. Note that calling
-[method<c>gLib</c>.Source.set_callback_indirect] assumes
+<see cref="Source.SetCallbackIndirect(System.IntPtr,ref GISharp.Lib.GLib.SourceCallbackFuncs)"/> assumes
 an initial reference count on <paramref name="callbackData"/>, and thus
 `callback_funcs-&gt;unref` will eventually be called once more than
 `callback_funcs-&gt;ref`.

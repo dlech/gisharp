@@ -2,7 +2,7 @@
 
 <member name='Bytes.Data'>
 <summary>
-Get the byte data in the [struct<c>gLib</c>.Bytes].
+Get the byte data in the <see cref="Bytes"/>.
 </summary>
 <remarks>
 <para>
@@ -21,7 +21,7 @@ will not be returned if <paramref name="size"/> is non-zero.
 
 <member name='Bytes.Size'>
 <summary>
-Get the size of the byte data in the [struct<c>gLib</c>.Bytes].
+Get the size of the byte data in the <see cref="Bytes"/>.
 </summary>
 <remarks>
 <para>
@@ -32,14 +32,14 @@ This function will always return the same value for a given `GBytes`.
 
 <member name='Bytes.Bytes(System.ReadOnlySpan&lt;byte&gt;)'>
 <summary>
-Creates a new [struct<c>gLib</c>.Bytes] from <paramref name="data"/>.
+Creates a new <see cref="Bytes"/> from <paramref name="data"/>.
 </summary>
 <remarks>
 <para>
 <paramref name="data"/> is copied. If the length of <paramref name="data"/> is 0, <paramref name="data"/> may be `NULL`.
 </para>
 <para>
-As an optimization, [ctor<c>gLib</c>.Bytes.new] may avoid an extra allocation by
+As an optimization, <see cref="Bytes.Bytes(System.ReadOnlySpan{byte})"/> may avoid an extra allocation by
 copying the data within the resulting bytes structure if sufficiently small
 (since GLib 2.84).
 </para>
@@ -52,7 +52,7 @@ copying the data within the resulting bytes structure if sufficiently small
 
 <member name='Bytes.Bytes(GISharp.Lib.GLib.Bytes,int,int)'>
 <summary>
-Creates a [struct<c>gLib</c>.Bytes] which is a subsection of another `GBytes`.
+Creates a <see cref="Bytes"/> which is a subsection of another `GBytes`.
 </summary>
 <remarks>
 <para>
@@ -71,7 +71,7 @@ usage of `GBytes` when asynchronously writing to streams.
 </para>
 </remarks>
 <param name="bytes">
-a [struct<c>gLib</c>.Bytes]
+a <see cref="Bytes"/>
 </param>
 <param name="offset">
 offset which subsection starts at
@@ -83,17 +83,17 @@ length of subsection
 
 <member name='Bytes.Bytes(GISharp.Runtime.CArray&lt;byte&gt;?)'>
 <summary>
-Creates a new [struct<c>gLib</c>.Bytes] from <paramref name="data"/>.
+Creates a new <see cref="Bytes"/> from <paramref name="data"/>.
 </summary>
 <remarks>
 <para>
 After this call, <paramref name="data"/> belongs to the `GBytes` and may no longer be
 modified by the caller. The memory of <paramref name="data"/> has to be dynamically
-allocated and will eventually be freed with [func<c>gLib</c>.free].
+allocated and will eventually be freed with <c>GLib.free</c>.
 </para>
 <para>
 For creating `GBytes` with memory from other allocators, see
-[ctor<c>gLib</c>.Bytes.new_with_free_func].
+<c>GLib.Bytes.new_with_free_func</c>.
 </para>
 <para>
 <paramref name="data"/> may be `NULL` if the length of <paramref name="data"/> is 0.
@@ -107,7 +107,7 @@ For creating `GBytes` with memory from other allocators, see
 
 <member name='Bytes.Compare(GISharp.Lib.GLib.Bytes,GISharp.Lib.GLib.Bytes)'>
 <summary>
-Compares the two [struct<c>gLib</c>.Bytes] values.
+Compares the two <see cref="Bytes"/> values.
 </summary>
 <remarks>
 <para>
@@ -123,10 +123,10 @@ considered less, otherwise greater than <paramref name="bytes2"/>.
 </para>
 </remarks>
 <param name="bytes1">
-a pointer to a [struct<c>gLib</c>.Bytes]
+a pointer to a <see cref="Bytes"/>
 </param>
 <param name="bytes2">
-a pointer to a [struct<c>gLib</c>.Bytes] to compare with <paramref name="bytes1"/>
+a pointer to a <see cref="Bytes"/> to compare with <paramref name="bytes1"/>
 </param>
 <returns>
 a negative value if <paramref name="bytes1"/> is less than <paramref name="bytes2"/>, a positive value
@@ -136,18 +136,18 @@ a negative value if <paramref name="bytes1"/> is less than <paramref name="bytes
 
 <member name='Bytes.Equals(GISharp.Lib.GLib.Bytes?)'>
 <summary>
-Compares the two [struct<c>gLib</c>.Bytes] values being pointed to and returns
+Compares the two <see cref="Bytes"/> values being pointed to and returns
 `TRUE` if they are equal.
 </summary>
 <remarks>
 <para>
-This function can be passed to [func<c>gLib</c>.HashTable.new] as the
+This function can be passed to <c>GLib.HashTable.new</c> as the
 <c>keyEqualFunc</c> parameter, when using non-`NULL` `GBytes` pointers as keys in
-a [struct<c>gLib</c>.HashTable].
+a <see cref="HashTable"/>.
 </para>
 </remarks>
 <param name="bytes2">
-a pointer to a [struct<c>gLib</c>.Bytes] to compare with this instance
+a pointer to a <see cref="Bytes"/> to compare with this instance
 </param>
 <returns>
 `TRUE` if the two keys match.
@@ -199,13 +199,13 @@ the requested region, or `NULL` in case of an error
 
 <member name='Bytes.GetHashCode()'>
 <summary>
-Creates an integer hash code for the byte data in the [struct<c>gLib</c>.Bytes].
+Creates an integer hash code for the byte data in the <see cref="Bytes"/>.
 </summary>
 <remarks>
 <para>
-This function can be passed to [func<c>gLib</c>.HashTable.new] as the
+This function can be passed to <c>GLib.HashTable.new</c> as the
 <c>keyHashFunc</c> parameter, when using non-`NULL` `GBytes` pointers as keys in
-a [struct<c>gLib</c>.HashTable].
+a <see cref="HashTable"/>.
 </para>
 </remarks>
 <returns>
@@ -215,26 +215,26 @@ a hash value corresponding to the key.
 
 <member name='Bytes.UnrefToArray()'>
 <summary>
-Unreferences the bytes, and returns a new mutable [struct<c>gLib</c>.ByteArray]
+Unreferences the bytes, and returns a new mutable <see cref="ByteArray"/>
 containing the same byte data.
 </summary>
 <remarks>
 <para>
 As an optimization, the byte data is transferred to the array without copying
 if this was the last reference to this instance and this instance was created with
-[ctor<c>gLib</c>.Bytes.new], [ctor<c>gLib</c>.Bytes.new_take] or
-[func<c>gLib</c>.ByteArray.free_to_bytes] and the buffer was larger than the size
-[struct<c>gLib</c>.Bytes] may internalize within its allocation. In all other cases
+<see cref="Bytes.Bytes(System.ReadOnlySpan{byte})"/>, <see cref="Bytes.Bytes(GISharp.Runtime.CArray{byte})"/> or
+<see cref="ByteArray.FreeToBytes()"/> and the buffer was larger than the size
+<see cref="Bytes"/> may internalize within its allocation. In all other cases
 the data is copied.
 </para>
 <para>
 Do not use it if this instance contains more than %G_MAXUINT
-bytes. [struct<c>gLib</c>.ByteArray] stores the length of its data in `guint`,
+bytes. <see cref="ByteArray"/> stores the length of its data in `guint`,
 which may be shorter than `gsize`, that this instance is using.
 </para>
 </remarks>
 <returns>
-a new mutable [struct<c>gLib</c>.ByteArray] containing
+a new mutable <see cref="ByteArray"/> containing
   the same byte data
 </returns>
 </member>
@@ -248,15 +248,15 @@ contents.
 <para>
 As an optimization, the byte data is returned without copying if this was
 the last reference to this instance and this instance was created with
-[ctor<c>gLib</c>.Bytes.new], [ctor<c>gLib</c>.Bytes.new_take] or
-[func<c>gLib</c>.ByteArray.free_to_bytes] and the buffer was larger than the size
-[struct<c>gLib</c>.Bytes] may internalize within its allocation. In all other cases
+<see cref="Bytes.Bytes(System.ReadOnlySpan{byte})"/>, <see cref="Bytes.Bytes(GISharp.Runtime.CArray{byte})"/> or
+<see cref="ByteArray.FreeToBytes()"/> and the buffer was larger than the size
+<see cref="Bytes"/> may internalize within its allocation. In all other cases
 the data is copied.
 </para>
 </remarks>
 <returns>
 
-  a pointer to the same byte data, which should be freed with [func<c>gLib</c>.free]
+  a pointer to the same byte data, which should be freed with <c>GLib.free</c>
 </returns>
 </member>
 
@@ -277,22 +277,22 @@ move while they hold a reference.
 <para>
 A `GBytes` can come from many different origins that may have
 different procedures for freeing the memory region.  Examples are
-memory from [func<c>gLib</c>.malloc], from memory slices, from a
-[struct<c>gLib</c>.MappedFile] or memory from other allocators.
+memory from <c>GLib.malloc</c>, from memory slices, from a
+<c>GLib.MappedFile</c> or memory from other allocators.
 </para>
 <para>
-`GBytes` work well as keys in [struct<c>gLib</c>.HashTable]. Use
-[method<c>gLib</c>.Bytes.equal] and [method<c>gLib</c>.Bytes.hash] as parameters to
-[func<c>gLib</c>.HashTable.new] or [func<c>gLib</c>.HashTable.new_full].
-`GBytes` can also be used as keys in a [struct<c>gLib</c>.Tree] by passing the
-[method<c>gLib</c>.Bytes.compare] function to [ctor<c>gLib</c>.Tree.new].
+`GBytes` work well as keys in <see cref="HashTable"/>. Use
+<see cref="Bytes.Equals(GISharp.Lib.GLib.Bytes)"/> and <see cref="Bytes.GetHashCode()"/> as parameters to
+<c>GLib.HashTable.new</c> or <c>GLib.HashTable.new_full</c>.
+`GBytes` can also be used as keys in a <c>GLib.Tree</c> by passing the
+<see cref="Bytes.Compare(GISharp.Lib.GLib.Bytes,GISharp.Lib.GLib.Bytes)"/> function to <c>GLib.Tree.new</c>.
 </para>
 <para>
 The data pointed to by this bytes must not be modified. For a mutable
-array of bytes see [struct<c>gLib</c>.ByteArray]. Use
-[method<c>gLib</c>.Bytes.unref_to_array] to create a mutable array for a `GBytes`
+array of bytes see <see cref="ByteArray"/>. Use
+<see cref="Bytes.UnrefToArray()"/> to create a mutable array for a `GBytes`
 sequence. To create an immutable `GBytes` from a mutable
-[struct<c>gLib</c>.ByteArray], use the [func<c>gLib</c>.ByteArray.free_to_bytes]
+<see cref="ByteArray"/>, use the <see cref="ByteArray.FreeToBytes()"/>
 function.
 </para>
 </remarks>

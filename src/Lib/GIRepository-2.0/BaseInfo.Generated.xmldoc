@@ -122,7 +122,7 @@ All info structures can be cast to a <see cref="BaseInfo"/>, for instance:
 </para>
 <para>
 Most <see cref="Repository"/> APIs returning a <see cref="BaseInfo"/> is actually
-creating a new struct; in other words, <see cref="BaseInfo.Unref()"/> has to
+creating a new struct; in other words, g_base_info_unref() has to
 be called when done accessing the data.
 </para>
 <para>

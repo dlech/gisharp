@@ -219,7 +219,7 @@ output is definitely in normal form.
 If this instance is already in normal form, a new reference will be returned
 (which will be floating if this instance is floating). If it is not in normal form,
 the newly created <see cref="Variant"/> will be returned with a single non-floating
-reference. Typically, <see cref="Variant.TakeRef()"/> should be called on the return
+reference. Typically, g_variant_take_ref() should be called on the return
 value from this function to guarantee ownership of a single non-floating
 reference to it.
 </para>
@@ -248,7 +248,7 @@ For an empty array, <paramref name="length"/> will be set to 0 and a pointer to 
 <member name='Variant.Size'>
 <summary>
 Determines the number of bytes that would be required to store this instance
-with <see cref="Variant.Store(System.IntPtr)"/>.
+with g_variant_store().
 </summary>
 <remarks>
 <para>
@@ -299,7 +299,7 @@ be freed.
 <member name='Variant.TypeString'>
 <summary>
 Returns the type string of this instance.  Unlike the result of calling
-<see cref="VariantType.PeekString()"/>, this string is nul-terminated.  This
+g_variant_type_peek_string(), this string is nul-terminated.  This
 string belongs to <see cref="Variant"/> and must not be freed.
 </summary>
 </member>
@@ -361,11 +361,11 @@ Checks whether this instance has a floating reference count.
 <para>
 This function should only ever be used to assert that a given variant
 is or is not floating, or for debug purposes. To acquire a reference
-to a variant that might be floating, always use <see cref="Variant.RefSink()"/>
-or <see cref="Variant.TakeRef()"/>.
+to a variant that might be floating, always use g_variant_ref_sink()
+or g_variant_take_ref().
 </para>
 <para>
-See <see cref="Variant.RefSink()"/> for more information about floating reference
+See g_variant_ref_sink() for more information about floating reference
 counts.
 </para>
 </remarks>
@@ -379,7 +379,7 @@ Checks if this instance is in normal form.
 <para>
 The main reason to do this is to detect if a given chunk of
 serialized data is in normal form: load the data into a <see cref="Variant"/>
-using <see cref="Variant.Variant(GISharp.Lib.GLib.VariantType,System.ReadOnlySpan{byte},bool,GISharp.Lib.GLib.DestroyNotify,System.IntPtr)"/> and then use this function to
+using g_variant_new_from_data() and then use this function to
 check.
 </para>
 <para>
@@ -414,8 +414,8 @@ All items in the array must have the same type, which must be the
 same as <paramref name="childType"/>, if given.
 </para>
 <para>
-If the <paramref name="children"/> are floating references (see <see cref="Variant.RefSink()"/>), the
-new instance takes ownership of them as if via <see cref="Variant.RefSink()"/>.
+If the <paramref name="children"/> are floating references (see g_variant_ref_sink()), the
+new instance takes ownership of them as if via g_variant_ref_sink().
 </para>
 </remarks>
 <param name="childType">
@@ -485,8 +485,8 @@ non-<c>null</c>. <paramref name="key"/> must be a value of a basic type (ie: not
 </summary>
 <remarks>
 <para>
-If the <paramref name="key"/> or <paramref name="value"/> are floating references (see <see cref="Variant.RefSink()"/>),
-the new instance takes ownership of them as if via <see cref="Variant.RefSink()"/>.
+If the <paramref name="key"/> or <paramref name="value"/> are floating references (see g_variant_ref_sink()),
+the new instance takes ownership of them as if via g_variant_ref_sink().
 </para>
 </remarks>
 <param name="key">
@@ -624,7 +624,7 @@ If they are both non-<c>null</c> then <paramref name="childType"/> must be the t
 of <paramref name="child"/>.
 </para>
 <para>
-If <paramref name="child"/> is a floating reference (see <see cref="Variant.RefSink()"/>), the new
+If <paramref name="child"/> is a floating reference (see g_variant_ref_sink()), the new
 instance takes ownership of <paramref name="child"/>.
 </para>
 </remarks>
@@ -719,8 +719,8 @@ type is determined from the types of <paramref name="children"/>.  No entry in t
 If the length of <paramref name="children"/> is 0 then the unit tuple is constructed.
 </para>
 <para>
-If the <paramref name="children"/> are floating references (see <see cref="Variant.RefSink()"/>), the
-new instance takes ownership of them as if via <see cref="Variant.RefSink()"/>.
+If the <paramref name="children"/> are floating references (see g_variant_ref_sink()), the
+new instance takes ownership of them as if via g_variant_ref_sink().
 </para>
 </remarks>
 <param name="children">
@@ -762,7 +762,7 @@ variant containing the original value.
 </summary>
 <remarks>
 <para>
-If <c>child</c> is a floating reference (see <see cref="Variant.RefSink()"/>), the new
+If <c>child</c> is a floating reference (see g_variant_ref_sink()), the new
 instance takes ownership of <c>child</c>.
 </para>
 </remarks>
@@ -899,7 +899,7 @@ assumed to be a valid format string (from a syntactic standpoint).
 <remarks>
 <para>
 If <paramref name="copyOnly"/> is <c>true</c> then this function additionally checks that it
-would be safe to call <see cref="Variant.Unref()"/> on this instance immediately after
+would be safe to call g_variant_unref() on this instance immediately after
 the call to g_variant_get() without invalidating the result.  This is
 only possible if deep copies are made (ie: there are no pointers to
 the data inside of the soon-to-be-freed <see cref="Variant"/> instance).  If this
@@ -1010,7 +1010,7 @@ value will have this type.
 </para>
 <para>
 This function is currently implemented with a linear scan.  If you
-plan to do many lookups then [struct<c>variantDict</c>] may be more efficient.
+plan to do many lookups then <see cref="VariantDict"/> may be more efficient.
 </para>
 </remarks>
 <param name="key">
@@ -1026,7 +1026,7 @@ the value of the dictionary key, or <c>null</c>
 
 <member name='Variant.Print(bool)'>
 <summary>
-Pretty-prints this instance in the format understood by <see cref="Variant.Parse(GISharp.Lib.GLib.VariantType,string,string,string)"/>.
+Pretty-prints this instance in the format understood by g_variant_parse().
 </summary>
 <remarks>
 <para>
@@ -1088,7 +1088,7 @@ More advanced examples of `GVariant` in use can be found in documentation for
 The range of possible values is determined by the type.
 </para>
 <para>
-The type system used by `GVariant` is [type<c>gLib</c>.VariantType].
+The type system used by `GVariant` is <see cref="VariantType"/>.
 </para>
 <para>
 `GVariant` instances always have a type and a value (which are given
@@ -1097,9 +1097,9 @@ can never change other than by the `GVariant` itself being
 destroyed.  A `GVariant` cannot contain a pointer.
 </para>
 <para>
-`GVariant` is reference counted using [method<c>gLib</c>.Variant.ref] and
-[method<c>gLib</c>.Variant.unref].  `GVariant` also has floating reference counts —
-see [method<c>gLib</c>.Variant.ref_sink].
+`GVariant` is reference counted using <c>GLib.Variant.ref</c> and
+<c>GLib.Variant.unref</c>.  `GVariant` also has floating reference counts —
+see <c>GLib.Variant.ref_sink</c>.
 </para>
 <para>
 `GVariant` is completely threadsafe.  A `GVariant` instance can be
@@ -1115,7 +1115,7 @@ Serialized `GVariant` data can also be sent over the network.
 </para>
 <para>
 `GVariant` is largely compatible with D-Bus.  Almost all types of
-`GVariant` instances can be sent over D-Bus.  See [type<c>gLib</c>.VariantType] for
+`GVariant` instances can be sent over D-Bus.  See <see cref="VariantType"/> for
 exceptions.  (However, `GVariant`’s serialization format is not the same
 as the serialization format of a D-Bus message body: use
 [GDBusMessage](../gio/class.DBusMessage.html), in the GIO library, for those.)
@@ -1134,7 +1134,7 @@ or network stream).
 A `GVariant`’s size is limited mainly by any lower level operating
 system constraints, such as the number of bits in `gsize`.  For
 example, it is reasonable to have a 2GB file mapped into memory
-with [struct<c>gLib</c>.MappedFile], and call [ctor<c>gLib</c>.Variant.new_from_data] on
+with <c>GLib.MappedFile</c>, and call <c>GLib.Variant.new_from_data</c> on
 it.
 </para>
 <para>
@@ -1276,7 +1276,7 @@ This means that in total, for our `a{sv}` example, 91 bytes of
 type information would be allocated.
 </para>
 <para>
-The type information cache, additionally, uses a [struct<c>gLib</c>.HashTable] to
+The type information cache, additionally, uses a <see cref="HashTable"/> to
 store and look up the cached items and stores a pointer to this
 hash table in static storage.  The hash table is freed when there
 are zero items in the type cache.
@@ -1295,8 +1295,8 @@ structure is required for many different values of the same type.
 with the various different possible sources of serialized data
 that it uses.  The buffer is responsible for ensuring that the
 correct call is made when the data is no longer in use by
-`GVariant`.  This may involve a [func<c>gLib</c>.free] or
-even [method<c>gLib</c>.MappedFile.unref].
+`GVariant`.  This may involve a <c>GLib.free</c> or
+even <c>GLib.MappedFile.unref</c>.
 </para>
 <para>
 One buffer management structure is used for each chunk of
@@ -1323,7 +1323,7 @@ dictionary.
 <para>
 If calls are made to start accessing the other values then
 `GVariant` instances will exist for those values only for as long
-as they are in use (ie: until you call [method<c>gLib</c>.Variant.unref]).  The
+as they are in use (ie: until you call <c>GLib.Variant.unref</c>).  The
 type information is shared.  The serialized data and the buffer
 management structure for that serialized data is shared by the
 child.
@@ -1337,7 +1337,7 @@ strings to variants (with two entries, as given above), we are
 using 91 bytes of memory for type information, 29 bytes of memory
 for the serialized data, 16 bytes for buffer management and 24
 bytes for the `GVariant` instance, or a total of 160 bytes, plus
-allocation overhead.  If we were to use [method<c>gLib</c>.Variant.get_child_value]
+allocation overhead.  If we were to use <see cref="Variant.GetChildValue(int)"/>
 to access the two dictionary entries, we would use an additional 48
 bytes.  If we were to have other dictionaries of the same type, we
 would use more memory for the serialized data and buffer

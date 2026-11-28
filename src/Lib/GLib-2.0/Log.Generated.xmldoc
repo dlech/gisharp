@@ -60,14 +60,14 @@ Return whether debug output from the GLib logging system is enabled.
 </summary>
 <remarks>
 <para>
-Note that this should not be used to conditionalise calls to [func<c>gLib</c>.debug] or
-other logging functions; it should only be used from [type<c>gLib</c>.LogWriterFunc]
+Note that this should not be used to conditionalise calls to <c>GLib.debug</c> or
+other logging functions; it should only be used from <see cref="LogWriterFunc"/>
 implementations.
 </para>
 <para>
 Note also that the value of this does not depend on `G_MESSAGES_DEBUG`, nor
-`DEBUG_INVOCATION`, nor [func<c>gLib</c>.log_writer_default_set_debug_domains]; see
-the docs for [func<c>gLib</c>.log_set_debug_enabled].
+`DEBUG_INVOCATION`, nor <c>GLib.log_writer_default_set_debug_domains</c>; see
+the docs for <see cref="Log.DebugEnabled"/>.
 </para>
 </remarks>
 </member>
@@ -87,7 +87,7 @@ the log domain
 </param>
 <param name="handlerId">
 the ID of the handler, which was returned
-  in [func<c>gLib</c>.log_set_handler]
+  in <c>GLib.log_set_handler</c>
 </param>
 </member>
 
@@ -99,7 +99,7 @@ Sets the message levels which are always fatal, in any log domain.
 <para>
 When a message with any of these levels is logged the program terminates.
 You can only set the levels defined by GLib to be fatal.
-[flags<c>gLib</c>.LogLevelFlags.LEVEL_ERROR] is always fatal.
+<see cref="LogLevelFlags.Error"/> is always fatal.
 </para>
 <para>
 You can also make some message levels fatal at runtime by setting
@@ -111,8 +111,8 @@ Libraries should not call this function, as it affects all messages logged
 by a process, including those from other libraries.
 </para>
 <para>
-Structured log messages (using [func<c>gLib</c>.log_structured] and
-[func<c>gLib</c>.log_structured_array]) are fatal only if the default log writer is used;
+Structured log messages (using <c>GLib.log_structured</c> and
+<see cref="Log.Structured(GISharp.Lib.GLib.LogLevelFlags,System.ReadOnlySpan{GISharp.Lib.GLib.LogField})"/>) are fatal only if the default log writer is used;
 otherwise it is up to the writer function to determine which log messages
 are fatal. See [Using Structured Logging](logging.html#using-structured-logging).
 </para>
@@ -132,20 +132,20 @@ Sets the log levels which are fatal in the given domain.
 </summary>
 <remarks>
 <para>
-[flags<c>gLib</c>.LogLevelFlags.LEVEL_ERROR] is always fatal.
+<see cref="LogLevelFlags.Error"/> is always fatal.
 </para>
 <para>
-This has no effect on structured log messages (using [func<c>gLib</c>.log_structured] or
-[func<c>gLib</c>.log_structured_array]). To change the fatal behaviour for specific log
+This has no effect on structured log messages (using <c>GLib.log_structured</c> or
+<see cref="Log.Structured(GISharp.Lib.GLib.LogLevelFlags,System.ReadOnlySpan{GISharp.Lib.GLib.LogField})"/>). To change the fatal behaviour for specific log
 messages, programs must install a custom log writer function using
-[func<c>gLib</c>.log_set_writer_func]. See
+<c>GLib.log_set_writer_func</c>. See
 [Using Structured Logging](logging.html#using-structured-logging).
 </para>
 <para>
 This function is mostly intended to be used with
-[flags<c>gLib</c>.LogLevelFlags.LEVEL_CRITICAL].  You should typically not set
-[flags<c>gLib</c>.LogLevelFlags.LEVEL_WARNING], [flags<c>gLib</c>.LogLevelFlags.LEVEL_MESSAGE], [flags<c>gLib</c>.LogLevelFlags.LEVEL_INFO] or
-[flags<c>gLib</c>.LogLevelFlags.LEVEL_DEBUG] as fatal except inside of test programs.
+<see cref="LogLevelFlags.Critical"/>.  You should typically not set
+<see cref="LogLevelFlags.Warning"/>, <see cref="LogLevelFlags.Message"/>, <see cref="LogLevelFlags.Info"/> or
+<see cref="LogLevelFlags.Debug"/> as fatal except inside of test programs.
 </para>
 </remarks>
 <param name="logDomain">
@@ -161,7 +161,7 @@ the old fatal mask for the log domain
 
 <member name='Log.SetHandler(string?,GISharp.Lib.GLib.LogLevelFlags,GISharp.Lib.GLib.LogFunc)'>
 <summary>
-Like [func<c>gLib</c>.log_set_handler], but takes a destroy notify for the <paramref name="userData"/>.
+Like <c>GLib.log_set_handler</c>, but takes a destroy notify for the <paramref name="userData"/>.
 </summary>
 <remarks>
 <para>
@@ -180,8 +180,8 @@ the log domain
 <param name="logLevels">
 the log levels to apply the log handler for.
   To handle fatal and recursive messages as well, combine
-  the log levels with the [flags<c>gLib</c>.LogLevelFlags.FLAG_FATAL] and
-  [flags<c>gLib</c>.LogLevelFlags.FLAG_RECURSION] bit flags.
+  the log levels with the <see cref="LogLevelFlags.Fatal"/> and
+  <see cref="LogLevelFlags.Recursion"/> bit flags.
 </param>
 <param name="logFunc">
 the log handler function
@@ -198,12 +198,12 @@ Log a message with structured data.
 <remarks>
 <para>
 The message will be passed through to the log writer set by the application
-using [func<c>gLib</c>.log_set_writer_func]. If the
-message is fatal (i.e. its log level is [flags<c>gLib</c>.LogLevelFlags.LEVEL_ERROR]), the program will
+using <c>GLib.log_set_writer_func</c>. If the
+message is fatal (i.e. its log level is <see cref="LogLevelFlags.Error"/>), the program will
 be aborted at the end of this function.
 </para>
 <para>
-See [func<c>gLib</c>.log_structured] for more documentation.
+See <c>GLib.log_structured</c> for more documentation.
 </para>
 <para>
 This assumes that <paramref name="logLevel"/> is already present in <paramref name="fields"/> (typically as the
@@ -211,7 +211,7 @@ This assumes that <paramref name="logLevel"/> is already present in <paramref na
 </para>
 </remarks>
 <param name="logLevel">
-log level, either from [type<c>gLib</c>.LogLevelFlags], or a user-defined
+log level, either from <see cref="LogLevelFlags"/>, or a user-defined
    level
 </param>
 <param name="fields">
@@ -222,7 +222,7 @@ key–value pairs of structured data to add
 
 <member name='Log.Variant(string?,GISharp.Lib.GLib.LogLevelFlags,GISharp.Lib.GLib.Variant)'>
 <summary>
-Log a message with structured data, accepting the data within a [type<c>gLib</c>.Variant].
+Log a message with structured data, accepting the data within a <see cref="Variant"/>.
 </summary>
 <remarks>
 <para>
@@ -238,21 +238,21 @@ Array of bytes (`G_VARIANT_TYPE_BYTESTRING`) is also
 supported. In this case the message is handled as binary and will be forwarded
 to the log writer as such. The size of the array should not be higher than
 `G_MAXSSIZE`. Otherwise it will be truncated to this size. For other types
-[method<c>gLib</c>.Variant.print] will be used to convert the value into a string.
+<see cref="Variant.Print(bool)"/> will be used to convert the value into a string.
 </para>
 <para>
-For more details on its usage and about the parameters, see [func<c>gLib</c>.log_structured].
+For more details on its usage and about the parameters, see <c>GLib.log_structured</c>.
 </para>
 </remarks>
 <param name="logDomain">
 log domain, usually `G_LOG_DOMAIN`
 </param>
 <param name="logLevel">
-log level, either from [type<c>gLib</c>.LogLevelFlags], or a user-defined
+log level, either from <see cref="LogLevelFlags"/>, or a user-defined
    level
 </param>
 <param name="fields">
-a dictionary ([type<c>gLib</c>.Variant] of the type `G_VARIANT_TYPE_VARDICT`)
+a dictionary (<see cref="Variant"/> of the type `G_VARIANT_TYPE_VARDICT`)
 containing the key-value pairs of message data.
 </param>
 </member>

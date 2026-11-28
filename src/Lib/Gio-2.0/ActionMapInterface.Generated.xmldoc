@@ -6,21 +6,21 @@
 <member name='UnmanagedStruct.LookupAction'>
 <summary>
 the virtual function pointer for
-  [method<c>gio</c>.ActionMap.lookup_action]
+  <see cref="ActionMap.LookupAction(GISharp.Lib.Gio.IActionMap,string)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.AddAction'>
 <summary>
 the virtual function pointer for
-  [method<c>gio</c>.ActionMap.add_action]
+  <see cref="ActionMap.AddAction(GISharp.Lib.Gio.IActionMap,GISharp.Lib.Gio.IAction)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.RemoveAction'>
 <summary>
 the virtual function pointer for
-  [method<c>gio</c>.ActionMap.remove_action]
+  <see cref="ActionMap.RemoveAction(GISharp.Lib.Gio.IActionMap,string)"/>
 </summary>
 </member>
 
@@ -35,7 +35,7 @@ the virtual function pointer for
 
 <member name='ActionMapInterface'>
 <summary>
-The virtual function table for [iface<c>gio</c>.ActionMap].
+The virtual function table for <see cref="IActionMap"/>.
 </summary>
 </member>
 

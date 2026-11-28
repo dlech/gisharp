@@ -2,8 +2,8 @@
 
 <member name='Func'>
 <summary>
-Specifies the type of functions passed to <see cref="List.Foreach(GISharp.Lib.GLib.UnownedList{System.IntPtr},GISharp.Lib.GLib.Func)"/> and
-<see cref="SList.Foreach(GISharp.Lib.GLib.UnownedSList{System.IntPtr},GISharp.Lib.GLib.Func)"/>.
+Specifies the type of functions passed to g_list_foreach() and
+g_slist_foreach().
 </summary>
 </member>
 

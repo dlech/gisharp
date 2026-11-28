@@ -84,7 +84,7 @@ It is an error to call this if the <see cref="FileInfo"/> does not contain
 
 <member name='FileInfo.Etag'>
 <summary>
-Gets the [entity tag][iface<c>gio</c>.File#entity-tags] for a given
+Gets the [entity tag]<see cref="IFile"/> for a given
 <see cref="FileInfo"/>. See <see cref="FileAttribute.EtagValue"/>.
 </summary>
 <remarks>
@@ -287,8 +287,8 @@ format.
 </para>
 <para>
 To format file name attributes of type
-[enum<c>gio</c>.FileAttributeType.BYTE_STRING] for output as UTF-8, use
-[func<c>gLib</c>.filename_to_utf8] instead:
+<see cref="FileAttributeType.ByteString"/> for output as UTF-8, use
+<c>GLib.filename_to_utf8</c> instead:
 ```c
 const char *trash_orig_path_byte_string;
 g_autofree char *trash_orig_path_utf8 = NULL;
@@ -790,7 +790,7 @@ is set.
 
 <member name='FileInfo'>
 <summary>
-Stores information about a file system object referenced by a [iface<c>gio</c>.File].
+Stores information about a file system object referenced by a <see cref="IFile"/>.
 </summary>
 <remarks>
 <para>
@@ -803,37 +803,37 @@ See the [file attributes](file-attributes.html) document for more
 information on how GIO handles file attributes.
 </para>
 <para>
-To obtain a `GFileInfo` for a [iface<c>gio</c>.File], use
-[method<c>gio</c>.File.query_info] (or its async variant). To obtain a `GFileInfo`
-for a file input or output stream, use [method<c>gio</c>.FileInputStream.query_info]
-or [method<c>gio</c>.FileOutputStream.query_info] (or their async variants).
+To obtain a `GFileInfo` for a <see cref="IFile"/>, use
+<see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/> (or its async variant). To obtain a `GFileInfo`
+for a file input or output stream, use <see cref="FileInputStream.QueryInfo(string,GISharp.Lib.Gio.Cancellable)"/>
+or <see cref="FileOutputStream.QueryInfo(string,GISharp.Lib.Gio.Cancellable)"/> (or their async variants).
 </para>
 <para>
 To change the actual attributes of a file, you should then set the
-attribute in the `GFileInfo` and call [method<c>gio</c>.File.set_attributes_from_info]
-or [method<c>gio</c>.File.set_attributes_async] on a `GFile`.
+attribute in the `GFileInfo` and call <see cref="File.SetAttributesFromInfo(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileInfo,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>
+or <see cref="File.SetAttributesAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileInfo,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.Cancellable)"/> on a `GFile`.
 </para>
 <para>
 However, not all attributes can be changed in the file. For instance,
-the actual size of a file cannot be changed via [method<c>gio</c>.FileInfo.set_size].
-You may call [method<c>gio</c>.File.query_settable_attributes] and
-[method<c>gio</c>.File.query_writable_namespaces] to discover the settable attributes
+the actual size of a file cannot be changed via <see cref="FileInfo.Size"/>.
+You may call <see cref="File.QuerySettableAttributes(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/> and
+<see cref="File.QueryWritableNamespaces(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/> to discover the settable attributes
 of a particular file at runtime.
 </para>
 <para>
-The direct accessors, such as [method<c>gio</c>.FileInfo.get_name], are slightly more
+The direct accessors, such as <see cref="FileInfo.Name"/>, are slightly more
 optimized than the generic attribute accessors, such as
-[method<c>gio</c>.FileInfo.get_attribute_byte_string].This optimization will matter
+<see cref="FileInfo.GetAttributeByteString(string)"/>.This optimization will matter
 only if calling the API in a tight loop.
 </para>
 <para>
 It is an error to call these accessors without specifying their required file
 attributes when creating the `GFileInfo`. Use
-[method<c>gio</c>.FileInfo.has_attribute] or [method<c>gio</c>.FileInfo.list_attributes]
+<see cref="FileInfo.HasAttribute(string)"/> or <see cref="FileInfo.ListAttributes(string)"/>
 to check what attributes are specified for a `GFileInfo`.
 </para>
 <para>
-[struct<c>gio</c>.FileAttributeMatcher] allows for searching through a `GFileInfo`
+<see cref="FileAttributeMatcher"/> allows for searching through a `GFileInfo`
 for attributes.
 </para>
 </remarks>

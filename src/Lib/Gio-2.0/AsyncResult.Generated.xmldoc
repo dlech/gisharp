@@ -12,7 +12,7 @@ an asynchronous operation, provide a `GAsyncReadyCallback` to the
 asynchronous function. This callback will be triggered when the
 operation has completed, and must be run in a later iteration of
 the thread-default main context (see
-[method<c>gLib</c>.MainContext.push_thread_default]) from where the operation was
+<see cref="GLib.MainContext.PushThreadDefault()"/>) from where the operation was
 initiated. It will be passed a `GAsyncResult` instance filled with the
 details of the operation's success or failure, the object the asynchronous
 function was started for and any error codes returned. The asynchronous
@@ -24,7 +24,7 @@ error conditions that may have occurred.
 <para>
 The `_finish()` function for an operation takes the generic result
 (of type `GAsyncResult`) and returns the specific result that the
-operation in question yields (e.g. a [class<c>gio</c>.FileEnumerator] for a
+operation in question yields (e.g. a <c>Gio.FileEnumerator</c> for a
 "enumerate children" operation). If the result or error status of the
 operation is not needed, there is no need to call the `_finish()`
 function; GIO will take care of cleaning up the result and error
@@ -110,7 +110,7 @@ as a default.
 
 <member name='IAsyncResultImplementation.DoGetSourceObject()'>
 <summary>
-Gets the source object from a [iface<c>gio</c>.AsyncResult].
+Gets the source object from a <see cref="IAsyncResult"/>.
 </summary>
 <returns>
 a new reference to the source
@@ -120,7 +120,7 @@ a new reference to the source
 
 <member name='IAsyncResultImplementation.DoGetUserData()'>
 <summary>
-Gets the user data from a [iface<c>gio</c>.AsyncResult].
+Gets the user data from a <see cref="IAsyncResult"/>.
 </summary>
 <returns>
 the user data for this instance.
@@ -143,10 +143,10 @@ an application-defined tag
 
 <member name='AsyncResult.GetSourceObject(GISharp.Lib.Gio.IAsyncResult)'>
 <summary>
-Gets the source object from a [iface<c>gio</c>.AsyncResult].
+Gets the source object from a <see cref="IAsyncResult"/>.
 </summary>
 <param name="res">
-a [iface<c>gio</c>.AsyncResult]
+a <see cref="IAsyncResult"/>
 </param>
 <returns>
 a new reference to the source
@@ -156,10 +156,10 @@ a new reference to the source
 
 <member name='AsyncResult.GetUserData(GISharp.Lib.Gio.IAsyncResult)'>
 <summary>
-Gets the user data from a [iface<c>gio</c>.AsyncResult].
+Gets the user data from a <see cref="IAsyncResult"/>.
 </summary>
 <param name="res">
-a [iface<c>gio</c>.AsyncResult].
+a <see cref="IAsyncResult"/>.
 </param>
 <returns>
 the user data for <paramref name="res"/>.
@@ -172,7 +172,7 @@ Checks if <paramref name="res"/> has the given <paramref name="sourceTag"/> (gen
 pointer indicating the function <paramref name="res"/> was created by).
 </summary>
 <param name="res">
-a [iface<c>gio</c>.AsyncResult]
+a <see cref="IAsyncResult"/>
 </param>
 <param name="sourceTag">
 an application-defined tag

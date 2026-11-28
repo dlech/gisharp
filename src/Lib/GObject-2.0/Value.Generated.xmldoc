@@ -2,39 +2,39 @@
 
 <member name='Value.internedString'>
 <summary>
-Flag to indicate that a string in a [struct<c>gObject</c>.Value] is canonical and
+Flag to indicate that a string in a <see cref="Value"/> is canonical and
 will exist for the duration of the process.
 </summary>
 <remarks>
 <para>
-See [method<c>gObject</c>.Value.set_interned_string].
+See <c>GObject.Value.set_interned_string</c>.
 </para>
 <para>
 This flag should be checked by implementations of
-[callback<c>gObject</c>.TypeValueFreeFunc], [callback<c>gObject</c>.TypeValueCollectFunc]
-and [callback<c>gObject</c>.TypeValueLCopyFunc].
+<see cref="TypeValueFreeFunc"/>, <see cref="TypeValueCollectFunc"/>
+and <see cref="TypeValueLCopyFunc"/>.
 </para>
 </remarks>
 </member>
 
 <member name='Value.nocopyContents'>
 <summary>
-Flag to indicate that allocated data in a [struct<c>gObject</c>.Value] shouldn’t be
+Flag to indicate that allocated data in a <see cref="Value"/> shouldn’t be
 copied.
 </summary>
 <remarks>
 <para>
-If passed to [func<c>gObject</c>.VALUE_COLLECT], allocated data won’t be copied
+If passed to <c>GObject.VALUE_COLLECT</c>, allocated data won’t be copied
 but used verbatim. This does not affect ref-counted types like objects.
 </para>
 <para>
-This does not affect usage of [method<c>gObject</c>.Value.copy]: the data will
+This does not affect usage of <see cref="Value.Copy(ref GISharp.Lib.GObject.Value)"/>: the data will
 be copied if it is not ref-counted.
 </para>
 <para>
 This flag should be checked by implementations of
-[callback<c>gObject</c>.TypeValueFreeFunc], [callback<c>gObject</c>.TypeValueCollectFunc]
-and [callback<c>gObject</c>.TypeValueLCopyFunc].
+<see cref="TypeValueFreeFunc"/>, <see cref="TypeValueCollectFunc"/>
+and <see cref="TypeValueLCopyFunc"/>.
 </para>
 </remarks>
 </member>
@@ -164,7 +164,7 @@ Get the contents of a variant <see cref="Value"/>.
 
 <member name='Value.TypeCompatible(GISharp.Runtime.GType,GISharp.Runtime.GType)'>
 <summary>
-Checks whether a [method<c>gObject</c>.Value.copy] is able to copy values of type
+Checks whether a <see cref="Value.Copy(ref GISharp.Lib.GObject.Value)"/> is able to copy values of type
 <paramref name="srcType"/> into values of type <paramref name="destType"/>.
 </summary>
 <param name="srcType">
@@ -180,14 +180,14 @@ true if the copy is possible; false otherwise
 
 <member name='Value.TypeTransformable(GISharp.Runtime.GType,GISharp.Runtime.GType)'>
 <summary>
-Checks whether [method<c>gObject</c>.Value.transform] is able to transform values
+Checks whether <see cref="Value.Transform(ref GISharp.Lib.GObject.Value)"/> is able to transform values
 of type <paramref name="srcType"/> into values of type <paramref name="destType"/>.
 </summary>
 <remarks>
 <para>
 Note that for the types to be transformable, they must be compatible or a
 transformation function must be registered using
-[func<c>gObject</c>.Value.register_transform_func].
+<c>GObject.Value.register_transform_func</c>.
 </para>
 </remarks>
 <param name="srcType">
@@ -206,7 +206,7 @@ true if the transformation is possible; false otherwise
 Copies the value of this instance into <paramref name="destValue"/>.
 </summary>
 <param name="destValue">
-an initialized [struct<c>gObject</c>.Value] structure of the same type
+an initialized <see cref="Value"/> structure of the same type
   as this instance
 </param>
 </member>
@@ -264,7 +264,7 @@ to the initial value for <c>type</c>.
 </summary>
 <remarks>
 <para>
-This must be called before any other methods on a [struct<c>gObject</c>.Value], so
+This must be called before any other methods on a <see cref="Value"/>, so
 the value knows what type it’s meant to store.
 </para>
 <para>
@@ -279,10 +279,10 @@ the value knows what type it’s meant to store.
 </para>
 </remarks>
 <param name="gType">
-type the [struct<c>gObject</c>.Value] should hold values of
+type the <see cref="Value"/> should hold values of
 </param>
 <returns>
-the [struct<c>gObject</c>.Value] structure that has been
+the <see cref="Value"/> structure that has been
   passed in
 </returns>
 </member>
@@ -293,14 +293,14 @@ Initializes and sets this instance from an instantiatable type.
 </summary>
 <remarks>
 <para>
-This calls the [callback<c>gObject</c>.TypeValueCollectFunc] function for the type
-the [struct<c>gObject</c>.Value] contains.
+This calls the <see cref="TypeValueCollectFunc"/> function for the type
+the <see cref="Value"/> contains.
 </para>
 <para>
 Note: This instance will be initialised with the exact type of
 <paramref name="instance"/>.  If you wish to set this instance’s type to a different
-[type<c>gObject</c>.Type] (such as a parent class type), you need to manually call
-[method<c>gObject</c>.Value.init] and [method<c>gObject</c>.Value.set_instance].
+<c>GObject.Type</c> (such as a parent class type), you need to manually call
+<see cref="Value.Init(GISharp.Runtime.GType)"/> and <see cref="Value.Set(GISharp.Lib.GObject.TypeInstance)"/>.
 </para>
 </remarks>
 <param name="instance">
@@ -312,10 +312,10 @@ the instance
 <summary>
 Clears the current value in this instance and resets it to the initial value
 (as if the value had just been initialized using
-[method<c>gObject</c>.Value.init]).
+<see cref="Value.Init(GISharp.Runtime.GType)"/>).
 </summary>
 <returns>
-the [struct<c>gObject</c>.Value] structure that has been passed in
+the <see cref="Value"/> structure that has been passed in
 </returns>
 </member>
 
@@ -325,8 +325,8 @@ Sets this instance from an instantiatable type.
 </summary>
 <remarks>
 <para>
-This calls the [callback<c>gObject</c>.TypeValueCollectFunc] function for the type
-the [struct<c>gObject</c>.Value] contains.
+This calls the <see cref="TypeValueCollectFunc"/> function for the type
+the <see cref="Value"/> contains.
 </para>
 </remarks>
 <param name="instance">
@@ -390,9 +390,9 @@ Clears the current value in this instance (if any) and ‘unsets’ the type.
 </summary>
 <remarks>
 <para>
-This releases all resources associated with this [struct<c>gObject</c>.Value]. An
+This releases all resources associated with this <see cref="Value"/>. An
 unset value is the same as a cleared (zero-filled)
-[struct<c>gObject</c>.Value] structure set to `G_VALUE_INIT`.
+<see cref="Value"/> structure set to `G_VALUE_INIT`.
 </para>
 </remarks>
 </member>
@@ -404,24 +404,24 @@ An opaque structure used to hold different types of values.
 <remarks>
 <para>
 Before it can be used, a `GValue` has to be initialized to a specific type by
-calling [method<c>gObject</c>.Value.init] on it.
+calling <see cref="Value.Init(GISharp.Runtime.GType)"/> on it.
 </para>
 <para>
 Many types which are stored within a `GValue` need to allocate data on the
-heap, so [method<c>gObject</c>.Value.unset] must always be called on a `GValue` to
+heap, so <see cref="Value.Unset()"/> must always be called on a `GValue` to
 free any such data once you’re finished with the `GValue`, even if the
 `GValue` itself is stored on the stack.
 </para>
 <para>
 The data within the structure has protected scope: it is accessible only
-to functions within a [struct<c>gObject</c>.TypeValueTable] structure, or
+to functions within a <see cref="TypeValueTable"/> structure, or
 implementations of the `g_value_*()` API. That is, code which implements new
 fundamental types.
 </para>
 <para>
 `GValue` users cannot make any assumptions about how data is stored
 within the 2 element <c>data</c> union, and the <see cref="GType"/> member should
-only be accessed through the [func<c>gObject</c>.VALUE_TYPE] macro and related
+only be accessed through the <c>GObject.VALUE_TYPE</c> macro and related
 macros.
 </para>
 </remarks>

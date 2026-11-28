@@ -63,7 +63,7 @@ g_signal_connect (text_view-&gt;buffer, "notify::paste-target-list",
 </para>
 <para>
 It is important to note that you must use
-[canonical parameter names][class<c>gObject</c>.ParamSpec#parameter-names] as
+[canonical parameter names]<see cref="ParamSpec"/> as
 detail strings for the notify signal.
 </para>
 </remarks>
@@ -110,16 +110,16 @@ will be updated as well.
 <para>
 The binding will automatically be removed when either this instance or the
 <paramref name="target"/> instances are finalized. To remove the binding without affecting the
-this instance and the <paramref name="target"/> you can just call <see cref="Object.Unref()"/> on the returned
+this instance and the <paramref name="target"/> you can just call g_object_unref() on the returned
 <see cref="Binding"/> instance.
 </para>
 <para>
-Removing the binding by calling <see cref="Object.Unref()"/> on it must only be done if
+Removing the binding by calling g_object_unref() on it must only be done if
 the binding, this instance and <paramref name="target"/> are only used from a single thread and it
 is clear that both this instance and <paramref name="target"/> outlive the binding. Especially it
 is not safe to rely on this if the binding, this instance or <paramref name="target"/> can be
 finalized from different threads. Keep another reference to the binding and
-use <see cref="Binding.Unbind()"/> instead to be on the safe side.
+use g_binding_unbind() instead to be on the safe side.
 </para>
 <para>
 A <see cref="Object"/> can have multiple bindings.
@@ -153,7 +153,7 @@ the binding.
 <remarks>
 <para>
 This function is the language bindings friendly version of
-<see cref="Object.BindPropertyFull(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.BindingTransformFunc,GISharp.Lib.GObject.BindingTransformFunc)"/>, using #GClosures instead of
+g_object_bind_property_full(), using #GClosures instead of
 function pointers.
 </para>
 </remarks>
@@ -373,7 +373,7 @@ This function essentially limits the life time of the <paramref name="closure"/>
 the life time of the object. That is, when the object is finalized,
 the <paramref name="closure"/> is invalidated by calling <see cref="Closure.Invalidate()"/> on
 it, in order to prevent invocations of the closure with a finalized
-(nonexisting) object. Also, <see cref="Object.Ref()"/> and <see cref="Object.Unref()"/> are
+(nonexisting) object. Also, g_object_ref() and g_object_unref() are
 added as marshal guards to the <paramref name="closure"/>, to ensure that an extra
 reference count is held on this instance during invocation of the
 <paramref name="closure"/>.  Usually, this function will be called on closures that

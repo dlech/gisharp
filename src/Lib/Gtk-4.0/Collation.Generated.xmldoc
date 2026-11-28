@@ -8,19 +8,19 @@ Don't do any collation
 
 <member name='Collation.Unicode'>
 <summary>
-Use [func<c>gLib</c>.utf8_collate_key]
+Use <c>GLib.utf8_collate_key</c>
 </summary>
 </member>
 
 <member name='Collation.Filename'>
 <summary>
-Use [func<c>gLib</c>.utf8_collate_key_for_filename]
+Use <c>GLib.utf8_collate_key_for_filename</c>
 </summary>
 </member>
 
 <member name='Collation'>
 <summary>
-Describes how a [class<c>gtk</c>.StringSorter] turns strings into sort keys to
+Describes how a <c>Gtk.StringSorter</c> turns strings into sort keys to
 compare them.
 </summary>
 <remarks>

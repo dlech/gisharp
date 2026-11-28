@@ -90,22 +90,22 @@ the new value of the state
 <para>
 Actions can be used to expose functionality in a structured way, either
 from one part of a program to another, or to the outside world. Action
-groups are often used together with a [type<c>gio</c>.MenuModel] that provides additional
+groups are often used together with a <c>Gio.MenuModel</c> that provides additional
 representation data for displaying the actions to the user, e.g. in a menu.
 </para>
 <para>
 The main way to interact with the actions in a `GActionGroup` is to
-activate them with [method<c>gio</c>.ActionGroup.activate_action]. Activating an
-action may require a [type<c>gLib</c>.Variant] parameter. The required type of the
-parameter can be inquired with [method<c>gio</c>.ActionGroup.get_action_parameter_type].
-Actions may be disabled, see [method<c>gio</c>.ActionGroup.get_action_enabled].
+activate them with <see cref="ActionGroup.ActivateAction(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/>. Activating an
+action may require a <see cref="GLib.Variant"/> parameter. The required type of the
+parameter can be inquired with <see cref="ActionGroup.GetActionParameterType(GISharp.Lib.Gio.IActionGroup,string)"/>.
+Actions may be disabled, see <see cref="ActionGroup.GetActionEnabled(GISharp.Lib.Gio.IActionGroup,string)"/>.
 Activating a disabled action has no effect.
 </para>
 <para>
-Actions may optionally have a state in the form of a [type<c>gLib</c>.Variant]. The current
-state of an action can be inquired with [method<c>gio</c>.ActionGroup.get_action_state].
+Actions may optionally have a state in the form of a <see cref="GLib.Variant"/>. The current
+state of an action can be inquired with <see cref="ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,string)"/>.
 Activating a stateful action may change its state, but it is also possible to
-set the state by calling [method<c>gio</c>.ActionGroup.change_action_state].
+set the state by calling <see cref="ActionGroup.ChangeActionState(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/>.
 </para>
 <para>
 As typical example, consider a text editing application which has an
@@ -115,7 +115,7 @@ action would toggle the state.
 </para>
 <para>
 Each action in the group has a unique name (which is a string).  All
-method calls, except [method<c>gio</c>.ActionGroup.list_actions] take the name of
+method calls, except <see cref="ActionGroup.ListActions(GISharp.Lib.Gio.IActionGroup)"/> take the name of
 an action as an argument.
 </para>
 <para>
@@ -124,7 +124,7 @@ group. The calls here are exactly the interaction that ‘external
 forces’ (eg: UI, incoming D-Bus messages, etc.) are supposed to have
 with actions. ‘Internal’ APIs (ie: ones meant only to be accessed by
 the action group implementation) are found on subclasses. This is
-why you will find – for example – [method<c>gio</c>.ActionGroup.get_action_enabled]
+why you will find – for example – <see cref="ActionGroup.GetActionEnabled(GISharp.Lib.Gio.IActionGroup,string)"/>
 but not an equivalent `set_action_enabled()` method.
 </para>
 <para>
@@ -133,21 +133,21 @@ on individual actions.
 </para>
 <para>
 Implementations of `GActionGroup` should provide implementations for
-the virtual functions [method<c>gio</c>.ActionGroup.list_actions] and
-[method<c>gio</c>.ActionGroup.query_action]. The other virtual functions should
+the virtual functions <see cref="ActionGroup.ListActions(GISharp.Lib.Gio.IActionGroup)"/> and
+<see cref="ActionGroup.TryQueryAction(GISharp.Lib.Gio.IActionGroup,string,out bool,out GISharp.Lib.GLib.VariantType,out GISharp.Lib.GLib.VariantType,out GISharp.Lib.GLib.Variant,out GISharp.Lib.GLib.Variant)"/>. The other virtual functions should
 not be implemented — their ‘wrappers’ are actually implemented with
-calls to [method<c>gio</c>.ActionGroup.query_action].
+calls to <see cref="ActionGroup.TryQueryAction(GISharp.Lib.Gio.IActionGroup,string,out bool,out GISharp.Lib.GLib.VariantType,out GISharp.Lib.GLib.VariantType,out GISharp.Lib.GLib.Variant,out GISharp.Lib.GLib.Variant)"/>.
 </para>
 </remarks>
 </member>
 
 <member name='IActionGroupImplementation.DoActionAdded(string)'>
 <summary>
-Emits the [signal<c>gio</c>.ActionGroup::action-added] signal on this instance.
+Emits the <see cref="IActionGroup.ActionAddedSignal"/> signal on this instance.
 </summary>
 <remarks>
 <para>
-This function should only be called by [type<c>gio</c>.ActionGroup] implementations.
+This function should only be called by <see cref="IActionGroup"/> implementations.
 </para>
 </remarks>
 <param name="actionName">
@@ -157,11 +157,11 @@ the name of an action in the group
 
 <member name='IActionGroupImplementation.DoActionEnabledChanged(string,bool)'>
 <summary>
-Emits the [signal<c>gio</c>.ActionGroup::action-enabled-changed] signal on this instance.
+Emits the <see cref="IActionGroup.ActionEnabledChangedSignal"/> signal on this instance.
 </summary>
 <remarks>
 <para>
-This function should only be called by [type<c>gio</c>.ActionGroup] implementations.
+This function should only be called by <see cref="IActionGroup"/> implementations.
 </para>
 </remarks>
 <param name="actionName">
@@ -174,11 +174,11 @@ whether the action is now enabled
 
 <member name='IActionGroupImplementation.DoActionRemoved(string)'>
 <summary>
-Emits the [signal<c>gio</c>.ActionGroup::action-removed] signal on this instance.
+Emits the <see cref="IActionGroup.ActionRemovedSignal"/> signal on this instance.
 </summary>
 <remarks>
 <para>
-This function should only be called by [type<c>gio</c>.ActionGroup] implementations.
+This function should only be called by <see cref="IActionGroup"/> implementations.
 </para>
 </remarks>
 <param name="actionName">
@@ -188,11 +188,11 @@ the name of an action in the group
 
 <member name='IActionGroupImplementation.DoActionStateChanged(string,GISharp.Lib.GLib.Variant)'>
 <summary>
-Emits the [signal<c>gio</c>.ActionGroup::action-state-changed] signal on this instance.
+Emits the <see cref="IActionGroup.ActionStateChangedSignal"/> signal on this instance.
 </summary>
 <remarks>
 <para>
-This function should only be called by [type<c>gio</c>.ActionGroup] implementations.
+This function should only be called by <see cref="IActionGroup"/> implementations.
 </para>
 </remarks>
 <param name="actionName">
@@ -212,14 +212,14 @@ Activate the named action within this instance.
 If the action is expecting a parameter, then the correct type of
 parameter must be given as <paramref name="parameter"/>.  If the action is expecting no
 parameters then <paramref name="parameter"/> must be `NULL`.  See
-[method<c>gio</c>.ActionGroup.get_action_parameter_type].
+<see cref="ActionGroup.GetActionParameterType(GISharp.Lib.Gio.IActionGroup,string)"/>.
 </para>
 <para>
-If the [type<c>gio</c>.ActionGroup] implementation supports asynchronous remote
+If the <see cref="IActionGroup"/> implementation supports asynchronous remote
 activation over D-Bus, this call may return before the relevant
 D-Bus traffic has been sent, or any replies have been received. In
 order to block on such asynchronous activation calls,
-[method<c>gio</c>.DBusConnection.flush] should be called prior to the code, which
+<c>Gio.DBusConnection.flush</c> should be called prior to the code, which
 depends on the result of the action activation. Without flushing
 the D-Bus connection, there is no guarantee that the action would
 have been activated.
@@ -227,7 +227,7 @@ have been activated.
 <para>
 The following code which runs in a remote app instance, shows an
 example of a ‘quit’ action being activated on the primary app
-instance over D-Bus. Here [method<c>gio</c>.DBusConnection.flush] is called
+instance over D-Bus. Here <c>Gio.DBusConnection.flush</c> is called
 before `exit()`. Without `g_dbus_connection_flush()`, the ‘quit’ action
 may fail to be activated on the primary instance.
 </para>
@@ -264,12 +264,12 @@ changed to <paramref name="value"/>.
 <remarks>
 <para>
 The action must be stateful and <paramref name="value"/> must be of the correct type.
-See [method<c>gio</c>.ActionGroup.get_action_state_type].
+See <see cref="ActionGroup.GetActionStateType(GISharp.Lib.Gio.IActionGroup,string)"/>.
 </para>
 <para>
 This call merely requests a change.  The action may refuse to change
 its state or may change its state to something other than <paramref name="value"/>.
-See [method<c>gio</c>.ActionGroup.get_action_state_hint].
+See <see cref="ActionGroup.GetActionStateHint(GISharp.Lib.Gio.IActionGroup,string)"/>.
 </para>
 <para>
 If the <paramref name="value"/> GVariant is floating, it is consumed.
@@ -308,13 +308,13 @@ the named action within this instance.
 </summary>
 <remarks>
 <para>
-When activating the action using [method<c>gio</c>.ActionGroup.activate_action],
-the [type<c>gLib</c>.Variant] given to that function must be of the type returned
+When activating the action using <see cref="ActionGroup.ActivateAction(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/>,
+the <see cref="GLib.Variant"/> given to that function must be of the type returned
 by this function.
 </para>
 <para>
 In the case that this function returns `NULL`, you must not give any
-[type<c>gLib</c>.Variant], but `NULL` instead.
+<see cref="GLib.Variant"/>, but `NULL` instead.
 </para>
 <para>
 The parameter type of a particular action will never change but it is
@@ -338,11 +338,11 @@ Queries the current state of the named action within this instance.
 <para>
 If the action is not stateful then `NULL` will be returned.  If the
 action is stateful then the type of the return value is the type
-given by [method<c>gio</c>.ActionGroup.get_action_state_type].
+given by <see cref="ActionGroup.GetActionStateType(GISharp.Lib.Gio.IActionGroup,string)"/>.
 </para>
 <para>
 The return value (if non-`NULL`) should be freed with
-[method<c>gLib</c>.Variant.unref] when it is no longer required.
+<c>GLib.Variant.unref</c> when it is no longer required.
 </para>
 </remarks>
 <param name="actionName">
@@ -365,8 +365,8 @@ or that there is no hint about the valid range of values for the
 state of the action.
 </para>
 <para>
-If a [type<c>gLib</c>.Variant] array is returned then each item in the array is a
-possible value for the state.  If a [type<c>gLib</c>.Variant] pair (ie: two-tuple) is
+If a <see cref="GLib.Variant"/> array is returned then each item in the array is a
+possible value for the state.  If a <see cref="GLib.Variant"/> pair (ie: two-tuple) is
 returned then the tuple specifies the inclusive lower and upper bound
 of valid values for the state.
 </para>
@@ -377,7 +377,7 @@ within the range may fail.
 </para>
 <para>
 The return value (if non-`NULL`) should be freed with
-[method<c>gLib</c>.Variant.unref] when it is no longer required.
+<c>GLib.Variant.unref</c> when it is no longer required.
 </para>
 </remarks>
 <param name="actionName">
@@ -396,15 +396,15 @@ this instance.
 <remarks>
 <para>
 If the action is stateful then this function returns the
-[type<c>gLib</c>.VariantType] of the state.  All calls to
-[method<c>gio</c>.ActionGroup.change_action_state] must give a [type<c>gLib</c>.Variant] of this
-type and [method<c>gio</c>.ActionGroup.get_action_state] will return a [type<c>gLib</c>.Variant]
+<see cref="GLib.VariantType"/> of the state.  All calls to
+<see cref="ActionGroup.ChangeActionState(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/> must give a <see cref="GLib.Variant"/> of this
+type and <see cref="ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,string)"/> will return a <see cref="GLib.Variant"/>
 of the same type.
 </para>
 <para>
 If the action is not stateful then this function will return `NULL`.
-In that case, [method<c>gio</c>.ActionGroup.get_action_state] will return `NULL`
-and you must not call [method<c>gio</c>.ActionGroup.change_action_state].
+In that case, <see cref="ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,string)"/> will return `NULL`
+and you must not call <see cref="ActionGroup.ChangeActionState(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/>.
 </para>
 <para>
 The state type of a particular action will never change but it is
@@ -438,7 +438,7 @@ Lists the actions contained within this instance.
 </summary>
 <remarks>
 <para>
-The caller is responsible for freeing the list with [func<c>gLib</c>.strfreev] when
+The caller is responsible for freeing the list with <c>GLib.strfreev</c> when
 it is no longer required.
 </para>
 </remarks>
@@ -450,15 +450,15 @@ a `NULL`-terminated array
 
 <member name='ActionGroup.ActionAdded(GISharp.Lib.Gio.IActionGroup,string)'>
 <summary>
-Emits the [signal<c>gio</c>.ActionGroup::action-added] signal on <paramref name="actionGroup"/>.
+Emits the <see cref="IActionGroup.ActionAddedSignal"/> signal on <paramref name="actionGroup"/>.
 </summary>
 <remarks>
 <para>
-This function should only be called by [type<c>gio</c>.ActionGroup] implementations.
+This function should only be called by <see cref="IActionGroup"/> implementations.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of an action in the group
@@ -467,15 +467,15 @@ the name of an action in the group
 
 <member name='ActionGroup.ActionEnabledChanged(GISharp.Lib.Gio.IActionGroup,string,bool)'>
 <summary>
-Emits the [signal<c>gio</c>.ActionGroup::action-enabled-changed] signal on <paramref name="actionGroup"/>.
+Emits the <see cref="IActionGroup.ActionEnabledChangedSignal"/> signal on <paramref name="actionGroup"/>.
 </summary>
 <remarks>
 <para>
-This function should only be called by [type<c>gio</c>.ActionGroup] implementations.
+This function should only be called by <see cref="IActionGroup"/> implementations.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of an action in the group
@@ -487,15 +487,15 @@ whether the action is now enabled
 
 <member name='ActionGroup.ActionRemoved(GISharp.Lib.Gio.IActionGroup,string)'>
 <summary>
-Emits the [signal<c>gio</c>.ActionGroup::action-removed] signal on <paramref name="actionGroup"/>.
+Emits the <see cref="IActionGroup.ActionRemovedSignal"/> signal on <paramref name="actionGroup"/>.
 </summary>
 <remarks>
 <para>
-This function should only be called by [type<c>gio</c>.ActionGroup] implementations.
+This function should only be called by <see cref="IActionGroup"/> implementations.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of an action in the group
@@ -504,15 +504,15 @@ the name of an action in the group
 
 <member name='ActionGroup.ActionStateChanged(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)'>
 <summary>
-Emits the [signal<c>gio</c>.ActionGroup::action-state-changed] signal on <paramref name="actionGroup"/>.
+Emits the <see cref="IActionGroup.ActionStateChangedSignal"/> signal on <paramref name="actionGroup"/>.
 </summary>
 <remarks>
 <para>
-This function should only be called by [type<c>gio</c>.ActionGroup] implementations.
+This function should only be called by <see cref="IActionGroup"/> implementations.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of an action in the group
@@ -531,14 +531,14 @@ Activate the named action within <paramref name="actionGroup"/>.
 If the action is expecting a parameter, then the correct type of
 parameter must be given as <paramref name="parameter"/>.  If the action is expecting no
 parameters then <paramref name="parameter"/> must be `NULL`.  See
-[method<c>gio</c>.ActionGroup.get_action_parameter_type].
+<see cref="ActionGroup.GetActionParameterType(GISharp.Lib.Gio.IActionGroup,string)"/>.
 </para>
 <para>
-If the [type<c>gio</c>.ActionGroup] implementation supports asynchronous remote
+If the <see cref="IActionGroup"/> implementation supports asynchronous remote
 activation over D-Bus, this call may return before the relevant
 D-Bus traffic has been sent, or any replies have been received. In
 order to block on such asynchronous activation calls,
-[method<c>gio</c>.DBusConnection.flush] should be called prior to the code, which
+<c>Gio.DBusConnection.flush</c> should be called prior to the code, which
 depends on the result of the action activation. Without flushing
 the D-Bus connection, there is no guarantee that the action would
 have been activated.
@@ -546,7 +546,7 @@ have been activated.
 <para>
 The following code which runs in a remote app instance, shows an
 example of a ‘quit’ action being activated on the primary app
-instance over D-Bus. Here [method<c>gio</c>.DBusConnection.flush] is called
+instance over D-Bus. Here <c>Gio.DBusConnection.flush</c> is called
 before `exit()`. Without `g_dbus_connection_flush()`, the ‘quit’ action
 may fail to be activated on the primary instance.
 </para>
@@ -568,7 +568,7 @@ exit (0);
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of the action to activate
@@ -586,19 +586,19 @@ changed to <paramref name="value"/>.
 <remarks>
 <para>
 The action must be stateful and <paramref name="value"/> must be of the correct type.
-See [method<c>gio</c>.ActionGroup.get_action_state_type].
+See <see cref="ActionGroup.GetActionStateType(GISharp.Lib.Gio.IActionGroup,string)"/>.
 </para>
 <para>
 This call merely requests a change.  The action may refuse to change
 its state or may change its state to something other than <paramref name="value"/>.
-See [method<c>gio</c>.ActionGroup.get_action_state_hint].
+See <see cref="ActionGroup.GetActionStateHint(GISharp.Lib.Gio.IActionGroup,string)"/>.
 </para>
 <para>
 If the <paramref name="value"/> GVariant is floating, it is consumed.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of the action to request the change on
@@ -619,7 +619,7 @@ have its state changed from outside callers.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of the action to query
@@ -636,13 +636,13 @@ the named action within <paramref name="actionGroup"/>.
 </summary>
 <remarks>
 <para>
-When activating the action using [method<c>gio</c>.ActionGroup.activate_action],
-the [type<c>gLib</c>.Variant] given to that function must be of the type returned
+When activating the action using <see cref="ActionGroup.ActivateAction(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/>,
+the <see cref="GLib.Variant"/> given to that function must be of the type returned
 by this function.
 </para>
 <para>
 In the case that this function returns `NULL`, you must not give any
-[type<c>gLib</c>.Variant], but `NULL` instead.
+<see cref="GLib.Variant"/>, but `NULL` instead.
 </para>
 <para>
 The parameter type of a particular action will never change but it is
@@ -651,7 +651,7 @@ with the same name but a different parameter type.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of the action to query
@@ -669,15 +669,15 @@ Queries the current state of the named action within <paramref name="actionGroup
 <para>
 If the action is not stateful then `NULL` will be returned.  If the
 action is stateful then the type of the return value is the type
-given by [method<c>gio</c>.ActionGroup.get_action_state_type].
+given by <see cref="ActionGroup.GetActionStateType(GISharp.Lib.Gio.IActionGroup,string)"/>.
 </para>
 <para>
 The return value (if non-`NULL`) should be freed with
-[method<c>gLib</c>.Variant.unref] when it is no longer required.
+<c>GLib.Variant.unref</c> when it is no longer required.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of the action to query
@@ -699,8 +699,8 @@ or that there is no hint about the valid range of values for the
 state of the action.
 </para>
 <para>
-If a [type<c>gLib</c>.Variant] array is returned then each item in the array is a
-possible value for the state.  If a [type<c>gLib</c>.Variant] pair (ie: two-tuple) is
+If a <see cref="GLib.Variant"/> array is returned then each item in the array is a
+possible value for the state.  If a <see cref="GLib.Variant"/> pair (ie: two-tuple) is
 returned then the tuple specifies the inclusive lower and upper bound
 of valid values for the state.
 </para>
@@ -711,11 +711,11 @@ within the range may fail.
 </para>
 <para>
 The return value (if non-`NULL`) should be freed with
-[method<c>gLib</c>.Variant.unref] when it is no longer required.
+<c>GLib.Variant.unref</c> when it is no longer required.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of the action to query
@@ -733,15 +733,15 @@ Queries the type of the state of the named action within
 <remarks>
 <para>
 If the action is stateful then this function returns the
-[type<c>gLib</c>.VariantType] of the state.  All calls to
-[method<c>gio</c>.ActionGroup.change_action_state] must give a [type<c>gLib</c>.Variant] of this
-type and [method<c>gio</c>.ActionGroup.get_action_state] will return a [type<c>gLib</c>.Variant]
+<see cref="GLib.VariantType"/> of the state.  All calls to
+<see cref="ActionGroup.ChangeActionState(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/> must give a <see cref="GLib.Variant"/> of this
+type and <see cref="ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,string)"/> will return a <see cref="GLib.Variant"/>
 of the same type.
 </para>
 <para>
 If the action is not stateful then this function will return `NULL`.
-In that case, [method<c>gio</c>.ActionGroup.get_action_state] will return `NULL`
-and you must not call [method<c>gio</c>.ActionGroup.change_action_state].
+In that case, <see cref="ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,string)"/> will return `NULL`
+and you must not call <see cref="ActionGroup.ChangeActionState(GISharp.Lib.Gio.IActionGroup,string,GISharp.Lib.GLib.Variant)"/>.
 </para>
 <para>
 The state type of a particular action will never change but it is
@@ -750,7 +750,7 @@ with the same name but a different state type.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of the action to query
@@ -765,7 +765,7 @@ the state type, if the action is stateful
 Checks if the named action exists within <paramref name="actionGroup"/>.
 </summary>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of the action to check for
@@ -781,12 +781,12 @@ Lists the actions contained within <paramref name="actionGroup"/>.
 </summary>
 <remarks>
 <para>
-The caller is responsible for freeing the list with [func<c>gLib</c>.strfreev] when
+The caller is responsible for freeing the list with <c>GLib.strfreev</c> when
 it is no longer required.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <returns>
 a `NULL`-terminated array
@@ -801,11 +801,11 @@ Queries all aspects of the named action within an <paramref name="actionGroup"/>
 <remarks>
 <para>
 This function acquires the information available from
-[method<c>gio</c>.ActionGroup.has_action], [method<c>gio</c>.ActionGroup.get_action_enabled],
-[method<c>gio</c>.ActionGroup.get_action_parameter_type],
-[method<c>gio</c>.ActionGroup.get_action_state_type],
-[method<c>gio</c>.ActionGroup.get_action_state_hint] and
-[method<c>gio</c>.ActionGroup.get_action_state] with a single function call.
+<see cref="ActionGroup.HasAction(GISharp.Lib.Gio.IActionGroup,string)"/>, <see cref="ActionGroup.GetActionEnabled(GISharp.Lib.Gio.IActionGroup,string)"/>,
+<see cref="ActionGroup.GetActionParameterType(GISharp.Lib.Gio.IActionGroup,string)"/>,
+<see cref="ActionGroup.GetActionStateType(GISharp.Lib.Gio.IActionGroup,string)"/>,
+<see cref="ActionGroup.GetActionStateHint(GISharp.Lib.Gio.IActionGroup,string)"/> and
+<see cref="ActionGroup.GetActionState(GISharp.Lib.Gio.IActionGroup,string)"/> with a single function call.
 </para>
 <para>
 This provides two main benefits.
@@ -814,7 +814,7 @@ This provides two main benefits.
 The first is the improvement in efficiency that comes with not having
 to perform repeated lookups of the action in order to discover
 different things about it.  The second is that implementing
-[type<c>gio</c>.ActionGroup] can now be done by only overriding this one virtual
+<see cref="IActionGroup"/> can now be done by only overriding this one virtual
 function.
 </para>
 <para>
@@ -832,7 +832,7 @@ fields may or may not have been modified.
 </para>
 </remarks>
 <param name="actionGroup">
-a [type<c>gio</c>.ActionGroup]
+a <see cref="IActionGroup"/>
 </param>
 <param name="actionName">
 the name of an action in the group

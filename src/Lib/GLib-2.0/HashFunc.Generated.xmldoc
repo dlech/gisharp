@@ -3,17 +3,17 @@
 <member name='HashFunc'>
 <summary>
 Specifies the type of the hash function which is passed to
-[func<c>hashTable</c>.new] when a [struct<c>hashTable</c>] is created.
+<c>HashTable.new</c> when a <see cref="HashTable"/> is created.
 </summary>
 <remarks>
 <para>
 The function is passed a key and should return an `unsigned int` hash value.
-The functions [func<c>directHash</c>], [func<c>intHash</c>] and [func<c>strHash</c>] provide
+The functions <c>direct_hash</c>, <c>int_hash</c> and <c>str_hash</c> provide
 hash functions which can be used when the key is a `void*`, `int*`,
 and `char*` respectively.
 </para>
 <para>
-[func<c>directHash</c>] is also the appropriate hash function for keys
+<c>direct_hash</c> is also the appropriate hash function for keys
 of the form [`GINT_TO_POINTER (n)`](conversion-macros.html#gint-to-pointer)
 (or similar macros).
 </para>
@@ -28,9 +28,9 @@ be very fast, since it is called for each key lookup.
 Note that the hash functions provided by GLib have these qualities,
 but are not particularly robust against manufactured keys that
 cause hash collisions. Therefore, you should consider choosing
-a more secure hash function when using a [struct<c>hashTable</c>] with keys
+a more secure hash function when using a <see cref="HashTable"/> with keys
 that originate in untrusted data (such as HTTP requests).
-Using [func<c>strHash</c>] in that situation might make your application
+Using <c>str_hash</c> in that situation might make your application
 vulnerable to
 [Algorithmic Complexity Attacks](https://lwn.net/Articles/474912/).
 </para>

@@ -5,49 +5,49 @@
 
 <member name='UnmanagedStruct.GetName'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.Action.get_name]
+the virtual function pointer for <see cref="Action.GetName(GISharp.Lib.Gio.IAction)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.GetParameterType'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.Action.get_parameter_type]
+the virtual function pointer for <see cref="Action.GetParameterType(GISharp.Lib.Gio.IAction)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.GetStateType'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.Action.get_state_type]
+the virtual function pointer for <see cref="Action.GetStateType(GISharp.Lib.Gio.IAction)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.GetStateHint'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.Action.get_state_hint]
+the virtual function pointer for <see cref="Action.GetStateHint(GISharp.Lib.Gio.IAction)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.GetEnabled'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.Action.get_enabled]
+the virtual function pointer for <see cref="Action.GetEnabled(GISharp.Lib.Gio.IAction)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.GetState'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.Action.get_state]
+the virtual function pointer for <see cref="Action.GetState(GISharp.Lib.Gio.IAction)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.ChangeState'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.Action.change_state]
+the virtual function pointer for <see cref="Action.ChangeState(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/>
 </summary>
 </member>
 
 <member name='UnmanagedStruct.Activate'>
 <summary>
-the virtual function pointer for [method<c>gio</c>.Action.activate].  Note that [type<c>gio</c>.Action] does not have an
+the virtual function pointer for <see cref="Action.Activate(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/>.  Note that <see cref="IAction"/> does not have an
            'activate' signal but that implementations of it may have one.
 </summary>
 </member>
@@ -78,7 +78,7 @@ the virtual function pointer for [method<c>gio</c>.Action.activate].  Note that 
 
 <member name='ActionInterface'>
 <summary>
-The virtual function table for [type<c>gio</c>.Action].
+The virtual function table for <see cref="IAction"/>.
 </summary>
 </member>
 

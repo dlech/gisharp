@@ -7,13 +7,13 @@ Configure whether the built-in log functions will output all log messages to
 </summary>
 <remarks>
 <para>
-The built-in log functions are [func<c>gLib</c>.log_default_handler] for the
-old-style API, and both [func<c>gLib</c>.log_writer_default] and
-[func<c>gLib</c>.log_writer_standard_streams] for the structured API.
+The built-in log functions are <c>GLib.log_default_handler</c> for the
+old-style API, and both <c>GLib.log_writer_default</c> and
+<c>GLib.log_writer_standard_streams</c> for the structured API.
 </para>
 <para>
-By default, log messages of levels [flags<c>gLib</c>.LogLevelFlags.LEVEL_INFO] and
-[flags<c>gLib</c>.LogLevelFlags.LEVEL_DEBUG] are sent to `stdout`, and other log messages are
+By default, log messages of levels <see cref="LogLevelFlags.Info"/> and
+<see cref="LogLevelFlags.Debug"/> are sent to `stdout`, and other log messages are
 sent to `stderr`. This is problematic for applications that intend
 to reserve `stdout` for structured output such as JSON or XML.
 </para>
@@ -31,15 +31,15 @@ If `TRUE`, use `stderr` for log messages that would
 
 <member name='LogWriter.DefaultWouldDrop(GISharp.Lib.GLib.LogLevelFlags,string?)'>
 <summary>
-Check whether [func<c>gLib</c>.log_writer_default] and [func<c>gLib</c>.log_default_handler] would
+Check whether <c>GLib.log_writer_default</c> and <c>GLib.log_default_handler</c> would
 ignore a message with the given domain and level.
 </summary>
 <remarks>
 <para>
-As with [func<c>gLib</c>.log_default_handler], this function drops debug and informational
+As with <c>GLib.log_default_handler</c>, this function drops debug and informational
 messages unless their log domain (or `all`) is listed in the space-separated
 `G_MESSAGES_DEBUG` environment variable, or `DEBUG_INVOCATION=1` is set in
-the environment, or by [func<c>gLib</c>.log_writer_default_set_debug_domains].
+the environment, or by <c>GLib.log_writer_default_set_debug_domains</c>.
 </para>
 <para>
 This can be used when implementing log writers with the same filtering
@@ -68,7 +68,7 @@ if (!g_log_writer_default_would_drop (G_LOG_LEVEL_DEBUG, G_LOG_DOMAIN))
 </para>
 </remarks>
 <param name="logLevel">
-log level, either from [type<c>gLib</c>.LogLevelFlags], or a user-defined
+log level, either from <see cref="LogLevelFlags"/>, or a user-defined
    level
 </param>
 <param name="logDomain">
@@ -89,7 +89,7 @@ terminal (or elsewhere).
 <para>
 This will include the values of all fields it knows
 how to interpret, which includes `MESSAGE` and `GLIB_DOMAIN` (see the
-documentation for [func<c>gLib</c>.log_structured]). It does not include values from
+documentation for <c>GLib.log_structured</c>). It does not include values from
 unknown fields.
 </para>
 <para>
@@ -99,7 +99,7 @@ UTF-8.
 </para>
 </remarks>
 <param name="logLevel">
-log level, either from [type<c>gLib</c>.LogLevelFlags], or a user-defined
+log level, either from <see cref="LogLevelFlags"/>, or a user-defined
    level
 </param>
 <param name="fields">

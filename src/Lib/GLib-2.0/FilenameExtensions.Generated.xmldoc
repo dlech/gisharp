@@ -218,7 +218,7 @@ a newly allocated string containing
 Converts a filename into a valid UTF-8 string. The conversion is
 not necessarily reversible, so you should keep the original around
 and use the return value of this function only for display purposes.
-Unlike <see cref="FilenameExtensions.ToUtf8(GISharp.Runtime.Filename,int,out int,out int)"/>, the result is guaranteed to be non-<c>null</c>
+Unlike g_filename_to_utf8(), the result is guaranteed to be non-<c>null</c>
 even if the filename actually isn't in the GLib file name encoding.
 </summary>
 <remarks>

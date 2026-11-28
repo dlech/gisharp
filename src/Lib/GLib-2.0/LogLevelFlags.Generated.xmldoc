@@ -14,40 +14,40 @@ internal flag
 
 <member name='LogLevelFlags.Error'>
 <summary>
-log level for errors, see [func<c>gLib</c>.error].
-  This level is also used for messages produced by [func<c>gLib</c>.assert].
+log level for errors, see <c>GLib.error</c>.
+  This level is also used for messages produced by <c>GLib.assert</c>.
 </summary>
 </member>
 
 <member name='LogLevelFlags.Critical'>
 <summary>
 log level for critical warning messages, see
-  [func<c>gLib</c>.critical]. This level is also used for messages produced by
-  [func<c>gLib</c>.return_if_fail] and [func<c>gLib</c>.return_val_if_fail].
+  <c>GLib.critical</c>. This level is also used for messages produced by
+  <c>GLib.return_if_fail</c> and <c>GLib.return_val_if_fail</c>.
 </summary>
 </member>
 
 <member name='LogLevelFlags.Warning'>
 <summary>
-log level for warnings, see [func<c>gLib</c>.warning]
+log level for warnings, see <c>GLib.warning</c>
 </summary>
 </member>
 
 <member name='LogLevelFlags.Message'>
 <summary>
-log level for messages, see [func<c>gLib</c>.message]
+log level for messages, see <c>GLib.message</c>
 </summary>
 </member>
 
 <member name='LogLevelFlags.Info'>
 <summary>
-log level for informational messages, see [func<c>gLib</c>.info]
+log level for informational messages, see <c>GLib.info</c>
 </summary>
 </member>
 
 <member name='LogLevelFlags.Debug'>
 <summary>
-log level for debug messages, see [func<c>gLib</c>.debug]
+log level for debug messages, see <c>GLib.debug</c>
 </summary>
 </member>
 
@@ -64,7 +64,7 @@ Flags specifying the level of log messages.
 <remarks>
 <para>
 It is possible to change how GLib treats messages of the various
-levels using [func<c>gLib</c>.log_set_handler] and [func<c>gLib</c>.log_set_fatal_mask].
+levels using <c>GLib.log_set_handler</c> and <see cref="Log.SetFatalMask(string,GISharp.Lib.GLib.LogLevelFlags)"/>.
 </para>
 </remarks>
 </member>

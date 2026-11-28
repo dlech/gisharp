@@ -26,7 +26,7 @@ the widget contains a `GdkPaintable`
 
 <member name='ImageType'>
 <summary>
-Describes the image data representation used by a [class<c>gtk</c>.Image].
+Describes the image data representation used by a <c>Gtk.Image</c>.
 </summary>
 <remarks>
 <para>

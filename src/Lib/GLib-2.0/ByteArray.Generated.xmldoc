@@ -24,7 +24,7 @@ Creates a new `GByteArray` with a reference count of 1.
 Creates a byte array containing the <paramref name="data"/>.
 After this call, <paramref name="data"/> belongs to the `GByteArray` and may no longer be
 modified by the caller. The memory of <paramref name="data"/> has to be dynamically
-allocated and will eventually be freed with [func<c>gLib</c>.free].
+allocated and will eventually be freed with <c>GLib.free</c>.
 </summary>
 <remarks>
 <para>
@@ -63,7 +63,7 @@ the byte data to be added
 <member name='ByteArray.FreeToBytes()'>
 <summary>
 Transfers the data from the `GByteArray` into a new immutable
-[struct<c>gLib</c>.Bytes].
+<see cref="Bytes"/>.
 </summary>
 <remarks>
 <para>
@@ -72,12 +72,12 @@ than one, in which the `GByteArray` wrapper is preserved but the size of
 this instance will be set to zero.
 </para>
 <para>
-This is identical to using [ctor<c>gLib</c>.Bytes.new_take] and
-[func<c>gLib</c>.ByteArray.free] together.
+This is identical to using <see cref="Bytes.Bytes(GISharp.Runtime.CArray{byte})"/> and
+<c>GLib.ByteArray.free</c> together.
 </para>
 </remarks>
 <returns>
-The new immutable [struct<c>gLib</c>.Bytes] representing
+The new immutable <see cref="Bytes"/> representing
   same byte data that was in the array
 </returns>
 </member>
@@ -107,7 +107,7 @@ the index of the byte to remove
 Removes the byte at the given index from a `GByteArray`. The last
 element in the array is used to fill in the space, so this function
 does not preserve the order of the `GByteArray`. But it is faster
-than [func<c>gLib</c>.ByteArray.remove_index].
+than <see cref="ByteArray.RemoveIndex(uint)"/>.
 </summary>
 <param name="index">
 the index of the byte to remove

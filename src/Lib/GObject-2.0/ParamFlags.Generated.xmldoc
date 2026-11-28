@@ -21,14 +21,14 @@ alias for <see cref="ParamFlags.Readable"/> | <see cref="ParamFlags.Writable"/>
 <member name='ParamFlags.Construct'>
 <summary>
 the parameter will be set upon object construction.
-  See [vfunc<c>@object</c>.constructed] for more details
+  See <c>Object.constructed</c> for more details
 </summary>
 </member>
 
 <member name='ParamFlags.ConstructOnly'>
 <summary>
 the parameter can only be set upon object construction.
-  See [vfunc<c>@object</c>.constructed] for more details
+  See <c>Object.constructed</c> for more details
 </summary>
 </member>
 

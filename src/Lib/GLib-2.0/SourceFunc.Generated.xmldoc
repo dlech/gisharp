@@ -2,14 +2,14 @@
 
 <member name='SourceFunc'>
 <summary>
-Specifies the type of function passed to [func<c>gLib</c>.timeout_add],
-[func<c>gLib</c>.timeout_add_full], [func<c>gLib</c>.idle_add], and
-[func<c>gLib</c>.idle_add_full].
+Specifies the type of function passed to <c>GLib.timeout_add</c>,
+<see cref="Timeout.Add(uint,GISharp.Lib.GLib.SourceFunc,int)"/>, <c>GLib.idle_add</c>, and
+<see cref="Idle.Add(GISharp.Lib.GLib.SourceFunc,int)"/>.
 </summary>
 <remarks>
 <para>
-When calling [method<c>gLib</c>.Source.set_callback], you may need to cast a
-function of a different type to this type. Use [func<c>gLib</c>.SOURCE_FUNC] to
+When calling <see cref="Source.SetCallback(GISharp.Lib.GLib.SourceFunc)"/>, you may need to cast a
+function of a different type to this type. Use <c>GLib.SOURCE_FUNC</c> to
 avoid warnings about incompatible function types.
 </para>
 </remarks>

@@ -63,7 +63,7 @@ On error
 <summary>
 Requests an asynchronous closes of the stream, releasing resources related to it.
 When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="InputStream.CloseFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the
+You can then call g_input_stream_close_finish() to get the result of the
 operation.
 </summary>
 <remarks>
@@ -189,10 +189,10 @@ buffer starting at <paramref name="buffer"/>.
 </summary>
 <remarks>
 <para>
-This is the asynchronous equivalent of [method<c>inputStream</c>.read_all].
+This is the asynchronous equivalent of <see cref="InputStream.ReadAll(System.Span{byte},out int,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 <para>
-Call [method<c>inputStream</c>.read_all_finish] to collect the result.
+Call <c>InputStream.read_all_finish</c> to collect the result.
 </para>
 <para>
 Any outstanding I/O request with higher priority (lower numerical
@@ -216,7 +216,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore
 <summary>
 Request an asynchronous read of the length of <paramref name="buffer"/> bytes from the stream into the buffer
 starting at <paramref name="buffer"/>. When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="InputStream.ReadFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the
+You can then call g_input_stream_read_finish() to get the result of the
 operation.
 </summary>
 <remarks>
@@ -309,7 +309,7 @@ On error
 <summary>
 Request an asynchronous read of <paramref name="count"/> bytes from the stream into a
 new #GBytes. When the operation is finished <paramref name="callback"/> will be
-called. You can then call <see cref="InputStream.ReadBytesFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the
+called. You can then call g_input_stream_read_bytes_finish() to get the
 result of the operation.
 </summary>
 <remarks>
@@ -396,7 +396,7 @@ On error
 <summary>
 Request an asynchronous skip of <paramref name="count"/> bytes from the stream.
 When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="InputStream.SkipFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the result
+You can then call g_input_stream_skip_finish() to get the result
 of the operation.
 </summary>
 <remarks>
@@ -440,7 +440,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 <summary>
 Requests an asynchronous closes of the stream, releasing resources related to it.
 When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="InputStream.CloseFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the
+You can then call g_input_stream_close_finish() to get the result of the
 operation.
 </summary>
 <remarks>
@@ -490,7 +490,7 @@ On error
 <summary>
 Request an asynchronous read of the length of <paramref name="buffer"/> bytes from the stream into the buffer
 starting at <paramref name="buffer"/>. When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="InputStream.ReadFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the
+You can then call g_input_stream_read_finish() to get the result of the
 operation.
 </summary>
 <remarks>
@@ -597,7 +597,7 @@ On error
 <summary>
 Request an asynchronous skip of <paramref name="count"/> bytes from the stream.
 When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="InputStream.SkipFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the result
+You can then call g_input_stream_skip_finish() to get the result
 of the operation.
 </summary>
 <remarks>
@@ -662,16 +662,16 @@ On error
 </summary>
 <remarks>
 <para>
-It has functions to read from a stream ([method<c>gio</c>.InputStream.read]),
-to close a stream ([method<c>gio</c>.InputStream.close]) and to skip some content
-([method<c>gio</c>.InputStream.skip]).
+It has functions to read from a stream (<see cref="InputStream.Read(System.Span{byte},GISharp.Lib.Gio.Cancellable)"/>),
+to close a stream (<see cref="InputStream.Close(GISharp.Lib.Gio.Cancellable)"/>) and to skip some content
+(<see cref="InputStream.Skip(int,GISharp.Lib.Gio.Cancellable)"/>).
 </para>
 <para>
 To copy the content of an input stream to an output stream without
-manually handling the reads and writes, use [method<c>gio</c>.OutputStream.splice].
+manually handling the reads and writes, use <see cref="OutputStream.Splice(GISharp.Lib.Gio.InputStream,GISharp.Lib.Gio.OutputStreamSpliceFlags,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 <para>
-See the documentation for [class<c>gio</c>.IOStream] for details of thread safety
+See the documentation for <see cref="IOStream"/> for details of thread safety
 of streaming APIs.
 </para>
 <para>

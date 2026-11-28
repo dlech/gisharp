@@ -138,7 +138,7 @@ before actually trying to create them.
 </summary>
 <remarks>
 <para>
-See [canonical parameter names][class<c>gObject</c>.ParamSpec#parameter-names]
+See [canonical parameter names]<see cref="ParamSpec"/>
 for details of the rules for valid names.
 </para>
 </remarks>
@@ -229,7 +229,7 @@ Compares <paramref name="value1"/> with <paramref name="value2"/> according to t
 A property name consists of one or more segments consisting of ASCII letters
 and digits, separated by either the `-` or `_` character. The first
 character of a property name must be a letter. These are the same rules as
-for signal naming (see [func<c>gObject</c>.signal_new]).
+for signal naming (see <c>GObject.signal_new</c>).
 </para>
 <para>
 When creating and looking up a `GParamSpec`, either separator can be

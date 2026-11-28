@@ -6,7 +6,7 @@ Type definition for a function that will be called back when an asynchronous
 operation within GIO has been completed. <see cref="AsyncReadyCallback"/>
 callbacks from <see cref="Task"/> are guaranteed to be invoked in a later
 iteration of the thread-default main context
-(see [method<c>gLib</c>.MainContext.push_thread_default])
+(see <see cref="GLib.MainContext.PushThreadDefault()"/>)
 where the <see cref="Task"/> was created. All other users of
 <see cref="AsyncReadyCallback"/> must likewise call it asynchronously in a
 later iteration of the main context.

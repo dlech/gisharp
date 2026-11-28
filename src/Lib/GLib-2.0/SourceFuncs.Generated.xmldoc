@@ -33,12 +33,12 @@ Called to dispatch the event source, after it has returned
     <c>true</c> in either its <c>prepare</c> or its <c>check</c> function, or if a ready time
     has been reached. The <c>dispatch</c> function receives a callback function and
     user data. The callback function may be <c>null</c> if the source was never
-    connected to a callback using [method<c>gLib</c>.Source.set_callback]. The
+    connected to a callback using <see cref="Source.SetCallback(GISharp.Lib.GLib.SourceFunc)"/>. The
     <c>dispatch</c> function should call the callback function with <c>userData</c> and
     whatever additional parameters are needed for this type of event source.
     The return value of the <c>dispatch</c> function should be
-    [const<c>gLib</c>.SOURCE_REMOVE] if the source should be removed or
-    [const<c>gLib</c>.SOURCE_CONTINUE] to keep it.
+    <see cref="Source.Remove"/> if the source should be removed or
+    <see cref="Source.Continue"/> to keep it.
 </summary>
 </member>
 
@@ -46,7 +46,7 @@ Called to dispatch the event source, after it has returned
 <summary>
 Called when the source is finalized. At this point,
     the source will have been destroyed, had its callback cleared, and have
-    been removed from its [struct<c>gLib</c>.MainContext], but it will still have
+    been removed from its <see cref="MainContext"/>, but it will still have
     its final reference count, so methods can be called on it from within
     this function. This may be <c>null</c>, in which case the effect is as if the
     function does nothing and returns.

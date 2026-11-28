@@ -159,7 +159,7 @@ the application returns to the main loop.
 </para>
 <para>
 It is safe (although useless, since it will be a no-op) to call
-this function from a [signal<c>gio</c>.Cancellable::cancelled] signal handler.
+this function from a <see cref="Cancellable.CancelledSignal"/> signal handler.
 </para>
 </remarks>
 </member>
@@ -175,10 +175,10 @@ if the cancellable is cancelled right before connecting.
 <paramref name="callback"/> is called exactly once each time this instance is cancelled,
 either directly at the time of the connect if this instance is already
 cancelled, or when this instance is cancelled in some thread.
-In case the cancellable is reset via [method<c>gio</c>.Cancellable.reset]
+In case the cancellable is reset via <see cref="Cancellable.Reset()"/>
 then the callback can be called again if this instance is cancelled and
 if it had not been previously cancelled at the time
-[method<c>gio</c>.Cancellable.connect] was called (e.g. if the connection actually
+<see cref="Cancellable.Connect(GISharp.Lib.Gio.CancellableSourceFunc)"/> was called (e.g. if the connection actually
 took place, returning a non-zero value).
 </para>
 <para>
@@ -193,20 +193,20 @@ See <see cref="Cancellable"/>::cancelled for details on how to use this.
 Since GLib 2.40, the lock protecting this instance is not held when
 <paramref name="callback"/> is invoked. This lifts a restriction in place for
 earlier GLib versions which now makes it easier to write cleanup
-code that unconditionally invokes e.g. [method<c>gio</c>.Cancellable.cancel].
+code that unconditionally invokes e.g. <see cref="Cancellable.Cancel()"/>.
 Note that since 2.82 GLib still holds a lock during the callback but it’s
-designed in a way that most of the [class<c>gio</c>.Cancellable] methods can be
-called, including [method<c>gio</c>.Cancellable.cancel] or
-[method<c>gObject</c>.Object.unref].
+designed in a way that most of the <see cref="Cancellable"/> methods can be
+called, including <see cref="Cancellable.Cancel()"/> or
+<c>GObject.Object.unref</c>.
 </para>
 <para>
 There are still some methods that will deadlock (by design) when
-called from the [signal<c>gio</c>.Cancellable::cancelled] callbacks:
- - [method<c>gio</c>.Cancellable.connect]
- - [method<c>gio</c>.Cancellable.disconnect]
- - [method<c>gio</c>.Cancellable.reset]
- - [method<c>gio</c>.Cancellable.make_pollfd]
- - [method<c>gio</c>.Cancellable.release_fd]
+called from the <see cref="Cancellable.CancelledSignal"/> callbacks:
+ - <see cref="Cancellable.Connect(GISharp.Lib.Gio.CancellableSourceFunc)"/>
+ - <see cref="Cancellable.Disconnect(System.Runtime.InteropServices.CULong)"/>
+ - <see cref="Cancellable.Reset()"/>
+ - <see cref="Cancellable.TryMakePollfd(out GISharp.Lib.GLib.PollFD)"/>
+ - <see cref="Cancellable.ReleaseFd()"/>
 </para>
 </remarks>
 <param name="callback">
@@ -270,7 +270,7 @@ readable status. Reading to unset the readable status is done
 with <see cref="Cancellable.Reset()"/>.
 </para>
 <para>
-Note that in the event that a [signal<c>gio</c>.Cancellable::cancelled] signal handler is
+Note that in the event that a <see cref="Cancellable.CancelledSignal"/> signal handler is
 currently running, this call will block until the handler has finished.
 Calling this function from a signal handler will therefore result in a
 deadlock.
@@ -324,7 +324,7 @@ is not called. This can cause the application to run out of file
 descriptors when many #GCancellables are used at the same time.
 </para>
 <para>
-Note that in the event that a [signal<c>gio</c>.Cancellable::cancelled] signal handler is
+Note that in the event that a <see cref="Cancellable.CancelledSignal"/> signal handler is
 currently running, this call will block until the handler has finished.
 Calling this function from a signal handler will therefore result in a
 deadlock.
@@ -350,7 +350,7 @@ and let it die with the outstanding async operations. You should
 create a fresh cancellable for further async operations.
 </para>
 <para>
-In the event that a [signal<c>gio</c>.Cancellable::cancelled] signal handler is currently
+In the event that a <see cref="Cancellable.CancelledSignal"/> signal handler is currently
 running, this call will block until the handler has finished.
 Calling this function from a signal handler will therefore result in a
 deadlock.

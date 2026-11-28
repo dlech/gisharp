@@ -2,7 +2,7 @@
 
 <member name='Version.CompileTimeBinaryAge'>
 <summary>
-Like [func<c>getBinaryAge</c>], but from the headers used at
+Like <see cref="Version.RunTimeBinaryAge"/>, but from the headers used at
 application compile time, rather than from the library linked
 against at application run time.
 </summary>
@@ -10,7 +10,7 @@ against at application run time.
 
 <member name='Version.CompileTimeInterfaceAge'>
 <summary>
-Like [func<c>getInterfaceAge</c>], but from the headers used at
+Like <see cref="Version.RunTimeInterfaceAge"/>, but from the headers used at
 application compile time, rather than from the library linked
 against at application run time.
 </summary>
@@ -18,7 +18,7 @@ against at application run time.
 
 <member name='Version.majorVersion'>
 <summary>
-Like [func<c>getMajorVersion</c>], but from the headers used at
+Like <see cref="Version.MajorVersion"/>, but from the headers used at
 application compile time, rather than from the library linked
 against at application run time.
 </summary>
@@ -26,7 +26,7 @@ against at application run time.
 
 <member name='Version.microVersion'>
 <summary>
-Like [func<c>getMicroVersion</c>], but from the headers used at
+Like <see cref="Version.MicroVersion"/>, but from the headers used at
 application compile time, rather than from the library linked
 against at application run time.
 </summary>
@@ -34,7 +34,7 @@ against at application run time.
 
 <member name='Version.minorVersion'>
 <summary>
-Like [func<c>getMinorVersion</c>], but from the headers used at
+Like <see cref="Version.MinorVersion"/>, but from the headers used at
 application compile time, rather than from the library linked
 against at application run time.
 </summary>

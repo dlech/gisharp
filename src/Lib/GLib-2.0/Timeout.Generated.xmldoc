@@ -8,7 +8,7 @@ priority.
 <remarks>
 <para>
 The function is called repeatedly until it returns
-[const<c>gLib</c>.SOURCE_REMOVE], at which point the timeout is automatically
+<see cref="Source.Remove"/>, at which point the timeout is automatically
 destroyed and
 the function will not be called again.  The <paramref name="notify"/> function is
 called when the timeout is destroyed.  The first call to the
@@ -27,15 +27,15 @@ on how to handle the return value and memory management of <paramref name="data"
 </para>
 <para>
 This internally creates a main loop source using
-[func<c>gLib</c>.timeout_source_new] and attaches it to the global
-[struct<c>gLib</c>.MainContext] using [method<c>gLib</c>.Source.attach], so the callback
+<see cref="TimeoutSource.New(uint)"/> and attaches it to the global
+<see cref="MainContext"/> using <see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/>, so the callback
 will be invoked in whichever thread is running that main context. You can do
 these steps manually if you need greater control or to use a custom main
 context.
 </para>
 <para>
 The interval given is in terms of monotonic time, not wall clock time.
-See [func<c>gLib</c>.get_monotonic_time].
+See <c>GLib.get_monotonic_time</c>.
 </para>
 </remarks>
 <param name="interval">
@@ -46,8 +46,8 @@ function to call
 </param>
 <param name="priority">
 the priority of the timeout source; typically this will be in
-  the range between [const<c>gLib</c>.PRIORITY_DEFAULT] and
-  [const<c>gLib</c>.PRIORITY_HIGH]
+  the range between <see cref="Priority.Default"/> and
+  <see cref="Priority.High"/>
 </param>
 <returns>
 the ID (greater than 0) of the event source
@@ -60,12 +60,12 @@ Sets a function to be called at regular intervals, with <paramref name="priority
 </summary>
 <remarks>
 <para>
-The function is called repeatedly until it returns [const<c>gLib</c>.SOURCE_REMOVE],
+The function is called repeatedly until it returns <see cref="Source.Remove"/>,
 at which point the timeout is automatically destroyed and
 the function will not be called again.
 </para>
 <para>
-Unlike [func<c>gLib</c>.timeout_add], this function operates at whole second
+Unlike <c>GLib.timeout_add</c>, this function operates at whole second
 granularity. The initial starting point of the timer is determined by the
 implementation and the implementation is expected to group multiple timers
 together so that they fire all at the same time. To allow this grouping,
@@ -85,19 +85,19 @@ on how to handle the return value and memory management of <paramref name="data"
 </para>
 <para>
 If you want timing more precise than whole seconds, use
-[func<c>gLib</c>.timeout_add] instead.
+<c>GLib.timeout_add</c> instead.
 </para>
 <para>
 The grouping of timers to fire at the same time results in a more power
 and CPU efficient behavior so if your timer is in multiples of seconds
 and you don’t require the first timer exactly one second from now, the
-use of [func<c>gLib</c>.timeout_add_seconds] is preferred over
-[func<c>gLib</c>.timeout_add].
+use of <c>GLib.timeout_add_seconds</c> is preferred over
+<c>GLib.timeout_add</c>.
 </para>
 <para>
 This internally creates a main loop source using
-[func<c>gLib</c>.timeout_source_new_seconds] and attaches it to the main loop
-context using [method<c>gLib</c>.Source.attach]. You can do these steps manually
+<see cref="TimeoutSource.NewSeconds(uint)"/> and attaches it to the main loop
+context using <see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/>. You can do these steps manually
 if you need greater control.
 </para>
 <para>
@@ -105,7 +105,7 @@ It is safe to call this function from any thread.
 </para>
 <para>
 The interval given is in terms of monotonic time, not wall clock
-time. See [func<c>gLib</c>.get_monotonic_time].
+time. See <c>GLib.get_monotonic_time</c>.
 </para>
 </remarks>
 <param name="interval">
@@ -116,8 +116,8 @@ function to call
 </param>
 <param name="priority">
 the priority of the timeout source; typically this will be in
-  the range between [const<c>gLib</c>.PRIORITY_DEFAULT] and
-  [const<c>gLib</c>.PRIORITY_HIGH]
+  the range between <see cref="Priority.Default"/> and
+  <see cref="Priority.High"/>
 </param>
 <returns>
 the ID (greater than 0) of the event source

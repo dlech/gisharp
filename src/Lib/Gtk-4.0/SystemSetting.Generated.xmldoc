@@ -2,13 +2,13 @@
 
 <member name='SystemSetting.Dpi'>
 <summary>
-the [property<c>gtk</c>.Settings:gtk-xft-dpi] setting has changed
+the <c>Gtk.Settings:gtk-xft-dpi</c> setting has changed
 </summary>
 </member>
 
 <member name='SystemSetting.FontName'>
 <summary>
-The [property<c>gtk</c>.Settings:gtk-font-name] setting has changed
+The <c>Gtk.Settings:gtk-font-name</c> setting has changed
 </summary>
 </member>
 
@@ -16,11 +16,11 @@ The [property<c>gtk</c>.Settings:gtk-font-name] setting has changed
 <summary>
 The font configuration has changed in a way that
   requires text to be redrawn. This can be any of the
-  [property<c>gtk</c>.Settings:gtk-xft-antialias],
-  [property<c>gtk</c>.Settings:gtk-xft-hinting],
-  [property<c>gtk</c>.Settings:gtk-xft-hintstyle],
-  [property<c>gtk</c>.Settings:gtk-xft-rgba] or
-  [property<c>gtk</c>.Settings:gtk-fontconfig-timestamp] settings
+  <c>Gtk.Settings:gtk-xft-antialias</c>,
+  <c>Gtk.Settings:gtk-xft-hinting</c>,
+  <c>Gtk.Settings:gtk-xft-hintstyle</c>,
+  <c>Gtk.Settings:gtk-xft-rgba</c> or
+  <c>Gtk.Settings:gtk-fontconfig-timestamp</c> settings
 </summary>
 </member>
 
@@ -39,7 +39,7 @@ The icon theme has changed in a way that requires
 
 <member name='SystemSetting'>
 <summary>
-Values that can be passed to the [vfunc<c>gtk</c>.Widget.system_setting_changed]
+Values that can be passed to the <c>Gtk.Widget.system_setting_changed</c>
 vfunc.
 </summary>
 <remarks>
@@ -48,7 +48,7 @@ The values indicate which system setting has changed.
 Widgets may need to drop caches, or react otherwise.
 </para>
 <para>
-Most of the values correspond to [class<c>settings</c>] properties.
+Most of the values correspond to <c>Settings</c> properties.
 </para>
 <para>
 More values may be added over time.

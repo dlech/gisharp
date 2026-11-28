@@ -2,7 +2,7 @@
 
 <member name='ILoadableIcon'>
 <summary>
-`GLoadableIcon` extends the [iface<c>gio</c>.Icon] interface and adds the ability
+`GLoadableIcon` extends the <see cref="IIcon"/> interface and adds the ability
 to load icons from streams.
 </summary>
 </member>
@@ -34,7 +34,7 @@ On error
 <member name='ILoadableIconImplementation.DoLoadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Loads an icon asynchronously. To finish this function, see
-<see cref="LoadableIcon.LoadFinish(GISharp.Lib.Gio.ILoadableIcon,GISharp.Lib.Gio.IAsyncResult,out string)"/>. For the synchronous, blocking
+g_loadable_icon_load_finish(). For the synchronous, blocking
 version of this function, see <see cref="LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,out string,GISharp.Lib.Gio.Cancellable)"/>.
 </summary>
 <param name="size">
@@ -98,7 +98,7 @@ On error
 <member name='LoadableIcon.LoadAsync(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Loads an icon asynchronously. To finish this function, see
-<see cref="LoadableIcon.LoadFinish(GISharp.Lib.Gio.ILoadableIcon,GISharp.Lib.Gio.IAsyncResult,out string)"/>. For the synchronous, blocking
+g_loadable_icon_load_finish(). For the synchronous, blocking
 version of this function, see <see cref="LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,out string,GISharp.Lib.Gio.Cancellable)"/>.
 </summary>
 <param name="icon">

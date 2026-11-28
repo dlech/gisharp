@@ -21,7 +21,7 @@ whether the accessible is active
 <member name='AccessiblePlatformState'>
 <summary>
 The various platform states which can be queried
-using [method<c>gtk</c>.Accessible.get_platform_state].
+using <c>Gtk.Accessible.get_platform_state</c>.
 </summary>
 </member>
 

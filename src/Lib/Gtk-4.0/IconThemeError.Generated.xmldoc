@@ -20,7 +20,7 @@ Error codes for `GtkIconTheme` operations.
 
 <member name='IconThemeErrorDomain.Quark'>
 <summary>
-Registers an error quark for [class<c>gtk</c>.IconTheme] errors.
+Registers an error quark for <c>Gtk.IconTheme</c> errors.
 </summary>
 </member>
 

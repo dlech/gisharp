@@ -239,7 +239,7 @@ to be out of range, but in the case that they are, the function will
 return <c>null</c>.
 </para>
 <para>
-You should release the return value by calling <see cref="DateTime.Unref()"/>
+You should release the return value by calling g_date_time_unref()
 when you are done with it.
 </para>
 </remarks>
@@ -321,7 +321,7 @@ This call can fail (returning <c>null</c>) if <paramref name="text"/> is not a v
 formatted string.
 </para>
 <para>
-You should release the return value by calling <see cref="DateTime.Unref()"/>
+You should release the return value by calling g_date_time_unref()
 when you are done with it.
 </para>
 </remarks>
@@ -353,7 +353,7 @@ This call can fail (returning <c>null</c>) if <paramref name="tv"/> represents a
 of the supported range of <see cref="DateTime"/>.
 </para>
 <para>
-You should release the return value by calling <see cref="DateTime.Unref()"/>
+You should release the return value by calling g_date_time_unref()
 when you are done with it.
 </para>
 </remarks>
@@ -379,7 +379,7 @@ This call can fail (returning <c>null</c>) if <paramref name="tv"/> represents a
 of the supported range of <see cref="DateTime"/>.
 </para>
 <para>
-You should release the return value by calling <see cref="DateTime.Unref()"/>
+You should release the return value by calling g_date_time_unref()
 when you are done with it.
 </para>
 </remarks>
@@ -406,7 +406,7 @@ This call can fail (returning <c>null</c>) if <paramref name="t"/> represents a 
 of the supported range of <see cref="DateTime"/>.
 </para>
 <para>
-You should release the return value by calling <see cref="DateTime.Unref()"/>
+You should release the return value by calling g_date_time_unref()
 when you are done with it.
 </para>
 </remarks>
@@ -420,7 +420,7 @@ a new <see cref="DateTime"/>, or <c>null</c>
 
 <member name='DateTime.FromUnixLocalUsec(long)'>
 <summary>
-Creates a [struct<c>gLib</c>.DateTime] corresponding to the given Unix time <c>t</c> in the
+Creates a <see cref="DateTime"/> corresponding to the given Unix time <c>t</c> in the
 local time zone.
 </summary>
 <remarks>
@@ -433,7 +433,7 @@ This call can fail (returning `NULL`) if <c>t</c> represents a time outside
 of the supported range of <see cref="DateTime"/>.
 </para>
 <para>
-You should release the return value by calling [method<c>gLib</c>.DateTime.unref]
+You should release the return value by calling <c>GLib.DateTime.unref</c>
 when you are done with it.
 </para>
 </remarks>
@@ -441,7 +441,7 @@ when you are done with it.
 the Unix time in microseconds
 </param>
 <returns>
-a new [struct<c>gLib</c>.DateTime], or `NULL`
+a new <see cref="DateTime"/>, or `NULL`
 </returns>
 </member>
 
@@ -459,7 +459,7 @@ This call can fail (returning <c>null</c>) if <paramref name="t"/> represents a 
 of the supported range of <see cref="DateTime"/>.
 </para>
 <para>
-You should release the return value by calling <see cref="DateTime.Unref()"/>
+You should release the return value by calling g_date_time_unref()
 when you are done with it.
 </para>
 </remarks>
@@ -473,7 +473,7 @@ a new <see cref="DateTime"/>, or <c>null</c>
 
 <member name='DateTime.FromUnixUtcUsec(long)'>
 <summary>
-Creates a [struct<c>gLib</c>.DateTime] corresponding to the given Unix time <c>t</c> in UTC.
+Creates a <see cref="DateTime"/> corresponding to the given Unix time <c>t</c> in UTC.
 </summary>
 <remarks>
 <para>
@@ -485,7 +485,7 @@ This call can fail (returning `NULL`) if <c>t</c> represents a time outside
 of the supported range of <see cref="DateTime"/>.
 </para>
 <para>
-You should release the return value by calling [method<c>gLib</c>.DateTime.unref]
+You should release the return value by calling <c>GLib.DateTime.unref</c>
 when you are done with it.
 </para>
 </remarks>
@@ -493,7 +493,7 @@ when you are done with it.
 the Unix time in microseconds
 </param>
 <returns>
-a new [struct<c>gLib</c>.DateTime], or `NULL`
+a new <see cref="DateTime"/>, or `NULL`
 </returns>
 </member>
 
@@ -543,7 +543,7 @@ This function will always succeed unless GLib is still being used after the
 year 9999.
 </para>
 <para>
-You should release the return value by calling <see cref="DateTime.Unref()"/>
+You should release the return value by calling g_date_time_unref()
 when you are done with it.
 </para>
 </remarks>
@@ -615,7 +615,7 @@ a <see cref="TimeSpan"/>
 </param>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -629,7 +629,7 @@ the number of days
 </param>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -658,7 +658,7 @@ the number of seconds to add
 </param>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -672,7 +672,7 @@ the number of hours to add
 </param>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -686,7 +686,7 @@ the number of minutes to add
 </param>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -708,7 +708,7 @@ the number of months
 </param>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -722,7 +722,7 @@ the number of seconds to add
 </param>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -736,7 +736,7 @@ the number of weeks
 </param>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -756,7 +756,7 @@ the number of years
 </param>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -1001,7 +1001,7 @@ time zone returned by <see cref="TimeZone.Local"/>.
 </remarks>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -1051,7 +1051,7 @@ the new <see cref="TimeZone"/>
 </param>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -1099,7 +1099,7 @@ time zone returned by <see cref="TimeZone.Utc"/>.
 </remarks>
 <returns>
 the newly created <see cref="DateTime"/> which
-  should be freed with <see cref="DateTime.Unref()"/>, or <c>null</c>
+  should be freed with g_date_time_unref(), or <c>null</c>
 </returns>
 </member>
 
@@ -1124,7 +1124,7 @@ of range, in which case <c>null</c> will be returned.
 </para>
 <para>
 `GDateTime` is reference counted: the reference count is increased by calling
-[method<c>gLib</c>.DateTime.ref] and decreased by calling [method<c>gLib</c>.DateTime.unref].
+<c>GLib.DateTime.ref</c> and decreased by calling <c>GLib.DateTime.unref</c>.
 When the reference count drops to 0, the resources allocated by the `GDateTime`
 structure are released.
 </para>

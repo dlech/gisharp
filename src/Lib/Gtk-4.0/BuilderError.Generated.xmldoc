@@ -110,7 +110,7 @@ Error codes that identify various errors that can occur while using
 
 <member name='BuilderErrorDomain.Quark'>
 <summary>
-Registers an error quark for [class<c>gtk</c>.Builder] errors.
+Registers an error quark for <c>Gtk.Builder</c> errors.
 </summary>
 </member>
 

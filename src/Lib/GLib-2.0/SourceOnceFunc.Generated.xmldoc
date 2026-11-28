@@ -7,7 +7,7 @@ context automatically.
 </summary>
 <remarks>
 <para>
-See: [func<c>gLib</c>.idle_add_once], [func<c>gLib</c>.timeout_add_once]
+See: <c>GLib.idle_add_once</c>, <c>GLib.timeout_add_once</c>
 </para>
 </remarks>
 </member>

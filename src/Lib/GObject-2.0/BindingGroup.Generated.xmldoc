@@ -115,7 +115,7 @@ from an object collectively.
 Use the various methods to bind properties from a single source
 object to multiple destination objects. Properties can be bound
 bidirectionally and are connected when the source object is set
-with [method<c>gObject</c>.BindingGroup.set_source].
+with <see cref="BindingGroup.SetSource(GISharp.Lib.GObject.Object)"/>.
 </para>
 </remarks>
 </member>

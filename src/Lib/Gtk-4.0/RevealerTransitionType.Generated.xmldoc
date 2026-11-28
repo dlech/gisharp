@@ -62,29 +62,29 @@ Floop in from the top
 
 <member name='RevealerTransitionType.FadeSlideRight'>
 <summary>
-Combination of [enum<c>gtk</c>.RevealerTransitionType.CROSSFADE]
-and [enum<c>gtk</c>.RevealerTransitionType.SLIDE_RIGHT].
+Combination of <see cref="RevealerTransitionType.Crossfade"/>
+and <see cref="RevealerTransitionType.SlideRight"/>.
 </summary>
 </member>
 
 <member name='RevealerTransitionType.FadeSlideLeft'>
 <summary>
-Combination of [enum<c>gtk</c>.RevealerTransitionType.CROSSFADE]
-and [enum<c>gtk</c>.RevealerTransitionType.SLIDE_LEFT].
+Combination of <see cref="RevealerTransitionType.Crossfade"/>
+and <see cref="RevealerTransitionType.SlideLeft"/>.
 </summary>
 </member>
 
 <member name='RevealerTransitionType.FadeSlideUp'>
 <summary>
-Combination of [enum<c>gtk</c>.RevealerTransitionType.CROSSFADE]
-and [enum<c>gtk</c>.RevealerTransitionType.SLIDE_UP].
+Combination of <see cref="RevealerTransitionType.Crossfade"/>
+and <see cref="RevealerTransitionType.SlideUp"/>.
 </summary>
 </member>
 
 <member name='RevealerTransitionType.FadeSlideDown'>
 <summary>
-Combination of [enum<c>gtk</c>.RevealerTransitionType.CROSSFADE]
-and [enum<c>gtk</c>.RevealerTransitionType.SLIDE_DOWN].
+Combination of <see cref="RevealerTransitionType.Crossfade"/>
+and <see cref="RevealerTransitionType.SlideDown"/>.
 </summary>
 </member>
 

@@ -7,8 +7,8 @@ exactly the same order.
 </summary>
 <remarks>
 <para>
-Elements are compared using [func<c>gLib</c>.str_equal]. To match independently
-of order, sort the arrays first (using [func<c>gLib</c>.qsort_with_data]
+Elements are compared using <c>GLib.str_equal</c>. To match independently
+of order, sort the arrays first (using <c>GLib.qsort_with_data</c>
 or similar).
 </para>
 <para>
@@ -30,7 +30,7 @@ true if <paramref name="strv1"/> and <paramref name="strv2"/> are equal
 <member name='Strv.Contains(string)'>
 <summary>
 Checks if an array of strings contains the string <paramref name="str"/> according to
-[func<c>gLib</c>.str_equal]. this instance must not be `NULL`.
+<c>GLib.str_equal</c>. this instance must not be `NULL`.
 </summary>
 <param name="str">
 the string to search for

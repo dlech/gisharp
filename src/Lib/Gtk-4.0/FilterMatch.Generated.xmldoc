@@ -3,21 +3,21 @@
 <member name='FilterMatch.Some'>
 <summary>
 The filter matches some items,
-  [method<c>gtk</c>.Filter.match] may return true or false
+  <c>Gtk.Filter.match</c> may return true or false
 </summary>
 </member>
 
 <member name='FilterMatch.None'>
 <summary>
 The filter does not match any item,
-  [method<c>gtk</c>.Filter.match] will always return false
+  <c>Gtk.Filter.match</c> will always return false
 </summary>
 </member>
 
 <member name='FilterMatch.All'>
 <summary>
 The filter matches all items,
-  [method<c>gtk</c>.Filter.match] will alays return true
+  <c>Gtk.Filter.match</c> will alays return true
 </summary>
 </member>
 

@@ -6,13 +6,13 @@ Creates a new timeout source.
 </summary>
 <remarks>
 <para>
-The source will not initially be associated with any [struct<c>gLib</c>.MainContext]
-and must be added to one with [method<c>gLib</c>.Source.attach] before it will be
+The source will not initially be associated with any <see cref="MainContext"/>
+and must be added to one with <see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/> before it will be
 executed.
 </para>
 <para>
 The interval given is in terms of monotonic time, not wall clock
-time.  See [func<c>gLib</c>.get_monotonic_time].
+time.  See <c>GLib.get_monotonic_time</c>.
 </para>
 </remarks>
 <param name="interval">
@@ -30,8 +30,8 @@ Creates a new timeout source.
 <remarks>
 <para>
 The source will not initially be associated with any
-[struct<c>gLib</c>.MainContext] and must be added to one with
-[method<c>gLib</c>.Source.attach] before it will be executed.
+<see cref="MainContext"/> and must be added to one with
+<see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/> before it will be executed.
 </para>
 <para>
 The scheduling granularity/accuracy of this timeout source will be
@@ -39,7 +39,7 @@ in seconds.
 </para>
 <para>
 The interval given is in terms of monotonic time, not wall clock time.
-See [func<c>gLib</c>.get_monotonic_time].
+See <c>GLib.get_monotonic_time</c>.
 </para>
 </remarks>
 <param name="interval">

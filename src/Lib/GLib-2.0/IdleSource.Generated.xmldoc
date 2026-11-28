@@ -7,11 +7,11 @@ Creates a new idle source.
 <remarks>
 <para>
 The source will not initially be associated with any
-[struct<c>gLib</c>.MainContext] and must be added to one with
-[method<c>gLib</c>.Source.attach] before it will be executed. Note that the
-default priority for idle sources is [const<c>gLib</c>.PRIORITY_DEFAULT_IDLE], as
+<see cref="MainContext"/> and must be added to one with
+<see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/> before it will be executed. Note that the
+default priority for idle sources is <see cref="Priority.DefaultIdle"/>, as
 compared to other sources which have a default priority of
-[const<c>gLib</c>.PRIORITY_DEFAULT].
+<see cref="Priority.Default"/>.
 </para>
 </remarks>
 <returns>

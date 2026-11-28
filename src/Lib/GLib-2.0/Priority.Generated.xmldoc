@@ -7,7 +7,7 @@ Use this for default priority event sources.
 <remarks>
 <para>
 In GLib this priority is used when adding timeout functions
-with [func<c>gLib</c>.timeout_add]. In GDK this priority is used for events
+with <c>GLib.timeout_add</c>. In GDK this priority is used for events
 from the X server.
 </para>
 </remarks>
@@ -20,7 +20,7 @@ Use this for default priority idle functions.
 <remarks>
 <para>
 In GLib this priority is used when adding idle functions with
-[func<c>gLib</c>.idle_add].
+<c>GLib.idle_add</c>.
 </para>
 </remarks>
 </member>

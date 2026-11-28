@@ -79,7 +79,7 @@ On error
 <summary>
 Requests an asynchronous close of the stream, releasing resources
 related to it. When the operation is finished <paramref name="callback"/> will be
-called. You can then call <see cref="OutputStream.CloseFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get
+called. You can then call g_output_stream_close_finish() to get
 the result of the operation.
 </summary>
 <remarks>
@@ -133,7 +133,7 @@ For behaviour details see <see cref="OutputStream.Flush(GISharp.Lib.Gio.Cancella
 <remarks>
 <para>
 When the operation is finished <paramref name="callback"/> will be
-called. You can then call <see cref="OutputStream.FlushFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the
+called. You can then call g_output_stream_flush_finish() to get the
 result of the operation.
 </para>
 </remarks>
@@ -194,7 +194,7 @@ On error
 <summary>
 Splices a stream asynchronously.
 When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="OutputStream.SpliceFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the
+You can then call g_output_stream_splice_finish() to get the
 result of the operation.
 </summary>
 <remarks>
@@ -307,7 +307,7 @@ On error
 <summary>
 Request an asynchronous write of the length of <paramref name="buffer"/> bytes from <paramref name="buffer"/> into
 the stream. When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="OutputStream.WriteAllFinish(GISharp.Lib.Gio.IAsyncResult,out int)"/> to get the result of the
+You can then call g_output_stream_write_all_finish() to get the result of the
 operation.
 </summary>
 <remarks>
@@ -315,7 +315,7 @@ operation.
 This is the asynchronous version of <see cref="OutputStream.WriteAll(System.ReadOnlySpan{byte},out int,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 <para>
-Call <see cref="OutputStream.WriteAllFinish(GISharp.Lib.Gio.IAsyncResult,out int)"/> to collect the result.
+Call g_output_stream_write_all_finish() to collect the result.
 </para>
 <para>
 Any outstanding I/O request with higher priority (lower numerical
@@ -342,7 +342,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore
 <summary>
 Request an asynchronous write of the length of <paramref name="buffer"/> bytes from <paramref name="buffer"/> into
 the stream. When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="OutputStream.WriteFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the
+You can then call g_output_stream_write_finish() to get the result of the
 operation.
 </summary>
 <remarks>
@@ -557,7 +557,7 @@ On error
 <summary>
 Request an asynchronous write of the bytes contained in the the length of <paramref name="vectors"/> <paramref name="vectors"/> into
 the stream. When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="OutputStream.WritevAllFinish(GISharp.Lib.Gio.IAsyncResult,out int)"/> to get the result of the
+You can then call g_output_stream_writev_all_finish() to get the result of the
 operation.
 </summary>
 <remarks>
@@ -565,7 +565,7 @@ operation.
 This is the asynchronous version of <see cref="OutputStream.WritevAll(System.ReadOnlySpan{GISharp.Lib.Gio.OutputVector},out int,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 <para>
-Call <see cref="OutputStream.WritevAllFinish(GISharp.Lib.Gio.IAsyncResult,out int)"/> to collect the result.
+Call g_output_stream_writev_all_finish() to collect the result.
 </para>
 <para>
 Any outstanding I/O request with higher priority (lower numerical
@@ -593,7 +593,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore
 <summary>
 Request an asynchronous write of the bytes contained in the length of <paramref name="vectors"/> <paramref name="vectors"/> into
 the stream. When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="OutputStream.WritevFinish(GISharp.Lib.Gio.IAsyncResult,out int)"/> to get the result of the
+You can then call g_output_stream_writev_finish() to get the result of the
 operation.
 </summary>
 <remarks>
@@ -646,7 +646,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 <summary>
 Requests an asynchronous close of the stream, releasing resources
 related to it. When the operation is finished <paramref name="callback"/> will be
-called. You can then call <see cref="OutputStream.CloseFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get
+called. You can then call g_output_stream_close_finish() to get
 the result of the operation.
 </summary>
 <remarks>
@@ -728,7 +728,7 @@ For behaviour details see <see cref="OutputStream.Flush(GISharp.Lib.Gio.Cancella
 <remarks>
 <para>
 When the operation is finished <paramref name="callback"/> will be
-called. You can then call <see cref="OutputStream.FlushFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the
+called. You can then call g_output_stream_flush_finish() to get the
 result of the operation.
 </para>
 </remarks>
@@ -788,7 +788,7 @@ On error
 <summary>
 Splices a stream asynchronously.
 When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="OutputStream.SpliceFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the
+You can then call g_output_stream_splice_finish() to get the
 result of the operation.
 </summary>
 <remarks>
@@ -837,7 +837,7 @@ On error
 <summary>
 Request an asynchronous write of the length of <paramref name="buffer"/> bytes from <paramref name="buffer"/> into
 the stream. When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="OutputStream.WriteFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the
+You can then call g_output_stream_write_finish() to get the result of the
 operation.
 </summary>
 <remarks>
@@ -958,7 +958,7 @@ On error
 <summary>
 Request an asynchronous write of the bytes contained in the length of <paramref name="vectors"/> <paramref name="vectors"/> into
 the stream. When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="OutputStream.WritevFinish(GISharp.Lib.Gio.IAsyncResult,out int)"/> to get the result of the
+You can then call g_output_stream_writev_finish() to get the result of the
 operation.
 </summary>
 <remarks>
@@ -1085,16 +1085,16 @@ On error
 </summary>
 <remarks>
 <para>
-It has functions to write to a stream ([method<c>gio</c>.OutputStream.write]),
-to close a stream ([method<c>gio</c>.OutputStream.close]) and to flush pending
-writes ([method<c>gio</c>.OutputStream.flush]).
+It has functions to write to a stream (<see cref="OutputStream.Write(System.ReadOnlySpan{byte},GISharp.Lib.Gio.Cancellable)"/>),
+to close a stream (<see cref="OutputStream.Close(GISharp.Lib.Gio.Cancellable)"/>) and to flush pending
+writes (<see cref="OutputStream.Flush(GISharp.Lib.Gio.Cancellable)"/>).
 </para>
 <para>
 To copy the content of an input stream to an output stream without
-manually handling the reads and writes, use [method<c>gio</c>.OutputStream.splice].
+manually handling the reads and writes, use <see cref="OutputStream.Splice(GISharp.Lib.Gio.InputStream,GISharp.Lib.Gio.OutputStreamSpliceFlags,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 <para>
-See the documentation for [class<c>gio</c>.IOStream] for details of thread safety
+See the documentation for <see cref="IOStream"/> for details of thread safety
 of streaming APIs.
 </para>
 <para>

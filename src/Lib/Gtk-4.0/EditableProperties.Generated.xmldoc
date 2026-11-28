@@ -2,49 +2,49 @@
 
 <member name='EditableProperties.PropText'>
 <summary>
-the property id for [property<c>gtk</c>.Editable:text]
+the property id for <c>Gtk.Editable:text</c>
 </summary>
 </member>
 
 <member name='EditableProperties.PropCursorPosition'>
 <summary>
-the property id for [property<c>gtk</c>.Editable:cursor-position]
+the property id for <c>Gtk.Editable:cursor-position</c>
 </summary>
 </member>
 
 <member name='EditableProperties.PropSelectionBound'>
 <summary>
-the property id for [property<c>gtk</c>.Editable:selection-bound]
+the property id for <c>Gtk.Editable:selection-bound</c>
 </summary>
 </member>
 
 <member name='EditableProperties.PropEditable'>
 <summary>
-the property id for [property<c>gtk</c>.Editable:editable]
+the property id for <c>Gtk.Editable:editable</c>
 </summary>
 </member>
 
 <member name='EditableProperties.PropWidthChars'>
 <summary>
-the property id for [property<c>gtk</c>.Editable:width-chars]
+the property id for <c>Gtk.Editable:width-chars</c>
 </summary>
 </member>
 
 <member name='EditableProperties.PropMaxWidthChars'>
 <summary>
-the property id for [property<c>gtk</c>.Editable:max-width-chars]
+the property id for <c>Gtk.Editable:max-width-chars</c>
 </summary>
 </member>
 
 <member name='EditableProperties.PropXalign'>
 <summary>
-the property id for [property<c>gtk</c>.Editable:xalign]
+the property id for <c>Gtk.Editable:xalign</c>
 </summary>
 </member>
 
 <member name='EditableProperties.PropEnableUndo'>
 <summary>
-the property id for [property<c>gtk</c>.Editable:enable-undo]
+the property id for <c>Gtk.Editable:enable-undo</c>
 </summary>
 </member>
 
@@ -56,11 +56,11 @@ the number of properties
 
 <member name='EditableProperties'>
 <summary>
-The identifiers for [iface<c>gtk</c>.Editable] properties.
+The identifiers for <c>Gtk.Editable</c> properties.
 </summary>
 <remarks>
 <para>
-See [func<c>gtk</c>.Editable.install_properties] for details on how to
+See <c>Gtk.Editable.install_properties</c> for details on how to
 implement the `GtkEditable` interface.
 </para>
 </remarks>

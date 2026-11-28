@@ -35,7 +35,7 @@ Checks if a result is tagged with a particular source.
 
 <member name='AsyncResultIface'>
 <summary>
-Interface definition for [iface<c>gio</c>.AsyncResult].
+Interface definition for <see cref="IAsyncResult"/>.
 </summary>
 </member>
 

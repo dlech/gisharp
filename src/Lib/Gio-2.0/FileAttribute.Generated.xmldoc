@@ -290,8 +290,8 @@ and inode, so is invariant with respect to hard linking. The format used by
 other VFS implementations may vary, and some VFS backends may not set it.
 </para>
 <para>
-For simply seeing if two [iface<c>gio</c>.File] instances refer to the same path
-on disk, see [method<c>gio</c>.File.equal].
+For simply seeing if two <see cref="IFile"/> instances refer to the same path
+on disk, see <see cref="File.Equals(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile)"/>.
 </para>
 </remarks>
 </member>

@@ -6,14 +6,14 @@ Returns whether GTK has been initialized.
 </summary>
 <remarks>
 <para>
-See [func<c>gtk</c>.init].
+See <see cref="Initialize.Init()"/>.
 </para>
 </remarks>
 </member>
 
 <member name='Initialize.DisableSetlocale()'>
 <summary>
-Prevents [func<c>gtk</c>.init] and [func<c>gtk</c>.init_check] from calling `setlocale()`.
+Prevents <see cref="Initialize.Init()"/> and <see cref="Initialize.TryInit()"/> from calling `setlocale()`.
 </summary>
 <remarks>
 <para>
@@ -38,18 +38,18 @@ in your GUI applications.
 </para>
 <para>
 It will initialize everything needed to operate the toolkit. In particular,
-it will open the default display (see [func<c>gdk</c>.Display.get_default]).
+it will open the default display (see <c>Gdk.Display.get_default</c>).
 </para>
 <para>
-If you are using [class<c>gtk</c>.Application], you usually don't have to call this
-function; the [vfunc<c>gio</c>.Application.startup] handler does it for you. Though,
+If you are using <c>Gtk.Application</c>, you usually don't have to call this
+function; the <c>Gio.Application.startup</c> handler does it for you. Though,
 if you are using `GApplication` methods that will be invoked before `startup`,
 such as `local_command_line`, you may need to initialize GTK explicitly.
 </para>
 <para>
 This function will terminate your program if it was unable to initialize
 the windowing system for some reason. If you want your program to fall back
-to a textual interface, call [func<c>gtk</c>.init_check] instead.
+to a textual interface, call <see cref="Initialize.TryInit()"/> instead.
 </para>
 <para>
 GTK calls `signal (SIGPIPE, SIG_IGN)` during initialization, to ignore
@@ -67,7 +67,7 @@ Initializes GTK.
 </summary>
 <remarks>
 <para>
-This function does the same work as [func<c>gtk</c>.init] with only a
+This function does the same work as <see cref="Initialize.Init()"/> with only a
 single change: It does not terminate the program if the windowing
 system can’t be initialized. Instead it returns false on failure.
 </para>

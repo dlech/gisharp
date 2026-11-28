@@ -232,8 +232,8 @@ a #GVariant representing the state hint
 <member name='SimpleAction'>
 <summary>
 A `GSimpleAction` is the obvious simple implementation of the
-[iface<c>gio</c>.Action] interface. This is the easiest way to create an action for
-purposes of adding it to a [class<c>gio</c>.SimpleActionGroup].
+<see cref="IAction"/> interface. This is the easiest way to create an action for
+purposes of adding it to a <c>Gio.SimpleActionGroup</c>.
 </summary>
 </member>
 

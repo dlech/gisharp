@@ -68,12 +68,12 @@ in <paramref name="value"/>.
 </summary>
 <remarks>
 <para>
-Use <see cref="VariantIter.Free()"/> to free the return value when you no longer
+Use g_variant_iter_free() to free the return value when you no longer
 need it.
 </para>
 <para>
 A reference is taken to <paramref name="value"/> and will be released only when
-<see cref="VariantIter.Free()"/> is called.
+g_variant_iter_free() is called.
 </para>
 </remarks>
 <param name="value">

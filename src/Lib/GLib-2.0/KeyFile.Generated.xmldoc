@@ -15,14 +15,14 @@ details about the meanings of the keys below.
 
 <member name='KeyFile.DesktopKeyActions'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a string list
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string list
 giving the available application actions.
 </summary>
 </member>
 
 <member name='KeyFile.DesktopKeyCategories'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a list
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a list
 of strings giving the categories in which the desktop entry
 should be shown in a menu.
 </summary>
@@ -30,21 +30,21 @@ should be shown in a menu.
 
 <member name='KeyFile.DesktopKeyComment'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a localized
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a localized
 string giving the tooltip for the desktop entry.
 </summary>
 </member>
 
 <member name='KeyFile.DesktopKeyDbusActivatable'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a boolean
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a boolean
 set to true if the application is D-Bus activatable.
 </summary>
 </member>
 
 <member name='KeyFile.DesktopKeyExec'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a string
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string
 giving the command line to execute.
 </summary>
 <remarks>
@@ -56,21 +56,21 @@ It is only valid for desktop entries with the `Application` type.
 
 <member name='KeyFile.DesktopKeyGenericName'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a localized
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a localized
 string giving the generic name of the desktop entry.
 </summary>
 </member>
 
 <member name='KeyFile.DesktopKeyHidden'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a boolean
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a boolean
 stating whether the desktop entry has been deleted by the user.
 </summary>
 </member>
 
 <member name='KeyFile.DesktopKeyIcon'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a localized
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a localized
 string giving the name of the icon to be displayed for the desktop
 entry.
 </summary>
@@ -78,21 +78,21 @@ entry.
 
 <member name='KeyFile.DesktopKeyMimeType'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a list
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a list
 of strings giving the MIME types supported by this desktop entry.
 </summary>
 </member>
 
 <member name='KeyFile.DesktopKeyName'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a localized
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a localized
 string giving the specific name of the desktop entry.
 </summary>
 </member>
 
 <member name='KeyFile.DesktopKeyNotShowIn'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a list of
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a list of
 strings identifying the environments that should not display the
 desktop entry.
 </summary>
@@ -100,14 +100,14 @@ desktop entry.
 
 <member name='KeyFile.DesktopKeyNoDisplay'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a boolean
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a boolean
 stating whether the desktop entry should be shown in menus.
 </summary>
 </member>
 
 <member name='KeyFile.DesktopKeyOnlyShowIn'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a list of
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a list of
 strings identifying the environments that should display the
 desktop entry.
 </summary>
@@ -115,7 +115,7 @@ desktop entry.
 
 <member name='KeyFile.DesktopKeyPath'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a string
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string
 containing the working directory to run the program in.
 </summary>
 <remarks>
@@ -127,7 +127,7 @@ It is only valid for desktop entries with the `Application` type.
 
 <member name='KeyFile.DesktopKeyStartupNotify'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a boolean
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a boolean
 stating whether the application supports the
 [Startup Notification Protocol Specification](https://specifications.freedesktop.org/startup-notification-spec/latest/).
 </summary>
@@ -135,7 +135,7 @@ stating whether the application supports the
 
 <member name='KeyFile.DesktopKeyStartupWmClass'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is string
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is string
 identifying the WM class or name hint of a window that the application
 will create, which can be used to emulate
 [Startup Notification](https://specifications.freedesktop.org/startup-notification-spec/latest/)
@@ -145,7 +145,7 @@ with older applications.
 
 <member name='KeyFile.DesktopKeyTerminal'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a boolean
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a boolean
 stating whether the program should be run in a terminal window.
 </summary>
 <remarks>
@@ -157,7 +157,7 @@ It is only valid for desktop entries with the `Application` type.
 
 <member name='KeyFile.DesktopKeyTryExec'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a string
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string
 giving the file name of a binary on disk used to determine if the
 program is actually installed.
 </summary>
@@ -170,21 +170,21 @@ It is only valid for desktop entries with the `Application` type.
 
 <member name='KeyFile.DesktopKeyType'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a string
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string
 giving the type of the desktop entry.
 </summary>
 <remarks>
 <para>
-Usually [const<c>gLib</c>.KEY_FILE_DESKTOP_TYPE_APPLICATION],
-[const<c>gLib</c>.KEY_FILE_DESKTOP_TYPE_LINK], or
-[const<c>gLib</c>.KEY_FILE_DESKTOP_TYPE_DIRECTORY].
+Usually <see cref="KeyFile.DesktopTypeApplication"/>,
+<see cref="KeyFile.DesktopTypeLink"/>, or
+<see cref="KeyFile.DesktopTypeDirectory"/>.
 </para>
 </remarks>
 </member>
 
 <member name='KeyFile.DesktopKeyUrl'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a string
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string
 giving the URL to access.
 </summary>
 <remarks>
@@ -196,7 +196,7 @@ It is only valid for desktop entries with the `Link` type.
 
 <member name='KeyFile.DesktopKeyVersion'>
 <summary>
-A key under [const<c>gLib</c>.KEY_FILE_DESKTOP_GROUP], whose value is a string
+A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string
 giving the version of the Desktop Entry Specification used for
 the desktop entry file.
 </summary>
@@ -204,21 +204,21 @@ the desktop entry file.
 
 <member name='KeyFile.DesktopTypeApplication'>
 <summary>
-The value of the [const<c>gLib</c>.KEY_FILE_DESKTOP_KEY_TYPE], key for desktop
+The value of the <see cref="KeyFile.DesktopKeyType"/>, key for desktop
 entries representing applications.
 </summary>
 </member>
 
 <member name='KeyFile.DesktopTypeDirectory'>
 <summary>
-The value of the [const<c>gLib</c>.KEY_FILE_DESKTOP_KEY_TYPE], key for desktop
+The value of the <see cref="KeyFile.DesktopKeyType"/>, key for desktop
 entries representing directories.
 </summary>
 </member>
 
 <member name='KeyFile.DesktopTypeLink'>
 <summary>
-The value of the [const<c>gLib</c>.KEY_FILE_DESKTOP_KEY_TYPE], key for desktop
+The value of the <see cref="KeyFile.DesktopKeyType"/>, key for desktop
 entries representing links to documents.
 </summary>
 </member>
@@ -243,13 +243,13 @@ Returns the name of the start group of the file.
 
 <member name='KeyFile.KeyFile()'>
 <summary>
-Creates a new empty [struct<c>gLib</c>.KeyFile] object.
+Creates a new empty <see cref="KeyFile"/> object.
 </summary>
 <remarks>
 <para>
-Use [method<c>gLib</c>.KeyFile.load_from_file],
-[method<c>gLib</c>.KeyFile.load_from_data], [method<c>gLib</c>.KeyFile.load_from_dirs] or
-[method<c>gLib</c>.KeyFile.load_from_data_dirs] to
+Use <see cref="KeyFile.LoadFromFile(GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)"/>,
+<see cref="KeyFile.LoadFromData(string,int,GISharp.Lib.GLib.KeyFileFlags)"/>, <see cref="KeyFile.LoadFromDirs(GISharp.Runtime.Filename,GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Filename},out GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)"/> or
+<see cref="KeyFile.LoadFromDataDirs(GISharp.Runtime.Filename,out GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)"/> to
 read an existing key file.
 </para>
 </remarks>
@@ -262,9 +262,9 @@ boolean.
 </summary>
 <remarks>
 <para>
-If <paramref name="key"/> cannot be found then [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND] is
+If <paramref name="key"/> cannot be found then <see cref="KeyFileError.KeyNotFound"/> is
 returned. Likewise, if the value associated with <paramref name="key"/> cannot be interpreted
-as a boolean then [error<c>gLib</c>.KeyFileError.INVALID_VALUE] is returned.
+as a boolean then <see cref="KeyFileError.InvalidValue"/> is returned.
 </para>
 </remarks>
 <param name="groupName">
@@ -289,9 +289,9 @@ booleans.
 </summary>
 <remarks>
 <para>
-If <paramref name="key"/> cannot be found then [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND] is
+If <paramref name="key"/> cannot be found then <see cref="KeyFileError.KeyNotFound"/> is
 returned. Likewise, if the values associated with <paramref name="key"/> cannot be interpreted
-as booleans then [error<c>gLib</c>.KeyFileError.INVALID_VALUE] is returned.
+as booleans then <see cref="KeyFileError.InvalidValue"/> is returned.
 </para>
 </remarks>
 <param name="groupName">
@@ -304,7 +304,7 @@ a key
 
    the values associated with the key as a list of booleans, or `NULL` if the
    key was not found or could not be parsed. The returned list of booleans
-   should be freed with [func<c>gLib</c>.free] when no longer needed.
+   should be freed with <c>GLib.free</c> when no longer needed.
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -334,7 +334,7 @@ a group name, or `NULL` to get a top-level comment
 a key, or `NULL` to get a group comment
 </param>
 <returns>
-a comment that should be freed with [func<c>gLib</c>.free]
+a comment that should be freed with <c>GLib.free</c>
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -347,9 +347,9 @@ Returns the value associated with <paramref name="key"/> under <paramref name="g
 </summary>
 <remarks>
 <para>
-If <paramref name="key"/> cannot be found then [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND] is
+If <paramref name="key"/> cannot be found then <see cref="KeyFileError.KeyNotFound"/> is
 returned. Likewise, if the value associated with <paramref name="key"/> cannot be interpreted
-as a double then [error<c>gLib</c>.KeyFileError.INVALID_VALUE] is returned.
+as a double then <see cref="KeyFileError.InvalidValue"/> is returned.
 </para>
 </remarks>
 <param name="groupName">
@@ -374,9 +374,9 @@ doubles.
 </summary>
 <remarks>
 <para>
-If <paramref name="key"/> cannot be found then [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND] is
+If <paramref name="key"/> cannot be found then <see cref="KeyFileError.KeyNotFound"/> is
 returned. Likewise, if the values associated with <paramref name="key"/> cannot be interpreted
-as doubles then [error<c>gLib</c>.KeyFileError.INVALID_VALUE] is returned.
+as doubles then <see cref="KeyFileError.InvalidValue"/> is returned.
 </para>
 </remarks>
 <param name="groupName">
@@ -389,7 +389,7 @@ a key
 
     the values associated with the key as a list of doubles, or `NULL` if the
     key was not found or could not be parsed. The returned list of doubles
-    should be freed with [func<c>gLib</c>.free] when no longer needed.
+    should be freed with <c>GLib.free</c> when no longer needed.
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -403,7 +403,7 @@ Returns the value associated with <paramref name="key"/> under <paramref name="g
 </summary>
 <remarks>
 <para>
-This is similar to [method<c>gLib</c>.KeyFile.get_integer] but can return
+This is similar to <see cref="KeyFile.GetInteger(string,string)"/> but can return
 64-bit results without truncation.
 </para>
 </remarks>
@@ -429,10 +429,10 @@ integer.
 </summary>
 <remarks>
 <para>
-If <paramref name="key"/> cannot be found then [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND] is
+If <paramref name="key"/> cannot be found then <see cref="KeyFileError.KeyNotFound"/> is
 returned. Likewise, if the value associated with <paramref name="key"/> cannot be interpreted
 as an integer, or is out of range for a `gint`, then
-[error<c>gLib</c>.KeyFileError.INVALID_VALUE] is returned.
+<see cref="KeyFileError.InvalidValue"/> is returned.
 </para>
 </remarks>
 <param name="groupName">
@@ -457,10 +457,10 @@ integers.
 </summary>
 <remarks>
 <para>
-If <paramref name="key"/> cannot be found then [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND] is
+If <paramref name="key"/> cannot be found then <see cref="KeyFileError.KeyNotFound"/> is
 returned. Likewise, if the values associated with <paramref name="key"/> cannot be interpreted
 as integers, or are out of range for `gint`, then
-[error<c>gLib</c>.KeyFileError.INVALID_VALUE] is returned.
+<see cref="KeyFileError.InvalidValue"/> is returned.
 </para>
 </remarks>
 <param name="groupName">
@@ -473,7 +473,7 @@ a key
 
     the values associated with the key as a list of integers, or `NULL` if
     the key was not found or could not be parsed. The returned list of
-    integers should be freed with [func<c>gLib</c>.free] when no longer needed.
+    integers should be freed with <c>GLib.free</c> when no longer needed.
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -488,7 +488,7 @@ Returns all keys for the group name <paramref name="groupName"/>.
 <para>
 The array of returned keys will be `NULL`-terminated, so <paramref name="length"/> may
 optionally be `NULL`. If the <paramref name="groupName"/> cannot be found,
-[error<c>gLib</c>.KeyFileError.GROUP_NOT_FOUND] is returned.
+<see cref="KeyFileError.GroupNotFound"/> is returned.
 </para>
 </remarks>
 <param name="groupName">
@@ -496,7 +496,7 @@ a group name
 </param>
 <returns>
 a newly-allocated
-   `NULL`-terminated array of strings. Use [func<c>gLib</c>.strfreev] to free it.
+   `NULL`-terminated array of strings. Use <c>GLib.strfreev</c> to free it.
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -506,13 +506,13 @@ On error
 <member name='KeyFile.GetLocaleForKey(string,string,string?)'>
 <summary>
 Returns the actual locale which the result of
-[method<c>gLib</c>.KeyFile.get_locale_string] or
-[method<c>gLib</c>.KeyFile.get_locale_string_list] came from.
+<see cref="KeyFile.GetLocaleString(string,string,string)"/> or
+<see cref="KeyFile.GetLocaleStringList(string,string,string)"/> came from.
 </summary>
 <remarks>
 <para>
-If calling [method<c>gLib</c>.KeyFile.get_locale_string] or
-[method<c>gLib</c>.KeyFile.get_locale_string_list] with exactly the same this instance,
+If calling <see cref="KeyFile.GetLocaleString(string,string,string)"/> or
+<see cref="KeyFile.GetLocaleStringList(string,string,string)"/> with exactly the same this instance,
 <paramref name="groupName"/>, <paramref name="key"/> and <paramref name="locale"/>, the result of those functions will
 have originally been tagged with the locale that is the result of
 this function.
@@ -547,12 +547,12 @@ If <paramref name="locale"/> is `NULL` then the current locale is assumed.
 </para>
 <para>
 If <paramref name="locale"/> is to be non-`NULL`, or if the current locale will change over
-the lifetime of the [struct<c>gLib</c>.KeyFile], it must be loaded with
-[flags<c>gLib</c>.KeyFileFlags.KEEP_TRANSLATIONS] in order to load strings for all
+the lifetime of the <see cref="KeyFile"/>, it must be loaded with
+<see cref="KeyFileFlags.KeepTranslations"/> in order to load strings for all
 locales.
 </para>
 <para>
-If <paramref name="key"/> cannot be found then [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND] is
+If <paramref name="key"/> cannot be found then <see cref="KeyFileError.KeyNotFound"/> is
 returned. If the value associated
 with <paramref name="key"/> cannot be interpreted or no suitable translation can
 be found then the untranslated value is returned.
@@ -590,12 +590,12 @@ If <paramref name="locale"/> is `NULL` then the current locale is assumed.
 </para>
 <para>
 If <paramref name="locale"/> is to be non-`NULL`, or if the current locale will change over
-the lifetime of the [struct<c>gLib</c>.KeyFile], it must be loaded with
-[flags<c>gLib</c>.KeyFileFlags.KEEP_TRANSLATIONS] in order to load strings for all
+the lifetime of the <see cref="KeyFile"/>, it must be loaded with
+<see cref="KeyFileFlags.KeepTranslations"/> in order to load strings for all
 locales.
 </para>
 <para>
-If <paramref name="key"/> cannot be found then [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND] is
+If <paramref name="key"/> cannot be found then <see cref="KeyFileError.KeyNotFound"/> is
 returned. If the values associated
 with <paramref name="key"/> cannot be interpreted or no suitable translations
 can be found then the untranslated values are returned. The
@@ -615,7 +615,7 @@ a locale identifier or `NULL` to use the current locale
 <returns>
 
    a newly allocated `NULL`-terminated string array or `NULL` if the key
-   isn’t found. The string array should be freed with [func<c>gLib</c>.strfreev].
+   isn’t found. The string array should be freed with <c>GLib.strfreev</c>.
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -628,13 +628,13 @@ Returns the string value associated with <paramref name="key"/> under <paramref 
 </summary>
 <remarks>
 <para>
-Unlike [method<c>gLib</c>.KeyFile.get_value], this function handles escape
+Unlike <see cref="KeyFile.GetValue(string,string)"/>, this function handles escape
 sequences like `\s`.
 </para>
 <para>
-If the key cannot be found, [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND] is
+If the key cannot be found, <see cref="KeyFileError.KeyNotFound"/> is
 returned. If the <paramref name="groupName"/> cannot be found,
-[error<c>gLib</c>.KeyFileError.GROUP_NOT_FOUND] is returned.
+<see cref="KeyFileError.GroupNotFound"/> is returned.
 </para>
 </remarks>
 <param name="groupName">
@@ -658,9 +658,9 @@ Returns the values associated with <paramref name="key"/> under <paramref name="
 </summary>
 <remarks>
 <para>
-If the key cannot be found, [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND] is
+If the key cannot be found, <see cref="KeyFileError.KeyNotFound"/> is
 returned. If the <paramref name="groupName"/> cannot be found,
-[error<c>gLib</c>.KeyFileError.GROUP_NOT_FOUND] is returned.
+<see cref="KeyFileError.GroupNotFound"/> is returned.
 </para>
 </remarks>
 <param name="groupName">
@@ -672,7 +672,7 @@ a key
 <returns>
 
  a `NULL`-terminated string array or `NULL` if the specified
- key cannot be found. The array should be freed with [func<c>gLib</c>.strfreev].
+ key cannot be found. The array should be freed with <c>GLib.strfreev</c>.
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -686,7 +686,7 @@ Returns the value associated with <paramref name="key"/> under <paramref name="g
 </summary>
 <remarks>
 <para>
-This is similar to [method<c>gLib</c>.KeyFile.get_integer] but can return
+This is similar to <see cref="KeyFile.GetInteger(string,string)"/> but can return
 large positive results without truncation.
 </para>
 </remarks>
@@ -711,12 +711,12 @@ Returns the raw value associated with <paramref name="key"/> under <paramref nam
 </summary>
 <remarks>
 <para>
-Use [method<c>gLib</c>.KeyFile.get_string] to retrieve an unescaped UTF-8 string.
+Use <see cref="KeyFile.GetString(string,string)"/> to retrieve an unescaped UTF-8 string.
 </para>
 <para>
-If the key cannot be found, [error<c>gLib</c>.KeyFileError.KEY_NOT_FOUND]
+If the key cannot be found, <see cref="KeyFileError.KeyNotFound"/>
 is returned.  If the <paramref name="groupName"/> cannot be found,
-[error<c>gLib</c>.KeyFileError.GROUP_NOT_FOUND] is returned.
+<see cref="KeyFileError.GroupNotFound"/> is returned.
 </para>
 </remarks>
 <param name="groupName">
@@ -748,19 +748,19 @@ true if <paramref name="groupName"/> is a part of this instance, false otherwise
 
 <member name='KeyFile.LoadFromBytes(GISharp.Lib.GLib.Bytes,GISharp.Lib.GLib.KeyFileFlags)'>
 <summary>
-Loads a key file from the data in <paramref name="bytes"/> into an empty [struct<c>gLib</c>.KeyFile]
+Loads a key file from the data in <paramref name="bytes"/> into an empty <see cref="KeyFile"/>
 structure.
 </summary>
 <remarks>
 <para>
-If the object cannot be created then a [error<c>gLib</c>.KeyFileError] is returned.
+If the object cannot be created then a <see cref="KeyFileError"/> is returned.
 </para>
 </remarks>
 <param name="bytes">
-a [struct<c>gLib</c>.Bytes]
+a <see cref="Bytes"/>
 </param>
 <param name="flags">
-flags from [flags<c>gLib</c>.KeyFileFlags]
+flags from <see cref="KeyFileFlags"/>
 </param>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -769,11 +769,11 @@ On error
 
 <member name='KeyFile.LoadFromData(string,int,GISharp.Lib.GLib.KeyFileFlags)'>
 <summary>
-Loads a key file from memory into an empty [struct<c>gLib</c>.KeyFile] structure.
+Loads a key file from memory into an empty <see cref="KeyFile"/> structure.
 </summary>
 <remarks>
 <para>
-If the object cannot be created then a [error<c>gLib</c>.KeyFileError is returned.
+If the object cannot be created then a <see cref="KeyFileError"/> is returned.
 </para>
 </remarks>
 <param name="data">
@@ -783,7 +783,7 @@ key file loaded in memory
 the length of <paramref name="data"/> in bytes (or `(gsize)-1` if data is nul-terminated)
 </param>
 <param name="flags">
-flags from [flags<c>gLib</c>.KeyFileFlags]
+flags from <see cref="KeyFileFlags"/>
 </param>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -793,17 +793,17 @@ On error
 <member name='KeyFile.LoadFromDataDirs(GISharp.Runtime.Filename,GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)'>
 <summary>
 Looks for a key file named <paramref name="file"/> in the paths returned from
-[func<c>gLib</c>.get_user_data_dir] and [func<c>gLib</c>.get_system_data_dirs].
+<c>GLib.get_user_data_dir</c> and <c>GLib.get_system_data_dirs</c>.
 </summary>
 <remarks>
 <para>
-The search algorithm from [method<c>gLib</c>.KeyFile.load_from_dirs] is used. If
+The search algorithm from <see cref="KeyFile.LoadFromDirs(GISharp.Runtime.Filename,GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Filename},out GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)"/> is used. If
 <paramref name="file"/> is found, it’s loaded into this instance and its full path is returned in
 <paramref name="fullPath"/>.
 </para>
 <para>
-If the file could not be loaded then either a [error<c>gLib</c>.FileError] or
-[error<c>gLib</c>.KeyFileError] is returned.
+If the file could not be loaded then either a <c>GLib.FileError</c> or
+<see cref="KeyFileError"/> is returned.
 </para>
 </remarks>
 <param name="file">
@@ -814,7 +814,7 @@ return location for a string
    containing the full path of the file, or `NULL` to ignore
 </param>
 <param name="flags">
-flags from [flags<c>gLib</c>.KeyFileFlags]
+flags from <see cref="KeyFileFlags"/>
 </param>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -837,10 +837,10 @@ search directory in <paramref name="searchDirs"/> is checked.
 </para>
 <para>
 If the file could not be found in any of the <paramref name="searchDirs"/>,
-[error<c>gLib</c>.KeyFileError.NOT_FOUND] is returned. If
+<see cref="KeyFileError.NotFound"/> is returned. If
 the file is found but the OS returns an error when opening or reading the
-file, a [error<c>gLib</c>.FileError] is returned. If there is a problem parsing the
-file, a [error<c>gLib</c>.KeyFileError] is returned.
+file, a <c>GLib.FileError</c> is returned. If there is a problem parsing the
+file, a <see cref="KeyFileError"/> is returned.
 </para>
 </remarks>
 <param name="file">
@@ -855,7 +855,7 @@ return location for a string
    containing the full path of the file, or `NULL` to ignore
 </param>
 <param name="flags">
-flags from [flags<c>gLib</c>.KeyFileFlags]
+flags from <see cref="KeyFileFlags"/>
 </param>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -864,24 +864,24 @@ On error
 
 <member name='KeyFile.LoadFromFile(GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)'>
 <summary>
-Loads a key file into an empty [struct<c>gLib</c>.KeyFile] structure.
+Loads a key file into an empty <see cref="KeyFile"/> structure.
 </summary>
 <remarks>
 <para>
 If the OS returns an error when opening or reading the file, a
-[error<c>gLib</c>.FileError] is returned. If there is a problem parsing the file,
-a [error<c>gLib</c>.KeyFileError] is returned.
+<c>GLib.FileError</c> is returned. If there is a problem parsing the file,
+a <see cref="KeyFileError"/> is returned.
 </para>
 <para>
-This function will never return a [error<c>gLib</c>.KeyFileError.NOT_FOUND]
-error. If the <paramref name="file"/> is not found, [error<c>gLib</c>.FileError.NOENT] is returned.
+This function will never return a <see cref="KeyFileError.NotFound"/>
+error. If the <paramref name="file"/> is not found, <c>GLib.FileError.NOENT</c> is returned.
 </para>
 </remarks>
 <param name="file">
 the path of a filename to load, in the GLib filename encoding
 </param>
 <param name="flags">
-flags from [flags<c>gLib</c>.KeyFileFlags]
+flags from <see cref="KeyFileFlags"/>
 </param>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -941,18 +941,18 @@ On error
 <member name='KeyFile.SaveToFile(string)'>
 <summary>
 Writes the contents of this instance to <paramref name="filename"/> using
-[func<c>gLib</c>.file_set_contents].
+<c>GLib.file_set_contents</c>.
 </summary>
 <remarks>
 <para>
 If you need stricter guarantees about durability of
-the written file than are provided by [func<c>gLib</c>.file_set_contents], use
-[func<c>gLib</c>.file_set_contents_full] with the return value of
-[method<c>gLib</c>.KeyFile.to_data].
+the written file than are provided by <c>GLib.file_set_contents</c>, use
+<c>GLib.file_set_contents_full</c> with the return value of
+<see cref="KeyFile.ToData(out int)"/>.
 </para>
 <para>
 This function can fail for any of the reasons that
-[func<c>gLib</c>.file_set_contents] may fail.
+<c>GLib.file_set_contents</c> may fail.
 </para>
 </remarks>
 <param name="filename">
@@ -1016,7 +1016,7 @@ written above the first group in the file.
 <para>
 Passing a non-existent <paramref name="groupName"/> or <paramref name="key"/> to this function returns
 false and populates <see cref="GISharp.Lib.GLib.Error.Exception"/>. (In contrast, passing a non-existent
-`group_name` or `key` to [method<c>gLib</c>.KeyFile.set_string]
+`group_name` or `key` to <see cref="KeyFile.SetString(string,string,string)"/>
 creates the associated group name and key.)
 </para>
 <para>
@@ -1215,7 +1215,7 @@ Associates a new string value with <paramref name="key"/> under <paramref name="
 <para>
 If <paramref name="key"/> cannot be found then it is created.
 If <paramref name="groupName"/> cannot be found then it is created.
-Unlike [method<c>gLib</c>.KeyFile.set_value], this function handles characters
+Unlike <see cref="KeyFile.SetValue(string,string,string)"/>, this function handles characters
 that need escaping, such as newlines.
 </para>
 </remarks>
@@ -1281,7 +1281,7 @@ Associates a new value with <paramref name="key"/> under <paramref name="groupNa
 If <paramref name="key"/> cannot be found then it is created. If <paramref name="groupName"/> cannot
 be found then it is created. To set an UTF-8 string which may contain
 characters that need escaping (such as newlines or spaces), use
-[method<c>gLib</c>.KeyFile.set_string].
+<see cref="KeyFile.SetString(string,string,string)"/>.
 </para>
 </remarks>
 <param name="groupName">

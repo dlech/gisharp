@@ -76,7 +76,7 @@ name of icon to prepend to list of icons from within this instance.
 
 <member name='ThemedIcon'>
 <summary>
-`GThemedIcon` is an implementation of [iface<c>gio</c>.Icon] that supports icon
+`GThemedIcon` is an implementation of <see cref="IIcon"/> that supports icon
 themes.
 </summary>
 <remarks>
@@ -84,7 +84,7 @@ themes.
 `GThemedIcon` contains a list of all of the icons present in an icon
 theme, so that icons can be looked up quickly. `GThemedIcon` does
 not provide actual pixmaps for icons, just the icon names.
-Ideally something like [method<c>gtk</c>.IconTheme.choose_icon] should be used to
+Ideally something like <c>Gtk.IconTheme.choose_icon</c> should be used to
 resolve the list of names so that fallback icons work nicely with
 themes that inherit other themes.
 </para>

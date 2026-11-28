@@ -6,7 +6,7 @@ Specifies the prototype of log handler functions.
 </summary>
 <remarks>
 <para>
-The default log handler, [func<c>gLib</c>.log_default_handler], automatically appends a
+The default log handler, <c>GLib.log_default_handler</c>, automatically appends a
 new-line character to <paramref name="message"/> when printing it. It is advised that any
 custom log handler functions behave similarly, so that logging calls in user
 code do not need modifying to add a new-line character to the message if the

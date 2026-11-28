@@ -214,25 +214,25 @@ virtual file system. `GFile`s are lightweight, immutable objects
 that do no I/O upon creation. It is necessary to understand that
 `GFile` objects do not represent files, merely an identifier for a
 file. All file content I/O is implemented as streaming operations
-(see [class<c>gio</c>.InputStream] and [class<c>gio</c>.OutputStream]).
+(see <see cref="InputStream"/> and <see cref="OutputStream"/>).
 </summary>
 <remarks>
 <para>
 To construct a `GFile`, you can use:
 </para>
 <para>
-- [func<c>gio</c>.File.new_for_path] if you have a path.
-- [func<c>gio</c>.File.new_for_uri] if you have a URI.
-- [func<c>gio</c>.File.new_for_commandline_arg] or
-  [func<c>gio</c>.File.new_for_commandline_arg_and_cwd] for a command line
+- <see cref="IFile.NewForPath(GISharp.Runtime.Filename)"/> if you have a path.
+- <see cref="IFile.NewForUri(string)"/> if you have a URI.
+- <see cref="IFile.NewForCommandlineArg(GISharp.Runtime.Filename)"/> or
+  <see cref="IFile.NewForCommandlineArgAndCwd(GISharp.Runtime.Filename,GISharp.Runtime.Filename)"/> for a command line
   argument.
-- [func<c>gio</c>.File.new_tmp] to create a temporary file from a template.
-- [func<c>gio</c>.File.new_tmp_async] to asynchronously create a temporary file.
-- [func<c>gio</c>.File.new_tmp_dir_async] to asynchronously create a temporary
+- <see cref="IFile.NewTmp(GISharp.Runtime.Filename,out GISharp.Lib.Gio.FileIOStream)"/> to create a temporary file from a template.
+- <see cref="IFile.NewTmpAsync(GISharp.Runtime.Filename,int,GISharp.Lib.Gio.Cancellable)"/> to asynchronously create a temporary file.
+- <see cref="IFile.NewTmpDirAsync(GISharp.Runtime.Filename,int,GISharp.Lib.Gio.Cancellable)"/> to asynchronously create a temporary
   directory.
-- [func<c>gio</c>.File.parse_name] from a UTF-8 string gotten from
-  [method<c>gio</c>.File.get_parse_name].
-- [func<c>gio</c>.File.new_build_filename] or [func<c>gio</c>.File.new_build_filenamev]
+- <see cref="IFile.ParseName(string)"/> from a UTF-8 string gotten from
+  <see cref="File.GetParseName(GISharp.Lib.Gio.IFile)"/>.
+- <c>Gio.File.new_build_filename</c> or <see cref="IFile.NewBuildFilenamev(GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Filename})"/>
   to create a file from path elements.
 </para>
 <para>
@@ -244,22 +244,22 @@ to a pathname in a userspace implementation of a filesystem.
 <para>
 `GFile`s make up hierarchies of directories and files that correspond to
 the files on a filesystem. You can move through the file system with
-`GFile` using [method<c>gio</c>.File.get_parent] to get an identifier for the
-parent directory, [method<c>gio</c>.File.get_child] to get a child within a
-directory, and [method<c>gio</c>.File.resolve_relative_path] to resolve a relative
+`GFile` using <see cref="File.GetParent(GISharp.Lib.Gio.IFile)"/> to get an identifier for the
+parent directory, <see cref="File.GetChild(GISharp.Lib.Gio.IFile,GISharp.Runtime.Filename)"/> to get a child within a
+directory, and <see cref="File.ResolveRelativePath(GISharp.Lib.Gio.IFile,GISharp.Runtime.Filename)"/> to resolve a relative
 path between two `GFile`s. There can be multiple hierarchies, so you may not
-end up at the same root if you repeatedly call [method<c>gio</c>.File.get_parent]
+end up at the same root if you repeatedly call <see cref="File.GetParent(GISharp.Lib.Gio.IFile)"/>
 on two different files.
 </para>
 <para>
-All `GFile`s have a basename (get with [method<c>gio</c>.File.get_basename]). These
+All `GFile`s have a basename (get with <see cref="File.extension(GISharp.Lib.Gio.IFile).Basename"/>). These
 names are byte strings that are used to identify the file on the filesystem
 (relative to its parent directory) and there is no guarantees that they
 have any particular charset encoding or even make any sense at all. If
 you want to use filenames in a user interface you should use the display
 name that you can get by requesting the
 `G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME` attribute with
-[method<c>gio</c>.File.query_info]. This is guaranteed to be in UTF-8 and can be
+<see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>. This is guaranteed to be in UTF-8 and can be
 used in a user interface. But always store the real basename or the `GFile`
 to use to actually access the file, because there is no way to go from a
 display name to the actual name.
@@ -280,8 +280,8 @@ path, `.` or `..` path segments, etc) does not create different `GFile`s.
 Many `GFile` operations have both synchronous and asynchronous versions
 to suit your application. Asynchronous versions of synchronous functions
 simply have `_async()` appended to their function names. The asynchronous
-I/O functions call a [callback<c>gio</c>.AsyncReadyCallback] which is then used to
-finalize the operation, producing a [iface<c>gio</c>.AsyncResult] which is then
+I/O functions call a <see cref="AsyncReadyCallback"/> which is then used to
+finalize the operation, producing a <see cref="IAsyncResult"/> which is then
 passed to the function’s matching `_finish()` operation.
 </para>
 <para>
@@ -297,10 +297,10 @@ Some `GFile` operations almost always take a noticeable amount of time, and
 so do not have synchronous analogs. Notable cases include:
 </para>
 <para>
-- [method<c>gio</c>.File.mount_mountable] to mount a mountable file.
-- [method<c>gio</c>.File.unmount_mountable_with_operation] to unmount a mountable
+- <c>Gio.File.mount_mountable</c> to mount a mountable file.
+- <c>Gio.File.unmount_mountable_with_operation</c> to unmount a mountable
   file.
-- [method<c>gio</c>.File.eject_mountable_with_operation] to eject a mountable file.
+- <c>Gio.File.eject_mountable_with_operation</c> to eject a mountable file.
 </para>
 <para>
 ## Entity Tags
@@ -369,7 +369,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.AppendToFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result
+You can then call g_file_append_to_finish() to get the result
 of the operation.
 </para>
 </remarks>
@@ -498,7 +498,7 @@ run in.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called. You can then call
-<see cref="File.CopyFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the operation.
+g_file_copy_finish() to get the result of the operation.
 </para>
 </remarks>
 <param name="destination">
@@ -596,7 +596,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.CreateFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result
+You can then call g_file_create_finish() to get the result
 of the operation.
 </para>
 </remarks>
@@ -694,7 +694,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.CreateReadwriteFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get
+You can then call g_file_create_readwrite_finish() to get
 the result of the operation.
 </para>
 </remarks>
@@ -904,19 +904,19 @@ Checks if the two given #GFiles refer to the same file.
 </summary>
 <remarks>
 <para>
-This function can be used with [method<c>gio</c>.File.hash] to insert
-[iface<c>gio</c>.File]s efficiently in a hash table.
+This function can be used with <see cref="File.GetHashCode(GISharp.Lib.Gio.IFile)"/> to insert
+<see cref="IFile"/>s efficiently in a hash table.
 </para>
 <para>
 Note that two #GFiles that differ can still refer to the same
 file on the filesystem due to various forms of filename
 aliasing. For local files, this function essentially compares the file paths,
-so two [iface<c>gio</c>.File]s which point to different hard or soft links will not
+so two <see cref="IFile"/>s which point to different hard or soft links will not
 be considered equal, despite pointing to the same content.
 </para>
 <para>
 For determining whether two files are hardlinked, see
-[const<c>gio</c>.FILE_ATTRIBUTE_ID_FILE].
+<see cref="FileAttribute.IdFile"/>.
 </para>
 <para>
 This call does no blocking I/O.
@@ -1186,7 +1186,7 @@ This function will fail if the parent directory does not exist, setting
 <see cref="GISharp.Lib.GLib.Error.Exception"/> to <see cref="IOErrorEnum.NotFound"/>. If the file system doesn't support
 creating directories, this function will fail, setting <see cref="GISharp.Lib.GLib.Error.Exception"/> to
 <see cref="IOErrorEnum.NotSupported"/>. If the directory already exists,
-[error<c>gio</c>.IOErrorEnum.EXISTS] will be returned.
+<see cref="IOErrorEnum.Exists"/> will be returned.
 </para>
 <para>
 For a local <see cref="IFile"/> the newly created directory will have the default
@@ -1509,7 +1509,7 @@ run in.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called. You can then call
-<see cref="File.MoveFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the operation.
+g_file_move_finish() to get the result of the operation.
 </para>
 </remarks>
 <param name="destination">
@@ -1597,7 +1597,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.OpenReadwriteFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get
+You can then call g_file_open_readwrite_finish() to get
 the result of the operation.
 </para>
 </remarks>
@@ -1715,9 +1715,9 @@ Utility function to check if a particular file exists.
 </summary>
 <remarks>
 <para>
-The fallback implementation of this API is using [method<c>gio</c>.File.query_info]
+The fallback implementation of this API is using <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>
 and therefore may do blocking I/O. To asynchronously query the existence
-of a file, use [method<c>gio</c>.File.query_info_async].
+of a file, use <see cref="File.QueryInfoAsync(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 <para>
 Note that in many cases it is [racy to first check for file existence](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use)
@@ -1816,7 +1816,7 @@ synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called. You can
-then call <see cref="File.QueryInfoFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the
+then call g_file_query_info_finish() to get the result of the
 operation.
 </para>
 </remarks>
@@ -1860,7 +1860,7 @@ Gets the requested information about specified this instance.
 </summary>
 <remarks>
 <para>
-The result is a [class<c>gio</c>.FileInfo] object that contains key-value
+The result is a <see cref="FileInfo"/> object that contains key-value
 attributes (such as the type or size of the file).
 </para>
 <para>
@@ -1869,18 +1869,18 @@ attributes that should be gathered. It is not an error if
 it’s not possible to read a particular requested attribute
 from a file — it just won't be set. In particular this means that if a file
 is inaccessible (due to being in a folder with restrictive permissions), for
-example, you can expect the returned [class<c>gio</c>.FileInfo] to have very few
+example, you can expect the returned <see cref="FileInfo"/> to have very few
 attributes set. You should check whether an attribute is set using
-[method<c>gio</c>.FileInfo.has_attribute] before trying to retrieve its value.
+<see cref="FileInfo.HasAttribute(string)"/> before trying to retrieve its value.
 </para>
 <para>
 It is guaranteed that if any of the following attributes are listed in
-<paramref name="attributes"/>, they will always be set in the returned [class<c>gio</c>.FileInfo],
+<paramref name="attributes"/>, they will always be set in the returned <see cref="FileInfo"/>,
 even if the user doesn’t have permissions to access the file:
 </para>
 <para>
- - [const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_NAME]
- - [const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME]
+ - <see cref="FileAttribute.StandardName"/>
+ - <see cref="FileAttribute.StandardDisplayName"/>
 </para>
 <para>
 <paramref name="attributes"/> should be a comma-separated list of attributes or attribute
@@ -1888,24 +1888,24 @@ wildcards. The wildcard `"\*"` means all attributes, and a wildcard like
 `"standard::*"` means all attributes in the standard namespace.
 An example attribute query might be `"standard::*,owner::user"`.
 The standard attributes are available as defines, like
-[const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_NAME].
+<see cref="FileAttribute.StandardName"/>.
 </para>
 <para>
 If <paramref name="cancellable"/> is not `NULL`, then the operation can be cancelled
 by triggering the cancellable object from another thread. If the
-operation was cancelled, the error [error<c>gio</c>.IOErrorEnum.CANCELLED] will be
+operation was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be
 returned.
 </para>
 <para>
 For symlinks, normally the information about the target of the
 symlink is returned, rather than information about the symlink
-itself. However if you pass [flags<c>gio</c>.FileQueryInfoFlags.NOFOLLOW_SYMLINKS]
+itself. However if you pass <see cref="FileQueryInfoFlags.NoFollowSymlinks"/>
 in <paramref name="flags"/> the information about the symlink itself will be returned.
 Also, for symlinks that point to non-existing files the information
 about the symlink itself will be returned.
 </para>
 <para>
-If the file does not exist, the [error<c>gio</c>.IOErrorEnum.NOT_FOUND] error will be
+If the file does not exist, the <see cref="IOErrorEnum.NotFound"/> error will be
 returned. Other errors are possible too, and depend on what kind of
 file system the file is on.
 </para>
@@ -1920,7 +1920,7 @@ flags to affect the query operation
 optional cancellable object
 </param>
 <returns>
-a [class<c>gio</c>.FileInfo] for the given this instance
+a <see cref="FileInfo"/> for the given this instance
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -1940,7 +1940,7 @@ version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called. You can
-then call <see cref="File.QueryInfoFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the operation.
+then call g_file_query_info_finish() to get the result of the operation.
 </para>
 </remarks>
 <param name="attributes">
@@ -2004,7 +2004,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 a <see cref="FileAttributeInfoList"/> describing the settable attributes.
   When you are done with it, release it with
-  <see cref="FileAttributeInfoList.Unref()"/>
+  g_file_attribute_info_list_unref()
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -2031,7 +2031,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 a <see cref="FileAttributeInfoList"/> describing the writable namespaces.
   When you are done with it, release it with
-  <see cref="FileAttributeInfoList.Unref()"/>
+  g_file_attribute_info_list_unref()
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -2049,7 +2049,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.ReadFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result
+You can then call g_file_read_finish() to get the result
 of the operation.
 </para>
 </remarks>
@@ -2200,7 +2200,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.ReplaceFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result
+You can then call g_file_replace_finish() to get the result
 of the operation.
 </para>
 </remarks>
@@ -2297,7 +2297,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.ReplaceReadwriteFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get
+You can then call g_file_replace_readwrite_finish() to get
 the result of the operation.
 </para>
 </remarks>
@@ -2413,7 +2413,7 @@ which is the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.SetAttributesFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult,out GISharp.Lib.Gio.FileInfo)"/> to get
+You can then call g_file_set_attributes_finish() to get
 the result of the operation.
 </para>
 </remarks>
@@ -2543,7 +2543,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.SetDisplayNameFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get
+You can then call g_file_set_display_name_finish() to get
 the result of the operation.
 </para>
 </remarks>
@@ -2875,7 +2875,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.AppendToFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result
+You can then call g_file_append_to_finish() to get the result
 of the operation.
 </para>
 </remarks>
@@ -3019,7 +3019,7 @@ run in.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called. You can then call
-<see cref="File.CopyFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the operation.
+g_file_copy_finish() to get the result of the operation.
 </para>
 </remarks>
 <param name="source">
@@ -3136,7 +3136,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.CreateFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result
+You can then call g_file_create_finish() to get the result
 of the operation.
 </para>
 </remarks>
@@ -3219,7 +3219,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.CreateReadwriteFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get
+You can then call g_file_create_readwrite_finish() to get
 the result of the operation.
 </para>
 </remarks>
@@ -3360,19 +3360,19 @@ Checks if the two given #GFiles refer to the same file.
 </summary>
 <remarks>
 <para>
-This function can be used with [method<c>gio</c>.File.hash] to insert
-[iface<c>gio</c>.File]s efficiently in a hash table.
+This function can be used with <see cref="File.GetHashCode(GISharp.Lib.Gio.IFile)"/> to insert
+<see cref="IFile"/>s efficiently in a hash table.
 </para>
 <para>
 Note that two #GFiles that differ can still refer to the same
 file on the filesystem due to various forms of filename
 aliasing. For local files, this function essentially compares the file paths,
-so two [iface<c>gio</c>.File]s which point to different hard or soft links will not
+so two <see cref="IFile"/>s which point to different hard or soft links will not
 be considered equal, despite pointing to the same content.
 </para>
 <para>
 For determining whether two files are hardlinked, see
-[const<c>gio</c>.FILE_ATTRIBUTE_ID_FILE].
+<see cref="FileAttribute.IdFile"/>.
 </para>
 <para>
 This call does no blocking I/O.
@@ -3668,7 +3668,7 @@ embedded resource instead of a copy. Otherwise, this is equivalent to calling
 <see cref="File.LoadContentsAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/> and g_bytes_new_take().
 </para>
 <para>
-<paramref name="callback"/> should call <see cref="File.LoadBytesFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult,out string)"/> to get the result of this
+<paramref name="callback"/> should call g_file_load_bytes_finish() to get the result of this
 asynchronous operation.
 </para>
 <para>
@@ -3727,7 +3727,7 @@ the synchronous version of this call.
 <para>
 When the load operation has completed, <paramref name="callback"/> will be called
 with <c>user</c> data. To finish the operation, call
-<see cref="File.LoadContentsFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult,out GISharp.Runtime.CArray{byte},out string)"/> with the <see cref="IAsyncResult"/> returned by
+g_file_load_contents_finish() with the <see cref="IAsyncResult"/> returned by
 the <paramref name="callback"/>.
 </para>
 <para>
@@ -3785,7 +3785,7 @@ This function will fail if the parent directory does not exist, setting
 <see cref="GISharp.Lib.GLib.Error.Exception"/> to <see cref="IOErrorEnum.NotFound"/>. If the file system doesn't support
 creating directories, this function will fail, setting <see cref="GISharp.Lib.GLib.Error.Exception"/> to
 <see cref="IOErrorEnum.NotSupported"/>. If the directory already exists,
-[error<c>gio</c>.IOErrorEnum.EXISTS] will be returned.
+<see cref="IOErrorEnum.Exists"/> will be returned.
 </para>
 <para>
 For a local <see cref="IFile"/> the newly created directory will have the default
@@ -4105,7 +4105,7 @@ run in.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called. You can then call
-<see cref="File.MoveFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the operation.
+g_file_move_finish() to get the result of the operation.
 </para>
 </remarks>
 <param name="source">
@@ -4179,7 +4179,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.OpenReadwriteFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get
+You can then call g_file_open_readwrite_finish() to get
 the result of the operation.
 </para>
 </remarks>
@@ -4247,9 +4247,9 @@ Utility function to check if a particular file exists.
 </summary>
 <remarks>
 <para>
-The fallback implementation of this API is using [method<c>gio</c>.File.query_info]
+The fallback implementation of this API is using <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>
 and therefore may do blocking I/O. To asynchronously query the existence
-of a file, use [method<c>gio</c>.File.query_info_async].
+of a file, use <see cref="File.QueryInfoAsync(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 <para>
 Note that in many cases it is [racy to first check for file existence](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use)
@@ -4381,7 +4381,7 @@ synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called. You can
-then call <see cref="File.QueryInfoFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the
+then call g_file_query_info_finish() to get the result of the
 operation.
 </para>
 </remarks>
@@ -4406,7 +4406,7 @@ Gets the requested information about specified <paramref name="file"/>.
 </summary>
 <remarks>
 <para>
-The result is a [class<c>gio</c>.FileInfo] object that contains key-value
+The result is a <see cref="FileInfo"/> object that contains key-value
 attributes (such as the type or size of the file).
 </para>
 <para>
@@ -4415,18 +4415,18 @@ attributes that should be gathered. It is not an error if
 it’s not possible to read a particular requested attribute
 from a file — it just won't be set. In particular this means that if a file
 is inaccessible (due to being in a folder with restrictive permissions), for
-example, you can expect the returned [class<c>gio</c>.FileInfo] to have very few
+example, you can expect the returned <see cref="FileInfo"/> to have very few
 attributes set. You should check whether an attribute is set using
-[method<c>gio</c>.FileInfo.has_attribute] before trying to retrieve its value.
+<see cref="FileInfo.HasAttribute(string)"/> before trying to retrieve its value.
 </para>
 <para>
 It is guaranteed that if any of the following attributes are listed in
-<paramref name="attributes"/>, they will always be set in the returned [class<c>gio</c>.FileInfo],
+<paramref name="attributes"/>, they will always be set in the returned <see cref="FileInfo"/>,
 even if the user doesn’t have permissions to access the file:
 </para>
 <para>
- - [const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_NAME]
- - [const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME]
+ - <see cref="FileAttribute.StandardName"/>
+ - <see cref="FileAttribute.StandardDisplayName"/>
 </para>
 <para>
 <paramref name="attributes"/> should be a comma-separated list of attributes or attribute
@@ -4434,24 +4434,24 @@ wildcards. The wildcard `"\*"` means all attributes, and a wildcard like
 `"standard::*"` means all attributes in the standard namespace.
 An example attribute query might be `"standard::*,owner::user"`.
 The standard attributes are available as defines, like
-[const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_NAME].
+<see cref="FileAttribute.StandardName"/>.
 </para>
 <para>
 If <paramref name="cancellable"/> is not `NULL`, then the operation can be cancelled
 by triggering the cancellable object from another thread. If the
-operation was cancelled, the error [error<c>gio</c>.IOErrorEnum.CANCELLED] will be
+operation was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be
 returned.
 </para>
 <para>
 For symlinks, normally the information about the target of the
 symlink is returned, rather than information about the symlink
-itself. However if you pass [flags<c>gio</c>.FileQueryInfoFlags.NOFOLLOW_SYMLINKS]
+itself. However if you pass <see cref="FileQueryInfoFlags.NoFollowSymlinks"/>
 in <paramref name="flags"/> the information about the symlink itself will be returned.
 Also, for symlinks that point to non-existing files the information
 about the symlink itself will be returned.
 </para>
 <para>
-If the file does not exist, the [error<c>gio</c>.IOErrorEnum.NOT_FOUND] error will be
+If the file does not exist, the <see cref="IOErrorEnum.NotFound"/> error will be
 returned. Other errors are possible too, and depend on what kind of
 file system the file is on.
 </para>
@@ -4469,7 +4469,7 @@ flags to affect the query operation
 optional cancellable object
 </param>
 <returns>
-a [class<c>gio</c>.FileInfo] for the given <paramref name="file"/>
+a <see cref="FileInfo"/> for the given <paramref name="file"/>
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -4489,7 +4489,7 @@ version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called. You can
-then call <see cref="File.QueryInfoFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the operation.
+then call g_file_query_info_finish() to get the result of the operation.
 </para>
 </remarks>
 <param name="file">
@@ -4537,7 +4537,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 a <see cref="FileAttributeInfoList"/> describing the settable attributes.
   When you are done with it, release it with
-  <see cref="FileAttributeInfoList.Unref()"/>
+  g_file_attribute_info_list_unref()
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -4567,7 +4567,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 a <see cref="FileAttributeInfoList"/> describing the writable namespaces.
   When you are done with it, release it with
-  <see cref="FileAttributeInfoList.Unref()"/>
+  g_file_attribute_info_list_unref()
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -4618,7 +4618,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.ReadFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result
+You can then call g_file_read_finish() to get the result
 of the operation.
 </para>
 </remarks>
@@ -4724,7 +4724,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.ReplaceFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result
+You can then call g_file_replace_finish() to get the result
 of the operation.
 </para>
 </remarks>
@@ -4814,7 +4814,7 @@ current entity tag.
 <para>
 When this operation has completed, <paramref name="callback"/> will be called with
 <c>userUser</c> data, and the operation can be finalized with
-<see cref="File.ReplaceContentsFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult,out string)"/>.
+g_file_replace_contents_finish().
 </para>
 <para>
 If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled by
@@ -4863,7 +4863,7 @@ content without waiting for the callback.
 <para>
 When this operation has completed, <paramref name="callback"/> will be called with
 <c>userUser</c> data, and the operation can be finalized with
-<see cref="File.ReplaceContentsFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult,out string)"/>.
+g_file_replace_contents_finish().
 </para>
 </remarks>
 <param name="file">
@@ -4942,7 +4942,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.ReplaceReadwriteFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get
+You can then call g_file_replace_readwrite_finish() to get
 the result of the operation.
 </para>
 </remarks>
@@ -5242,7 +5242,7 @@ which is the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.SetAttributesFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult,out GISharp.Lib.Gio.FileInfo)"/> to get
+You can then call g_file_set_attributes_finish() to get
 the result of the operation.
 </para>
 </remarks>
@@ -5356,7 +5356,7 @@ the synchronous version of this call.
 </para>
 <para>
 When the operation is finished, <paramref name="callback"/> will be called.
-You can then call <see cref="File.SetDisplayNameFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get
+You can then call g_file_set_display_name_finish() to get
 the result of the operation.
 </para>
 </remarks>
@@ -5420,7 +5420,7 @@ On error
 <member name='File.SupportsThreadContexts(GISharp.Lib.Gio.IFile)'>
 <summary>
 Checks if <paramref name="file"/> supports thread-default main contexts
-(see [method<c>gLib</c>.MainContext.push_thread_default])
+(see <see cref="GLib.MainContext.PushThreadDefault()"/>)
 If this returns <c>false</c>, you cannot perform asynchronous operations on
 <paramref name="file"/> in a thread that has a thread-default context.
 </summary>

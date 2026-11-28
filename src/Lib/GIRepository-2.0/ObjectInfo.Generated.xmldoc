@@ -137,7 +137,7 @@ name of method to obtain
 </param>
 <returns>
 the <see cref="FunctionInfo"/>. Free the struct by calling
-<see cref="BaseInfo.Unref()"/> when done.
+g_base_info_unref() when done.
 </returns>
 </member>
 
@@ -161,7 +161,7 @@ The implementor of the interface
 </param>
 <returns>
 the <see cref="FunctionInfo"/>. Free the struct by calling
-<see cref="BaseInfo.Unref()"/> when done.
+g_base_info_unref() when done.
 </returns>
 </member>
 
@@ -192,7 +192,7 @@ The name of a virtual function to find.
 </param>
 <returns>
 the <see cref="VFuncInfo"/>, or <c>null</c>. Free it with
-<see cref="BaseInfo.Unref()"/> when done.
+g_base_info_unref() when done.
 </returns>
 </member>
 
@@ -219,7 +219,7 @@ The implementor of the interface
 </param>
 <returns>
 the <see cref="VFuncInfo"/>. Free the struct by calling
-<see cref="BaseInfo.Unref()"/> when done.
+g_base_info_unref() when done.
 </returns>
 </member>
 

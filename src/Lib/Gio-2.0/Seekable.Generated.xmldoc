@@ -3,7 +3,7 @@
 <member name='ISeekable'>
 <summary>
 `GSeekable` is implemented by streams (implementations of
-[class<c>gio</c>.InputStream] or [class<c>gio</c>.OutputStream]) that support seeking.
+<see cref="InputStream"/> or <see cref="OutputStream"/>) that support seeking.
 </summary>
 <remarks>
 <para>

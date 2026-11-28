@@ -115,7 +115,7 @@ Defines an element's row index or position
 <member name='AccessibleRelation.RowIndexText'>
 <summary>
 Defines a human readable text
-   alternative of [enum<c>gtk</c>.AccessibleRelation.ROW_INDEX]. Value type: string
+   alternative of <see cref="AccessibleRelation.RowIndex"/>. Value type: string
 </summary>
 </member>
 
@@ -209,7 +209,7 @@ This relation is managed by GTK and should not be set from application code.
 
 <member name='AccessibleRelation'>
 <summary>
-The possible accessible relations of a [iface<c>accessible</c>].
+The possible accessible relations of a <c>Accessible</c>.
 </summary>
 <remarks>
 <para>

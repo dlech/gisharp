@@ -6,9 +6,9 @@
 </summary>
 <remarks>
 <para>
-The `GActionMap` interface is implemented by [iface<c>gio</c>.ActionGroup]
+The `GActionMap` interface is implemented by <see cref="IActionGroup"/>
 implementations that operate by containing a number of named
-[iface<c>gio</c>.Action] instances, such as [class<c>gio</c>.SimpleActionGroup].
+<see cref="IAction"/> instances, such as <c>Gio.SimpleActionGroup</c>.
 </para>
 <para>
 One useful application of this interface is to map the
@@ -34,7 +34,7 @@ The action map takes its own reference on <paramref name="action"/>.
 </para>
 </remarks>
 <param name="action">
-a [iface<c>gio</c>.Action]
+a <see cref="IAction"/>
 </param>
 </member>
 
@@ -51,7 +51,7 @@ If no such action exists, returns `NULL`.
 the name of an action
 </param>
 <returns>
-a [iface<c>gio</c>.Action]
+a <see cref="IAction"/>
 </returns>
 </member>
 
@@ -86,7 +86,7 @@ The action map takes its own reference on <paramref name="action"/>.
 an action map
 </param>
 <param name="action">
-a [iface<c>gio</c>.Action]
+a <see cref="IAction"/>
 </param>
 </member>
 
@@ -106,7 +106,7 @@ an action map
 the name of an action
 </param>
 <returns>
-a [iface<c>gio</c>.Action]
+a <see cref="IAction"/>
 </returns>
 </member>
 

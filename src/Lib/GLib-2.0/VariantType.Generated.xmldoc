@@ -30,7 +30,7 @@ the key.
 `NULL` is returned in case of this instance being `G_VARIANT_TYPE_UNIT`.
 </para>
 <para>
-This call, together with [method<c>gLib</c>.VariantType.next] provides an iterator
+This call, together with <see cref="VariantType.Next()"/> provides an iterator
 interface over tuple and dictionary entry types.
 </para>
 </remarks>
@@ -98,8 +98,8 @@ A type is definite if its type string does not contain any indefinite
 type characters (`*`, `?`, or `r`).
 </para>
 <para>
-A [type<c>gLib</c>.Variant] instance may not have an indefinite type, so calling
-this function on the result of [method<c>gLib</c>.Variant.get_type] will always
+A <see cref="Variant"/> instance may not have an indefinite type, so calling
+this function on the result of <see cref="Variant.Type"/> will always
 result in true being returned.  Calling this function on an
 indefinite type like `G_VARIANT_TYPE_ARRAY`, however, will result in
 `FALSE` being returned.
@@ -170,7 +170,7 @@ Determines the key type of a dictionary entry type.
 <para>
 This function may only be used with a dictionary entry type.  Other
 than the additional restriction, this call is equivalent to
-[method<c>gLib</c>.VariantType.first].
+<see cref="VariantType.First"/>.
 </para>
 </remarks>
 </member>
@@ -206,16 +206,16 @@ This function may only be used with a dictionary entry type.
 
 <member name='VariantType.VariantType(string)'>
 <summary>
-Creates a new [type<c>gLib</c>.VariantType] corresponding to the type string given
+Creates a new <see cref="VariantType"/> corresponding to the type string given
 by <paramref name="typeString"/>.
 </summary>
 <remarks>
 <para>
-It is appropriate to call [method<c>gLib</c>.VariantType.free] on the return value.
+It is appropriate to call <c>GLib.VariantType.free</c> on the return value.
 </para>
 <para>
 It is a programmer error to call this function with an invalid type
-string.  Use [func<c>gLib</c>.VariantType.string_is_valid] if you are unsure.
+string.  Use <see cref="VariantType.StringIsValid(string)"/> if you are unsure.
 </para>
 </remarks>
 <param name="typeString">
@@ -230,7 +230,7 @@ type <c>type</c>.
 </summary>
 <remarks>
 <para>
-It is appropriate to call [method<c>gLib</c>.VariantType.first] on the return value.
+It is appropriate to call <see cref="VariantType.First"/> on the return value.
 </para>
 </remarks>
 <param name="element">
@@ -249,7 +249,7 @@ of type <paramref name="key"/> and a value of type <paramref name="value"/>.
 </summary>
 <remarks>
 <para>
-It is appropriate to call [method<c>gLib</c>.VariantType.free] on the return value.
+It is appropriate to call <c>GLib.VariantType.free</c> on the return value.
 </para>
 </remarks>
 <param name="key">
@@ -271,7 +271,7 @@ type <c>type</c> or `Nothing`.
 </summary>
 <remarks>
 <para>
-It is appropriate to call [method<c>gLib</c>.VariantType.free] on the return value.
+It is appropriate to call <c>GLib.VariantType.free</c> on the return value.
 </para>
 </remarks>
 <param name="element">
@@ -293,7 +293,7 @@ the length of <paramref name="items"/> is the number of items in <paramref name=
 <paramref name="items"/> is `NULL`-terminated.
 </para>
 <para>
-It is appropriate to call [method<c>gLib</c>.VariantType.free] on the return value.
+It is appropriate to call <c>GLib.VariantType.free</c> on the return value.
 </para>
 </remarks>
 <param name="items">
@@ -318,7 +318,7 @@ Checks if <paramref name="typeString"/> is a valid
 </summary>
 <remarks>
 <para>
-This call is equivalent to calling [func<c>gLib</c>.VariantType.string_scan] and
+This call is equivalent to calling <see cref="VariantType.TryStringScan(string,string,out string)"/> and
 confirming that the following character is a nul terminator.
 </para>
 </remarks>
@@ -351,7 +351,7 @@ string does not end before <paramref name="limit"/> then <c>false</c> is returne
 </para>
 <para>
 For the simple case of checking if a string is a valid type string,
-see [func<c>gLib</c>.VariantType.string_is_valid].
+see <see cref="VariantType.StringIsValid(string)"/>.
 </para>
 </remarks>
 <param name="string">
@@ -375,7 +375,7 @@ Returns a newly-allocated copy of the type string corresponding to this instance
 <remarks>
 <para>
 The returned string is nul-terminated.  It is appropriate to call
-[func<c>gLib</c>.free] on the return value.
+<c>GLib.free</c> on the return value.
 </para>
 </remarks>
 <returns>
@@ -393,12 +393,12 @@ Compares this instance and <paramref name="type2"/> for equality.
 Only returns true if the types are exactly equal.  Even if one type
 is an indefinite type and the other is a subtype of it, false will
 be returned if they are not exactly equal.  If you want to check for
-subtypes, use [method<c>gLib</c>.VariantType.is_subtype_of].
+subtypes, use <see cref="VariantType.IsSubtypeOf(GISharp.Lib.GLib.VariantType)"/>.
 </para>
 <para>
 The argument types of this instance and <paramref name="type2"/> are only `gconstpointer` to
-allow use with [type<c>gLib</c>.HashTable] without function pointer casting.  For
-both arguments, a valid [type<c>gLib</c>.VariantType] must be provided.
+allow use with <see cref="HashTable"/> without function pointer casting.  For
+both arguments, a valid <see cref="VariantType"/> must be provided.
 </para>
 </remarks>
 <param name="type2">
@@ -417,8 +417,8 @@ Hashes this instance.
 <remarks>
 <para>
 The argument type of this instance is only `gconstpointer` to allow use with
-[type<c>gLib</c>.HashTable] without function pointer casting.  A valid
-[type<c>gLib</c>.VariantType] must be provided.
+<see cref="HashTable"/> without function pointer casting.  A valid
+<see cref="VariantType"/> must be provided.
 </para>
 </remarks>
 <returns>
@@ -455,7 +455,7 @@ type.
 <remarks>
 <para>
 this instance must be the result of a previous call to
-[method<c>gLib</c>.VariantType.first] or [method<c>gLib</c>.VariantType.next].
+<see cref="VariantType.First"/> or <see cref="VariantType.Next()"/>.
 </para>
 <para>
 If called on the key type of a dictionary entry then this call
@@ -475,45 +475,45 @@ Since 2.24
 
 <member name='VariantType'>
 <summary>
-A type in the [type<c>gLib</c>.Variant] type system.
+A type in the <see cref="Variant"/> type system.
 </summary>
 <remarks>
 <para>
-[type<c>gLib</c>.Variant] types are represented as strings, but have a strict
-syntax described below. All [type<c>gLib</c>.VariantType]s passed to GLib must be
+<see cref="Variant"/> types are represented as strings, but have a strict
+syntax described below. All <see cref="VariantType"/>s passed to GLib must be
 valid, and they are typically expected to be static (i.e. not provided by
-user input) as they determine how binary [type<c>gLib</c>.Variant] data is
+user input) as they determine how binary <see cref="Variant"/> data is
 interpreted.
 </para>
 <para>
-To convert a static string to a [type<c>gLib</c>.VariantType] in C, use the
-[func<c>gLib</c>.VARIANT_TYPE] casting macro. When GLib is compiled with checks
+To convert a static string to a <see cref="VariantType"/> in C, use the
+<c>GLib.VARIANT_TYPE</c> casting macro. When GLib is compiled with checks
 enabled, it will validate the type. To check if an arbitrary string is a
-valid [type<c>gLib</c>.VariantType], use [func<c>gLib</c>.VariantType.string_is_valid].
+valid <see cref="VariantType"/>, use <see cref="VariantType.StringIsValid(string)"/>.
 </para>
 <para>
 ## GVariant Type System
 </para>
 <para>
-This section introduces the [type<c>gLib</c>.Variant] type system. It is based, in
+This section introduces the <see cref="Variant"/> type system. It is based, in
 large part, on the D-Bus type system, with two major changes and
 some minor lifting of restrictions. The
 [D-Bus specification](http://dbus.freedesktop.org/doc/dbus-specification.html),
 therefore, provides a significant amount of
-information that is useful when working with [type<c>gLib</c>.Variant].
+information that is useful when working with <see cref="Variant"/>.
 </para>
 <para>
 The first major change with respect to the D-Bus type system is the
-introduction of maybe (or ‘nullable’) types.  Any type in [type<c>gLib</c>.Variant]
+introduction of maybe (or ‘nullable’) types.  Any type in <see cref="Variant"/>
 can be converted to a maybe type, in which case, `nothing` (or `null`)
 becomes a valid value.  Maybe types have been added by introducing the
 character `m` to type strings.
 </para>
 <para>
-The second major change is that the [type<c>gLib</c>.Variant] type system supports
+The second major change is that the <see cref="Variant"/> type system supports
 the concept of ‘indefinite types’ — types that are less specific than
 the normal types found in D-Bus.  For example, it is possible to speak
-of ‘an array of any type’ in [type<c>gLib</c>.Variant], where the D-Bus type system
+of ‘an array of any type’ in <see cref="Variant"/>, where the D-Bus type system
 would require you to speak of ‘an array of integers’ or ‘an array of
 strings’.  Indefinite types have been added by introducing the
 characters `*`, `?` and `r` to type strings.
@@ -524,16 +524,16 @@ types are lifted along with the restriction that dictionary entries
 may only appear nested inside of arrays.
 </para>
 <para>
-Just as in D-Bus, [type<c>gLib</c>.Variant] types are described with strings (‘type
+Just as in D-Bus, <see cref="Variant"/> types are described with strings (‘type
 strings’).  Subject to the differences mentioned above, these strings
 are of the same form as those found in D-Bus.  Note, however: D-Bus
 always works in terms of messages and therefore individual type
 strings appear nowhere in its interface.  Instead, ‘signatures’
 are a concatenation of the strings of the type of each argument in a
-message.  [type<c>gLib</c>.Variant] deals with single values directly so
-[type<c>gLib</c>.Variant] type strings always describe the type of exactly one
+message.  <see cref="Variant"/> deals with single values directly so
+<see cref="Variant"/> type strings always describe the type of exactly one
 value.  This means that a D-Bus signature string is generally not a valid
-[type<c>gLib</c>.Variant] type string — except in the case that it is the signature
+<see cref="Variant"/> type string — except in the case that it is the signature
 of a message containing exactly one argument.
 </para>
 <para>
@@ -541,8 +541,8 @@ An indefinite type is similar in spirit to what may be called an
 abstract type in other type systems.  No value can exist that has an
 indefinite type as its type, but values can exist that have types
 that are subtypes of indefinite types.  That is to say,
-[method<c>gLib</c>.Variant.get_type] will never return an indefinite type, but
-calling [method<c>gLib</c>.Variant.is_of_type] with an indefinite type may return
+<see cref="Variant.Type"/> will never return an indefinite type, but
+calling <see cref="Variant.IsOfType(GISharp.Lib.GLib.VariantType)"/> with an indefinite type may return
 true.  For example, you cannot have a value that represents ‘an
 array of no particular type’, but you can have an ‘array of integers’
 which certainly matches the type of ‘an array of no particular type’,
@@ -559,15 +559,15 @@ can certainly be instantiated, and you would say that a `GtkWindow` is a
 `GtkWidget` (since `GtkWindow` is a subclass of `GtkWidget`).
 </para>
 <para>
-Two types may not be compared by value; use [method<c>gLib</c>.VariantType.equal]
-or [method<c>gLib</c>.VariantType.is_subtype_of]  May be copied using
-[method<c>gLib</c>.VariantType.copy] and freed using [method<c>gLib</c>.VariantType.free].
+Two types may not be compared by value; use <see cref="VariantType.Equals(GISharp.Lib.GLib.VariantType)"/>
+or <see cref="VariantType.IsSubtypeOf(GISharp.Lib.GLib.VariantType)"/>  May be copied using
+<c>GLib.VariantType.copy</c> and freed using <c>GLib.VariantType.free</c>.
 </para>
 <para>
 ## GVariant Type Strings
 </para>
 <para>
-A [type<c>gLib</c>.Variant] type string can be any of the following:
+A <see cref="Variant"/> type string can be any of the following:
 </para>
 <para>
 - any basic type string (listed below)
@@ -580,7 +580,7 @@ A [type<c>gLib</c>.Variant] type string can be any of the following:
 </para>
 <para>
 A basic type string describes a basic type (as per
-[method<c>gLib</c>.VariantType.is_basic]) and is always a single character in
+<see cref="VariantType.IsBasic"/>) and is always a single character in
 length. The valid basic type strings are `b`, `y`, `n`, `q`, `i`, `u`, `x`,
 `t`, `h`, `d`, `s`, `o`, `g` and `?`.
 </para>
@@ -588,7 +588,7 @@ length. The valid basic type strings are `b`, `y`, `n`, `q`, `i`, `u`, `x`,
 The above definition is recursive to arbitrary depth. `aaaaai` and
 `(ui(nq((y)))s)` are both valid type strings, as is
 `a(aa(ui)(qna{ya(yd)}))`. In order to not hit memory limits,
-[type<c>gLib</c>.Variant] imposes a limit on recursion depth of 65 nested
+<see cref="Variant"/> imposes a limit on recursion depth of 65 nested
 containers. This is the limit in the D-Bus specification (64) plus one to
 allow a [`GDBusMessage`](../gio/class.DBusMessage.html) to be nested in
 a top-level tuple.

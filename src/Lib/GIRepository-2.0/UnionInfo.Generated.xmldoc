@@ -62,7 +62,7 @@ Obtain the type information for method named <paramref name="name"/>.
 a method name
 </param>
 <returns>
-the <see cref="FunctionInfo"/>, free it with <see cref="BaseInfo.Unref()"/>
+the <see cref="FunctionInfo"/>, free it with g_base_info_unref()
 when done.
 </returns>
 </member>
@@ -77,7 +77,7 @@ constant.
 a union field index
 </param>
 <returns>
-the <see cref="ConstantInfo"/>, free it with <see cref="BaseInfo.Unref()"/>
+the <see cref="ConstantInfo"/>, free it with g_base_info_unref()
 when done.
 </returns>
 </member>

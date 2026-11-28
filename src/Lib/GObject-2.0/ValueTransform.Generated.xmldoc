@@ -3,7 +3,7 @@
 <member name='ValueTransform'>
 <summary>
 The type of value transformation functions which can be registered with
-[func<c>gObject</c>.Value.register_transform_func].
+<c>GObject.Value.register_transform_func</c>.
 </summary>
 <remarks>
 <para>

@@ -157,10 +157,10 @@ unable to find a common type:
 The format of the message may change in a future version.
 </para>
 <para>
-<paramref name="error"/> must have come from a failed attempt to <see cref="Variant.Parse(GISharp.Lib.GLib.VariantType,string,string,string)"/> and
+<paramref name="error"/> must have come from a failed attempt to g_variant_parse() and
 <paramref name="sourceStr"/> must be exactly the same string that caused the error.
 If <paramref name="sourceStr"/> was not nul-terminated when you passed it to
-<see cref="Variant.Parse(GISharp.Lib.GLib.VariantType,string,string,string)"/> then you must add nul termination before using this
+g_variant_parse() then you must add nul termination before using this
 function.
 </para>
 </remarks>

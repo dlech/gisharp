@@ -32,7 +32,7 @@ The result of a print operation.
 </summary>
 <remarks>
 <para>
-A value of this type is returned by [method<c>gtk</c>.PrintOperation.run].
+A value of this type is returned by <c>Gtk.PrintOperation.run</c>.
 </para>
 </remarks>
 </member>

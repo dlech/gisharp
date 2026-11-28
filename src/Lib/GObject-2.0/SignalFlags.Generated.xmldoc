@@ -75,8 +75,8 @@ The signal accumulator was invoked for the first time.
 </summary>
 <remarks>
 <para>
-This flag is only used in [callback<c>gObject</c>.SignalAccumulator][accumulator functions]
-for the `run_type` field of the [struct<c>gObject</c>.SignalInvocationHint], to
+This flag is only used in <see cref="SignalAccumulator"/>[accumulator functions]
+for the `run_type` field of the <see cref="SignalInvocationHint"/>, to
 mark the first call to the accumulator function for a signal emission.
 </para>
 </remarks>

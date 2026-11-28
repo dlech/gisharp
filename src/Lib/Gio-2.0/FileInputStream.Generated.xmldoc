@@ -32,7 +32,7 @@ On error
 <summary>
 Queries the stream information asynchronously.
 When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="FileInputStream.QueryInfoFinish(GISharp.Lib.Gio.IAsyncResult)"/>
+You can then call g_file_input_stream_query_info_finish()
 to get the result of the operation.
 </summary>
 <remarks>
@@ -86,7 +86,7 @@ On error
 <summary>
 Queries the stream information asynchronously.
 When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="FileInputStream.QueryInfoFinish(GISharp.Lib.Gio.IAsyncResult)"/>
+You can then call g_file_input_stream_query_info_finish()
 to get the result of the operation.
 </summary>
 <remarks>
@@ -146,12 +146,12 @@ content from a file.
 </summary>
 <remarks>
 <para>
-`GFileInputStream` implements [iface<c>gio</c>.Seekable], which allows the input
+`GFileInputStream` implements <see cref="ISeekable"/>, which allows the input
 stream to jump to arbitrary positions in the file, provided the
 filesystem of the file allows it. To find the position of a file
-input stream, use [method<c>gio</c>.Seekable.tell]. To find out if a file input
-stream supports seeking, use [vfunc<c>gio</c>.Seekable.can_seek].
-To position a file input stream, use [vfunc<c>gio</c>.Seekable.seek].
+input stream, use <see cref="Seekable.Tell(GISharp.Lib.Gio.ISeekable)"/>. To find out if a file input
+stream supports seeking, use <c>Gio.Seekable.can_seek</c>.
+To position a file input stream, use <c>Gio.Seekable.seek</c>.
 </para>
 </remarks>
 </member>

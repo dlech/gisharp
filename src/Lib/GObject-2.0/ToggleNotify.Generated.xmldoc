@@ -7,7 +7,7 @@ of a toggle reference changes.
 </summary>
 <remarks>
 <para>
-See also: <see cref="Object.AddToggleRef(GISharp.Lib.GObject.ToggleNotify)"/>
+See also: g_object_add_toggle_ref()
 </para>
 </remarks>
 </member>

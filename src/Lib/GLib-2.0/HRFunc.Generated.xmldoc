@@ -3,8 +3,8 @@
 <member name='HRFunc'>
 <summary>
 Specifies the type of the function passed to
-[func<c>gLib</c>.HashTable.find], [func<c>gLib</c>.HashTable.foreach_remove], and
-[func<c>gLib</c>.HashTable.foreach_steal].
+<c>GLib.HashTable.find</c>, <c>GLib.HashTable.foreach_remove</c>, and
+<c>GLib.HashTable.foreach_steal</c>.
 </summary>
 <remarks>
 <para>
@@ -14,7 +14,7 @@ the <paramref name="userData"/> parameter passed to the calling function.
 <para>
 The function should return true if the key/value pair should be
 selected, meaning it has been found or it should be removed from the
-[struct<c>gLib</c>.HashTable], depending on the calling function.
+<see cref="HashTable"/>, depending on the calling function.
 </para>
 </remarks>
 </member>

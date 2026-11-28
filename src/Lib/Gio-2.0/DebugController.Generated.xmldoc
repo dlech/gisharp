@@ -14,15 +14,15 @@ debug output.
 </summary>
 <remarks>
 <para>
-It is implemented on Linux using [class<c>gio</c>.DebugControllerDBus], which
+It is implemented on Linux using <c>Gio.DebugControllerDBus</c>, which
 exposes a D-Bus interface to allow authenticated peers to control debug
 features in this process.
 </para>
 <para>
 Whether debug output is enabled is exposed as
-[property<c>gio</c>.DebugController:debug-enabled]. This controls
-[func<c>gLib</c>.log_set_debug_enabled] by default. Application code may
-connect to the [signal<c>gObject</c>.Object::notify] signal for it
+<see cref="IDebugController.DebugEnabled"/>. This controls
+<see cref="GLib.Log.DebugEnabled"/> by default. Application code may
+connect to the <see cref="GObject.Object.NotifySignal"/> signal for it
 to control other parts of its debug infrastructure as necessary.
 </para>
 <para>

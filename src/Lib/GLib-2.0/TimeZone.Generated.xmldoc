@@ -12,7 +12,7 @@ This is equivalent to calling <see cref="TimeZone.TimeZone(string)"/> with the v
 the `TZ` environment variable (including the possibility of <c>null</c>).
 </para>
 <para>
-You should release the return value by calling <see cref="TimeZone.Unref()"/>
+You should release the return value by calling g_time_zone_unref()
 when you are done with it.
 </para>
 </remarks>
@@ -28,7 +28,7 @@ This is equivalent to calling <see cref="TimeZone.TimeZone(string)"/> with a val
 "Z", "UTC", "+00", etc.
 </para>
 <para>
-You should release the return value by calling <see cref="TimeZone.Unref()"/>
+You should release the return value by calling g_time_zone_unref()
 when you are done with it.
 </para>
 </remarks>
@@ -163,7 +163,7 @@ values of the `TZ` environment variable. See
 for the list of time zones on Windows.
 </para>
 <para>
-You should release the return value by calling <see cref="TimeZone.Unref()"/>
+You should release the return value by calling g_time_zone_unref()
 when you are done with it.
 </para>
 </remarks>
@@ -312,9 +312,9 @@ The `GTimeZone` struct is refcounted and immutable.
 </para>
 <para>
 Each time zone has an identifier (for example, ‘Europe/London’) which is
-platform dependent. See [ctor<c>gLib</c>.TimeZone.new] for information on the
+platform dependent. See <see cref="TimeZone.TimeZone(string)"/> for information on the
 identifier formats. The identifier of a time zone can be retrieved using
-[method<c>gLib</c>.TimeZone.get_identifier].
+<see cref="TimeZone.Identifier"/>.
 </para>
 <para>
 A time zone contains a number of intervals. Each interval has an abbreviation
@@ -322,7 +322,7 @@ to describe it (for example, ‘PDT’), an offset to UTC and a flag indicating
 if the daylight savings time is in effect during that interval. A time zone
 always has at least one interval — interval 0. Note that interval abbreviations
 are not the same as time zone identifiers (apart from ‘UTC’), and cannot be
-passed to [ctor<c>gLib</c>.TimeZone.new].
+passed to <see cref="TimeZone.TimeZone(string)"/>.
 </para>
 <para>
 Every UTC time is contained within exactly one interval, but a given

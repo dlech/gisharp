@@ -89,7 +89,7 @@ On error
 <summary>
 Requests an asynchronous close of the stream, releasing resources
 related to it. When the operation is finished <paramref name="callback"/> will be
-called. You can then call <see cref="IOStream.CloseFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get
+called. You can then call g_io_stream_close_finish() to get
 the result of the operation.
 </summary>
 <remarks>
@@ -139,7 +139,7 @@ this instance.
 <remarks>
 <para>
 When the operation is finished <paramref name="callback"/> will be called.
-You can then call <see cref="IOStream.SpliceFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the
+You can then call g_io_stream_splice_finish() to get the
 result of the operation.
 </para>
 </remarks>
@@ -161,7 +161,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 <summary>
 Requests an asynchronous close of the stream, releasing resources
 related to it. When the operation is finished <paramref name="callback"/> will be
-called. You can then call <see cref="IOStream.CloseFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get
+called. You can then call g_io_stream_close_finish() to get
 the result of the operation.
 </summary>
 <remarks>
@@ -238,14 +238,14 @@ seekable streams, both streams may use the same position.
 </summary>
 <remarks>
 <para>
-Examples of `GIOStream` objects are [class<c>gio</c>.SocketConnection], which represents
-a two-way network connection; and [class<c>gio</c>.FileIOStream], which represents a
+Examples of `GIOStream` objects are <c>Gio.SocketConnection</c>, which represents
+a two-way network connection; and <see cref="FileIOStream"/>, which represents a
 file handle opened in read-write mode.
 </para>
 <para>
 To do the actual reading and writing you need to get the substreams
-with [method<c>gio</c>.IOStream.get_input_stream] and
-[method<c>gio</c>.IOStream.get_output_stream].
+with <see cref="IOStream.InputStream"/> and
+<see cref="IOStream.OutputStream"/>.
 </para>
 <para>
 The `GIOStream` object owns the input and the output streams, not the other
@@ -255,7 +255,7 @@ closing the substreams, so even if the substreams stay alive they will
 always return `G_IO_ERROR_CLOSED` for all operations.
 </para>
 <para>
-To close a stream use [method<c>gio</c>.IOStream.close] which will close the common
+To close a stream use <see cref="IOStream.Close(GISharp.Lib.Gio.Cancellable)"/> which will close the common
 stream object and also the individual substreams. You can also close
 the substreams themselves. In most cases this only marks the
 substream as closed, so further I/O on it fails but common state in the
@@ -265,8 +265,8 @@ substream as closed, so further I/O on it fails but common state in the
 <para>
 Operations on `GIOStream`s cannot be started while another operation on the
 `GIOStream` or its substreams is in progress. Specifically, an application can
-read from the [class<c>gio</c>.InputStream] and write to the
-[class<c>gio</c>.OutputStream] simultaneously (either in separate threads, or as
+read from the <see cref="InputStream"/> and write to the
+<see cref="OutputStream"/> simultaneously (either in separate threads, or as
 asynchronous operations in the same thread), but an application cannot start
 any `GIOStream` operation while there is a `GIOStream`, `GInputStream` or
 `GOutputStream` operation in progress, and an application can’t start any
@@ -275,14 +275,14 @@ operation in progress.
 </para>
 <para>
 This is a product of individual stream operations being associated with a
-given [type<c>gLib</c>.MainContext] (the thread-default context at the time the
+given <see cref="GLib.MainContext"/> (the thread-default context at the time the
 operation was started), rather than entire streams being associated with a
 single `GMainContext`.
 </para>
 <para>
 GIO may run operations on `GIOStream`s from other (worker) threads, and this
 may be exposed to application code in the behaviour of wrapper streams, such
-as [class<c>gio</c>.BufferedInputStream] or [class<c>gio</c>.TlsConnection]. With such
+as <c>Gio.BufferedInputStream</c> or <c>Gio.TlsConnection</c>. With such
 wrapper APIs, application code may only run operations on the base (wrapped)
 stream when the wrapper stream is idle. Note that the semantics of such
 operations may not be well-defined due to the state the wrapper stream leaves

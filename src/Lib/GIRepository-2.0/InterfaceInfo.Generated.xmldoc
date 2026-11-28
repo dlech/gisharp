@@ -54,7 +54,7 @@ name of method to obtain
 </param>
 <returns>
 the <see cref="FunctionInfo"/> or <c>null</c> if none found.
-Free the struct by calling <see cref="BaseInfo.Unref()"/> when done.
+Free the struct by calling g_base_info_unref() when done.
 </returns>
 </member>
 
@@ -81,7 +81,7 @@ The name of a virtual function to find.
 </param>
 <returns>
 the <see cref="VFuncInfo"/>, or <c>null</c>. Free it with
-<see cref="BaseInfo.Unref()"/> when done.
+g_base_info_unref() when done.
 </returns>
 </member>
 

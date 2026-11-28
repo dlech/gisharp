@@ -74,10 +74,10 @@ The placeholder to use for the extra argument parsed
     the location will contain a newly allocated string if the option
     was given. That string needs to be freed by the callee using g_free().
     Likewise if <see cref="Arg"/> type is <see cref="OptionArg.StringArray"/> or
-    <see cref="OptionArg.FilenameArray"/>, the data should be freed using <see cref="Strv.Free()"/>.
+    <see cref="OptionArg.FilenameArray"/>, the data should be freed using g_strfreev().
 A GOptionEntry struct defines a single option. To have an effect, they
 must be added to a <see cref="OptionGroup"/> with g_option_context_add_main_entries()
-or <see cref="OptionGroup.AddEntries(GISharp.Runtime.UnownedZeroTerminatedCArray{GISharp.Lib.GLib.OptionEntry})"/>.
+or g_option_group_add_entries().
 </para>
 </remarks>
 </member>

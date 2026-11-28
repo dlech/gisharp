@@ -26,7 +26,7 @@ panned downwards
 
 <member name='PanDirection'>
 <summary>
-Describes the panning direction of a [class<c>gesturePan</c>].
+Describes the panning direction of a <c>GesturePan</c>.
 </summary>
 </member>
 

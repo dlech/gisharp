@@ -3,9 +3,9 @@
 <member name='FileAttributeMatcher.FileAttributeMatcher(string)'>
 <summary>
 Creates a new file attribute matcher, which matches attributes
-against a given string. [GFileAttributeMatchers][struct<c>fileAttributeMatcher</c>] are reference
+against a given string. [GFileAttributeMatchers]<see cref="FileAttributeMatcher"/> are reference
 counted structures, and are created with a reference count of 1. If
-the number of references falls to 0, the [struct<c>fileAttributeMatcher</c>] is
+the number of references falls to 0, the <see cref="FileAttributeMatcher"/> is
 automatically destroyed.
 </summary>
 <remarks>

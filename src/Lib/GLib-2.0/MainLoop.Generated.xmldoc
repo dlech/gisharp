@@ -2,20 +2,20 @@
 
 <member name='MainLoop.Context'>
 <summary>
-Returns the [struct<c>gLib</c>.MainContext] of this instance.
+Returns the <see cref="MainContext"/> of this instance.
 </summary>
 </member>
 
 <member name='MainLoop.IsRunning'>
 <summary>
 Checks to see if the main loop is currently being run via
-[method<c>gLib</c>.MainLoop.run].
+<c>GLib.MainLoop.run</c>.
 </summary>
 </member>
 
 <member name='MainLoop.MainLoop(GISharp.Lib.GLib.MainContext?,bool)'>
 <summary>
-Creates a new [struct<c>gLib</c>.MainLoop] structure.
+Creates a new <see cref="MainLoop"/> structure.
 </summary>
 <param name="context">
 a main context  (if `NULL`, the global-default
@@ -23,20 +23,20 @@ a main context  (if `NULL`, the global-default
 </param>
 <param name="isRunning">
 set to true to indicate that the loop is running. This
-  is not very important since calling [method<c>gLib</c>.MainLoop.run] will set this
+  is not very important since calling <c>GLib.MainLoop.run</c> will set this
   to true anyway.
 </param>
 </member>
 
 <member name='MainLoop.Quit()'>
 <summary>
-Stops a [struct<c>gLib</c>.MainLoop] from running. Any calls to
-[method<c>gLib</c>.MainLoop.run] for the loop will return.
+Stops a <see cref="MainLoop"/> from running. Any calls to
+<c>GLib.MainLoop.run</c> for the loop will return.
 </summary>
 <remarks>
 <para>
 Note that sources that have already been dispatched when
-[method<c>gLib</c>.MainLoop.quit] is called will still be executed.
+<see cref="MainLoop.Quit()"/> is called will still be executed.
 </para>
 </remarks>
 </member>

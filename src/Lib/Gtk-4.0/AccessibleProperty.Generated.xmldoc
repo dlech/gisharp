@@ -5,7 +5,7 @@
 Indicates whether inputting text
    could trigger display of one or more predictions of the user's intended
    value for a combobox, searchbox, or textbox and specifies how predictions
-   would be presented if they were made. Value type: [enum<c>accessibleAutocomplete</c>]
+   would be presented if they were made. Value type: <see cref="AccessibleAutocomplete"/>
 </summary>
 </member>
 
@@ -38,7 +38,7 @@ Indicates keyboard shortcuts that an
    for each key which are the same regardless of the language, so these
    strings can't be built from localized key names. You can convert an
    accelerator into the matching key shortcuts label with
-   [func<c>gtk</c>.accelerator_get_accessible_label].
+   <c>Gtk.accelerator_get_accessible_label</c>.
    Examples: `F2`, `Alt+F`, `Control+Shift+N`
 </summary>
 </member>
@@ -83,7 +83,7 @@ Indicates that the user may select
 <summary>
 Indicates whether the element's
    orientation is horizontal, vertical, or unknown/ambiguous. Value type:
-   [enum<c>orientation</c>]
+   <see cref="Orientation"/>
 </summary>
 </member>
 
@@ -120,7 +120,7 @@ Defines a human-readable,
 <member name='AccessibleProperty.Sort'>
 <summary>
 Indicates if items in a table or grid are
-   sorted in ascending or descending order. Value type: [enum<c>accessibleSort</c>]
+   sorted in ascending or descending order. Value type: <see cref="AccessibleSort"/>
 </summary>
 </member>
 
@@ -148,7 +148,7 @@ Defines the current value for a range widget.
 <member name='AccessibleProperty.ValueText'>
 <summary>
 Defines the human readable text alternative
-   of [enum<c>gtk</c>.AccessibleProperty.VALUE_NOW] for a range widget. Value type: string
+   of <see cref="AccessibleProperty.ValueNow"/> for a range widget. Value type: string
 </summary>
 </member>
 
@@ -161,7 +161,7 @@ interactions of the current element. Value type: string
 
 <member name='AccessibleProperty'>
 <summary>
-The possible accessible properties of a [iface<c>accessible</c>].
+The possible accessible properties of a <c>Accessible</c>.
 </summary>
 </member>
 
