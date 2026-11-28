@@ -18,6 +18,9 @@ namespace GISharp.Lib.GObject
         {
             if (ownership != Transfer.Full)
             {
+                // we don't own a reference, so the finalizer must not unref it
+                this.handle = IntPtr.Zero;
+                GC.SuppressFinalize(this);
                 throw new NotSupportedException();
             }
         }

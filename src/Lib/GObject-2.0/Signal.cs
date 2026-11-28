@@ -2,6 +2,7 @@
 // Copyright (c) 2016-2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using GISharp.Lib.GLib;
@@ -63,7 +64,8 @@ namespace GISharp.Lib.GObject
             this Object instance,
             UnownedUtf8 detailedSignal,
             T handler,
-            ConnectFlags connectFlags = default
+            ConnectFlags connectFlags = default,
+            Action<CClosureData>? free = null
         )
             where T : Delegate
         {
@@ -72,10 +74,16 @@ namespace GISharp.Lib.GObject
             var handler_ = (delegate* unmanaged[Cdecl]<void>)
                 handler.GetCClosureUnmanagedFunctionPointer();
             var data = new CClosureData(handler);
+            // must be set before connecting since the handler could be
+            // disconnected (and the destroy notify called) at any time after
+            if (free is not null)
+            {
+                data.Free = () => free(data);
+            }
             var dataHandle = GCHandle.Alloc(data);
             var data_ = (IntPtr)dataHandle;
             var notify_ = (delegate* unmanaged[Cdecl]<IntPtr, Closure.UnmanagedStruct*, void>)
-                &Closure.ManagedDestroyNotify;
+                &ConnectDataDestroyNotify;
             var ret = g_signal_connect_data(
                 instance_,
                 detailedSignal_,
@@ -93,6 +101,31 @@ namespace GISharp.Lib.GObject
             }
 
             return (ret, data, data_);
+        }
+
+        /// <summary>
+        /// Destroy notify for <see cref="ConnectData"/>: runs the
+        /// <see cref="CClosureData.Free"/> hook, then frees the GC handle.
+        /// </summary>
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        static void ConnectDataDestroyNotify(IntPtr data_, Closure.UnmanagedStruct* closure_)
+        {
+            try
+            {
+                var dataHandle = GCHandle.FromIntPtr(data_);
+                try
+                {
+                    ((CClosureData)dataHandle.Target!).Free?.Invoke();
+                }
+                finally
+                {
+                    dataHandle.Free();
+                }
+            }
+            catch (Exception ex)
+            {
+                GMarshal.PushUnhandledException(ex);
+            }
         }
 
         /// <summary>

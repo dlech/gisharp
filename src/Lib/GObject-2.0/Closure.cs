@@ -15,6 +15,10 @@ namespace GISharp.Lib.GObject
 
         uint RefCount => BitFields & 0x7FFF;
 
+        // ref_count:15, meta_marshal_nouse:1, n_guards:1, n_fnotifiers:2,
+        // n_inotifiers:8, in_inotify:1, floating:1
+        bool IsFloating => ((BitFields >> 28) & 1) != 0;
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>
@@ -22,11 +26,17 @@ namespace GISharp.Lib.GObject
         public Closure(IntPtr handle, Transfer ownership)
             : base(handle)
         {
-            if (ownership == Transfer.None)
+            var closure_ = (UnmanagedStruct*)handle;
+
+            // We need to end up owning exactly one non-floating reference.
+            // g_closure_sink() drops the floating reference, so it must always
+            // be paired with a g_closure_ref(). For Transfer.Full of a floating
+            // closure (e.g. g_cclosure_new()) sinking without a ref would free it.
+            if (ownership == Transfer.None || IsFloating)
             {
-                this.handle = (IntPtr)g_closure_ref((UnmanagedStruct*)handle);
+                g_closure_ref(closure_);
+                g_closure_sink(closure_);
             }
-            g_closure_sink((UnmanagedStruct*)this.handle);
             GMarshal.PopUnhandledException();
         }
 

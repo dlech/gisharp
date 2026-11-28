@@ -5,6 +5,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -29,6 +30,51 @@ namespace GISharp.Lib.GObject
         readonly ObjectClass objectClass;
         readonly ObjectClass? parentObjectClass;
 
+        // Lifetime management (toggle reference):
+        //
+        // - weakHandle is stored in the unmanaged object's qdata for the whole
+        //   lifetime of this proxy so that GetInstance() can find it. It never
+        //   changes, so qdata can be published and cleared with an atomic
+        //   compare-and-exchange (g_object_replace_qdata), and Dispose() only
+        //   clears qdata that still points to this proxy.
+        // - strongHandle is allocated while unmanaged code holds references
+        //   other than our toggle reference, so the proxy (and any managed
+        //   state) stays alive as long as the unmanaged object is in use.
+        GCHandle weakHandle;
+        GCHandle strongHandle;
+        bool hasToggleRef;
+        readonly System.Threading.Lock toggleLock = new();
+
+        // Protects reading a GC handle from qdata and dereferencing it against
+        // another thread freeing that handle in Dispose(). Only held around
+        // qdata access (GLib does not call back into managed code from there),
+        // never across reference count changes or other GLib calls.
+        static readonly System.Threading.Lock qdataHandleLock = new();
+
+        [DllImport("gobject-2.0", EntryPoint = "g_object_replace_qdata")]
+        static extern Runtime.Boolean ReplaceQdata(
+            UnmanagedStruct* @object,
+            Quark quark,
+            IntPtr oldval,
+            IntPtr newval,
+            IntPtr destroy,
+            IntPtr oldDestroy
+        );
+
+        /// <summary>
+        /// Thrown by the constructor when the unmanaged object already has a
+        /// live proxy (e.g. another thread attached one first). GetInstance()
+        /// then returns that proxy instead.
+        /// </summary>
+        sealed class ProxyExistsException : ArgumentException
+        {
+            public ProxyExistsException()
+                : base(
+                    "This object already has a managed instance attached to it, use GetInstance() instead",
+                    "handle"
+                ) { }
+        }
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>
@@ -36,63 +82,203 @@ namespace GISharp.Lib.GObject
         public Object(IntPtr handle, Transfer ownership)
             : base(handle, ownership)
         {
-            if (g_object_get_qdata((UnmanagedStruct*)handle, toggleRefGCHandleQuark) != IntPtr.Zero)
+            // Finish initializing before this proxy can be found by other threads.
+            try
             {
-                var message =
-                    "This object already has a managed instance attached to it, use GetInstance() instead";
-                throw new ArgumentException(message, nameof(handle));
+                objectClass = (ObjectClass)GetTypeClass();
+                var parentGType = GetGType().Parent;
+                if (parentGType.IsClassed)
+                {
+                    parentObjectClass = TypeClass.GetInstance<ObjectClass>(GetGType().Parent);
+                }
             }
-
-            if (ownership == Transfer.None)
+            catch
             {
-                this.handle = (IntPtr)g_object_ref_sink((UnmanagedStruct*)handle);
+                if (ownership != Transfer.None)
+                {
+                    g_object_unref((UnmanagedStruct*)handle);
+                }
+                Abandon();
+                throw;
             }
 
             // have to keep the pointer around for later removal
             toggleNotifyDelegate = &ToggleNotifyCallback;
 
-            // always start with a strong reference to the managed object
-            var gcHandle = GCHandle.Alloc(this);
-            g_object_set_qdata((UnmanagedStruct*)handle, toggleRefGCHandleQuark, (IntPtr)gcHandle);
-            g_object_add_toggle_ref((UnmanagedStruct*)handle, toggleNotifyDelegate, IntPtr.Zero);
+            // Always start with a strong reference to the managed object. This
+            // is allocated before publishing so that a toggle notification
+            // that finds this proxy early can't be overwritten.
+            weakHandle = GCHandle.Alloc(this, GCHandleType.Weak);
+            strongHandle = GCHandle.Alloc(this);
+
+            // Check and publish in one step. All writers of this qdata hold
+            // qdataHandleLock. If there is a stale entry from a proxy that has
+            // been collected but not finalized yet, it is replaced; the old
+            // proxy only clears qdata that still points to itself.
+            lock (qdataHandleLock)
+            {
+                if (TryGetLiveProxy(handle, out _, out var current))
+                {
+                    weakHandle.Free();
+                    strongHandle.Free();
+                    // We do not own any reference, toggle reference or qdata,
+                    // so the finalizer must not tear anything down.
+                    Abandon();
+                    throw new ProxyExistsException();
+                }
+                ReplaceQdata(
+                    (UnmanagedStruct*)handle,
+                    toggleRefGCHandleQuark,
+                    current,
+                    GCHandle.ToIntPtr(weakHandle),
+                    IntPtr.Zero,
+                    IntPtr.Zero
+                );
+            }
+
+            // Note: toggleLock is held across these GLib calls (and the ones in
+            // Dispose). None of them call back into managed code except the
+            // toggle notification, which takes qdataHandleLock and releases it
+            // before taking toggleLock, so the lock order stays toggleLock ->
+            // qdataHandleLock everywhere.
+            lock (toggleLock)
+            {
+                if (ownership == Transfer.None)
+                {
+                    // take ownership of a floating reference or add a reference
+                    g_object_ref_sink((UnmanagedStruct*)handle);
+                }
+
+                // If this.handle is zero, another thread got this proxy from
+                // GetInstance() and disposed it before construction finished.
+                if (this.handle != IntPtr.Zero)
+                {
+                    g_object_add_toggle_ref(
+                        (UnmanagedStruct*)handle,
+                        toggleNotifyDelegate,
+                        IntPtr.Zero
+                    );
+                    hasToggleRef = true;
+                }
+            }
 
             // handle always owns a reference so release it now that we have a toggle reference instead.
             // If this is the last normal reference, ToggleNotifyCallback will be called immediately
-            // to convert the strong reference to a weak reference
+            // to drop the strong reference to the managed object. If the proxy
+            // was disposed meanwhile, this releases our reference (possibly the
+            // last one, outside of the lock since finalizing can run callbacks).
             g_object_unref((UnmanagedStruct*)handle);
             GMarshal.PopUnhandledException();
+        }
 
-            objectClass = (ObjectClass)GetTypeClass();
-            var parentGType = GetGType().Parent;
-            if (parentGType.IsClassed)
-            {
-                parentObjectClass = TypeClass.GetInstance<ObjectClass>(GetGType().Parent);
-            }
+        /// <summary>
+        /// Used when construction fails before this proxy owns anything, so
+        /// that the finalizer does not tear down another proxy's state.
+        /// </summary>
+        void Abandon()
+        {
+            handle = IntPtr.Zero;
+            GC.SuppressFinalize(this);
         }
 
         /// <inheritdoc/>
         protected override void Dispose(bool disposing)
         {
-            if (handle != IntPtr.Zero)
+            UnmanagedStruct* object_ = null;
+            lock (toggleLock)
             {
-                g_object_ref((UnmanagedStruct*)handle);
-                g_object_remove_toggle_ref(
-                    (UnmanagedStruct*)handle,
-                    toggleNotifyDelegate,
-                    IntPtr.Zero
-                );
-                var gcHandle = (GCHandle)g_object_get_qdata(
-                    (UnmanagedStruct*)handle,
-                    toggleRefGCHandleQuark
-                );
-                g_object_set_qdata((UnmanagedStruct*)handle, toggleRefGCHandleQuark, IntPtr.Zero);
-                gcHandle.Free();
-                g_object_unref((UnmanagedStruct*)handle);
+                // Checked under the lock since it could have been disposed
+                // concurrently on another thread (and the object freed).
+                if (handle != IntPtr.Zero && weakHandle.IsAllocated)
+                {
+                    object_ = (UnmanagedStruct*)handle;
+                    // keep the object alive while we remove the toggle reference
+                    g_object_ref(object_);
+                    TearDown(object_);
+                }
+            }
+
+            if (object_ is not null)
+            {
+                // outside of the lock since finalizing can run callbacks
+                g_object_unref(object_);
                 GMarshal.PopUnhandledException();
             }
             base.Dispose(disposing);
         }
 
+        /// <summary>
+        /// Removes the toggle reference, clears qdata (if it still points to
+        /// this proxy) and frees the GC handles. Must hold toggleLock.
+        /// </summary>
+        void TearDown(UnmanagedStruct* object_)
+        {
+            // The constructor adds the toggle reference after this
+            // proxy is published, so it may not be there yet.
+            if (hasToggleRef)
+            {
+                g_object_remove_toggle_ref(object_, toggleNotifyDelegate, IntPtr.Zero);
+                hasToggleRef = false;
+            }
+
+            lock (qdataHandleLock)
+            {
+                // Only clears qdata if it still points to this proxy. A
+                // new proxy may have replaced us if we were collected
+                // while unmanaged code still had the object.
+                ReplaceQdata(
+                    object_,
+                    toggleRefGCHandleQuark,
+                    GCHandle.ToIntPtr(weakHandle),
+                    IntPtr.Zero,
+                    IntPtr.Zero,
+                    IntPtr.Zero
+                );
+                weakHandle.Free();
+            }
+            if (strongHandle.IsAllocated)
+            {
+                strongHandle.Free();
+            }
+            // stops in-flight toggle notifications from re-rooting us
+            handle = IntPtr.Zero;
+        }
+
+        /// <summary>
+        /// Roots or un-roots the managed proxy depending on whether unmanaged
+        /// code holds references other than our toggle reference.
+        /// </summary>
+        /// <remarks>
+        /// The current reference count is used instead of the isLastRef
+        /// argument of the toggle notification because notifications from
+        /// different threads can arrive out of order.
+        /// </remarks>
+        void UpdateRooting()
+        {
+            lock (toggleLock)
+            {
+                var object_ = (UnmanagedStruct*)handle;
+                if (object_ is null)
+                {
+                    return;
+                }
+
+                var rooted = System.Threading.Volatile.Read(in object_->RefCount) > 1;
+                if (rooted && !strongHandle.IsAllocated)
+                {
+                    strongHandle = GCHandle.Alloc(this);
+                }
+                else if (!rooted && strongHandle.IsAllocated)
+                {
+                    strongHandle.Free();
+                }
+            }
+        }
+
+        // Note: GLib calls toggle notifications without holding a reference, so
+        // if another thread drops the last reference concurrently (e.g. by
+        // disposing the proxy), the object may already be gone here. That is a
+        // limitation of toggle references in general.
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void ToggleNotifyCallback(
             IntPtr data_,
@@ -102,18 +288,19 @@ namespace GISharp.Lib.GObject
         {
             try
             {
-                // free the existing GCHandle
-                var gcHandle = (GCHandle)g_object_get_qdata(object_, toggleRefGCHandleQuark);
-                GMarshal.PopUnhandledException();
-                var obj = (Object)gcHandle.Target!;
-                gcHandle.Free();
-
-                var isLastRef = isLastRef_.IsTrue();
-
-                // alloc a new GCHandle with weak/strong reference depending on isLastRef
-                gcHandle = GCHandle.Alloc(obj, isLastRef ? GCHandleType.Weak : GCHandleType.Normal);
-                g_object_set_qdata(object_, toggleRefGCHandleQuark, (IntPtr)gcHandle);
-                GMarshal.PopUnhandledException();
+                Object? obj = null;
+                lock (qdataHandleLock)
+                {
+                    var ptr = g_object_get_qdata(object_, toggleRefGCHandleQuark);
+                    if (ptr != IntPtr.Zero)
+                    {
+                        // Target is null if the proxy has already been collected
+                        // (but not finalized). The next GetInstance() creates a
+                        // new proxy.
+                        obj = GCHandle.FromIntPtr(ptr).Target as Object;
+                    }
+                }
+                obj?.UpdateRooting();
             }
             catch (Exception ex)
             {
@@ -121,8 +308,46 @@ namespace GISharp.Lib.GObject
             }
         }
 
-        readonly ConcurrentDictionary<string, LinkedList<(IntPtr, CULong)>> eventSignalHandlers =
-            new();
+        /// <summary>
+        /// Gets the existing managed proxy for <paramref name="handle"/>, if
+        /// there is one that is still alive and not disposed.
+        /// </summary>
+        /// <param name="handle">The unmanaged object.</param>
+        /// <param name="proxy">The live proxy, if any.</param>
+        /// <param name="qdata">
+        /// The current qdata value (zero, a stale proxy's handle, or the live
+        /// proxy's handle) for use with g_object_replace_qdata().
+        /// </param>
+        static bool TryGetLiveProxy(
+            IntPtr handle,
+            [NotNullWhen(true)] out Object? proxy,
+            out IntPtr qdata
+        )
+        {
+            proxy = null;
+            lock (qdataHandleLock)
+            {
+                qdata = g_object_get_qdata((UnmanagedStruct*)handle, toggleRefGCHandleQuark);
+                if (qdata == IntPtr.Zero)
+                {
+                    return false;
+                }
+                if (GCHandle.FromIntPtr(qdata).Target is Object target && target.handle == handle)
+                {
+                    proxy = target;
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        // Signal handlers connected via events. Entries are removed by the
+        // closure destroy notify, i.e. whenever the handler is disconnected,
+        // whether that is from managed or unmanaged code.
+        readonly ConcurrentDictionary<
+            string,
+            System.Collections.Generic.List<(CClosureData Data, CULong Id)>
+        > eventSignalHandlers = new();
 
         /// <summary>
         /// Connects event handler as signal.
@@ -134,19 +359,34 @@ namespace GISharp.Lib.GObject
                 return;
             }
 
-            var (ret, data, data_) = this.ConnectData(signal, handler);
-
-            if (ret.Value == 0)
-            {
-                // TODO: better exception
-                throw new Exception("Failed to connect signal.");
-            }
-
             var list = eventSignalHandlers.GetOrAdd(signal, (_) => new());
-            var element = list.AddFirst((data_, ret));
-            // REVISIT: could signal handler be removed in another thread before
-            // setting the free func? Does list need to be thread safe?
-            data.Free = () => list.Remove(element);
+
+            // Hold the lock while connecting so that a disconnect from another
+            // thread can't run the destroy notify before the entry is added.
+            lock (list)
+            {
+                var (ret, data, _) = this.ConnectData(
+                    signal,
+                    handler,
+                    free: d =>
+                    {
+                        lock (list)
+                        {
+                            list.RemoveAll(x => ReferenceEquals(x.Data, d));
+                        }
+                    }
+                );
+
+                if (ret.Value == 0)
+                {
+                    throw new ArgumentException(
+                        $"Failed to connect signal '{signal}'.",
+                        nameof(signal)
+                    );
+                }
+
+                list.Add((data, ret));
+            }
         }
 
         /// <summary>
@@ -164,34 +404,29 @@ namespace GISharp.Lib.GObject
                 throw new ArgumentException($"signal not found", nameof(signal));
             }
 
-            for (var element = list.First; element is not null; element = element.Next)
+            CULong? id = null;
+            lock (list)
             {
-                var (data_, id) = element.Value;
-                var dataHandle = (GCHandle)data_;
-                if (((CClosureData)dataHandle.Target!).Callback == handler)
+                // most recently added first, like event handler removal
+                for (var i = list.Count - 1; i >= 0; i--)
                 {
-                    Signal.HandlerDisconnect(this, id);
-                    return;
+                    if (list[i].Data.Callback.Equals(handler))
+                    {
+                        id = list[i].Id;
+                        // the destroy notify would remove it too, but doing it
+                        // here prevents disconnecting the same id twice
+                        list.RemoveAt(i);
+                        break;
+                    }
                 }
             }
 
-            throw new ArgumentException("handler not found", nameof(handler));
-        }
+            if (id is null)
+            {
+                throw new ArgumentException("handler not found", nameof(handler));
+            }
 
-        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
-        static void FreeEventSignalHandler(IntPtr data_)
-        {
-            try
-            {
-                var dataHandle = GCHandle.FromIntPtr(data_);
-                var data = (CClosureData)dataHandle.Target!;
-                data.Free?.Invoke();
-                dataHandle.Free();
-            }
-            catch (Exception ex)
-            {
-                GMarshal.PushUnhandledException(ex);
-            }
+            Signal.HandlerDisconnect(this, id.Value);
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
@@ -233,7 +468,7 @@ namespace GISharp.Lib.GObject
                 {
                     if (propertyChangedHandler is null)
                     {
-                        var (id, data, _) = this.ConnectData(
+                        var (id, _, _) = this.ConnectData(
                             "notify",
                             new NotifySignalHandler(
                                 (obj, pspec) =>
@@ -245,18 +480,19 @@ namespace GISharp.Lib.GObject
                                         new PropertyChangedEventArgs(propInfo.Name)
                                     );
                                 }
-                            )
+                            ),
+                            // if all signals are disconnected from unmanaged code
+                            // then we need to clear the managed event handers as well
+                            free: _ =>
+                            {
+                                lock (propertyChangedHandlerLock)
+                                {
+                                    propertyChangedHandler = null;
+                                    notifySignalHandler = default;
+                                }
+                            }
                         );
                         notifySignalHandler = id;
-                        // if all signals are disconnected from unmanaged code
-                        // then we need to clear the managed event handers as well
-                        data.Free = () =>
-                        {
-                            lock (propertyChangedHandlerLock)
-                            {
-                                propertyChangedHandler = null;
-                            }
-                        };
                     }
                     propertyChangedHandler += value;
                 }
@@ -700,40 +936,37 @@ namespace GISharp.Lib.GObject
                 return null;
             }
 
-            // see if the unmanaged object has a managed GC handle
-            var ptr = g_object_get_qdata((UnmanagedStruct*)handle, toggleRefGCHandleQuark);
-            GMarshal.PopUnhandledException();
-            if (ptr != IntPtr.Zero)
+            while (true)
             {
-                var gcHandle = (GCHandle)ptr;
-                if (gcHandle.IsAllocated)
+                // see if the unmanaged object already has a live managed proxy
+                if (TryGetLiveProxy(handle, out var proxy, out _))
                 {
-                    // the GC handle looks good, so we should have the managed
-                    // proxy for the unmanged object here
-                    var target = (Object)gcHandle.Target!;
-                    // make sure the managed object has not been disposed
-                    if (target.handle == handle)
+                    // release the extra reference, if there is one
+                    if (ownership != Transfer.None)
                     {
-                        // release the extra reference, if there is one
-                        if (ownership != Transfer.None)
-                        {
-                            g_object_unref((UnmanagedStruct*)handle);
-                        }
-                        // return the existing managed proxy
-                        return (T)target;
+                        g_object_unref((UnmanagedStruct*)handle);
+                        GMarshal.PopUnhandledException();
                     }
+                    return (T)proxy;
+                }
+
+                // if we get here, that means that there wasn't a viable existing
+                // proxy, so we need to create a new managed instance
+
+                // get the exact type of the object
+                var ptr = Marshal.ReadIntPtr(handle);
+                var gtype = Marshal.PtrToStructure<GType>(ptr);
+                var type = gtype.ToType();
+
+                try
+                {
+                    return (T)Activator.CreateInstance(type, handle, ownership)!;
+                }
+                catch (TargetInvocationException ex) when (ex.InnerException is ProxyExistsException)
+                {
+                    // another thread attached a proxy first, use that one
                 }
             }
-
-            // if we get here, that means that there wasn't a viable existing
-            // proxy, so we need to create a new managed instance
-
-            // get the exact type of the object
-            ptr = Marshal.ReadIntPtr(handle);
-            var gtype = Marshal.PtrToStructure<GType>(ptr);
-            var type = gtype.ToType();
-
-            return (T)Activator.CreateInstance(type, handle, ownership)!;
         }
 
         /// <summary>
