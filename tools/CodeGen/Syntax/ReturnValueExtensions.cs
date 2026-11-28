@@ -100,12 +100,17 @@ namespace GISharp.CodeGen.Syntax
                         .Single(x => x is GICallable c && c.ManagedName == callable.AsyncFinish);
             var returnTypes = finishFunction
                 .ManagedParameters.Where(x => x.Direction != "in")
-                .Select(x => x.Type.GetManagedType());
+                .Select(GetAsyncReturnType);
             if (!finishFunction.ReturnValue.IsSkip && finishFunction.ReturnValue.GirName != "none")
             {
-                returnTypes = returnTypes.Prepend(finishFunction.ReturnValue.Type.GetManagedType());
+                returnTypes = returnTypes.Prepend(GetAsyncReturnType(finishFunction.ReturnValue));
             }
             return returnTypes;
+
+            static string GetAsyncReturnType(GIArg arg) =>
+                arg.IsManagedString()
+                    ? (arg.IsNullable ? "string?" : "string")
+                    : arg.Type.GetManagedType();
         }
     }
 }

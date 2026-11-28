@@ -125,7 +125,32 @@ namespace GISharp.Runtime
             {
                 return IntPtr.Zero;
             }
-            return ByteStringToPtr(Encoding.UTF8.GetBytes(str));
+            var length = Encoding.UTF8.GetByteCount(str);
+            var ptr = g_malloc(new UIntPtr((ulong)length + 1));
+            var bytes = new Span<byte>((void*)ptr, length + 1);
+            Encoding.UTF8.GetBytes(str, bytes);
+            bytes[length] = 0;
+            return ptr;
+        }
+
+        /// <summary>
+        /// Copies a GLib UTF-8 string to a managed string and frees it.
+        /// </summary>
+        /// <param name="ptr">
+        /// The unmanaged string (or <see cref="IntPtr.Zero"/>), which is
+        /// freed with <see cref="Free"/>.
+        /// </param>
+        /// <returns>The managed string, or <c>null</c>.</returns>
+        public static string? PtrToStringUTF8AndFree(IntPtr ptr)
+        {
+            try
+            {
+                return Marshal.PtrToStringUTF8(ptr);
+            }
+            finally
+            {
+                Free(ptr);
+            }
         }
 
         /// <summary>

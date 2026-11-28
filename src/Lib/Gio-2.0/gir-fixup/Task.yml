@@ -6,3 +6,10 @@
   name: gs:pinvoke-only
   value: 1
   xpath: gi:repository/gi:namespace/gi:class[@name='Task']/gi:method[@name='return_pointer' or starts-with(@name,'run_in_thread') or @name='set_task_data']
+
+# GTask keeps the pointer instead of copying the string, and
+# managed strings are only copied for the duration of a call
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='Task']/gi:method[@name='set_static_name']

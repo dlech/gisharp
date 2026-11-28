@@ -159,8 +159,26 @@ namespace GISharp.CodeGen.Syntax
         {
             var block = Block();
             var fixedStatements = new List<FixedStatementSyntax>();
+            var cleanupStatements = new List<StatementSyntax>();
 
             // might need to do some extra arg checks first
+
+            // strings are marshalled without a null check (a null string is a
+            // NULL pointer)
+            foreach (
+                var arg in callable.ManagedParameters.Where(x =>
+                    x.Direction == "in" && x.IsManagedString() && !x.IsNullable
+                )
+            )
+            {
+                block = block.AddStatements(
+                    ExpressionStatement(
+                        ParseExpression(
+                            $"System.ArgumentNullException.ThrowIfNull({arg.ManagedName}, nameof({arg.ManagedName}))"
+                        )
+                    )
+                );
+            }
 
             // call check arg method
             if (checkArgs)
@@ -245,22 +263,33 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
-            // callbacks allocate a GCHandle, so they go last: marshalling other
-            // arguments can throw and nothing would free the handle
+            // Callbacks allocate a GCHandle and strings may allocate a
+            // temporary copy, so they go last: marshalling other arguments can
+            // throw and nothing would free them.
             foreach (
                 var arg in callable
                     .ManagedParameters.Where(x => x.Direction != "out" || x.IsCallerAllocates)
-                    .OrderBy(x => x.Type.Interface is Callback)
+                    .OrderBy(x =>
+                        x.Type.Interface is Callback ? 2
+                        : x.IsManagedString() ? 1
+                        : 0
+                    )
             )
             {
                 block = block.AddStatements(
-                    arg.GetMarshalManagedToUnmanagedStatements(out var fixedStatement)
+                    arg.GetMarshalManagedToUnmanagedStatements(
+                        out var fixedStatement,
+                        cleanupStatements: cleanupStatements
+                    )
                 );
                 if (fixedStatement is not null)
                 {
                     fixedStatements.Add(fixedStatement);
                 }
             }
+
+            // everything after this runs in try/finally with the cleanup
+            var cleanupFrom = block.Statements.Count;
 
             foreach (
                 var arg in callable.Parameters.RegularParameters.Where(x =>
@@ -457,6 +486,21 @@ namespace GISharp.CodeGen.Syntax
                 {
                     block = block.AddStatements(keepAlive);
                 }
+            }
+
+            if (cleanupStatements.Count > 0)
+            {
+                block = Block(
+                    block
+                        .Statements.Take(cleanupFrom)
+                        .Append(
+                            TryStatement(
+                                Block(block.Statements.Skip(cleanupFrom)),
+                                default,
+                                FinallyClause(Block(cleanupStatements))
+                            )
+                        )
+                );
             }
 
             foreach (var s in fixedStatements)

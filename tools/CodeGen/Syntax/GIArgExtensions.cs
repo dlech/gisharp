@@ -44,6 +44,10 @@ namespace GISharp.CodeGen.Syntax
 
             if (arg.Type.GirName == "utf8")
             {
+                if (arg.IsManagedString())
+                {
+                    return "string";
+                }
                 if (arg.Direction == "out" && arg.IsCallerAllocates)
                 {
                     if (isAsync)
@@ -354,10 +358,15 @@ namespace GISharp.CodeGen.Syntax
             );
         }
 
+        /// <param name="cleanupStatements">
+        /// Receives statements that must run after the unmanaged call returns,
+        /// also if it throws (e.g. freeing a temporary copy of a string).
+        /// </param>
         public static StatementSyntax[] GetMarshalManagedToUnmanagedStatements(
             this GIArg arg,
             out FixedStatementSyntax fixedStatement,
-            bool declareVariable = true
+            bool declareVariable = true,
+            List<StatementSyntax> cleanupStatements = null
         )
         {
             fixedStatement = null;
@@ -366,6 +375,7 @@ namespace GISharp.CodeGen.Syntax
                 ? "var "
                 : (arg.Direction != "in" && !arg.IsCallerAllocates ? "*" : "");
 
+            var statements = new List<StatementSyntax>();
             var expressions = new List<ExpressionSyntax>();
             var type = arg.GetSpecializedManagedType();
             var unmanagedName = arg.ManagedName + "_";
@@ -463,6 +473,49 @@ namespace GISharp.CodeGen.Syntax
                             )
                         );
                     }
+                }
+            }
+            else if (arg.IsManagedString())
+            {
+                if (arg.TransferOwnership == "none")
+                {
+                    // a temporary copy, on the stack if it is small
+                    if (cleanupStatements is null)
+                    {
+                        throw new NotSupportedException(
+                            "temporary string copy needs cleanup statements"
+                        );
+                    }
+                    var marshaller = $"{arg.ManagedName}Marshaller_";
+                    var marshallerType =
+                        "System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn";
+                    // (scoped, so that it can hold the stack buffer; each with
+                    // a newline, since the formatter keeps parsed trivia)
+                    statements.Add(
+                        ParseStatement($"scoped {marshallerType} {marshaller} = new();\n")
+                    );
+                    statements.Add(
+                        ParseStatement(
+                            $"{marshaller}.FromManaged({arg.ManagedName}, stackalloc byte[{marshallerType}.BufferSize]);\n"
+                        )
+                    );
+                    statements.Add(
+                        ParseStatement(
+                            $"{@var}{unmanagedName} = {unmanagedCast}{marshaller}.ToUnmanaged();\n"
+                        )
+                    );
+                    cleanupStatements.Add(
+                        ExpressionStatement(ParseExpression($"{marshaller}.Free()"))
+                    );
+                }
+                else
+                {
+                    // the callee takes ownership of a copy allocated by GLib
+                    expressions.Add(
+                        ParseExpression(
+                            $"{@var}{unmanagedName} = {unmanagedCast}GISharp.Runtime.GMarshal.StringToUtf8Ptr({arg.ManagedName})"
+                        )
+                    );
                 }
             }
             else if (arg.Type.IsOpaque())
@@ -607,7 +660,7 @@ namespace GISharp.CodeGen.Syntax
                 );
             }
 
-            return expressions.Select(x => ExpressionStatement(x)).ToArray();
+            return statements.Concat(expressions.Select(x => ExpressionStatement(x))).ToArray();
         }
 
         public static StatementSyntax[] GetMarshalUnmanagedToManagedStatements(
@@ -620,7 +673,18 @@ namespace GISharp.CodeGen.Syntax
             var @var = declareVariable ? "var " : "";
             var ownership = arg.GetOwnershipTransfer();
 
-            if (type.Contains("GISharp.Lib.GLib.Strv"))
+            if (arg.IsManagedString())
+            {
+                var notNullable = arg.IsNullable ? "" : "!";
+                var getter =
+                    arg.TransferOwnership == "none"
+                        ? $"System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr){arg.ManagedName}_)"
+                        : $"GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr){arg.ManagedName}_)";
+                expressions.Add(
+                    ParseExpression($"{@var}{arg.ManagedName} = {getter}{notNullable}")
+                );
+            }
+            else if (type.Contains("GISharp.Lib.GLib.Strv"))
             {
                 var lengthArg = "-1";
 
@@ -782,7 +846,48 @@ namespace GISharp.CodeGen.Syntax
 
         public static bool IsUnownedUtf8(this GIArg arg)
         {
-            return arg.Type.GirName == "utf8" && arg.TransferOwnership == "none";
+            return arg.Type.GirName == "utf8"
+                && arg.TransferOwnership == "none"
+                && !arg.IsManagedString();
+        }
+
+        /// <summary>
+        /// Tests if the arg is a single UTF-8 string that is marshalled as a
+        /// <see cref="string"/>.
+        /// </summary>
+        /// <remarks>
+        /// Not caller-allocated buffers, not inout, and not strings that
+        /// managed code gives to unmanaged code without transferring ownership
+        /// (callback and virtual method return values and out parameters),
+        /// since those have to stay valid after the callback returns.
+        /// </remarks>
+        public static bool IsManagedString(this GIArg arg)
+        {
+            if (arg.Type.GirName != "utf8" || arg.Type is Gir.Array)
+            {
+                return false;
+            }
+            if (arg.Element.Attribute(gs + "native-utf8").AsBool())
+            {
+                return false;
+            }
+            if (arg.Direction == "inout" || (arg.Direction == "out" && arg.IsCallerAllocates))
+            {
+                return false;
+            }
+            if (arg.TransferOwnership == "container")
+            {
+                return false;
+            }
+            if (
+                (arg is ReturnValue || arg.Direction == "out")
+                && arg.TransferOwnership == "none"
+                && arg.Callable is Callback or VirtualMethod or Signal
+            )
+            {
+                return false;
+            }
+            return true;
         }
 
         /// <summary>

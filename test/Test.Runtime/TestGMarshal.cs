@@ -19,6 +19,26 @@ namespace GISharp.Test.Runtime
             void* data
         );
 
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase("ascii")]
+        [TestCase("\u00e9\u4e2d\U0001F600")]
+        public void TestStringToUtf8PtrRoundTrip(string? str)
+        {
+            var ptr = GMarshal.StringToUtf8Ptr(str);
+            Assert.That(ptr == IntPtr.Zero, Is.EqualTo(str is null));
+            if (str is not null)
+            {
+                // null-terminated UTF-8
+                var bytes = System.Text.Encoding.UTF8.GetBytes(str);
+                var native = new ReadOnlySpan<byte>((void*)ptr, bytes.Length + 1);
+                Assert.That(native[..^1].SequenceEqual(bytes), Is.True);
+                Assert.That(native[^1], Is.Zero);
+            }
+            // frees ptr
+            Assert.That(GMarshal.PtrToStringUTF8AndFree(ptr), Is.EqualTo(str));
+        }
+
         [Test]
         public void TestUnhandledException()
         {

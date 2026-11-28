@@ -25,3 +25,10 @@
   name: name
   value: get_current
   xpath: gi:repository/gi:namespace/gi:record[@name='Source']/gi:function[@name='main_current_source']
+
+# GSource keeps the pointer instead of copying the string, and
+# managed strings are only copied for the duration of a call
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='Source']/gi:method[@name='set_static_name']

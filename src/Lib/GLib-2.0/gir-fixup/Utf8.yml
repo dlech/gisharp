@@ -34,3 +34,13 @@
 - !change-element
   new-name: gi:instance-parameter
   xpath: gi:repository/gi:namespace/gs:static-class[@name='Utf8Extensions']/gi:method/gi:parameters/gi:parameter[position()=1]
+
+# These are extensions of the native string types, not System.String
+- !set-attribute
+  name: gs:native-utf8
+  value: 1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Utf8Extensions']/gi:method/gi:parameters/gi:instance-parameter
+- !set-attribute
+  name: gs:native-utf8
+  value: 1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Utf8Extensions']/gi:method/gi:return-value

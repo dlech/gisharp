@@ -104,3 +104,10 @@
   name: gs:access-modifiers
   value: private
   xpath: gi:repository/gi:namespace/gi:record[@name='Value']/gi:constant
+
+# GValue keeps the pointer instead of copying the string, and
+# managed strings are only copied for the duration of a call
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='Value']/gi:method[@name='set_static_string' or @name='set_interned_string']

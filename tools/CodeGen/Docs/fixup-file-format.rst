@@ -91,6 +91,16 @@ Attributes
     Values
         ``1`` (true), ``0`` (false)
 
+``gs:native-utf8``
+    Description
+        Keeps a UTF-8 string ``parameter``, ``instance-parameter`` or
+        ``return-value`` as one of the native string types
+        (``UnownedUtf8``, ``NullableUnownedUtf8`` or ``Utf8``) instead of
+        ``string``. Useful for APIs that operate on native strings or that are
+        called often enough that copying the string matters.
+    Values
+        ``1`` (true), ``0`` (false)
+
 ``gs:params``
     Description
         Indicates that a parameter is "params"
