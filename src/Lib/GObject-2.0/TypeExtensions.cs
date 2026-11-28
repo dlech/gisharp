@@ -153,37 +153,45 @@ namespace GISharp.Lib.GObject
 
                 if (gtypeAttribute.IsProxyForUnmanagedType)
                 {
-                    // enums and interfaces can't have method implementations,
-                    // so we need to find the associated static type for the
-                    // actual implementation.
-                    var implementationType = type;
-                    if (type.IsEnum)
+                    GType gtype;
+                    if (GTypeRegistry.TryGet(type, out var entry) && entry.GetGType is not null)
                     {
-                        // Error domain enums have "Domain" suffix for extensions class.
-                        var suffix = type.CustomAttributes.Any(x =>
-                            x.AttributeType == typeof(GErrorDomainAttribute)
-                        )
-                            ? "Domain"
-                            : "Extensions";
-                        implementationType = type.Assembly.GetType(type.FullName + suffix)
-                            ?? implementationType;
+                        gtype = entry.GetGType();
                     }
-                    else if (type.IsGenericType && type.BaseType != typeof(Boxed))
+                    else
                     {
-                        implementationType = type.BaseType
-                            ?? throw new ArgumentException(
-                                "generic type without base type",
-                                nameof(type)
-                            );
+                        // enums and interfaces can't have method implementations,
+                        // so we need to find the associated static type for the
+                        // actual implementation.
+                        var implementationType = type;
+                        if (type.IsEnum)
+                        {
+                            // Error domain enums have "Domain" suffix for extensions class.
+                            var suffix = type.CustomAttributes.Any(x =>
+                                x.AttributeType == typeof(GErrorDomainAttribute)
+                            )
+                                ? "Domain"
+                                : "Extensions";
+                            implementationType = type.Assembly.GetType(type.FullName + suffix)
+                                ?? implementationType;
+                        }
+                        else if (type.IsGenericType && type.BaseType != typeof(Boxed))
+                        {
+                            implementationType = type.BaseType
+                                ?? throw new ArgumentException(
+                                    "generic type without base type",
+                                    nameof(type)
+                                );
+                        }
+                        var gtypeField = implementationType.GetField("_GType", Static | NonPublic);
+                        if (gtypeField is null)
+                        {
+                            var message =
+                                $"Could not find _GType field for {implementationType.FullName}.";
+                            throw new ArgumentException(message, nameof(type));
+                        }
+                        gtype = (GType)gtypeField.GetValue(null)!;
                     }
-                    var gtypeField = implementationType.GetField("_GType", Static | NonPublic);
-                    if (gtypeField is null)
-                    {
-                        var message =
-                            $"Could not find _GType field for {implementationType.FullName}.";
-                        throw new ArgumentException(message, nameof(type));
-                    }
-                    var gtype = (GType)gtypeField.GetValue(null)!;
                     if (gtype == GType.Invalid)
                     {
                         throw new InvalidOperationException(
@@ -394,6 +402,18 @@ namespace GISharp.Lib.GObject
 
                 if (data == IntPtr.Zero)
                 {
+                    // generated bindings register their types when code in
+                    // their assembly first runs
+                    if (
+                        gtype.Name is string gtypeName
+                        && GTypeRegistry.TryGet(gtypeName, out var entry)
+                    )
+                    {
+                        Register(entry.Type);
+                        return entry.Type;
+                    }
+
+                    // types declared elsewhere (e.g. hand-written proxies)
                     foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
                     {
                         var name = gtype.Name;

@@ -87,7 +87,15 @@ namespace GISharp.CodeGen.Syntax
 
             if (@class.GTypeName is not null && @class.GTypeGetter != "intern")
             {
-                members = members.Insert(0, @class.GetGTypeFieldDeclaration());
+                // _GType is internal, so it hides the parent's if the parent
+                // is in the same assembly
+                var parent = @class.ParentType;
+                var hidesInherited =
+                    parent is not null
+                    && parent.Namespace.Name == @class.Namespace.Name
+                    && parent.GTypeName is not null
+                    && parent.GTypeGetter != "intern";
+                members = members.Insert(0, @class.GetGTypeFieldDeclaration(hidesInherited));
             }
 
             return members;

@@ -18,7 +18,10 @@ namespace GISharp.CodeGen.Syntax
         /// <summary>
         /// Gets the field declaration for the _GType field.
         /// </summary>
-        public static FieldDeclarationSyntax GetGTypeFieldDeclaration(this GIRegisteredType type)
+        public static FieldDeclarationSyntax GetGTypeFieldDeclaration(
+            this GIRegisteredType type,
+            bool hidesInherited = false
+        )
         {
             if (type.GTypeName is null)
             {
@@ -40,7 +43,17 @@ namespace GISharp.CodeGen.Syntax
                                 .WithInitializer(EqualsValueClause(expression))
                         )
                 )
-                .AddModifiers(Token(PrivateKeyword), Token(StaticKeyword), Token(ReadOnlyKeyword));
+                .AddModifiers(
+                    hidesInherited
+                        ?
+                        [
+                            Token(InternalKeyword),
+                            Token(StaticKeyword),
+                            Token(NewKeyword),
+                            Token(ReadOnlyKeyword),
+                        ]
+                        : [Token(InternalKeyword), Token(StaticKeyword), Token(ReadOnlyKeyword)]
+                );
         }
 
         public static SyntaxList<AttributeListSyntax> GetGTypeAttributeLists(

@@ -52,7 +52,14 @@ namespace GISharp.CodeGen.Syntax
 
             if (@interface.GTypeName is not null)
             {
-                members = members.Insert(0, @interface.GetGTypeFieldDeclaration());
+                // _GType is internal, so it hides the one of a prerequisite
+                // interface in the same assembly
+                var hidesInherited = @interface.Prerequisites.Any(x =>
+                    x.Type is Interface prerequisite
+                    && prerequisite.Namespace.Name == @interface.Namespace.Name
+                    && prerequisite.GTypeName is not null
+                );
+                members = members.Insert(0, @interface.GetGTypeFieldDeclaration(hidesInherited));
             }
 
             return members;

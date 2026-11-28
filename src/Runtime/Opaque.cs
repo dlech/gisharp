@@ -141,6 +141,11 @@ namespace GISharp.Runtime
                 return getInstance(handle, ownership);
             }
 
+            if (GTypeRegistry.TryGet(type, out var entry) && entry.Factory is not null)
+            {
+                return entry.Factory(handle, ownership);
+            }
+
             return (IOpaque)Activator.CreateInstance(type, handle, ownership)!;
         }
 

@@ -998,7 +998,16 @@ namespace GISharp.Lib.GObject
 
                 try
                 {
+                    if (GTypeRegistry.TryGet(type, out var entry) && entry.Factory is not null)
+                    {
+                        return (T)entry.Factory(handle, ownership);
+                    }
+                    // managed subclasses and types that aren't registered
                     return (T)Activator.CreateInstance(type, handle, ownership)!;
+                }
+                catch (ProxyExistsException)
+                {
+                    // another thread attached a proxy first, use that one
                 }
                 catch (TargetInvocationException ex)
                     when (ex.InnerException is ProxyExistsException)
