@@ -1,0 +1,50 @@
+# Agent notes for GISharp
+
+## Prerequisites
+
+- The .NET SDK matching `GISharpTargetFramework` in `Directory.Build.props`.
+- The GLib/GTK runtime libraries for running tests (installed with the `-dev` packages).
+- The GIR XML files (`/usr/share/gir-1.0/*.gir`) of all libraries in `src/Lib` (and
+  their includes) for regenerating bindings. They are in the `-dev` packages (e.g.
+  `gir1.2-glib-2.0-dev`, `libgtk-4-dev` on Debian/Ubuntu); typelibs alone are not enough.
+
+## Commands
+
+- Build: `dotnet build GISharp.sln`
+- Test one library: `dotnet test test/Test.GLib-2.0` (`run-tests.sh` runs them all);
+  one test: `dotnet test test/Test.GObject-2.0 --filter Name=TestReferences`
+- Regenerate all bindings: `./update-generated.sh` (dependency order matters); one
+  library: `./update-generated.sh GLib-2.0`
+- Format: `dotnet tool restore`, then `dotnet csharpier format <files>` for the files you
+  changed (generated files are skipped).
+
+## Generated code
+
+- `*.Generated.cs`, `*.Generated.xmldoc`, `gir.xml` and `NativeLibraries.Generated.cs` are
+  CodeGen output. Never edit them; change the hand-written partial (`Foo.cs`), the fixups,
+  or the generator, then regenerate.
+- `Foo.xmldoc` (without `.Generated`) is hand-maintained documentation, created once by
+  CodeGen and then edited by hand.
+- After changing CodeGen, regenerate all libraries and review the diff of the generated
+  code, including files that were added or removed.
+
+## Fixups (`src/Lib/*/gir-fixup/*.yml`)
+
+- Format: `tools/CodeGen/Docs/fixup-file-format.rst`.
+- `_default.yml` holds a `!generate` allowlist; top-level GIR elements that are not listed
+  are not generated. New upstream API must be added there explicitly.
+- CodeGen logs a warning for every fixup that matches nothing. After updating GLib/GTK,
+  check these first: often the upstream annotation was fixed and the fixup can be deleted.
+
+## Gotchas
+
+- DllImport names are platform-neutral (`glib-2.0`, `gtk-4`) and are resolved by
+  `GISharp.Runtime.NativeLibraryResolver`; don't use file names like `libgtk-4.so.1`.
+- `GObject.Object` proxies use toggle references, qdata and GC handles across threads.
+  Read the comments in `Object.cs` before changing its constructor, `Dispose` or
+  `GetInstance`.
+
+## Conventions
+
+- Keep regenerated output in its own commit, separate from generator or fixup changes.
+- Changes to object lifetime/ownership need a regression test that fails without the fix.
