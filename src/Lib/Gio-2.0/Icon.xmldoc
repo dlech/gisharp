@@ -73,7 +73,7 @@ a <see cref="GLib.Variant"/>, or <c>null</c> when serialization fails.
 <member name='IIcon.DoTryToTokens(GISharp.Lib.GLib.WeakPtrArray&lt;GISharp.Runtime.Utf8&gt;,int)'>
 <summary>
 Serializes the this instance into string tokens.
-This is can be invoked when <see cref="Icon.NewForString(GISharp.Runtime.UnownedUtf8)"/> is called.
+This is can be invoked when <see cref="IIcon.NewForString(GISharp.Runtime.UnownedUtf8)"/> is called.
 </summary>
 <param name="tokens">
 

@@ -3,7 +3,6 @@
 
 using System;
 using System.CommandLine;
-using System.CommandLine.Invocation;
 using System.IO;
 using System.Linq;
 using System.Security;
@@ -12,7 +11,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-using Buildalyzer;
 using GISharp.CodeGen.Gir;
 using GISharp.CodeGen.Syntax;
 using Microsoft.CodeAnalysis;
@@ -35,25 +33,27 @@ namespace GISharp.CodeGen
 
         public static int Main(string[] args)
         {
-            var projectOption = new Option<string>(
-                new[] { "-p", "--project" },
-                "The name of the project, e.g. GLib-2.0"
-            )
+            var projectOption = new Option<string>("--project", "-p")
             {
-                IsRequired = true
+                Description = "The project directory or .csproj file, e.g. src/Lib/GLib-2.0",
+                Required = true,
             };
 
-            var girDirOption = new Option<DirectoryInfo>(
-                new[] { "-g", "--gir-dir" },
-                "The directory where the .gir file is located"
-            );
+            var girDirOption = new Option<DirectoryInfo>("--gir-dir", "-g")
+            {
+                Description = "The directory where the .gir file is located",
+            };
 
-            var forceOption = new Option<bool>(
-                new[] { "-f", "--force" },
-                "Replace the existing fixup file"
-            );
+            var forceOption = new Option<bool>("--force", "-f")
+            {
+                Description = "Replace the existing fixup file",
+            };
 
-            var debugOption = new Option<bool>("--debug", "Enable debug logging");
+            var debugOption = new Option<bool>("--debug")
+            {
+                Description = "Enable debug logging",
+                Recursive = true,
+            };
 
             var createFixupCommand = new Command(
                 createFixupCommandName,
@@ -64,13 +64,16 @@ namespace GISharp.CodeGen
                 girDirOption,
                 forceOption,
             };
-            createFixupCommand.Handler = CommandHandler.Create<
-                InvocationContext,
-                string,
-                DirectoryInfo,
-                bool,
-                bool
-            >(CreateFixup);
+            createFixupCommand.SetAction(
+                r =>
+                    Run(
+                        createFixupCommandName,
+                        r.GetValue(projectOption)!,
+                        r.GetValue(girDirOption),
+                        r.GetValue(forceOption),
+                        r.GetValue(debugOption)
+                    )
+            );
 
             var generateCommand = new Command(
                 generateCommandName,
@@ -80,21 +83,25 @@ namespace GISharp.CodeGen
                 projectOption,
                 girDirOption,
             };
-            generateCommand.Handler = CommandHandler.Create<
-                InvocationContext,
-                string,
-                DirectoryInfo,
-                bool
-            >(Generate);
+            generateCommand.SetAction(
+                r =>
+                    Run(
+                        generateCommandName,
+                        r.GetValue(projectOption)!,
+                        r.GetValue(girDirOption),
+                        false,
+                        r.GetValue(debugOption)
+                    )
+            );
 
             var rootCommand = new RootCommand("GISharp code generator")
             {
                 createFixupCommand,
                 generateCommand,
+                debugOption,
             };
-            rootCommand.AddOption(debugOption);
 
-            var code = rootCommand.Invoke(args);
+            var code = rootCommand.Parse(args).Invoke();
             // flush logs
             Globals.LoggerFactory.Dispose();
             Console.Out.Flush();
@@ -102,30 +109,8 @@ namespace GISharp.CodeGen
             return code;
         }
 
-        private static void CreateFixup(
-            InvocationContext context,
-            string project,
-            DirectoryInfo girDir,
-            bool force,
-            bool debug
-        )
-        {
-            Run(createFixupCommandName, context, project, girDir, force, debug);
-        }
-
-        private static void Generate(
-            InvocationContext context,
-            string project,
-            DirectoryInfo girDir,
-            bool debug
-        )
-        {
-            Run(generateCommandName, context, project, girDir, default, debug);
-        }
-
-        private static void Run(
+        private static int Run(
             string command,
-            InvocationContext context,
             string project,
             DirectoryInfo girDir,
             bool force,
@@ -135,34 +120,22 @@ namespace GISharp.CodeGen
             Globals.EnableDebugLogging = debug;
             var logger = Globals.LoggerFactory.CreateLogger("Main");
 
-            // load the project given by the --project option
+            // resolve the project given by the --project option
 
-            var analyzerOptions = new AnalyzerManagerOptions()
+            // If the --project argument is a directory, find the .csproj inside
+            if (Directory.Exists(project))
             {
-                LoggerFactory = Globals.LoggerFactory,
-            };
-            var manager = new AnalyzerManager(analyzerOptions);
-            ProjectAnalyzer projectAnalyzer;
-
-            try
-            {
-                // If the --project argument is a directory, find the .csproj inside
-                if (Directory.Exists(project))
-                {
-                    project =
-                        Directory.EnumerateFiles(project, "*.csproj").FirstOrDefault() ?? project;
-                }
-
-                projectAnalyzer = manager.GetProject(project);
-            }
-            catch (Exception ex)
-            {
-                logger.LogError("Failed to load project: {ExceptionMessage}", ex.Message);
-                context.ExitCode = 1;
-                return;
+                project = Directory.EnumerateFiles(project, "*.csproj").FirstOrDefault() ?? project;
             }
 
-            var repositoryName = Path.GetFileNameWithoutExtension(projectAnalyzer.ProjectFile.Path);
+            if (!File.Exists(project))
+            {
+                logger.LogError("Failed to find project: {Project}", project);
+                return 1;
+            }
+
+            var projectFilePath = Path.GetFullPath(project);
+            var repositoryName = Path.GetFileNameWithoutExtension(projectFilePath);
             var girFilePath = Path.Combine(girDir?.FullName ?? "gir-1.0", repositoryName + ".gir");
             if (!Path.IsPathRooted(girFilePath))
             {
@@ -182,13 +155,12 @@ namespace GISharp.CodeGen
             catch (Exception ex)
             {
                 logger.LogError("Failed to load GIR XML: {ExceptionMessage}", ex.Message);
-                context.ExitCode = 1;
-                return;
+                return 1;
             }
 
             // load the gir-fixup/*.yml files
 
-            var projectDirPath = Path.GetDirectoryName(projectAnalyzer.ProjectFile.Path);
+            var projectDirPath = Path.GetDirectoryName(projectFilePath);
             var fixupDirPath = Path.Combine(projectDirPath, "gir-fixup");
             var defaultFixupFilePath = Path.Combine(fixupDirPath, "_default.yml");
             var defaultFixupFileExists = File.Exists(defaultFixupFilePath);
@@ -199,8 +171,7 @@ namespace GISharp.CodeGen
                 logger.LogError(
                     "gir-fixup/_default.yml does not exist. Create it using create-fixup command."
                 );
-                context.ExitCode = 1;
-                return;
+                return 1;
             }
             // for the create-fixup command, we want to make sure we aren't overwriting an existing file
             else if (command == createFixupCommandName == !force && defaultFixupFileExists)
@@ -208,8 +179,7 @@ namespace GISharp.CodeGen
                 logger.LogError(
                     "gir-fixup/_default.yml already exists in project. Use --force to overwrite."
                 );
-                context.ExitCode = 1;
-                return;
+                return 1;
             }
 
             // Handle the create-fixup command
@@ -226,9 +196,9 @@ namespace GISharp.CodeGen
                 catch (Exception ex)
                 {
                     logger.LogError("Failed to create fixup file: {ExceptionMessage}", ex.Message);
-                    context.ExitCode = 1;
+                    return 1;
                 }
-                return;
+                return 0;
             }
 
             // Parse the fixup file
@@ -337,7 +307,7 @@ namespace GISharp.CodeGen
 
                     // make sure we don't lose other trivia like #pragma
                     var otherTrivia = node.GetLeadingTrivia()
-                        .Where(x => x.Kind() != SingleLineDocumentationCommentTrivia);
+                        .Where(x => !x.IsKind(SingleLineDocumentationCommentTrivia));
                     newNode = newNode.WithLeadingTrivia(
                         otherTrivia.Concat(
                             ParseLeadingTrivia(
@@ -404,6 +374,7 @@ namespace GISharp.CodeGen
             }
 
             logger.LogInformation("Done.");
+            return 0;
         }
     }
 

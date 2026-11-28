@@ -85,7 +85,7 @@ than one, the <see cref="ByteArray"/> wrapper is preserved but the size of this 
 will be set to zero.
 </para>
 <para>
-This is identical to using <see cref="Bytes.Bytes(GISharp.Runtime.CArray{byte})"/> and <see cref="ByteArray.Free(bool)"/>
+This is identical to using <see cref="Bytes.Bytes(GISharp.Runtime.CArray{byte})"/> and <c>g_byte_array_free()</c>
 together.
 </para>
 </remarks>

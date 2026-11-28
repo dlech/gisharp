@@ -253,6 +253,7 @@ namespace GISharp.Lib.GLib
             }
 
             public IDisposable BeginScope<TState>(TState state)
+                where TState : notnull
             {
                 return new Scope();
             }
@@ -266,8 +267,8 @@ namespace GISharp.Lib.GLib
                 LogLevel logLevel,
                 EventId eventId,
                 TState state,
-                Exception exception,
-                Func<TState, Exception, string> formatter
+                Exception? exception,
+                Func<TState, Exception?, string> formatter
             )
             {
                 using var message = (Utf8)formatter(state, exception);

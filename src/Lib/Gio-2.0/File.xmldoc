@@ -127,7 +127,7 @@ On error
 <member name='IFile.NewTmpAsync(GISharp.Runtime.Filename?,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Asynchronously opens a file in the preferred directory for temporary files
- (as returned by g_get_tmp_dir()) as <see cref="File.NewTmp(GISharp.Runtime.Filename,out GISharp.Lib.Gio.FileIOStream)"/>.
+ (as returned by g_get_tmp_dir()) as <see cref="IFile.NewTmp(GISharp.Runtime.Filename?,out GISharp.Lib.Gio.FileIOStream)"/>.
 </summary>
 <remarks>
 <para>
@@ -1273,8 +1273,7 @@ of the thread calling <see cref="File.MoveAsync(GISharp.Lib.Gio.IFile,GISharp.Li
 run in.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called. You can then call
-<see cref="File.MoveFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the operation.
+Await the returned task to get the result of the operation.
 </para>
 </remarks>
 <param name="destination">
@@ -3781,12 +3780,11 @@ Asynchronously moves a file <paramref name="source"/> to the location of <paramr
 <para>
 If <paramref name="progressCallback"/> is not <c>null</c>, then that function that will be called
 just like in <see cref="File.Move(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback,GISharp.Lib.Gio.Cancellable)"/>. The callback will run in the default main context
-of the thread calling <see cref="File.MoveAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback,int,GISharp.Lib.Gio.Cancellable)"/> — the same context as <paramref name="callback"/> is
+of the thread calling <see cref="File.MoveAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback,int,GISharp.Lib.Gio.Cancellable)"/> — the same context as the callback is
 run in.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called. You can then call
-<see cref="File.MoveFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the operation.
+Await the returned task to get the result of the operation.
 </para>
 </remarks>
 <param name="source">

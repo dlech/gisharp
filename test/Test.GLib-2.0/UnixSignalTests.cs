@@ -3,7 +3,7 @@
 
 using System.Threading.Tasks;
 using GISharp.Lib.GLib;
-using Mono.Unix.Native;
+using GISharp.Test;
 using NUnit.Framework;
 
 namespace GISharp.Test.GLib
@@ -25,7 +25,7 @@ namespace GISharp.Test.GLib
                 using (var mainLoop = new MainLoop())
                 {
                     var id = UnixSignal.Add(
-                        (int)Signum.SIGINT,
+                        Posix.SIGINT,
                         () =>
                         {
                             mainLoop.Quit();
@@ -35,7 +35,7 @@ namespace GISharp.Test.GLib
                     );
 
                     Assert.That(id, Is.Not.Zero);
-                    Syscall.kill(Syscall.getpid(), Signum.SIGINT);
+                    Posix.RaiseSigInt();
 
                     var source = MainContext.Default.FindSourceById(id);
                     Task.Run(() =>

@@ -1,0 +1,9 @@
+<Project>
+  <!-- Common properties shared by all projects. -->
+  <PropertyGroup>
+    <GISharpTargetFramework>net11.0</GISharpTargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

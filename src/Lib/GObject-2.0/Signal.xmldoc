@@ -43,7 +43,7 @@ Connects a closure to a signal for a particular object.
 </summary>
 <remarks>
 <para>
-If <paramref name="closure"/> is a floating reference (see <see cref="Closure.Sink()"/>), this function
+If <paramref name="closure"/> is a floating reference (see <c>g_closure_sink()</c>), this function
 takes ownership of <paramref name="closure"/>.
 </para>
 </remarks>
@@ -71,7 +71,7 @@ Connects a closure to a signal for a particular object.
 </summary>
 <remarks>
 <para>
-If <paramref name="closure"/> is a floating reference (see <see cref="Closure.Sink()"/>), this function
+If <paramref name="closure"/> is a floating reference (see <c>g_closure_sink()</c>), this function
 takes ownership of <paramref name="closure"/>.
 </para>
 </remarks>

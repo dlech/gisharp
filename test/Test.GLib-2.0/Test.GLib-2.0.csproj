@@ -1,9 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="$(MSBuildThisFileDirectory)../test.props"/>
   <ItemGroup>
-    <PackageReference Include="Mono.Posix" Version="7.1.0-final.1.21458.1" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\..\src\Lib\GLib-2.0\GLib-2.0.csproj" />
     <ProjectReference Include="..\..\src\Lib\GObject-2.0\GObject-2.0.csproj" />
   </ItemGroup>

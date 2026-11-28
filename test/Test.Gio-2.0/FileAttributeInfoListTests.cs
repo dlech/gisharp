@@ -29,7 +29,7 @@ namespace GISharp.Test.Gio
         {
             using var list = new FileAttributeInfoList();
             ref readonly var info = ref list.Lookup("test");
-            Assert.That(Unsafe.IsNullRef(ref Unsafe.AsRef(info)), Is.True);
+            Assert.That(Unsafe.IsNullRef(in info), Is.True);
         }
 
         [Test]

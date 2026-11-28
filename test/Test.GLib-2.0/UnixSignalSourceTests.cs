@@ -5,7 +5,7 @@
 using System.Threading.Tasks;
 using GISharp.Lib.GLib;
 using NUnit.Framework;
-using Mono.Unix.Native;
+using GISharp.Test;
 
 namespace GISharp.Test.GLib
 {
@@ -20,7 +20,7 @@ namespace GISharp.Test.GLib
 
             using var context = new MainContext();
             using var mainLoop = new MainLoop(context);
-            using var source = UnixSignalSource.New((int)Signum.SIGINT);
+            using var source = UnixSignalSource.New(Posix.SIGINT);
             source.SetCallback(() =>
             {
                 mainLoop.Quit();
@@ -29,7 +29,7 @@ namespace GISharp.Test.GLib
             });
             source.Attach(context);
 
-            Syscall.kill(Syscall.getpid(), Signum.SIGINT);
+            Posix.RaiseSigInt();
 
             Task.Run(() =>
                 {

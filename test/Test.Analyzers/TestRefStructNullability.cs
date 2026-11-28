@@ -4,24 +4,30 @@ using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 using NUnit.Framework;
 using static Microsoft.CodeAnalysis.DiagnosticSeverity;
-using Verify = Microsoft.CodeAnalysis.CSharp.Testing.NUnit.AnalyzerVerifier<GISharp.Analyzers.RefStructNullability>;
+using Verify = Microsoft.CodeAnalysis.CSharp.Testing.CSharpAnalyzerVerifier<
+    GISharp.Analyzers.RefStructNullability,
+    Microsoft.CodeAnalysis.Testing.DefaultVerifier
+>;
 
 namespace GISharp.Test.Analyzers
 {
     public class Tests
     {
-        static string SourceDirectory([CallerFilePath] string path = null)
+        static string SourceDirectory([CallerFilePath] string? path = null)
         {
-            return Path.GetDirectoryName(path);
+            return Path.GetDirectoryName(path)!;
         }
 
         static string NugetConfig =>
             Path.GetFullPath(Path.Combine(SourceDirectory(), "..", "nuget.config"));
 
-        static readonly ReferenceAssemblies refAsm = ReferenceAssemblies.Net.Net50
+        static readonly ReferenceAssemblies refAsm = new ReferenceAssemblies(
+            "net11.0",
+            new PackageIdentity("Microsoft.NETCore.App.Ref", "11.0.0"),
+            Path.Combine("ref", "net11.0")
+        )
             .AddPackages(ImmutableArray.Create(new PackageIdentity("GISharp.Runtime", "1.0.0")))
             .WithNuGetConfigFilePath(NugetConfig);
 
@@ -88,7 +94,7 @@ public static class Test
             var expected1 = Verify.Diagnostic("GI0001").WithLocation(17, 12).WithSeverity(Warning);
             var expected2 = Verify.Diagnostic("GI0001").WithLocation(18, 12).WithSeverity(Warning);
             var expected3 = Verify.Diagnostic("GI0001").WithLocation(19, 12).WithSeverity(Warning);
-            await new CSharpAnalyzerTest<GISharp.Analyzers.RefStructNullability, NUnitVerifier>
+            await new CSharpAnalyzerTest<GISharp.Analyzers.RefStructNullability, DefaultVerifier>
             {
                 TestCode = testCode,
                 ExpectedDiagnostics = { expected1, expected2, expected3 },

@@ -37,7 +37,7 @@ namespace GISharp.Test
             )
             {
                 // this will trigger GISharp.Runtime.UnhandledException and should cause test to fail
-                throw new LogException(message);
+                throw new LogException(message.ToString());
             }
         }
 
