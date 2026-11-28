@@ -318,6 +318,36 @@ namespace GISharp.Test.GObject
             static IntPtr Throw() => throw new InvalidOperationException();
         }
 
+        [Test]
+        public void TestPropertyOfTwoInterfaces()
+        {
+            // registering looks for the interface property of each property
+            using var obj = TestTwoInterfaces.New();
+            Assert.That(((ITestInterfaceA)obj).Value, Is.EqualTo(1));
+        }
+
+        interface ITestInterfaceA
+        {
+            int Value { get; }
+        }
+
+        interface ITestInterfaceB
+        {
+            int Value { get; }
+        }
+
+        [GType]
+        sealed class TestTwoInterfaces : Object, ITestInterfaceA, ITestInterfaceB
+        {
+            public static TestTwoInterfaces New() => CreateInstance<TestTwoInterfaces>();
+
+            public TestTwoInterfaces(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+
+            // implements both
+            public int Value => 1;
+        }
+
         // This will fail because it lacks the GTypeAttribute
         sealed class TestObject1 : Object { }
 

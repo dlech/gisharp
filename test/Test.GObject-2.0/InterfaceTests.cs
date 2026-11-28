@@ -10,6 +10,7 @@ using GISharp.Runtime;
 using NUnit.Framework;
 using static GISharp.TestHelpers;
 using Object = GISharp.Lib.GObject.Object;
+using Transfer = GISharp.Runtime.Transfer;
 
 namespace GISharp.Test.GObject
 {
@@ -50,6 +51,23 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestPropertyImplementingPlainAndGInterface()
+        {
+            // Connectivity implements properties of both: the GObject one
+            // is the one that GLib requires an implementation of
+            using var obj = TestPlainAndGInterface.New();
+            Assert.That(obj.GetProperty("connectivity"), Is.EqualTo(NetworkConnectivity.Portal));
+        }
+
+        [Test]
+        public void TestGPropertyImplementingPlainInterface()
+        {
+            // a GObject property of the class, not an override
+            using var obj = TestGPropertyOfPlainInterface.New();
+            Assert.That(obj.GetProperty("value"), Is.EqualTo(5));
+        }
+
+        [Test]
         public void TestPropertyOfTwoClasses()
         {
             // both share the GNetworkMonitor property spec
@@ -72,6 +90,57 @@ namespace GISharp.Test.GObject
 
             Assert.That(callbackCount, Is.EqualTo(1));
         }
+    }
+
+    interface ITestConnectivity
+    {
+        NetworkConnectivity Connectivity { get; }
+    }
+
+    // the plain interface first
+    [GType]
+    sealed class TestPlainAndGInterface : Object, ITestConnectivity, INetworkMonitor
+    {
+        public event Action<bool>? NetworkChanged;
+
+        bool INetworkMonitor.DoCanReach(IntPtr connectable, IntPtr cancellable) => false;
+
+        Task<bool> INetworkMonitor.DoCanReachAsync(IntPtr connectable, IntPtr cancellable) =>
+            Task.FromResult(true);
+
+        void INetworkMonitor.DoNetworkChanged(bool available) => NetworkChanged?.Invoke(available);
+
+        [DefaultValue(NetworkConnectivity.Portal)]
+        public NetworkConnectivity Connectivity => NetworkConnectivity.Portal;
+
+        public bool NetworkAvailable => throw new InvalidOperationException();
+
+        public bool NetworkMetered => throw new InvalidOperationException();
+
+        void IInitable.DoInit(IntPtr cancellable) => throw new InvalidOperationException();
+
+        public static TestPlainAndGInterface New() => CreateInstance<TestPlainAndGInterface>();
+
+        public TestPlainAndGInterface(IntPtr handle, Transfer ownership)
+            : base(handle, ownership) { }
+    }
+
+    interface ITestValue
+    {
+        int Value { get; }
+    }
+
+    [GType]
+    sealed class TestGPropertyOfPlainInterface : Object, ITestValue
+    {
+        [GProperty("value")]
+        public int Value => 5;
+
+        public static TestGPropertyOfPlainInterface New() =>
+            CreateInstance<TestGPropertyOfPlainInterface>();
+
+        public TestGPropertyOfPlainInterface(IntPtr handle, Transfer ownership)
+            : base(handle, ownership) { }
     }
 
     [GType]

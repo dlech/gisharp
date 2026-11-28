@@ -30,26 +30,26 @@ namespace GISharp.Runtime
             }
             // non-public for explicit implementations
             var accessor = info.GetGetMethod(true) ?? info.GetSetMethod(true);
-            var interfaceMapping = info.DeclaringType!.GetInterfaces()
+            // A property can implement properties of several interfaces (e.g.
+            // Count of ICollection<T> and ICollection): prefer the one of a
+            // GObject property.
+            var candidates = info.DeclaringType!.GetInterfaces()
                 .Select(t => info.DeclaringType.GetInterfaceMap(t))
-                .SingleOrDefault(m => m.TargetMethods.Contains(accessor));
-            if (interfaceMapping.Equals(default(InterfaceMapping)))
-            {
-                return null;
-            }
+                .Where(m => m.TargetMethods.Contains(accessor))
+                .Select(m => GetInterfaceProperty(m, accessor!))
+                .ToList();
+            return candidates.FirstOrDefault(p =>
+                p.GetCustomAttribute<GPropertyAttribute>() is not null
+            ) ?? candidates.FirstOrDefault();
+        }
 
-            MethodInfo match = interfaceMapping
-                .InterfaceMethods.Select(
-                    (m, i) =>
-                        new Tuple<MethodInfo, MethodInfo>(m, interfaceMapping.TargetMethods[i])
-                )
-                .Single(t => t.Item2 == accessor)
-                .Item1;
-            var propInfo = interfaceMapping
+        static PropertyInfo GetInterfaceProperty(InterfaceMapping mapping, MethodInfo accessor)
+        {
+            var index = Array.IndexOf(mapping.TargetMethods, accessor);
+            var match = mapping.InterfaceMethods[index];
+            return mapping
                 .InterfaceType.GetProperties()
                 .Single(p => p.GetAccessors().Contains(match));
-
-            return propInfo;
         }
 
         /// <summary>

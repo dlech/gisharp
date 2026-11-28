@@ -459,7 +459,11 @@ namespace GISharp.Lib.GObject
                     var methodInfo = propInfo.GetAccessors(true).First();
                     if (
                         methodInfo.GetBaseDefinition() != methodInfo
-                        || propInfo.TryGetMatchingInterfacePropertyInfo() is not null
+                        // (not a property of a plain C# interface)
+                        || propInfo
+                            .TryGetMatchingInterfacePropertyInfo()
+                            ?.GetCustomAttribute<GPropertyAttribute>(true)
+                            is not null
                     )
                     {
                         // if this type did not declare the property, the we know
