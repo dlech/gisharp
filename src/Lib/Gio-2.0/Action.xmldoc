@@ -537,33 +537,4 @@ the state type, if the action is stateful
 </returns>
 </member>
 
-<member name='Action.StateHint'>
-<summary>
-Requests a hint about the valid range of values for the state of
-this instance.
-</summary>
-<remarks>
-<para>
-If `NULL` is returned it either means that the action is not stateful
-or that there is no hint about the valid range of values for the
-state of the action.
-</para>
-<para>
-If a [type<c>gLib</c>.Variant] array is returned then each item in the array is a
-possible value for the state.  If a [type<c>gLib</c>.Variant] pair (ie: two-tuple) is
-returned then the tuple specifies the inclusive lower and upper bound
-of valid values for the state.
-</para>
-<para>
-In any case, the information is merely a hint.  It may be possible to
-have a state value outside of the hinted range and setting a value
-within the range may fail.
-</para>
-<para>
-The return value (if non-`NULL`) should be freed with
-[method<c>gLib</c>.Variant.unref] when it is no longer required.
-</para>
-</remarks>
-</member>
-
 </declaration>
