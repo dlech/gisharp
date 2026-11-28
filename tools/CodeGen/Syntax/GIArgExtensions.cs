@@ -78,6 +78,16 @@ namespace GISharp.CodeGen.Syntax
             {
                 isZeroTerminated = array.IsZeroTerminated;
 
+                if (
+                    array.GirName is null
+                    && !isZeroTerminated
+                    && array.LengthIndex < 0
+                    && array.FixedSize < 0
+                )
+                {
+                    throw new NotSupportedException("array without a length");
+                }
+
                 if (array.GirName is null && isZeroTerminated && arg.TransferOwnership == "full")
                 {
                     var elementType = array.TypeParameters.Single();

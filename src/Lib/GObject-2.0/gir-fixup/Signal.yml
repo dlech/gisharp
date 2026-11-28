@@ -40,6 +40,13 @@
   value: 1
   xpath: gi:repository/gi:namespace/gs:static-class[@name='Signal']/gi:function[@name='newv' or @name='connect_data']
 
+# the array has as many values as the signal has parameters (plus the
+# instance), which GIR can't express: Signal.Emit() uses it
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Signal']/gi:function[@name='emitv']
+
 # va_list not allowed
 - !set-attribute
   name: introspectable

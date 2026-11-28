@@ -158,5 +158,27 @@ namespace GISharp.Test.CodeGen
             DocExtensions.ConvertGiDocgenLinks(builder, NewNamespace());
             Assert.That(builder.ToString(), Is.EqualTo("<see cref=\"Rgba.Parse(string)\"/>"));
         }
+
+        [Test]
+        public void TestArrayWithoutLength()
+        {
+            var ns = NewNamespace();
+            // not changed to zero-terminated by the fixup
+            var data = GetParameter(ns, "test_texture_download", "data");
+            Assert.That(
+                data.Element.Element(gi + "array")?.Attribute("zero-terminated")?.Value,
+                Is.EqualTo("0")
+            );
+            Assert.That(
+                () => data.GetSpecializedManagedType(),
+                Throws.TypeOf<System.NotSupportedException>()
+            );
+
+            // the link in the docs of the type is not an error (which would
+            // fail the type)
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            var docs = texture.Doc.GetDocCommentTrivia().ToFullString();
+            Assert.That(docs, Does.Contain("See <c>Gen.Texture.download</c>."));
+        }
     }
 }

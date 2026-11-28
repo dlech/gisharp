@@ -869,6 +869,8 @@ namespace GISharp.CodeGen
             }
 
             // if arrays don't have a length or fixed-size, assume zero-terminated
+            // (unless the GIR says that they are not, e.g. the buffer of
+            // gdk_texture_download(), whose size is in other parameters)
 
             foreach (var element in document.Descendants(gi + "array"))
             {
@@ -876,6 +878,7 @@ namespace GISharp.CodeGen
                     element.Attribute("name") is null
                     && element.Attribute("length") is null
                     && element.Attribute("fixed-size") is null
+                    && element.Attribute("zero-terminated") is null
                 )
                 {
                     element.SetAttributeValue("zero-terminated", "1");

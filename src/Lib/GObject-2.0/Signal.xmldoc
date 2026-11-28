@@ -353,7 +353,7 @@ from the type to which the signal belongs.
 </summary>
 <remarks>
 <para>
-See <see cref="Signal.ChainFromOverridden(GISharp.Runtime.UnownedZeroTerminatedCArray{GISharp.Lib.GObject.Value},ref GISharp.Lib.GObject.Value)"/> and
+See g_signal_chain_from_overridden() and
 g_signal_chain_from_overridden_handler() for how to chain up to the
 parent class closure from inside the overridden one.
 </para>

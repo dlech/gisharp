@@ -624,11 +624,12 @@ namespace GISharp.CodeGen.Syntax
                         return null;
                 }
             }
-            catch (System.Exception ex)
-                when (ex
-                        is System.Collections.Generic.KeyNotFoundException
-                            or System.InvalidOperationException
-                )
+            // (any exception, e.g. also NotSupportedException for a parameter
+            // of a linked method, which is not generated then: the docs of the
+            // type must not fail it)
+#pragma warning disable CA1031 // Do not catch general exception types
+            catch (System.Exception)
+#pragma warning restore CA1031
             {
                 return null;
             }
