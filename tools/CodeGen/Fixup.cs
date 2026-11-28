@@ -1287,6 +1287,60 @@ namespace GISharp.CodeGen
                 element.SetAttributeValue(gs + "pinvoke-only", "1");
             }
 
+            // the functions that the GIR names, where they are not named like
+            // above (e.g. pango_attribute_destroy() is the free-function of
+            // PangoAttribute)
+
+            foreach (
+                var (attribute, specialFunc) in new[]
+                {
+                    (XName.Get("copy-function"), "copy"),
+                    (XName.Get("free-function"), "free"),
+                    (glib + "ref-func", "ref"),
+                    (glib + "unref-func", "unref"),
+                }
+            )
+            {
+                foreach (
+                    var type in document
+                        .Descendants()
+                        .Where(x => x.Attribute(attribute) is not null)
+                        .ToList()
+                )
+                {
+                    var methods = type.Elements(gi + "method").ToList();
+                    // (ref and copy are alike, as are unref and free)
+                    var alike = specialFunc switch
+                    {
+                        "copy" or "ref" => new[] { "copy", "ref" },
+                        _ => new[] { "free", "unref" },
+                    };
+                    if (methods.Any(x => alike.Contains(x.Attribute(gs + "special-func")?.Value)))
+                    {
+                        continue;
+                    }
+                    var method = methods.SingleOrDefault(x =>
+                        x.Attribute(c + "identifier")?.Value == type.Attribute(attribute).Value
+                        && !x.Element(gi + "parameters").Elements(gi + "parameter").Any()
+                    );
+                    if (method is null)
+                    {
+                        continue;
+                    }
+                    method.SetAttributeValue(gs + "special-func", specialFunc);
+                    method.SetAttributeValue(gs + "pinvoke-only", "1");
+                    // (like above)
+                    if (
+                        specialFunc is "copy" or "ref"
+                        && type.Name == gi + "record"
+                        && type.Attribute(glib + "type-name") is not null
+                    )
+                    {
+                        type.Name = glib + "boxed";
+                    }
+                }
+            }
+
             // flag compare methods
 
             var elementsWithCompareFunction = document

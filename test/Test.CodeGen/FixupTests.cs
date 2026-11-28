@@ -236,5 +236,46 @@ namespace GISharp.Test.CodeGen
                 Is.EqualTo("IconName")
             );
         }
+
+        [Test]
+        public void TestSpecialFuncsNamedByGir()
+        {
+            var gir = XDocument.Parse(
+                """
+                <repository xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0">
+                  <namespace name="Test" shared-library="libtest.so.0">
+                    <!-- like PangoAttribute -->
+                    <record name="Attribute" c:type="TestAttribute" copy-function="test_attribute_copy" free-function="test_attribute_destroy">
+                      <method name="copy" c:identifier="test_attribute_copy">
+                        <return-value transfer-ownership="full"><type name="Attribute"/></return-value>
+                        <parameters>
+                          <instance-parameter name="attr" transfer-ownership="none"><type name="Attribute"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <method name="destroy" c:identifier="test_attribute_destroy">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="attr" transfer-ownership="full"><type name="Attribute"/></instance-parameter>
+                        </parameters>
+                      </method>
+                    </record>
+                  </namespace>
+                </repository>
+                """
+            );
+            gir.ApplyBuiltinFixup();
+
+            XNamespace gs = "http://gisharp.org/introspection/gisharp/1.0";
+            string? specialFunc(string name) =>
+                gir.Descendants(gi + "method")
+                    .Single(x => x.Attribute("name")!.Value == name)
+                    .Attribute(gs + "special-func")
+                    ?.Value;
+            Assert.That(specialFunc("copy"), Is.EqualTo("copy"));
+            // by the free-function attribute, since it is not named "free"
+            Assert.That(specialFunc("destroy"), Is.EqualTo("free"));
+        }
     }
 }
