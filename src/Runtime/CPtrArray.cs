@@ -25,10 +25,7 @@ namespace GISharp.Runtime
         private protected CPtrArray(IntPtr handle, int length)
             : base(handle)
         {
-            if (length < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(length));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(length);
             Length = length;
         }
 
@@ -358,10 +355,7 @@ namespace GISharp.Runtime
                 throw new NotSupportedException();
             }
 
-            if (length < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(length));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(length);
 
             Data = new((void*)handle, length);
         }

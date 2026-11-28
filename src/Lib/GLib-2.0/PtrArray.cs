@@ -35,10 +35,7 @@ namespace GISharp.Lib.GLib
 
         static UnmanagedStruct* SizedNew(int reservedSize)
         {
-            if (reservedSize < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(reservedSize));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(reservedSize);
             var ret = g_ptr_array_sized_new((uint)reservedSize);
             GMarshal.PopUnhandledException();
             return ret;
@@ -52,10 +49,7 @@ namespace GISharp.Lib.GLib
             delegate* unmanaged[Cdecl]<IntPtr, void> elementFreeFunc
         )
         {
-            if (reservedSize < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(reservedSize));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(reservedSize);
             var ret = g_ptr_array_new_full((uint)reservedSize, elementFreeFunc);
             GMarshal.PopUnhandledException();
             return ret;
@@ -260,14 +254,8 @@ namespace GISharp.Lib.GLib
         public void RemoveRange(int index, int length)
         {
             var array_ = (UnmanagedStruct*)UnsafeHandle;
-            if (index < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(index));
-            }
-            if (length < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(length));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
+            ArgumentOutOfRangeException.ThrowIfNegative(length);
             if (index + length > array_->Len)
             {
                 throw new ArgumentException("index + length exceeds Count.");
@@ -304,10 +292,7 @@ namespace GISharp.Lib.GLib
         public void SetSize(int length)
         {
             var array_ = (UnmanagedStruct*)UnsafeHandle;
-            if (length < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(length));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(length);
             g_ptr_array_set_size(array_, length);
             GMarshal.PopUnhandledException();
         }
@@ -689,10 +674,7 @@ namespace GISharp.Lib.GLib
         /// <inheritdoc/>
         public void CopyTo(T[] array, int arrayIndex)
         {
-            if (arrayIndex < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(arrayIndex));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(arrayIndex);
             if (Len > array.Length - arrayIndex)
             {
                 throw new ArgumentException("Destination array is not long enough.");

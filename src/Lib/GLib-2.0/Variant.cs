@@ -854,10 +854,7 @@ namespace GISharp.Lib.GLib
             {
                 throw new InvalidOperationException();
             }
-            if (index < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(index));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
         }
 
         partial void CheckGetDoubleArgs()

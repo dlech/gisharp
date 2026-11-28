@@ -87,10 +87,7 @@ namespace GISharp.Lib.GObject
         /// <returns>The return value of the closure invocation</returns>
         public T Invoke<T>(params object?[] paramValues)
         {
-            if (paramValues is null)
-            {
-                throw new ArgumentNullException(nameof(paramValues));
-            }
+            ArgumentNullException.ThrowIfNull(paramValues);
 
             var this_ = (UnmanagedStruct*)UnsafeHandle;
             var returnValue = new Value(typeof(T).ToGType());

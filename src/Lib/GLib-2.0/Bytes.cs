@@ -15,14 +15,8 @@ namespace GISharp.Lib.GLib
     {
         static partial void CheckNewFromBytesArgs(Bytes bytes, int offset, int length)
         {
-            if (offset < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(offset));
-            }
-            if (length < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(length));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(offset);
+            ArgumentOutOfRangeException.ThrowIfNegative(length);
             if (offset + length > bytes.Size)
             {
                 throw new ArgumentException("offset + length exceeds size");

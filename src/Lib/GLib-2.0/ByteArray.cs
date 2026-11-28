@@ -134,10 +134,7 @@ namespace GISharp.Lib.GLib
         /// <inheritdoc/>
         void IList<byte>.RemoveAt(int index)
         {
-            if (index < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(index));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
             RemoveIndex((uint)index);
         }
 
@@ -186,10 +183,7 @@ namespace GISharp.Lib.GLib
         /// <param name="arrayIndex">The starting index of <paramref name="array"/>.</param>
         public void CopyTo(byte[] array, int arrayIndex)
         {
-            if (arrayIndex < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(arrayIndex));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(arrayIndex);
             if (arrayIndex + Length > array.Length)
             {
                 throw new ArgumentException("Destination array is not long enough.");

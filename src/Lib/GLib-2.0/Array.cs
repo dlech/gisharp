@@ -42,10 +42,7 @@ namespace GISharp.Lib.GLib
             int elementSize
         )
         {
-            if (elementSize < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(elementSize));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(elementSize);
             var zeroTerminated_ = zeroTerminated.ToBoolean();
             var clear_ = clear.ToBoolean();
             var ret_ = g_array_new(zeroTerminated_, clear_, (uint)elementSize);
@@ -60,14 +57,8 @@ namespace GISharp.Lib.GLib
             int reservedSize
         )
         {
-            if (elementSize < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(elementSize));
-            }
-            if (reservedSize < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(reservedSize));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(elementSize);
+            ArgumentOutOfRangeException.ThrowIfNegative(reservedSize);
             var zeroTerminated_ = zeroTerminated.ToBoolean();
             var clear_ = clear.ToBoolean();
             var ret_ = g_array_sized_new(
@@ -241,10 +232,7 @@ namespace GISharp.Lib.GLib
         public void SetSize(int length)
         {
             var array_ = (UnmanagedStruct*)UnsafeHandle;
-            if (length < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(length));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(length);
             g_array_set_size(array_, (uint)length);
             GMarshal.PopUnhandledException();
         }
@@ -536,10 +524,7 @@ namespace GISharp.Lib.GLib
         /// <inheritdoc/>
         public void CopyTo(T[] array, int arrayIndex)
         {
-            if (arrayIndex < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(arrayIndex));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(arrayIndex);
             if (arrayIndex + Length > array.Length)
             {
                 throw new ArgumentException("Destination array is not long enough.");

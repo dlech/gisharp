@@ -57,15 +57,9 @@ namespace GISharp.CodeGen
         /// <param name="writer">TextWriter where the YAML will be written</param>
         public static void GenerateFixupFile(this XDocument gir, TextWriter writer)
         {
-            if (gir is null)
-            {
-                throw new ArgumentNullException(nameof(gir));
-            }
+            ArgumentNullException.ThrowIfNull(gir);
 
-            if (writer is null)
-            {
-                throw new ArgumentNullException(nameof(writer));
-            }
+            ArgumentNullException.ThrowIfNull(writer);
 
             var names = gir.Element(gi + "repository")
                 .Element(gi + "namespace")
@@ -95,10 +89,7 @@ namespace GISharp.CodeGen
         /// <param name="yaml"/>YAML text data</param>
         public static Command[] Parse(TextReader reader)
         {
-            if (reader is null)
-            {
-                throw new ArgumentNullException(nameof(reader));
-            }
+            ArgumentNullException.ThrowIfNull(reader);
 
             // we expect everything lower-case and hyphenated
             var hyphenator = HyphenatedNamingConvention.Instance;
@@ -133,15 +124,9 @@ namespace GISharp.CodeGen
         /// </returns>
         public static int ApplyFixup(this XDocument document, IEnumerable<Command> commands)
         {
-            if (document is null)
-            {
-                throw new ArgumentNullException(nameof(document));
-            }
+            ArgumentNullException.ThrowIfNull(document);
 
-            if (commands is null)
-            {
-                throw new ArgumentNullException(nameof(commands));
-            }
+            ArgumentNullException.ThrowIfNull(commands);
 
             commands = commands.ToList();
             var misses = 0;
@@ -1854,10 +1839,7 @@ namespace GISharp.CodeGen
 
         public static string GetXPath(this XElement element)
         {
-            if (element is null)
-            {
-                throw new ArgumentNullException(nameof(element));
-            }
+            ArgumentNullException.ThrowIfNull(element);
 
             var builder = new StringBuilder();
             foreach (var e in element.AncestorsAndSelf().Reverse())

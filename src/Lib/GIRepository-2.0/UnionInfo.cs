@@ -44,10 +44,7 @@ namespace GISharp.Lib.GIRepository
 
         partial void CheckGetDiscriminatorArgs(int n)
         {
-            if (n >= NFields)
-            {
-                throw new ArgumentOutOfRangeException(nameof(n));
-            }
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(n, NFields);
         }
     }
 }

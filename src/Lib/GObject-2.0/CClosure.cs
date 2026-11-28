@@ -11,10 +11,7 @@ namespace GISharp.Lib.GObject
     {
         private static Closure.UnmanagedStruct* New(Delegate callbackFunc)
         {
-            if (callbackFunc is null)
-            {
-                throw new ArgumentNullException(nameof(callbackFunc));
-            }
+            ArgumentNullException.ThrowIfNull(callbackFunc);
 
             var callbackFunc_ = (delegate* unmanaged[Cdecl]<void>)
                 callbackFunc.GetCClosureUnmanagedFunctionPointer();

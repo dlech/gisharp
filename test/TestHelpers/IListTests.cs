@@ -316,10 +316,7 @@ namespace GISharp.Test
 
         void AssertNotDisposed()
         {
-            if (isDisposed)
-            {
-                throw new ObjectDisposedException(string.Empty);
-            }
+            ObjectDisposedException.ThrowIf(isDisposed, this);
         }
 
         public int Count

@@ -31,10 +31,7 @@ namespace GISharp.Runtime
                 this.handle = IntPtr.Zero;
                 throw new NotSupportedException();
             }
-            if (length < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(length));
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(length);
             Length = length;
         }
 

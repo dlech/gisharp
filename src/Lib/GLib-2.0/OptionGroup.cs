@@ -129,10 +129,7 @@ namespace GISharp.Lib.GLib
             OptionFlags flags = OptionFlags.None
         )
         {
-            if (callback is null)
-            {
-                throw new ArgumentNullException(nameof(callback));
-            }
+            ArgumentNullException.ThrowIfNull(callback);
 
             var longName_ = AllocString(
                 longName ?? throw new ArgumentNullException(nameof(longName))
@@ -173,10 +170,7 @@ namespace GISharp.Lib.GLib
             OptionFlags flags = OptionFlags.None
         )
         {
-            if (callback is null)
-            {
-                throw new ArgumentNullException(nameof(callback));
-            }
+            ArgumentNullException.ThrowIfNull(callback);
 
             var longName_ = AllocString(
                 longName ?? throw new ArgumentNullException(nameof(longName))
@@ -221,10 +215,7 @@ namespace GISharp.Lib.GLib
             OptionFlags flags = OptionFlags.None
         )
         {
-            if (callback is null)
-            {
-                throw new ArgumentNullException(nameof(callback));
-            }
+            ArgumentNullException.ThrowIfNull(callback);
 
             var this_ = UnsafeHandle;
             var longName_ = AllocString(
@@ -269,10 +260,7 @@ namespace GISharp.Lib.GLib
             OptionFlags flags = OptionFlags.None
         )
         {
-            if (callback is null)
-            {
-                throw new ArgumentNullException(nameof(callback));
-            }
+            ArgumentNullException.ThrowIfNull(callback);
 
             var this_ = UnsafeHandle;
             var longName_ = AllocString(
@@ -318,10 +306,7 @@ namespace GISharp.Lib.GLib
             OptionFlags flags = OptionFlags.None
         )
         {
-            if (callback is null)
-            {
-                throw new ArgumentNullException(nameof(callback));
-            }
+            ArgumentNullException.ThrowIfNull(callback);
 
             var this_ = UnsafeHandle;
             var longName_ = AllocString(
@@ -367,10 +352,7 @@ namespace GISharp.Lib.GLib
             OptionFlags flags = OptionFlags.None
         )
         {
-            if (callback is null)
-            {
-                throw new ArgumentNullException(nameof(callback));
-            }
+            ArgumentNullException.ThrowIfNull(callback);
 
             var this_ = UnsafeHandle;
             var longName_ = AllocString(
@@ -416,10 +398,7 @@ namespace GISharp.Lib.GLib
             OptionFlags flags = OptionFlags.None
         )
         {
-            if (callback is null)
-            {
-                throw new ArgumentNullException(nameof(callback));
-            }
+            ArgumentNullException.ThrowIfNull(callback);
 
             var this_ = UnsafeHandle;
             var longName_ = AllocString(
@@ -464,10 +443,7 @@ namespace GISharp.Lib.GLib
             OptionFlags flags = OptionFlags.None
         )
         {
-            if (callback is null)
-            {
-                throw new ArgumentNullException(nameof(callback));
-            }
+            ArgumentNullException.ThrowIfNull(callback);
 
             var this_ = UnsafeHandle;
             var longName_ = AllocString(

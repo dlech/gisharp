@@ -1138,10 +1138,7 @@ namespace GISharp.Runtime
         /// </summary>
         public bool Equals(Utf8 other)
         {
-            if (other is null)
-            {
-                throw new ArgumentNullException(nameof(other));
-            }
+            ArgumentNullException.ThrowIfNull(other);
 
             // same as ByteString (disposed strings are only equal to themselves)
             return base.Equals(other);

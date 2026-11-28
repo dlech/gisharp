@@ -32,10 +32,7 @@ namespace GISharp.Runtime
         {
             get
             {
-                if (handle == IntPtr.Zero)
-                {
-                    throw new ObjectDisposedException(null);
-                }
+                ObjectDisposedException.ThrowIf(handle == IntPtr.Zero, this);
                 return handle;
             }
         }
