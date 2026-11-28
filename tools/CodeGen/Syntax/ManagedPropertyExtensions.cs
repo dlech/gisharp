@@ -26,6 +26,14 @@ namespace GISharp.CodeGen.Syntax
                 .WithModifiers(property.GetCommonAccessModifiers())
                 .WithAttributeLists(property.GetCommonAttributeLists());
 
+            // also the GObject property (so it is found by its name, e.g. for
+            // PropertyChanged)
+            var gobjectProperty = property.GObjectProperty;
+            if (gobjectProperty is not null)
+            {
+                syntax = syntax.AddAttributeLists(gobjectProperty.GetGPropertyAttributeList());
+            }
+
             var getter = property.Getter;
             if (getter is Function)
             {
@@ -76,6 +84,17 @@ namespace GISharp.CodeGen.Syntax
                     .WithExpressionBody(ArrowExpressionClause(setterExpression))
                     .WithSemicolonToken(Token(SemicolonToken));
                 // TODO: it is possible that setter might have different access modifier
+                syntax = syntax.AddAccessorListAccessors(setAccessor);
+            }
+            else if (
+                gobjectProperty is { IsWriteable: true, IsConstructOnly: false }
+                && property.Getter is not Function
+            )
+            {
+                // no C setter, but the GObject property can be set
+                var setAccessor = AccessorDeclaration(SetAccessorDeclaration)
+                    .WithExpressionBody(ArrowExpressionClause(gobjectProperty.GetSetExpression()))
+                    .WithSemicolonToken(Token(SemicolonToken));
                 syntax = syntax.AddAccessorListAccessors(setAccessor);
             }
 

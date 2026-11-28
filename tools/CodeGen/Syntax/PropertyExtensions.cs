@@ -20,7 +20,7 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         public static PropertyDeclarationSyntax GetDeclaration(this Property property)
         {
-            var type = ParseTypeName(property.Type.GetManagedType());
+            var type = ParseTypeName(property.GetManagedType());
 
             // TODO: is there a way to tell if properties are not nullable?
             if (!property.Type.IsValueType())
@@ -78,7 +78,10 @@ namespace GISharp.CodeGen.Syntax
             return ParseExpression(expression);
         }
 
-        static ExpressionSyntax GetSetExpression(this Property property)
+        /// <summary>
+        /// Gets the expression for setting the GObject property to <c>value</c>
+        /// </summary>
+        internal static ExpressionSyntax GetSetExpression(this Property property)
         {
             var expression = $"SetProperty(\"{property.GirName}\", value)";
             return ParseExpression(expression);
@@ -89,7 +92,7 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         public static PropertyDeclarationSyntax GetInterfaceDeclaration(this Property property)
         {
-            var type = ParseTypeName(property.Type.GetManagedType());
+            var type = ParseTypeName(property.GetManagedType());
 
             // TODO: is there a way to tell if properties are not nullable?
             if (!property.Type.IsValueType())
@@ -146,7 +149,7 @@ namespace GISharp.CodeGen.Syntax
             string interfaceType
         )
         {
-            var type = ParseTypeName(property.Type.GetManagedType());
+            var type = ParseTypeName(property.GetManagedType());
 
             if (!property.Type.IsValueType())
             {
@@ -177,7 +180,18 @@ namespace GISharp.CodeGen.Syntax
             return syntax;
         }
 
-        static AttributeListSyntax GetGPropertyAttributeList(this Property property)
+        /// <summary>
+        /// Gets the managed type of the property (without nullability)
+        /// </summary>
+        static string GetManagedType(this Property property) =>
+            // strings are System.String, like in methods (Value.Get()
+            // returns them as such)
+            property.Type.GirName == "utf8"
+            && property.Type is not Gir.Array
+                ? "string"
+                : property.Type.GetManagedType();
+
+        internal static AttributeListSyntax GetGPropertyAttributeList(this Property property)
         {
             // create the attribute
             var attrName = ParseName(typeof(GPropertyAttribute).FullName);
@@ -226,6 +240,11 @@ namespace GISharp.CodeGen.Syntax
 
             foreach (var property in properties)
             {
+                if (property.IsMerged)
+                {
+                    // declared as the managed property of its getter
+                    continue;
+                }
                 try
                 {
                     if (forInterface)

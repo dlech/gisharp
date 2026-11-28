@@ -27,6 +27,12 @@ namespace GISharp.CodeGen.Gir
         public GIFunction Setter => _Setter.Value;
         readonly Lazy<GIFunction> _Setter;
 
+        /// <summary>
+        /// Gets the GObject property that this property also is, if any
+        /// </summary>
+        public Property GObjectProperty => _GObjectProperty.Value;
+        readonly Lazy<Property> _GObjectProperty;
+
         public ManagedProperty(XElement element, GirNode parent)
             : base(element, parent)
         {
@@ -41,6 +47,21 @@ namespace GISharp.CodeGen.Gir
             _Type = new(LazyGetType, false);
             _Getter = new(LazyGetGetter, false);
             _Setter = new(LazyGetSetter, false);
+            _GObjectProperty = new(LazyGetGObjectProperty, false);
+        }
+
+        Property LazyGetGObjectProperty()
+        {
+            var name = Element.Attribute(gs + "gobject-property")?.Value;
+            if (name is null)
+            {
+                return null;
+            }
+            return (Property)GetNode(
+                Element
+                    .Parent.Elements(gi + "property")
+                    .Single(x => x.Attribute("name").Value == name)
+            );
         }
 
         GIType LazyGetType() =>

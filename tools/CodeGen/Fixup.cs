@@ -1624,16 +1624,40 @@ namespace GISharp.CodeGen
                 element.SetAttributeValue(gs + "access-modifiers", "private");
             }
 
-            // fix conflicting property names
+            // merge GObject properties with the managed property of their
+            // getter, or fix conflicting property names
 
             foreach (var element in document.Descendants(gi + "property"))
             {
                 var managedName = element.Attribute(gs + "managed-name").Value;
-                var managedPropertyElement = element
-                    .Parent.Elements(gs + "managed-property")
-                    .SingleOrDefault(x => x.Attribute(gs + "managed-name").Value == managedName);
+                var getter = element.Attribute("getter")?.Value;
+                // the managed property of the getter may have another name
+                // (e.g. IsClosed for "closed")
+                var managedPropertyElement = (
+                    getter is null
+                        ? null
+                        : element
+                            .Parent.Elements(gs + "managed-property")
+                            .SingleOrDefault(x => x.Attribute("name").Value == getter)
+                )
+                    ?? element
+                        .Parent.Elements(gs + "managed-property")
+                        .SingleOrDefault(x =>
+                            x.Attribute(gs + "managed-name").Value == managedName
+                        );
                 if (managedPropertyElement is null)
                 {
+                    continue;
+                }
+                if (getter is not null && getter == managedPropertyElement.Attribute("name").Value)
+                {
+                    // one C# property that uses the C getter (and setter)
+                    // and is known as the GObject property
+                    managedPropertyElement.SetAttributeValue(
+                        gs + "gobject-property",
+                        element.Attribute("name").Value
+                    );
+                    element.SetAttributeValue(gs + "merged", "1");
                     continue;
                 }
                 element.SetAttributeValue(gs + "managed-name", managedName + "_");

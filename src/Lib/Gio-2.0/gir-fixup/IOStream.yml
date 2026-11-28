@@ -1,12 +1,6 @@
 
 ### IOStream ###
 
-# match getter method name
-- !set-attribute
-  name: gs:managed-name
-  value: IsClosed_
-  xpath: gi:repository/gi:namespace/gi:class[@name='IOStream']/gi:property[@name='closed']
-
 # Set default value for io_priority parameter
 - !set-attribute
   name: gs:default

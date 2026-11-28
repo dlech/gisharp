@@ -94,7 +94,7 @@ namespace GISharp.CodeGen.Syntax
         {
             var interfaceType = @interface.GetManagedType();
             var members = List<MemberDeclarationSyntax>();
-            foreach (var property in @interface.Properties)
+            foreach (var property in @interface.Properties.Where(x => !x.IsMerged))
             {
                 try
                 {

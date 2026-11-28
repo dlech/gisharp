@@ -30,6 +30,12 @@ namespace GISharp.CodeGen.Gir
         public bool IsConstructOnly { get; }
 
         /// <summary>
+        /// Gets if the property is part of the managed property of its getter
+        /// (and so is not declared on its own)
+        /// </summary>
+        public bool IsMerged => Element.Attribute(gs + "merged").AsBool(false);
+
+        /// <summary>
         /// Gets the ownership transfer of the property
         /// </summary>
         public Transfer Ownership { get; }
