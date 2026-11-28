@@ -4851,7 +4851,7 @@ a certain case, your code will still work.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <function name="domain_register" c:identifier="g_error_domain_register" version="2.68" gs:dll-name="glib-2.0" gs:managed-name="DomainRegister">
+      <function name="domain_register" c:identifier="g_error_domain_register" version="2.68" gs:dll-name="glib-2.0" gs:managed-name="DomainRegister" gs:failed-to-generate="1">
         <doc xml:space="preserve" filename="glib/gerror.c" line="158">This function registers an extended #GError domain.
 @error_type_name will be duplicated. Otherwise does the same as
 g_error_domain_register_static().</doc>
@@ -4905,7 +4905,7 @@ g_error_domain_register_static().</doc>
           </parameter>
         </gs:managed-parameters>
       </function>
-      <function name="domain_register_static" c:identifier="g_error_domain_register_static" version="2.68" gs:dll-name="glib-2.0" gs:managed-name="DomainRegisterStatic">
+      <function name="domain_register_static" c:identifier="g_error_domain_register_static" version="2.68" gs:dll-name="glib-2.0" gs:managed-name="DomainRegisterStatic" gs:failed-to-generate="1">
         <doc xml:space="preserve" filename="glib/gerror.c" line="105">This function registers an extended #GError domain.
 
 @error_type_name should not be freed. @error_type_private_size must
@@ -9857,7 +9857,7 @@ element than the start of the list. Use g_list_insert_before() instead.</doc>
           </parameter>
         </gs:managed-parameters>
       </function>
-      <function name="push_allocator" c:identifier="g_list_push_allocator" deprecated="1" deprecated-version="2.10" introspectable="1" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="PushAllocator">
+      <function name="push_allocator" c:identifier="g_list_push_allocator" deprecated="1" deprecated-version="2.10" introspectable="1" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="PushAllocator" gs:failed-to-generate="1">
         <source-position filename="glib/deprecated/gallocator.h" line="74" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <type name="none" c:type="void" />
@@ -10838,7 +10838,7 @@ see `g_file_supports_thread_contexts()`.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="pusher_new" c:identifier="g_main_context_pusher_new" version="2.64" gs:dll-name="glib-2.0" gs:managed-name="PusherNew">
+      <method name="pusher_new" c:identifier="g_main_context_pusher_new" version="2.64" gs:dll-name="glib-2.0" gs:managed-name="PusherNew" gs:failed-to-generate="1">
         <doc xml:space="preserve" filename="glib/gmain.h" line="594">Push @main_context as the new thread-default main context for the current
 thread, using [method@GLib.MainContext.push_thread_default], and return a
 new [alias@GLib.MainContextPusher]. Pop with g_main_context_pusher_free().
@@ -15472,7 +15472,7 @@ which is the new start of the #GSList</doc>
           </parameter>
         </gs:managed-parameters>
       </function>
-      <function name="push_allocator" c:identifier="g_slist_push_allocator" deprecated="1" deprecated-version="2.10" introspectable="1" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="PushAllocator">
+      <function name="push_allocator" c:identifier="g_slist_push_allocator" deprecated="1" deprecated-version="2.10" introspectable="1" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="PushAllocator" gs:failed-to-generate="1">
         <source-position filename="glib/deprecated/gallocator.h" line="78" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <type name="none" c:type="void" />
@@ -17377,7 +17377,7 @@ as if the function always returns `FALSE`.</doc>
         </parameter>
       </gs:managed-parameters>
     </callback>
-    <callback name="SourceFuncsDispatchFunc" c:type="GSourceFuncsDispatchFunc" version="2.82" introspectable="1" gs:dll-name="glib-2.0" gs:managed-name="SourceFuncsDispatchFunc">
+    <callback name="SourceFuncsDispatchFunc" c:type="GSourceFuncsDispatchFunc" version="2.82" introspectable="1" gs:dll-name="glib-2.0" gs:managed-name="SourceFuncsDispatchFunc" gs:failed-to-generate="1">
       <doc xml:space="preserve" filename="glib/gmain.h" line="359">Dispatches the source callback.
 
 Called to dispatch the event source, after it has returned

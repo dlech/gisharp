@@ -2662,7 +2662,7 @@ If no action of this name is in the map then nothing happens.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="remove_action_entries" c:identifier="g_action_map_remove_action_entries" version="2.78" gs:dll-name="gio-2.0" gs:managed-name="RemoveActionEntries" gs:extension-method="1">
+      <method name="remove_action_entries" c:identifier="g_action_map_remove_action_entries" version="2.78" gs:dll-name="gio-2.0" gs:managed-name="RemoveActionEntries" gs:extension-method="1" gs:failed-to-generate="1">
         <doc xml:space="preserve" filename="gio/gactionmap.c" line="280">Remove actions from a [iface@Gio.ActionMap]. This is meant as the reverse of
 [method@Gio.ActionMap.add_action_entries].
 
