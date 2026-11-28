@@ -403,10 +403,10 @@ invocation of <paramref name="function"/>.
 This function is the same as <c>GLib.MainContext.invoke</c> except that it
 lets you specify the priority in case <paramref name="function"/> ends up being
 scheduled as an idle and also lets you give a <c>GLib.DestroyNotify</c>
-for <paramref name="data"/>.
+for <c>data</c>.
 </para>
 <para>
-The <paramref name="notify"/> function should not assume that it is called from any particular
+The <c>notify</c> function should not assume that it is called from any particular
 thread or with any particular context acquired.
 </para>
 </remarks>

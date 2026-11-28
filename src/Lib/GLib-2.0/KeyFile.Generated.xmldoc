@@ -230,7 +230,7 @@ Returns all groups in the key file loaded with this instance.
 <remarks>
 <para>
 The array of returned groups will be `NULL`-terminated, so
-<paramref name="length"/> may optionally be `NULL`.
+<c>length</c> may optionally be `NULL`.
 </para>
 </remarks>
 </member>
@@ -486,7 +486,7 @@ Returns all keys for the group name <paramref name="groupName"/>.
 </summary>
 <remarks>
 <para>
-The array of returned keys will be `NULL`-terminated, so <paramref name="length"/> may
+The array of returned keys will be `NULL`-terminated, so <c>length</c> may
 optionally be `NULL`. If the <paramref name="groupName"/> cannot be found,
 <see cref="KeyFileError.GroupNotFound"/> is returned.
 </para>
@@ -599,7 +599,7 @@ If <paramref name="key"/> cannot be found then <see cref="KeyFileError.KeyNotFou
 returned. If the values associated
 with <paramref name="key"/> cannot be interpreted or no suitable translations
 can be found then the untranslated values are returned. The
-returned array is `NULL`-terminated, so <paramref name="length"/> may optionally
+returned array is `NULL`-terminated, so <c>length</c> may optionally
 be `NULL`.
 </para>
 </remarks>

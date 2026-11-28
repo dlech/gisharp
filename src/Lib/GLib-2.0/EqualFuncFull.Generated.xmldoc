@@ -8,7 +8,7 @@ and <c>false</c> otherwise.
 </summary>
 <remarks>
 <para>
-This is a version of <see cref="EqualFunc"/> which provides a <paramref name="userData"/> closure from
+This is a version of <see cref="EqualFunc"/> which provides a <c>userData</c> closure from
 the caller.
 </para>
 </remarks>

@@ -62,7 +62,7 @@ On error
 <member name='InputStream.CloseAsync(int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Requests an asynchronous closes of the stream, releasing resources related to it.
-When the operation is finished <paramref name="callback"/> will be called.
+When the operation is finished <c>callback</c> will be called.
 You can then call g_input_stream_close_finish() to get the result of the
 operation.
 </summary>
@@ -215,7 +215,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore
 <member name='InputStream.ReadAsync(System.Memory&lt;byte&gt;,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Request an asynchronous read of the length of <paramref name="buffer"/> bytes from the stream into the buffer
-starting at <paramref name="buffer"/>. When the operation is finished <paramref name="callback"/> will be called.
+starting at <paramref name="buffer"/>. When the operation is finished <c>callback</c> will be called.
 You can then call g_input_stream_read_finish() to get the result of the
 operation.
 </summary>
@@ -308,7 +308,7 @@ On error
 <member name='InputStream.ReadBytesAsync(int,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Request an asynchronous read of <paramref name="count"/> bytes from the stream into a
-new #GBytes. When the operation is finished <paramref name="callback"/> will be
+new #GBytes. When the operation is finished <c>callback</c> will be
 called. You can then call g_input_stream_read_bytes_finish() to get the
 result of the operation.
 </summary>
@@ -395,7 +395,7 @@ On error
 <member name='InputStream.SkipAsync(int,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Request an asynchronous skip of <paramref name="count"/> bytes from the stream.
-When the operation is finished <paramref name="callback"/> will be called.
+When the operation is finished <c>callback</c> will be called.
 You can then call g_input_stream_skip_finish() to get the result
 of the operation.
 </summary>

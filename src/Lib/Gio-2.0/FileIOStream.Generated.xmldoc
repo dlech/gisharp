@@ -55,7 +55,7 @@ On error
 <member name='FileIOStream.QueryInfoAsync(string,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Asynchronously queries this instance for a <see cref="FileInfo"/>. When completed,
-<paramref name="callback"/> will be called with a <see cref="IAsyncResult"/> which can be used to
+<c>callback</c> will be called with a <see cref="IAsyncResult"/> which can be used to
 finish the operation with g_file_io_stream_query_info_finish().
 </summary>
 <remarks>

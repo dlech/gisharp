@@ -685,13 +685,13 @@ called from the source’s dispatch function.
 <remarks>
 <para>
 The exact type of <paramref name="func"/> depends on the type of source; ie. you
-should not count on <paramref name="func"/> being called with <paramref name="data"/> as its first
+should not count on <paramref name="func"/> being called with <c>data</c> as its first
 parameter. Cast <paramref name="func"/> with <c>GLib.SOURCE_FUNC</c> to avoid warnings about
 incompatible function types.
 </para>
 <para>
 See [main loop memory management](main-loop.html#memory-management-of-sources) for details
-on how to handle memory management of <paramref name="data"/>.
+on how to handle memory management of <c>data</c>.
 </para>
 <para>
 Typically, you won’t use this function. Instead use functions specific

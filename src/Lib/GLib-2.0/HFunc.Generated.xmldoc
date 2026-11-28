@@ -3,7 +3,7 @@
 <member name='HFunc'>
 <summary>
 Specifies the type of the function passed to g_hash_table_foreach().
-It is called with each key/value pair, together with the <paramref name="userData"/>
+It is called with each key/value pair, together with the <c>userData</c>
 parameter which is passed to g_hash_table_foreach().
 </summary>
 </member>

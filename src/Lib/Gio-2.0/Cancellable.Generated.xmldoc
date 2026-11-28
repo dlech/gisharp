@@ -182,7 +182,7 @@ if it had not been previously cancelled at the time
 took place, returning a non-zero value).
 </para>
 <para>
-<paramref name="dataDestroyFunc"/> will be called when the handler is
+<c>dataDestroyFunc</c> will be called when the handler is
 disconnected, or immediately if the cancellable is already
 cancelled.
 </para>

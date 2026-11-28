@@ -435,7 +435,7 @@ was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
 <para>
 If <paramref name="progressCallback"/> is not <c>null</c>, then the operation can be monitored
 by setting this to a <see cref="FileProgressCallback"/> function.
-<paramref name="progressCallbackData"/> will be passed to this function. It is guaranteed
+<c>progressCallbackData</c> will be passed to this function. It is guaranteed
 that this callback will be called after all data has been transferred with
 the total number of bytes copied during the operation.
 </para>
@@ -1330,7 +1330,7 @@ with g_format_size() in order to get something reasonable for showing
 in a user interface.
 </para>
 <para>
-<paramref name="progressCallback"/> and <paramref name="progressData"/> can be given to request
+<paramref name="progressCallback"/> and <c>progressData</c> can be given to request
 periodic progress updates while scanning.  See the documentation for
 <see cref="FileMeasureProgressCallback"/> for information about when and how the
 callback will be invoked.
@@ -1450,7 +1450,7 @@ was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
 <para>
 If <paramref name="progressCallback"/> is not <c>null</c>, then the operation can be monitored
 by setting this to a <see cref="FileProgressCallback"/> function.
-<paramref name="progressCallbackData"/> will be passed to this function. It is
+<c>progressCallbackData</c> will be passed to this function. It is
 guaranteed that this callback will be called after all data has been
 transferred with the total number of bytes copied during the operation.
 </para>
@@ -2874,7 +2874,7 @@ For more details, see <see cref="File.AppendTo(GISharp.Lib.Gio.IFile,GISharp.Lib
 the synchronous version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called.
+When the operation is finished, <c>callback</c> will be called.
 You can then call g_file_append_to_finish() to get the result
 of the operation.
 </para>
@@ -2956,7 +2956,7 @@ was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
 <para>
 If <paramref name="progressCallback"/> is not <c>null</c>, then the operation can be monitored
 by setting this to a <see cref="FileProgressCallback"/> function.
-<paramref name="progressCallbackData"/> will be passed to this function. It is guaranteed
+<c>progressCallbackData</c> will be passed to this function. It is guaranteed
 that this callback will be called after all data has been transferred with
 the total number of bytes copied during the operation.
 </para>
@@ -3014,11 +3014,11 @@ asynchronously. For details of the behaviour, see <see cref="File.Copy(GISharp.L
 <para>
 If <paramref name="progressCallback"/> is not <c>null</c>, then that function that will be called
 just like in <see cref="File.Copy(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback,GISharp.Lib.Gio.Cancellable)"/>. The callback will run in the default main context
-of the thread calling <see cref="File.CopyAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,int,GISharp.Lib.Gio.Cancellable,GISharp.Lib.Gio.FileProgressCallback)"/> — the same context as <paramref name="callback"/> is
+of the thread calling <see cref="File.CopyAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,int,GISharp.Lib.Gio.Cancellable,GISharp.Lib.Gio.FileProgressCallback)"/> — the same context as <c>callback</c> is
 run in.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called. You can then call
+When the operation is finished, <c>callback</c> will be called. You can then call
 g_file_copy_finish() to get the result of the operation.
 </para>
 </remarks>
@@ -3135,7 +3135,7 @@ For more details, see <see cref="File.Create(GISharp.Lib.Gio.IFile,GISharp.Lib.G
 the synchronous version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called.
+When the operation is finished, <c>callback</c> will be called.
 You can then call g_file_create_finish() to get the result
 of the operation.
 </para>
@@ -3218,7 +3218,7 @@ For more details, see <see cref="File.CreateReadwrite(GISharp.Lib.Gio.IFile,GISh
 the synchronous version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called.
+When the operation is finished, <c>callback</c> will be called.
 You can then call g_file_create_readwrite_finish() to get
 the result of the operation.
 </para>
@@ -3668,7 +3668,7 @@ embedded resource instead of a copy. Otherwise, this is equivalent to calling
 <see cref="File.LoadContentsAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/> and g_bytes_new_take().
 </para>
 <para>
-<paramref name="callback"/> should call g_file_load_bytes_finish() to get the result of this
+<c>callback</c> should call g_file_load_bytes_finish() to get the result of this
 asynchronous operation.
 </para>
 <para>
@@ -3725,10 +3725,10 @@ For more details, see <see cref="File.LoadContents(GISharp.Lib.Gio.IFile,out GIS
 the synchronous version of this call.
 </para>
 <para>
-When the load operation has completed, <paramref name="callback"/> will be called
+When the load operation has completed, <c>callback</c> will be called
 with <c>user</c> data. To finish the operation, call
 g_file_load_contents_finish() with the <see cref="IAsyncResult"/> returned by
-the <paramref name="callback"/>.
+the <c>callback</c>.
 </para>
 <para>
 If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled by
@@ -3927,7 +3927,7 @@ with g_format_size() in order to get something reasonable for showing
 in a user interface.
 </para>
 <para>
-<paramref name="progressCallback"/> and <paramref name="progressData"/> can be given to request
+<paramref name="progressCallback"/> and <c>progressData</c> can be given to request
 periodic progress updates while scanning.  See the documentation for
 <see cref="FileMeasureProgressCallback"/> for information about when and how the
 callback will be invoked.
@@ -4046,7 +4046,7 @@ was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
 <para>
 If <paramref name="progressCallback"/> is not <c>null</c>, then the operation can be monitored
 by setting this to a <see cref="FileProgressCallback"/> function.
-<paramref name="progressCallbackData"/> will be passed to this function. It is
+<c>progressCallbackData</c> will be passed to this function. It is
 guaranteed that this callback will be called after all data has been
 transferred with the total number of bytes copied during the operation.
 </para>
@@ -4100,11 +4100,11 @@ Asynchronously moves a file <paramref name="source"/> to the location of <paramr
 <para>
 If <paramref name="progressCallback"/> is not <c>null</c>, then that function that will be called
 just like in <see cref="File.Move(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback,GISharp.Lib.Gio.Cancellable)"/>. The callback will run in the default main context
-of the thread calling <see cref="File.MoveAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback,int,GISharp.Lib.Gio.Cancellable)"/> — the same context as <paramref name="callback"/> is
+of the thread calling <see cref="File.MoveAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback,int,GISharp.Lib.Gio.Cancellable)"/> — the same context as <c>callback</c> is
 run in.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called. You can then call
+When the operation is finished, <c>callback</c> will be called. You can then call
 g_file_move_finish() to get the result of the operation.
 </para>
 </remarks>
@@ -4178,7 +4178,7 @@ For more details, see <see cref="File.OpenReadwrite(GISharp.Lib.Gio.IFile,GIShar
 the synchronous version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called.
+When the operation is finished, <c>callback</c> will be called.
 You can then call g_file_open_readwrite_finish() to get
 the result of the operation.
 </para>
@@ -4228,7 +4228,7 @@ triggering the cancellable object from another thread. If the operation
 was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called.
+When the operation is finished, <c>callback</c> will be called.
 You can then call <see cref="File.MountMountableFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)"/> to get
 the result of the operation.
 </para>
@@ -4380,7 +4380,7 @@ For more details, see <see cref="File.QueryFilesystemInfo(GISharp.Lib.Gio.IFile,
 synchronous version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called. You can
+When the operation is finished, <c>callback</c> will be called. You can
 then call g_file_query_info_finish() to get the result of the
 operation.
 </para>
@@ -4488,7 +4488,7 @@ For more details, see <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GIS
 version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called. You can
+When the operation is finished, <c>callback</c> will be called. You can
 then call g_file_query_info_finish() to get the result of the operation.
 </para>
 </remarks>
@@ -4617,7 +4617,7 @@ For more details, see <see cref="File.Read(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio
 the synchronous version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called.
+When the operation is finished, <c>callback</c> will be called.
 You can then call g_file_read_finish() to get the result
 of the operation.
 </para>
@@ -4723,7 +4723,7 @@ For more details, see <see cref="File.Replace(GISharp.Lib.Gio.IFile,string,bool,
 the synchronous version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called.
+When the operation is finished, <c>callback</c> will be called.
 You can then call g_file_replace_finish() to get the result
 of the operation.
 </para>
@@ -4812,7 +4812,7 @@ current entity tag.
 </summary>
 <remarks>
 <para>
-When this operation has completed, <paramref name="callback"/> will be called with
+When this operation has completed, <c>callback</c> will be called with
 <c>userUser</c> data, and the operation can be finalized with
 g_file_replace_contents_finish().
 </para>
@@ -4827,7 +4827,7 @@ make a backup of <paramref name="file"/>.
 </para>
 <para>
 Note that no copy of <paramref name="contents"/> will be made, so it must stay valid
-until <paramref name="callback"/> is called. See <see cref="File.ReplaceContentsAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.GLib.Bytes,string,bool,GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable)"/>
+until <c>callback</c> is called. See <see cref="File.ReplaceContentsAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.GLib.Bytes,string,bool,GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable)"/>
 for a #GBytes version that will automatically hold a reference to the
 contents (without copying) for the duration of the call.
 </para>
@@ -4861,7 +4861,7 @@ content without waiting for the callback.
 </summary>
 <remarks>
 <para>
-When this operation has completed, <paramref name="callback"/> will be called with
+When this operation has completed, <c>callback</c> will be called with
 <c>userUser</c> data, and the operation can be finalized with
 g_file_replace_contents_finish().
 </para>
@@ -4941,7 +4941,7 @@ For more details, see <see cref="File.ReplaceReadwrite(GISharp.Lib.Gio.IFile,str
 the synchronous version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called.
+When the operation is finished, <c>callback</c> will be called.
 You can then call g_file_replace_readwrite_finish() to get
 the result of the operation.
 </para>
@@ -5241,7 +5241,7 @@ For more details, see <see cref="File.SetAttributesFromInfo(GISharp.Lib.Gio.IFil
 which is the synchronous version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called.
+When the operation is finished, <c>callback</c> will be called.
 You can then call g_file_set_attributes_finish() to get
 the result of the operation.
 </para>
@@ -5355,7 +5355,7 @@ For more details, see <see cref="File.SetDisplayName(GISharp.Lib.Gio.IFile,strin
 the synchronous version of this call.
 </para>
 <para>
-When the operation is finished, <paramref name="callback"/> will be called.
+When the operation is finished, <c>callback</c> will be called.
 You can then call g_file_set_display_name_finish() to get
 the result of the operation.
 </para>

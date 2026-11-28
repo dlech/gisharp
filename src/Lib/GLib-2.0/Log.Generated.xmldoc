@@ -161,7 +161,7 @@ the old fatal mask for the log domain
 
 <member name='Log.SetHandler(string?,GISharp.Lib.GLib.LogLevelFlags,GISharp.Lib.GLib.LogFunc)'>
 <summary>
-Like <c>GLib.log_set_handler</c>, but takes a destroy notify for the <paramref name="userData"/>.
+Like <c>GLib.log_set_handler</c>, but takes a destroy notify for the <c>userData</c>.
 </summary>
 <remarks>
 <para>

@@ -12,9 +12,9 @@ This data should not be modified.
 This function will always return the same pointer for a given `GBytes`.
 </para>
 <para>
-`NULL` may be returned if <paramref name="size"/> is 0. This is not guaranteed, as the `GBytes`
-may represent an empty string with <c>data</c> non-`NULL` and <paramref name="size"/> as 0. `NULL`
-will not be returned if <paramref name="size"/> is non-zero.
+`NULL` may be returned if <c>size</c> is 0. This is not guaranteed, as the `GBytes`
+may represent an empty string with <c>data</c> non-`NULL` and <c>size</c> as 0. `NULL`
+will not be returned if <c>size</c> is non-zero.
 </para>
 </remarks>
 </member>

@@ -31,7 +31,7 @@ On error
 <member name='FileInputStream.QueryInfoAsync(string,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Queries the stream information asynchronously.
-When the operation is finished <paramref name="callback"/> will be called.
+When the operation is finished <c>callback</c> will be called.
 You can then call g_file_input_stream_query_info_finish()
 to get the result of the operation.
 </summary>

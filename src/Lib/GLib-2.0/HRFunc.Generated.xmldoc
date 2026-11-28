@@ -9,7 +9,7 @@ Specifies the type of the function passed to
 <remarks>
 <para>
 The function is called with each key/value pair, together with
-the <paramref name="userData"/> parameter passed to the calling function.
+the <c>userData</c> parameter passed to the calling function.
 </para>
 <para>
 The function should return true if the key/value pair should be

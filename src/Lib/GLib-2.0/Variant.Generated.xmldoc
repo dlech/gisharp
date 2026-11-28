@@ -62,12 +62,12 @@ g_free(), but the individual strings must not be modified.
 </summary>
 <remarks>
 <para>
-If <paramref name="length"/> is non-<c>null</c> then the number of elements in the result is
+If <c>length</c> is non-<c>null</c> then the number of elements in the result is
 stored there.  In any case, the resulting array will be
 <c>null</c>-terminated.
 </para>
 <para>
-For an empty array, <paramref name="length"/> will be set to 0 and a pointer to a
+For an empty array, <c>length</c> will be set to 0 and a pointer to a
 <c>null</c> pointer will be returned.
 </para>
 </remarks>
@@ -234,12 +234,12 @@ g_free(), but the individual strings must not be modified.
 </summary>
 <remarks>
 <para>
-If <paramref name="length"/> is non-<c>null</c> then the number of elements in the result
+If <c>length</c> is non-<c>null</c> then the number of elements in the result
 is stored there.  In any case, the resulting array will be
 <c>null</c>-terminated.
 </para>
 <para>
-For an empty array, <paramref name="length"/> will be set to 0 and a pointer to a
+For an empty array, <c>length</c> will be set to 0 and a pointer to a
 <c>null</c> pointer will be returned.
 </para>
 </remarks>
@@ -273,12 +273,12 @@ g_free(), but the individual strings must not be modified.
 </summary>
 <remarks>
 <para>
-If <paramref name="length"/> is non-<c>null</c> then the number of elements in the result
+If <c>length</c> is non-<c>null</c> then the number of elements in the result
 is stored there.  In any case, the resulting array will be
 <c>null</c>-terminated.
 </para>
 <para>
-For an empty array, <paramref name="length"/> will be set to 0 and a pointer to a
+For an empty array, <c>length</c> will be set to 0 and a pointer to a
 <c>null</c> pointer will be returned.
 </para>
 </remarks>

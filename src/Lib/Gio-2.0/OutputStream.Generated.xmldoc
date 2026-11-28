@@ -78,7 +78,7 @@ On error
 <member name='OutputStream.CloseAsync(int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Requests an asynchronous close of the stream, releasing resources
-related to it. When the operation is finished <paramref name="callback"/> will be
+related to it. When the operation is finished <c>callback</c> will be
 called. You can then call g_output_stream_close_finish() to get
 the result of the operation.
 </summary>
@@ -132,7 +132,7 @@ For behaviour details see <see cref="OutputStream.Flush(GISharp.Lib.Gio.Cancella
 </summary>
 <remarks>
 <para>
-When the operation is finished <paramref name="callback"/> will be
+When the operation is finished <c>callback</c> will be
 called. You can then call g_output_stream_flush_finish() to get the
 result of the operation.
 </para>
@@ -193,7 +193,7 @@ On error
 <member name='OutputStream.SpliceAsync(GISharp.Lib.Gio.InputStream,GISharp.Lib.Gio.OutputStreamSpliceFlags,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Splices a stream asynchronously.
-When the operation is finished <paramref name="callback"/> will be called.
+When the operation is finished <c>callback</c> will be called.
 You can then call g_output_stream_splice_finish() to get the
 result of the operation.
 </summary>
@@ -306,7 +306,7 @@ On error
 <member name='OutputStream.WriteAllAsync(System.ReadOnlyMemory&lt;byte&gt;,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Request an asynchronous write of the length of <paramref name="buffer"/> bytes from <paramref name="buffer"/> into
-the stream. When the operation is finished <paramref name="callback"/> will be called.
+the stream. When the operation is finished <c>callback</c> will be called.
 You can then call g_output_stream_write_all_finish() to get the result of the
 operation.
 </summary>
@@ -324,7 +324,7 @@ priority. Default priority is %G_PRIORITY_DEFAULT.
 </para>
 <para>
 Note that no copy of <paramref name="buffer"/> will be made, so it must stay valid
-until <paramref name="callback"/> is called.
+until <c>callback</c> is called.
 </para>
 </remarks>
 <param name="buffer">
@@ -341,7 +341,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore
 <member name='OutputStream.WriteAsync(System.ReadOnlyMemory&lt;byte&gt;,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Request an asynchronous write of the length of <paramref name="buffer"/> bytes from <paramref name="buffer"/> into
-the stream. When the operation is finished <paramref name="callback"/> will be called.
+the stream. When the operation is finished <c>callback</c> will be called.
 You can then call g_output_stream_write_finish() to get the result of the
 operation.
 </summary>
@@ -356,7 +356,7 @@ A value of the length of <paramref name="buffer"/> larger than %G_MAXSSIZE will 
 </para>
 <para>
 On success, the number of bytes written will be passed to the
-<paramref name="callback"/>. It is not an error if this is not the same as the
+<c>callback</c>. It is not an error if this is not the same as the
 requested size, as it can happen e.g. on a partial I/O error,
 but generally we try to write as many bytes as requested.
 </para>
@@ -381,7 +381,7 @@ For the synchronous, blocking version of this function, see
 </para>
 <para>
 Note that no copy of <paramref name="buffer"/> will be made, so it must stay valid
-until <paramref name="callback"/> is called. See <see cref="OutputStream.WriteBytesAsync(GISharp.Lib.GLib.Bytes,int,GISharp.Lib.Gio.Cancellable)"/>
+until <c>callback</c> is called. See <see cref="OutputStream.WriteBytesAsync(GISharp.Lib.GLib.Bytes,int,GISharp.Lib.Gio.Cancellable)"/>
 for a #GBytes version that will automatically hold a reference to
 the contents (without copying) for the duration of the call.
 </para>
@@ -556,7 +556,7 @@ On error
 <member name='OutputStream.WritevAllAsync(System.ReadOnlyMemory&lt;GISharp.Lib.Gio.OutputVector&gt;,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Request an asynchronous write of the bytes contained in the the length of <paramref name="vectors"/> <paramref name="vectors"/> into
-the stream. When the operation is finished <paramref name="callback"/> will be called.
+the stream. When the operation is finished <c>callback</c> will be called.
 You can then call g_output_stream_writev_all_finish() to get the result of the
 operation.
 </summary>
@@ -574,7 +574,7 @@ priority. Default priority is %G_PRIORITY_DEFAULT.
 </para>
 <para>
 Note that no copy of <paramref name="vectors"/> will be made, so it must stay valid
-until <paramref name="callback"/> is called. The content of the individual elements
+until <c>callback</c> is called. The content of the individual elements
 of <paramref name="vectors"/> might be changed by this function.
 </para>
 </remarks>
@@ -592,7 +592,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore
 <member name='OutputStream.WritevAsync(System.ReadOnlyMemory&lt;GISharp.Lib.Gio.OutputVector&gt;,int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Request an asynchronous write of the bytes contained in the length of <paramref name="vectors"/> <paramref name="vectors"/> into
-the stream. When the operation is finished <paramref name="callback"/> will be called.
+the stream. When the operation is finished <c>callback</c> will be called.
 You can then call g_output_stream_writev_finish() to get the result of the
 operation.
 </summary>
@@ -603,7 +603,7 @@ and will result in <see cref="IOErrorEnum.Pending"/> errors.
 </para>
 <para>
 On success, the number of bytes written will be passed to the
-<paramref name="callback"/>. It is not an error if this is not the same as the
+<c>callback</c>. It is not an error if this is not the same as the
 requested size, as it can happen e.g. on a partial I/O error,
 but generally we try to write as many bytes as requested.
 </para>
@@ -628,7 +628,7 @@ For the synchronous, blocking version of this function, see
 </para>
 <para>
 Note that no copy of <paramref name="vectors"/> will be made, so it must stay valid
-until <paramref name="callback"/> is called.
+until <c>callback</c> is called.
 </para>
 </remarks>
 <param name="vectors">

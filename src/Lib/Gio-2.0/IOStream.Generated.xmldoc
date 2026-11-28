@@ -88,7 +88,7 @@ On error
 <member name='IOStream.CloseAsync(int,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Requests an asynchronous close of the stream, releasing resources
-related to it. When the operation is finished <paramref name="callback"/> will be
+related to it. When the operation is finished <c>callback</c> will be
 called. You can then call g_io_stream_close_finish() to get
 the result of the operation.
 </summary>
@@ -138,7 +138,7 @@ this instance.
 </summary>
 <remarks>
 <para>
-When the operation is finished <paramref name="callback"/> will be called.
+When the operation is finished <c>callback</c> will be called.
 You can then call g_io_stream_splice_finish() to get the
 result of the operation.
 </para>

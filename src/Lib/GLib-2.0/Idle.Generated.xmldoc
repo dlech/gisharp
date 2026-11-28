@@ -12,7 +12,7 @@ removed from the list of event sources and will not be called again.
 </para>
 <para>
 See [main loop memory management](main-loop.html#memory-management-of-sources) for details
-on how to handle the return value and memory management of <paramref name="data"/>.
+on how to handle the return value and memory management of <c>data</c>.
 </para>
 <para>
 This internally creates a main loop source using <see cref="IdleSource.New()"/>

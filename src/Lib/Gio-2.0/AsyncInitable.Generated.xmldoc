@@ -7,7 +7,7 @@ similar to g_object_newv() but also initializes the object asynchronously.
 </summary>
 <remarks>
 <para>
-When the initialization is finished, <paramref name="callback"/> will be called. You can
+When the initialization is finished, <c>callback</c> will be called. You can
 then call g_async_initable_new_finish() to get the new object and check
 for any errors.
 </para>
@@ -242,7 +242,7 @@ This method is intended for language bindings. If writing in C,
 g_async_initable_new_async() should typically be used instead.
 </para>
 <para>
-When the initialization is finished, <paramref name="callback"/> will be called. You can
+When the initialization is finished, <c>callback</c> will be called. You can
 then call g_async_initable_init_finish() to get the result of the
 initialization.
 </para>

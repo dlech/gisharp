@@ -10,7 +10,7 @@ priority.
 The function is called repeatedly until it returns
 <see cref="Source.Remove"/>, at which point the timeout is automatically
 destroyed and
-the function will not be called again.  The <paramref name="notify"/> function is
+the function will not be called again.  The <c>notify</c> function is
 called when the timeout is destroyed.  The first call to the
 function will be at the end of the first <paramref name="interval"/>.
 </para>
@@ -23,7 +23,7 @@ timeout is recalculated based on the current time and the given interval
 </para>
 <para>
 See [main loop memory management](main-loop.html#memory-management-of-sources) for details
-on how to handle the return value and memory management of <paramref name="data"/>.
+on how to handle the return value and memory management of <c>data</c>.
 </para>
 <para>
 This internally creates a main loop source using
@@ -81,7 +81,7 @@ timeout is recalculated based on the current time and the given <paramref name="
 </para>
 <para>
 See [main loop memory management](main-loop.html#memory-management-of-sources) for details
-on how to handle the return value and memory management of <paramref name="data"/>.
+on how to handle the return value and memory management of <c>data</c>.
 </para>
 <para>
 If you want timing more precise than whole seconds, use
