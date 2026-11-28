@@ -72,6 +72,11 @@ namespace GISharp.CodeGen.Gir
                     var parent = @class.ParentType;
                     return $"GISharp.Lib.{parent.Namespace.Name}.{parent.GTypeStruct}";
                 }
+                // or an interface whose struct is opaque (e.g. GtkRootInterface)
+                if (IsGTypeStructForType is Interface)
+                {
+                    return "GISharp.Lib.GObject.TypeInterface";
+                }
                 throw new NotSupportedException(
                     "Don't know how to get the parent for this GType struct"
                 );

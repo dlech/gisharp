@@ -14,7 +14,14 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         public static BaseTypeSyntax GetBaseType(this Prerequisite prerequisite)
         {
-            return SimpleBaseType(ParseTypeName(prerequisite.Type.GetManagedType()));
+            var type = prerequisite.Type.GetManagedType();
+            // a class (e.g. GtkWidget of GtkNative) is the type of the objects
+            // that implement the interface, not a base type
+            if (prerequisite.Type is Class)
+            {
+                type = $"GISharp.Lib.GObject.GInterface<{type}>";
+            }
+            return SimpleBaseType(ParseTypeName(type));
         }
     }
 }

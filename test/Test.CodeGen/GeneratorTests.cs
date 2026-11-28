@@ -114,6 +114,38 @@ namespace GISharp.Test.CodeGen
                           </parameter>
                         </parameters>
                       </method>
+                      <!-- the getter of a property that has the name of the method -->
+                      <method name="has_focus" c:identifier="test_texture_has_focus" glib:get-property="has-focus">
+                        <return-value transfer-ownership="none"><type name="gboolean"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <!-- the getter of a property that has another name -->
+                      <method name="ref_formats" c:identifier="test_texture_ref_formats" glib:get-property="formats">
+                        <return-value transfer-ownership="none"><type name="gint"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <property name="has-focus" transfer-ownership="none" getter="has_focus"><type name="gboolean"/></property>
+                      <property name="formats" transfer-ownership="none" getter="ref_formats"><type name="gint"/></property>
+                      <!-- a caller-allocated out parameter of an opaque type -->
+                      <method name="get_rgba" c:identifier="test_texture_get_rgba">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="rgba" direction="out" caller-allocates="1" transfer-ownership="none"><type name="RGBA" c:type="TestRGBA*"/></parameter>
+                        </parameters>
+                      </method>
+                      <!-- a bool passed by reference -->
+                      <method name="expand" c:identifier="test_texture_expand">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="expand_p" transfer-ownership="none"><type name="gboolean" c:type="gboolean*"/></parameter>
+                        </parameters>
+                      </method>
                       <!-- has a length and is zero-terminated too -->
                       <method name="get_points" c:identifier="test_texture_get_points">
                         <return-value transfer-ownership="none" nullable="1">
@@ -125,6 +157,11 @@ namespace GISharp.Test.CodeGen
                         </parameters>
                       </method>
                     </class>
+                    <!-- an interface whose prerequisite is a class, with an opaque struct -->
+                    <interface name="Native" c:symbol-prefix="native" c:type="TestNative" glib:type-name="TestNative" glib:get-type="test_native_get_type" glib:type-struct="NativeInterface">
+                      <prerequisite name="Texture"/>
+                    </interface>
+                    <record name="NativeInterface" c:type="TestNativeInterface" disguised="1" opaque="1" glib:is-gtype-struct-for="Native"/>
                     <!-- implements the interface of its parent too -->
                     <class name="MemoryTexture" c:symbol-prefix="memory_texture" c:type="TestMemoryTexture" parent="Texture" glib:type-name="TestMemoryTexture" glib:get-type="test_memory_texture_get_type">
                       <implements name="Paintable"/>
@@ -263,6 +300,22 @@ namespace GISharp.Test.CodeGen
             Assert.That(getPoint.IsNotGenerated(), Is.True);
             // and it is not registered
             Assert.That(members, Does.Not.Contain("GetPointMarshal"));
+        }
+
+        [Test]
+        public void TestInterfaceWithClassPrerequisite()
+        {
+            var ns = NewNamespace();
+            var native = (Interface)ns.AllTypes.Single(x => x.GirName == "Native");
+            var baseList = native.GetInterfaceDeclaration().BaseList!.ToString();
+            // the class is the type of the objects that implement it
+            Assert.That(
+                baseList,
+                Is.EqualTo(":GISharp.Lib.GObject.GInterface<GISharp.Lib.Gen.Texture>")
+            );
+            // its struct is opaque
+            var iface = (Record)ns.AllTypes.Single(x => x.GirName == "NativeInterface");
+            Assert.That(iface.BaseType, Is.EqualTo("GISharp.Lib.GObject.TypeInterface"));
         }
 
         [Test]
