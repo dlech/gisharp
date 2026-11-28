@@ -434,26 +434,77 @@ namespace GISharp.CodeGen
             }
         }
 
-        public static void ApplyBuiltinFixup(this XDocument document)
+        /// <summary>
+        /// Gets the file names from the namespace shared-library attribute.
+        /// </summary>
+        public static string[] GetSharedLibraries(this XDocument document)
         {
-            // scrape the dll name from the shared-library attribute
             var sharedLibrary = document
                 .Element(gi + "repository")
                 .Element(gi + "namespace")
                 .Attribute("shared-library")
                 .AsString();
-            // strip the file extension
-            var dllName = Path.GetFileNameWithoutExtension(sharedLibrary);
-            // strip the ABI version, if any
-            if (Regex.Match(dllName, @"\d+\.\d+\.\d+$").Success)
+            if (string.IsNullOrEmpty(sharedLibrary))
             {
-                dllName = dllName[..dllName.LastIndexOf(".")];
+                return [];
             }
-            // strip the lib prefix
-            if (dllName.StartsWith("lib"))
+            return sharedLibrary
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Select(Path.GetFileName)
+                .ToArray();
+        }
+
+        /// <summary>
+        /// Converts a platform-specific shared library file name to the
+        /// platform-neutral name used in DllImport attributes, e.g.
+        /// libgtk-4.so.1, libgtk-4.1.dylib and libgtk-4-1.dll all become "gtk-4".
+        /// The runtime maps it back with GISharp.Runtime.NativeLibraryResolver.
+        /// </summary>
+        /// <remarks>
+        /// macOS and Windows names are assumed to include the ABI version (as
+        /// they do in GIR files), otherwise a trailing version number would be
+        /// mistaken for it (e.g. libglib-2.0.dylib).
+        /// </remarks>
+        public static string LogicalLibraryName(string fileName)
+        {
+            var name = Path.GetFileName(fileName);
+            if (name.StartsWith("lib", StringComparison.Ordinal))
             {
-                dllName = dllName[3..];
+                name = name[3..];
             }
+
+            var so = Regex.Match(name, @"\.so(\.|$)");
+            if (so.Success)
+            {
+                // Linux: everything after .so is the ABI version
+                return name[..so.Index];
+            }
+
+            if (name.EndsWith(".dylib", StringComparison.Ordinal))
+            {
+                // macOS: libglib-2.0.0.dylib -> glib-2.0
+                return Regex.Replace(name[..^".dylib".Length], @"\.\d+$", "");
+            }
+
+            if (name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+            {
+                // Windows: libglib-2.0-0.dll -> glib-2.0
+                return Regex.Replace(name[..^".dll".Length], @"-\d+$", "");
+            }
+
+            return name;
+        }
+
+        public static void ApplyBuiltinFixup(this XDocument document)
+        {
+            // Scrape the dll name from the shared-library attribute. When there
+            // are multiple libraries (e.g. "libgobject-2.0.so.0,libglib-2.0.so.0"
+            // or "libharfbuzz-gobject.so.0,libharfbuzz.so.0"), the last one is
+            // the main library and the first one contains the *_get_type()
+            // functions. Some GIR files (e.g. freetype2) have no library at all.
+            var sharedLibraries = GetSharedLibraries(document);
+            var dllName = sharedLibraries.Length > 0 ? LogicalLibraryName(sharedLibraries[^1]) : null;
+            var typeDllName = sharedLibraries.Length > 0 ? LogicalLibraryName(sharedLibraries[0]) : null;
 
             // add the gs namespace prefix
 
@@ -748,10 +799,10 @@ namespace GISharp.CodeGen
                     ),
                     new XElement(gi + "parameters")
                 );
-                // GLib get_type functions are defined in GObject library
-                if (dllName == "glib-2.0")
+                // e.g. GLib get_type functions are defined in GObject library
+                if (typeDllName != dllName)
                 {
-                    functionElement.SetAttributeValue(gs + "dll-name", "gobject-2.0");
+                    functionElement.SetAttributeValue(gs + "dll-name", typeDllName);
                 }
                 element.Add(functionElement);
             }

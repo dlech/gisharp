@@ -113,7 +113,11 @@ namespace GISharp.CodeGen.Gir
 
             Name = element.Attribute("name").Value;
             Version = element.Attribute("version").Value;
-            SharedLibraries = element.Attribute("shared-library").Value.Split(',');
+            SharedLibraries =
+                element
+                    .Attribute("shared-library")
+                    ?.Value.Split(",", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                ?? [];
             CIdentifierPrefixes = element.Attribute(c + "identifier-prefixes").Value.Split(',');
             CSymbolPrefixes = element.Attribute(c + "symbol-prefixes").Value.Split(',');
             _Aliases = new(() => LazyGetAliases().ToList(), false);

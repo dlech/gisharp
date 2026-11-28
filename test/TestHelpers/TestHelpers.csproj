@@ -6,6 +6,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- compiled into each test project instead, see test.props -->
+    <Compile Remove="NativeLibraries.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="NUnit" />
   </ItemGroup>
 

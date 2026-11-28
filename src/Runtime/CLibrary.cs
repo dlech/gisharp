@@ -2,7 +2,6 @@
 // Copyright (c) 2018-2019 David Lechner <david@lechnology.com>
 
 using System;
-using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 
 namespace GISharp.Runtime
@@ -12,8 +11,6 @@ namespace GISharp.Runtime
     /// </summary>
     public static class CLibrary
     {
-        private static readonly ConcurrentDictionary<string, IntPtr> libraryHandles = new();
-
         /// <summary>
         /// Adds platform-specific prefix and suffix to library name.
         /// </summary>
@@ -22,6 +19,7 @@ namespace GISharp.Runtime
         /// Mac: "lib" prefix, ".dylib" suffix
         /// Linux: "lib" prefix, ".so" suffix
         /// </remarks>
+        [Obsolete("Use NativeLibraryResolver.Load() instead; this name lacks the ABI version.")]
         public static string LibraryName(string name)
         {
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
@@ -51,10 +49,7 @@ namespace GISharp.Runtime
         /// </return>
         public static IntPtr GetSymbol(string libraryName, string symbolName)
         {
-            var libraryHandle = libraryHandles.GetOrAdd(
-                LibraryName(libraryName),
-                x => NativeLibrary.Load(x)
-            );
+            var libraryHandle = NativeLibraryResolver.Load(libraryName);
             return NativeLibrary.GetExport(libraryHandle, symbolName);
         }
     }
