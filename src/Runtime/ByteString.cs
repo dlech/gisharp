@@ -82,6 +82,10 @@ namespace GISharp.Runtime
         [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
         static extern void g_free(IntPtr mem);
 
+        // copies elements of containers (e.g. List<Filename>)
+        [PtrArrayCopyFunc]
+        static IntPtr CopyElement(IntPtr str) => (IntPtr)g_strdup((byte*)str);
+
         // frees elements of containers (e.g. CPtrArray<Filename>)
         [PtrArrayFreeFunc]
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]

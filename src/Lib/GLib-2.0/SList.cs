@@ -8,7 +8,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.InteropServices;
 using GISharp.Runtime;
-using static System.Reflection.BindingFlags;
 
 namespace GISharp.Lib.GLib
 {
@@ -652,18 +651,16 @@ namespace GISharp.Lib.GLib
 
         static SList()
         {
-            var methods = typeof(T).GetMethods(Static | NonPublic);
-
             // optional: only needed for adding elements
-            var copyMethodInfo = methods.SingleOrDefault(m =>
-                m.IsDefined(typeof(PtrArrayCopyFuncAttribute), false)
+            var copyMethodInfo = GMarshal.FindStaticMethodWithAttribute<PtrArrayCopyFuncAttribute>(
+                typeof(T)
             );
             copyFunc = (Func<IntPtr, IntPtr>?)
                 copyMethodInfo?.CreateDelegate(typeof(Func<IntPtr, IntPtr>));
 
-            var freeMethodInfo = methods.Single(m =>
-                m.IsDefined(typeof(PtrArrayFreeFuncAttribute), false)
-            );
+            var freeMethodInfo = GMarshal.FindStaticMethodWithAttribute<PtrArrayFreeFuncAttribute>(
+                typeof(T)
+            ) ?? throw new NotSupportedException($"{typeof(T)} has no [PtrArrayFreeFunc]");
             freeFunc = (delegate* unmanaged[Cdecl]<IntPtr, void>)
                 GMarshal.GetUnmanagedFunctionPointer(freeMethodInfo);
         }

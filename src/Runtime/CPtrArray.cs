@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -92,19 +91,13 @@ namespace GISharp.Runtime
 
         static delegate* unmanaged[Cdecl]<IntPtr, void> GetElementFreeFunc()
         {
-            const BindingFlags flags =
-                BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
-            for (var type = typeof(T); type is not null; type = type.BaseType)
-            {
-                var method = type.GetMethods(flags)
-                    .SingleOrDefault(m => m.IsDefined(typeof(PtrArrayFreeFuncAttribute), false));
-                if (method is not null)
-                {
-                    return (delegate* unmanaged[Cdecl]<IntPtr, void>)
-                        GMarshal.GetUnmanagedFunctionPointer(method);
-                }
-            }
-            return null;
+            var method = GMarshal.FindStaticMethodWithAttribute<PtrArrayFreeFuncAttribute>(
+                typeof(T)
+            );
+            return method is null
+                ? null
+                : (delegate* unmanaged[Cdecl]<IntPtr, void>)
+                    GMarshal.GetUnmanagedFunctionPointer(method);
         }
 
         /// <summary>

@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -188,6 +189,32 @@ namespace GISharp.Runtime
                 );
             }
             return method.MethodHandle.GetFunctionPointer();
+        }
+
+        /// <summary>
+        /// Finds the static method of <paramref name="type"/> or the nearest
+        /// base class that has <typeparamref name="TAttribute"/> (e.g.
+        /// <see cref="PtrArrayFreeFuncAttribute"/>).
+        /// </summary>
+        /// <returns>The method or <c>null</c> if there is none.</returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MethodInfo? FindStaticMethodWithAttribute<TAttribute>(Type type)
+            where TAttribute : Attribute
+        {
+            // the methods are private, so they must be looked up on the type
+            // that declares them
+            const BindingFlags flags =
+                BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+            for (var t = type; t is not null; t = t.BaseType)
+            {
+                var method = t.GetMethods(flags)
+                    .SingleOrDefault(m => m.IsDefined(typeof(TAttribute), false));
+                if (method is not null)
+                {
+                    return method;
+                }
+            }
+            return null;
         }
 
         // Exceptions that have not been raised yet. More than one if several

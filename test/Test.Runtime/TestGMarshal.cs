@@ -130,6 +130,23 @@ namespace GISharp.Test.Runtime
             );
         }
 
+        [Test]
+        public void TestFindStaticMethodWithAttribute()
+        {
+            // Filename inherits the private methods of ByteString
+            var free = GMarshal.FindStaticMethodWithAttribute<PtrArrayFreeFuncAttribute>(
+                typeof(Filename)
+            );
+            Assert.That(free?.DeclaringType, Is.EqualTo(typeof(ByteString)));
+
+            Assert.That(
+                GMarshal.FindStaticMethodWithAttribute<PtrArrayFreeFuncAttribute>(
+                    typeof(GMarshalTests)
+                ),
+                Is.Null
+            );
+        }
+
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static GISharp.Runtime.Boolean Callback(void* data)
         {

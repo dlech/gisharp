@@ -160,5 +160,14 @@ namespace GISharp.Test.GLib
         {
             return new OpaqueInt(value);
         }
+
+        [Test]
+        public void TestSubclassElements()
+        {
+            // Filename uses the copy and free functions of ByteString
+            using var array = new PtrArray<Filename>();
+            array.Add("a");
+            Assert.That(array[0].ToString(), Is.EqualTo("a"));
+        }
     }
 }

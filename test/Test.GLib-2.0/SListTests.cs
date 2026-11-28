@@ -2,6 +2,7 @@
 // Copyright (c) 2015-2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Linq;
 using GISharp.Lib.GLib;
 using GISharp.Runtime;
 using NUnit.Framework;
@@ -268,6 +269,16 @@ namespace GISharp.Test.GLib
             }
             // the lists only released the references they owned
             Assert.That((int)v, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void TestStrongListOfSubclass()
+        {
+            // Filename uses the copy and free functions of ByteString
+            using var list = new SList<Filename>();
+            list.Append("a");
+            list.Append("b");
+            Assert.That(list.Select(f => f.ToString()), Is.EqualTo(new[] { "a", "b" }));
         }
     }
 }
