@@ -108,4 +108,10 @@ Error codes that identify various errors that can occur while using
 </summary>
 </member>
 
+<member name='BuilderErrorDomain.Quark'>
+<summary>
+Registers an error quark for <c>Gtk.Builder</c> errors.
+</summary>
+</member>
+
 </declaration>

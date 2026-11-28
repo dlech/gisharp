@@ -5103,4 +5103,175 @@ This call does no blocking I/O.
 </value>
 </member>
 
+<member name='IFile.NewBuildFilenamev(GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Filename&gt;)'>
+<summary>
+Constructs a <see cref="IFile"/> from a vector of elements using the correct
+separator for filenames.
+</summary>
+<remarks>
+<para>
+Using this function is equivalent to calling g_build_filenamev(),
+followed by <see cref="IFile.NewForPath(GISharp.Runtime.Filename)"/> on the result.
+</para>
+</remarks>
+<param name="args">
+<c>null</c>-terminated
+  array of strings containing the path elements.
+</param>
+<returns>
+a new <see cref="IFile"/>
+</returns>
+</member>
+
+<member name='IFileImplementation.DoMeasureDiskUsage(GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback?,ulong,ulong,ulong,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Recursively measures the disk usage of this instance.
+</summary>
+<remarks>
+<para>
+This is essentially an analog of the 'du' command, but it also
+reports the number of directories and non-directory files encountered
+(including things like symbolic links).
+</para>
+<para>
+By default, errors are only reported against the toplevel file
+itself.  Errors found while recursing are silently ignored, unless
+<see cref="FileMeasureFlags.ReportAnyError"/> is given in <paramref name="flags"/>.
+</para>
+<para>
+The returned size, <paramref name="diskUsage"/>, is in bytes and should be formatted
+with g_format_size() in order to get something reasonable for showing
+in a user interface.
+</para>
+<para>
+<paramref name="progressCallback"/> and <c>progressData</c> can be given to request
+periodic progress updates while scanning.  See the documentation for
+<see cref="FileMeasureProgressCallback"/> for information about when and how the
+callback will be invoked.
+</para>
+</remarks>
+<param name="flags">
+<see cref="FileMeasureFlags"/>
+</param>
+<param name="progressCallback">
+a <see cref="FileMeasureProgressCallback"/>
+</param>
+<param name="diskUsage">
+the number of bytes of disk space used
+</param>
+<param name="numDirs">
+the number of directories encountered
+</param>
+<param name="numFiles">
+the number of non-directories encountered
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/>
+</param>
+<returns>
+<c>true</c> if successful, with the out parameters set.
+  <c>false</c> otherwise, with <see cref="GISharp.Lib.GLib.Error.Exception"/> set.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='IFileImplementation.DoQueryExists(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Utility function to check if a particular file exists.
+</summary>
+<remarks>
+<para>
+The fallback implementation of this API is using <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>
+and therefore may do blocking I/O. To asynchronously query the existence
+of a file, use <see cref="File.QueryInfoAsync(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+<para>
+Note that in many cases it is [racy to first check for file existence](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use)
+and then execute something based on the outcome of that, because the
+file might have been created or removed in between the operations. The
+general approach to handling that is to not check, but just do the
+operation and handle the errors as they come.
+</para>
+<para>
+As an example of race-free checking, take the case of reading a file,
+and if it doesn't exist, creating it. There are two racy versions: read
+it, and on error create it; and: check if it exists, if not create it.
+These can both result in two processes creating the file (with perhaps
+a partially written file as the result). The correct approach is to
+always try to create the file with <see cref="File.Create(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable)"/> which will either
+atomically create the file or fail with a <see cref="IOErrorEnum.Exists"/> error.
+</para>
+<para>
+However, in many cases an existence check is useful in a user interface,
+for instance to make a menu item sensitive/insensitive, so that you don't
+have to fool users that something is possible and then just show an error
+dialog. If you do this, you should make sure to also handle the errors
+that can happen due to races when you execute the operation.
+</para>
+</remarks>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object,
+  <c>null</c> to ignore
+</param>
+<returns>
+<c>true</c> if the file exists (and can be detected without error),
+  <c>false</c> otherwise (or if cancelled).
+</returns>
+</member>
+
+<member name='File.MeasureDiskUsage(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback?,ulong,ulong,ulong,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Recursively measures the disk usage of <paramref name="file"/>.
+</summary>
+<remarks>
+<para>
+This is essentially an analog of the 'du' command, but it also
+reports the number of directories and non-directory files encountered
+(including things like symbolic links).
+</para>
+<para>
+By default, errors are only reported against the toplevel file
+itself.  Errors found while recursing are silently ignored, unless
+<see cref="FileMeasureFlags.ReportAnyError"/> is given in <paramref name="flags"/>.
+</para>
+<para>
+The returned size, <paramref name="diskUsage"/>, is in bytes and should be formatted
+with g_format_size() in order to get something reasonable for showing
+in a user interface.
+</para>
+<para>
+<paramref name="progressCallback"/> and <c>progressData</c> can be given to request
+periodic progress updates while scanning.  See the documentation for
+<see cref="FileMeasureProgressCallback"/> for information about when and how the
+callback will be invoked.
+</para>
+</remarks>
+<param name="file">
+a <see cref="IFile"/>
+</param>
+<param name="flags">
+<see cref="FileMeasureFlags"/>
+</param>
+<param name="progressCallback">
+a <see cref="FileMeasureProgressCallback"/>
+</param>
+<param name="diskUsage">
+the number of bytes of disk space used
+</param>
+<param name="numDirs">
+the number of directories encountered
+</param>
+<param name="numFiles">
+the number of non-directories encountered
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/>
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
 </declaration>

@@ -570,4 +570,16 @@ An interface for writing VFS file handles.
 </summary>
 </member>
 
+<member name='UnmanagedStruct.QueryExists'>
+<summary>
+Queries whether a file exists. Since 2.84
+</summary>
+</member>
+
+<member name='_MeasureDiskUsage'>
+</member>
+
+<member name='_QueryExists'>
+</member>
+
 </declaration>

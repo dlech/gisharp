@@ -279,4 +279,40 @@ See [Unicode Line Breaking Algorithm](http://www.unicode.org/unicode/reports/tr1
 </remarks>
 </member>
 
+<member name='UnicodeBreakType.Aksara'>
+<summary>
+Aksara (AK).
+</summary>
+</member>
+
+<member name='UnicodeBreakType.AksaraPreBase'>
+<summary>
+Aksara Pre-Base (AP).
+</summary>
+</member>
+
+<member name='UnicodeBreakType.AksaraStart'>
+<summary>
+Aksara Start (AS).
+</summary>
+</member>
+
+<member name='UnicodeBreakType.ViramaFinal'>
+<summary>
+Virama Final (VF).
+</summary>
+</member>
+
+<member name='UnicodeBreakType.Virama'>
+<summary>
+Virama (VI).
+</summary>
+</member>
+
+<member name='UnicodeBreakType.UnambiguousHyphen'>
+<summary>
+Unambiguous Hyphen (HH).
+</summary>
+</member>
+
 </declaration>

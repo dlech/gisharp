@@ -7,4 +7,10 @@ used specifically for managing fundamental types.
 </summary>
 </member>
 
+<member name='TypeFundamentalInfo.typeFlags'>
+<summary>
+<see cref="TypeFundamentalFlags"/> describing the characteristics of the fundamental type
+</summary>
+</member>
+
 </declaration>

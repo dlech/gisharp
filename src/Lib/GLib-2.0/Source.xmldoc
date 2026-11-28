@@ -673,4 +673,23 @@ representing an event source.
 </summary>
 </member>
 
+<member name='Source.DupContext()'>
+<summary>
+Gets a reference to the <see cref="MainContext"/> with which the source is
+associated.
+</summary>
+<remarks>
+<para>
+You can call this on a source that has been destroyed. You can
+always call this function on the source returned from
+<see cref="Source.Current"/>.
+</para>
+</remarks>
+<returns>
+the <see cref="MainContext"/> with which
+  the source is associated, or `NULL` if the context has not yet been added
+  to a source
+</returns>
+</member>
+
 </declaration>

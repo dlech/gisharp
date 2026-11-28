@@ -33,4 +33,10 @@ These identify the various errors that can occur while calling
 </summary>
 </member>
 
+<member name='FileChooserErrorDomain.Quark'>
+<summary>
+Registers an error quark for `GtkFileChooser` errors.
+</summary>
+</member>
+
 </declaration>

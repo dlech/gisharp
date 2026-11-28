@@ -952,4 +952,90 @@ An opaque structure that represents a date and time, including a time zone.
 </summary>
 </member>
 
+<member name='DateTime.FromUnixLocalUsec(long)'>
+<summary>
+Creates a <see cref="DateTime"/> corresponding to the given Unix time <c>t</c> in the
+local time zone.
+</summary>
+<remarks>
+<para>
+Unix time is the number of microseconds that have elapsed since 1970-01-01
+00:00:00 UTC, regardless of the local time offset.
+</para>
+<para>
+This call can fail (returning `NULL`) if <c>t</c> represents a time outside
+of the supported range of <see cref="DateTime"/>.
+</para>
+<para>
+You should release the return value by calling <c>GLib.DateTime.unref</c>
+when you are done with it.
+</para>
+</remarks>
+<param name="usecs">
+the Unix time in microseconds
+</param>
+<returns>
+a new <see cref="DateTime"/>, or `NULL`
+</returns>
+</member>
+
+<member name='DateTime.FromUnixUtcUsec(long)'>
+<summary>
+Creates a <see cref="DateTime"/> corresponding to the given Unix time <c>t</c> in UTC.
+</summary>
+<remarks>
+<para>
+Unix time is the number of microseconds that have elapsed since 1970-01-01
+00:00:00 UTC.
+</para>
+<para>
+This call can fail (returning `NULL`) if <c>t</c> represents a time outside
+of the supported range of <see cref="DateTime"/>.
+</para>
+<para>
+You should release the return value by calling <c>GLib.DateTime.unref</c>
+when you are done with it.
+</para>
+</remarks>
+<param name="usecs">
+the Unix time in microseconds
+</param>
+<returns>
+a new <see cref="DateTime"/>, or `NULL`
+</returns>
+</member>
+
+<member name='DateTime.Equals(GISharp.Lib.GLib.DateTime?)'>
+<summary>
+Checks to see if this instance and <paramref name="dt2"/> are equal.
+</summary>
+<remarks>
+<para>
+Equal here means that they represent the same moment after converting
+them to the same time zone.
+</para>
+</remarks>
+<param name="dt2">
+a <see cref="DateTime"/>
+</param>
+<returns>
+<c>true</c> if this instance and <paramref name="dt2"/> are equal
+</returns>
+</member>
+
+<member name='DateTime.ToUnixUsec()'>
+<summary>
+Gives the Unix time corresponding to this instance, in microseconds.
+</summary>
+<remarks>
+<para>
+Unix time is the number of microseconds that have elapsed since 1970-01-01
+00:00:00 UTC, regardless of the time zone associated with this instance.
+</para>
+</remarks>
+<returns>
+the Unix time corresponding to this instance
+</returns>
+</member>
+
 </declaration>

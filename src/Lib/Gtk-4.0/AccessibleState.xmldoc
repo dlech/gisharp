@@ -70,4 +70,11 @@ The possible accessible states of a <c>Accessible</c>.
 <member name='AccessibleStateExtensions.InitValue(GISharp.Lib.Gtk.AccessibleState,GISharp.Lib.GObject.Value)'>
 </member>
 
+<member name='AccessibleState.Visited'>
+<summary>
+Indicates that a widget with the GTK_ACCESSIBLE_ROLE_LINK has been visited.
+Value type: boolean.
+</summary>
+</member>
+
 </declaration>

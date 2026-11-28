@@ -250,4 +250,35 @@ a mutable <see cref="ByteArray"/>, use the <see cref="ByteArray.FreeToBytes()"/>
 </remarks>
 </member>
 
+<member name='Bytes.Bytes(GISharp.Lib.GLib.Bytes,int,int)'>
+<summary>
+Creates a <see cref="Bytes"/> which is a subsection of another `GBytes`.
+</summary>
+<remarks>
+<para>
+The <paramref name="offset"/> + <paramref name="length"/> may not be longer than the size of <paramref name="bytes"/>.
+</para>
+<para>
+A reference to <paramref name="bytes"/> will be held by the newly created `GBytes` until
+the byte data is no longer needed.
+</para>
+<para>
+Since 2.56, if <paramref name="offset"/> is 0 and <paramref name="length"/> matches the size of <paramref name="bytes"/>, then
+<paramref name="bytes"/> will be returned with the reference count incremented by 1. If <paramref name="bytes"/>
+is a slice of another `GBytes`, then the resulting `GBytes` will reference
+the same `GBytes` instead of <paramref name="bytes"/>. This allows consumers to simplify the
+usage of `GBytes` when asynchronously writing to streams.
+</para>
+</remarks>
+<param name="bytes">
+a <see cref="Bytes"/>
+</param>
+<param name="offset">
+offset which subsection starts at
+</param>
+<param name="length">
+length of subsection
+</param>
+</member>
+
 </declaration>

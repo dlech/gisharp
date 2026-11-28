@@ -52,4 +52,13 @@ particular string. A <see cref="Quark"/> value of zero is associated to <c>null<
 </summary>
 </member>
 
+<member name='Quark.ToString()'>
+<summary>
+Gets the string associated with the given <see cref="Quark"/>.
+</summary>
+<returns>
+the string associated with the <see cref="Quark"/>
+</returns>
+</member>
+
 </declaration>

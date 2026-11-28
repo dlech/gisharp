@@ -27,4 +27,10 @@ Used to specify options for gtk_icon_theme_lookup_icon().
 </summary>
 </member>
 
+<member name='IconLookupFlags.None'>
+<summary>
+Perform a regular lookup.
+</summary>
+</member>
+
 </declaration>

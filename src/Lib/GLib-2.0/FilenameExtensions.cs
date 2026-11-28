@@ -18,7 +18,7 @@ namespace GISharp.Lib.GLib
         /// <returns>
         /// the resulting filename
         /// </returns>
-        /// <exception name="Error.Exception">
+        /// <exception cref="Error.Exception">
         /// On error
         /// </exception>
         public static Filename FromUri(string uri)
@@ -49,7 +49,7 @@ namespace GISharp.Lib.GLib
         /// <returns>
         /// The converted string
         /// </returns>
-        /// <exception name="Error.Exception">
+        /// <exception cref="Error.Exception">
         /// On error
         /// </exception>
         public static Filename FromUtf8(Utf8 utf8string)
@@ -76,7 +76,7 @@ namespace GISharp.Lib.GLib
         /// <returns>
         /// The converted string.
         /// </returns>
-        /// <exception name="Error.Exception">
+        /// <exception cref="Error.Exception">
         /// On error
         /// </exception>
         public static Utf8 ToUtf8(this Filename filename)

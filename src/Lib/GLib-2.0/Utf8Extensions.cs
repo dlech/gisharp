@@ -27,7 +27,15 @@ namespace GISharp.Lib.GLib
             }
         }
 
-        /// <include file="Utf8Extensions.xmldoc" path="declaration/member[@name='Utf8Extensions.CaseFold(GISharp.Runtime.UnownedUtf8,System.Int32)']/*" />
+        /// <summary>
+        /// Converts a string into a form that is independent of case (for
+        /// comparing strings without case), not for showing it.
+        /// </summary>
+        /// <remarks>
+        /// The result is not lowercase; e.g. "ß" is "ss". See g_utf8_casefold().
+        /// </remarks>
+        /// <param name="str">a UTF-8 string</param>
+        /// <returns>the string converted to a case-independent form</returns>
         public static Utf8 CaseFold(this UnownedUtf8 str)
         {
             var str_ = (byte*)str.UnsafeHandle;
@@ -38,10 +46,10 @@ namespace GISharp.Lib.GLib
             return ret;
         }
 
-        /// <include file="Utf8Extensions.xmldoc" path="declaration/member[@name='Utf8Extensions.CaseFold(GISharp.Runtime.UnownedUtf8,System.Int32)']/*" />
+        /// <inheritdoc cref="CaseFold(UnownedUtf8)"/>
         public static Utf8 CaseFold(this Utf8 str) => str.AsUnownedUtf8().CaseFold();
 
-        /// <include file="Utf8Extensions.xmldoc" path="declaration/member[@name='Utf8Extensions.CaseFold(GISharp.Runtime.UnownedUtf8,System.Int32)']/*" />
+        /// <inheritdoc cref="Substring(UnownedUtf8, System.Runtime.InteropServices.CLong, System.Runtime.InteropServices.CLong)"/>
         public static Utf8 Substring(this Utf8 str, int startPos, int endPos) =>
             str.AsUnownedUtf8().Substring(new(startPos), new(endPos));
     }

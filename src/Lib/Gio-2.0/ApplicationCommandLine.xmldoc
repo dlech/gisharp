@@ -422,4 +422,90 @@ The complete example can be found here:
 </remarks>
 </member>
 
+<member name='ApplicationCommandLine.Done()'>
+<summary>
+Signals that command line processing is completed.
+</summary>
+<remarks>
+<para>
+For remote invocation, it causes the invoking process to terminate.
+</para>
+<para>
+For local invocation, it does nothing.
+</para>
+<para>
+This method should be called in the <see cref="Application.CommandLineSignal"/>
+handler, after the exit status is set and all messages are printed.
+</para>
+<para>
+After this call, <see cref="ApplicationCommandLine.ExitStatus"/> has no effect.
+Subsequent calls to this method are no-ops.
+</para>
+<para>
+This method is automatically called when the <see cref="ApplicationCommandLine"/>
+object is disposed — so you can omit the call in non-garbage collected
+languages.
+</para>
+</remarks>
+</member>
+
+<member name='ApplicationCommandLine.PrintLiteral(string)'>
+<summary>
+Prints a message using the stdout print handler in the invoking process.
+</summary>
+<remarks>
+<para>
+Unlike g_application_command_line_print(), <paramref name="message"/> is not a `printf()`-style
+format string. Use this function if <paramref name="message"/> contains text you don't have
+control over, that could include `printf()` escape sequences.
+</para>
+</remarks>
+<param name="message">
+the message
+</param>
+</member>
+
+<member name='ApplicationCommandLine.PrinterrLiteral(string)'>
+<summary>
+Prints a message using the stderr print handler in the invoking process.
+</summary>
+<remarks>
+<para>
+Unlike g_application_command_line_printerr(), <paramref name="message"/> is not
+a `printf()`-style format string. Use this function if <paramref name="message"/> contains text
+you don't have control over, that could include `printf()` escape sequences.
+</para>
+</remarks>
+<param name="message">
+the message
+</param>
+</member>
+
+<member name='ApplicationCommandLine.DoDone()'>
+<summary>
+Signals that command line processing is completed.
+</summary>
+<remarks>
+<para>
+For remote invocation, it causes the invoking process to terminate.
+</para>
+<para>
+For local invocation, it does nothing.
+</para>
+<para>
+This method should be called in the <see cref="Application.CommandLineSignal"/>
+handler, after the exit status is set and all messages are printed.
+</para>
+<para>
+After this call, <see cref="ApplicationCommandLine.ExitStatus"/> has no effect.
+Subsequent calls to this method are no-ops.
+</para>
+<para>
+This method is automatically called when the <see cref="ApplicationCommandLine"/>
+object is disposed — so you can omit the call in non-garbage collected
+languages.
+</para>
+</remarks>
+</member>
+
 </declaration>

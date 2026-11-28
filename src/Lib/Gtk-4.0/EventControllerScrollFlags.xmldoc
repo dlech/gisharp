@@ -42,4 +42,11 @@ Describes the behavior of a `GtkEventControllerScroll`.
 </summary>
 </member>
 
+<member name='EventControllerScrollFlags.PhysicalDirection'>
+<summary>
+A <see cref="EventControllerScrollFlags"/> value to prefer physical direction over
+logical direction (i.e. oblivious to natural scroll).
+</summary>
+</member>
+
 </declaration>

@@ -53,4 +53,10 @@ Error codes for `GtkRecentManager` operations
 </summary>
 </member>
 
+<member name='RecentManagerErrorDomain.Quark'>
+<summary>
+Registers an error quark for <c>RecentManager</c> errors.
+</summary>
+</member>
+
 </declaration>

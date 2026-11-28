@@ -57,4 +57,16 @@ a child or a container it is treated as <see cref="Align.Fill"/>.
 </remarks>
 </member>
 
+<member name='Align.BaselineFill'>
+<summary>
+a different name for `GTK_ALIGN_BASELINE`.
+</summary>
+</member>
+
+<member name='Align.BaselineCenter'>
+<summary>
+stretch to fill all space, but align the baseline.
+</summary>
+</member>
+
 </declaration>

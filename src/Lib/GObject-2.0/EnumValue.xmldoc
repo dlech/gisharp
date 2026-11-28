@@ -7,4 +7,22 @@ nickname.
 </summary>
 </member>
 
+<member name='EnumValue.value'>
+<summary>
+the enum value
+</summary>
+</member>
+
+<member name='EnumValue.valueName'>
+<summary>
+the name of the value
+</summary>
+</member>
+
+<member name='EnumValue.valueNick'>
+<summary>
+the nickname of the value
+</summary>
+</member>
+
 </declaration>

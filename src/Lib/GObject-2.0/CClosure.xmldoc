@@ -6,4 +6,16 @@ A <see cref="CClosure"/> is a specialization of <see cref="Closure"/> for C func
 </summary>
 </member>
 
+<member name='UnmanagedStruct.Closure'>
+<summary>
+the <see cref="Closure"/>
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Callback'>
+<summary>
+the callback function
+</summary>
+</member>
+
 </declaration>

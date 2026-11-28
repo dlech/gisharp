@@ -48,4 +48,11 @@ Flags used when copying or moving files.
 </summary>
 </member>
 
+<member name='FileCopyFlags.TargetDefaultModifiedTime'>
+<summary>
+Use default modification
+    timestamps instead of copying them from the source file.
+</summary>
+</member>
+
 </declaration>

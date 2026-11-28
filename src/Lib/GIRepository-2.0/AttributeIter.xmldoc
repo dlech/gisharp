@@ -7,4 +7,16 @@ in a <see cref="BaseInfo"/> struct.
 </summary>
 </member>
 
+<member name='AttributeIter.data'>
+</member>
+
+<member name='AttributeIter.data2'>
+</member>
+
+<member name='AttributeIter.data3'>
+</member>
+
+<member name='AttributeIter.data4'>
+</member>
+
 </declaration>

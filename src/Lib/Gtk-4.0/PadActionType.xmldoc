@@ -24,4 +24,10 @@ The type of a pad action.
 </summary>
 </member>
 
+<member name='PadActionType.Dial'>
+<summary>
+Action is triggered by a pad dial
+</summary>
+</member>
+
 </declaration>

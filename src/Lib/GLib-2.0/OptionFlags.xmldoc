@@ -69,4 +69,17 @@ Flags which modify individual options.
 </summary>
 </member>
 
+<member name='OptionFlags.Deprecated'>
+<summary>
+This flag marks the option as deprecated in the `--help`.
+</summary>
+<remarks>
+<para>
+You should update the description of the option to describe what
+the user should do in response to the deprecation, for instance:
+remove the option, or replace it with another one.
+</para>
+</remarks>
+</member>
+
 </declaration>

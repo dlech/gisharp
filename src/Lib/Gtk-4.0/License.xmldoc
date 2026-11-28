@@ -120,4 +120,10 @@ This enumeration can be expanded at later date.
 </remarks>
 </member>
 
+<member name='License._0bsd'>
+<summary>
+Zero-Clause BSD license
+</summary>
+</member>
+
 </declaration>

@@ -142,4 +142,22 @@ to adjust their debug output based on GTK debug flags.
 </remarks>
 </member>
 
+<member name='DebugFlags.BuilderTrace'>
+<summary>
+Trace GtkBuilder operation
+</summary>
+</member>
+
+<member name='DebugFlags.Css'>
+<summary>
+Information about deprecated CSS features.
+</summary>
+</member>
+
+<member name='DebugFlags.Session'>
+<summary>
+Information about session saving.
+</summary>
+</member>
+
 </declaration>

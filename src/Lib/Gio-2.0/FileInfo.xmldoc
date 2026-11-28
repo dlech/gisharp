@@ -767,4 +767,45 @@ attributes.
 </remarks>
 </member>
 
+<member name='FileInfo.GetAttributeFilePath(string)'>
+<summary>
+Gets the value of a byte string attribute as a file path.
+</summary>
+<remarks>
+<para>
+If the attribute does not contain a byte string, `NULL` will be returned.
+</para>
+<para>
+This function is meant to be used by language bindings that have specific
+handling for Unix paths.
+</para>
+</remarks>
+<param name="attribute">
+a file attribute key.
+</param>
+<returns>
+the contents of the <paramref name="attribute"/> value as
+a file path, or <c>null</c> otherwise.
+</returns>
+</member>
+
+<member name='FileInfo.SetAttributeFilePath(string,GISharp.Runtime.Filename)'>
+<summary>
+Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
+if possible.
+</summary>
+<remarks>
+<para>
+This function is meant to be used by language bindings that have specific
+handling for Unix paths.
+</para>
+</remarks>
+<param name="attribute">
+a file attribute key.
+</param>
+<param name="attrValue">
+a file path.
+</param>
+</member>
+
 </declaration>

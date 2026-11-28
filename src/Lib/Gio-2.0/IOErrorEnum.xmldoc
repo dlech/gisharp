@@ -360,4 +360,10 @@ Error number as defined in errno.h.
 </returns>
 </member>
 
+<member name='IOErrorEnum.DestinationUnset'>
+<summary>
+Destination address unset.
+</summary>
+</member>
+
 </declaration>

@@ -150,4 +150,11 @@ The possible accessible properties of a <c>Accessible</c>.
 <member name='AccessiblePropertyExtensions.InitValue(GISharp.Lib.Gtk.AccessibleProperty,GISharp.Lib.GObject.Value)'>
 </member>
 
+<member name='AccessibleProperty.HelpText'>
+<summary>
+Defines a string value that provides a description of non-standard keyboard
+interactions of the current element. Value type: string
+</summary>
+</member>
+
 </declaration>

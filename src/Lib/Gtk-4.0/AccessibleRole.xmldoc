@@ -507,4 +507,46 @@ developers must not use abstract roles in their code.
 </remarks>
 </member>
 
+<member name='AccessibleRole.Application'>
+<summary>
+A toplevel element of a graphical user interface.
+</summary>
+<remarks>
+<para>
+This is the role that GTK uses by default for windows.
+</para>
+</remarks>
+</member>
+
+<member name='AccessibleRole.Paragraph'>
+<summary>
+A paragraph of content.
+</summary>
+</member>
+
+<member name='AccessibleRole.BlockQuote'>
+<summary>
+A section of content that is quoted from another source.
+</summary>
+</member>
+
+<member name='AccessibleRole.Article'>
+<summary>
+A section of a page that consists of a composition that forms an independent
+part of a document, page, or site.
+</summary>
+</member>
+
+<member name='AccessibleRole.Comment'>
+<summary>
+A comment contains content expressing reaction to other content.
+</summary>
+</member>
+
+<member name='AccessibleRole.Terminal'>
+<summary>
+A virtual terminal.
+</summary>
+</member>
+
 </declaration>

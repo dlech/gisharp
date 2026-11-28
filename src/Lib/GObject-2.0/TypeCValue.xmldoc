@@ -3,4 +3,34 @@
 <member name='TypeCValue'>
 </member>
 
+<member name='TypeCValue.vInt'>
+<summary>
+the field for holding integer values
+</summary>
+</member>
+
+<member name='TypeCValue.vLong'>
+<summary>
+the field for holding long integer values
+</summary>
+</member>
+
+<member name='TypeCValue.vInt64'>
+<summary>
+the field for holding 64 bit integer values
+</summary>
+</member>
+
+<member name='TypeCValue.vDouble'>
+<summary>
+the field for holding floating point values
+</summary>
+</member>
+
+<member name='TypeCValue.vPointer'>
+<summary>
+the field for holding pointers
+</summary>
+</member>
+
 </declaration>

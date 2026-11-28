@@ -997,4 +997,29 @@ can lead to hard-to-debug crashes. Possible workarounds include:
 </remarks>
 </member>
 
+<member name='Task.ReturnNewErrorLiteral(GISharp.Lib.GLib.Quark,int,string)'>
+<summary>
+Sets this instance’s result to a new <see cref="GLib.Error"/> created from <paramref name="domain"/>, <paramref name="code"/>,
+<paramref name="message"/> and completes the task.
+</summary>
+<remarks>
+<para>
+See <c>Gio.Task.return_pointer</c> for more discussion of exactly what
+‘completing the task’ means.
+</para>
+<para>
+See also <c>Gio.Task.return_new_error</c>.
+</para>
+</remarks>
+<param name="domain">
+a #GQuark.
+</param>
+<param name="code">
+an error code.
+</param>
+<param name="message">
+an error message
+</param>
+</member>
+
 </declaration>

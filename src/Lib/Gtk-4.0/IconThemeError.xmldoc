@@ -18,4 +18,10 @@ Error codes for `GtkIconTheme` operations.
 </summary>
 </member>
 
+<member name='IconThemeErrorDomain.Quark'>
+<summary>
+Registers an error quark for <c>Gtk.IconTheme</c> errors.
+</summary>
+</member>
+
 </declaration>

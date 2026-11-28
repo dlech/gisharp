@@ -15,4 +15,10 @@ a menu model.
 </summary>
 </member>
 
+<member name='PopoverMenuFlags.Sliding'>
+<summary>
+Submenus are presented as sliding submenus that replace the main menu.
+</summary>
+</member>
+
 </declaration>
