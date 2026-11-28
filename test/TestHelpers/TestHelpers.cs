@@ -64,34 +64,51 @@ namespace GISharp
         /// Run a test in a GLib main loop
         /// </summary>
         /// <param name="test">The async function</param>
-        /// <param name="timout">A timeout in case <paramref name="test"/>
-        /// never completes.</param>
+        /// <param name="timeout">A timeout in milliseconds in case
+        /// <paramref name="test"/> never completes (throws
+        /// <see cref="System.TimeoutException"/>).</param>
         /// <remarks>
         /// This is used to test async methods. Using NUnit's async test feature
         /// doesn't work because GLib async functions generally need a GLib
         /// main loop runing to schedule the callback on the same thread.
         /// </remarks>
-        public static void RunAsyncTest(System.Func<Task> test, uint timeout = 100)
+        public static void RunAsyncTest(System.Func<Task> test, uint timeout = 5000)
         {
             using var context = new MainContext();
-            using var loop = new MainLoop(context);
-            using var ts = TimeoutSource.New(timeout);
+            // Wakes up Iteration() regularly so that a task completed on another
+            // thread is noticed. The context is only used on this thread, so
+            // nothing can touch it after it is disposed.
+            using var tick = TimeoutSource.New(10);
+            tick.SetCallback(() => Source.Continue);
+            tick.Attach(context);
             context.PushThreadDefault();
+            // so that awaits continue on this thread, like MainLoop.Run()
+            var oldSyncContext = System.Threading.SynchronizationContext.Current;
+            System.Threading.SynchronizationContext.SetSynchronizationContext(
+                context.SynchronizationContext
+            );
             try
             {
                 var task = test();
-                ts.SetCallback(() =>
+                var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+                while (!task.IsCompleted)
                 {
-                    task.Dispose();
-                    loop.Quit();
-                    return Source.Remove;
-                });
-                task.ContinueWith(_ => loop.Quit());
-                loop.Run();
+                    if (stopwatch.ElapsedMilliseconds >= timeout)
+                    {
+                        throw new System.TimeoutException(
+                            $"async test didn't complete in {timeout} ms"
+                        );
+                    }
+                    context.Iteration(true);
+                }
+                // rethrows failures (e.g. assertions) of the test
+                task.GetAwaiter().GetResult();
             }
             finally
             {
+                System.Threading.SynchronizationContext.SetSynchronizationContext(oldSyncContext);
                 context.PopThreadDefault();
+                tick.Destroy();
             }
         }
     }

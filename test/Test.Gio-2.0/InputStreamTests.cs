@@ -70,8 +70,8 @@ namespace GISharp.Test.Gio
             RunAsyncTest(async () =>
             {
                 using var stream = TestInputStream.New();
-                var actual = await stream.ReadBytesAsync(10);
-                Assert.That(actual, Has.Count.EqualTo(10));
+                using var actual = await stream.ReadBytesAsync(10);
+                Assert.That(actual.Size, Is.EqualTo(10));
             });
         }
 

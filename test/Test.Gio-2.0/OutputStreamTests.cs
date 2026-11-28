@@ -85,7 +85,8 @@ namespace GISharp.Test.Gio
                 using var instream = TestInputStream.New();
                 using var stream = TestOutputStream.New();
                 var actual = await stream.SpliceAsync(instream, OutputStreamSpliceFlags.None);
-                Assert.That(actual, Has.Count.EqualTo(10));
+                // like TestSplice()
+                Assert.That(actual, Is.EqualTo(0));
             });
         }
 

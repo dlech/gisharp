@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using GISharp.Lib.GLib;
 using NUnit.Framework;
+using static GISharp.TestHelpers;
 
 namespace GISharp.Test.GLib
 {
@@ -212,6 +213,41 @@ namespace GISharp.Test.GLib
             using var mc = new MainContext();
             mc.AddPoll(ref testPollFD);
             mc.RemovePoll(ref testPollFD);
+        }
+
+        [Test]
+        public void TestRunAsyncTestTimesOut()
+        {
+            Assert.That(
+                () =>
+                    RunAsyncTest(() => new System.Threading.Tasks.TaskCompletionSource().Task, 50),
+                Throws.TypeOf<System.TimeoutException>()
+            );
+        }
+
+        [Test]
+        public void TestRunAsyncTestRethrowsFailures()
+        {
+            Assert.That(
+                () =>
+                    RunAsyncTest(async () =>
+                    {
+                        await System.Threading.Tasks.Task.Yield();
+                        throw new System.InvalidOperationException("test");
+                    }),
+                Throws.InvalidOperationException
+            );
+        }
+
+        [Test]
+        public void TestRunAsyncTestContinuesOnTestThread()
+        {
+            var thread = System.Environment.CurrentManagedThreadId;
+            RunAsyncTest(async () =>
+            {
+                await System.Threading.Tasks.Task.Yield();
+                Assert.That(System.Environment.CurrentManagedThreadId, Is.EqualTo(thread));
+            });
         }
     }
 }
