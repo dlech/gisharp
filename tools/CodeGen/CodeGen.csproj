@@ -3,6 +3,9 @@
     <ProjectReference Include="..\..\src\Runtime\Runtime.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Test.CodeGen" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" />
     <PackageReference Include="System.CommandLine" />
@@ -14,5 +17,7 @@
     <Nullable>disable</Nullable>
     <TargetFramework>$(GISharpTargetFramework)</TargetFramework>
     <RootNamespace>GISharp</RootNamespace>
+    <!-- the output must not depend on the locale of the machine running it -->
+    <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 </Project>

@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using GISharp.CodeGen.Gir;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -39,7 +40,11 @@ namespace GISharp.CodeGen.Syntax
             return syntax;
         }
 
-        static LiteralExpressionSyntax GetValueAsLiteralExpression(string type, string value)
+        // GIR values are written in the C locale
+        internal static LiteralExpressionSyntax GetValueAsLiteralExpression(
+            string type,
+            string value
+        )
         {
             return type switch
             {
@@ -52,21 +57,45 @@ namespace GISharp.CodeGen.Syntax
                         value
                     ),
                 },
-                "byte" => LiteralExpression(NumericLiteralExpression, Literal(byte.Parse(value))),
-                "sbyte" => LiteralExpression(NumericLiteralExpression, Literal(sbyte.Parse(value))),
-                "short" => LiteralExpression(NumericLiteralExpression, Literal(short.Parse(value))),
+                "byte" => LiteralExpression(
+                    NumericLiteralExpression,
+                    Literal(byte.Parse(value, CultureInfo.InvariantCulture))
+                ),
+                "sbyte" => LiteralExpression(
+                    NumericLiteralExpression,
+                    Literal(sbyte.Parse(value, CultureInfo.InvariantCulture))
+                ),
+                "short" => LiteralExpression(
+                    NumericLiteralExpression,
+                    Literal(short.Parse(value, CultureInfo.InvariantCulture))
+                ),
                 "ushort" => LiteralExpression(
                     NumericLiteralExpression,
-                    Literal(ushort.Parse(value))
+                    Literal(ushort.Parse(value, CultureInfo.InvariantCulture))
                 ),
-                "int" => LiteralExpression(NumericLiteralExpression, Literal(int.Parse(value))),
-                "uint" => LiteralExpression(NumericLiteralExpression, Literal(uint.Parse(value))),
-                "long" => LiteralExpression(NumericLiteralExpression, Literal(long.Parse(value))),
-                "ulong" => LiteralExpression(NumericLiteralExpression, Literal(ulong.Parse(value))),
-                "float" => LiteralExpression(NumericLiteralExpression, Literal(float.Parse(value))),
+                "int" => LiteralExpression(
+                    NumericLiteralExpression,
+                    Literal(int.Parse(value, CultureInfo.InvariantCulture))
+                ),
+                "uint" => LiteralExpression(
+                    NumericLiteralExpression,
+                    Literal(uint.Parse(value, CultureInfo.InvariantCulture))
+                ),
+                "long" => LiteralExpression(
+                    NumericLiteralExpression,
+                    Literal(long.Parse(value, CultureInfo.InvariantCulture))
+                ),
+                "ulong" => LiteralExpression(
+                    NumericLiteralExpression,
+                    Literal(ulong.Parse(value, CultureInfo.InvariantCulture))
+                ),
+                "float" => LiteralExpression(
+                    NumericLiteralExpression,
+                    Literal(float.Parse(value, CultureInfo.InvariantCulture))
+                ),
                 "double" => LiteralExpression(
                     NumericLiteralExpression,
-                    Literal(double.Parse(value))
+                    Literal(double.Parse(value, CultureInfo.InvariantCulture))
                 ),
                 "string" => LiteralExpression(StringLiteralExpression, Literal(value)),
                 _ => throw new ArgumentException($"Bad constant type: {type}", nameof(type)),
