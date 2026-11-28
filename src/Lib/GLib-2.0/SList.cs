@@ -115,16 +115,19 @@ namespace GISharp.Lib.GLib
             userDataHandle.Free();
         }
 
-        private protected void Free()
+        private protected void Free(bool disposing)
         {
             g_slist_free((UnmanagedStruct*)handle);
-            GMarshal.PopUnhandledException();
+            GMarshal.PopUnhandledException(disposing);
         }
 
-        private protected void FreeFull(delegate* unmanaged[Cdecl]<IntPtr, void> freeFunc)
+        private protected void FreeFull(
+            delegate* unmanaged[Cdecl]<IntPtr, void> freeFunc,
+            bool disposing
+        )
         {
             g_slist_free_full((UnmanagedStruct*)handle, freeFunc);
-            GMarshal.PopUnhandledException();
+            GMarshal.PopUnhandledException(disposing);
         }
 
         /// <summary>
@@ -409,7 +412,7 @@ namespace GISharp.Lib.GLib
         /// <inheritdoc/>
         protected override void Dispose(bool disposing)
         {
-            Free();
+            Free(disposing);
             base.Dispose(disposing);
         }
 
@@ -688,7 +691,7 @@ namespace GISharp.Lib.GLib
         /// <inheritdoc/>
         protected override void Dispose(bool disposing)
         {
-            FreeFull(freeFunc);
+            FreeFull(freeFunc, disposing);
             base.Dispose(disposing);
         }
 

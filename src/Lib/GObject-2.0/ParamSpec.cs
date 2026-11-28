@@ -81,7 +81,7 @@ namespace GISharp.Lib.GObject
                     IntPtr.Zero
                 );
                 g_param_spec_unref((UnmanagedStruct*)handle);
-                GMarshal.PopUnhandledException();
+                GMarshal.PopUnhandledException(disposing);
             }
             base.Dispose(disposing);
         }

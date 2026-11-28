@@ -202,7 +202,7 @@ namespace GISharp.Lib.GObject
             {
                 // outside of the lock since finalizing can run callbacks
                 g_object_unref(object_);
-                GMarshal.PopUnhandledException();
+                GMarshal.PopUnhandledException(disposing);
             }
             base.Dispose(disposing);
         }

@@ -33,6 +33,70 @@ namespace GISharp.Test.Runtime
             GMarshal.PopUnhandledException();
         }
 
+        [SetUp]
+        public void ClearUnhandledExceptions()
+        {
+            // don't see exceptions left over from other tests on this thread
+            try
+            {
+                GMarshal.PopUnhandledException();
+            }
+            catch (UnhandledException) { }
+        }
+
+        [Test]
+        public void TestMultipleUnhandledExceptions()
+        {
+            var first = new InvalidOperationException("first");
+            var second = new InvalidOperationException("second");
+            GMarshal.PushUnhandledException(first);
+            GMarshal.PushUnhandledException(second);
+
+            var ex = Assert.Throws<UnhandledException>(() => GMarshal.PopUnhandledException())!;
+            Assert.That(ex.InnerException, Is.TypeOf<AggregateException>());
+            Assert.That(
+                ((AggregateException)ex.InnerException!).InnerExceptions,
+                Is.EqualTo(new[] { first, second })
+            );
+        }
+
+        [Test]
+        public void TestUnhandledExceptionInFinalizer()
+        {
+            var thrown = new InvalidOperationException("test");
+            Exception? reported = null;
+            // real finalizers could report other exceptions at the same time
+            void handler(Exception ex)
+            {
+                if (ReferenceEquals(ex, thrown))
+                {
+                    reported = ex;
+                }
+            }
+
+            GMarshal.UnhandledFinalizerException += handler;
+            try
+            {
+                GMarshal.PushUnhandledException(thrown);
+                // disposing == false (finalizer): reported instead of thrown
+                Assert.That(() => GMarshal.PopUnhandledException(false), Throws.Nothing);
+                Assert.That(reported, Is.SameAs(thrown));
+                // and cleared
+                Assert.That(() => GMarshal.PopUnhandledException(), Throws.Nothing);
+
+                // disposing == true: thrown as usual
+                GMarshal.PushUnhandledException(thrown);
+                Assert.That(
+                    () => GMarshal.PopUnhandledException(true),
+                    Throws.TypeOf<UnhandledException>()
+                );
+            }
+            finally
+            {
+                GMarshal.UnhandledFinalizerException -= handler;
+            }
+        }
+
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static GISharp.Runtime.Boolean Callback(void* data)
         {

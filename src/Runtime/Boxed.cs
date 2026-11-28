@@ -163,7 +163,7 @@ namespace GISharp.Runtime
             if (handle != IntPtr.Zero)
             {
                 g_boxed_free(_GType, handle);
-                GMarshal.PopUnhandledException();
+                GMarshal.PopUnhandledException(disposing);
             }
             base.Dispose(disposing);
         }

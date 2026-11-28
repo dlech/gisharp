@@ -2,6 +2,8 @@
 // Copyright (c) 2015-2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -158,8 +160,13 @@ namespace GISharp.Runtime
             return managedCallback.MethodHandle.GetFunctionPointer();
         }
 
+        // Exceptions that have not been raised yet. More than one if several
+        // callbacks threw during one unmanaged call. Capped so that threads
+        // that never pop (e.g. GLib worker threads) don't grow it forever.
         [ThreadStatic]
-        private static Exception? unhandledException;
+        private static List<Exception>? unhandledExceptions;
+
+        private const int maxUnhandledExceptions = 100;
 
         /// <summary>
         /// Push an exception the the thread-local storage. This is used to
@@ -170,7 +177,30 @@ namespace GISharp.Runtime
         /// </param>
         public static void PushUnhandledException(Exception ex)
         {
-            unhandledException = ex;
+            var list = unhandledExceptions ??= [];
+            if (list.Count < maxUnhandledExceptions)
+            {
+                list.Add(ex);
+            }
+            else
+            {
+                Trace.TraceError("Too many unhandled exceptions, dropping: {0}", ex);
+            }
+        }
+
+        /// <summary>
+        /// Takes the pending exception(s), if any. Several exceptions are
+        /// combined into an <see cref="AggregateException"/>.
+        /// </summary>
+        private static Exception? TakeUnhandledException()
+        {
+            var list = unhandledExceptions;
+            if (list is null || list.Count == 0)
+            {
+                return null;
+            }
+            unhandledExceptions = null;
+            return list.Count == 1 ? list[0] : new AggregateException(list);
         }
 
         /// <summary>
@@ -179,11 +209,66 @@ namespace GISharp.Runtime
         /// </summary>
         public static void PopUnhandledException()
         {
-            if (unhandledException is Exception ex)
+            if (TakeUnhandledException() is Exception ex)
             {
-                unhandledException = null;
                 throw new UnhandledException(ex);
             }
         }
+
+        /// <summary>
+        /// Like <see cref="PopUnhandledException()"/>, but for use in
+        /// <c>Dispose(bool disposing)</c>: when called from a finalizer
+        /// (<paramref name="disposing"/> is <c>false</c>), the exception is
+        /// reported via <see cref="UnhandledFinalizerException"/> instead of
+        /// being thrown, since throwing on the finalizer thread would terminate
+        /// the process.
+        /// </summary>
+        public static void PopUnhandledException(bool disposing)
+        {
+            if (disposing)
+            {
+                PopUnhandledException();
+                return;
+            }
+
+            if (TakeUnhandledException() is not Exception ex)
+            {
+                return;
+            }
+
+            var handlers = UnhandledFinalizerException?.GetInvocationList();
+            if (handlers is null)
+            {
+                Trace.TraceError("Unhandled exception in finalizer: {0}", ex);
+                return;
+            }
+            foreach (Action<Exception> handler in handlers)
+            {
+                try
+                {
+                    handler(ex);
+                }
+                catch (Exception handlerException)
+                {
+                    Trace.TraceError(
+                        "Exception in UnhandledFinalizerException handler: {0}",
+                        handlerException
+                    );
+                }
+            }
+        }
+
+        /// <summary>
+        /// Raised (on the finalizer thread) for exceptions from managed
+        /// callbacks that happened while a finalizer released an unmanaged
+        /// object.
+        /// </summary>
+        /// <remarks>
+        /// If there are no handlers, the exception is written to
+        /// <see cref="Trace"/>, which by default only goes to an attached
+        /// debugger, so applications that want to know about these exceptions
+        /// should handle this event.
+        /// </remarks>
+        public static event Action<Exception>? UnhandledFinalizerException;
     }
 }

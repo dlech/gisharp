@@ -12,10 +12,13 @@ namespace GISharp.Lib.GModule
         {
             if (handle != IntPtr.Zero)
             {
+                // Not using Close() since this can be called from a finalizer.
                 // REVISIT: should we check the return value and throw an
                 // exception if closing failed?
-                Close();
+                g_module_close((UnmanagedStruct*)handle);
+                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
+            base.Dispose(disposing);
         }
 
         partial void CheckCloseReturn(bool ret)

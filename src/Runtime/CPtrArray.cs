@@ -245,7 +245,7 @@ namespace GISharp.Runtime
             if (handle != IntPtr.Zero)
             {
                 GMarshal.Free(handle);
-                GMarshal.PopUnhandledException();
+                GMarshal.PopUnhandledException(disposing);
             }
             base.Dispose(disposing);
         }

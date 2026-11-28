@@ -126,7 +126,7 @@ namespace GISharp.CodeGen.Syntax
                                         ),
                                         ExpressionStatement(
                                             ParseExpression(
-                                                "GISharp.Runtime.GMarshal.PopUnhandledException()"
+                                                "GISharp.Runtime.GMarshal.PopUnhandledException(disposing)"
                                             )
                                         )
                                     )
