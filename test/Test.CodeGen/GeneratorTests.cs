@@ -61,11 +61,29 @@ namespace GISharp.Test.CodeGen
                           <parameter name="point" transfer-ownership="none"><type name="Point" c:type="TestPoint"/></parameter>
                         </parameters>
                       </method>
+                      <!-- (its parameters are fine, but those of its field are not) -->
+                      <virtual-method name="snapshot">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                          <parameter name="point" transfer-ownership="none"><type name="Point" c:type="TestPoint"/></parameter>
+                        </parameters>
+                      </virtual-method>
                       <glib:signal name="invalidate" when="last">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                       </glib:signal>
                     </interface>
                     <record name="PaintableInterface" c:type="TestPaintableInterface" glib:is-gtype-struct-for="Paintable">
+                      <!-- a virtual method with a caller-allocated out parameter -->
+                      <field name="get_point">
+                        <callback name="get_point">
+                          <return-value transfer-ownership="none"><type name="none"/></return-value>
+                          <parameters>
+                            <parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></parameter>
+                            <parameter name="point" direction="out" caller-allocates="1" transfer-ownership="none"><type name="Point" c:type="TestPoint*"/></parameter>
+                          </parameters>
+                        </callback>
+                      </field>
                       <!-- a virtual method with a type that can't be resolved -->
                       <field name="snapshot">
                         <callback name="snapshot">
@@ -208,7 +226,7 @@ namespace GISharp.Test.CodeGen
         {
             var ns = NewNamespace();
             var iface = (Record)ns.AllTypes.Single(x => x.GirName == "PaintableInterface");
-            var field = iface.Fields.Single();
+            var field = iface.Fields.Single(x => x.GirName == "snapshot");
             // a pointer of the same size, so that the layout of the struct
             // is right
             var declaration = field
@@ -217,6 +235,34 @@ namespace GISharp.Test.CodeGen
                 .ToFullString();
             Assert.That(declaration, Does.Contain("System.IntPtr Snapshot;"));
             Assert.That(field.IsNotGenerated(), Is.True);
+        }
+
+        [Test]
+        public void TestVirtualMethodOfFieldThatIsNotGenerated()
+        {
+            var ns = NewNamespace();
+            var iface = (Record)ns.AllTypes.Single(x => x.GirName == "PaintableInterface");
+            // (as when the struct was generated)
+            iface.Fields.Single(x => x.GirName == "snapshot").GetDeclaration(true);
+            var paintable = (Interface)ns.AllTypes.Single(x => x.GirName == "Paintable");
+            var snapshot = paintable.VirtualMethods.Single(x => x.GirName == "snapshot");
+            // it would refer to the unmanaged delegate of the field
+            Assert.That(
+                () => snapshot.GetInterfaceDeclaration(),
+                Throws.TypeOf<System.NotSupportedException>()
+            );
+        }
+
+        [Test]
+        public void TestCallerAllocatedOutParameterOfVirtualMethod()
+        {
+            var ns = NewNamespace();
+            var iface = (Record)ns.AllTypes.Single(x => x.GirName == "PaintableInterface");
+            var members = iface.GetGTypeStructClassMembers().ToFullString();
+            var getPoint = iface.Fields.Single(x => x.GirName == "get_point");
+            Assert.That(getPoint.IsNotGenerated(), Is.True);
+            // and it is not registered
+            Assert.That(members, Does.Not.Contain("GetPointMarshal"));
         }
 
         [Test]
