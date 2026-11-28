@@ -402,7 +402,7 @@ invocation of <paramref name="function"/>.
 <para>
 This function is the same as <c>GLib.MainContext.invoke</c> except that it
 lets you specify the priority in case <paramref name="function"/> ends up being
-scheduled as an idle and also lets you give a <see cref="DestroyNotify"/>
+scheduled as an idle and also lets you give a <c>GLib.DestroyNotify</c>
 for <paramref name="data"/>.
 </para>
 <para>

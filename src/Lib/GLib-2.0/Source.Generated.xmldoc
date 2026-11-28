@@ -533,7 +533,7 @@ the <see cref="MainContext"/> is running in.
 If the source is currently attached to a <see cref="MainContext"/>,
 destroying it will effectively unset the callback similar to calling
 <see cref="Source.SetCallback(GISharp.Lib.GLib.SourceFunc)"/>. This can mean, that the data’s
-<see cref="DestroyNotify"/> gets called right away.
+<c>GLib.DestroyNotify</c> gets called right away.
 </para>
 </remarks>
 </member>

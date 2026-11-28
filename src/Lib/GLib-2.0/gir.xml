@@ -2287,7 +2287,7 @@ integer if the first value comes after the second.</doc>
         </parameter>
       </gs:managed-parameters>
     </callback>
-    <record name="Cond" c:type="GCond" gs:managed-name="Cond">
+    <record name="Cond" c:type="GCond" gs:resolve-only="1" gs:managed-name="Cond">
       <doc xml:space="preserve" filename="glib/gthread.c" line="363">The #GCond struct is an opaque data structure that represents a
 condition. Threads can block on a #GCond if they find a certain
 condition to be false. If other threads change the state of this
@@ -4610,7 +4610,7 @@ When the reference count reaches zero, the resources allocated by
         <gs:managed-parameters />
       </function>
     </glib:boxed>
-    <callback name="DestroyNotify" c:type="GDestroyNotify" gs:dll-name="glib-2.0" gs:managed-name="DestroyNotify">
+    <callback name="DestroyNotify" c:type="GDestroyNotify" gs:resolve-only="1" gs:dll-name="glib-2.0" gs:managed-name="DestroyNotify">
       <doc xml:space="preserve" filename="glib/gdataset.c" line="60">Specifies the type of function which is called when a data element
 is destroyed. It is passed the pointer to the data element and
 should free any memory and resources allocated for it.</doc>
@@ -11617,7 +11617,7 @@ If the result is zero, the loop and all associated memory are freed.</doc>
         <gs:managed-parameters />
       </function>
     </glib:boxed>
-    <union name="Mutex" c:type="GMutex" gs:managed-name="Mutex">
+    <union name="Mutex" c:type="GMutex" gs:resolve-only="1" gs:managed-name="Mutex">
       <doc xml:space="preserve" filename="glib/gthread.c" line="219">The #GMutex struct is an opaque data structure to represent a mutex
 (mutual exclusion). It can be used to protect data against shared
 access.
@@ -17241,7 +17241,7 @@ functions for managing callback objects.</doc>
         <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
       </field>
     </record>
-    <callback name="SourceDummyMarshal" c:type="GSourceDummyMarshal" gs:dll-name="glib-2.0" gs:managed-name="SourceDummyMarshal">
+    <callback name="SourceDummyMarshal" c:type="GSourceDummyMarshal" gs:resolve-only="1" gs:dll-name="glib-2.0" gs:managed-name="SourceDummyMarshal">
       <doc xml:space="preserve" filename="glib/gmain.h" line="304">This is just a placeholder for #GClosureMarshal,
 which cannot be used here for dependency reasons.</doc>
       <source-position filename="glib/gmain.h" line="310" />

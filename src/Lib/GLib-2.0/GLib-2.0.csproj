@@ -4,13 +4,6 @@
   </ItemGroup>
   <Import Project="$(MSBuildThisFileDirectory)../Lib.props" />
   <ItemGroup>
-    <!-- Ignore generated files for types that are maintained in Runtime. -->
-    <Compile Remove="Cond.Generated.cs" />
-    <Compile Remove="DestroyNotify.Generated.cs" />
-    <Compile Remove="Mutex.Generated.cs" />
-    <Compile Remove="SourceDummyMarshal.Generated.cs" />
-  </ItemGroup>
-  <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Logging" />
   </ItemGroup>
 </Project>
