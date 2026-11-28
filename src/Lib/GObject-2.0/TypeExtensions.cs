@@ -365,9 +365,8 @@ namespace GISharp.Lib.GObject
         {
             lock (mapLock)
             {
-                if (typeMap.ContainsKey(type))
+                if (typeMap.TryGetValue(type, out GType gtype))
                 {
-                    var gtype = typeMap[type];
                     if (gtype == GType.Enum && type.GetCustomAttributes<FlagsAttribute>().Any())
                     {
                         // special case for Flags vs. Enum

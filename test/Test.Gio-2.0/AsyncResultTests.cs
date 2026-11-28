@@ -40,7 +40,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    class TestAsyncResult : Object, IAsyncResult
+    sealed class TestAsyncResult : Object, IAsyncResult
     {
         Object? source;
 

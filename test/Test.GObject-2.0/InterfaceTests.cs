@@ -65,7 +65,7 @@ namespace GISharp.Test.GObject
     }
 
     [GType]
-    class TestNetworkMonitor : Object, INetworkMonitor
+    sealed class TestNetworkMonitor : Object, INetworkMonitor
     {
         public int CanReachCallCount { get; private set; }
 

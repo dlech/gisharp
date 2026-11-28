@@ -252,7 +252,7 @@ namespace GISharp.CodeGen.Freedesktop.Xdg
                     }
                 }
             }
-            if (dirs is null || !dirs.Any())
+            if (dirs is null || dirs.Count == 0)
             {
                 return defaultValues;
             }

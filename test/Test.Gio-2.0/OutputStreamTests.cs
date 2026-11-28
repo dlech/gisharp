@@ -113,7 +113,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    class TestOutputStream : OutputStream
+    sealed class TestOutputStream : OutputStream
     {
         public static TestOutputStream New()
         {

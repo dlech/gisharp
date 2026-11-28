@@ -243,7 +243,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    class TestAction : Object, IAction
+    sealed class TestAction : Object, IAction
     {
         Utf8? name;
 

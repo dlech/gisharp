@@ -40,7 +40,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    class TestLoadableIcon : Object, ILoadableIcon
+    sealed class TestLoadableIcon : Object, ILoadableIcon
     {
         public static TestLoadableIcon New()
         {

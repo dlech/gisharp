@@ -298,14 +298,14 @@ namespace GISharp.Test.GObject
         }
 
         // This will fail because it lacks the GTypeAttribute
-        class TestObject1 : Object { }
+        sealed class TestObject1 : Object { }
 
         // This will fail because it does not inherit from GISharp.Lib.GObject.Object
         [GType]
-        class TestObject2 { }
+        sealed class TestObject2 { }
 
         [GType]
-        class TestObject3 : Object
+        sealed class TestObject3 : Object
         {
             public static TestObject3 New()
             {
@@ -361,7 +361,7 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
-        class TestObjectPropertiesSubclass : TestObjectPropertiesBase
+        sealed class TestObjectPropertiesSubclass : TestObjectPropertiesBase
         {
             [GProperty]
             public new int IntValue { get; set; }
@@ -384,7 +384,7 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
-        class TestObjectSignal : Object
+        sealed class TestObjectSignal : Object
         {
             [GSignal]
             public event Action? EventHappened;

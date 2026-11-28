@@ -205,7 +205,7 @@ namespace GISharp.Test.GLib
             Assert.That(invokedOnMainThread, Is.True);
         }
 
-        static PollFD testPollFD = default;
+        static PollFD testPollFD;
 
         [Test]
         public void TestPollFD()

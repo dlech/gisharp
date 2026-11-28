@@ -641,9 +641,10 @@ namespace GISharp.CodeGen.Syntax
                 returnValues.Insert(0, ret);
             }
 
-            var returnValue = returnValues.Any()
-                ? $"({string.Join(", ", returnValues)})"
-                : $"default({typeof(ValueTuple)})";
+            var returnValue =
+                returnValues.Count != 0
+                    ? $"({string.Join(", ", returnValues)})"
+                    : $"default({typeof(ValueTuple)})";
             var returnExpression = ParseExpression($"completionSource.SetResult({returnValue})");
             tryStatement = tryStatement.AddBlockStatements(ExpressionStatement(returnExpression));
 

@@ -7,7 +7,7 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// .NET synchronization context for a GLib <see cref="MainContext"/>
         /// </summary>
-        class GSynchronizationContext : SynchronizationContext
+        sealed class GSynchronizationContext : SynchronizationContext
         {
             readonly MainContext context;
 

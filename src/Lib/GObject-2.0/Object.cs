@@ -728,7 +728,7 @@ namespace GISharp.Lib.GObject
             return ret;
         }
 
-        private class BindDataUserData
+        private sealed class BindDataUserData
         {
             public BindingTransformFunc? TransformTo;
             public BindingTransformFunc? TransformFrom;

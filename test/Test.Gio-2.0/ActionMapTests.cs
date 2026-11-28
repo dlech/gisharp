@@ -63,7 +63,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    class TestActionMap : Object, IActionMap
+    sealed class TestActionMap : Object, IActionMap
     {
         public static TestActionMap New()
         {

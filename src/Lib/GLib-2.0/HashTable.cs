@@ -63,7 +63,7 @@ namespace GISharp.Lib.GLib
             return ret;
         }
 
-        private record FindUserData(Type TKey, Type TValue, Delegate Predicate);
+        private sealed record FindUserData(Type TKey, Type TValue, Delegate Predicate);
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static Runtime.Boolean FindPredicate(IntPtr key_, IntPtr value_, IntPtr userData_)
@@ -96,7 +96,7 @@ namespace GISharp.Lib.GLib
             GMarshal.PopUnhandledException();
         }
 
-        private record ForeachUserData(Type TKey, Type TValue, Delegate Func);
+        private sealed record ForeachUserData(Type TKey, Type TValue, Delegate Func);
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static void ForeachFunc(IntPtr key_, IntPtr value_, IntPtr userData_)
@@ -132,7 +132,7 @@ namespace GISharp.Lib.GLib
             return ret;
         }
 
-        private record ForeachRemoveUserData(Type TKey, Type TValue, Delegate Func);
+        private sealed record ForeachRemoveUserData(Type TKey, Type TValue, Delegate Func);
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static Runtime.Boolean ForeachRemoveFunc(

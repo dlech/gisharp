@@ -13,7 +13,7 @@ namespace GISharp.Lib.GObject
 {
     unsafe partial class TypeClass
     {
-        class VirtualMethodInfo
+        sealed class VirtualMethodInfo
         {
             public readonly int Offset;
             public readonly Func<MethodInfo, Delegate> Create;

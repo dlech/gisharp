@@ -411,8 +411,7 @@ namespace GISharp.Lib.GLib
             var copyMethodInfo = GMarshal.FindStaticMethodWithAttribute<PtrArrayCopyFuncAttribute>(
                 typeof(T)
             ) ?? throw new NotSupportedException($"{typeof(T)} has no [PtrArrayCopyFunc]");
-            elementCopyFunc =
-                (Func<IntPtr, IntPtr>)copyMethodInfo.CreateDelegate(typeof(Func<IntPtr, IntPtr>));
+            elementCopyFunc = copyMethodInfo.CreateDelegate<Func<IntPtr, IntPtr>>();
 
             var freeMethodInfo = GMarshal.FindStaticMethodWithAttribute<PtrArrayFreeFuncAttribute>(
                 typeof(T)

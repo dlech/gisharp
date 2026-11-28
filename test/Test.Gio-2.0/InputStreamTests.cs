@@ -99,7 +99,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    class TestInputStream : InputStream
+    sealed class TestInputStream : InputStream
     {
         public static TestInputStream New()
         {

@@ -70,7 +70,7 @@ namespace GISharp.Test.GObject
     }
 
     [GType]
-    class TestObject : Object
+    sealed class TestObject : Object
     {
         int _IntValue;
 

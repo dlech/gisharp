@@ -235,7 +235,7 @@ namespace GISharp.Lib.GLib
             void IDisposable.Dispose() { }
         }
 
-        class Logger : ILogger
+        sealed class Logger : ILogger
         {
             readonly Utf8? domain;
 
@@ -247,7 +247,7 @@ namespace GISharp.Lib.GLib
                 }
             }
 
-            class Scope : IDisposable
+            sealed class Scope : IDisposable
             {
                 public void Dispose() { }
             }

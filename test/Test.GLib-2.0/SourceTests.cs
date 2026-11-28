@@ -74,7 +74,7 @@ namespace GISharp.Test.GLib
             }
         }
 
-        static PollFD testPollFD = default;
+        static PollFD testPollFD;
 
         [Test]
         public void TestPollFD()

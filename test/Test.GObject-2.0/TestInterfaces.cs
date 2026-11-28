@@ -67,7 +67,7 @@ namespace GISharp.Test
                     try
                     {
                         var initable = (IInitable)Object.GetInstance(initable_, Transfer.None)!;
-                        var doInit = (Init)methodInfo.CreateDelegate(typeof(Init), initable);
+                        var doInit = methodInfo.CreateDelegate<Init>(initable);
                         doInit(cancellable_);
                         return true;
                     }
@@ -232,8 +232,7 @@ namespace GISharp.Test
                     try
                     {
                         var monitor = (INetworkMonitor)Object.GetInstance(monitor_, Transfer.None)!;
-                        var doNetworkChanged = (NetworkChanged)
-                            methodInfo.CreateDelegate(typeof(NetworkChanged), monitor);
+                        var doNetworkChanged = methodInfo.CreateDelegate<NetworkChanged>(monitor);
                         doNetworkChanged(available);
                     }
                     catch (Exception ex)
@@ -270,8 +269,7 @@ namespace GISharp.Test
                     try
                     {
                         var monitor = (INetworkMonitor)Object.GetInstance(monitor_, Transfer.None)!;
-                        var doCanReach = (CanReach)
-                            methodInfo.CreateDelegate(typeof(CanReach), monitor);
+                        var doCanReach = methodInfo.CreateDelegate<CanReach>(monitor);
                         var ret = doCanReach(connectable_, cancellable_);
                         return ret;
                     }
@@ -318,8 +316,7 @@ namespace GISharp.Test
                     {
                         var task_ = GTask.g_task_new(monitor_, cancellable_, callback_, userData_);
                         var monitor = Object.GetInstance(monitor_, Transfer.None);
-                        var doCanReachAsync = (CanReachAsync)
-                            methodInfo.CreateDelegate(typeof(CanReachAsync), monitor);
+                        var doCanReachAsync = methodInfo.CreateDelegate<CanReachAsync>(monitor);
                         var task = doCanReachAsync(connectable_, cancellable_);
                         task.ContinueWith(x =>
                         {
@@ -601,8 +598,7 @@ namespace GISharp.Test
                     try
                     {
                         var res = Object.GetInstance(res_, Transfer.None);
-                        var doGetUserData = (GetUserData)
-                            methodInfo.CreateDelegate(typeof(GetUserData), res);
+                        var doGetUserData = methodInfo.CreateDelegate<GetUserData>(res);
                         var ret = doGetUserData();
                         return ret;
                     }
@@ -631,8 +627,7 @@ namespace GISharp.Test
                     try
                     {
                         var res = Object.GetInstance(res_, Transfer.None);
-                        var doGetSourceObject = (GetSourceObject)
-                            methodInfo.CreateDelegate(typeof(GetSourceObject), res);
+                        var doGetSourceObject = methodInfo.CreateDelegate<GetSourceObject>(res);
                         var ret = doGetSourceObject();
                         var ret_ = ret?.Take() ?? IntPtr.Zero;
                         return ret_;
@@ -662,7 +657,7 @@ namespace GISharp.Test
                     try
                     {
                         var res = Object.GetInstance(res_, Transfer.None);
-                        var doIsTagged = (IsTagged)methodInfo.CreateDelegate(typeof(IsTagged), res);
+                        var doIsTagged = methodInfo.CreateDelegate<IsTagged>(res);
                         var ret = doIsTagged(sourceTag_);
                         return ret;
                     }

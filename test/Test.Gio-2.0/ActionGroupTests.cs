@@ -170,7 +170,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    class TestActionGroup : Object, IActionGroup
+    sealed class TestActionGroup : Object, IActionGroup
     {
         public static TestActionGroup New()
         {

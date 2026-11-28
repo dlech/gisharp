@@ -18,7 +18,7 @@ namespace GISharp.Lib.GLib
         // OptionGroup is marshaled from unmanaged code
         readonly UserData userData = default!;
 
-        class UserData
+        sealed class UserData
         {
             public StringList Strings { get; } = new();
             public ArgList Args { get; } = new();
