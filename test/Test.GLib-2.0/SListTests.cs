@@ -200,5 +200,74 @@ namespace GISharp.Test.GLib
             index = list.IndexOf(new OpaqueInt(5));
             Assert.That(index, Is.EqualTo(-1));
         }
+
+        [Test]
+        public void TestStrongConstructor()
+        {
+            using var list = new SList<Utf8>();
+            Assert.That(list.Length, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void TestStrongListOwnsElements()
+        {
+            using var s = new Utf8("test");
+            using (var list = new SList<Utf8>())
+            {
+                list.Append(s);
+                list.Prepend(s);
+                list.Insert(s, 1);
+                Assert.That(list.Length, Is.EqualTo(3));
+                Assert.That((string)list[0], Is.EqualTo("test"));
+            }
+            // the list freed its own copies, not the caller's string
+            Assert.That((string)s, Is.EqualTo("test"));
+        }
+
+        [Test]
+        public void TestStrongListRemove()
+        {
+            using var v = new Variant(1);
+            using (var list = new SList<Variant>())
+            {
+                list.Append(v);
+                list.Append(v);
+                list.Append(v);
+                list.Remove(v);
+                Assert.That(list.Length, Is.EqualTo(2));
+                list.RemoveAll(v);
+                Assert.That(list.Length, Is.EqualTo(0));
+            }
+            // the list only released the references it owned
+            Assert.That((int)v, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void TestStrongListNull()
+        {
+            using var list = new SList<OpaqueInt?>();
+            list.Append(null);
+            Assert.That(list.Length, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void TestStrongListInsertAndConcat()
+        {
+            using var v = new Variant(1);
+            using (var list = new SList<Variant>())
+            {
+                list.InsertBefore(null, v);
+                list.InsertSorted(v, (a, b) => ((int)a).CompareTo((int)b));
+                using (var list2 = new SList<Variant>())
+                {
+                    list2.Append(v);
+                    // moves the elements of list2 to list
+                    list.Concat(list2);
+                }
+                Assert.That(list.Length, Is.EqualTo(3));
+            }
+            // the lists only released the references they owned
+            Assert.That((int)v, Is.EqualTo(1));
+        }
     }
 }

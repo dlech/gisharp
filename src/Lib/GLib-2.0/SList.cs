@@ -648,16 +648,20 @@ namespace GISharp.Lib.GLib
     public sealed unsafe class SList<T> : SList, IEnumerable<T>
         where T : IOpaque?
     {
-        private static readonly delegate* unmanaged[Cdecl]<IntPtr, IntPtr> copyFunc;
+        // managed delegate: the copy functions are managed methods or P/Invokes
+        private static readonly Func<IntPtr, IntPtr>? copyFunc;
         private static readonly delegate* unmanaged[Cdecl]<IntPtr, void> freeFunc;
 
         static SList()
         {
             var methods = typeof(T).GetMethods(Static | NonPublic);
 
-            // var copyMethodInfo = methods.Single(m => m.IsDefined(typeof(PtrArrayCopyFuncAttribute), false));
-            // copyData = (Func<IntPtr, IntPtr>)copyMethodInfo.CreateDelegate(typeof(Func<IntPtr, IntPtr>));
-            copyFunc = default!;
+            // optional: only needed for adding elements
+            var copyMethodInfo = methods.SingleOrDefault(m =>
+                m.IsDefined(typeof(PtrArrayCopyFuncAttribute), false)
+            );
+            copyFunc = (Func<IntPtr, IntPtr>?)
+                copyMethodInfo?.CreateDelegate(typeof(Func<IntPtr, IntPtr>));
 
             var freeMethodInfo = methods.Single(m =>
                 m.IsDefined(typeof(PtrArrayFreeFuncAttribute), false)
@@ -670,7 +674,7 @@ namespace GISharp.Lib.GLib
         /// Creates a new empty list.
         /// </summary>
         public SList()
-            : this(IntPtr.Zero, Transfer.Container) { }
+            : this(IntPtr.Zero, Transfer.Full) { }
 
         private static Transfer AssertStrong(Transfer ownership)
         {
@@ -693,6 +697,35 @@ namespace GISharp.Lib.GLib
         {
             FreeFull(freeFunc, disposing);
             base.Dispose(disposing);
+        }
+
+        /// <summary>
+        /// Gets a new reference to (or copy of) <paramref name="data"/> to be
+        /// owned by the list, since the list frees its elements.
+        /// </summary>
+        private static IntPtr CopyData(T data)
+        {
+            if (data is null)
+            {
+                return IntPtr.Zero;
+            }
+            if (copyFunc is null)
+            {
+                throw new NotSupportedException(
+                    $"Can't add elements of type {typeof(T)} to SList<T> (no copy function)"
+                );
+            }
+            var ret = copyFunc(data.UnsafeHandle);
+            GC.KeepAlive(data);
+            return ret;
+        }
+
+        private static void FreeData(IntPtr data_)
+        {
+            if (data_ != IntPtr.Zero)
+            {
+                freeFunc(data_);
+            }
         }
 
         /// <summary>
@@ -723,7 +756,7 @@ namespace GISharp.Lib.GLib
         /// <param name="data">
         /// the data for the new element
         /// </param>
-        public void Append(T data) => Append(data?.UnsafeHandle ?? IntPtr.Zero);
+        public void Append(T data) => Append(CopyData(data));
 
         /// <summary>
         /// Copies a <see cref="SList{T}"/>.
@@ -776,8 +809,7 @@ namespace GISharp.Lib.GLib
         /// of elements in the list, the new element is added on
         /// to the end of the list.
         /// </param>
-        public void Insert(T data, int position) =>
-            Insert(data?.UnsafeHandle ?? IntPtr.Zero, position);
+        public void Insert(T data, int position) => Insert(CopyData(data), position);
 
         /// <summary>
         /// Inserts a node before <paramref name="sibling"/> containing <paramref name="data"/>.
@@ -790,7 +822,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         public void InsertBefore(SListEnumerator<T>? sibling, T data)
         {
-            InsertBefore(sibling?.UnsafeHandle ?? IntPtr.Zero, data?.UnsafeHandle ?? IntPtr.Zero);
+            InsertBefore(sibling?.UnsafeHandle ?? IntPtr.Zero, CopyData(data));
         }
 
         /// <summary>
@@ -822,7 +854,7 @@ namespace GISharp.Lib.GLib
                     return default;
                 }
             }
-            InsertSorted(data?.UnsafeHandle ?? IntPtr.Zero, func_);
+            InsertSorted(CopyData(data), func_);
         }
 
         /// <summary>
@@ -857,7 +889,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         public void Prepend(T data)
         {
-            Prepend(data?.UnsafeHandle ?? IntPtr.Zero);
+            Prepend(CopyData(data));
         }
 
         /// <summary>
@@ -868,7 +900,23 @@ namespace GISharp.Lib.GLib
         /// <param name="data">
         /// the data of the element to remove
         /// </param>
-        public void Remove(T data) => Remove(data?.UnsafeHandle ?? IntPtr.Zero);
+        /// <remarks>
+        /// Elements are matched by pointer. The list owns its own references
+        /// to (or copies of) the elements, so for types that are copied rather
+        /// than reference counted (e.g. <see cref="Utf8"/>), the element can't
+        /// be matched by passing the original or an element read from the list.
+        /// </remarks>
+        public void Remove(T data)
+        {
+            var data_ = data?.UnsafeHandle ?? IntPtr.Zero;
+            if (IndexOf(data_) >= 0)
+            {
+                Remove(data_);
+                // the list owned a reference to (or copy of) the data
+                FreeData(data_);
+            }
+            GC.KeepAlive(data);
+        }
 
         /// <summary>
         /// Removes all list nodes with data equal to <paramref name="data"/>.
@@ -879,7 +927,23 @@ namespace GISharp.Lib.GLib
         /// <param name="data">
         /// data to remove
         /// </param>
-        public void RemoveAll(T data) => RemoveAll(data?.UnsafeHandle ?? IntPtr.Zero);
+        /// <remarks>
+        /// Elements are matched by pointer. The list owns its own references
+        /// to (or copies of) the elements, so for types that are copied rather
+        /// than reference counted (e.g. <see cref="Utf8"/>), the element can't
+        /// be matched by passing the original or an element read from the list.
+        /// </remarks>
+        public void RemoveAll(T data)
+        {
+            var data_ = data?.UnsafeHandle ?? IntPtr.Zero;
+            // each element owns a reference, so free one per removed element
+            while (IndexOf(data_) >= 0)
+            {
+                Remove(data_);
+                FreeData(data_);
+            }
+            GC.KeepAlive(data);
+        }
 
         /// <summary>
         /// Sorts a <see cref="SList{T}"/> using the given comparison function.
