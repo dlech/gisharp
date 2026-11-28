@@ -245,10 +245,12 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
+            // callbacks allocate a GCHandle, so they go last: marshalling other
+            // arguments can throw and nothing would free the handle
             foreach (
-                var arg in callable.ManagedParameters.Where(x =>
-                    x.Direction != "out" || x.IsCallerAllocates
-                )
+                var arg in callable
+                    .ManagedParameters.Where(x => x.Direction != "out" || x.IsCallerAllocates)
+                    .OrderBy(x => x.Type.Interface is Callback)
             )
             {
                 block = block.AddStatements(
