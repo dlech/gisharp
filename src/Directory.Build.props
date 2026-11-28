@@ -1,0 +1,11 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!--
+    The bindings pass only blittable types to native code, so no runtime
+    marshalling is needed. This makes the compiler enforce that.
+  -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Analyzers'">
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.DisableRuntimeMarshallingAttribute" />
+  </ItemGroup>
+</Project>
