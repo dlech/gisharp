@@ -164,7 +164,13 @@ namespace GISharp.CodeGen.Syntax
                     out var fixedStatement,
                     false
                 );
-                tryStatement = tryStatement.AddBlockStatements(statements);
+                // optional out parameters may be NULL
+                tryStatement = tryStatement.AddBlockStatements(
+                    IfStatement(
+                        ParseExpression($"{arg.ManagedName}_ is not null"),
+                        Block(statements)
+                    )
+                );
                 if (fixedStatement is not null)
                 {
                     fixedStatements.Add(fixedStatement);
