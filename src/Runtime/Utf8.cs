@@ -25,11 +25,11 @@ namespace GISharp.Runtime
         /// <summary>
         /// Pointer to to the unmanaged UTF-8 string.
         /// </summary>
-        /// <exception name="NullReferenceException">
+        /// <exception cref="InvalidOperationException">
         /// If this points to <c>null</c>, e.g. <c>default(UnownedUtf8).UnsafeHandle</c>.
         /// </exception>
         public IntPtr UnsafeHandle =>
-            handle is null ? throw new NullReferenceException() : (IntPtr)handle;
+            handle is null ? throw new InvalidOperationException("no string") : (IntPtr)handle;
 
         /// <summary>
         /// Gets the length of the string in bytes.
@@ -483,17 +483,17 @@ namespace GISharp.Runtime
         }
 
         /// <inheritdoc/>
-        public override bool Equals(object? other)
+        public override bool Equals(object? obj)
         {
             if (!HasValue)
             {
-                return other is null;
+                return obj is null;
             }
-            if (other is Utf8 utf8)
+            if (obj is Utf8 utf8)
             {
                 return Value.Equals(utf8);
             }
-            if (other is string str)
+            if (obj is string str)
             {
                 return Value.Equals(str);
             }
@@ -1028,7 +1028,7 @@ namespace GISharp.Runtime
             }
             if (obj is string str)
             {
-                // ordinal, like comparing two Utf8 strings (strcmp())
+                // ordinal (by UTF-16 code unit), not culture-sensitive
                 return string.CompareOrdinal(Value, str);
             }
             if (obj is null)

@@ -44,8 +44,9 @@ namespace GISharp.Runtime
                 GMarshal.PopUnhandledException();
                 if (ret == null)
                 {
-                    throw new Exception(
-                        "Unexpected error. Use GISharp.Lib.GLib.FilenameExtensions.FromUtf8() to get a more detailed error."
+                    throw new ArgumentException(
+                        "Could not convert to a file name. Use GISharp.Lib.GLib.FilenameExtensions.FromUtf8() to get a more detailed error.",
+                        nameof(filename)
                     );
                 }
                 return ret;

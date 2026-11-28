@@ -11,12 +11,14 @@ using NUnit.Framework;
 
 namespace GISharp.Test.GLib
 {
-    public class Utf8Tests
+    public sealed class Utf8Tests : IDisposable
     {
         const string testString = "test-string-with-ůŋįçøđê-😀";
         readonly byte[] testStringBytes = Encoding.UTF8.GetBytes(testString);
         readonly Rune[] testStringCodePoints = GetCodePoints(testString).ToArray();
         readonly Utf8 testUtf8 = new(testString);
+
+        public void Dispose() => testUtf8.Dispose();
 
         static IEnumerable<Rune> GetCodePoints(string str)
         {

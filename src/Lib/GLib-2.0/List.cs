@@ -82,7 +82,7 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// Note that this is a "shallow" copy. If the list elements
         /// consist of pointers to data, the pointers are copied but
-        /// the actual data is not. See <see cref="M:CopyDeep"/> if you need
+        /// the actual data is not. See <c>g_list_copy_deep()</c> if you need
         /// to copy the data as well.
         /// </remarks>
         /// <returns>
@@ -222,7 +222,7 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// This iterates over the whole list to count its elements.
-        /// Use a <see cref="T:GLib.Queue"/> instead of a List if you
+        /// Use a <c>GQueue</c> instead of a List if you
         /// regularly need the number of items.
         /// </remarks>
         /// <returns>
@@ -479,7 +479,7 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// Note that this is a "shallow" copy. If the list elements
         /// consist of pointers to data, the pointers are copied but
-        /// the actual data is not. See <see cref="M:CopyDeep"/> if you need
+        /// the actual data is not. See <c>g_list_copy_deep()</c> if you need
         /// to copy the data as well.
         /// </remarks>
         /// <returns>
@@ -792,7 +792,7 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// Note that this is a "shallow" copy. If the list elements
         /// consist of pointers to data, the pointers are copied but
-        /// the actual data is not. See <see cref="M:CopyDeep"/> if you need
+        /// the actual data is not. See <c>g_list_copy_deep()</c> if you need
         /// to copy the data as well.
         /// </remarks>
         /// <returns>

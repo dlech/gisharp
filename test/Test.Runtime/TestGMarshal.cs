@@ -152,7 +152,7 @@ namespace GISharp.Test.Runtime
         {
             try
             {
-                throw new Exception("test");
+                throw new InvalidOperationException("test");
             }
             catch (Exception ex)
             {

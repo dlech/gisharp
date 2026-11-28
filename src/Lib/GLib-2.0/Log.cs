@@ -345,7 +345,7 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Log a message with structured data. The message will be passed through to the
-        /// log writer set by the application using <see cref="M:LogWriter.SetFunc"/>. If the
+        /// log writer set by the application using <see cref="LogWriter.SetFunc"/>. If the
         /// message is fatal (i.e. its log level is <see cref="LogLevelFlags.Error"/>), the program will
         /// be aborted at the end of this function.
         /// </summary>

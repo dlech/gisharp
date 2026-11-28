@@ -18,7 +18,7 @@ namespace GISharp.Lib.Gio
             {
                 if (index < 0 || index >= Count)
                 {
-                    throw new IndexOutOfRangeException();
+                    throw new ArgumentOutOfRangeException(nameof(index));
                 }
                 var infos_ = ((UnmanagedStruct*)UnsafeHandle)->Infos;
                 var info = infos_[index];

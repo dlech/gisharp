@@ -81,7 +81,7 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// Note that this is a "shallow" copy. If the list elements
         /// consist of pointers to data, the pointers are copied but
-        /// the actual data isn't. See <see cref="M:CopyDeep"/> if you need
+        /// the actual data isn't. See <c>g_slist_copy_deep()</c> if you need
         /// to copy the data as well.
         /// </remarks>
         /// <returns>
@@ -470,7 +470,7 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// Note that this is a "shallow" copy. If the list elements
         /// consist of pointers to data, the pointers are copied but
-        /// the actual data isn't. See <see cref="M:CopyDeep"/> if you need
+        /// the actual data isn't. See <c>g_slist_copy_deep()</c> if you need
         /// to copy the data as well.
         /// </remarks>
         /// <returns>
@@ -780,7 +780,7 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// Note that this is a "shallow" copy. If the list elements
         /// consist of pointers to data, the pointers are copied but
-        /// the actual data isn't. See <see cref="M:CopyDeep"/> if you need
+        /// the actual data isn't. See <c>g_slist_copy_deep()</c> if you need
         /// to copy the data as well.
         /// </remarks>
         /// <returns>

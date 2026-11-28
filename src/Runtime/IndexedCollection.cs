@@ -34,7 +34,7 @@ namespace GISharp.Runtime
             {
                 if (index < 0 || index >= Count)
                 {
-                    throw new IndexOutOfRangeException();
+                    throw new ArgumentOutOfRangeException(nameof(index));
                 }
                 return getInfoAtIndex(index);
             }

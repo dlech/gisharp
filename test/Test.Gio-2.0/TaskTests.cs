@@ -96,7 +96,7 @@ namespace GISharp.Test.Gio
             using var task = new Task(null, (sourceObject, result) =>
             {
                 GC.KeepAlive(target);
-                throw new Exception("test");
+                throw new InvalidOperationException("test");
             });
             task.ReturnBoolean(true);
             return new WeakReference(target);

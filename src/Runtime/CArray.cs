@@ -89,7 +89,7 @@ namespace GISharp.Runtime
         /// <param name="index">
         /// The zero-based index of the element in the array.
         /// </param>
-        /// <exception cref="IndexOutOfRangeException">
+        /// <exception cref="ArgumentOutOfRangeException">
         /// The index is outside of the bounds of the array.
         /// </exception>
         public T this[int index]
@@ -99,7 +99,7 @@ namespace GISharp.Runtime
                 var this_ = (T*)UnsafeHandle;
                 if (index < 0 || index >= Length)
                 {
-                    throw new IndexOutOfRangeException(nameof(index));
+                    throw new ArgumentOutOfRangeException(nameof(index));
                 }
                 var ret = this_[index];
                 return ret;

@@ -595,7 +595,7 @@ namespace GISharp.CodeGen.Syntax
                 }
                 else if (arg.Scope == "notified")
                 {
-                    throw new Exception("notified scope without destroy index");
+                    throw new InvalidOperationException("notified scope without destroy index");
                 }
             }
             else

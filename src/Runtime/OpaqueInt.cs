@@ -91,7 +91,9 @@ namespace GISharp.Runtime
         }
 
         /// <inheritdoc />
+#pragma warning disable CA2215 // the handle is the value, so it must not be zeroed
         protected override void Dispose(bool disposing)
+#pragma warning restore CA2215
         {
             // there is nothing to free
         }
