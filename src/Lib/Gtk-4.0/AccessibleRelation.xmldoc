@@ -135,7 +135,7 @@ Defines the number of items in the current
 
 <member name='AccessibleRelation'>
 <summary>
-The possible accessible relations of a [iface<c>accessible</c>].
+The possible accessible relations of a <c>Accessible</c>.
 </summary>
 <remarks>
 <para>

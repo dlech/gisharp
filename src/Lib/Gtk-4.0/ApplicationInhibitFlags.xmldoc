@@ -33,7 +33,7 @@ Types of user actions that may be blocked by `GtkApplication`.
 </summary>
 <remarks>
 <para>
-See [method<c>gtk</c>.Application.inhibit].
+See <c>Gtk.Application.inhibit</c>.
 </para>
 </remarks>
 </member>

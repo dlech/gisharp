@@ -32,7 +32,7 @@ Determines what action the print operation should perform.
 </summary>
 <remarks>
 <para>
-A parameter of this typs is passed to [method<c>gtk</c>.PrintOperation.run].
+A parameter of this typs is passed to <c>Gtk.PrintOperation.run</c>.
 </para>
 </remarks>
 </member>

@@ -8,7 +8,7 @@ Finalizes the source.
 <para>
 Called when the source is finalized. At this point, the source
 will have been destroyed, had its callback cleared, and have been removed
-from its [type<c>gLib</c>.MainContext], but it will still have its final reference
+from its <see cref="MainContext"/>, but it will still have its final reference
 count, so methods can be called on it from within this function.
 </para>
 </remarks>

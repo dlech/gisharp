@@ -9,7 +9,7 @@ or <see cref="Initialize.TryInit()"/>.
 
 <member name='Initialize.DisableSetlocale()'>
 <summary>
-Prevents [id<c>gtkInit</c>] and [id<c>gtkInitCheck</c>] from automatically calling
+Prevents <see cref="Initialize.Init()"/> and <see cref="Initialize.TryInit()"/> from automatically calling
 `setlocale (LC_ALL, "")`.
 </summary>
 <remarks>

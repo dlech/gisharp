@@ -20,8 +20,8 @@ Defines how content overflowing a given area should be handled.
 </summary>
 <remarks>
 <para>
-This is used in [method<c>gtk</c>.Widget.set_overflow]. The
-[property<c>gtk</c>.Widget:overflow] property is modeled after the
+This is used in <c>Gtk.Widget.set_overflow</c>. The
+<c>Gtk.Widget:overflow</c> property is modeled after the
 CSS overflow property, but implements it only partially.
 </para>
 </remarks>

@@ -10,7 +10,7 @@ Shortcuts are handled inside
 <member name='ShortcutScope.Managed'>
 <summary>
 Shortcuts are handled by
-  the first ancestor that is a [iface<c>shortcutManager</c>]
+  the first ancestor that is a <c>ShortcutManager</c>
 </summary>
 </member>
 
@@ -23,8 +23,8 @@ Shortcuts are handled by
 
 <member name='ShortcutScope'>
 <summary>
-Describes where [class<c>shortcut</c>]s added to a
-[class<c>shortcutController</c>] get handled.
+Describes where <c>Shortcut</c>s added to a
+<c>ShortcutController</c> get handled.
 </summary>
 </member>
 

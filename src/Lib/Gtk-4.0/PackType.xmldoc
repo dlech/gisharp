@@ -18,7 +18,7 @@ Represents the packing location of a children in its parent.
 </summary>
 <remarks>
 <para>
-See [class<c>windowControls</c>] for example.
+See <c>WindowControls</c> for example.
 </para>
 </remarks>
 </member>

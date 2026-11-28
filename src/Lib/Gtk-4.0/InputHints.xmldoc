@@ -90,7 +90,7 @@ or applications.
 <remarks>
 <para>
 Note that input methods may already tailor their behaviour according
-to the [enum<c>inputPurpose</c>] of the entry.
+to the <see cref="InputPurpose"/> of the entry.
 </para>
 <para>
 Some common sense is expected when using these flags - mixing

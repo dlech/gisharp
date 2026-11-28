@@ -5,7 +5,7 @@
 Indicates whether inputting text
    could trigger display of one or more predictions of the user's intended
    value for a combobox, searchbox, or textbox and specifies how predictions
-   would be presented if they were made. Value type: [enum<c>accessibleAutocomplete</c>]
+   would be presented if they were made. Value type: <see cref="AccessibleAutocomplete"/>
 </summary>
 </member>
 
@@ -72,7 +72,7 @@ Indicates that the user may select
 <summary>
 Indicates whether the element's
    orientation is horizontal, vertical, or unknown/ambiguous. Value type:
-   [enum<c>orientation</c>]
+   <see cref="Orientation"/>
 </summary>
 </member>
 
@@ -109,7 +109,7 @@ Defines a human-readable,
 <member name='AccessibleProperty.Sort'>
 <summary>
 Indicates if items in a table or grid are
-   sorted in ascending or descending order. Value type: [enum<c>accessibleSort</c>]
+   sorted in ascending or descending order. Value type: <see cref="AccessibleSort"/>
 </summary>
 </member>
 
@@ -143,7 +143,7 @@ Defines the human readable text alternative
 
 <member name='AccessibleProperty'>
 <summary>
-The possible accessible properties of a [iface<c>accessible</c>].
+The possible accessible properties of a <c>Accessible</c>.
 </summary>
 </member>
 

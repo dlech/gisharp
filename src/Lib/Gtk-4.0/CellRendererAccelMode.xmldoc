@@ -14,7 +14,7 @@ Other accelerator mode
 
 <member name='CellRendererAccelMode'>
 <summary>
-The available modes for [property<c>gtk</c>.CellRendererAccel:accel-mode].
+The available modes for <c>Gtk.CellRendererAccel:accel-mode</c>.
 </summary>
 </member>
 

@@ -43,7 +43,7 @@ Prebuilt sets of buttons for `GtkDialog`.
 <remarks>
 <para>
 If none of these choices are appropriate, simply use
-<see cref="ButtonsType.None"/> and call [method<c>gtk</c>.Dialog.add_buttons].
+<see cref="ButtonsType.None"/> and call <c>Gtk.Dialog.add_buttons</c>.
 </para>
 <para>
 &gt; Please note that <see cref="ButtonsType.Ok"/>, <see cref="ButtonsType.YesNo"/>
