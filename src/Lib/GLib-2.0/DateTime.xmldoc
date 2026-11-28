@@ -511,7 +511,7 @@ a <see cref="DateTime"/> or <c>null</c>
 <member name='DateTime.Compare(GISharp.Lib.GLib.DateTime,GISharp.Lib.GLib.DateTime)'>
 <summary>
 A comparison function for <see cref="DateTime"/>s that is suitable
-as a <see cref="D:CompareFunc"/>. Both <see cref="DateTime"/>s must be non-<c>null</c>.
+as a <see cref="CompareFunc"/>. Both <see cref="DateTime"/>s must be non-<c>null</c>.
 </summary>
 <param name="dt1">
 first <see cref="DateTime"/> to compare

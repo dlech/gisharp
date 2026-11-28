@@ -102,7 +102,7 @@ used to invoke <paramref name="callback"/> in the current
 <para>
 Call this in the "start" method of your asynchronous method, and
 pass the <see cref="Task"/> around throughout the asynchronous operation. You
-can use <see cref="M:Task.SetTaskData(System.IntPtr,GISharp.Lib.GLib.DestroyNotify)"/> to attach task-specific data to the
+can use <c>g_task_set_task_data()</c> to attach task-specific data to the
 object, which you can retrieve later via <see cref="Task.GetTaskData()"/>.
 </para>
 <para>
@@ -410,7 +410,7 @@ A <see cref="Task"/> represents and manages a cancellable "task".
 The most common usage of <see cref="Task"/> is as a <see cref="IAsyncResult"/>, to
 manage data during an asynchronous operation. You call
 <see cref="Task.Task(GISharp.Lib.GObject.Object,GISharp.Lib.Gio.AsyncReadyCallback,GISharp.Lib.Gio.Cancellable)"/> in the "start" method, followed by
-<see cref="M:Task.SetTaskData(System.IntPtr,GISharp.Lib.GLib.DestroyNotify)"/> and the like if you need to keep some
+<c>g_task_set_task_data()</c> and the like if you need to keep some
 additional data associated with the task, and then pass the
 task object around through your asynchronous operation.
 Eventually, you will call a method such as
@@ -918,7 +918,7 @@ Cancelling a task:
 <para>
 <see cref="Task"/>'s API attempts to be simpler than #GSimpleAsyncResult's
 in several ways:
-- You can save task-specific data with <see cref="M:Task.SetTaskData(System.IntPtr,GISharp.Lib.GLib.DestroyNotify)"/>, and
+- You can save task-specific data with <c>g_task_set_task_data()</c>, and
   retrieve it later with <see cref="Task.GetTaskData()"/>. This replaces the
   abuse of g_simple_async_result_set_op_res_gpointer() for the same
   purpose with #GSimpleAsyncResult.

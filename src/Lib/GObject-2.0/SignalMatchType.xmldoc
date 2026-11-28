@@ -38,8 +38,8 @@ Only unblocked signals may be matched.
 
 <member name='SignalMatchType'>
 <summary>
-The match types specify what <see cref="M:Signal.HandlersBlockMatched(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.SignalMatchType,uint,GISharp.Lib.GLib.Quark,GISharp.Lib.GObject.Closure,System.IntPtr,System.IntPtr)"/>,
-<see cref="M:Signal.HandlersUnblockMatched(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.SignalMatchType,uint,GISharp.Lib.GLib.Quark,GISharp.Lib.GObject.Closure,System.IntPtr,System.IntPtr)"/> and <see cref="M:Signal.HandlersDisconnectMatched(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.SignalMatchType,uint,GISharp.Lib.GLib.Quark,GISharp.Lib.GObject.Closure,System.IntPtr,System.IntPtr)"/>
+The match types specify what <c>g_signal_handlers_block_matched()</c>,
+<c>g_signal_handlers_unblock_matched()</c> and <c>g_signal_handlers_disconnect_matched()</c>
 match signals by.
 </summary>
 </member>
