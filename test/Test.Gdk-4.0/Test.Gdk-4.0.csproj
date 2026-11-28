@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="$(MSBuildThisFileDirectory)../test.props" />
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Lib\Gdk-4.0\Gdk-4.0.csproj" />
+  </ItemGroup>
+</Project>

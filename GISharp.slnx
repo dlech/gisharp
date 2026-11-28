@@ -24,6 +24,7 @@
     <Project Path="test/Test.GLib-2.0/Test.GLib-2.0.csproj" />
     <Project Path="test/Test.GModule-2.0/Test.GModule-2.0.csproj" />
     <Project Path="test/Test.GObject-2.0/Test.GObject-2.0.csproj" />
+    <Project Path="test/Test.Gdk-4.0/Test.Gdk-4.0.csproj" />
     <Project Path="test/Test.GdkPixbuf-2.0/Test.GdkPixbuf-2.0.csproj" />
     <Project Path="test/Test.Gio-2.0/Test.Gio-2.0.csproj" />
     <Project Path="test/Test.Gtk-4.0/Test.Gtk-4.0.csproj" />
