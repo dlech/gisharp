@@ -25,12 +25,13 @@ namespace GISharp.Lib.GLib
         /// Gets the error message.
         /// </summary>
         /// <value>The message.</value>
-        public UnownedUtf8 Message
+        public string Message
         {
             get
             {
                 var ret_ = ((UnmanagedStruct*)UnsafeHandle)->Message;
-                var ret = new UnownedUtf8((IntPtr)ret_, -1);
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((IntPtr)ret_)!;
+                GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -44,7 +45,7 @@ namespace GISharp.Lib.GLib
         /// </remarks>
         /// <param name="code">Error code.</param>
         /// <param name="message">Error message.</param>
-        public Error(Enum code, UnownedUtf8 message)
+        public Error(Enum code, string message)
             : this(
                 (IntPtr)NewLiteral(code.GetGErrorDomain(), (int)(object)code, message),
                 Transfer.Full

@@ -18,7 +18,7 @@ namespace GISharp.Test.GLib
             // support for structured logs was added in v2.50
             AssertIgnoreWhenVersionIsLessThan(GLibVersion, "2.50");
 
-            var message = new Dictionary<Utf8, Utf8>
+            var message = new Dictionary<string, string>
             {
                 { "MESSAGE", "Test message." },
                 { "MESSAGE_ID", "47bfe69d2c27ef0b4e06d4df59e6c246" },

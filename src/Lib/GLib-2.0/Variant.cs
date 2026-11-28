@@ -774,12 +774,14 @@ namespace GISharp.Lib.GLib
         /// <exception cref="Error.Exception">
         /// if <paramref name="text"/> can't be parsed
         /// </exception>
-        public static Variant Parse(VariantType? type, UnownedUtf8 text)
+        public static Variant Parse(VariantType? type, string text)
         {
+            ArgumentNullException.ThrowIfNull(text);
             var type_ = (VariantType.UnmanagedStruct*)(type?.UnsafeHandle ?? IntPtr.Zero);
-            var text_ = (byte*)text.UnsafeHandle;
+            using var text_ = new TemporaryUtf8(text, stackalloc byte[TemporaryUtf8.BufferSize]);
             var error_ = default(Error.UnmanagedStruct*);
-            var ret = g_variant_parse(type_, text_, null, null, &error_);
+            var ret = g_variant_parse(type_, text_.Pointer, null, null, &error_);
+            GC.KeepAlive(type);
             if (error_ is not null)
             {
                 var error = new Error((IntPtr)error_, Transfer.Full);

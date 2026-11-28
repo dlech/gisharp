@@ -11,7 +11,7 @@ namespace GISharp.Lib.GObject
     {
         /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.ToString(GISharp.Runtime.GType,uint)']/*" />
         [Since("2.54")]
-        public static Utf8 ToString(GType flagsType, System.Enum value)
+        public static string ToString(GType flagsType, System.Enum value)
         {
             return ToString(flagsType, Convert.ToUInt32(value, CultureInfo.InvariantCulture));
         }

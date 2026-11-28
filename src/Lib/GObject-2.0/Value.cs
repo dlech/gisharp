@@ -208,11 +208,16 @@ namespace GISharp.Lib.GObject
                 {
                     if (obj is string str)
                     {
-                        obj = new Utf8(str);
+                        String = str;
                     }
-                    if (obj is Utf8 utf8)
+                    else if (obj is Utf8 utf8)
                     {
-                        String = new UnownedUtf8(utf8.UnsafeHandle, -1);
+                        fixed (Value* value_ = &this)
+                        {
+                            g_value_set_string(value_, (byte*)utf8.UnsafeHandle);
+                            GMarshal.PopUnhandledException();
+                        }
+                        GC.KeepAlive(utf8);
                     }
                     else if (obj?.GetType() == typeof(UnownedUtf8))
                     {

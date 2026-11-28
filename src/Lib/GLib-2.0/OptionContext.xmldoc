@@ -84,7 +84,7 @@ strings are not translated.
 <remarks>
 <para>
 Note that option groups have their own translation functions,
-this function only affects the <c>parameterString</c> (see <see cref="OptionContext.OptionContext(GISharp.Runtime.NullableUnownedUtf8)"/>),
+this function only affects the <c>parameterString</c> (see <see cref="OptionContext.OptionContext(string)"/>),
 the summary (see <see cref="OptionContext.SetSummary(string)"/>) and the description
 (see <see cref="OptionContext.SetDescription(string)"/>).
 </para>

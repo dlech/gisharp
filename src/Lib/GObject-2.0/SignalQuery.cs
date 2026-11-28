@@ -16,7 +16,8 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// The signal name.
         /// </summary>
-        public UnownedUtf8 SignalName => new((IntPtr)signalName, -1);
+        public string SignalName =>
+            System.Runtime.InteropServices.Marshal.PtrToStringUTF8((IntPtr)signalName)!;
 
         /// <summary>
         /// The interface/instance type that this signal can be emitted for.

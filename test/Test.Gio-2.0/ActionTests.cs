@@ -461,7 +461,8 @@ namespace GISharp.Test.Gio
         public static TestAction New(string name)
         {
             var instance = CreateInstance<TestAction>();
-            instance.name = name;
+            // DoGetName() returns it, so it must outlive the call
+            instance.name = new Utf8(name);
             return instance;
         }
 

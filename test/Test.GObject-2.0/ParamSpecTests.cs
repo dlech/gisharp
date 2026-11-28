@@ -286,7 +286,7 @@ namespace GISharp.Test.GObject
             var param = TestParamSpec(GType.String, (name, nick, blurb, flags) =>
                 new ParamSpecString(name, nick, blurb, defaultValue, flags)
             );
-            Assert.That<string>(param.DefaultValue, Is.EqualTo(defaultValue));
+            Assert.That(param.DefaultValue, Is.EqualTo(defaultValue));
             Assert.That<string?>(param.CsetFirst, Is.Null);
             Assert.That<string?>(param.CsetNth, Is.Null);
             Assert.That(param.Substitutor, Is.EqualTo((sbyte)'_'));

@@ -11,9 +11,9 @@ namespace GISharp.Test.GLib
     [TestOf(typeof(KeyFile))]
     public class KeyFileTests
     {
-        static readonly Utf8 TestGroup = "TestGroup";
-        static readonly Utf8 TestKey1 = "TestKey1";
-        static readonly Utf8 TestKey2 = "TestKey2";
+        const string TestGroup = "TestGroup";
+        const string TestKey1 = "TestKey1";
+        const string TestKey2 = "TestKey2";
 
         [Test]
         public void TestString()
@@ -159,7 +159,7 @@ namespace GISharp.Test.GLib
                 "Trying to get a non-existant group should throw an exception"
             );
 
-            using (var expected = new PtrArray<Utf8> { "Item 1", "Item 2" })
+            using (var expected = new PtrArray<Utf8> { new Utf8("Item 1"), new Utf8("Item 2") })
             {
                 keyFile.SetStringList(TestGroup, TestKey1, expected);
                 var actual = keyFile.GetStringList(TestGroup, TestKey1);

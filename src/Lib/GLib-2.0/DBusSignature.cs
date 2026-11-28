@@ -9,20 +9,21 @@ namespace GISharp.Lib.GLib
 {
     partial class DBusSignature
     {
-        private static IntPtr Validate(UnownedUtf8 signature)
+        private static IntPtr Validate(string signature)
         {
+            ArgumentNullException.ThrowIfNull(signature);
             if (!Variant.IsSignature(signature))
             {
                 throw new ArgumentException("Not a valid signature.", nameof(signature));
             }
-            return signature.UnsafeHandle;
+            return GMarshal.StringToUtf8Ptr(signature);
         }
 
         /// <summary>
         /// Creates a new D-bus signature.
         /// </summary>
-        public DBusSignature(UnownedUtf8 signature)
-            : this(Validate(signature), signature.MaybeLength, Transfer.None) { }
+        public DBusSignature(string signature)
+            : this(Validate(signature), -1, Transfer.Full) { }
 
         /// <summary>
         /// For internal runtime use only.

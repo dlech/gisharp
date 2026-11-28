@@ -54,7 +54,13 @@ namespace GISharp.Test.GLib
         [Test]
         public void TestSetTranslateFunc()
         {
-            var translate = new TranslateFunc(s => s.ToString().Normalize());
+            // the translations must stay valid after the callback returns
+            var translations = new System.Collections.Generic.Dictionary<string, Utf8>();
+            var translate = new TranslateFunc(s =>
+                translations.TryGetValue(s, out var t)
+                    ? t
+                    : translations[s] = new Utf8(s.Normalize())
+            );
             using var og = new OptionGroup("test-group", "group desc", "help desc");
             og.SetTranslateFunc(translate);
             og.SetTranslateFunc(null);

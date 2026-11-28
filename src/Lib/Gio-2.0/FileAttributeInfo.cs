@@ -10,6 +10,7 @@ namespace GISharp.Lib.Gio
         /// <summary>
         /// Gets the name of the attribute.
         /// </summary>
-        public unsafe UnownedUtf8 Name => new(name);
+        public unsafe string Name =>
+            System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)name)!;
     }
 }

@@ -16,7 +16,8 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// the name of the type
         /// </summary>
-        public UnownedUtf8 TypeName => new((IntPtr)typeName, -1);
+        public string? TypeName =>
+            System.Runtime.InteropServices.Marshal.PtrToStringUTF8((IntPtr)typeName);
 
         /// <summary>
         /// the size of the class structure

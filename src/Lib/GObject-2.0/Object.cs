@@ -613,8 +613,6 @@ namespace GISharp.Lib.GObject
         readonly object propertyChangedHandlerLock = new();
         CULong notifySignalHandler;
 
-        private readonly Utf8 notifySignalName = "notify";
-
         #region INotifyPropertyChanged implementation
 
         event PropertyChangedEventHandler? INotifyPropertyChanged.PropertyChanged
@@ -844,19 +842,30 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [Since("2.26")]
         public Binding BindProperty(
-            UnownedUtf8 sourceProperty,
+            string sourceProperty,
             Object target,
-            UnownedUtf8 targetProperty,
+            string targetProperty,
             BindingFlags flags,
             BindingTransformFunc? transformTo,
             BindingTransformFunc? transformFrom
         )
         {
+            ArgumentNullException.ThrowIfNull(sourceProperty);
+            ArgumentNullException.ThrowIfNull(target);
+            ArgumentNullException.ThrowIfNull(targetProperty);
             var userData = new BindDataUserData();
             var source_ = (UnmanagedStruct*)UnsafeHandle;
-            var sourceProperty_ = (byte*)sourceProperty.UnsafeHandle;
+            using var sourcePropertyCopy = new TemporaryUtf8(
+                sourceProperty,
+                stackalloc byte[TemporaryUtf8.BufferSize]
+            );
+            var sourceProperty_ = sourcePropertyCopy.Pointer;
             var target_ = (UnmanagedStruct*)target.UnsafeHandle;
-            var targetProperty_ = (byte*)targetProperty.UnsafeHandle;
+            using var targetPropertyCopy = new TemporaryUtf8(
+                targetProperty,
+                stackalloc byte[TemporaryUtf8.BufferSize]
+            );
+            var targetProperty_ = targetPropertyCopy.Pointer;
             userData.TransformTo = transformTo;
             var transformTo_ = (delegate* unmanaged[Cdecl]<
                 Binding.UnmanagedStruct*,
@@ -886,6 +895,8 @@ namespace GISharp.Lib.GObject
             );
             GMarshal.PopUnhandledException();
             var ret = GetInstance<Binding>((IntPtr)ret_, Transfer.None)!;
+            GC.KeepAlive(this);
+            GC.KeepAlive(target);
             return ret;
         }
 
@@ -971,7 +982,7 @@ namespace GISharp.Lib.GObject
         /// <exception cref="ArgumentException">
         /// Throw when <paramref name="propertyName"/> is not a valid property name
         /// </exception>
-        public object? GetProperty(UnownedUtf8 propertyName)
+        public object? GetProperty(string propertyName)
         {
             var pspec = objectClass.FindProperty(propertyName);
             if (pspec is null)
@@ -1004,7 +1015,7 @@ namespace GISharp.Lib.GObject
         /// <exception cref="ArgumentException">
         /// Throw when <paramref name="propertyName"/> is not a valid property name
         /// </exception>
-        public void SetProperty(UnownedUtf8 propertyName, object? value)
+        public void SetProperty(string propertyName, object? value)
         {
             var pspec = objectClass.FindProperty(propertyName);
             if (pspec is null)

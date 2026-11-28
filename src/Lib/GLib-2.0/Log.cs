@@ -31,23 +31,29 @@ namespace GISharp.Lib.GLib
             IntPtr arg
         );
 
-        static readonly Utf8 stringFormat = "%s";
+        static readonly Utf8 stringFormat = new("%s");
         static readonly IntPtr stringFormat_ = stringFormat.UnsafeHandle;
 
-        static void Log_(
-            NullableUnownedUtf8 logDomain,
-            LogLevelFlags logLevel,
-            NullableUnownedUtf8 message
-        )
+        static void Log_(string? logDomain, LogLevelFlags logLevel, string message)
         {
-            g_log(logDomain.UnsafeHandle, logLevel, stringFormat_, message.UnsafeHandle);
+            // (a NULL argument for "%s" is undefined behavior)
+            ArgumentNullException.ThrowIfNull(message);
+            using var logDomain_ = new TemporaryUtf8(
+                logDomain,
+                stackalloc byte[TemporaryUtf8.BufferSize]
+            );
+            using var message_ = new TemporaryUtf8(
+                message,
+                stackalloc byte[TemporaryUtf8.BufferSize]
+            );
+            g_log((IntPtr)logDomain_.Pointer, logLevel, stringFormat_, (IntPtr)message_.Pointer);
             GMarshal.PopUnhandledException();
         }
 
         /// <summary>
         /// A convenience function to log a normal message.
         /// </summary>
-        public static void Message(NullableUnownedUtf8 message)
+        public static void Message(string message)
         {
             Log_(DefaultDomain, LogLevelFlags.Message, message);
         }
@@ -72,7 +78,7 @@ namespace GISharp.Lib.GLib
         /// You can make warnings fatal at runtime by setting the <c>G_DEBUG</c>
         /// environment variable.
         /// </remarks>
-        public static void Warning(NullableUnownedUtf8 message)
+        public static void Warning(string message)
         {
             Log_(DefaultDomain, LogLevelFlags.Warning, message);
         }
@@ -92,7 +98,7 @@ namespace GISharp.Lib.GLib
         /// <c>G_DEBUG</c> environment variable (see Running GLib Applications).
         /// You can also use <see cref="SetAlwaysFatal"/>.
         /// </remarks>
-        public static void Critical(NullableUnownedUtf8 message)
+        public static void Critical(string message)
         {
             Log_(DefaultDomain, LogLevelFlags.Critical, message);
         }
@@ -115,7 +121,7 @@ namespace GISharp.Lib.GLib
         /// failure.
         /// </remarks>
         [DoesNotReturn]
-        public static void Error(NullableUnownedUtf8 message)
+        public static void Error(string message)
         {
             Log_(DefaultDomain, LogLevelFlags.Error, message);
         }
@@ -124,7 +130,7 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// A convenience function to log an informational message. Seldom used.
         /// </summary>
-        public static void Info(NullableUnownedUtf8 message)
+        public static void Info(string message)
         {
             Log_(DefaultDomain, LogLevelFlags.Info, message);
         }
@@ -133,7 +139,7 @@ namespace GISharp.Lib.GLib
         /// A convenience function to log a debug message. The message
         /// should typically <i>not</i> be translated to the user's language.
         /// </summary>
-        public static void Debug(NullableUnownedUtf8 message)
+        public static void Debug(string message)
         {
             Log_(DefaultDomain, LogLevelFlags.Debug, message);
         }
@@ -259,14 +265,11 @@ namespace GISharp.Lib.GLib
 
         sealed class Logger : ILogger
         {
-            readonly Utf8? domain;
+            readonly string? domain;
 
             public Logger(string? domain = null)
             {
-                if (domain is not null)
-                {
-                    this.domain = domain;
-                }
+                this.domain = domain;
             }
 
             sealed class Scope : IDisposable
@@ -293,8 +296,8 @@ namespace GISharp.Lib.GLib
                 Func<TState, Exception?, string> formatter
             )
             {
-                using var message = (Utf8)formatter(state, exception);
-                Log_(domain, MapLogLevel(logLevel), message);
+                // (logging should not throw, even if the formatter returns null)
+                Log_(domain, MapLogLevel(logLevel), formatter(state, exception) ?? string.Empty);
             }
 
             static LogLevelFlags MapLogLevel(LogLevel logLevel)
@@ -386,18 +389,40 @@ namespace GISharp.Lib.GLib
         /// to the log message
         /// </param>
         [Since("2.50")]
-        public static void Structured(LogLevelFlags logLevel, IDictionary<Utf8, Utf8> fields)
+        public static void Structured(LogLevelFlags logLevel, IDictionary<string, string> fields)
         {
-            LogField* fields_ = stackalloc LogField[fields.Count];
-            var nFields_ = (nuint)fields.Count;
-            nuint i = 0;
-            foreach (var item in fields)
+            ArgumentNullException.ThrowIfNull(fields);
+            var strings = new System.Collections.Generic.List<Utf8>(fields.Count * 2);
+            try
             {
-                fields_[i] = new LogField(item.Key, item.Value);
-                i++;
+                var fields_ = new LogField[fields.Count];
+                var i = 0;
+                foreach (var item in fields)
+                {
+                    if (item.Value is null)
+                    {
+                        throw new ArgumentException($"No value for {item.Key}", nameof(fields));
+                    }
+                    var key = new Utf8(item.Key);
+                    strings.Add(key);
+                    var value = new Utf8(item.Value);
+                    strings.Add(value);
+                    fields_[i] = new LogField(key, value);
+                    i++;
+                }
+                fixed (LogField* fieldsPtr_ = fields_)
+                {
+                    g_log_structured_array(logLevel, fieldsPtr_, (nuint)fields_.Length);
+                }
+                GMarshal.PopUnhandledException();
             }
-            g_log_structured_array(logLevel, fields_, nFields_);
-            GMarshal.PopUnhandledException();
+            finally
+            {
+                foreach (var s in strings)
+                {
+                    s.Dispose();
+                }
+            }
         }
 
         static void Structured(
@@ -408,7 +433,7 @@ namespace GISharp.Lib.GLib
             string codeFunc
         )
         {
-            var fields = new Dictionary<Utf8, Utf8>
+            var fields = new Dictionary<string, string>
             {
                 { "MESSAGE", message },
                 { "CODE_FILE", codeFile },

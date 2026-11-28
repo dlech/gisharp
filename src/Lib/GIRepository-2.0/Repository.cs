@@ -20,7 +20,7 @@ namespace GISharp.Lib.GIRepository
         /// <param name="namespace">
         /// Namespace to inspect
         /// </param>
-        public IndexedCollection<BaseInfo> GetInfos(UnownedUtf8 @namespace)
+        public IndexedCollection<BaseInfo> GetInfos(string @namespace)
         {
             return infos.GetOrAdd(@namespace, (ns) =>
                 new IndexedCollection<BaseInfo>(() => GetNInfos(ns), (i) => GetInfo(ns, i))

@@ -35,7 +35,13 @@ namespace GISharp.Test.GLib
         public void TestSetTranslateFunc()
         {
             using var oc = new OptionContext();
-            var translate = new TranslateFunc(x => x.ToString().Normalize());
+            // the translations must stay valid after the callback returns
+            var translations = new System.Collections.Generic.Dictionary<string, Utf8>();
+            var translate = new TranslateFunc(x =>
+                translations.TryGetValue(x, out var t)
+                    ? t
+                    : translations[x] = new Utf8(x.Normalize())
+            );
             oc.SetTranslateFunc(translate);
             oc.SetTranslateFunc(null);
         }

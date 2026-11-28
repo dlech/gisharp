@@ -129,7 +129,7 @@ Sets the log levels which are fatal in the given domain.
 </summary>
 <remarks>
 <para>
-This has no effect on structured log messages (using <see cref="Structured(GISharp.Lib.GLib.LogLevelFlags,System.Collections.Generic.IDictionary{GISharp.Runtime.Utf8,GISharp.Runtime.Utf8})"/> or
+This has no effect on structured log messages (using <see cref="Structured(GISharp.Lib.GLib.LogLevelFlags,System.Collections.Generic.IDictionary{string,string})"/> or
 <see cref="Log.Structured(GISharp.Lib.GLib.LogLevelFlags,System.ReadOnlySpan{GISharp.Lib.GLib.LogField})"/>). To change the fatal behaviour for specific log
 messages, programs must install a custom log writer function using
 <see cref="LogWriter.SetFunc(GISharp.Lib.GLib.LogWriterFunc)"/>. See

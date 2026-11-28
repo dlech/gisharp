@@ -11,12 +11,13 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// default value for the property specified
         /// </summary>
-        public new UnownedUtf8 DefaultValue
+        public new string? DefaultValue
         {
             get
             {
                 var ret_ = ((UnmanagedStruct*)UnsafeHandle)->DefaultValue;
-                var ret = new UnownedUtf8((IntPtr)ret_, -1);
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((IntPtr)ret_);
+                GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -24,12 +25,13 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// a string containing the allowed values for the first byte
         /// </summary>
-        public NullableUnownedUtf8 CsetFirst
+        public string? CsetFirst
         {
             get
             {
                 var ret_ = ((UnmanagedStruct*)UnsafeHandle)->CsetFirst;
-                var ret = new NullableUnownedUtf8((IntPtr)ret_, -1);
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((IntPtr)ret_);
+                GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -37,12 +39,13 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// a string containing the allowed values for the subsequent bytes
         /// </summary>
-        public NullableUnownedUtf8 CsetNth
+        public string? CsetNth
         {
             get
             {
                 var ret_ = ((UnmanagedStruct*)UnsafeHandle)->CsetNth;
-                var ret = new NullableUnownedUtf8((IntPtr)ret_, -1);
+                var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((IntPtr)ret_);
+                GC.KeepAlive(this);
                 return ret;
             }
         }

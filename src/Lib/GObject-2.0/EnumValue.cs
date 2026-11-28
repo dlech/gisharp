@@ -16,21 +16,24 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// the name of the value
         /// </summary>
-        public UnownedUtf8 Name => new((IntPtr)valueName, -1);
+        public string Name =>
+            System.Runtime.InteropServices.Marshal.PtrToStringUTF8((IntPtr)valueName)!;
 
         /// <summary>
         /// the nickname of the value
         /// </summary>
-        public UnownedUtf8 Nick => new((IntPtr)valueNick, -1);
+        public string Nick =>
+            System.Runtime.InteropServices.Marshal.PtrToStringUTF8((IntPtr)valueNick)!;
 
         /// <summary>
         /// Creates a new instance
         /// </summary>
-        public EnumValue(int value, Utf8 name, Utf8 nick)
+        public EnumValue(int value, string name, string nick)
         {
             this.value = value;
-            valueName = (byte*)name.Take();
-            valueNick = (byte*)nick.Take();
+            // never freed, since registered types are never unregistered
+            valueName = (byte*)GMarshal.StringToUtf8Ptr(name);
+            valueNick = (byte*)GMarshal.StringToUtf8Ptr(nick);
         }
     }
 }

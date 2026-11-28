@@ -34,11 +34,11 @@ namespace GISharp.Lib.GObject
 
         static readonly GType _GType = paramSpecTypes[11];
 
-        /// <include file="ParamSpecFlags.xmldoc" path="declaration/member[@name='ParamSpecFlags.ParamSpecFlags(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.UnownedUtf8,GISharp.Runtime.GType,uint,GISharp.Lib.GObject.ParamFlags)']/*" />
+        /// <include file="ParamSpecFlags.xmldoc" path="declaration/member[@name='ParamSpecFlags.ParamSpecFlags(string,string?,string?,GISharp.Runtime.GType,uint,GISharp.Lib.GObject.ParamFlags)']/*" />
         public ParamSpecFlags(
-            UnownedUtf8 name,
-            UnownedUtf8 nick,
-            UnownedUtf8 blurb,
+            string name,
+            string? nick,
+            string? blurb,
             GType flagsType,
             System.Enum defaultValue,
             ParamFlags flags

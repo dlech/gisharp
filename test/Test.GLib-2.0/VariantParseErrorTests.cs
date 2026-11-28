@@ -22,7 +22,7 @@ namespace GISharp.Test.GLib
         [Test]
         public void TestPrintContext()
         {
-            using Utf8 badSourceStr = "(1, 2, 3, 'abc";
+            const string badSourceStr = "(1, 2, 3, 'abc";
             using var err = new Error(TestError.Failed, "test");
             Assert.That(
                 () => VariantParseErrorDomain.PrintContext(err, badSourceStr),

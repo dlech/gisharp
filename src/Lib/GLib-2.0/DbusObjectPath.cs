@@ -9,20 +9,21 @@ namespace GISharp.Lib.GLib
 {
     partial class DBusObjectPath
     {
-        private static IntPtr Validate(UnownedUtf8 path)
+        private static IntPtr Validate(string path)
         {
+            ArgumentNullException.ThrowIfNull(path);
             if (!Variant.IsObjectPath(path))
             {
                 throw new ArgumentException("Not a valid object path.", nameof(path));
             }
-            return path.UnsafeHandle;
+            return GMarshal.StringToUtf8Ptr(path);
         }
 
         /// <summary>
         /// Creates a new D-Bus object path.
         /// </summary>
-        public DBusObjectPath(UnownedUtf8 path)
-            : this(Validate(path), path.MaybeLength, Transfer.None) { }
+        public DBusObjectPath(string path)
+            : this(Validate(path), -1, Transfer.Full) { }
 
         /// <summary>
         /// For internal runtime use only.

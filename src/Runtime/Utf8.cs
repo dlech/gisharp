@@ -291,20 +291,6 @@ namespace GISharp.Runtime
             return !a.Equals(b);
         }
 
-        // Needed to keep Utf8 objects alive for string implicit cast;
-        static readonly ConditionalWeakTable<string, Utf8> stringMap = new();
-
-        /// <summary>
-        /// Converts a managed string to an unowned unmanaged string.
-        /// </summary>
-        /// <remarks>
-        /// The lifetime of the unmanaged string is tied to the managed string.
-        /// </remarks>
-        public static implicit operator UnownedUtf8(string value)
-        {
-            return stringMap.GetValue(value, v => new Utf8(v)).AsUnownedUtf8();
-        }
-
         /// <summary>
         /// Compares two strings for equality.
         /// </summary>
@@ -589,24 +575,6 @@ namespace GISharp.Runtime
         public static bool operator !=(NullableUnownedUtf8 a, Utf8? b)
         {
             return !a.Equals(b);
-        }
-
-        // Needed to keep Utf8 objects alive for string implicit cast;
-        static readonly ConditionalWeakTable<string, Utf8> stringMap = new();
-
-        /// <summary>
-        /// Converts a managed string to an unowned unmanaged string.
-        /// </summary>
-        /// <remarks>
-        /// The lifetime of the unmanaged string is tied to the managed string.
-        /// </remarks>
-        public static implicit operator NullableUnownedUtf8(string? value)
-        {
-            if (value is null)
-            {
-                return default;
-            }
-            return stringMap.GetValue(value, v => new Utf8(v)).AsNullableUnownedUtf8();
         }
 
         /// <summary>
@@ -1252,15 +1220,20 @@ namespace GISharp.Runtime
         /// <summary>
         /// Converts an unmanaged UTF-8 string to a managed UTF-16 string.
         /// </summary>
-        public static implicit operator string(Utf8 utf8)
+        [return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(utf8))]
+        public static implicit operator string?(Utf8? utf8)
         {
-            return utf8.ToString();
+            return utf8?.ToString();
         }
 
         /// <summary>
         /// Converts a managed UTF-16 string to an unmanaged UTF-8 string.
         /// </summary>
-        public static implicit operator Utf8(string str)
+        /// <remarks>
+        /// This allocates a copy that must be disposed (or is freed by the
+        /// finalizer), so it is explicit.
+        /// </remarks>
+        public static explicit operator Utf8(string str)
         {
             return new Utf8(str);
         }

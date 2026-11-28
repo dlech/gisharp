@@ -64,15 +64,20 @@ namespace GISharp.Lib.GObject
 
         internal static (CULong id, CClosureData data, IntPtr data_) ConnectData<T>(
             this Object instance,
-            UnownedUtf8 detailedSignal,
+            string detailedSignal,
             T handler,
             ConnectFlags connectFlags = default,
             Action<CClosureData>? free = null
         )
             where T : Delegate
         {
+            ArgumentNullException.ThrowIfNull(detailedSignal);
             var instance_ = (Object.UnmanagedStruct*)instance.UnsafeHandle;
-            var detailedSignal_ = (byte*)detailedSignal.UnsafeHandle;
+            using var detailedSignalCopy = new TemporaryUtf8(
+                detailedSignal,
+                stackalloc byte[TemporaryUtf8.BufferSize]
+            );
+            var detailedSignal_ = detailedSignalCopy.Pointer;
             var handler_ = (delegate* unmanaged[Cdecl]<void>)
                 handler.GetCClosureUnmanagedFunctionPointer();
             var data = new CClosureData(handler);
@@ -154,7 +159,7 @@ namespace GISharp.Lib.GObject
         /// </returns>
         public static CULong Connect<T>(
             this Object instance,
-            UnownedUtf8 detailedSignal,
+            string detailedSignal,
             T handler,
             ConnectFlags connectFlags = default
         )
@@ -299,13 +304,13 @@ namespace GISharp.Lib.GObject
         /// <returns>
         /// the signal's identifying number, or 0 if no signal was found.
         /// </returns>
-        public static uint Lookup<T>(UnownedUtf8 name)
+        public static uint Lookup<T>(string name)
         {
             return Lookup(name, typeof(T).ToGType());
         }
 
         internal static uint Newv(
-            UnownedUtf8 signalName,
+            string signalName,
             GType itype,
             SignalFlags signalFlags,
             Closure? classClosure,
@@ -315,7 +320,12 @@ namespace GISharp.Lib.GObject
             ReadOnlySpan<GType> paramTypes
         )
         {
-            var signalName_ = (byte*)signalName.UnsafeHandle;
+            // (copied by g_signal_newv())
+            using var signalNameCopy = new TemporaryUtf8(
+                signalName,
+                stackalloc byte[TemporaryUtf8.BufferSize]
+            );
+            var signalName_ = signalNameCopy.Pointer;
             var classClosure_ = (Closure.UnmanagedStruct*)(
                 classClosure?.UnsafeHandle ?? IntPtr.Zero
             );
@@ -379,7 +389,7 @@ namespace GISharp.Lib.GObject
         /// A tuple containing the signal id and detail quark.
         /// </returns>
         public static (uint, Quark) ParseName(
-            UnownedUtf8 detailedSignal,
+            string detailedSignal,
             GType itype,
             bool forceDetailQuark = false
         )

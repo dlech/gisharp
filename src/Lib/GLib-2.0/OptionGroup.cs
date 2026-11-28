@@ -27,15 +27,28 @@ namespace GISharp.Lib.GLib
         }
 
         static UnmanagedStruct* New(
-            UnownedUtf8 name,
-            UnownedUtf8 description,
-            UnownedUtf8 helpDescription,
+            string name,
+            string description,
+            string helpDescription,
             out UserData userData
         )
         {
-            var name_ = (byte*)name.UnsafeHandle;
-            var description_ = (byte*)description.UnsafeHandle;
-            var helpDescription_ = (byte*)helpDescription.UnsafeHandle;
+            ArgumentNullException.ThrowIfNull(name);
+            ArgumentNullException.ThrowIfNull(description);
+            ArgumentNullException.ThrowIfNull(helpDescription);
+            // (copied by g_option_group_new())
+            using var nameCopy = new TemporaryUtf8(name, stackalloc byte[TemporaryUtf8.BufferSize]);
+            using var descriptionCopy = new TemporaryUtf8(
+                description,
+                stackalloc byte[TemporaryUtf8.BufferSize]
+            );
+            using var helpDescriptionCopy = new TemporaryUtf8(
+                helpDescription,
+                stackalloc byte[TemporaryUtf8.BufferSize]
+            );
+            var name_ = nameCopy.Pointer;
+            var description_ = descriptionCopy.Pointer;
+            var helpDescription_ = helpDescriptionCopy.Pointer;
             userData = new UserData();
             var userData_ = (IntPtr)GCHandle.Alloc(userData);
             var destroy_ = (delegate* unmanaged[Cdecl]<IntPtr, void>)&DestroyUserData;
@@ -82,7 +95,7 @@ namespace GISharp.Lib.GLib
         /// of the group
         /// </param>
         [Since("2.6")]
-        public OptionGroup(UnownedUtf8 name, UnownedUtf8 description, UnownedUtf8 helpDescription)
+        public OptionGroup(string name, string description, string helpDescription)
             : this((IntPtr)New(name, description, helpDescription, out var userData), userData) { }
 
         /// <summary>

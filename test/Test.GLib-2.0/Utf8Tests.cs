@@ -87,6 +87,14 @@ namespace GISharp.Test.GLib
         }
 
         [Test]
+        public void TestNullToString()
+        {
+            Utf8? utf8 = null;
+            string? str = utf8;
+            Assert.That(str, Is.Null);
+        }
+
+        [Test]
         public void TestBytes()
         {
             using var utf8 = new Utf8(testString);

@@ -35,7 +35,7 @@ namespace GISharp.Lib.GLib
         /// the first line of `--help` output, after the usage summary
         /// `programname [OPTION...]`
         /// </param>
-        public OptionContext(NullableUnownedUtf8 parameterString)
+        public OptionContext(string? parameterString)
             : base((IntPtr)New(parameterString), Transfer.Full) { }
 
         /// <summary>

@@ -11,7 +11,7 @@ namespace GISharp.Lib.GObject
     {
         /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.ToString(GISharp.Runtime.GType,int)']/*" />
         [Since("2.54")]
-        public static Utf8 ToString(GType gEnumType, System.Enum value)
+        public static string ToString(GType gEnumType, System.Enum value)
         {
             return ToString(gEnumType, Convert.ToInt32(value, CultureInfo.InvariantCulture));
         }

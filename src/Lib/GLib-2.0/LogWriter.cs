@@ -237,14 +237,39 @@ namespace GISharp.Lib.GLib
         /// string containing the formatted log message
         /// </returns>
         [Since("2.50")]
-        public static Utf8 FormatFields(
+        public static string FormatFields(
             LogLevelFlags logLevel,
-            IDictionary<Utf8, Utf8> fields,
+            IDictionary<string, string> fields,
             bool useColor = false
         )
         {
-            var fieldsArray = fields.Select(x => new LogField(x.Key, x.Value)).ToArray();
-            return FormatFields(logLevel, fieldsArray, useColor);
+            ArgumentNullException.ThrowIfNull(fields);
+            var strings = new System.Collections.Generic.List<Utf8>(fields.Count * 2);
+            try
+            {
+                var fieldsArray = new LogField[fields.Count];
+                var i = 0;
+                foreach (var item in fields)
+                {
+                    if (item.Value is null)
+                    {
+                        throw new ArgumentException($"No value for {item.Key}", nameof(fields));
+                    }
+                    var key = new Utf8(item.Key);
+                    strings.Add(key);
+                    var value = new Utf8(item.Value);
+                    strings.Add(value);
+                    fieldsArray[i++] = new LogField(key, value);
+                }
+                return FormatFields(logLevel, fieldsArray, useColor);
+            }
+            finally
+            {
+                foreach (var s in strings)
+                {
+                    s.Dispose();
+                }
+            }
         }
     }
 }

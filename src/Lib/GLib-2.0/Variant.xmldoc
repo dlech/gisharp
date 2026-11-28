@@ -951,7 +951,7 @@ the value of the dictionary key, or <c>null</c>
 
 <member name='Variant.Print(bool)'>
 <summary>
-Pretty-prints this instance in the format understood by <see cref="Variant.Parse(GISharp.Lib.GLib.VariantType,GISharp.Runtime.UnownedUtf8)"/>.
+Pretty-prints this instance in the format understood by <see cref="Variant.Parse(GISharp.Lib.GLib.VariantType,string)"/>.
 </summary>
 <remarks>
 <para>

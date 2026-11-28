@@ -21,11 +21,12 @@ namespace GISharp.Lib.GLib
         /// <exception name="Error.Exception">
         /// On error
         /// </exception>
-        public static Filename FromUri(UnownedUtf8 uri)
+        public static Filename FromUri(string uri)
         {
-            var uri_ = (byte*)uri.UnsafeHandle;
+            ArgumentNullException.ThrowIfNull(uri);
+            using var uri_ = new TemporaryUtf8(uri, stackalloc byte[TemporaryUtf8.BufferSize]);
             var error_ = default(Error.UnmanagedStruct*);
-            var ret_ = g_filename_from_uri(uri_, null, &error_);
+            var ret_ = g_filename_from_uri(uri_.Pointer, null, &error_);
             GMarshal.PopUnhandledException();
             if (error_ is not null)
             {

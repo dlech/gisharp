@@ -95,11 +95,8 @@ namespace GISharp.Lib.GObject
             for (int i = 0; i < paramValues.Length; i++)
             {
                 var p = paramValues[i];
-                if (p is string s)
-                {
-                    p = (Utf8)s;
-                }
-                paramValues_[i].Init(p?.GetGType() ?? throw new NotImplementedException());
+                var gtype = p is string ? GType.String : p?.GetGType();
+                paramValues_[i].Init(gtype ?? throw new NotImplementedException());
                 paramValues_[i].Set(p);
             }
 
