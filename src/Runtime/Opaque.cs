@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading;
 
 namespace GISharp.Runtime
 {
@@ -161,17 +162,35 @@ namespace GISharp.Runtime
         /// <inheritdoc />
         public override int GetHashCode()
         {
-            return handle.GetHashCode();
+            // Computed once so that it doesn't change when the handle is
+            // released (Dispose(), Take()), otherwise the object can't be found
+            // in (or removed from) a hash set or dictionary any more. The high
+            // bits mark it as computed. Subclasses that change the handle of a
+            // live object (e.g. List) must override this and Equals().
+            var cached = Volatile.Read(ref hashCode);
+            if (cached == 0)
+            {
+                Interlocked.CompareExchange(
+                    ref hashCode,
+                    unchecked((1L << 32) | (uint)handle.GetHashCode()),
+                    0
+                );
+                cached = Volatile.Read(ref hashCode);
+            }
+            return unchecked((int)cached);
         }
+
+        long hashCode;
 
         /// <inheritdoc />
         public override bool Equals(object? obj)
         {
-            if (obj is Opaque opaque)
+            if (ReferenceEquals(this, obj))
             {
-                return handle == opaque.handle;
+                return true;
             }
-            return base.Equals(obj);
+            // objects without a handle (e.g. disposed) are only equal to themselves
+            return obj is Opaque opaque && handle != IntPtr.Zero && handle == opaque.handle;
         }
     }
 }

@@ -280,5 +280,31 @@ namespace GISharp.Test.GLib
             list.Append("b");
             Assert.That(list.Select(f => f.ToString()), Is.EqualTo(new[] { "a", "b" }));
         }
+
+        [Test]
+        public void TestEnumeratorsAreOnlyEqualToThemselves()
+        {
+            using var v = new Variant(1);
+            using var list = new List<Variant>();
+            list.Append(v);
+            // both at the same node
+            using var e1 = ((System.Collections.Generic.IEnumerable<Variant>)list).GetEnumerator();
+            using var e2 = ((System.Collections.Generic.IEnumerable<Variant>)list).GetEnumerator();
+            Assert.That(e1.MoveNext() && e2.MoveNext(), Is.True);
+            Assert.That(e1, Is.Not.EqualTo(e2));
+            Assert.That(e1, Is.EqualTo(e1));
+        }
+
+        [Test]
+        public void TestHashCodeDoesNotChangeWhenListChanges()
+        {
+            using var list = new List<Variant>();
+            var hashCode = list.GetHashCode();
+            using var v = new Variant(1);
+            list.Append(v);
+            Assert.That(list.GetHashCode(), Is.EqualTo(hashCode));
+            using var other = new List<Variant>();
+            Assert.That(list, Is.Not.EqualTo(other));
+        }
     }
 }

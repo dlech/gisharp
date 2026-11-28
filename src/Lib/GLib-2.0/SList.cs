@@ -6,6 +6,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using GISharp.Runtime;
 
@@ -15,6 +16,15 @@ namespace GISharp.Lib.GLib
     {
         /// <inheritdoc/>
         public override IntPtr UnsafeHandle => handle; // null handle is OK here
+
+        // The handle changes when the list changes (and is null when it is
+        // empty), so lists are only equal to themselves.
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => ReferenceEquals(this, obj);
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => RuntimeHelpers.GetHashCode(this);
 
         private protected SList(IntPtr handle, Transfer ownership)
             : base(handle)
@@ -319,6 +329,14 @@ namespace GISharp.Lib.GLib
     public sealed unsafe class SListEnumerator<T> : Opaque, IEnumerator<T>
         where T : IOpaque?
     {
+        // the handle moves with MoveNext(), so only equal to itself
+
+        /// <inheritdoc/>
+        public override bool Equals(object? obj) => ReferenceEquals(this, obj);
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => RuntimeHelpers.GetHashCode(this);
+
         readonly IntPtr start;
         IntPtr next;
 
