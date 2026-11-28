@@ -2278,7 +2278,11 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                         var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doSetAttributesFinish = (_SetAttributesFinish)methodInfo.CreateDelegate(typeof(_SetAttributesFinish), file);
                         doSetAttributesFinish(result,out var info);
-                        *info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)info.Take();
+                        if (info_ is not null)
+                        {
+                            *info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)info.Take();
+                        }
+
                         return GISharp.Runtime.Boolean.True;
                     }
                     catch (GISharp.Lib.GLib.Error.Exception ex)
@@ -5314,9 +5318,21 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doMeasureDiskUsage = (_MeasureDiskUsage)methodInfo.CreateDelegate(typeof(_MeasureDiskUsage), file);
                         doMeasureDiskUsage(flags, progressCallback,out var diskUsage,out var numDirs,out var numFiles, cancellable);
-                        *diskUsage_ = (ulong)diskUsage;
-                        *numDirs_ = (ulong)numDirs;
-                        *numFiles_ = (ulong)numFiles;
+                        if (diskUsage_ is not null)
+                        {
+                            *diskUsage_ = (ulong)diskUsage;
+                        }
+
+                        if (numDirs_ is not null)
+                        {
+                            *numDirs_ = (ulong)numDirs;
+                        }
+
+                        if (numFiles_ is not null)
+                        {
+                            *numFiles_ = (ulong)numFiles;
+                        }
+
                         return GISharp.Runtime.Boolean.True;
                     }
                     catch (GISharp.Lib.GLib.Error.Exception ex)
@@ -5383,9 +5399,21 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                         var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doMeasureDiskUsageFinish = (_MeasureDiskUsageFinish)methodInfo.CreateDelegate(typeof(_MeasureDiskUsageFinish), file);
                         doMeasureDiskUsageFinish(result,out var diskUsage,out var numDirs,out var numFiles);
-                        *diskUsage_ = (ulong)diskUsage;
-                        *numDirs_ = (ulong)numDirs;
-                        *numFiles_ = (ulong)numFiles;
+                        if (diskUsage_ is not null)
+                        {
+                            *diskUsage_ = (ulong)diskUsage;
+                        }
+
+                        if (numDirs_ is not null)
+                        {
+                            *numDirs_ = (ulong)numDirs;
+                        }
+
+                        if (numFiles_ is not null)
+                        {
+                            *numFiles_ = (ulong)numFiles;
+                        }
+
                         return GISharp.Runtime.Boolean.True;
                     }
                     catch (GISharp.Lib.GLib.Error.Exception ex)

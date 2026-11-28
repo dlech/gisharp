@@ -245,12 +245,12 @@ namespace GISharp.Lib.Gio
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void CloseFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
+            var userData = (System.Runtime.InteropServices.GCHandle)userData_;
+            var completionSource = (System.Threading.Tasks.TaskCompletionSource<System.ValueTuple>)userData.Target!;
+            userData.Free();
             try
             {
                 var stream_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)sourceObject_;
-                var userData = (System.Runtime.InteropServices.GCHandle)userData_;
-                var completionSource = (System.Threading.Tasks.TaskCompletionSource<System.ValueTuple>)userData.Target!;
-                userData.Free();
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
                 g_input_stream_close_finish(stream_, result_, &error_);
                 if (error_ is not null)
@@ -263,7 +263,10 @@ namespace GISharp.Lib.Gio
             }
             catch (System.Exception ex)
             {
-                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                if (!completionSource.TrySetException(ex))
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
             }
         }
 
@@ -601,7 +604,8 @@ namespace GISharp.Lib.Gio
         {
             CheckReadAllAsyncArgs(ioPriority, cancellable);
             var stream_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)UnsafeHandle;
-            var buffer_ = (byte*)buffer.Pin().Pointer;
+            var bufferHandle_ = buffer.Pin();
+            var buffer_ = (byte*)bufferHandle_.Pointer;
             var count_ = (nuint)buffer.Length;
             var ioPriority_ = (int)ioPriority;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -609,6 +613,7 @@ namespace GISharp.Lib.Gio
             var callback_ = (delegate* unmanaged[Cdecl] <GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&ReadAllFinish;
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_input_stream_read_all_async(stream_, buffer_, count_, ioPriority_, cancellable_, callback_, userData_);
+            completionSource.Task.ContinueWith(_ => { bufferHandle_.Dispose(); }, System.Threading.CancellationToken.None, System.Threading.Tasks.TaskContinuationOptions.ExecuteSynchronously, System.Threading.Tasks.TaskScheduler.Default);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(cancellable);
@@ -665,12 +670,12 @@ namespace GISharp.Lib.Gio
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ReadAllFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
+            var userData = (System.Runtime.InteropServices.GCHandle)userData_;
+            var completionSource = (System.Threading.Tasks.TaskCompletionSource<int>)userData.Target!;
+            userData.Free();
             try
             {
                 var stream_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)sourceObject_;
-                var userData = (System.Runtime.InteropServices.GCHandle)userData_;
-                var completionSource = (System.Threading.Tasks.TaskCompletionSource<int>)userData.Target!;
-                userData.Free();
                 nuint bytesRead_;
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
                 g_input_stream_read_all_finish(stream_, result_, &bytesRead_, &error_);
@@ -685,7 +690,10 @@ namespace GISharp.Lib.Gio
             }
             catch (System.Exception ex)
             {
-                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                if (!completionSource.TrySetException(ex))
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
             }
         }
 
@@ -779,7 +787,8 @@ namespace GISharp.Lib.Gio
         {
             CheckReadAsyncArgs(ioPriority, cancellable);
             var stream_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)UnsafeHandle;
-            var buffer_ = (byte*)buffer.Pin().Pointer;
+            var bufferHandle_ = buffer.Pin();
+            var buffer_ = (byte*)bufferHandle_.Pointer;
             var count_ = (nuint)buffer.Length;
             var ioPriority_ = (int)ioPriority;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -787,6 +796,7 @@ namespace GISharp.Lib.Gio
             var callback_ = (delegate* unmanaged[Cdecl] <GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&ReadFinish;
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_input_stream_read_async(stream_, buffer_, count_, ioPriority_, cancellable_, callback_, userData_);
+            completionSource.Task.ContinueWith(_ => { bufferHandle_.Dispose(); }, System.Threading.CancellationToken.None, System.Threading.Tasks.TaskContinuationOptions.ExecuteSynchronously, System.Threading.Tasks.TaskScheduler.Default);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(cancellable);
@@ -1006,12 +1016,12 @@ namespace GISharp.Lib.Gio
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ReadBytesFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
+            var userData = (System.Runtime.InteropServices.GCHandle)userData_;
+            var completionSource = (System.Threading.Tasks.TaskCompletionSource<GISharp.Lib.GLib.Bytes>)userData.Target!;
+            userData.Free();
             try
             {
                 var stream_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)sourceObject_;
-                var userData = (System.Runtime.InteropServices.GCHandle)userData_;
-                var completionSource = (System.Threading.Tasks.TaskCompletionSource<GISharp.Lib.GLib.Bytes>)userData.Target!;
-                userData.Free();
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
                 var ret_ = g_input_stream_read_bytes_finish(stream_,result_,&error_);
                 if (error_ is not null)
@@ -1025,7 +1035,10 @@ namespace GISharp.Lib.Gio
             }
             catch (System.Exception ex)
             {
-                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                if (!completionSource.TrySetException(ex))
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
             }
         }
 
@@ -1061,12 +1074,12 @@ namespace GISharp.Lib.Gio
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ReadFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
+            var userData = (System.Runtime.InteropServices.GCHandle)userData_;
+            var completionSource = (System.Threading.Tasks.TaskCompletionSource<int>)userData.Target!;
+            userData.Free();
             try
             {
                 var stream_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)sourceObject_;
-                var userData = (System.Runtime.InteropServices.GCHandle)userData_;
-                var completionSource = (System.Threading.Tasks.TaskCompletionSource<int>)userData.Target!;
-                userData.Free();
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
                 var ret_ = g_input_stream_read_finish(stream_,result_,&error_);
                 if (error_ is not null)
@@ -1080,7 +1093,10 @@ namespace GISharp.Lib.Gio
             }
             catch (System.Exception ex)
             {
-                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                if (!completionSource.TrySetException(ex))
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
             }
         }
 
@@ -1328,12 +1344,12 @@ namespace GISharp.Lib.Gio
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void SkipFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
+            var userData = (System.Runtime.InteropServices.GCHandle)userData_;
+            var completionSource = (System.Threading.Tasks.TaskCompletionSource<int>)userData.Target!;
+            userData.Free();
             try
             {
                 var stream_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)sourceObject_;
-                var userData = (System.Runtime.InteropServices.GCHandle)userData_;
-                var completionSource = (System.Threading.Tasks.TaskCompletionSource<int>)userData.Target!;
-                userData.Free();
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
                 var ret_ = g_input_stream_skip_finish(stream_,result_,&error_);
                 if (error_ is not null)
@@ -1347,7 +1363,10 @@ namespace GISharp.Lib.Gio
             }
             catch (System.Exception ex)
             {
-                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                if (!completionSource.TrySetException(ex))
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
             }
         }
 

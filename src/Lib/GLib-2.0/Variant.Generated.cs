@@ -1598,45 +1598,6 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        static partial void CheckParseArgs(GISharp.Lib.GLib.VariantType? type, string text, string? limit, string? endptr);
-
-        /// <include file="Variant.xmldoc" path="declaration/member[@name='Variant.Parse(GISharp.Lib.GLib.VariantType?,string,string?,string?)']/*" />
-        public static GISharp.Lib.GLib.Variant Parse(GISharp.Lib.GLib.VariantType? type, string text, string? limit, string? endptr)
-        {
-            System.ArgumentNullException.ThrowIfNull(text, nameof(text));
-            CheckParseArgs(type, text, limit, endptr);
-            var type_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(type?.UnsafeHandle ?? System.IntPtr.Zero);
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn textMarshaller_ = new();
-            textMarshaller_.FromManaged(text, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var text_ = (byte*)textMarshaller_.ToUnmanaged();
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn limitMarshaller_ = new();
-            limitMarshaller_.FromManaged(limit, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var limit_ = (byte*)limitMarshaller_.ToUnmanaged();
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn endptrMarshaller_ = new();
-            endptrMarshaller_.FromManaged(endptr, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var endptr_ = (byte*)endptrMarshaller_.ToUnmanaged();
-            try
-            {
-                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-                var ret_ = g_variant_parse(type_,text_,limit_,endptr_,&error_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                if (error_ is not null)
-                {
-                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                    throw new GISharp.Lib.GLib.Error.Exception(error);
-                }
-
-                var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-                System.GC.KeepAlive(type);
-                return ret;
-            }
-            finally
-            {
-                textMarshaller_.Free();
-                limitMarshaller_.Free();
-                endptrMarshaller_.Free();
-            }
-        }
 
         /// <summary>
         /// Same as g_variant_error_quark().

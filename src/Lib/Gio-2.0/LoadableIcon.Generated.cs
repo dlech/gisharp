@@ -226,12 +226,12 @@ namespace GISharp.Lib.Gio
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void LoadFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, System.IntPtr userData_)
         {
+            var userData = (System.Runtime.InteropServices.GCHandle)userData_;
+            var completionSource = (System.Threading.Tasks.TaskCompletionSource<System.ValueTuple<GISharp.Lib.Gio.InputStream, string>>)userData.Target!;
+            userData.Free();
             try
             {
                 var icon_ = (GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct*)sourceObject_;
-                var userData = (System.Runtime.InteropServices.GCHandle)userData_;
-                var completionSource = (System.Threading.Tasks.TaskCompletionSource<System.ValueTuple<GISharp.Lib.Gio.InputStream, string>>)userData.Target!;
-                userData.Free();
                 byte* type_;
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
                 var ret_ = g_loadable_icon_load_finish(icon_,res_,&type_,&error_);
@@ -247,7 +247,10 @@ namespace GISharp.Lib.Gio
             }
             catch (System.Exception ex)
             {
-                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                if (!completionSource.TrySetException(ex))
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
             }
         }
     }

@@ -349,8 +349,16 @@ int* exitStatus);
                         var arguments = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)arguments_, -1, GISharp.Runtime.Transfer.Full);
                         var doLocalCommandLine = (_LocalCommandLine)methodInfo.CreateDelegate(typeof(_LocalCommandLine), application);
                         var ret = doLocalCommandLine(ref arguments,out var exitStatus);
-                        *arguments_ = (byte**)arguments.Take();
-                        *exitStatus_ = (int)exitStatus;
+                        if (arguments_ is not null)
+                        {
+                            *arguments_ = (byte**)arguments.Take();
+                        }
+
+                        if (exitStatus_ is not null)
+                        {
+                            *exitStatus_ = (int)exitStatus;
+                        }
+
                         var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
                         return ret_;
                     }

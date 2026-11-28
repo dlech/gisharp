@@ -184,7 +184,11 @@ int* outVersion);
                         var tokens = GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8>.GetInstance<GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8>>((System.IntPtr)tokens_, GISharp.Runtime.Transfer.None)!;
                         var doToTokens = (_ToTokens)methodInfo.CreateDelegate(typeof(_ToTokens), icon);
                         var ret = doToTokens(tokens,out var outVersion);
-                        *outVersion_ = (int)outVersion;
+                        if (outVersion_ is not null)
+                        {
+                            *outVersion_ = (int)outVersion;
+                        }
+
                         var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
                         return ret_;
                     }

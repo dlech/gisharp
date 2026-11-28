@@ -83,7 +83,11 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doLoad = (_Load)methodInfo.CreateDelegate(typeof(_Load), icon);
                         var ret = doLoad(size,out var type, cancellable);
-                        *type_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(type);
+                        if (type_ is not null)
+                        {
+                            *type_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(type);
+                        }
+
                         var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)ret.Take();
                         return ret_;
                     }
@@ -203,7 +207,11 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                         var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doLoadFinish = (_LoadFinish)methodInfo.CreateDelegate(typeof(_LoadFinish), icon);
                         var ret = doLoadFinish(res,out var type);
-                        *type_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(type);
+                        if (type_ is not null)
+                        {
+                            *type_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(type);
+                        }
+
                         var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)ret.Take();
                         return ret_;
                     }

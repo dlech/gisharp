@@ -889,7 +889,11 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doWritevFn = (_WritevFn)methodInfo.CreateDelegate(typeof(_WritevFn), stream);
                         doWritevFn(vectors,out var bytesWritten, cancellable);
-                        *bytesWritten_ = (nuint)bytesWritten;
+                        if (bytesWritten_ is not null)
+                        {
+                            *bytesWritten_ = (nuint)bytesWritten;
+                        }
+
                         return GISharp.Runtime.Boolean.True;
                     }
                     catch (GISharp.Lib.GLib.Error.Exception ex)
@@ -1017,7 +1021,11 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                         var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doWritevFinish = (_WritevFinish)methodInfo.CreateDelegate(typeof(_WritevFinish), stream);
                         doWritevFinish(result,out var bytesWritten);
-                        *bytesWritten_ = (nuint)bytesWritten;
+                        if (bytesWritten_ is not null)
+                        {
+                            *bytesWritten_ = (nuint)bytesWritten;
+                        }
+
                         return GISharp.Runtime.Boolean.True;
                     }
                     catch (GISharp.Lib.GLib.Error.Exception ex)
