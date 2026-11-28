@@ -1432,7 +1432,7 @@ namespace GISharp.Lib.Gio
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
         /* <type name="FileProgressCallback" type="GFileProgressCallback" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 scope:async closure:5 direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:call closure:5 direction:in */
         delegate* unmanaged[Cdecl]<long, long, System.IntPtr, void> progressCallback,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -1455,12 +1455,17 @@ namespace GISharp.Lib.Gio
             var ioPriority_ = (int)ioPriority;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var progressCallback_ = progressCallback is null ? default : (delegate* unmanaged[Cdecl]<long, long, System.IntPtr, void>)&GISharp.Lib.Gio.FileProgressCallbackMarshal.Callback;
-            var progressCallbackHandle = progressCallback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((progressCallback, GISharp.Runtime.CallbackScope.Async));
+            var progressCallbackHandle = progressCallback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((progressCallback, GISharp.Runtime.CallbackScope.Call));
             var progressCallbackData_ = (System.IntPtr)progressCallbackHandle;
             var completionSource = new System.Threading.Tasks.TaskCompletionSource<System.ValueTuple>();
             var callback_ = (delegate* unmanaged[Cdecl] <GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&CopyFinish;
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_copy_async(source_, destination_, flags_, ioPriority_, cancellable_, progressCallback_, progressCallbackData_, callback_, userData_);
+            if (progressCallback is not null)
+            {
+                completionSource.Task.ContinueWith(_ => progressCallbackHandle.Free(), System.Threading.Tasks.TaskScheduler.Default);
+            }
+
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(source);
             System.GC.KeepAlive(destination);
@@ -4622,7 +4627,7 @@ namespace GISharp.Lib.Gio
             g_file_move_async(source_, destination_, flags_, ioPriority_, cancellable_, progressCallback_, progressCallbackData_, callback_, userData_);
             if (progressCallback is not null)
             {
-                progressCallbackHandle.Free();
+                completionSource.Task.ContinueWith(_ => progressCallbackHandle.Free(), System.Threading.Tasks.TaskScheduler.Default);
             }
 
             GISharp.Runtime.GMarshal.PopUnhandledException();
