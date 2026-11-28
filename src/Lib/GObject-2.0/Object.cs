@@ -201,12 +201,52 @@ namespace GISharp.Lib.GObject
             if (object_ is not null)
             {
                 // outside of the lock since finalizing can run callbacks
-                g_object_unref(object_);
+                if (disposing)
+                {
+                    g_object_unref(object_);
+                }
+                else
+                {
+                    // This is probably the last reference. Most objects (e.g.
+                    // GTK widgets) must only be finalized on the thread that
+                    // runs the main loop, not the .NET finalizer thread. If a
+                    // thread owns the default main context (e.g. it is running
+                    // a main loop), this queues the unref there, so it happens
+                    // the next time that context is iterated. Otherwise this
+                    // thread acquires the context and does the unref now.
+                    g_main_context_invoke_full(
+                        IntPtr.Zero,
+                        Priority.Default,
+                        &UnrefOnMainContext,
+                        (IntPtr)object_,
+                        null
+                    );
+                }
             }
             // zero the handle first so that it is not freed again (by the
             // finalizer) if this throws
             base.Dispose(disposing);
             GMarshal.PopUnhandledException(disposing);
+        }
+
+        [DllImport("glib-2.0")]
+        static extern void g_main_context_invoke_full(
+            IntPtr context,
+            int priority,
+            delegate* unmanaged[Cdecl]<IntPtr, Runtime.Boolean> function,
+            IntPtr data,
+            delegate* unmanaged[Cdecl]<IntPtr, void> notify
+        );
+
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        static Runtime.Boolean UnrefOnMainContext(IntPtr object_)
+        {
+            // Exceptions from callbacks are left for whoever runs the main
+            // context (or Dispose() when called inline), like those of any other
+            // source. Popping them here would also take exceptions of other
+            // callbacks run by the same iteration.
+            g_object_unref((UnmanagedStruct*)object_);
+            return Runtime.Boolean.False; // G_SOURCE_REMOVE
         }
 
         /// <summary>

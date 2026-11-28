@@ -130,6 +130,80 @@ namespace GISharp.Test.GObject
             Assert.That(newProxy.IsAlive, Is.False);
         }
 
+        [Test]
+        public void TestFinalizerFreesObjectOnMainContextThread()
+        {
+            // like a running main loop
+            var context = GISharp.Lib.GLib.MainContext.Default;
+            Assume.That(context.Acquire(), Is.True);
+            var location = (IntPtr*)NativeMemory.Alloc((nuint)sizeof(IntPtr));
+            try
+            {
+                var (handle, proxy) = CreateUnrootedObject();
+                *location = handle;
+                g_object_add_weak_pointer(handle, location);
+
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                Assert.That(proxy.IsAlive, Is.False);
+                // the finalizer thread didn't free it...
+                Assert.That(*location, Is.EqualTo(handle));
+
+                // ...this thread does, when it runs the main context
+                while (context.Iteration(false)) { }
+                Assert.That(*location, Is.EqualTo(IntPtr.Zero));
+            }
+            finally
+            {
+                // don't leave a queued unref or weak pointer for other tests
+                while (context.Iteration(false)) { }
+                if (*location != IntPtr.Zero)
+                {
+                    g_object_remove_weak_pointer(*location, location);
+                }
+                context.Release();
+                NativeMemory.Free(location);
+            }
+        }
+
+        [Test]
+        public void TestFinalizerDoesNotHideExceptionsOfOtherCallbacks()
+        {
+            var context = GISharp.Lib.GLib.MainContext.Default;
+            Assume.That(context.Acquire(), Is.True);
+            try
+            {
+                // dispatched by the same iteration as the deferred unref
+                GISharp.Lib.GLib.Idle.Add(
+                    () => throw new InvalidOperationException("test"),
+                    GISharp.Lib.GLib.Priority.Default
+                );
+                var (_, proxy) = CreateUnrootedObject();
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                Assume.That(proxy.IsAlive, Is.False);
+
+                Assert.That(
+                    () => context.Iteration(false),
+                    Throws.TypeOf<GISharp.Runtime.UnhandledException>()
+                );
+            }
+            finally
+            {
+                while (context.Iteration(false)) { }
+                context.Release();
+            }
+        }
+
+        [DllImport("gobject-2.0")]
+        static extern void g_object_add_weak_pointer(IntPtr @object, IntPtr* weakPointerLocation);
+
+        [DllImport("gobject-2.0")]
+        static extern void g_object_remove_weak_pointer(
+            IntPtr @object,
+            IntPtr* weakPointerLocation
+        );
+
         [DllImport("gobject-2.0")]
         static extern IntPtr g_object_ref(IntPtr @object);
 
