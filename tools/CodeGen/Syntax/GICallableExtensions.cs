@@ -539,7 +539,7 @@ namespace GISharp.CodeGen.Syntax
                 return default;
             }
             var builder = new StringBuilder();
-            builder.AppendLine("/// <exception name=\"GISharp.Lib.GLib.Error.Exception\">");
+            builder.AppendLine("/// <exception cref=\"GISharp.Lib.GLib.Error.Exception\">");
             builder.AppendLine("/// On error");
             builder.AppendLine("/// </exception>");
 
