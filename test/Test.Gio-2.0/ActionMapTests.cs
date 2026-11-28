@@ -63,7 +63,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    sealed class TestActionMap : Object, IActionMap
+    sealed class TestActionMap : Object, IActionMapImplementation
     {
         public static TestActionMap New()
         {
@@ -75,18 +75,18 @@ namespace GISharp.Test.Gio
 
         public ActionSet Actions { get; } = new();
 
-        void IActionMap.DoAddAction(IAction action)
+        void IActionMapImplementation.DoAddAction(IAction action)
         {
             Actions.Add(action);
         }
 
-        IAction? IActionMap.DoLookupAction(UnownedUtf8 actionName)
+        IAction? IActionMapImplementation.DoLookupAction(UnownedUtf8 actionName)
         {
             var match = actionName.ToString();
             return Actions.SingleOrDefault(a => a.Name == match);
         }
 
-        void IActionMap.DoRemoveAction(UnownedUtf8 actionName)
+        void IActionMapImplementation.DoRemoveAction(UnownedUtf8 actionName)
         {
             var match = actionName.ToString();
             Actions.RemoveWhere(a => a.Name == match);

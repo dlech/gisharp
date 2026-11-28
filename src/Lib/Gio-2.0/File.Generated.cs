@@ -6,6 +6,7 @@ namespace GISharp.Lib.Gio
     /// <include file="File.xmldoc" path="declaration/member[@name='IFile']/*" />
     [GISharp.Runtime.GTypeAttribute("GFile", IsProxyForUnmanagedType = true)]
     [GISharp.Runtime.GTypeStructAttribute(typeof(FileIface))]
+    [GISharp.Runtime.GInterfaceImplementationAttribute(typeof(GISharp.Lib.Gio.IFileImplementation))]
     public unsafe partial interface IFile : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
         internal static readonly GISharp.Runtime.GType _GType = g_file_get_type();
@@ -563,366 +564,373 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_file_get_type();
+    }
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoAppendTo(GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+    /// <summary>
+    /// Implemented by classes that implement <see cref="IFile"/>
+    /// in managed code: its virtual methods and properties.
+    /// </summary>
+    public unsafe partial interface IFileImplementation : GISharp.Lib.Gio.IFile
+    {
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoAppendTo(GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedAppendTo))]
         GISharp.Lib.Gio.FileOutputStream DoAppendTo(GISharp.Lib.Gio.FileCreateFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoAppendToAsync(GISharp.Lib.Gio.FileCreateFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoAppendToAsync(GISharp.Lib.Gio.FileCreateFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedAppendToAsync))]
         void DoAppendToAsync(GISharp.Lib.Gio.FileCreateFlags flags, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoAppendToFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoAppendToFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedAppendToFinish))]
         GISharp.Lib.Gio.FileOutputStream DoAppendToFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoCopy(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoCopy(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedCopy))]
         void DoCopy(GISharp.Lib.Gio.IFile destination, GISharp.Lib.Gio.FileCopyFlags flags, GISharp.Lib.Gio.FileProgressCallback? progressCallback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoCopyAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,int,GISharp.Lib.Gio.FileProgressCallback?,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoCopyAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,int,GISharp.Lib.Gio.FileProgressCallback?,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedCopyAsync))]
         void DoCopyAsync(GISharp.Lib.Gio.IFile destination, GISharp.Lib.Gio.FileCopyFlags flags, int ioPriority, GISharp.Lib.Gio.FileProgressCallback? progressCallback, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoCopyFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoCopyFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedCopyFinish))]
         void DoCopyFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoCreate(GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoCreate(GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedCreate))]
         GISharp.Lib.Gio.FileOutputStream DoCreate(GISharp.Lib.Gio.FileCreateFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoCreateAsync(GISharp.Lib.Gio.FileCreateFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoCreateAsync(GISharp.Lib.Gio.FileCreateFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedCreateAsync))]
         void DoCreateAsync(GISharp.Lib.Gio.FileCreateFlags flags, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoCreateFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoCreateFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedCreateFinish))]
         GISharp.Lib.Gio.FileOutputStream DoCreateFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoCreateReadwrite(GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoCreateReadwrite(GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedCreateReadwrite))]
         GISharp.Lib.Gio.FileIOStream DoCreateReadwrite(GISharp.Lib.Gio.FileCreateFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoCreateReadwriteAsync(GISharp.Lib.Gio.FileCreateFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoCreateReadwriteAsync(GISharp.Lib.Gio.FileCreateFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedCreateReadwriteAsync))]
         void DoCreateReadwriteAsync(GISharp.Lib.Gio.FileCreateFlags flags, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoCreateReadwriteFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoCreateReadwriteFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedCreateReadwriteFinish))]
         GISharp.Lib.Gio.FileIOStream DoCreateReadwriteFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoDeleteFile(GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoDeleteFile(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedDeleteFile))]
         void DoDeleteFile(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoDeleteFileAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoDeleteFileAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.34")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedDeleteFileAsync))]
         void DoDeleteFileAsync(int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoDeleteFileFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoDeleteFileFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.34")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedDeleteFileFinish))]
         void DoDeleteFileFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoDup()']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoDup()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedDup))]
         GISharp.Lib.Gio.IFile DoDup();
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoEjectMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoEjectMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [System.ObsoleteAttribute("Use g_file_eject_mountable_with_operation_finish()\n  instead.")]
         [GISharp.Runtime.DeprecatedSinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedEjectMountableFinish))]
         void DoEjectMountableFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoEjectMountableWithOperationFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoEjectMountableWithOperationFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedEjectMountableWithOperationFinish))]
         void DoEjectMountableWithOperationFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoEnumerateChildrenAsync(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoEnumerateChildrenAsync(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedEnumerateChildrenAsync))]
         void DoEnumerateChildrenAsync(GISharp.Runtime.UnownedUtf8 attributes, GISharp.Lib.Gio.FileQueryInfoFlags flags, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoEqual(GISharp.Lib.Gio.IFile)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoEqual(GISharp.Lib.Gio.IFile)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedEqual))]
         bool DoEqual(GISharp.Lib.Gio.IFile file2);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoGetBasename()']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoGetBasename()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedGetBasename))]
         GISharp.Runtime.Filename? DoGetBasename();
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoGetChildForDisplayName(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoGetChildForDisplayName(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedGetChildForDisplayName))]
         GISharp.Lib.Gio.IFile DoGetChildForDisplayName(GISharp.Runtime.UnownedUtf8 displayName);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoGetParent()']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoGetParent()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedGetParent))]
         GISharp.Lib.Gio.IFile? DoGetParent();
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoGetParseName()']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoGetParseName()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedGetParseName))]
         GISharp.Runtime.Utf8 DoGetParseName();
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoGetPath()']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoGetPath()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedGetPath))]
         GISharp.Runtime.Filename? DoGetPath();
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoGetRelativePath(GISharp.Lib.Gio.IFile)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoGetRelativePath(GISharp.Lib.Gio.IFile)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedGetRelativePath))]
         GISharp.Runtime.Filename? DoGetRelativePath(GISharp.Lib.Gio.IFile descendant);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoGetUri()']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoGetUri()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedGetUri))]
         GISharp.Runtime.Utf8 DoGetUri();
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoGetUriScheme()']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoGetUriScheme()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedGetUriScheme))]
         GISharp.Runtime.Utf8? DoGetUriScheme();
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoHasUriScheme(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoHasUriScheme(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedHasUriScheme))]
         bool DoHasUriScheme(GISharp.Runtime.UnownedUtf8 uriScheme);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoHash()']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoHash()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedHash))]
         uint DoHash();
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoIsNative()']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoIsNative()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedIsNative))]
         bool DoIsNative();
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMakeDirectory(GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMakeDirectory(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMakeDirectory))]
         void DoMakeDirectory(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMakeDirectoryAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMakeDirectoryAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMakeDirectoryAsync))]
         void DoMakeDirectoryAsync(int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMakeDirectoryFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMakeDirectoryFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMakeDirectoryFinish))]
         void DoMakeDirectoryFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMakeSymbolicLink(GISharp.Runtime.Filename,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMakeSymbolicLink(GISharp.Runtime.Filename,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMakeSymbolicLink))]
         void DoMakeSymbolicLink(GISharp.Runtime.Filename symlinkValue, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMakeSymbolicLinkAsync(GISharp.Runtime.Filename,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMakeSymbolicLinkAsync(GISharp.Runtime.Filename,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.74")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMakeSymbolicLinkAsync))]
         void DoMakeSymbolicLinkAsync(GISharp.Runtime.Filename symlinkValue, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMakeSymbolicLinkFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMakeSymbolicLinkFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.74")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMakeSymbolicLinkFinish))]
         void DoMakeSymbolicLinkFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMeasureDiskUsage(GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback?,ulong,ulong,ulong,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMeasureDiskUsage(GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback?,ulong,ulong,ulong,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMeasureDiskUsage))]
         void DoMeasureDiskUsage(GISharp.Lib.Gio.FileMeasureFlags flags, GISharp.Lib.Gio.FileMeasureProgressCallback? progressCallback, out ulong diskUsage, out ulong numDirs, out ulong numFiles, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMeasureDiskUsageFinish(GISharp.Lib.Gio.IAsyncResult,ulong,ulong,ulong)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMeasureDiskUsageFinish(GISharp.Lib.Gio.IAsyncResult,ulong,ulong,ulong)']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMeasureDiskUsageFinish))]
         void DoMeasureDiskUsageFinish(GISharp.Lib.Gio.IAsyncResult result, out ulong diskUsage, out ulong numDirs, out ulong numFiles);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMountEnclosingVolumeFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMountEnclosingVolumeFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMountEnclosingVolumeFinish))]
         void DoMountEnclosingVolumeFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMountMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMountMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMountMountableFinish))]
         GISharp.Lib.Gio.IFile DoMountMountableFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMove(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMove(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,GISharp.Lib.Gio.FileProgressCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMove))]
         void DoMove(GISharp.Lib.Gio.IFile destination, GISharp.Lib.Gio.FileCopyFlags flags, GISharp.Lib.Gio.FileProgressCallback? progressCallback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMoveAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,int,GISharp.Lib.Gio.FileProgressCallback?,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMoveAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCopyFlags,int,GISharp.Lib.Gio.FileProgressCallback?,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.72")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMoveAsync))]
         void DoMoveAsync(GISharp.Lib.Gio.IFile destination, GISharp.Lib.Gio.FileCopyFlags flags, int ioPriority, GISharp.Lib.Gio.FileProgressCallback? progressCallback, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMoveFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMoveFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.72")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMoveFinish))]
         void DoMoveFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoOpenReadwrite(GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoOpenReadwrite(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedOpenReadwrite))]
         GISharp.Lib.Gio.FileIOStream DoOpenReadwrite(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoOpenReadwriteAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoOpenReadwriteAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedOpenReadwriteAsync))]
         void DoOpenReadwriteAsync(int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoOpenReadwriteFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoOpenReadwriteFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedOpenReadwriteFinish))]
         GISharp.Lib.Gio.FileIOStream DoOpenReadwriteFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoPollMountable(GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoPollMountable(GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedPollMountable))]
         void DoPollMountable(GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoPollMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoPollMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedPollMountableFinish))]
         void DoPollMountableFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoPrefixMatches(GISharp.Lib.Gio.IFile)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoPrefixMatches(GISharp.Lib.Gio.IFile)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedPrefixMatches))]
         bool DoPrefixMatches(GISharp.Lib.Gio.IFile file);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQueryExists(GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoQueryExists(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQueryExists))]
         bool DoQueryExists(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQueryFilesystemInfo(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoQueryFilesystemInfo(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQueryFilesystemInfo))]
         GISharp.Lib.Gio.FileInfo DoQueryFilesystemInfo(GISharp.Runtime.UnownedUtf8 attributes, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQueryFilesystemInfoAsync(GISharp.Runtime.UnownedUtf8,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoQueryFilesystemInfoAsync(GISharp.Runtime.UnownedUtf8,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQueryFilesystemInfoAsync))]
         void DoQueryFilesystemInfoAsync(GISharp.Runtime.UnownedUtf8 attributes, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQueryFilesystemInfoFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoQueryFilesystemInfoFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQueryFilesystemInfoFinish))]
         GISharp.Lib.Gio.FileInfo DoQueryFilesystemInfoFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQueryInfo(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoQueryInfo(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQueryInfo))]
         GISharp.Lib.Gio.FileInfo DoQueryInfo(GISharp.Runtime.UnownedUtf8 attributes, GISharp.Lib.Gio.FileQueryInfoFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQueryInfoAsync(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoQueryInfoAsync(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQueryInfoAsync))]
         void DoQueryInfoAsync(GISharp.Runtime.UnownedUtf8 attributes, GISharp.Lib.Gio.FileQueryInfoFlags flags, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQueryInfoFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoQueryInfoFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQueryInfoFinish))]
         GISharp.Lib.Gio.FileInfo DoQueryInfoFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQuerySettableAttributes(GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoQuerySettableAttributes(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQuerySettableAttributes))]
         GISharp.Lib.Gio.FileAttributeInfoList DoQuerySettableAttributes(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQueryWritableNamespaces(GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoQueryWritableNamespaces(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQueryWritableNamespaces))]
         GISharp.Lib.Gio.FileAttributeInfoList DoQueryWritableNamespaces(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoReadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoReadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedReadAsync))]
         void DoReadAsync(int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoReadFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoReadFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedReadFinish))]
         GISharp.Lib.Gio.FileInputStream DoReadFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoReadFn(GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoReadFn(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedReadFn))]
         GISharp.Lib.Gio.FileInputStream DoReadFn(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoReplace(GISharp.Runtime.NullableUnownedUtf8,bool,GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoReplace(GISharp.Runtime.NullableUnownedUtf8,bool,GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedReplace))]
         GISharp.Lib.Gio.FileOutputStream DoReplace(GISharp.Runtime.NullableUnownedUtf8 etag, bool makeBackup, GISharp.Lib.Gio.FileCreateFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoReplaceAsync(GISharp.Runtime.NullableUnownedUtf8,bool,GISharp.Lib.Gio.FileCreateFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoReplaceAsync(GISharp.Runtime.NullableUnownedUtf8,bool,GISharp.Lib.Gio.FileCreateFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedReplaceAsync))]
         void DoReplaceAsync(GISharp.Runtime.NullableUnownedUtf8 etag, bool makeBackup, GISharp.Lib.Gio.FileCreateFlags flags, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoReplaceFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoReplaceFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedReplaceFinish))]
         GISharp.Lib.Gio.FileOutputStream DoReplaceFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoReplaceReadwrite(GISharp.Runtime.NullableUnownedUtf8,bool,GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoReplaceReadwrite(GISharp.Runtime.NullableUnownedUtf8,bool,GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedReplaceReadwrite))]
         GISharp.Lib.Gio.FileIOStream DoReplaceReadwrite(GISharp.Runtime.NullableUnownedUtf8 etag, bool makeBackup, GISharp.Lib.Gio.FileCreateFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoReplaceReadwriteAsync(GISharp.Runtime.NullableUnownedUtf8,bool,GISharp.Lib.Gio.FileCreateFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoReplaceReadwriteAsync(GISharp.Runtime.NullableUnownedUtf8,bool,GISharp.Lib.Gio.FileCreateFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedReplaceReadwriteAsync))]
         void DoReplaceReadwriteAsync(GISharp.Runtime.NullableUnownedUtf8 etag, bool makeBackup, GISharp.Lib.Gio.FileCreateFlags flags, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoReplaceReadwriteFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoReplaceReadwriteFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedReplaceReadwriteFinish))]
         GISharp.Lib.Gio.FileIOStream DoReplaceReadwriteFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoResolveRelativePath(GISharp.Runtime.Filename)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoResolveRelativePath(GISharp.Runtime.Filename)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedResolveRelativePath))]
         GISharp.Lib.Gio.IFile DoResolveRelativePath(GISharp.Runtime.Filename relativePath);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoSetAttribute(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileAttributeType,System.IntPtr,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoSetAttribute(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileAttributeType,System.IntPtr,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedSetAttribute))]
         void DoSetAttribute(GISharp.Runtime.UnownedUtf8 attribute, GISharp.Lib.Gio.FileAttributeType type, System.IntPtr valueP, GISharp.Lib.Gio.FileQueryInfoFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoSetAttributesAsync(GISharp.Lib.Gio.FileInfo,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoSetAttributesAsync(GISharp.Lib.Gio.FileInfo,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedSetAttributesAsync))]
         void DoSetAttributesAsync(GISharp.Lib.Gio.FileInfo info, GISharp.Lib.Gio.FileQueryInfoFlags flags, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoSetAttributesFinish(GISharp.Lib.Gio.IAsyncResult,GISharp.Lib.Gio.FileInfo)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoSetAttributesFinish(GISharp.Lib.Gio.IAsyncResult,GISharp.Lib.Gio.FileInfo)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedSetAttributesFinish))]
         void DoSetAttributesFinish(GISharp.Lib.Gio.IAsyncResult result, out GISharp.Lib.Gio.FileInfo info);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoSetAttributesFromInfo(GISharp.Lib.Gio.FileInfo,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoSetAttributesFromInfo(GISharp.Lib.Gio.FileInfo,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedSetAttributesFromInfo))]
         void DoSetAttributesFromInfo(GISharp.Lib.Gio.FileInfo info, GISharp.Lib.Gio.FileQueryInfoFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoSetDisplayName(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoSetDisplayName(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedSetDisplayName))]
         GISharp.Lib.Gio.IFile DoSetDisplayName(GISharp.Runtime.UnownedUtf8 displayName, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoSetDisplayNameAsync(GISharp.Runtime.UnownedUtf8,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoSetDisplayNameAsync(GISharp.Runtime.UnownedUtf8,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedSetDisplayNameAsync))]
         void DoSetDisplayNameAsync(GISharp.Runtime.UnownedUtf8 displayName, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoSetDisplayNameFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoSetDisplayNameFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedSetDisplayNameFinish))]
         GISharp.Lib.Gio.IFile DoSetDisplayNameFinish(GISharp.Lib.Gio.IAsyncResult res);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoStartMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoStartMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedStartMountableFinish))]
         void DoStartMountableFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoStopMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoStopMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedStopMountableFinish))]
         void DoStopMountableFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoTrash(GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoTrash(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedTrash))]
         void DoTrash(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoTrashAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoTrashAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedTrashAsync))]
         void DoTrashAsync(int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoTrashFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoTrashFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedTrashFinish))]
         void DoTrashFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoUnmountMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoUnmountMountableFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [System.ObsoleteAttribute("Use g_file_unmount_mountable_with_operation_finish()\n  instead.")]
         [GISharp.Runtime.DeprecatedSinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedUnmountMountableFinish))]
         void DoUnmountMountableFinish(GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoUnmountMountableWithOperationFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoUnmountMountableWithOperationFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedUnmountMountableWithOperationFinish))]
         void DoUnmountMountableWithOperationFinish(GISharp.Lib.Gio.IAsyncResult result);

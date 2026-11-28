@@ -7,6 +7,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.SinceAttribute("2.72")]
     [GISharp.Runtime.GTypeAttribute("GDebugController", IsProxyForUnmanagedType = true)]
     [GISharp.Runtime.GTypeStructAttribute(typeof(DebugControllerInterface))]
+    [GISharp.Runtime.GInterfaceImplementationAttribute(typeof(GISharp.Lib.Gio.IDebugControllerImplementation))]
     public unsafe partial interface IDebugController : GISharp.Lib.Gio.IInitable, GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
         internal static new readonly GISharp.Runtime.GType _GType = g_debug_controller_get_type();
@@ -14,12 +15,21 @@ namespace GISharp.Lib.Gio
         /// <include file="DebugController.xmldoc" path="declaration/member[@name='IDebugController.DebugEnabled']/*" />
         [GISharp.Runtime.SinceAttribute("2.72")]
         [GISharp.Runtime.GPropertyAttribute("debug-enabled")]
-        bool DebugEnabled { get; set; }
+        bool DebugEnabled { get => (bool)((GISharp.Lib.GObject.Object)this).GetProperty("debug-enabled")!; set => ((GISharp.Lib.GObject.Object)this).SetProperty("debug-enabled", value); }
 
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_debug_controller_get_type();
+    }
+
+    /// <summary>
+    /// Implemented by classes that implement <see cref="IDebugController"/>
+    /// in managed code: its virtual methods and properties.
+    /// </summary>
+    public unsafe partial interface IDebugControllerImplementation : GISharp.Lib.Gio.IDebugController
+    {
+        abstract bool GISharp.Lib.Gio.IDebugController.DebugEnabled { get; set; }
     }
 
     /// <summary>

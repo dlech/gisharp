@@ -147,7 +147,7 @@ a detailed format string
 </returns>
 </member>
 
-<member name='IAction.DoActivate(GISharp.Lib.GLib.Variant?)'>
+<member name='IActionImplementation.DoActivate(GISharp.Lib.GLib.Variant?)'>
 <summary>
 Activates the action.
 </summary>
@@ -166,7 +166,7 @@ the parameter to the activation
 </param>
 </member>
 
-<member name='IAction.DoChangeState(GISharp.Lib.GLib.Variant)'>
+<member name='IActionImplementation.DoChangeState(GISharp.Lib.GLib.Variant)'>
 <summary>
 Request for the state of this instance to be changed to <paramref name="value"/>.
 </summary>
@@ -189,7 +189,7 @@ the new state
 </param>
 </member>
 
-<member name='IAction.DoGetEnabled()'>
+<member name='IActionImplementation.DoGetEnabled()'>
 <summary>
 Checks if this instance is currently enabled.
 </summary>
@@ -204,7 +204,7 @@ whether the action is enabled
 </returns>
 </member>
 
-<member name='IAction.DoGetName()'>
+<member name='IActionImplementation.DoGetName()'>
 <summary>
 Queries the name of this instance.
 </summary>
@@ -213,7 +213,7 @@ the name of the action
 </returns>
 </member>
 
-<member name='IAction.DoGetParameterType()'>
+<member name='IActionImplementation.DoGetParameterType()'>
 <summary>
 Queries the type of the parameter that must be given when activating
 this instance.
@@ -233,7 +233,7 @@ the parameter type
 </returns>
 </member>
 
-<member name='IAction.DoGetState()'>
+<member name='IActionImplementation.DoGetState()'>
 <summary>
 Queries the current state of this instance.
 </summary>
@@ -253,7 +253,7 @@ the current state of the action
 </returns>
 </member>
 
-<member name='IAction.DoGetStateHint()'>
+<member name='IActionImplementation.DoGetStateHint()'>
 <summary>
 Requests a hint about the valid range of values for the state of
 this instance.
@@ -285,7 +285,7 @@ the state range hint
 </returns>
 </member>
 
-<member name='IAction.DoGetStateType()'>
+<member name='IActionImplementation.DoGetStateType()'>
 <summary>
 Queries the type of the state of this instance.
 </summary>

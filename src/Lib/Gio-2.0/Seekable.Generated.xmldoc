@@ -1,6 +1,30 @@
 <declaration>
 
-<member name='ISeekable.DoCanSeek()'>
+<member name='ISeekable'>
+<summary>
+`GSeekable` is implemented by streams (implementations of
+[class<c>gio</c>.InputStream] or [class<c>gio</c>.OutputStream]) that support seeking.
+</summary>
+<remarks>
+<para>
+Seekable streams largely fall into two categories: resizable and
+fixed-size.
+</para>
+<para>
+`GSeekable` on fixed-sized streams is approximately the same as POSIX
+[`lseek()`](man:lseek(2)) on a block device (for example: attempting to seek
+past the end of the device is an error).  Fixed streams typically cannot be
+truncated.
+</para>
+<para>
+`GSeekable` on resizable streams is approximately the same as POSIX
+[`lseek()`](man:lseek(2)) on a normal file.  Seeking past the end and writing
+data will usually cause the stream to resize by introducing zero bytes.
+</para>
+</remarks>
+</member>
+
+<member name='ISeekableImplementation.DoCanSeek()'>
 <summary>
 Tests if the stream supports the <see cref="SeekableIface"/>.
 </summary>
@@ -9,7 +33,7 @@ Tests if the stream supports the <see cref="SeekableIface"/>.
 </returns>
 </member>
 
-<member name='ISeekable.DoCanTruncate()'>
+<member name='ISeekableImplementation.DoCanTruncate()'>
 <summary>
 Tests if the length of the stream can be adjusted with
 <see cref="Seekable.Truncate(GISharp.Lib.Gio.ISeekable,long,GISharp.Lib.Gio.Cancellable)"/>.
@@ -19,7 +43,7 @@ Tests if the length of the stream can be adjusted with
 </returns>
 </member>
 
-<member name='ISeekable.DoSeek(long,GISharp.Lib.GLib.SeekType,GISharp.Lib.Gio.Cancellable?)'>
+<member name='ISeekableImplementation.DoSeek(long,GISharp.Lib.GLib.SeekType,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Seeks in the stream by the given <paramref name="offset"/>, modified by <paramref name="type"/>.
 </summary>
@@ -60,7 +84,7 @@ On error
 </exception>
 </member>
 
-<member name='ISeekable.DoTell()'>
+<member name='ISeekableImplementation.DoTell()'>
 <summary>
 Tells the current position within the stream.
 </summary>
@@ -70,7 +94,7 @@ buffer, zero if the target is not seekable.
 </returns>
 </member>
 
-<member name='ISeekable.DoTruncateFn(long,GISharp.Lib.Gio.Cancellable?)'>
+<member name='ISeekableImplementation.DoTruncateFn(long,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Sets the length of the stream to <paramref name="offset"/>. If the stream was previously
 larger than <paramref name="offset"/>, the extra data is discarded. If the stream was
@@ -99,30 +123,6 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
-</member>
-
-<member name='ISeekable'>
-<summary>
-`GSeekable` is implemented by streams (implementations of
-[class<c>gio</c>.InputStream] or [class<c>gio</c>.OutputStream]) that support seeking.
-</summary>
-<remarks>
-<para>
-Seekable streams largely fall into two categories: resizable and
-fixed-size.
-</para>
-<para>
-`GSeekable` on fixed-sized streams is approximately the same as POSIX
-[`lseek()`](man:lseek(2)) on a block device (for example: attempting to seek
-past the end of the device is an error).  Fixed streams typically cannot be
-truncated.
-</para>
-<para>
-`GSeekable` on resizable streams is approximately the same as POSIX
-[`lseek()`](man:lseek(2)) on a normal file.  Seeking past the end and writing
-data will usually cause the stream to resize by introducing zero bytes.
-</para>
-</remarks>
 </member>
 
 <member name='Seekable.CanSeek(GISharp.Lib.Gio.ISeekable)'>

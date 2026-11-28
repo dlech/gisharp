@@ -240,26 +240,164 @@ namespace GISharp.Test.Gio
                 target?.Dispose();
             }
         }
+
+        [Test]
+        public void TestDefaultProperties()
+        {
+            using var name = new Utf8("test");
+            using var state = new Variant(42);
+            var handle = g_simple_action_new_stateful(
+                name.UnsafeHandle,
+                IntPtr.Zero,
+                state.UnsafeHandle
+            );
+            using var action = new TestActionWrapper(handle, Transfer.Full);
+            IAction iface = action;
+            Assert.That(iface.Enabled, Is.True);
+            Assert.That(iface.Name?.ToString(), Is.EqualTo("test"));
+            Assert.That(iface.ParameterType, Is.Null);
+            Assert.That((int)iface.State!, Is.EqualTo(42));
+            Assert.That(iface.StateType?.ToString(), Is.EqualTo("i"));
+        }
+
+        [DllImport("gio-2.0")]
+        static extern IntPtr g_simple_action_new_stateful(
+            IntPtr name,
+            IntPtr parameterType,
+            IntPtr state
+        );
+
+        // uses the default implementations of IAction
+        sealed class TestActionWrapper : Object, IAction
+        {
+            public TestActionWrapper(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+
+        [Test]
+        public void TestRegisterWithoutImplementationInterface()
+        {
+            Assert.That(
+                () => typeof(TestIncompleteAction).ToGType(),
+                Throws.ArgumentException.With.Message.Contains("IActionImplementation")
+            );
+            // an interface without properties, where GLib wouldn't complain
+            Assert.That(
+                () => typeof(TestIncompleteActionMap).ToGType(),
+                Throws.ArgumentException.With.Message.Contains("IActionMapImplementation")
+            );
+        }
+
+        [Test]
+        public void TestSubclassOfExplicitProperties()
+        {
+            // inherits IAction, whose re-abstracted properties have no
+            // implementation in IActionImplementation's interface map
+            using var action = TestExplicitActionSubclass.New();
+            Assert.That((bool)action.GetProperty("enabled")!, Is.True);
+        }
+
+        [Test]
+        public void TestExplicitPropertyChanged()
+        {
+            using var action = TestExplicitAction.New();
+            var names = new System.Collections.Generic.List<string?>();
+            ((INotifyPropertyChanged)action).PropertyChanged += (_, e) => names.Add(e.PropertyName);
+            action.Notify("enabled");
+            Assert.That(names, Is.EqualTo(new[] { "Enabled" }));
+        }
+
+        [Test]
+        public void TestExplicitProperties()
+        {
+            using var action = TestExplicitAction.New();
+            Assert.That((bool)action.GetProperty("enabled")!, Is.True);
+            Assert.That(((Utf8?)action.GetProperty("name"))?.ToString(), Is.EqualTo("explicit"));
+        }
+    }
+
+    // compiles because IAction has default implementations, but GLib needs
+    // the properties and virtual methods of IActionImplementation
+    [GType]
+    sealed class TestIncompleteAction : Object, IAction
+    {
+        public TestIncompleteAction(IntPtr handle, Transfer ownership)
+            : base(handle, ownership) { }
     }
 
     [GType]
-    sealed class TestAction : Object, IAction
+    sealed class TestIncompleteActionMap : Object, IActionMap
+    {
+        public TestIncompleteActionMap(IntPtr handle, Transfer ownership)
+            : base(handle, ownership) { }
+    }
+
+    [GType]
+    sealed class TestExplicitActionSubclass : TestExplicitAction
+    {
+        public static new TestExplicitActionSubclass New() =>
+            CreateInstance<TestExplicitActionSubclass>();
+
+        public TestExplicitActionSubclass(IntPtr handle, Transfer ownership)
+            : base(handle, ownership) { }
+    }
+
+    // implements the properties explicitly
+    [GType]
+    class TestExplicitAction : Object, IActionImplementation
+    {
+        readonly Utf8 name = new("explicit");
+
+        public static TestExplicitAction New() => CreateInstance<TestExplicitAction>();
+
+        public TestExplicitAction(IntPtr handle, Transfer ownership)
+            : base(handle, ownership) { }
+
+        bool IAction.Enabled => true;
+
+        Utf8? IAction.Name => name;
+
+        VariantType? IAction.ParameterType => null;
+
+        Variant? IAction.State => null;
+
+        VariantType? IAction.StateType => null;
+
+        void IActionImplementation.DoActivate(Variant? parameter) { }
+
+        void IActionImplementation.DoChangeState(Variant value) { }
+
+        bool IActionImplementation.DoGetEnabled() => true;
+
+        UnownedUtf8 IActionImplementation.DoGetName() => name;
+
+        VariantType? IActionImplementation.DoGetParameterType() => null;
+
+        Variant IActionImplementation.DoGetState() => null!;
+
+        Variant? IActionImplementation.DoGetStateHint() => null;
+
+        VariantType? IActionImplementation.DoGetStateType() => null;
+    }
+
+    [GType]
+    sealed class TestAction : Object, IActionImplementation
     {
         Utf8? name;
 
-        public bool Enabled => ((IAction)this).DoGetEnabled();
+        public bool Enabled => ((IActionImplementation)this).DoGetEnabled();
 
         public Utf8? Name => name;
 
-        public VariantType? ParameterType => ((IAction)this).DoGetParameterType();
+        public VariantType? ParameterType => ((IActionImplementation)this).DoGetParameterType();
 
-        public Variant? State => ((IAction)this).DoGetState();
+        public Variant? State => ((IActionImplementation)this).DoGetState();
 
-        public VariantType? StateType => ((IAction)this).DoGetStateType();
+        public VariantType? StateType => ((IActionImplementation)this).DoGetStateType();
 
         public int ActivateCallbackCount;
 
-        void IAction.DoActivate(Variant? parameter)
+        void IActionImplementation.DoActivate(Variant? parameter)
         {
             Assert.That((int)parameter!, Is.EqualTo(1));
             ActivateCallbackCount++;
@@ -267,7 +405,7 @@ namespace GISharp.Test.Gio
 
         public int ChangeStateCallbackCount;
 
-        void IAction.DoChangeState(Variant value)
+        void IActionImplementation.DoChangeState(Variant value)
         {
             Assert.That((int)value, Is.EqualTo(1));
             ChangeStateCallbackCount++;
@@ -275,7 +413,7 @@ namespace GISharp.Test.Gio
 
         public int GetEnabledCallbackCount;
 
-        bool IAction.DoGetEnabled()
+        bool IActionImplementation.DoGetEnabled()
         {
             GetEnabledCallbackCount++;
             return true;
@@ -283,7 +421,7 @@ namespace GISharp.Test.Gio
 
         public int GetNameCallbackCount;
 
-        UnownedUtf8 IAction.DoGetName()
+        UnownedUtf8 IActionImplementation.DoGetName()
         {
             GetNameCallbackCount++;
             return name!;
@@ -291,7 +429,7 @@ namespace GISharp.Test.Gio
 
         public int GetParameterTypeCallbackCount;
 
-        VariantType? IAction.DoGetParameterType()
+        VariantType? IActionImplementation.DoGetParameterType()
         {
             GetParameterTypeCallbackCount++;
             return VariantType.Boolean;
@@ -299,7 +437,7 @@ namespace GISharp.Test.Gio
 
         public int GetStateCallbackCount;
 
-        Variant IAction.DoGetState()
+        Variant IActionImplementation.DoGetState()
         {
             GetStateCallbackCount++;
             return new Variant(2);
@@ -307,7 +445,7 @@ namespace GISharp.Test.Gio
 
         public int GetStateHintCallbackCount;
 
-        Variant? IAction.DoGetStateHint()
+        Variant? IActionImplementation.DoGetStateHint()
         {
             GetStateHintCallbackCount++;
             return null;
@@ -315,7 +453,7 @@ namespace GISharp.Test.Gio
 
         public int GetStateTypeCallbackCount;
 
-        VariantType? IAction.DoGetStateType()
+        VariantType? IActionImplementation.DoGetStateType()
         {
             GetStateTypeCallbackCount++;
             return VariantType.Int32;

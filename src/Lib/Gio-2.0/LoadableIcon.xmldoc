@@ -1,6 +1,6 @@
 <declaration>
 
-<member name='ILoadableIcon.DoLoad(int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)'>
+<member name='ILoadableIconImplementation.DoLoad(int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Loads a loadable icon. For the asynchronous version of this function,
 see <see cref="LoadableIcon.LoadAsync(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Lib.Gio.Cancellable)"/>.
@@ -24,7 +24,7 @@ On error
 </exception>
 </member>
 
-<member name='ILoadableIcon.DoLoadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
+<member name='ILoadableIconImplementation.DoLoadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Loads an icon asynchronously.
 </summary>
@@ -46,7 +46,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 </param>
 </member>
 
-<member name='ILoadableIcon.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,GISharp.Runtime.Utf8)'>
+<member name='ILoadableIconImplementation.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,GISharp.Runtime.Utf8)'>
 <summary>
 Finishes an asynchronous icon load started in <see cref="LoadableIcon.LoadAsync(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Lib.Gio.Cancellable)"/>.
 </summary>

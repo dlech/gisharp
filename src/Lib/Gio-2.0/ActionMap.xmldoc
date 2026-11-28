@@ -1,6 +1,6 @@
 <declaration>
 
-<member name='IActionMap.DoAddAction(GISharp.Lib.Gio.IAction)'>
+<member name='IActionMapImplementation.DoAddAction(GISharp.Lib.Gio.IAction)'>
 <summary>
 Adds an action to this instance.
 </summary>
@@ -18,7 +18,7 @@ a <see cref="IAction"/>
 </param>
 </member>
 
-<member name='IActionMap.DoLookupAction(GISharp.Runtime.UnownedUtf8)'>
+<member name='IActionMapImplementation.DoLookupAction(GISharp.Runtime.UnownedUtf8)'>
 <summary>
 Looks up the action with the name <paramref name="actionName"/> in this instance.
 </summary>
@@ -35,7 +35,7 @@ a <see cref="IAction"/>, or <c>null</c>
 </returns>
 </member>
 
-<member name='IActionMap.DoRemoveAction(GISharp.Runtime.UnownedUtf8)'>
+<member name='IActionMapImplementation.DoRemoveAction(GISharp.Runtime.UnownedUtf8)'>
 <summary>
 Removes the named action from the action map.
 </summary>

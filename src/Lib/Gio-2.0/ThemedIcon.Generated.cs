@@ -271,25 +271,5 @@ namespace GISharp.Lib.Gio
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
-
-        bool GISharp.Lib.Gio.IIcon.DoEqual(GISharp.Lib.Gio.IIcon? icon2)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        uint GISharp.Lib.Gio.IIcon.DoHash()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        GISharp.Lib.GLib.Variant? GISharp.Lib.Gio.IIcon.DoSerialize()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        bool GISharp.Lib.Gio.IIcon.DoTryToTokens(GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8> tokens, out int outVersion)
-        {
-            throw new System.NotImplementedException();
-        }
     }
 }

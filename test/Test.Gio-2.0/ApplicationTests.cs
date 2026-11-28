@@ -53,7 +53,7 @@ namespace GISharp.Test.Gio
         }
 
         [GType]
-        sealed class TestReimplementingApplication : Application, IActionMap
+        sealed class TestReimplementingApplication : Application, IActionMapImplementation
         {
             public static TestReimplementingApplication New()
             {
@@ -65,38 +65,38 @@ namespace GISharp.Test.Gio
 
             public int LookupCount { get; private set; }
 
-            void IActionMap.DoAddAction(IAction action) { }
+            void IActionMapImplementation.DoAddAction(IAction action) { }
 
-            IAction? IActionMap.DoLookupAction(UnownedUtf8 actionName)
+            IAction? IActionMapImplementation.DoLookupAction(UnownedUtf8 actionName)
             {
                 LookupCount++;
                 return null;
             }
 
-            void IActionMap.DoRemoveAction(UnownedUtf8 actionName) { }
+            void IActionMapImplementation.DoRemoveAction(UnownedUtf8 actionName) { }
         }
 
         [GType]
-        class TestBaseActionMap : Object, IActionMap
+        class TestBaseActionMap : Object, IActionMapImplementation
         {
             public TestBaseActionMap(IntPtr handle, Transfer ownership)
                 : base(handle, ownership) { }
 
             public int Which { get; protected set; }
 
-            void IActionMap.DoAddAction(IAction action) { }
+            void IActionMapImplementation.DoAddAction(IAction action) { }
 
-            IAction? IActionMap.DoLookupAction(UnownedUtf8 actionName)
+            IAction? IActionMapImplementation.DoLookupAction(UnownedUtf8 actionName)
             {
                 Which = 1;
                 return null;
             }
 
-            void IActionMap.DoRemoveAction(UnownedUtf8 actionName) { }
+            void IActionMapImplementation.DoRemoveAction(UnownedUtf8 actionName) { }
         }
 
         [GType]
-        sealed class TestReimplementingActionMap : TestBaseActionMap, IActionMap
+        sealed class TestReimplementingActionMap : TestBaseActionMap, IActionMapImplementation
         {
             public static TestReimplementingActionMap New()
             {
@@ -106,15 +106,15 @@ namespace GISharp.Test.Gio
             public TestReimplementingActionMap(IntPtr handle, Transfer ownership)
                 : base(handle, ownership) { }
 
-            void IActionMap.DoAddAction(IAction action) { }
+            void IActionMapImplementation.DoAddAction(IAction action) { }
 
-            IAction? IActionMap.DoLookupAction(UnownedUtf8 actionName)
+            IAction? IActionMapImplementation.DoLookupAction(UnownedUtf8 actionName)
             {
                 Which = 2;
                 return null;
             }
 
-            void IActionMap.DoRemoveAction(UnownedUtf8 actionName) { }
+            void IActionMapImplementation.DoRemoveAction(UnownedUtf8 actionName) { }
         }
 
         [GType]

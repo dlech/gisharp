@@ -7,6 +7,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.SinceAttribute("2.22")]
     [GISharp.Runtime.GTypeAttribute("GInitable", IsProxyForUnmanagedType = true)]
     [GISharp.Runtime.GTypeStructAttribute(typeof(InitableIface))]
+    [GISharp.Runtime.GInterfaceImplementationAttribute(typeof(GISharp.Lib.Gio.IInitableImplementation))]
     public unsafe partial interface IInitable : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
         internal static readonly GISharp.Runtime.GType _GType = g_initable_get_type();
@@ -63,8 +64,15 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_initable_get_type();
+    }
 
-        /// <include file="Initable.xmldoc" path="declaration/member[@name='IInitable.DoInit(GISharp.Lib.Gio.Cancellable?)']/*" />
+    /// <summary>
+    /// Implemented by classes that implement <see cref="IInitable"/>
+    /// in managed code: its virtual methods and properties.
+    /// </summary>
+    public unsafe partial interface IInitableImplementation : GISharp.Lib.Gio.IInitable
+    {
+        /// <include file="Initable.xmldoc" path="declaration/member[@name='IInitableImplementation.DoInit(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(InitableIface.UnmanagedInit))]
         void DoInit(GISharp.Lib.Gio.Cancellable? cancellable = null);

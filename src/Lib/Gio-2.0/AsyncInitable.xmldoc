@@ -22,7 +22,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 </param>
 </member>
 
-<member name='IAsyncInitable.DoInitAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
+<member name='IAsyncInitableImplementation.DoInitAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Starts asynchronous initialization of the object implementing the
 interface. This must be done before any real use of the object after
@@ -36,7 +36,7 @@ g_async_initable_new_async() should typically be used instead.
 </para>
 <para>
 When the initialization is finished, <paramref name="callback"/> will be called. You can
-then call <see cref="IAsyncInitable.DoInitFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the
+then call <see cref="IAsyncInitableImplementation.DoInitFinish(GISharp.Lib.Gio.IAsyncResult)"/> to get the result of the
 initialization.
 </para>
 <para>
@@ -80,7 +80,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 </param>
 </member>
 
-<member name='IAsyncInitable.DoInitFinish(GISharp.Lib.Gio.IAsyncResult)'>
+<member name='IAsyncInitableImplementation.DoInitFinish(GISharp.Lib.Gio.IAsyncResult)'>
 <summary>
 Finishes asynchronous initialization and returns the result.
 See <see cref="AsyncInitable.InitAsync(GISharp.Lib.Gio.IAsyncInitable,int,GISharp.Lib.Gio.Cancellable)"/>.

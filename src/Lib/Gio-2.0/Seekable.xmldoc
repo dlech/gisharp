@@ -1,6 +1,6 @@
 <declaration>
 
-<member name='ISeekable.DoCanSeek()'>
+<member name='ISeekableImplementation.DoCanSeek()'>
 <summary>
 Tests if the stream supports the <see cref="SeekableIface"/>.
 </summary>
@@ -9,7 +9,7 @@ Tests if the stream supports the <see cref="SeekableIface"/>.
 </returns>
 </member>
 
-<member name='ISeekable.DoCanTruncate()'>
+<member name='ISeekableImplementation.DoCanTruncate()'>
 <summary>
 Tests if the length of the stream can be adjusted with
 <see cref="Seekable.Truncate(GISharp.Lib.Gio.ISeekable,long,GISharp.Lib.Gio.Cancellable)"/>.
@@ -19,7 +19,7 @@ Tests if the length of the stream can be adjusted with
 </returns>
 </member>
 
-<member name='ISeekable.DoSeek(long,GISharp.Lib.GLib.SeekType,GISharp.Lib.Gio.Cancellable?)'>
+<member name='ISeekableImplementation.DoSeek(long,GISharp.Lib.GLib.SeekType,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Seeks in the stream by the given <paramref name="offset"/>, modified by <paramref name="type"/>.
 </summary>
@@ -60,7 +60,7 @@ On error
 </exception>
 </member>
 
-<member name='ISeekable.DoTell()'>
+<member name='ISeekableImplementation.DoTell()'>
 <summary>
 Tells the current position within the stream.
 </summary>
@@ -70,7 +70,7 @@ buffer, zero if the target is not seekable.
 </returns>
 </member>
 
-<member name='ISeekable.DoTruncateFn(long,GISharp.Lib.Gio.Cancellable?)'>
+<member name='ISeekableImplementation.DoTruncateFn(long,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Sets the length of the stream to <paramref name="offset"/>. If the stream was previously
 larger than <paramref name="offset"/>, the extra data is discarded. If the stream was

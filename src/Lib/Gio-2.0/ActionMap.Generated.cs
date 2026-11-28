@@ -7,6 +7,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.SinceAttribute("2.32")]
     [GISharp.Runtime.GTypeAttribute("GActionMap", IsProxyForUnmanagedType = true)]
     [GISharp.Runtime.GTypeStructAttribute(typeof(ActionMapInterface))]
+    [GISharp.Runtime.GInterfaceImplementationAttribute(typeof(GISharp.Lib.Gio.IActionMapImplementation))]
     public unsafe partial interface IActionMap : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
         internal static readonly GISharp.Runtime.GType _GType = g_action_map_get_type();
@@ -15,18 +16,25 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_action_map_get_type();
+    }
 
-        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMap.DoAddAction(GISharp.Lib.Gio.IAction)']/*" />
+    /// <summary>
+    /// Implemented by classes that implement <see cref="IActionMap"/>
+    /// in managed code: its virtual methods and properties.
+    /// </summary>
+    public unsafe partial interface IActionMapImplementation : GISharp.Lib.Gio.IActionMap
+    {
+        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMapImplementation.DoAddAction(GISharp.Lib.Gio.IAction)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedAddAction))]
         void DoAddAction(GISharp.Lib.Gio.IAction action);
 
-        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMap.DoLookupAction(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMapImplementation.DoLookupAction(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedLookupAction))]
         GISharp.Lib.Gio.IAction? DoLookupAction(GISharp.Runtime.UnownedUtf8 actionName);
 
-        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMap.DoRemoveAction(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMapImplementation.DoRemoveAction(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedRemoveAction))]
         void DoRemoveAction(GISharp.Runtime.UnownedUtf8 actionName);

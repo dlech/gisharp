@@ -130,7 +130,7 @@ namespace GISharp.Test.Gio
             using var ag = TestActionGroup.New();
             var actual = default(string);
             const string expected = "some-action";
-            ag.ActionAddedSignal += (action, actionName) => actual = actionName;
+            ((IActionGroup)ag).ActionAddedSignal += (action, actionName) => actual = actionName;
             ActionGroup.ActionAdded(ag, expected);
             Assert.That(actual, Is.EqualTo(expected));
         }
@@ -141,7 +141,7 @@ namespace GISharp.Test.Gio
             using var ag = TestActionGroup.New();
             var actual = default(string);
             const string expected = "some-action";
-            ag.ActionRemovedSignal += (action, actionName) => actual = actionName;
+            ((IActionGroup)ag).ActionRemovedSignal += (action, actionName) => actual = actionName;
             ActionGroup.ActionRemoved(ag, expected);
             Assert.That(actual, Is.EqualTo(expected));
         }
@@ -152,7 +152,8 @@ namespace GISharp.Test.Gio
             using var ag = TestActionGroup.New();
             var actual = default(string);
             const string expected = "some-action";
-            ag.ActionEnabledChangedSignal += (action, actionName, enabled) => actual = actionName;
+            ((IActionGroup)ag).ActionEnabledChangedSignal += (action, actionName, enabled) =>
+                actual = actionName;
             ActionGroup.ActionEnabledChanged(ag, expected, true);
             Assert.That(actual, Is.EqualTo(expected));
         }
@@ -163,14 +164,15 @@ namespace GISharp.Test.Gio
             using var ag = TestActionGroup.New();
             var actual = default(string);
             const string expected = "some-action";
-            ag.ActionStateChangedSignal += (action, actionName, value) => actual = actionName;
+            ((IActionGroup)ag).ActionStateChangedSignal += (action, actionName, value) =>
+                actual = actionName;
             ActionGroup.ActionStateChanged(ag, expected, new Variant(11));
             Assert.That(actual, Is.EqualTo(expected));
         }
     }
 
     [GType]
-    sealed class TestActionGroup : Object, IActionGroup
+    sealed class TestActionGroup : Object, IActionGroupImplementation
     {
         public static TestActionGroup New()
         {
@@ -180,74 +182,54 @@ namespace GISharp.Test.Gio
         public TestActionGroup(IntPtr handle, Transfer ownership)
             : base(handle, ownership) { }
 
-        void IActionGroup.DoActionAdded(UnownedUtf8 actionName)
+        void IActionGroupImplementation.DoActionAdded(UnownedUtf8 actionName)
         {
             // default signal handler
         }
 
-        void IActionGroup.DoActionEnabledChanged(UnownedUtf8 actionName, bool enabled)
+        void IActionGroupImplementation.DoActionEnabledChanged(UnownedUtf8 actionName, bool enabled)
         {
             // default signal handler
         }
 
-        void IActionGroup.DoActionRemoved(UnownedUtf8 actionName)
+        void IActionGroupImplementation.DoActionRemoved(UnownedUtf8 actionName)
         {
             // default signal handler
         }
 
-        void IActionGroup.DoActionStateChanged(UnownedUtf8 actionName, Variant state)
+        void IActionGroupImplementation.DoActionStateChanged(UnownedUtf8 actionName, Variant state)
         {
             // default signal handler
         }
 
         public event EventHandler<Variant?>? ActionActivated;
 
-        void IActionGroup.DoActivateAction(UnownedUtf8 actionName, Variant? parameter) =>
-            ActionActivated?.Invoke(this, parameter);
-
-        public event IActionGroup.ActionAddedSignalHandler ActionAddedSignal
-        {
-            add => AddEventSignalHandler("action-added", value);
-            remove => RemoveEventSignalHandler("action-added", value);
-        }
-
-        public event IActionGroup.ActionEnabledChangedSignalHandler ActionEnabledChangedSignal
-        {
-            add => AddEventSignalHandler("action-enabled-changed", value);
-            remove => RemoveEventSignalHandler("action-enabled-changed", value);
-        }
-
-        public event IActionGroup.ActionRemovedSignalHandler ActionRemovedSignal
-        {
-            add => AddEventSignalHandler("action-removed", value);
-            remove => RemoveEventSignalHandler("action-removed", value);
-        }
-
-        public event IActionGroup.ActionStateChangedSignalHandler ActionStateChangedSignal
-        {
-            add => AddEventSignalHandler("action-state-changed", value);
-            remove => RemoveEventSignalHandler("action-state-changed", value);
-        }
+        void IActionGroupImplementation.DoActivateAction(
+            UnownedUtf8 actionName,
+            Variant? parameter
+        ) => ActionActivated?.Invoke(this, parameter);
 
         public event EventHandler<Variant>? StateChanged;
 
-        void IActionGroup.DoChangeActionState(UnownedUtf8 actionName, Variant value) =>
-            StateChanged?.Invoke(this, value);
+        void IActionGroupImplementation.DoChangeActionState(
+            UnownedUtf8 actionName,
+            Variant value
+        ) => StateChanged?.Invoke(this, value);
 
-        bool IActionGroup.DoGetActionEnabled(UnownedUtf8 actionName) => false;
+        bool IActionGroupImplementation.DoGetActionEnabled(UnownedUtf8 actionName) => false;
 
-        VariantType? IActionGroup.DoGetActionParameterType(UnownedUtf8 actionName) =>
+        VariantType? IActionGroupImplementation.DoGetActionParameterType(UnownedUtf8 actionName) =>
             VariantType.Int32;
 
-        Variant? IActionGroup.DoGetActionState(UnownedUtf8 actionName) => new(2);
+        Variant? IActionGroupImplementation.DoGetActionState(UnownedUtf8 actionName) => new(2);
 
-        Variant? IActionGroup.DoGetActionStateHint(UnownedUtf8 actionName) => new(1);
+        Variant? IActionGroupImplementation.DoGetActionStateHint(UnownedUtf8 actionName) => new(1);
 
-        VariantType? IActionGroup.DoGetActionStateType(UnownedUtf8 actionName) =>
+        VariantType? IActionGroupImplementation.DoGetActionStateType(UnownedUtf8 actionName) =>
             VariantType.Boolean;
 
-        bool IActionGroup.DoHasAction(UnownedUtf8 actionName) => false;
+        bool IActionGroupImplementation.DoHasAction(UnownedUtf8 actionName) => false;
 
-        Strv<Utf8> IActionGroup.DoListActions() => new("test-action-1");
+        Strv<Utf8> IActionGroupImplementation.DoListActions() => new("test-action-1");
     }
 }

@@ -6,6 +6,7 @@ namespace GISharp.Lib.Gio
     /// <include file="Action.xmldoc" path="declaration/member[@name='IAction']/*" />
     [GISharp.Runtime.GTypeAttribute("GAction", IsProxyForUnmanagedType = true)]
     [GISharp.Runtime.GTypeStructAttribute(typeof(ActionInterface))]
+    [GISharp.Runtime.GInterfaceImplementationAttribute(typeof(GISharp.Lib.Gio.IActionImplementation))]
     public unsafe partial interface IAction : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
         internal static readonly GISharp.Runtime.GType _GType = g_action_get_type();
@@ -13,27 +14,27 @@ namespace GISharp.Lib.Gio
         /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.Enabled']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("enabled")]
-        bool Enabled { get; }
+        bool Enabled { get => (bool)((GISharp.Lib.GObject.Object)this).GetProperty("enabled")!; }
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.Name']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("name")]
-        GISharp.Runtime.Utf8? Name { get; }
+        GISharp.Runtime.Utf8? Name { get => (GISharp.Runtime.Utf8?)((GISharp.Lib.GObject.Object)this).GetProperty("name"); }
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.ParameterType']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("parameter-type")]
-        GISharp.Lib.GLib.VariantType? ParameterType { get; }
+        GISharp.Lib.GLib.VariantType? ParameterType { get => (GISharp.Lib.GLib.VariantType?)((GISharp.Lib.GObject.Object)this).GetProperty("parameter-type"); }
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.State']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("state")]
-        GISharp.Lib.GLib.Variant? State { get; }
+        GISharp.Lib.GLib.Variant? State { get => (GISharp.Lib.GLib.Variant?)((GISharp.Lib.GObject.Object)this).GetProperty("state"); }
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.StateType']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("state-type")]
-        GISharp.Lib.GLib.VariantType? StateType { get; }
+        GISharp.Lib.GLib.VariantType? StateType { get => (GISharp.Lib.GLib.VariantType?)((GISharp.Lib.GObject.Object)this).GetProperty("state-type"); }
 
         /// <summary>
         /// Checks if @action_name is valid.
@@ -229,43 +230,56 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_action_get_type();
+    }
 
-        /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.DoActivate(GISharp.Lib.GLib.Variant?)']/*" />
+    /// <summary>
+    /// Implemented by classes that implement <see cref="IAction"/>
+    /// in managed code: its virtual methods and properties.
+    /// </summary>
+    public unsafe partial interface IActionImplementation : GISharp.Lib.Gio.IAction
+    {
+        abstract bool GISharp.Lib.Gio.IAction.Enabled { get; }
+        abstract GISharp.Runtime.Utf8? GISharp.Lib.Gio.IAction.Name { get; }
+        abstract GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IAction.ParameterType { get; }
+        abstract GISharp.Lib.GLib.Variant? GISharp.Lib.Gio.IAction.State { get; }
+        abstract GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IAction.StateType { get; }
+
+        /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoActivate(GISharp.Lib.GLib.Variant?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedActivate))]
         void DoActivate(GISharp.Lib.GLib.Variant? parameter);
 
-        /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.DoChangeState(GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoChangeState(GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.30")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedChangeState))]
         void DoChangeState(GISharp.Lib.GLib.Variant value);
 
-        /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.DoGetEnabled()']/*" />
+        /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetEnabled()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetEnabled))]
         bool DoGetEnabled();
 
-        /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.DoGetName()']/*" />
+        /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetName()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetName))]
         GISharp.Runtime.UnownedUtf8 DoGetName();
 
-        /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.DoGetParameterType()']/*" />
+        /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetParameterType()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetParameterType))]
         GISharp.Lib.GLib.VariantType? DoGetParameterType();
 
-        /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.DoGetState()']/*" />
+        /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetState()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetState))]
         GISharp.Lib.GLib.Variant? DoGetState();
 
-        /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.DoGetStateHint()']/*" />
+        /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetStateHint()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetStateHint))]
         GISharp.Lib.GLib.Variant? DoGetStateHint();
 
-        /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.DoGetStateType()']/*" />
+        /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetStateType()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetStateType))]
         GISharp.Lib.GLib.VariantType? DoGetStateType();

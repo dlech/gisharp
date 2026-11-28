@@ -6,6 +6,7 @@ namespace GISharp.Lib.Gio
     /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='IAsyncResult']/*" />
     [GISharp.Runtime.GTypeAttribute("GAsyncResult", IsProxyForUnmanagedType = true)]
     [GISharp.Runtime.GTypeStructAttribute(typeof(AsyncResultIface))]
+    [GISharp.Runtime.GInterfaceImplementationAttribute(typeof(GISharp.Lib.Gio.IAsyncResultImplementation))]
     public unsafe partial interface IAsyncResult : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
         internal static readonly GISharp.Runtime.GType _GType = g_async_result_get_type();
@@ -14,16 +15,23 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_async_result_get_type();
+    }
 
-        /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='IAsyncResult.DoGetSourceObject()']/*" />
+    /// <summary>
+    /// Implemented by classes that implement <see cref="IAsyncResult"/>
+    /// in managed code: its virtual methods and properties.
+    /// </summary>
+    public unsafe partial interface IAsyncResultImplementation : GISharp.Lib.Gio.IAsyncResult
+    {
+        /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='IAsyncResultImplementation.DoGetSourceObject()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncResultIface.UnmanagedGetSourceObject))]
         GISharp.Lib.GObject.Object? DoGetSourceObject();
 
-        /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='IAsyncResult.DoGetUserData()']/*" />
+        /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='IAsyncResultImplementation.DoGetUserData()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncResultIface.UnmanagedGetUserData))]
         System.IntPtr DoGetUserData();
 
-        /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='IAsyncResult.DoIsTagged(System.IntPtr)']/*" />
+        /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='IAsyncResultImplementation.DoIsTagged(System.IntPtr)']/*" />
         [GISharp.Runtime.SinceAttribute("2.34")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncResultIface.UnmanagedIsTagged))]
         bool DoIsTagged(System.IntPtr sourceTag);

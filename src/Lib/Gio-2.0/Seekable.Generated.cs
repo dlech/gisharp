@@ -6,6 +6,7 @@ namespace GISharp.Lib.Gio
     /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekable']/*" />
     [GISharp.Runtime.GTypeAttribute("GSeekable", IsProxyForUnmanagedType = true)]
     [GISharp.Runtime.GTypeStructAttribute(typeof(SeekableIface))]
+    [GISharp.Runtime.GInterfaceImplementationAttribute(typeof(GISharp.Lib.Gio.ISeekableImplementation))]
     public unsafe partial interface ISeekable : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
         internal static readonly GISharp.Runtime.GType _GType = g_seekable_get_type();
@@ -14,24 +15,31 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_seekable_get_type();
+    }
 
-        /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekable.DoCanSeek()']/*" />
+    /// <summary>
+    /// Implemented by classes that implement <see cref="ISeekable"/>
+    /// in managed code: its virtual methods and properties.
+    /// </summary>
+    public unsafe partial interface ISeekableImplementation : GISharp.Lib.Gio.ISeekable
+    {
+        /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekableImplementation.DoCanSeek()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedCanSeek))]
         bool DoCanSeek();
 
-        /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekable.DoCanTruncate()']/*" />
+        /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekableImplementation.DoCanTruncate()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedCanTruncate))]
         bool DoCanTruncate();
 
-        /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekable.DoSeek(long,GISharp.Lib.GLib.SeekType,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekableImplementation.DoSeek(long,GISharp.Lib.GLib.SeekType,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedSeek))]
         void DoSeek(long offset, GISharp.Lib.GLib.SeekType type, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekable.DoTell()']/*" />
+        /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekableImplementation.DoTell()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedTell))]
         long DoTell();
 
-        /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekable.DoTruncateFn(long,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekableImplementation.DoTruncateFn(long,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedTruncateFn))]
         void DoTruncateFn(long offset, GISharp.Lib.Gio.Cancellable? cancellable = null);
     }

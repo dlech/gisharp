@@ -2,6 +2,7 @@
 // Copyright (c) 2018-2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using GISharp.Lib.Gio;
 using GISharp.Lib.GIRepository;
@@ -9,6 +10,7 @@ using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
 using NUnit.Framework;
+using BindingFlags = System.Reflection.BindingFlags;
 using InterfaceInfo = GISharp.Lib.GIRepository.InterfaceInfo;
 using Object = GISharp.Lib.GObject.Object;
 using Transfer = GISharp.Runtime.Transfer;
@@ -37,23 +39,93 @@ namespace GISharp.Test.Gio
             Assert.That(stream, Is.Not.Null);
             Assert.That<string>(type, Is.EqualTo("test"));
         }
+
+        [Test]
+        public void TestSubclassOfWrappedClass()
+        {
+            // GThemedIcon implements GIcon, which the subclass inherits
+            using var icon = TestLoadableThemedIcon.New();
+            using var stream = icon.Load(16, out var type);
+            Assert.That<string>(type, Is.EqualTo("test"));
+            Assert.That(Icon.ToString(icon)?.ToString(), Is.EqualTo("test"));
+        }
+
+        [Test]
+        public void TestVirtualMethodsInOwnVtable()
+        {
+            using var icon = TestLoadableIcon.New();
+
+            // InterfaceInit must only install the virtual methods of the
+            // interface being initialized (from it and its implementation
+            // interface), not those of another GType interface of the class
+            var virtualMethods = (System.Collections.IDictionary)
+                typeof(TypeClass)
+                    .GetField("virtualMethods", BindingFlags.NonPublic | BindingFlags.Static)!
+                    .GetValue(null)!;
+            System.Collections.IDictionary Overloads(Type delegateType)
+            {
+                var info = virtualMethods[delegateType]!;
+                return (System.Collections.IDictionary)
+                    info.GetType().GetField("Overloads")!.GetValue(info)!;
+            }
+            var iconVtables = Overloads(typeof(IconIface.UnmanagedHash)).Keys.Cast<IntPtr>();
+            var loadableIconVtables = Overloads(typeof(LoadableIconIface.UnmanagedLoad))
+                .Keys.Cast<IntPtr>();
+            Assert.That(loadableIconVtables, Is.Not.Empty);
+            Assert.That(loadableIconVtables.Intersect(iconVtables), Is.Empty);
+        }
     }
 
     [GType]
-    sealed class TestLoadableIcon : Object, ILoadableIcon
+    sealed class TestLoadableThemedIcon : ThemedIcon, ILoadableIconImplementation
+    {
+        public static TestLoadableThemedIcon New() =>
+            CreateInstance<TestLoadableThemedIcon>("name", "test");
+
+        public TestLoadableThemedIcon(IntPtr handle, Transfer ownership)
+            : base(handle, ownership) { }
+
+        InputStream ILoadableIconImplementation.DoLoad(
+            int size,
+            out Utf8 type,
+            Cancellable? cancellable
+        )
+        {
+            type = new Utf8("test");
+            return TestInputStream.New();
+        }
+
+        void ILoadableIconImplementation.DoLoadAsync(
+            int size,
+            AsyncReadyCallback? callback,
+            Cancellable? cancellable
+        ) => throw new NotImplementedException();
+
+        InputStream ILoadableIconImplementation.DoLoadFinish(
+            Lib.Gio.IAsyncResult res,
+            out Utf8 type
+        ) => throw new NotImplementedException();
+    }
+
+    [GType]
+    sealed class TestLoadableIcon : Object, ILoadableIconImplementation, IIconImplementation
     {
         public static TestLoadableIcon New()
         {
             return CreateInstance<TestLoadableIcon>();
         }
 
-        InputStream ILoadableIcon.DoLoad(int size, out Utf8 type, Cancellable? cancellable)
+        InputStream ILoadableIconImplementation.DoLoad(
+            int size,
+            out Utf8 type,
+            Cancellable? cancellable
+        )
         {
             type = new Utf8("test");
             return TestInputStream.New();
         }
 
-        void ILoadableIcon.DoLoadAsync(
+        void ILoadableIconImplementation.DoLoadAsync(
             int size,
             AsyncReadyCallback? callback,
             Cancellable? cancellable
@@ -62,27 +134,30 @@ namespace GISharp.Test.Gio
             throw new NotImplementedException();
         }
 
-        InputStream ILoadableIcon.DoLoadFinish(Lib.Gio.IAsyncResult res, out Utf8 type)
+        InputStream ILoadableIconImplementation.DoLoadFinish(
+            Lib.Gio.IAsyncResult res,
+            out Utf8 type
+        )
         {
             throw new NotImplementedException();
         }
 
-        bool IIcon.DoEqual(IIcon? icon2)
+        bool IIconImplementation.DoEqual(IIcon? icon2)
         {
             throw new NotImplementedException();
         }
 
-        uint IIcon.DoHash()
+        uint IIconImplementation.DoHash()
         {
             throw new NotImplementedException();
         }
 
-        Variant? IIcon.DoSerialize()
+        Variant? IIconImplementation.DoSerialize()
         {
             throw new NotImplementedException();
         }
 
-        bool IIcon.DoTryToTokens(WeakPtrArray<Utf8> tokens, out int outVersion)
+        bool IIconImplementation.DoTryToTokens(WeakPtrArray<Utf8> tokens, out int outVersion)
         {
             throw new NotImplementedException();
         }

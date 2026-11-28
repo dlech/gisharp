@@ -1,6 +1,6 @@
 <declaration>
 
-<member name='IInitable.DoInit(GISharp.Lib.Gio.Cancellable?)'>
+<member name='IInitableImplementation.DoInit(GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Initializes the object implementing the interface.
 </summary>

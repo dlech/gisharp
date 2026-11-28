@@ -348,45 +348,5 @@ namespace GISharp.Lib.Gio
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(stateHint);
         }
-
-        void GISharp.Lib.Gio.IAction.DoActivate(GISharp.Lib.GLib.Variant? parameter)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        void GISharp.Lib.Gio.IAction.DoChangeState(GISharp.Lib.GLib.Variant value)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        bool GISharp.Lib.Gio.IAction.DoGetEnabled()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        GISharp.Runtime.UnownedUtf8 GISharp.Lib.Gio.IAction.DoGetName()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IAction.DoGetParameterType()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        GISharp.Lib.GLib.Variant? GISharp.Lib.Gio.IAction.DoGetState()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        GISharp.Lib.GLib.Variant? GISharp.Lib.Gio.IAction.DoGetStateHint()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IAction.DoGetStateType()
-        {
-            throw new System.NotImplementedException();
-        }
     }
 }

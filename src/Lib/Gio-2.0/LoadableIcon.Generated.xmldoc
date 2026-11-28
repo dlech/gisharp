@@ -1,6 +1,13 @@
 <declaration>
 
-<member name='ILoadableIcon.DoLoad(int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)'>
+<member name='ILoadableIcon'>
+<summary>
+`GLoadableIcon` extends the [iface<c>gio</c>.Icon] interface and adds the ability
+to load icons from streams.
+</summary>
+</member>
+
+<member name='ILoadableIconImplementation.DoLoad(int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Loads a loadable icon. For the asynchronous version of this function,
 see <see cref="LoadableIcon.LoadAsync(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Lib.Gio.Cancellable)"/>.
@@ -24,7 +31,7 @@ On error
 </exception>
 </member>
 
-<member name='ILoadableIcon.DoLoadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
+<member name='ILoadableIconImplementation.DoLoadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Loads an icon asynchronously. To finish this function, see
 <see cref="LoadableIcon.LoadFinish(GISharp.Lib.Gio.ILoadableIcon,GISharp.Lib.Gio.IAsyncResult,out GISharp.Runtime.Utf8)"/>. For the synchronous, blocking
@@ -42,7 +49,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
 </param>
 </member>
 
-<member name='ILoadableIcon.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,GISharp.Runtime.Utf8)'>
+<member name='ILoadableIconImplementation.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,GISharp.Runtime.Utf8)'>
 <summary>
 Finishes an asynchronous icon load started in <see cref="LoadableIcon.LoadAsync(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Lib.Gio.Cancellable)"/>.
 </summary>
@@ -59,13 +66,6 @@ a <see cref="InputStream"/> to read the icon from.
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
-</member>
-
-<member name='ILoadableIcon'>
-<summary>
-`GLoadableIcon` extends the [iface<c>gio</c>.Icon] interface and adds the ability
-to load icons from streams.
-</summary>
 </member>
 
 <member name='LoadableIcon.Load(GISharp.Lib.Gio.ILoadableIcon,int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)'>

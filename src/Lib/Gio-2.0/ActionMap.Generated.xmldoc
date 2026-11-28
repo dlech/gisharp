@@ -1,54 +1,5 @@
 <declaration>
 
-<member name='IActionMap.DoAddAction(GISharp.Lib.Gio.IAction)'>
-<summary>
-Adds an action to the this instance.
-</summary>
-<remarks>
-<para>
-If the action map already contains an action with the same name
-as <paramref name="action"/> then the old action is dropped from the action map.
-</para>
-<para>
-The action map takes its own reference on <paramref name="action"/>.
-</para>
-</remarks>
-<param name="action">
-a [iface<c>gio</c>.Action]
-</param>
-</member>
-
-<member name='IActionMap.DoLookupAction(GISharp.Runtime.UnownedUtf8)'>
-<summary>
-Looks up the action with the name <paramref name="actionName"/> in this instance.
-</summary>
-<remarks>
-<para>
-If no such action exists, returns `NULL`.
-</para>
-</remarks>
-<param name="actionName">
-the name of an action
-</param>
-<returns>
-a [iface<c>gio</c>.Action]
-</returns>
-</member>
-
-<member name='IActionMap.DoRemoveAction(GISharp.Runtime.UnownedUtf8)'>
-<summary>
-Removes the named action from the action map.
-</summary>
-<remarks>
-<para>
-If no action of this name is in the map then nothing happens.
-</para>
-</remarks>
-<param name="actionName">
-the name of the action
-</param>
-</member>
-
 <member name='IActionMap'>
 <summary>
 `GActionMap` is an interface for action containers.
@@ -67,6 +18,55 @@ This is the motivation for the ‘Map’ part of the interface
 name.
 </para>
 </remarks>
+</member>
+
+<member name='IActionMapImplementation.DoAddAction(GISharp.Lib.Gio.IAction)'>
+<summary>
+Adds an action to the this instance.
+</summary>
+<remarks>
+<para>
+If the action map already contains an action with the same name
+as <paramref name="action"/> then the old action is dropped from the action map.
+</para>
+<para>
+The action map takes its own reference on <paramref name="action"/>.
+</para>
+</remarks>
+<param name="action">
+a [iface<c>gio</c>.Action]
+</param>
+</member>
+
+<member name='IActionMapImplementation.DoLookupAction(GISharp.Runtime.UnownedUtf8)'>
+<summary>
+Looks up the action with the name <paramref name="actionName"/> in this instance.
+</summary>
+<remarks>
+<para>
+If no such action exists, returns `NULL`.
+</para>
+</remarks>
+<param name="actionName">
+the name of an action
+</param>
+<returns>
+a [iface<c>gio</c>.Action]
+</returns>
+</member>
+
+<member name='IActionMapImplementation.DoRemoveAction(GISharp.Runtime.UnownedUtf8)'>
+<summary>
+Removes the named action from the action map.
+</summary>
+<remarks>
+<para>
+If no action of this name is in the map then nothing happens.
+</para>
+</remarks>
+<param name="actionName">
+the name of the action
+</param>
 </member>
 
 <member name='ActionMap.AddAction(GISharp.Lib.Gio.IActionMap,GISharp.Lib.Gio.IAction)'>

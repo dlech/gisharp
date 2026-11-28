@@ -6,6 +6,7 @@ namespace GISharp.Lib.Gio
     /// <include file="Icon.xmldoc" path="declaration/member[@name='IIcon']/*" />
     [GISharp.Runtime.GTypeAttribute("GIcon", IsProxyForUnmanagedType = true)]
     [GISharp.Runtime.GTypeStructAttribute(typeof(IconIface))]
+    [GISharp.Runtime.GInterfaceImplementationAttribute(typeof(GISharp.Lib.Gio.IIconImplementation))]
     public unsafe partial interface IIcon : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
         internal static readonly GISharp.Runtime.GType _GType = g_icon_get_type();
@@ -99,21 +100,28 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_icon_get_type();
+    }
 
-        /// <include file="Icon.xmldoc" path="declaration/member[@name='IIcon.DoEqual(GISharp.Lib.Gio.IIcon?)']/*" />
+    /// <summary>
+    /// Implemented by classes that implement <see cref="IIcon"/>
+    /// in managed code: its virtual methods and properties.
+    /// </summary>
+    public unsafe partial interface IIconImplementation : GISharp.Lib.Gio.IIcon
+    {
+        /// <include file="Icon.xmldoc" path="declaration/member[@name='IIconImplementation.DoEqual(GISharp.Lib.Gio.IIcon?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(IconIface.UnmanagedEqual))]
         bool DoEqual(GISharp.Lib.Gio.IIcon? icon2);
 
-        /// <include file="Icon.xmldoc" path="declaration/member[@name='IIcon.DoHash()']/*" />
+        /// <include file="Icon.xmldoc" path="declaration/member[@name='IIconImplementation.DoHash()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(IconIface.UnmanagedHash))]
         uint DoHash();
 
-        /// <include file="Icon.xmldoc" path="declaration/member[@name='IIcon.DoSerialize()']/*" />
+        /// <include file="Icon.xmldoc" path="declaration/member[@name='IIconImplementation.DoSerialize()']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(IconIface.UnmanagedSerialize))]
         GISharp.Lib.GLib.Variant? DoSerialize();
 
-        /// <include file="Icon.xmldoc" path="declaration/member[@name='IIcon.DoTryToTokens(GISharp.Lib.GLib.WeakPtrArray&lt;GISharp.Runtime.Utf8&gt;,int)']/*" />
+        /// <include file="Icon.xmldoc" path="declaration/member[@name='IIconImplementation.DoTryToTokens(GISharp.Lib.GLib.WeakPtrArray&lt;GISharp.Runtime.Utf8&gt;,int)']/*" />
         [GISharp.Runtime.SinceAttribute("2.20")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(IconIface.UnmanagedToTokens))]
         bool DoTryToTokens(GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8> tokens, out int outVersion);

@@ -6,6 +6,7 @@ namespace GISharp.Lib.Gio
     /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIcon']/*" />
     [GISharp.Runtime.GTypeAttribute("GLoadableIcon", IsProxyForUnmanagedType = true)]
     [GISharp.Runtime.GTypeStructAttribute(typeof(LoadableIconIface))]
+    [GISharp.Runtime.GInterfaceImplementationAttribute(typeof(GISharp.Lib.Gio.ILoadableIconImplementation))]
     public unsafe partial interface ILoadableIcon : GISharp.Lib.Gio.IIcon, GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
         internal static new readonly GISharp.Runtime.GType _GType = g_loadable_icon_get_type();
@@ -14,16 +15,23 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_loadable_icon_get_type();
+    }
 
-        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIcon.DoLoad(int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)']/*" />
+    /// <summary>
+    /// Implemented by classes that implement <see cref="ILoadableIcon"/>
+    /// in managed code: its virtual methods and properties.
+    /// </summary>
+    public unsafe partial interface ILoadableIconImplementation : GISharp.Lib.Gio.ILoadableIcon
+    {
+        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoad(int,GISharp.Runtime.Utf8,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoad))]
         GISharp.Lib.Gio.InputStream DoLoad(int size, out GISharp.Runtime.Utf8 type, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIcon.DoLoadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoadAsync))]
         void DoLoadAsync(int size, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIcon.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,GISharp.Runtime.Utf8)']/*" />
+        /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,GISharp.Runtime.Utf8)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoadFinish))]
         GISharp.Lib.Gio.InputStream DoLoadFinish(GISharp.Lib.Gio.IAsyncResult res, out GISharp.Runtime.Utf8 type);
     }

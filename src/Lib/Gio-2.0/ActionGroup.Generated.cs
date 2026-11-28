@@ -6,6 +6,7 @@ namespace GISharp.Lib.Gio
     /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup']/*" />
     [GISharp.Runtime.GTypeAttribute("GActionGroup", IsProxyForUnmanagedType = true)]
     [GISharp.Runtime.GTypeStructAttribute(typeof(ActionGroupInterface))]
+    [GISharp.Runtime.GInterfaceImplementationAttribute(typeof(GISharp.Lib.Gio.IActionGroupImplementation))]
     public unsafe partial interface IActionGroup : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
         internal static readonly GISharp.Runtime.GType _GType = g_action_group_get_type();
@@ -16,7 +17,7 @@ namespace GISharp.Lib.Gio
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.ActionAddedSignal']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GSignalAttribute("action-added", When = GISharp.Runtime.EmissionStage.Last, IsDetailed = true)]
-        event ActionAddedSignalHandler ActionAddedSignal;
+        event ActionAddedSignalHandler ActionAddedSignal { add => ((GISharp.Lib.GObject.Object)this).AddEventSignalHandler("action-added", value); remove => ((GISharp.Lib.GObject.Object)this).RemoveEventSignalHandler("action-added", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActionAddedSignalHandler(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_, System.IntPtr userData_)
@@ -41,7 +42,7 @@ namespace GISharp.Lib.Gio
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.ActionEnabledChangedSignal']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GSignalAttribute("action-enabled-changed", When = GISharp.Runtime.EmissionStage.Last, IsDetailed = true)]
-        event ActionEnabledChangedSignalHandler ActionEnabledChangedSignal;
+        event ActionEnabledChangedSignalHandler ActionEnabledChangedSignal { add => ((GISharp.Lib.GObject.Object)this).AddEventSignalHandler("action-enabled-changed", value); remove => ((GISharp.Lib.GObject.Object)this).RemoveEventSignalHandler("action-enabled-changed", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActionEnabledChangedSignalHandler(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_, GISharp.Runtime.Boolean enabled_, System.IntPtr userData_)
@@ -67,7 +68,7 @@ namespace GISharp.Lib.Gio
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.ActionRemovedSignal']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GSignalAttribute("action-removed", When = GISharp.Runtime.EmissionStage.Last, IsDetailed = true)]
-        event ActionRemovedSignalHandler ActionRemovedSignal;
+        event ActionRemovedSignalHandler ActionRemovedSignal { add => ((GISharp.Lib.GObject.Object)this).AddEventSignalHandler("action-removed", value); remove => ((GISharp.Lib.GObject.Object)this).RemoveEventSignalHandler("action-removed", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActionRemovedSignalHandler(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_, System.IntPtr userData_)
@@ -92,7 +93,7 @@ namespace GISharp.Lib.Gio
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.ActionStateChangedSignal']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GSignalAttribute("action-state-changed", When = GISharp.Runtime.EmissionStage.Last, IsDetailed = true)]
-        event ActionStateChangedSignalHandler ActionStateChangedSignal;
+        event ActionStateChangedSignalHandler ActionStateChangedSignal { add => ((GISharp.Lib.GObject.Object)this).AddEventSignalHandler("action-state-changed", value); remove => ((GISharp.Lib.GObject.Object)this).RemoveEventSignalHandler("action-state-changed", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActionStateChangedSignalHandler(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_, GISharp.Lib.GLib.Variant.UnmanagedStruct* value_, System.IntPtr userData_)
@@ -116,68 +117,75 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_action_group_get_type();
+    }
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoActionAdded(GISharp.Runtime.UnownedUtf8)']/*" />
+    /// <summary>
+    /// Implemented by classes that implement <see cref="IActionGroup"/>
+    /// in managed code: its virtual methods and properties.
+    /// </summary>
+    public unsafe partial interface IActionGroupImplementation : GISharp.Lib.Gio.IActionGroup
+    {
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionAdded(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionAdded))]
         void DoActionAdded(GISharp.Runtime.UnownedUtf8 actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoActionEnabledChanged(GISharp.Runtime.UnownedUtf8,bool)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionEnabledChanged(GISharp.Runtime.UnownedUtf8,bool)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionEnabledChanged))]
         void DoActionEnabledChanged(GISharp.Runtime.UnownedUtf8 actionName, bool enabled);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoActionRemoved(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionRemoved(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionRemoved))]
         void DoActionRemoved(GISharp.Runtime.UnownedUtf8 actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoActionStateChanged(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionStateChanged(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionStateChanged))]
         void DoActionStateChanged(GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant state);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoActivateAction(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant?)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActivateAction(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActivateAction))]
         void DoActivateAction(GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant? parameter);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoChangeActionState(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoChangeActionState(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedChangeActionState))]
         void DoChangeActionState(GISharp.Runtime.UnownedUtf8 actionName, GISharp.Lib.GLib.Variant value);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoGetActionEnabled(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionEnabled(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionEnabled))]
         bool DoGetActionEnabled(GISharp.Runtime.UnownedUtf8 actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoGetActionParameterType(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionParameterType(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionParameterType))]
         GISharp.Lib.GLib.VariantType? DoGetActionParameterType(GISharp.Runtime.UnownedUtf8 actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoGetActionState(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionState(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionState))]
         GISharp.Lib.GLib.Variant? DoGetActionState(GISharp.Runtime.UnownedUtf8 actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoGetActionStateHint(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionStateHint(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionStateHint))]
         GISharp.Lib.GLib.Variant? DoGetActionStateHint(GISharp.Runtime.UnownedUtf8 actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoGetActionStateType(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionStateType(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionStateType))]
         GISharp.Lib.GLib.VariantType? DoGetActionStateType(GISharp.Runtime.UnownedUtf8 actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoHasAction(GISharp.Runtime.UnownedUtf8)']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoHasAction(GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedHasAction))]
         bool DoHasAction(GISharp.Runtime.UnownedUtf8 actionName);
 
-        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroup.DoListActions()']/*" />
+        /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoListActions()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedListActions))]
         GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> DoListActions();

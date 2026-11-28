@@ -40,7 +40,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    sealed class TestAsyncResult : Object, IAsyncResult
+    sealed class TestAsyncResult : Object, IAsyncResultImplementation
     {
         Object? source;
 
@@ -55,10 +55,11 @@ namespace GISharp.Test.Gio
         public TestAsyncResult(IntPtr handle, Transfer ownership)
             : base(handle, ownership) { }
 
-        Object? IAsyncResult.DoGetSourceObject() => source;
+        Object? IAsyncResultImplementation.DoGetSourceObject() => source;
 
-        IntPtr IAsyncResult.DoGetUserData() => throw new NotImplementedException();
+        IntPtr IAsyncResultImplementation.DoGetUserData() => throw new NotImplementedException();
 
-        bool IAsyncResult.DoIsTagged(IntPtr sourceTag) => throw new NotImplementedException();
+        bool IAsyncResultImplementation.DoIsTagged(IntPtr sourceTag) =>
+            throw new NotImplementedException();
     }
 }

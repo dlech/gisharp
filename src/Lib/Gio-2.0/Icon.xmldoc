@@ -35,7 +35,7 @@ On error
 </exception>
 </member>
 
-<member name='IIcon.DoEqual(GISharp.Lib.Gio.IIcon?)'>
+<member name='IIconImplementation.DoEqual(GISharp.Lib.Gio.IIcon?)'>
 <summary>
 Checks if two icons are equal.
 </summary>
@@ -47,7 +47,7 @@ pointer to the second <see cref="IIcon"/>.
 </returns>
 </member>
 
-<member name='IIcon.DoHash()'>
+<member name='IIconImplementation.DoHash()'>
 <summary>
 Gets a hash for an icon.
 </summary>
@@ -57,7 +57,7 @@ use in a #GHashTable or similar data structure.
 </returns>
 </member>
 
-<member name='IIcon.DoSerialize()'>
+<member name='IIconImplementation.DoSerialize()'>
 <summary>
 Serializes a <see cref="IIcon"/> into a <see cref="GLib.Variant"/>. An equivalent <see cref="IIcon"/> can be retrieved
 back by calling <see cref="IIcon.Deserialize(GISharp.Lib.GLib.Variant)"/> on the returned value.
@@ -70,7 +70,7 @@ a <see cref="GLib.Variant"/>, or <c>null</c> when serialization fails.
 </returns>
 </member>
 
-<member name='IIcon.DoTryToTokens(GISharp.Lib.GLib.WeakPtrArray&lt;GISharp.Runtime.Utf8&gt;,int)'>
+<member name='IIconImplementation.DoTryToTokens(GISharp.Lib.GLib.WeakPtrArray&lt;GISharp.Runtime.Utf8&gt;,int)'>
 <summary>
 Serializes the this instance into string tokens.
 This is can be invoked when <see cref="IIcon.NewForString(GISharp.Runtime.UnownedUtf8)"/> is called.

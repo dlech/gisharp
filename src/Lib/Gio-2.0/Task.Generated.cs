@@ -1573,20 +1573,5 @@ namespace GISharp.Lib.Gio
         /* <type name="GLib.DestroyNotify" type="GDestroyNotify" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 scope:async direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, void> taskDataDestroy);
-
-        GISharp.Lib.GObject.Object? GISharp.Lib.Gio.IAsyncResult.DoGetSourceObject()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        System.IntPtr GISharp.Lib.Gio.IAsyncResult.DoGetUserData()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        bool GISharp.Lib.Gio.IAsyncResult.DoIsTagged(System.IntPtr sourceTag)
-        {
-            throw new System.NotImplementedException();
-        }
     }
 }

@@ -425,30 +425,5 @@ namespace GISharp.Lib.Gio
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(cancellable);
         }
-
-        bool GISharp.Lib.Gio.ISeekable.DoCanSeek()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        bool GISharp.Lib.Gio.ISeekable.DoCanTruncate()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        void GISharp.Lib.Gio.ISeekable.DoSeek(long offset, GISharp.Lib.GLib.SeekType type, GISharp.Lib.Gio.Cancellable? cancellable)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        long GISharp.Lib.Gio.ISeekable.DoTell()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        void GISharp.Lib.Gio.ISeekable.DoTruncateFn(long offset, GISharp.Lib.Gio.Cancellable? cancellable)
-        {
-            throw new System.NotImplementedException();
-        }
     }
 }
