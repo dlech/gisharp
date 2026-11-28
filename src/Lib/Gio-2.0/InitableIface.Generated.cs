@@ -23,7 +23,8 @@ namespace GISharp.Lib.Gio
 
         static InitableIface()
         {
-            int initOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Init));
+            var layout = default(UnmanagedStruct);
+            int initOffset = (int)((byte*)&layout.Init - (byte*)&layout);
             RegisterVirtualMethod(initOffset, InitMarshal.Create);
         }
 

@@ -29,11 +29,12 @@ namespace GISharp.Lib.Gio
 
         static ActionMapInterface()
         {
-            int lookupActionOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.LookupAction));
+            var layout = default(UnmanagedStruct);
+            int lookupActionOffset = (int)((byte*)&layout.LookupAction - (byte*)&layout);
             RegisterVirtualMethod(lookupActionOffset, LookupActionMarshal.Create);
-            int addActionOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.AddAction));
+            int addActionOffset = (int)((byte*)&layout.AddAction - (byte*)&layout);
             RegisterVirtualMethod(addActionOffset, AddActionMarshal.Create);
-            int removeActionOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.RemoveAction));
+            int removeActionOffset = (int)((byte*)&layout.RemoveAction - (byte*)&layout);
             RegisterVirtualMethod(removeActionOffset, RemoveActionMarshal.Create);
         }
 

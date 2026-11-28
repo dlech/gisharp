@@ -37,7 +37,8 @@ namespace GISharp.Lib.Gio
 
         static CancellableClass()
         {
-            int cancelledOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Cancelled));
+            var layout = default(UnmanagedStruct);
+            int cancelledOffset = (int)((byte*)&layout.Cancelled - (byte*)&layout);
             RegisterVirtualMethod(cancelledOffset, CancelledMarshal.Create);
         }
 

@@ -28,11 +28,12 @@ namespace GISharp.Lib.Gio
 
         static LoadableIconIface()
         {
-            int loadOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Load));
+            var layout = default(UnmanagedStruct);
+            int loadOffset = (int)((byte*)&layout.Load - (byte*)&layout);
             RegisterVirtualMethod(loadOffset, LoadMarshal.Create);
-            int loadAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.LoadAsync));
+            int loadAsyncOffset = (int)((byte*)&layout.LoadAsync - (byte*)&layout);
             RegisterVirtualMethod(loadAsyncOffset, LoadAsyncMarshal.Create);
-            int loadFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.LoadFinish));
+            int loadFinishOffset = (int)((byte*)&layout.LoadFinish - (byte*)&layout);
             RegisterVirtualMethod(loadFinishOffset, LoadFinishMarshal.Create);
         }
 

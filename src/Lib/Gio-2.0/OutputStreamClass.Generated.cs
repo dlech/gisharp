@@ -79,35 +79,36 @@ namespace GISharp.Lib.Gio
 
         static OutputStreamClass()
         {
-            int writeFnOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.WriteFn));
+            var layout = default(UnmanagedStruct);
+            int writeFnOffset = (int)((byte*)&layout.WriteFn - (byte*)&layout);
             RegisterVirtualMethod(writeFnOffset, WriteFnMarshal.Create);
-            int spliceOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Splice));
+            int spliceOffset = (int)((byte*)&layout.Splice - (byte*)&layout);
             RegisterVirtualMethod(spliceOffset, SpliceMarshal.Create);
-            int flushOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Flush));
+            int flushOffset = (int)((byte*)&layout.Flush - (byte*)&layout);
             RegisterVirtualMethod(flushOffset, FlushMarshal.Create);
-            int closeFnOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CloseFn));
+            int closeFnOffset = (int)((byte*)&layout.CloseFn - (byte*)&layout);
             RegisterVirtualMethod(closeFnOffset, CloseFnMarshal.Create);
-            int writeAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.WriteAsync));
+            int writeAsyncOffset = (int)((byte*)&layout.WriteAsync - (byte*)&layout);
             RegisterVirtualMethod(writeAsyncOffset, WriteAsyncMarshal.Create);
-            int writeFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.WriteFinish));
+            int writeFinishOffset = (int)((byte*)&layout.WriteFinish - (byte*)&layout);
             RegisterVirtualMethod(writeFinishOffset, WriteFinishMarshal.Create);
-            int spliceAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.SpliceAsync));
+            int spliceAsyncOffset = (int)((byte*)&layout.SpliceAsync - (byte*)&layout);
             RegisterVirtualMethod(spliceAsyncOffset, SpliceAsyncMarshal.Create);
-            int spliceFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.SpliceFinish));
+            int spliceFinishOffset = (int)((byte*)&layout.SpliceFinish - (byte*)&layout);
             RegisterVirtualMethod(spliceFinishOffset, SpliceFinishMarshal.Create);
-            int flushAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.FlushAsync));
+            int flushAsyncOffset = (int)((byte*)&layout.FlushAsync - (byte*)&layout);
             RegisterVirtualMethod(flushAsyncOffset, FlushAsyncMarshal.Create);
-            int flushFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.FlushFinish));
+            int flushFinishOffset = (int)((byte*)&layout.FlushFinish - (byte*)&layout);
             RegisterVirtualMethod(flushFinishOffset, FlushFinishMarshal.Create);
-            int closeAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CloseAsync));
+            int closeAsyncOffset = (int)((byte*)&layout.CloseAsync - (byte*)&layout);
             RegisterVirtualMethod(closeAsyncOffset, CloseAsyncMarshal.Create);
-            int closeFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CloseFinish));
+            int closeFinishOffset = (int)((byte*)&layout.CloseFinish - (byte*)&layout);
             RegisterVirtualMethod(closeFinishOffset, CloseFinishMarshal.Create);
-            int writevFnOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.WritevFn));
+            int writevFnOffset = (int)((byte*)&layout.WritevFn - (byte*)&layout);
             RegisterVirtualMethod(writevFnOffset, WritevFnMarshal.Create);
-            int writevAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.WritevAsync));
+            int writevAsyncOffset = (int)((byte*)&layout.WritevAsync - (byte*)&layout);
             RegisterVirtualMethod(writevAsyncOffset, WritevAsyncMarshal.Create);
-            int writevFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.WritevFinish));
+            int writevFinishOffset = (int)((byte*)&layout.WritevFinish - (byte*)&layout);
             RegisterVirtualMethod(writevFinishOffset, WritevFinishMarshal.Create);
         }
 

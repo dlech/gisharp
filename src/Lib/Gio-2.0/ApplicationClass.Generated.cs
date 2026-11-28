@@ -86,31 +86,32 @@ namespace GISharp.Lib.Gio
 
         static ApplicationClass()
         {
-            int startupOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Startup));
+            var layout = default(UnmanagedStruct);
+            int startupOffset = (int)((byte*)&layout.Startup - (byte*)&layout);
             RegisterVirtualMethod(startupOffset, StartupMarshal.Create);
-            int activateOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Activate));
+            int activateOffset = (int)((byte*)&layout.Activate - (byte*)&layout);
             RegisterVirtualMethod(activateOffset, ActivateMarshal.Create);
-            int openOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Open));
+            int openOffset = (int)((byte*)&layout.Open - (byte*)&layout);
             RegisterVirtualMethod(openOffset, OpenMarshal.Create);
-            int commandLineOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CommandLine));
+            int commandLineOffset = (int)((byte*)&layout.CommandLine - (byte*)&layout);
             RegisterVirtualMethod(commandLineOffset, CommandLineMarshal.Create);
-            int localCommandLineOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.LocalCommandLine));
+            int localCommandLineOffset = (int)((byte*)&layout.LocalCommandLine - (byte*)&layout);
             RegisterVirtualMethod(localCommandLineOffset, LocalCommandLineMarshal.Create);
-            int beforeEmitOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.BeforeEmit));
+            int beforeEmitOffset = (int)((byte*)&layout.BeforeEmit - (byte*)&layout);
             RegisterVirtualMethod(beforeEmitOffset, BeforeEmitMarshal.Create);
-            int afterEmitOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.AfterEmit));
+            int afterEmitOffset = (int)((byte*)&layout.AfterEmit - (byte*)&layout);
             RegisterVirtualMethod(afterEmitOffset, AfterEmitMarshal.Create);
-            int addPlatformDataOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.AddPlatformData));
+            int addPlatformDataOffset = (int)((byte*)&layout.AddPlatformData - (byte*)&layout);
             RegisterVirtualMethod(addPlatformDataOffset, AddPlatformDataMarshal.Create);
-            int quitMainloopOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.QuitMainloop));
+            int quitMainloopOffset = (int)((byte*)&layout.QuitMainloop - (byte*)&layout);
             RegisterVirtualMethod(quitMainloopOffset, QuitMainloopMarshal.Create);
-            int runMainloopOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.RunMainloop));
+            int runMainloopOffset = (int)((byte*)&layout.RunMainloop - (byte*)&layout);
             RegisterVirtualMethod(runMainloopOffset, RunMainloopMarshal.Create);
-            int shutdownOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Shutdown));
+            int shutdownOffset = (int)((byte*)&layout.Shutdown - (byte*)&layout);
             RegisterVirtualMethod(shutdownOffset, ShutdownMarshal.Create);
-            int handleLocalOptionsOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.HandleLocalOptions));
+            int handleLocalOptionsOffset = (int)((byte*)&layout.HandleLocalOptions - (byte*)&layout);
             RegisterVirtualMethod(handleLocalOptionsOffset, HandleLocalOptionsMarshal.Create);
-            int nameLostOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.NameLost));
+            int nameLostOffset = (int)((byte*)&layout.NameLost - (byte*)&layout);
             RegisterVirtualMethod(nameLostOffset, NameLostMarshal.Create);
         }
 

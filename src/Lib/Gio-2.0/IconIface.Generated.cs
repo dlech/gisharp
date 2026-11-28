@@ -34,13 +34,14 @@ namespace GISharp.Lib.Gio
 
         static IconIface()
         {
-            int hashOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Hash));
+            var layout = default(UnmanagedStruct);
+            int hashOffset = (int)((byte*)&layout.Hash - (byte*)&layout);
             RegisterVirtualMethod(hashOffset, HashMarshal.Create);
-            int equalOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Equal));
+            int equalOffset = (int)((byte*)&layout.Equal - (byte*)&layout);
             RegisterVirtualMethod(equalOffset, EqualMarshal.Create);
-            int toTokensOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.ToTokens));
+            int toTokensOffset = (int)((byte*)&layout.ToTokens - (byte*)&layout);
             RegisterVirtualMethod(toTokensOffset, ToTokensMarshal.Create);
-            int serializeOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Serialize));
+            int serializeOffset = (int)((byte*)&layout.Serialize - (byte*)&layout);
             RegisterVirtualMethod(serializeOffset, SerializeMarshal.Create);
         }
 

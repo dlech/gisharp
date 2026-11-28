@@ -62,13 +62,14 @@ namespace GISharp.Lib.Gio
 
         static ApplicationCommandLineClass()
         {
-            int printLiteralOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.PrintLiteral));
+            var layout = default(UnmanagedStruct);
+            int printLiteralOffset = (int)((byte*)&layout.PrintLiteral - (byte*)&layout);
             RegisterVirtualMethod(printLiteralOffset, PrintLiteralMarshal.Create);
-            int printerrLiteralOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.PrinterrLiteral));
+            int printerrLiteralOffset = (int)((byte*)&layout.PrinterrLiteral - (byte*)&layout);
             RegisterVirtualMethod(printerrLiteralOffset, PrinterrLiteralMarshal.Create);
-            int getStdinOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetStdin));
+            int getStdinOffset = (int)((byte*)&layout.GetStdin - (byte*)&layout);
             RegisterVirtualMethod(getStdinOffset, GetStdinMarshal.Create);
-            int doneOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Done));
+            int doneOffset = (int)((byte*)&layout.Done - (byte*)&layout);
             RegisterVirtualMethod(doneOffset, DoneMarshal.Create);
         }
 

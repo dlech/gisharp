@@ -28,11 +28,12 @@ namespace GISharp.Lib.Gio
 
         static AsyncResultIface()
         {
-            int getUserDataOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetUserData));
+            var layout = default(UnmanagedStruct);
+            int getUserDataOffset = (int)((byte*)&layout.GetUserData - (byte*)&layout);
             RegisterVirtualMethod(getUserDataOffset, GetUserDataMarshal.Create);
-            int getSourceObjectOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetSourceObject));
+            int getSourceObjectOffset = (int)((byte*)&layout.GetSourceObject - (byte*)&layout);
             RegisterVirtualMethod(getSourceObjectOffset, GetSourceObjectMarshal.Create);
-            int isTaggedOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.IsTagged));
+            int isTaggedOffset = (int)((byte*)&layout.IsTagged - (byte*)&layout);
             RegisterVirtualMethod(isTaggedOffset, IsTaggedMarshal.Create);
         }
 

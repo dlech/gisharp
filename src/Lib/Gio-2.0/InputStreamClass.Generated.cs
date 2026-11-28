@@ -61,23 +61,24 @@ namespace GISharp.Lib.Gio
 
         static InputStreamClass()
         {
-            int readFnOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.ReadFn));
+            var layout = default(UnmanagedStruct);
+            int readFnOffset = (int)((byte*)&layout.ReadFn - (byte*)&layout);
             RegisterVirtualMethod(readFnOffset, ReadFnMarshal.Create);
-            int skipOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Skip));
+            int skipOffset = (int)((byte*)&layout.Skip - (byte*)&layout);
             RegisterVirtualMethod(skipOffset, SkipMarshal.Create);
-            int closeFnOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CloseFn));
+            int closeFnOffset = (int)((byte*)&layout.CloseFn - (byte*)&layout);
             RegisterVirtualMethod(closeFnOffset, CloseFnMarshal.Create);
-            int readAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.ReadAsync));
+            int readAsyncOffset = (int)((byte*)&layout.ReadAsync - (byte*)&layout);
             RegisterVirtualMethod(readAsyncOffset, ReadAsyncMarshal.Create);
-            int readFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.ReadFinish));
+            int readFinishOffset = (int)((byte*)&layout.ReadFinish - (byte*)&layout);
             RegisterVirtualMethod(readFinishOffset, ReadFinishMarshal.Create);
-            int skipAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.SkipAsync));
+            int skipAsyncOffset = (int)((byte*)&layout.SkipAsync - (byte*)&layout);
             RegisterVirtualMethod(skipAsyncOffset, SkipAsyncMarshal.Create);
-            int skipFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.SkipFinish));
+            int skipFinishOffset = (int)((byte*)&layout.SkipFinish - (byte*)&layout);
             RegisterVirtualMethod(skipFinishOffset, SkipFinishMarshal.Create);
-            int closeAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CloseAsync));
+            int closeAsyncOffset = (int)((byte*)&layout.CloseAsync - (byte*)&layout);
             RegisterVirtualMethod(closeAsyncOffset, CloseAsyncMarshal.Create);
-            int closeFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CloseFinish));
+            int closeFinishOffset = (int)((byte*)&layout.CloseFinish - (byte*)&layout);
             RegisterVirtualMethod(closeFinishOffset, CloseFinishMarshal.Create);
         }
 

@@ -46,15 +46,16 @@ namespace GISharp.Lib.GObject
 
         static ParamSpecClass()
         {
-            int finalizeOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Finalize));
+            var layout = default(UnmanagedStruct);
+            int finalizeOffset = (int)((byte*)&layout.Finalize - (byte*)&layout);
             RegisterVirtualMethod(finalizeOffset, FinalizeMarshal.Create);
-            int valueSetDefaultOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.ValueSetDefault));
+            int valueSetDefaultOffset = (int)((byte*)&layout.ValueSetDefault - (byte*)&layout);
             RegisterVirtualMethod(valueSetDefaultOffset, ValueSetDefaultMarshal.Create);
-            int valueValidateOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.ValueValidate));
+            int valueValidateOffset = (int)((byte*)&layout.ValueValidate - (byte*)&layout);
             RegisterVirtualMethod(valueValidateOffset, ValueValidateMarshal.Create);
-            int valuesCmpOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.ValuesCmp));
+            int valuesCmpOffset = (int)((byte*)&layout.ValuesCmp - (byte*)&layout);
             RegisterVirtualMethod(valuesCmpOffset, ValuesCmpMarshal.Create);
-            int valueIsValidOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.ValueIsValid));
+            int valueIsValidOffset = (int)((byte*)&layout.ValueIsValid - (byte*)&layout);
             RegisterVirtualMethod(valueIsValidOffset, ValueIsValidMarshal.Create);
         }
 

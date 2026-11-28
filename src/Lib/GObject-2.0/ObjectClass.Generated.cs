@@ -67,21 +67,22 @@ namespace GISharp.Lib.GObject
 
         static ObjectClass()
         {
-            int constructorOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Constructor));
+            var layout = default(UnmanagedStruct);
+            int constructorOffset = (int)((byte*)&layout.Constructor - (byte*)&layout);
             RegisterVirtualMethod(constructorOffset, ConstructorMarshal.Create);
-            int setPropertyOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.SetProperty));
+            int setPropertyOffset = (int)((byte*)&layout.SetProperty - (byte*)&layout);
             RegisterVirtualMethod(setPropertyOffset, SetPropertyMarshal.Create);
-            int getPropertyOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetProperty));
+            int getPropertyOffset = (int)((byte*)&layout.GetProperty - (byte*)&layout);
             RegisterVirtualMethod(getPropertyOffset, GetPropertyMarshal.Create);
-            int disposeOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Dispose));
+            int disposeOffset = (int)((byte*)&layout.Dispose - (byte*)&layout);
             RegisterVirtualMethod(disposeOffset, DisposeMarshal.Create);
-            int finalizeOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Finalize));
+            int finalizeOffset = (int)((byte*)&layout.Finalize - (byte*)&layout);
             RegisterVirtualMethod(finalizeOffset, FinalizeMarshal.Create);
-            int dispatchPropertiesChangedOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.DispatchPropertiesChanged));
+            int dispatchPropertiesChangedOffset = (int)((byte*)&layout.DispatchPropertiesChanged - (byte*)&layout);
             RegisterVirtualMethod(dispatchPropertiesChangedOffset, DispatchPropertiesChangedMarshal.Create);
-            int notifyOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Notify));
+            int notifyOffset = (int)((byte*)&layout.Notify - (byte*)&layout);
             RegisterVirtualMethod(notifyOffset, NotifyMarshal.Create);
-            int constructedOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Constructed));
+            int constructedOffset = (int)((byte*)&layout.Constructed - (byte*)&layout);
             RegisterVirtualMethod(constructedOffset, ConstructedMarshal.Create);
         }
 

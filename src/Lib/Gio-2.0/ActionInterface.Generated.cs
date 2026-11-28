@@ -44,21 +44,22 @@ namespace GISharp.Lib.Gio
 
         static ActionInterface()
         {
-            int getNameOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetName));
+            var layout = default(UnmanagedStruct);
+            int getNameOffset = (int)((byte*)&layout.GetName - (byte*)&layout);
             RegisterVirtualMethod(getNameOffset, GetNameMarshal.Create);
-            int getParameterTypeOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetParameterType));
+            int getParameterTypeOffset = (int)((byte*)&layout.GetParameterType - (byte*)&layout);
             RegisterVirtualMethod(getParameterTypeOffset, GetParameterTypeMarshal.Create);
-            int getStateTypeOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetStateType));
+            int getStateTypeOffset = (int)((byte*)&layout.GetStateType - (byte*)&layout);
             RegisterVirtualMethod(getStateTypeOffset, GetStateTypeMarshal.Create);
-            int getStateHintOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetStateHint));
+            int getStateHintOffset = (int)((byte*)&layout.GetStateHint - (byte*)&layout);
             RegisterVirtualMethod(getStateHintOffset, GetStateHintMarshal.Create);
-            int getEnabledOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetEnabled));
+            int getEnabledOffset = (int)((byte*)&layout.GetEnabled - (byte*)&layout);
             RegisterVirtualMethod(getEnabledOffset, GetEnabledMarshal.Create);
-            int getStateOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetState));
+            int getStateOffset = (int)((byte*)&layout.GetState - (byte*)&layout);
             RegisterVirtualMethod(getStateOffset, GetStateMarshal.Create);
-            int changeStateOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.ChangeState));
+            int changeStateOffset = (int)((byte*)&layout.ChangeState - (byte*)&layout);
             RegisterVirtualMethod(changeStateOffset, ChangeStateMarshal.Create);
-            int activateOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Activate));
+            int activateOffset = (int)((byte*)&layout.Activate - (byte*)&layout);
             RegisterVirtualMethod(activateOffset, ActivateMarshal.Create);
         }
 

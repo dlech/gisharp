@@ -34,15 +34,16 @@ namespace GISharp.Lib.Gio
 
         static SeekableIface()
         {
-            int tellOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Tell));
+            var layout = default(UnmanagedStruct);
+            int tellOffset = (int)((byte*)&layout.Tell - (byte*)&layout);
             RegisterVirtualMethod(tellOffset, TellMarshal.Create);
-            int canSeekOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CanSeek));
+            int canSeekOffset = (int)((byte*)&layout.CanSeek - (byte*)&layout);
             RegisterVirtualMethod(canSeekOffset, CanSeekMarshal.Create);
-            int seekOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Seek));
+            int seekOffset = (int)((byte*)&layout.Seek - (byte*)&layout);
             RegisterVirtualMethod(seekOffset, SeekMarshal.Create);
-            int canTruncateOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CanTruncate));
+            int canTruncateOffset = (int)((byte*)&layout.CanTruncate - (byte*)&layout);
             RegisterVirtualMethod(canTruncateOffset, CanTruncateMarshal.Create);
-            int truncateFnOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.TruncateFn));
+            int truncateFnOffset = (int)((byte*)&layout.TruncateFn - (byte*)&layout);
             RegisterVirtualMethod(truncateFnOffset, TruncateFnMarshal.Create);
         }
 

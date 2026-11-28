@@ -52,17 +52,18 @@ namespace GISharp.Lib.Gio
 
         static FileInputStreamClass()
         {
-            int tellOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Tell));
+            var layout = default(UnmanagedStruct);
+            int tellOffset = (int)((byte*)&layout.Tell - (byte*)&layout);
             RegisterVirtualMethod(tellOffset, TellMarshal.Create);
-            int canSeekOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CanSeek));
+            int canSeekOffset = (int)((byte*)&layout.CanSeek - (byte*)&layout);
             RegisterVirtualMethod(canSeekOffset, CanSeekMarshal.Create);
-            int seekOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Seek));
+            int seekOffset = (int)((byte*)&layout.Seek - (byte*)&layout);
             RegisterVirtualMethod(seekOffset, SeekMarshal.Create);
-            int queryInfoOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.QueryInfo));
+            int queryInfoOffset = (int)((byte*)&layout.QueryInfo - (byte*)&layout);
             RegisterVirtualMethod(queryInfoOffset, QueryInfoMarshal.Create);
-            int queryInfoAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.QueryInfoAsync));
+            int queryInfoAsyncOffset = (int)((byte*)&layout.QueryInfoAsync - (byte*)&layout);
             RegisterVirtualMethod(queryInfoAsyncOffset, QueryInfoAsyncMarshal.Create);
-            int queryInfoFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.QueryInfoFinish));
+            int queryInfoFinishOffset = (int)((byte*)&layout.QueryInfoFinish - (byte*)&layout);
             RegisterVirtualMethod(queryInfoFinishOffset, QueryInfoFinishMarshal.Create);
         }
 

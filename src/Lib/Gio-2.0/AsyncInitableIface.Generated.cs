@@ -26,9 +26,10 @@ namespace GISharp.Lib.Gio
 
         static AsyncInitableIface()
         {
-            int initAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.InitAsync));
+            var layout = default(UnmanagedStruct);
+            int initAsyncOffset = (int)((byte*)&layout.InitAsync - (byte*)&layout);
             RegisterVirtualMethod(initAsyncOffset, InitAsyncMarshal.Create);
-            int initFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.InitFinish));
+            int initFinishOffset = (int)((byte*)&layout.InitFinish - (byte*)&layout);
             RegisterVirtualMethod(initFinishOffset, InitFinishMarshal.Create);
         }
 

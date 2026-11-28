@@ -64,15 +64,16 @@ namespace GISharp.Lib.Gio
 
         static IOStreamClass()
         {
-            int getInputStreamOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetInputStream));
+            var layout = default(UnmanagedStruct);
+            int getInputStreamOffset = (int)((byte*)&layout.GetInputStream - (byte*)&layout);
             RegisterVirtualMethod(getInputStreamOffset, GetInputStreamMarshal.Create);
-            int getOutputStreamOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetOutputStream));
+            int getOutputStreamOffset = (int)((byte*)&layout.GetOutputStream - (byte*)&layout);
             RegisterVirtualMethod(getOutputStreamOffset, GetOutputStreamMarshal.Create);
-            int closeFnOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CloseFn));
+            int closeFnOffset = (int)((byte*)&layout.CloseFn - (byte*)&layout);
             RegisterVirtualMethod(closeFnOffset, CloseFnMarshal.Create);
-            int closeAsyncOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CloseAsync));
+            int closeAsyncOffset = (int)((byte*)&layout.CloseAsync - (byte*)&layout);
             RegisterVirtualMethod(closeAsyncOffset, CloseAsyncMarshal.Create);
-            int closeFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CloseFinish));
+            int closeFinishOffset = (int)((byte*)&layout.CloseFinish - (byte*)&layout);
             RegisterVirtualMethod(closeFinishOffset, CloseFinishMarshal.Create);
         }
 
