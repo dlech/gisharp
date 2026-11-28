@@ -15,6 +15,9 @@ namespace GISharp.CodeGen.Syntax
     public static class DocExtensions
     {
         static readonly System.Xml.Linq.XNamespace gs = Globals.GISharpNamespace;
+        static readonly System.Xml.Linq.XNamespace gi = Globals.CoreNamespace;
+        static readonly System.Xml.Linq.XNamespace c = Globals.CNamespace;
+        static readonly System.Xml.Linq.XNamespace glib = Globals.GLibNamespace;
 
         /// <summary>
         /// Gets the documentation comment trivia list for this item.
@@ -99,8 +102,13 @@ namespace GISharp.CodeGen.Syntax
 
             if (extraFixups)
             {
-                var text = builder.ToString();
                 var ns = (Namespace)doc.Ancestors.Single(x => x is Namespace);
+
+                // first, since the parameter references below would take
+                // the "@" in these links for a parameter
+                ConvertGiDocgenLinks(builder, ns);
+
+                var text = builder.ToString();
 
                 builder.Replace("%NULL", "<c>null</c>");
                 builder.Replace("%TRUE", "<c>true</c>");
@@ -139,7 +147,7 @@ namespace GISharp.CodeGen.Syntax
                 }
 
                 // anything that starts with an "@" is probably a paramref
-                var paramRefs = Regex.Matches(text, @"@\w+");
+                var paramRefs = Regex.Matches(text, @"(?<!\[[a-z]+)@\w+");
                 foreach (Match p in paramRefs.OrderByDescending(x => x.Value.Length))
                 {
                     var callable = doc.Ancestors.OfType<GICallable>().SingleOrDefault();
@@ -282,81 +290,12 @@ namespace GISharp.CodeGen.Syntax
                         {
                             continue;
                         }
-                        var method = callable.ManagedName;
-                        if (callable is Constructor)
+                        var cref = GetCallableCref(callable, ns);
+                        if (cref is null)
                         {
-                            // constructors are special
-                            method = parent.GirName;
-                        }
-                        // getters and setters of properties are private:
-                        // refer to the property
-                        var propertyName = callable
-                            .Element.Attribute(gs + "property-getter-for")
-                            ?.Value
-                            ?? callable.Element.Attribute(gs + "property-setter-for")?.Value;
-                        if (propertyName is not null)
-                        {
-                            // (extension properties are members of their
-                            // extension block)
-                            var receiver = callable
-                                is Method { IsExtensionMethod: true } extensionMethod
-                                ? $"extension({extensionMethod.Parameters.InstanceParameter.GetSpecializedManagedType()})."
-                                : "";
-                            builder.Replace(
-                                $"{f.Value}()",
-                                $"<see cref=\"{parent.GirName}.{receiver}{propertyName}\"/>"
-                            );
                             continue;
                         }
-                        static string getManagedType(GIArg arg)
-                        {
-                            var type = arg.GetSpecializedManagedType();
-
-                            var result = type.ToString();
-
-                            // see rules at https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/documentation-comments#id-string-format
-                            // Roslyn compiler doesn't seem to follow these rules
-                            if (arg.Direction == "out" && !arg.IsCallerAllocatesBuffer())
-                            {
-                                result = "out " + result;
-                            }
-                            if (arg.Direction == "inout")
-                            {
-                                result = "ref " + result;
-                            }
-                            if (arg.Direction == "in" && arg.IsByRefValueType())
-                            {
-                                if (arg.Type.CType.Contains("const"))
-                                {
-                                    result = "in " + result;
-                                }
-                                else
-                                {
-                                    result = "ref " + result;
-                                }
-                            }
-                            // fix generics
-                            result = result.Replace("<", "{").Replace(">", "}");
-                            return result;
-                        }
-                        // include parameter types so we don't get conflicts with overloads
-                        var parameters = callable.ManagedParameters.RegularParameters.Cast<GIArg>();
-                        // extension methods need instance parameter
-                        if (callable is Method m && m.IsExtensionMethod)
-                        {
-                            parameters = parameters.Prepend(
-                                callable.ManagedParameters.ThisParameter
-                            );
-                        }
-                        method +=
-                            $"({string.Join(",", parameters.Select(x => getManagedType(x)))})";
-                        // static functions of interfaces are members of the
-                        // interface, its methods of its static class
-                        var owner =
-                            parent is Interface && callable is Function
-                                ? parent.ManagedName
-                                : parent.GirName;
-                        builder.Replace($"{f.Value}()", $"<see cref=\"{owner}.{method}\"/>");
+                        builder.Replace($"{f.Value}()", $"<see cref=\"{cref}\"/>");
                     }
                 }
             }
@@ -364,5 +303,323 @@ namespace GISharp.CodeGen.Syntax
             var trivia = ParseLeadingTrivia(builder.ToString());
             return trivia;
         }
+
+        /// <summary>
+        /// Gets the cref of the managed member of a callable (qualified with
+        /// its namespace if it is not <paramref name="current"/>), or
+        /// <c>null</c> if it has none.
+        /// </summary>
+        static string GetCallableCref(GICallable callable, Namespace current)
+        {
+            if (callable.ParentNode is not GIBase parent)
+            {
+                return null;
+            }
+            var qualifier =
+                callable.Namespace.Name == current.Name ? "" : $"{callable.Namespace.Name}.";
+            // pinvoke-only callables have no managed member, and private
+            // members of other assemblies can't be referred to
+            var isAccessor =
+                callable.Element.Attribute(gs + "property-getter-for") is not null
+                || callable.Element.Attribute(gs + "property-setter-for") is not null;
+            if (
+                callable.Element.Attribute(gs + "pinvoke-only")?.Value == "1"
+                || (
+                    qualifier != ""
+                    && callable.Element.Attribute(gs + "access-modifiers")?.Value == "private"
+                    && !isAccessor
+                )
+            )
+            {
+                return null;
+            }
+            var method = callable.ManagedName;
+            if (callable is Constructor)
+            {
+                // constructors are special
+                method = parent.GirName;
+            }
+            // getters and setters of properties are private:
+            // refer to the property
+            var propertyName = callable.Element.Attribute(gs + "property-getter-for")?.Value
+                ?? callable.Element.Attribute(gs + "property-setter-for")?.Value;
+            if (propertyName is not null)
+            {
+                // (extension properties are members of their
+                // extension block)
+                var receiver = callable is Method { IsExtensionMethod: true } extensionMethod
+                    ? $"extension({extensionMethod.Parameters.InstanceParameter.GetSpecializedManagedType()})."
+                    : "";
+                return $"{qualifier}{parent.GirName}.{receiver}{propertyName}";
+            }
+            static string getManagedType(GIArg arg)
+            {
+                var type = arg.GetSpecializedManagedType();
+
+                var result = type.ToString();
+
+                // see rules at https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/documentation-comments#id-string-format
+                // Roslyn compiler doesn't seem to follow these rules
+                if (arg.Direction == "out" && !arg.IsCallerAllocatesBuffer())
+                {
+                    result = "out " + result;
+                }
+                if (arg.Direction == "inout")
+                {
+                    result = "ref " + result;
+                }
+                if (arg.Direction == "in" && arg.IsByRefValueType())
+                {
+                    if (arg.Type.CType.Contains("const"))
+                    {
+                        result = "in " + result;
+                    }
+                    else
+                    {
+                        result = "ref " + result;
+                    }
+                }
+                // fix generics
+                result = result.Replace("<", "{").Replace(">", "}");
+                return result;
+            }
+            // include parameter types so we don't get conflicts with overloads
+            var parameters = callable.ManagedParameters.RegularParameters.Cast<GIArg>();
+            // extension methods need instance parameter
+            if (callable is Method m && m.IsExtensionMethod)
+            {
+                parameters = parameters.Prepend(callable.ManagedParameters.ThisParameter);
+            }
+            method += $"({string.Join(",", parameters.Select(x => getManagedType(x)))})";
+            // static functions of interfaces are members of the
+            // interface, its methods of its static class
+            var owner =
+                parent is Interface && callable is Function ? parent.ManagedName : parent.GirName;
+            return $"{qualifier}{owner}.{method}";
+        }
+
+        // e.g. [method@Gio.File.get_path], [property@Gio.Application:application-id]
+        static readonly Regex giDocgenLink = new(@"\[(?<kind>[a-z]+)@(?<target>[\w.:#-]+)\]?");
+
+        /// <summary>
+        /// Converts the links of gi-docgen in GIR docs to crefs, or to code
+        /// text where the linked item has no managed member.
+        /// </summary>
+        internal static void ConvertGiDocgenLinks(StringBuilder builder, Namespace ns)
+        {
+            var text = builder.ToString();
+            var converted = giDocgenLink.Replace(text, m =>
+            {
+                var target = m.Groups["target"].Value.Split('#')[0];
+                var cref = ResolveGiDocgenLink(m.Groups["kind"].Value, target, ns);
+                return cref is null ? $"<c>{target}</c>" : $"<see cref=\"{cref}\"/>";
+            });
+            builder.Clear().Append(converted);
+        }
+
+        /// <summary>
+        /// Gets the cref of the item of a gi-docgen link, or <c>null</c>.
+        /// </summary>
+        static string ResolveGiDocgenLink(string kind, string target, Namespace current)
+        {
+            // links without namespace are to the current one
+            if (kind != "id")
+            {
+                var first = target.Split('.', ':')[0];
+                if (GetNamespace(first, current) is null)
+                {
+                    target = $"{current.Name}.{target}";
+                }
+            }
+            try
+            {
+                switch (kind)
+                {
+                    case "enum":
+                    case "flags":
+                    case "error":
+                    {
+                        // Namespace.Type or Namespace.Type.MEMBER
+                        var parts = target.Split('.');
+                        var type = ResolveGiDocgenType(target, current);
+                        if (parts.Length < 3)
+                        {
+                            return GetTypeCref(type, current);
+                        }
+                        // by name, else by C identifier, since fixups may
+                        // rename members (e.g. LogLevelFlags.FLAG_FATAL is
+                        // "fatal")
+                        var members = type?.Element.Elements(gi + "member").ToList() ?? [];
+                        var member = members.FirstOrDefault(x =>
+                            string.Equals(
+                                x.Attribute("name")?.Value,
+                                parts[2],
+                                System.StringComparison.OrdinalIgnoreCase
+                            )
+                        )
+                            ?? members.FirstOrDefault(x =>
+                                x.Attribute(c + "identifier")?.Value is string identifier
+                                && identifier.EndsWith(
+                                    $"_{parts[2]}",
+                                    System.StringComparison.OrdinalIgnoreCase
+                                )
+                            );
+                        var memberName = member?.Attribute(gs + "managed-name")?.Value;
+                        return memberName is null
+                            ? null
+                            : $"{GetTypeCref(type, current)}.{memberName}";
+                    }
+                    case "signal":
+                    {
+                        // Namespace.Type::name, the event
+                        var parts = target.Split("::");
+                        var type = ResolveGiDocgenType(parts[0], current);
+                        var eventName = type
+                            ?.Element.Elements(glib + "signal")
+                            .FirstOrDefault(x => x.Attribute("name")?.Value == parts[^1])
+                            ?.Attribute(gs + "managed-name")
+                            ?.Value;
+                        return parts.Length != 2 || eventName is null
+                            ? null
+                            : $"{GetTypeCref(type, current)}.{eventName}";
+                    }
+                    case "class":
+                    case "iface":
+                    case "struct":
+                    case "callback":
+                    case "type":
+                    case "alias":
+                    case "boxed":
+                        return GetTypeCref(ResolveGiDocgenType(target, current), current);
+                    case "method":
+                    case "ctor":
+                    case "func":
+                    {
+                        // Namespace.Type.name or Namespace.name
+                        var parts = target.Split('.');
+                        var ns = GetNamespace(parts[0], current);
+                        if (ns is null || parts.Length < 2 || parts.Length > 3)
+                        {
+                            return null;
+                        }
+                        var name = parts[^1];
+                        if (parts.Length == 3)
+                        {
+                            var type = ResolveGiDocgenType($"{parts[0]}.{parts[1]}", current);
+                            var typePrefix = type?.Element.Attribute(c + "symbol-prefix")?.Value;
+                            if (typePrefix is null)
+                            {
+                                return null;
+                            }
+                            name = $"{typePrefix}_{name}";
+                        }
+                        // (a namespace may have several symbol prefixes, e.g.
+                        // "g" and "gio")
+                        return ns
+                            .CSymbolPrefixes.Select(x =>
+                                GetCallableCrefByCIdentifier(ns, $"{x}_{name}", current)
+                            )
+                            .FirstOrDefault(x => x is not null);
+                    }
+                    case "id":
+                        return GetCallableCrefByCIdentifier(current, target, current);
+                    case "property":
+                    {
+                        // Namespace.Type:name
+                        var parts = target.Split(':');
+                        var type = ResolveGiDocgenType(parts[0], current);
+                        if (type is null || parts.Length != 2)
+                        {
+                            return null;
+                        }
+                        // the property of its getter (whatever its name)
+                        // if merged with it, else its own
+                        var managedName = type.Element.Elements(gs + "managed-property")
+                            .SingleOrDefault(x =>
+                                x.Attribute(gs + "gobject-property")?.Value == parts[1]
+                            )
+                            ?.Attribute(gs + "managed-name")
+                            ?.Value
+                            ?? type.Element.Elements(gi + "property")
+                                .SingleOrDefault(x => x.Attribute("name")?.Value == parts[1])
+                                ?.Attribute(gs + "managed-name")
+                                ?.Value;
+                        return managedName is null
+                            ? null
+                            : $"{GetTypeCref(type, current)}.{managedName}";
+                    }
+                    case "const":
+                    {
+                        // Namespace.NAME
+                        var parts = target.Split('.');
+                        var ns = GetNamespace(parts[0], current);
+                        if (ns is null || parts.Length != 2)
+                        {
+                            return null;
+                        }
+                        var constant = ns
+                            .CSymbolPrefixes.Select(x =>
+                                ns.FindNodeByCIdentifier($"{x.ToUpperInvariant()}_{parts[1]}")
+                            )
+                            .FirstOrDefault(x => x is not null);
+                        if (constant is not GIBase { ParentNode: GIBase parent } member)
+                        {
+                            return null;
+                        }
+                        var qualifier =
+                            member.Namespace.Name == current.Name
+                                ? ""
+                                : $"{member.Namespace.Name}.";
+                        return $"{qualifier}{parent.ManagedName}.{member.ManagedName}";
+                    }
+                    default:
+                        // e.g. signals and virtual methods
+                        return null;
+                }
+            }
+            catch (System.Exception ex)
+                when (ex
+                        is System.Collections.Generic.KeyNotFoundException
+                            or System.InvalidOperationException
+                )
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Gets a namespace by name: the current one (that is being
+        /// generated) or one of a loaded dependency.
+        /// </summary>
+        static Namespace GetNamespace(string name, Namespace current) =>
+            name == current.Name ? current : TypeResolver.GetNamespace(name);
+
+        static GIBase ResolveGiDocgenType(string target, Namespace current)
+        {
+            // Namespace.Type (or Type of the current namespace)
+            var parts = target.Split('.');
+            var ns = parts.Length == 1 ? current : GetNamespace(parts[0], current);
+            var name = parts.Length == 1 ? parts[0] : parts[1];
+            return ns?.AllTypes.SingleOrDefault(x => x.GirName == name);
+        }
+
+        static string GetTypeCref(GIBase type, Namespace current)
+        {
+            if (type is null)
+            {
+                return null;
+            }
+            var qualifier = type.Namespace.Name == current.Name ? "" : $"{type.Namespace.Name}.";
+            return $"{qualifier}{type.ManagedName}";
+        }
+
+        static string GetCallableCrefByCIdentifier(
+            Namespace ns,
+            string identifier,
+            Namespace current
+        ) =>
+            ns.FindNodeByCIdentifier(identifier) is GICallable callable
+                ? GetCallableCref(callable, current)
+                : null;
     }
 }

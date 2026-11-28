@@ -18,6 +18,12 @@ namespace GISharp.CodeGen
             repositoryMap.TryAdd(repository.Namespace.Name, repository);
         }
 
+        /// <summary>
+        /// Gets the namespace of a loaded repository by name, if any.
+        /// </summary>
+        public static Namespace GetNamespace(string name) =>
+            repositoryMap.TryGetValue(name, out var repository) ? repository.Namespace : null;
+
         public static T ResolveType<T>(Namespace defaultNamespace, string typeName)
             where T : GIBase
         {
