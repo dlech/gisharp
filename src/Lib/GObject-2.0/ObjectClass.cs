@@ -2,6 +2,7 @@
 // Copyright (c) 2016-2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
@@ -15,9 +16,56 @@ namespace GISharp.Lib.GObject
 {
     unsafe partial class ObjectClass
     {
-        internal static readonly Quark managedClassPropertyInfoQuark = Quark.FromString(
-            "gisharp-object-class-managed-class-property-info-quark"
-        );
+        // (managed type, GObject property name) -> property
+        static readonly ConcurrentDictionary<(Type, string), PropertyInfo> propertyInfos = new();
+
+        /// <summary>
+        /// Gets the managed property of a type for a GObject property.
+        /// </summary>
+        /// <remarks>
+        /// The property spec can't hold the managed property itself: the spec
+        /// of an interface property is shared by every class implementing it.
+        /// </remarks>
+        internal static PropertyInfo GetPropertyInfo(Type type, string name) =>
+            propertyInfos.GetOrAdd((type, name), static key =>
+                FindPropertyInfo(key.Item1, key.Item2)
+            );
+
+        // a GObject property, declared with GPropertyAttribute directly or
+        // by the interface property it implements
+        static bool IsGProperty(PropertyInfo info) =>
+            info.GetCustomAttribute<GPropertyAttribute>(true) is not null
+            || info.TryGetMatchingInterfacePropertyInfo()
+                ?.GetCustomAttribute<GPropertyAttribute>(true)
+                is not null;
+
+        static PropertyInfo FindPropertyInfo(Type type, string name)
+        {
+            // the most derived one
+            for (var t = type; t is not null; t = t.BaseType)
+            {
+                var prop = t.GetProperties(
+                        System.Reflection.BindingFlags.Public
+                            | System.Reflection.BindingFlags.NonPublic
+                            | System.Reflection.BindingFlags.Instance
+                            | System.Reflection.BindingFlags.DeclaredOnly
+                    )
+                    .Where(p => IsGProperty(p) && p.TryGetGPropertyName() == name)
+                    .ToList();
+                if (prop.Count > 1)
+                {
+                    var ambiguity = $"More than one property for \"{name}\" in type {t.FullName}";
+                    throw new ArgumentException(ambiguity, nameof(type));
+                }
+                if (prop.Count == 1)
+                {
+                    return prop[0];
+                }
+            }
+            var message =
+                $"Could not find matching property for \"{name}\" in type {type.FullName}";
+            throw new ArgumentException(message, nameof(type));
+        }
 
         /// <summary>
         /// Gets the type info for registering a managed class with the GObject
@@ -576,7 +624,7 @@ namespace GISharp.Lib.GObject
                 var obj = Object.GetInstance((IntPtr)obj_, Transfer.None);
                 var pspec = ParamSpec.GetInstance((IntPtr)pspec_, Transfer.None)!;
 
-                var propInfo = (PropertyInfo)pspec[managedClassPropertyInfoQuark]!;
+                var propInfo = GetPropertyInfo(obj!.GetType(), pspec.Name);
                 propInfo.SetValue(obj, value->Get());
             }
             catch (Exception ex)
@@ -598,7 +646,7 @@ namespace GISharp.Lib.GObject
                 var obj = Object.GetInstance((IntPtr)obj_, Transfer.None);
                 var pspec = ParamSpec.GetInstance((IntPtr)pspec_, Transfer.None)!;
 
-                var propInfo = (PropertyInfo)pspec[managedClassPropertyInfoQuark]!;
+                var propInfo = GetPropertyInfo(obj!.GetType(), pspec.Name);
                 value->Set(propInfo.GetValue(obj));
             }
             catch (Exception ex)

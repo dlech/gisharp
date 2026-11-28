@@ -488,7 +488,7 @@ namespace GISharp.Lib.GObject
             {
                 var obj = GetInstance((IntPtr)gobject_, Transfer.None)!;
                 var pspec = ParamSpec.GetInstance((IntPtr)pspec_, Transfer.None)!;
-                var propInfo = (PropertyInfo)pspec[ObjectClass.managedClassPropertyInfoQuark]!;
+                var propInfo = ObjectClass.GetPropertyInfo(obj.GetType(), pspec.Name);
                 obj.propertyChangedHandler?.Invoke(
                     obj,
                     new PropertyChangedEventArgs(propInfo.Name)
@@ -521,8 +521,10 @@ namespace GISharp.Lib.GObject
                             new NotifySignalHandler(
                                 (obj, pspec) =>
                                 {
-                                    var propInfo = (PropertyInfo)
-                                        pspec[ObjectClass.managedClassPropertyInfoQuark]!;
+                                    var propInfo = ObjectClass.GetPropertyInfo(
+                                        obj.GetType(),
+                                        pspec.Name
+                                    );
                                     obj.propertyChangedHandler?.Invoke(
                                         obj,
                                         new PropertyChangedEventArgs(propInfo.Name)

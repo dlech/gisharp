@@ -108,15 +108,8 @@ namespace GISharp.Lib.GObject
             {
                 foreach (var pspec in ObjectClass.ListProperties(@class))
                 {
-                    var prop = type.GetProperties(Public | NonPublic | Instance)
-                        .SingleOrDefault(p => p.TryGetGPropertyName() == pspec.Name);
-                    if (prop is null)
-                    {
-                        var message =
-                            $"Could not find matching property for \"{pspec.Name}\" in type {type.FullName}";
-                        throw new ArgumentException(message, nameof(type));
-                    }
-                    pspec[ObjectClass.managedClassPropertyInfoQuark] = prop;
+                    // throws if there is none
+                    ObjectClass.GetPropertyInfo(type, pspec.Name);
                 }
             }
             finally

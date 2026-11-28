@@ -50,6 +50,16 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestPropertyOfTwoClasses()
+        {
+            // both share the GNetworkMonitor property spec
+            using var obj = TestNetworkMonitor.New();
+            using var obj2 = TestNetworkMonitor2.New();
+            Assert.That(obj.GetProperty("connectivity"), Is.EqualTo(NetworkConnectivity.Local));
+            Assert.That(obj2.GetProperty("connectivity"), Is.EqualTo(NetworkConnectivity.Full));
+        }
+
+        [Test]
         public void TestSignal()
         {
             using var obj = TestNetworkMonitor.New();
@@ -62,6 +72,33 @@ namespace GISharp.Test.GObject
 
             Assert.That(callbackCount, Is.EqualTo(1));
         }
+    }
+
+    [GType]
+    sealed class TestNetworkMonitor2 : Object, INetworkMonitor
+    {
+        public event Action<bool>? NetworkChanged;
+
+        bool INetworkMonitor.DoCanReach(IntPtr connectable, IntPtr cancellable) => false;
+
+        Task<bool> INetworkMonitor.DoCanReachAsync(IntPtr connectable, IntPtr cancellable) =>
+            Task.FromResult(true);
+
+        void INetworkMonitor.DoNetworkChanged(bool available) => NetworkChanged?.Invoke(available);
+
+        [DefaultValue(NetworkConnectivity.Full)]
+        public NetworkConnectivity Connectivity => NetworkConnectivity.Full;
+
+        public bool NetworkAvailable => throw new InvalidOperationException();
+
+        public bool NetworkMetered => throw new InvalidOperationException();
+
+        void IInitable.DoInit(IntPtr cancellable) => throw new InvalidOperationException();
+
+        public static TestNetworkMonitor2 New() => CreateInstance<TestNetworkMonitor2>();
+
+        public TestNetworkMonitor2(IntPtr handle, Transfer ownership)
+            : base(handle, ownership) { }
     }
 
     [GType]
