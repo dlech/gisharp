@@ -47,23 +47,23 @@ namespace GISharp.Lib.GdkPixbuf
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.Description']/*" />
         [GISharp.Runtime.SinceAttribute("2.2")]
-        public GISharp.Runtime.Utf8 Description { get => GetDescription(); }
+        public GISharp.Runtime.Utf8? Description { get => GetDescription(); }
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.Extensions']/*" />
         [GISharp.Runtime.SinceAttribute("2.2")]
-        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> Extensions { get => GetExtensions(); }
+        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>? Extensions { get => GetExtensions(); }
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.License']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public GISharp.Runtime.Utf8 License { get => GetLicense(); }
+        public GISharp.Runtime.Utf8? License { get => GetLicense(); }
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.MimeTypes']/*" />
         [GISharp.Runtime.SinceAttribute("2.2")]
-        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> MimeTypes { get => GetMimeTypes(); }
+        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>? MimeTypes { get => GetMimeTypes(); }
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.Name']/*" />
         [GISharp.Runtime.SinceAttribute("2.2")]
-        public GISharp.Runtime.Utf8 Name { get => GetName(); }
+        public GISharp.Runtime.Utf8? Name { get => GetName(); }
 
         /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='PixbufFormat.IsDisabled']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
@@ -107,7 +107,7 @@ namespace GISharp.Lib.GdkPixbuf
         [GISharp.Runtime.SinceAttribute("2.22")]
         [System.Runtime.InteropServices.DllImportAttribute("gdk_pixbuf-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="PixbufFormat" type="GdkPixbufFormat*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:full nullable:1 direction:in */
         private static extern GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct* gdk_pixbuf_format_copy(
         /* <type name="PixbufFormat" type="const GdkPixbufFormat*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -153,7 +153,7 @@ namespace GISharp.Lib.GdkPixbuf
         [GISharp.Runtime.SinceAttribute("2.2")]
         [System.Runtime.InteropServices.DllImportAttribute("gdk_pixbuf-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="utf8" type="gchar*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:full nullable:1 direction:in */
         private static extern byte* gdk_pixbuf_format_get_description(
         /* <type name="PixbufFormat" type="GdkPixbufFormat*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -161,13 +161,14 @@ namespace GISharp.Lib.GdkPixbuf
         partial void CheckGetDescriptionArgs();
 
         [GISharp.Runtime.SinceAttribute("2.2")]
-        private GISharp.Runtime.Utf8 GetDescription()
+        private GISharp.Runtime.Utf8? GetDescription()
         {
             CheckGetDescriptionArgs();
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_pixbuf_format_get_description(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -187,7 +188,7 @@ namespace GISharp.Lib.GdkPixbuf
         /* <array type="gchar**" zero-terminated="1" is-pointer="1">
 *   <type name="utf8" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:full nullable:1 direction:in */
         private static extern byte** gdk_pixbuf_format_get_extensions(
         /* <type name="PixbufFormat" type="GdkPixbufFormat*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -195,13 +196,14 @@ namespace GISharp.Lib.GdkPixbuf
         partial void CheckGetExtensionsArgs();
 
         [GISharp.Runtime.SinceAttribute("2.2")]
-        private GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetExtensions()
+        private GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>? GetExtensions()
         {
             CheckGetExtensionsArgs();
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_pixbuf_format_get_extensions(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -223,7 +225,7 @@ namespace GISharp.Lib.GdkPixbuf
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("gdk_pixbuf-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="utf8" type="gchar*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:full nullable:1 direction:in */
         private static extern byte* gdk_pixbuf_format_get_license(
         /* <type name="PixbufFormat" type="GdkPixbufFormat*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -231,13 +233,14 @@ namespace GISharp.Lib.GdkPixbuf
         partial void CheckGetLicenseArgs();
 
         [GISharp.Runtime.SinceAttribute("2.6")]
-        private GISharp.Runtime.Utf8 GetLicense()
+        private GISharp.Runtime.Utf8? GetLicense()
         {
             CheckGetLicenseArgs();
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_pixbuf_format_get_license(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -255,7 +258,7 @@ namespace GISharp.Lib.GdkPixbuf
         /* <array type="gchar**" zero-terminated="1" is-pointer="1">
 *   <type name="utf8" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:full nullable:1 direction:in */
         private static extern byte** gdk_pixbuf_format_get_mime_types(
         /* <type name="PixbufFormat" type="GdkPixbufFormat*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -263,13 +266,14 @@ namespace GISharp.Lib.GdkPixbuf
         partial void CheckGetMimeTypesArgs();
 
         [GISharp.Runtime.SinceAttribute("2.2")]
-        private GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> GetMimeTypes()
+        private GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>? GetMimeTypes()
         {
             CheckGetMimeTypesArgs();
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_pixbuf_format_get_mime_types(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -285,7 +289,7 @@ namespace GISharp.Lib.GdkPixbuf
         [GISharp.Runtime.SinceAttribute("2.2")]
         [System.Runtime.InteropServices.DllImportAttribute("gdk_pixbuf-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="utf8" type="gchar*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:full nullable:1 direction:in */
         private static extern byte* gdk_pixbuf_format_get_name(
         /* <type name="PixbufFormat" type="GdkPixbufFormat*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -293,13 +297,14 @@ namespace GISharp.Lib.GdkPixbuf
         partial void CheckGetNameArgs();
 
         [GISharp.Runtime.SinceAttribute("2.2")]
-        private GISharp.Runtime.Utf8 GetName()
+        private GISharp.Runtime.Utf8? GetName()
         {
             CheckGetNameArgs();
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_pixbuf_format_get_name(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -335,6 +340,7 @@ namespace GISharp.Lib.GdkPixbuf
             var ret_ = gdk_pixbuf_format_is_disabled(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -379,6 +385,7 @@ namespace GISharp.Lib.GdkPixbuf
             var ret_ = gdk_pixbuf_format_is_save_option_supported(format_,optionKey_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -416,6 +423,7 @@ namespace GISharp.Lib.GdkPixbuf
             var ret_ = gdk_pixbuf_format_is_scalable(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -446,6 +454,7 @@ namespace GISharp.Lib.GdkPixbuf
             var ret_ = gdk_pixbuf_format_is_writable(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -489,6 +498,7 @@ namespace GISharp.Lib.GdkPixbuf
             var disabled_ = GISharp.Runtime.BooleanExtensions.ToBoolean(disabled);
             gdk_pixbuf_format_set_disabled(format_, disabled_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
     }
 }

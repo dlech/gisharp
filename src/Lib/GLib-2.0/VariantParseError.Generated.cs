@@ -128,6 +128,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_parse_error_print_context(error_,sourceStr_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(error);
             return ret;
         }
 

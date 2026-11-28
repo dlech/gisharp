@@ -3,21 +3,21 @@
 <member name='FilterMatch.Some'>
 <summary>
 The filter matches some items,
-  gtk_filter_match() may return <c>true</c> or <c>false</c>
+  [method<c>gtk</c>.Filter.match] may return true or false
 </summary>
 </member>
 
 <member name='FilterMatch.None'>
 <summary>
 The filter does not match any item,
-  gtk_filter_match() will always return <c>false</c>.
+  [method<c>gtk</c>.Filter.match] will always return false
 </summary>
 </member>
 
 <member name='FilterMatch.All'>
 <summary>
 The filter matches all items,
-  gtk_filter_match() will alays return <c>true</c>.
+  [method<c>gtk</c>.Filter.match] will alays return true
 </summary>
 </member>
 
@@ -28,7 +28,7 @@ Describes the known strictness of a filter.
 <remarks>
 <para>
 Note that for filters where the strictness is not known,
-<see cref="FilterMatch.Some"/> is always an acceptable value,
+`GTK_FILTER_MATCH_SOME` is always an acceptable value,
 even if a filter does match all or no items.
 </para>
 </remarks>

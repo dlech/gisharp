@@ -22,8 +22,8 @@ namespace GISharp.Lib.Gtk
         Icontheme = 0b0000_0000_0000_0000_0000_0000_0010_0000,
         /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.Printing']/*" />
         Printing = 0b0000_0000_0000_0000_0000_0000_0100_0000,
-        /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.Builder']/*" />
-        Builder = 0b0000_0000_0000_0000_0000_0000_1000_0000,
+        /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.BuilderTrace']/*" />
+        BuilderTrace = 0b0000_0000_0000_0000_0000_0000_1000_0000,
         /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.SizeRequest']/*" />
         SizeRequest = 0b0000_0000_0000_0000_0000_0001_0000_0000,
         /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.NoCssCache']/*" />
@@ -31,6 +31,7 @@ namespace GISharp.Lib.Gtk
         /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.Interactive']/*" />
         Interactive = 0b0000_0000_0000_0000_0000_0100_0000_0000,
         /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.Touchscreen']/*" />
+        [GISharp.Runtime.SinceAttribute("4.20")]
         Touchscreen = 0b0000_0000_0000_0000_0000_1000_0000_0000,
         /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.Actions']/*" />
         Actions = 0b0000_0000_0000_0000_0001_0000_0000_0000,
@@ -48,7 +49,17 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.SinceAttribute("4.2")]
         Iconfallback = 0b0000_0000_0000_0100_0000_0000_0000_0000,
         /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.InvertTextDir']/*" />
-        InvertTextDir = 0b0000_0000_0000_1000_0000_0000_0000_0000
+        [GISharp.Runtime.SinceAttribute("4.8")]
+        InvertTextDir = 0b0000_0000_0000_1000_0000_0000_0000_0000,
+        /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.Css']/*" />
+        [GISharp.Runtime.SinceAttribute("4.16")]
+        Css = 0b0000_0000_0001_0000_0000_0000_0000_0000,
+        /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.Builder']/*" />
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        Builder = 0b0000_0000_0010_0000_0000_0000_0000_0000,
+        /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlags.Session']/*" />
+        [GISharp.Runtime.SinceAttribute("4.22")]
+        Session = 0b0000_0000_0100_0000_0000_0000_0000_0000
     }
 
     /// <summary>
@@ -73,7 +84,7 @@ namespace GISharp.Lib.Gtk
         /// <returns>
         /// the GTK debug flags.
         /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="DebugFlags" type="GtkDebugFlags" /> */
         /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.Gtk.DebugFlags gtk_get_debug_flags();
@@ -94,7 +105,7 @@ namespace GISharp.Lib.Gtk
         /// <param name="flags">
         /// the debug flags to set
         /// </param>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         private static extern void gtk_set_debug_flags(
@@ -111,7 +122,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.PopUnhandledException();
         }
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_debug_flags_get_type();

@@ -41,12 +41,6 @@
   new-name: gi:instance-parameter
   xpath: gi:repository/gi:namespace/gs:static-class[@name='TypeExtensions']/gi:method/gi:parameters/gi:parameter[position()=1 and gi:type[@name='GType']]
 
-# fix array indexes
-- !set-attribute
-  name: length
-  value: 0
-  xpath: gi:repository/gi:namespace/gs:static-class[@name='TypeExtensions']/gi:method/gi:return-value/gi:array[@length='1']
-
 # move TYPE_* constants to static class
 - !move-element
   xpath: gi:repository/gi:namespace/gi:constant[starts-with(@name,'TYPE_')]
@@ -65,7 +59,7 @@
 - !set-attribute
   name: name
   value: gsize
-  xpath: gi:repository/gi:namespace/gs:static-class[@name='TypeExtensions']/gi:constant/gi:type[@name='GLib.Type']
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='TypeExtensions']/gi:constant/gi:type[@name='GLib.Type' or @name='Type']
 
 # need special memory handling
 - !set-attribute

@@ -4,6 +4,8 @@
 namespace GISharp.Lib.Gtk
 {
     /// <include file="AssistantPageType.xmldoc" path="declaration/member[@name='AssistantPageType']/*" />
+    [System.ObsoleteAttribute("`GtkAssistant` will be removed in GTK 5")]
+    [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
     [GISharp.Runtime.GTypeAttribute("GtkAssistantPageType", IsProxyForUnmanagedType = true)]
     public enum AssistantPageType
     {
@@ -28,7 +30,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_assistant_page_type_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_assistant_page_type_get_type();

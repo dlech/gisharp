@@ -48,7 +48,7 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GObject.Closure.UnmanagedStruct* g_closure_new_object(
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
@@ -65,6 +65,7 @@ namespace GISharp.Lib.GObject
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)@object.UnsafeHandle;
             var ret_ = g_closure_new_object(sizeofClosure_,@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(@object);
             return ret_;
         }
 
@@ -129,7 +130,7 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GObject.Closure.UnmanagedStruct* g_closure_new_simple(
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
@@ -186,7 +187,7 @@ namespace GISharp.Lib.GObject
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr notifyData,
         /* <type name="ClosureNotify" type="GClosureNotify" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        /* transfer-ownership:none direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Lib.GObject.Closure.UnmanagedStruct*, void> notifyFunc);
 
         /// <summary>
@@ -219,7 +220,7 @@ namespace GISharp.Lib.GObject
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr notifyData,
         /* <type name="ClosureNotify" type="GClosureNotify" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        /* transfer-ownership:none direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Lib.GObject.Closure.UnmanagedStruct*, void> notifyFunc);
 
         /// <summary>
@@ -261,13 +262,13 @@ namespace GISharp.Lib.GObject
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr preMarshalData,
         /* <type name="ClosureNotify" type="GClosureNotify" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 closure:2 direction:in */
+        /* transfer-ownership:none closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Lib.GObject.Closure.UnmanagedStruct*, void> preMarshalNotify,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr postMarshalData,
         /* <type name="ClosureNotify" type="GClosureNotify" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        /* transfer-ownership:none direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Lib.GObject.Closure.UnmanagedStruct*, void> postMarshalNotify);
 
         /// <summary>
@@ -310,6 +311,7 @@ namespace GISharp.Lib.GObject
             var closure_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)UnsafeHandle;
             g_closure_invalidate(closure_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -371,6 +373,7 @@ namespace GISharp.Lib.GObject
                     var invocationHint_ = (System.IntPtr)invocationHint;
                     g_closure_invoke(closure_, returnValue_, nParamValues_, paramValues_, invocationHint_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
                 }
             }
         }
@@ -387,7 +390,7 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         private static extern GISharp.Lib.GObject.Closure.UnmanagedStruct* g_closure_ref(
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -542,7 +545,7 @@ namespace GISharp.Lib.GObject
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr marshalData,
         /* <type name="ClosureMarshal" type="GClosureMarshal" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        /* transfer-ownership:none direction:in */
         delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Closure.UnmanagedStruct*, GISharp.Lib.GObject.Value*, uint, GISharp.Lib.GObject.Value*, System.IntPtr, System.IntPtr, void> metaMarshal);
 
         /// <summary>
@@ -635,7 +638,7 @@ namespace GISharp.Lib.GObject
         /* transfer-ownership:none direction:in */
         private static extern void g_closure_unref(
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GObject.Closure.UnmanagedStruct* closure);
 
         /// <inheritdoc/>

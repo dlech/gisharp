@@ -32,7 +32,7 @@ namespace GISharp.Lib.Gio
         /// the parameters to use to construct the object
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the operation
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the operation
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object, %NULL to ignore.
@@ -92,6 +92,7 @@ namespace GISharp.Lib.Gio
                 var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
                 g_async_initable_newv_async(objectType_, nParameters_, parameters_, ioPriority_, cancellable_, callback_, userData_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(cancellable);
                 return completionSource.Task;
             }
         }
@@ -232,7 +233,7 @@ namespace GISharp.Lib.Gio
         /// a #GAsyncInitable.
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the operation
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the operation
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object, %NULL to ignore.
@@ -278,6 +279,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_async_initable_init_async(initable_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(initable);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 

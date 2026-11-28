@@ -4,6 +4,7 @@
 namespace GISharp.Lib.GLib
 {
     /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType']/*" />
+    [GISharp.Runtime.SinceAttribute("2.24")]
     [GISharp.Runtime.GTypeAttribute("GVariantType", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class VariantType : GISharp.Runtime.Boxed, System.IEquatable<VariantType>
     {
@@ -20,7 +21,7 @@ namespace GISharp.Lib.GLib
         public GISharp.Lib.GLib.VariantType Element { get => GetElement(); }
 
         /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.First']/*" />
-        public GISharp.Lib.GLib.VariantType First { get => GetFirst(); }
+        public GISharp.Lib.GLib.VariantType? First { get => GetFirst(); }
 
         /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.IsArray']/*" />
         public bool IsArray { get => GetIsArray(); }
@@ -68,21 +69,23 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a new #GVariantType corresponding to the type string given
-        /// by @type_string.  It is appropriate to call g_variant_type_free() on
-        /// the return value.
+        /// Creates a new [type@GLib.VariantType] corresponding to the type string given
+        /// by @type_string.
         /// </summary>
         /// <remarks>
         /// <para>
+        /// It is appropriate to call [method@GLib.VariantType.free] on the return value.
+        /// </para>
+        /// <para>
         /// It is a programmer error to call this function with an invalid type
-        /// string.  Use g_variant_type_string_is_valid() if you are unsure.
+        /// string.  Use [func@GLib.VariantType.string_is_valid] if you are unsure.
         /// </para>
         /// </remarks>
         /// <param name="typeString">
-        /// a valid GVariant type string
+        /// a valid [GVariant type string](./struct.VariantType.html#gvariant-type-strings)
         /// </param>
         /// <returns>
-        /// a new #GVariantType
+        /// a new [type@GLib.VariantType]
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.24")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -116,15 +119,14 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// It is appropriate to call g_variant_type_free() on the return value.
+        /// It is appropriate to call [method@GLib.VariantType.first] on the return value.
         /// </para>
         /// </remarks>
         /// <param name="element">
-        /// a #GVariantType
+        /// an element type
         /// </param>
         /// <returns>
-        /// a new array #GVariantType
-        /// 
+        /// a new array type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -144,6 +146,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_type_new_array(element_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(element);
             return ret;
         }
 
@@ -153,18 +156,17 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// It is appropriate to call g_variant_type_free() on the return value.
+        /// It is appropriate to call [method@GLib.VariantType.free] on the return value.
         /// </para>
         /// </remarks>
         /// <param name="key">
-        /// a basic #GVariantType
+        /// a basic type to use for the key
         /// </param>
         /// <param name="value">
-        /// a #GVariantType
+        /// a type to use for the value
         /// </param>
         /// <returns>
-        /// a new dictionary entry #GVariantType
-        /// 
+        /// a new dictionary entry type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -188,24 +190,25 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_type_new_dict_entry(key_,value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(key);
+            System.GC.KeepAlive(value);
             return ret;
         }
 
         /// <summary>
-        /// Constructs the type corresponding to a maybe instance containing
-        /// type @type or Nothing.
+        /// Constructs the type corresponding to a ‘maybe’ instance containing
+        /// type @type or `Nothing`.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// It is appropriate to call g_variant_type_free() on the return value.
+        /// It is appropriate to call [method@GLib.VariantType.free] on the return value.
         /// </para>
         /// </remarks>
         /// <param name="element">
-        /// a #GVariantType
+        /// an element type
         /// </param>
         /// <returns>
-        /// a new maybe #GVariantType
-        /// 
+        /// a new ‘maybe’ type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -225,6 +228,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_type_new_maybe(element_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(element);
             return ret;
         }
 
@@ -233,22 +237,21 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// @length is the number of items in @items, or -1 to indicate that
-        /// @items is %NULL-terminated.
+        /// @length is the number of items in @items, or `-1` to indicate that
+        /// @items is `NULL`-terminated.
         /// </para>
         /// <para>
-        /// It is appropriate to call g_variant_type_free() on the return value.
+        /// It is appropriate to call [method@GLib.VariantType.free] on the return value.
         /// </para>
         /// </remarks>
         /// <param name="items">
-        /// an array of #GVariantTypes, one for each item
+        /// an array of types, one for each item
         /// </param>
         /// <param name="length">
-        /// the length of @items, or -1
+        /// the length of @items, or `-1`
         /// </param>
         /// <returns>
-        /// a new tuple #GVariantType
-        /// 
+        /// a new tuple type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -286,15 +289,15 @@ namespace GISharp.Lib.GLib
         private static extern GISharp.Lib.GLib.VariantType.UnmanagedStruct* g_variant_type_checked_(
 /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-byte* arg0);
-        static partial void CheckCheckedArgs(GISharp.Runtime.UnownedUtf8 arg0);
+byte* typeString);
+        static partial void CheckCheckedArgs(GISharp.Runtime.UnownedUtf8 typeString);
 
         /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.Checked(GISharp.Runtime.UnownedUtf8)']/*" />
-        public static GISharp.Lib.GLib.VariantType Checked(GISharp.Runtime.UnownedUtf8 arg0)
+        public static GISharp.Lib.GLib.VariantType Checked(GISharp.Runtime.UnownedUtf8 typeString)
         {
-            CheckCheckedArgs(arg0);
-            var arg0_ = (byte*)arg0.UnsafeHandle;
-            var ret_ = g_variant_type_checked_(arg0_);
+            CheckCheckedArgs(typeString);
+            var typeString_ = (byte*)typeString.UnsafeHandle;
+            var ret_ = g_variant_type_checked_(typeString_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
             return ret;
@@ -321,16 +324,20 @@ byte* typeString);
         }
 
         /// <summary>
-        /// Checks if @type_string is a valid GVariant type string.  This call is
-        /// equivalent to calling g_variant_type_string_scan() and confirming
-        /// that the following character is a nul terminator.
+        /// Checks if @type_string is a valid
+        /// [GVariant type string](./struct.VariantType.html#gvariant-type-strings).
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This call is equivalent to calling [func@GLib.VariantType.string_scan] and
+        /// confirming that the following character is a nul terminator.
+        /// </para>
+        /// </remarks>
         /// <param name="typeString">
         /// a pointer to any string
         /// </param>
         /// <returns>
-        /// %TRUE if @type_string is exactly one valid type string
-        /// 
+        /// true if @type_string is exactly one valid type string
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -355,10 +362,12 @@ byte* typeString);
 
         /// <summary>
         /// Scan for a single complete and valid GVariant type string in @string.
-        /// The memory pointed to by @limit (or bytes beyond it) is never
-        /// accessed.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// The memory pointed to by @limit (or bytes beyond it) is never
+        /// accessed.
+        /// </para>
         /// <para>
         /// If a valid type string is found, @endptr is updated to point to the
         /// first character past the end of the string that was found and %TRUE
@@ -370,20 +379,20 @@ byte* typeString);
         /// </para>
         /// <para>
         /// For the simple case of checking if a string is a valid type string,
-        /// see g_variant_type_string_is_valid().
+        /// see [func@GLib.VariantType.string_is_valid].
         /// </para>
         /// </remarks>
         /// <param name="string">
         /// a pointer to any string
         /// </param>
         /// <param name="limit">
-        /// the end of @string, or %NULL
+        /// the end of @string
         /// </param>
         /// <param name="endptr">
-        /// location to store the end pointer, or %NULL
+        /// location to store the end pointer
         /// </param>
         /// <returns>
-        /// %TRUE if a valid type string was found
+        /// true if a valid type string was found
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.24")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -422,15 +431,19 @@ byte* typeString);
         private static extern GISharp.Runtime.GType g_variant_type_get_gtype();
 
         /// <summary>
-        /// Makes a copy of a #GVariantType.  It is appropriate to call
-        /// g_variant_type_free() on the return value.  @type may not be %NULL.
+        /// Makes a copy of a [type@GLib.VariantType].
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// It is appropriate to call [method@GLib.VariantType.free] on the return value.
+        /// @type may not be `NULL`.
+        /// </para>
+        /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to copy
         /// </param>
         /// <returns>
-        /// a new #GVariantType
-        /// 
+        /// a new [type@GLib.VariantType]
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -442,16 +455,19 @@ byte* typeString);
         GISharp.Lib.GLib.VariantType.UnmanagedStruct* type);
 
         /// <summary>
-        /// Returns a newly-allocated copy of the type string corresponding to
-        /// @type.  The returned string is nul-terminated.  It is appropriate to
-        /// call g_free() on the return value.
+        /// Returns a newly-allocated copy of the type string corresponding to @type.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The returned string is nul-terminated.  It is appropriate to call
+        /// [func@GLib.free] on the return value.
+        /// </para>
+        /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to copy
         /// </param>
         /// <returns>
         /// the corresponding type string
-        /// 
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -471,23 +487,23 @@ byte* typeString);
             var ret_ = g_variant_type_dup_string(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Determines the element type of an array or maybe type.
+        /// Determines the element type of an array or ‘maybe’ type.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function may only be used with array or maybe types.
+        /// This function may only be used with array or ‘maybe’ types.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// an array or maybe #GVariantType
+        /// an array or ‘maybe’ type
         /// </param>
         /// <returns>
         /// the element type of @type
-        /// 
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -506,6 +522,7 @@ byte* typeString);
             var ret_ = g_variant_type_element(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -514,26 +531,25 @@ byte* typeString);
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Only returns %TRUE if the types are exactly equal.  Even if one type
-        /// is an indefinite type and the other is a subtype of it, %FALSE will
+        /// Only returns true if the types are exactly equal.  Even if one type
+        /// is an indefinite type and the other is a subtype of it, false will
         /// be returned if they are not exactly equal.  If you want to check for
-        /// subtypes, use g_variant_type_is_subtype_of().
+        /// subtypes, use [method@GLib.VariantType.is_subtype_of].
         /// </para>
         /// <para>
-        /// The argument types of @type1 and @type2 are only #gconstpointer to
-        /// allow use with #GHashTable without function pointer casting.  For
-        /// both arguments, a valid #GVariantType must be provided.
+        /// The argument types of @type1 and @type2 are only `gconstpointer` to
+        /// allow use with [type@GLib.HashTable] without function pointer casting.  For
+        /// both arguments, a valid [type@GLib.VariantType] must be provided.
         /// </para>
         /// </remarks>
         /// <param name="type1">
-        /// a #GVariantType
+        /// type to compare
         /// </param>
         /// <param name="type2">
-        /// a #GVariantType
+        /// another type to compare
         /// </param>
         /// <returns>
-        /// %TRUE if @type1 and @type2 are exactly equal
-        /// 
+        /// true if @type1 and @type2 are exactly equal
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -562,6 +578,8 @@ byte* typeString);
             var ret_ = g_variant_type_equal(type1_,type2_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(type2);
             return ret;
         }
 
@@ -596,62 +614,63 @@ byte* typeString);
         /// <para>
         /// This function may only be used with tuple or dictionary entry types,
         /// but must not be used with the generic tuple type
-        /// %G_VARIANT_TYPE_TUPLE.
+        /// `G_VARIANT_TYPE_TUPLE`.
         /// </para>
         /// <para>
         /// In the case of a dictionary entry type, this returns the type of
         /// the key.
         /// </para>
         /// <para>
-        /// %NULL is returned in case of @type being %G_VARIANT_TYPE_UNIT.
+        /// `NULL` is returned in case of @type being `G_VARIANT_TYPE_UNIT`.
         /// </para>
         /// <para>
-        /// This call, together with g_variant_type_next() provides an iterator
+        /// This call, together with [method@GLib.VariantType.next] provides an iterator
         /// interface over tuple and dictionary entry types.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a tuple or dictionary entry #GVariantType
+        /// a tuple or dictionary entry type
         /// </param>
         /// <returns>
-        /// the first item type of @type, or %NULL
-        /// 
+        /// the first item type of @type, or `NULL`
+        ///   if the type has no item types
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="VariantType" type="const GVariantType*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern GISharp.Lib.GLib.VariantType.UnmanagedStruct* g_variant_type_first(
         /* <type name="VariantType" type="const GVariantType*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.VariantType.UnmanagedStruct* type);
         partial void CheckGetFirstArgs();
 
-        private GISharp.Lib.GLib.VariantType GetFirst()
+        private GISharp.Lib.GLib.VariantType? GetFirst()
         {
             CheckGetFirstArgs();
             var type_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_variant_type_first(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Frees a #GVariantType that was allocated with
-        /// g_variant_type_copy(), g_variant_type_new() or one of the container
-        /// type constructor functions.
+        /// Frees a [type@GLib.VariantType] that was allocated with
+        /// [method@GLib.VariantType.copy], [ctor@GLib.VariantType.new] or one of the
+        /// container type constructor functions.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// In the case that @type is %NULL, this function does nothing.
+        /// In the case that @type is `NULL`, this function does nothing.
         /// </para>
         /// <para>
         /// Since 2.24
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType, or %NULL
+        /// type to free
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -674,16 +693,19 @@ byte* typeString);
         }
 
         /// <summary>
-        /// Returns the length of the type string corresponding to the given
-        /// @type.  This function must be used to determine the valid extent of
-        /// the memory region returned by g_variant_type_peek_string().
+        /// Returns the length of the type string corresponding to the given @type.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function must be used to determine the valid extent of
+        /// the memory region returned by [method@GLib.VariantType.peek_string].
+        /// </para>
+        /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to measure
         /// </param>
         /// <returns>
         /// the length of the corresponding type string
-        /// 
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -699,17 +721,16 @@ byte* typeString);
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The argument type of @type is only #gconstpointer to allow use with
-        /// #GHashTable without function pointer casting.  A valid
-        /// #GVariantType must be provided.
+        /// The argument type of @type is only `gconstpointer` to allow use with
+        /// [type@GLib.HashTable] without function pointer casting.  A valid
+        /// [type@GLib.VariantType] must be provided.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to hash
         /// </param>
         /// <returns>
         /// the hash value
-        /// 
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -729,26 +750,28 @@ byte* typeString);
             var ret_ = g_variant_type_hash(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.Int32)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Determines if the given @type is an array type.  This is true if the
-        /// type string for @type starts with an 'a'.
+        /// Determines if the given @type is an array type.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function returns %TRUE for any indefinite type for which every
-        /// definite subtype is an array type -- %G_VARIANT_TYPE_ARRAY, for
+        /// This is true if the type string for @type starts with an `a`.
+        /// </para>
+        /// <para>
+        /// This function returns true for any indefinite type for which every
+        /// definite subtype is an array type — `G_VARIANT_TYPE_ARRAY`, for
         /// example.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to check
         /// </param>
         /// <returns>
-        /// %TRUE if @type is an array type
-        /// 
+        /// true if @type is an array type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -767,6 +790,7 @@ byte* typeString);
             var ret_ = g_variant_type_is_array(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -782,16 +806,15 @@ byte* typeString);
         /// Only a basic type may be used as the key of a dictionary entry.
         /// </para>
         /// <para>
-        /// This function returns %FALSE for all indefinite types except
-        /// %G_VARIANT_TYPE_BASIC.
+        /// This function returns `FALSE` for all indefinite types except
+        /// `G_VARIANT_TYPE_BASIC`.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to check
         /// </param>
         /// <returns>
-        /// %TRUE if @type is a basic type
-        /// 
+        /// true if @type is a basic type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -810,6 +833,7 @@ byte* typeString);
             var ret_ = g_variant_type_is_basic(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -822,17 +846,16 @@ byte* typeString);
         /// entry types plus the variant type.
         /// </para>
         /// <para>
-        /// This function returns %TRUE for any indefinite type for which every
-        /// definite subtype is a container -- %G_VARIANT_TYPE_ARRAY, for
+        /// This function returns true for any indefinite type for which every
+        /// definite subtype is a container — `G_VARIANT_TYPE_ARRAY`, for
         /// example.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to check
         /// </param>
         /// <returns>
-        /// %TRUE if @type is a container type
-        /// 
+        /// true if @type is a container type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -851,6 +874,7 @@ byte* typeString);
             var ret_ = g_variant_type_is_container(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -860,22 +884,21 @@ byte* typeString);
         /// <remarks>
         /// <para>
         /// A type is definite if its type string does not contain any indefinite
-        /// type characters ('*', '?', or 'r').
+        /// type characters (`*`, `?`, or `r`).
         /// </para>
         /// <para>
-        /// A #GVariant instance may not have an indefinite type, so calling
-        /// this function on the result of g_variant_get_type() will always
-        /// result in %TRUE being returned.  Calling this function on an
-        /// indefinite type like %G_VARIANT_TYPE_ARRAY, however, will result in
-        /// %FALSE being returned.
+        /// A [type@GLib.Variant] instance may not have an indefinite type, so calling
+        /// this function on the result of [method@GLib.Variant.get_type] will always
+        /// result in true being returned.  Calling this function on an
+        /// indefinite type like `G_VARIANT_TYPE_ARRAY`, however, will result in
+        /// `FALSE` being returned.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to check
         /// </param>
         /// <returns>
-        /// %TRUE if @type is definite
-        /// 
+        /// true if @type is definite
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -894,26 +917,28 @@ byte* typeString);
             var ret_ = g_variant_type_is_definite(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Determines if the given @type is a dictionary entry type.  This is
-        /// true if the type string for @type starts with a '{'.
+        /// Determines if the given @type is a dictionary entry type.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function returns %TRUE for any indefinite type for which every
-        /// definite subtype is a dictionary entry type --
-        /// %G_VARIANT_TYPE_DICT_ENTRY, for example.
+        /// This is true if the type string for @type starts with a `{`.
+        /// </para>
+        /// <para>
+        /// This function returns true for any indefinite type for which every
+        /// definite subtype is a dictionary entry type —
+        /// `G_VARIANT_TYPE_DICT_ENTRY`, for example.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to check
         /// </param>
         /// <returns>
-        /// %TRUE if @type is a dictionary entry type
-        /// 
+        /// true if @type is a dictionary entry type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -932,26 +957,28 @@ byte* typeString);
             var ret_ = g_variant_type_is_dict_entry(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Determines if the given @type is a maybe type.  This is true if the
-        /// type string for @type starts with an 'm'.
+        /// Determines if the given @type is a ‘maybe’ type.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function returns %TRUE for any indefinite type for which every
-        /// definite subtype is a maybe type -- %G_VARIANT_TYPE_MAYBE, for
+        /// This is true if the type string for @type starts with an `m`.
+        /// </para>
+        /// <para>
+        /// This function returns true for any indefinite type for which every
+        /// definite subtype is a ‘maybe’ type — `G_VARIANT_TYPE_MAYBE`, for
         /// example.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to check
         /// </param>
         /// <returns>
-        /// %TRUE if @type is a maybe type
-        /// 
+        /// true if @type is a ‘maybe’ type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -970,6 +997,7 @@ byte* typeString);
             var ret_ = g_variant_type_is_maybe(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -978,20 +1006,19 @@ byte* typeString);
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function returns %TRUE if @type is a subtype of @supertype.  All
+        /// This function returns true if @type is a subtype of @supertype.  All
         /// types are considered to be subtypes of themselves.  Aside from that,
         /// only indefinite types can have subtypes.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to check
         /// </param>
         /// <param name="supertype">
-        /// a #GVariantType
+        /// type of potential supertype
         /// </param>
         /// <returns>
-        /// %TRUE if @type is a subtype of @supertype
-        /// 
+        /// true if @type is a subtype of @supertype
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1015,27 +1042,30 @@ byte* typeString);
             var ret_ = g_variant_type_is_subtype_of(type_,supertype_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(supertype);
             return ret;
         }
 
         /// <summary>
-        /// Determines if the given @type is a tuple type.  This is true if the
-        /// type string for @type starts with a '(' or if @type is
-        /// %G_VARIANT_TYPE_TUPLE.
+        /// Determines if the given @type is a tuple type.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function returns %TRUE for any indefinite type for which every
-        /// definite subtype is a tuple type -- %G_VARIANT_TYPE_TUPLE, for
+        /// This is true if the type string for @type starts with a `(` or if @type is
+        /// `G_VARIANT_TYPE_TUPLE`.
+        /// </para>
+        /// <para>
+        /// This function returns true for any indefinite type for which every
+        /// definite subtype is a tuple type — `G_VARIANT_TYPE_TUPLE`, for
         /// example.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to check
         /// </param>
         /// <returns>
-        /// %TRUE if @type is a tuple type
-        /// 
+        /// true if @type is a tuple type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1054,6 +1084,7 @@ byte* typeString);
             var ret_ = g_variant_type_is_tuple(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1061,11 +1092,10 @@ byte* typeString);
         /// Determines if the given @type is the variant type.
         /// </summary>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to check
         /// </param>
         /// <returns>
-        /// %TRUE if @type is the variant type
-        /// 
+        /// true if @type is the variant type
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1084,6 +1114,7 @@ byte* typeString);
             var ret_ = g_variant_type_is_variant(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1094,15 +1125,14 @@ byte* typeString);
         /// <para>
         /// This function may only be used with a dictionary entry type.  Other
         /// than the additional restriction, this call is equivalent to
-        /// g_variant_type_first().
+        /// [method@GLib.VariantType.first].
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a dictionary entry #GVariantType
+        /// a dictionary entry type
         /// </param>
         /// <returns>
         /// the key type of the dictionary entry
-        /// 
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1121,6 +1151,7 @@ byte* typeString);
             var ret_ = g_variant_type_key(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1132,19 +1163,18 @@ byte* typeString);
         /// <para>
         /// This function may only be used with tuple or dictionary entry types,
         /// but must not be used with the generic tuple type
-        /// %G_VARIANT_TYPE_TUPLE.
+        /// `G_VARIANT_TYPE_TUPLE`.
         /// </para>
         /// <para>
         /// In the case of a dictionary entry type, this function will always
-        /// return 2.
+        /// return `2`.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a tuple or dictionary entry #GVariantType
+        /// a tuple or dictionary entry type
         /// </param>
         /// <returns>
         /// the number of items in @type
-        /// 
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1163,6 +1193,7 @@ byte* typeString);
             var ret_ = g_variant_type_n_items(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1173,28 +1204,28 @@ byte* typeString);
         /// <remarks>
         /// <para>
         /// @type must be the result of a previous call to
-        /// g_variant_type_first() or g_variant_type_next().
+        /// [method@GLib.VariantType.first] or [method@GLib.VariantType.next].
         /// </para>
         /// <para>
         /// If called on the key type of a dictionary entry then this call
         /// returns the value type.  If called on the value type of a dictionary
-        /// entry then this call returns %NULL.
+        /// entry then this call returns `NULL`.
         /// </para>
         /// <para>
-        /// For tuples, %NULL is returned when @type is the last item in a tuple.
+        /// For tuples, `NULL` is returned when @type is the last item in the tuple.
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType from a previous call
+        /// a type from a previous call
         /// </param>
         /// <returns>
-        /// the next #GVariantType after @type, or %NULL
-        /// 
+        /// the next type after @type, or `NULL` if
+        ///   there are no further types
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="VariantType" type="const GVariantType*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern GISharp.Lib.GLib.VariantType.UnmanagedStruct* g_variant_type_next(
         /* <type name="VariantType" type="const GVariantType*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -1202,32 +1233,34 @@ byte* typeString);
         partial void CheckNextArgs();
 
         /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.Next()']/*" />
-        public GISharp.Lib.GLib.VariantType Next()
+        public GISharp.Lib.GLib.VariantType? Next()
         {
             CheckNextArgs();
             var type_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_variant_type_next(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Returns the type string corresponding to the given @type.  The
-        /// result is not nul-terminated; in order to determine its length you
-        /// must call g_variant_type_get_string_length().
+        /// Returns the type string corresponding to the given @type.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// To get a nul-terminated string, see g_variant_type_dup_string().
+        /// The result is not nul-terminated; in order to determine its length you
+        /// must call [method@GLib.VariantType.get_string_length].
+        /// </para>
+        /// <para>
+        /// To get a nul-terminated string, see [method@GLib.VariantType.dup_string].
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType
+        /// type to peek at
         /// </param>
         /// <returns>
         /// the corresponding type string (not nul-terminated)
-        /// 
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1247,11 +1280,10 @@ byte* typeString);
         /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a dictionary entry #GVariantType
+        /// a dictionary entry type
         /// </param>
         /// <returns>
         /// the value type of the dictionary entry
-        /// 
         /// Since 2.24
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1270,6 +1302,7 @@ byte* typeString);
             var ret_ = g_variant_type_value(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

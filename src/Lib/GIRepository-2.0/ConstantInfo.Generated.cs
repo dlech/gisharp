@@ -50,6 +50,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_constant_info_get_type(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GIRepository.TypeInfo.GetInstance<GISharp.Lib.GIRepository.TypeInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

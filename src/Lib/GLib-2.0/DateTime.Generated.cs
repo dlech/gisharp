@@ -6,7 +6,7 @@ namespace GISharp.Lib.GLib
     /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime']/*" />
     [GISharp.Runtime.SinceAttribute("2.26")]
     [GISharp.Runtime.GTypeAttribute("GDateTime", IsProxyForUnmanagedType = true)]
-    public sealed unsafe partial class DateTime : GISharp.Runtime.Boxed, System.IComparable<DateTime>
+    public sealed unsafe partial class DateTime : GISharp.Runtime.Boxed, System.IComparable<DateTime>, System.IEquatable<DateTime>
     {
         private static readonly GISharp.Runtime.GType _GType = g_date_time_get_type();
 
@@ -205,6 +205,7 @@ namespace GISharp.Lib.GLib
             var seconds_ = (double)seconds;
             var ret_ = g_date_time_new(tz_,year_,month_,day_,hour_,minute_,seconds_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(tz);
             return ret_;
         }
 
@@ -217,7 +218,7 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Creates a #GDateTime corresponding to the given
         /// [ISO 8601 formatted string](https://en.wikipedia.org/wiki/ISO_8601)
-        /// @text. ISO 8601 strings of the form &lt;date&gt;&lt;sep&gt;&lt;time&gt;&lt;tz&gt; are supported, with
+        /// @text. ISO 8601 strings of the form `&lt;date&gt;&lt;sep&gt;&lt;time&gt;&lt;tz&gt;` are supported, with
         /// some extensions from [RFC 3339](https://tools.ietf.org/html/rfc3339) as
         /// mentioned below.
         /// </summary>
@@ -228,12 +229,12 @@ namespace GISharp.Lib.GLib
         /// `23:59:59`.
         /// </para>
         /// <para>
-        /// &lt;sep&gt; is the separator and can be either 'T', 't' or ' '. The latter two
+        /// `&lt;sep&gt;` is the separator and can be either 'T', 't' or ' '. The latter two
         /// separators are an extension from
         /// [RFC 3339](https://tools.ietf.org/html/rfc3339#section-5.6).
         /// </para>
         /// <para>
-        /// &lt;date&gt; is in the form:
+        /// `&lt;date&gt;` is in the form:
         /// </para>
         /// <para>
         /// - `YYYY-MM-DD` - Year/month/day, e.g. 2016-08-24.
@@ -245,14 +246,14 @@ namespace GISharp.Lib.GLib
         /// - `YYYYWwwD` - Same as above without dividers.
         /// </para>
         /// <para>
-        /// &lt;time&gt; is in the form:
+        /// `&lt;time&gt;` is in the form:
         /// </para>
         /// <para>
         /// - `hh:mm:ss(.sss)` - Hours, minutes, seconds (subseconds), e.g. 22:10:42.123.
         /// - `hhmmss(.sss)` - Same as above without dividers.
         /// </para>
         /// <para>
-        /// &lt;tz&gt; is an optional timezone suffix of the form:
+        /// `&lt;tz&gt;` is an optional timezone suffix of the form:
         /// </para>
         /// <para>
         /// - `Z` - UTC.
@@ -305,6 +306,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_new_from_iso8601(text_,defaultTz_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(defaultTz);
             return ret;
         }
 
@@ -459,6 +461,52 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
+        /// Creates a [struct@GLib.DateTime] corresponding to the given Unix time @t in the
+        /// local time zone.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Unix time is the number of microseconds that have elapsed since 1970-01-01
+        /// 00:00:00 UTC, regardless of the local time offset.
+        /// </para>
+        /// <para>
+        /// This call can fail (returning `NULL`) if @t represents a time outside
+        /// of the supported range of #GDateTime.
+        /// </para>
+        /// <para>
+        /// You should release the return value by calling [method@GLib.DateTime.unref]
+        /// when you are done with it.
+        /// </para>
+        /// </remarks>
+        /// <param name="usecs">
+        /// the Unix time in microseconds
+        /// </param>
+        /// <returns>
+        /// a new [struct@GLib.DateTime], or `NULL`
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="DateTime" type="GDateTime*" is-pointer="1" /> */
+        /* transfer-ownership:full nullable:1 direction:in */
+        private static extern GISharp.Lib.GLib.DateTime.UnmanagedStruct* g_date_time_new_from_unix_local_usec(
+        /* <type name="gint64" type="gint64" /> */
+        /* transfer-ownership:none direction:in */
+        long usecs);
+        static partial void CheckFromUnixLocalUsecArgs(long usecs);
+
+        /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.FromUnixLocalUsec(long)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        public static GISharp.Lib.GLib.DateTime? FromUnixLocalUsec(long usecs)
+        {
+            CheckFromUnixLocalUsecArgs(usecs);
+            var usecs_ = (long)usecs;
+            var ret_ = g_date_time_new_from_unix_local_usec(usecs_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            return ret;
+        }
+
+        /// <summary>
         /// Creates a #GDateTime corresponding to the given Unix time @t in UTC.
         /// </summary>
         /// <remarks>
@@ -498,6 +546,51 @@ namespace GISharp.Lib.GLib
             CheckFromUnixUtcArgs(t);
             var t_ = (long)t;
             var ret_ = g_date_time_new_from_unix_utc(t_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            return ret;
+        }
+
+        /// <summary>
+        /// Creates a [struct@GLib.DateTime] corresponding to the given Unix time @t in UTC.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Unix time is the number of microseconds that have elapsed since 1970-01-01
+        /// 00:00:00 UTC.
+        /// </para>
+        /// <para>
+        /// This call can fail (returning `NULL`) if @t represents a time outside
+        /// of the supported range of #GDateTime.
+        /// </para>
+        /// <para>
+        /// You should release the return value by calling [method@GLib.DateTime.unref]
+        /// when you are done with it.
+        /// </para>
+        /// </remarks>
+        /// <param name="usecs">
+        /// the Unix time in microseconds
+        /// </param>
+        /// <returns>
+        /// a new [struct@GLib.DateTime], or `NULL`
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="DateTime" type="GDateTime*" is-pointer="1" /> */
+        /* transfer-ownership:full nullable:1 direction:in */
+        private static extern GISharp.Lib.GLib.DateTime.UnmanagedStruct* g_date_time_new_from_unix_utc_usec(
+        /* <type name="gint64" type="gint64" /> */
+        /* transfer-ownership:none direction:in */
+        long usecs);
+        static partial void CheckFromUnixUtcUsecArgs(long usecs);
+
+        /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.FromUnixUtcUsec(long)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        public static GISharp.Lib.GLib.DateTime? FromUnixUtcUsec(long usecs)
+        {
+            CheckFromUnixUtcUsecArgs(usecs);
+            var usecs_ = (long)usecs;
+            var ret_ = g_date_time_new_from_unix_utc_usec(usecs_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
             return ret;
@@ -616,6 +709,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_new_now(tz_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(tz);
             return ret;
         }
 
@@ -788,6 +882,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_compare(dt1_,dt2_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(dt1);
+            System.GC.KeepAlive(dt2);
             return ret;
         }
 
@@ -863,6 +959,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_add(datetime_,timespan_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -903,6 +1000,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_add_days(datetime_,days_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -978,6 +1076,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_add_full(datetime_,years_,months_,days_,hours_,minutes_,seconds_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1018,6 +1117,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_add_hours(datetime_,hours_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1058,6 +1158,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_add_minutes(datetime_,minutes_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1106,6 +1207,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_add_months(datetime_,months_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1146,6 +1248,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_add_seconds(datetime_,seconds_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1186,6 +1289,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_add_weeks(datetime_,weeks_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1232,6 +1336,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_add_years(datetime_,years_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1273,6 +1378,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_difference(end_,begin_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.GLib.TimeSpan)ret_;
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(begin);
             return ret;
         }
 
@@ -1288,6 +1395,9 @@ namespace GISharp.Lib.GLib
         /// <param name="dt1">
         /// a #GDateTime
         /// </param>
+        /// <param name="dt2">
+        /// a #GDateTime
+        /// </param>
         /// <returns>
         /// %TRUE if @dt1 and @dt2 are equal
         /// </returns>
@@ -1298,19 +1408,53 @@ namespace GISharp.Lib.GLib
         private static extern GISharp.Runtime.Boolean g_date_time_equal(
         /* <type name="DateTime" type="gconstpointer" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.GLib.DateTime.UnmanagedStruct* dt1);
-        partial void CheckEqualArgs();
+        GISharp.Lib.GLib.DateTime.UnmanagedStruct* dt1,
+        /* <type name="DateTime" type="gconstpointer" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.GLib.DateTime.UnmanagedStruct* dt2);
+        partial void CheckEqualsArgs(GISharp.Lib.GLib.DateTime dt2);
 
-        /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.Equal()']/*" />
+        /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.Equals(GISharp.Lib.GLib.DateTime?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public bool Equal()
+        public bool Equals(GISharp.Lib.GLib.DateTime? dt2)
         {
-            CheckEqualArgs();
+            if (dt2 is null)
+            {
+                return false;
+            }
+
+            CheckEqualsArgs(dt2);
             var dt1_ = (GISharp.Lib.GLib.DateTime.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = g_date_time_equal(dt1_);
+            var dt2_ = (GISharp.Lib.GLib.DateTime.UnmanagedStruct*)dt2.UnsafeHandle;
+            var ret_ = g_date_time_equal(dt1_,dt2_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(dt2);
             return ret;
+        }
+
+        /// <inheritdoc/>
+        public override bool Equals(object? other)
+        {
+            if (other is GISharp.Lib.GLib.DateTime dateTime)
+            {
+                return Equals(dateTime);
+            }
+
+            return base.Equals(other);
+        }
+
+        /// <inheritdoc/>
+        public static bool operator ==(GISharp.Lib.GLib.DateTime? a, GISharp.Lib.GLib.DateTime? b)
+        {
+            return a?.Equals(b) ?? b is null;
+        }
+
+        /// <inheritdoc/>
+        public static System.Boolean operator !=(GISharp.Lib.GLib.DateTime? a, GISharp.Lib.GLib.DateTime? b)
+        {
+            return !(a?.Equals(b) ?? b is null);
         }
 
         /// <summary>
@@ -1319,109 +1463,138 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// <para>
         /// The format strings understood by this function are a subset of the
-        /// strftime() format language as specified by C99.  The \%D, \%U and \%W
-        /// conversions are not supported, nor is the 'E' modifier.  The GNU
-        /// extensions \%k, \%l, \%s and \%P are supported, however, as are the
-        /// '0', '_' and '-' modifiers. The Python extension \%f is also supported.
+        /// `strftime()` format language as specified by C99.  The `%D`, `%U` and `%W`
+        /// conversions are not supported, nor is the `E` modifier.  The GNU
+        /// extensions `%k`, `%l`, `%s` and `%P` are supported, however, as are the
+        /// `0`, `_` and `-` modifiers. The Python extension `%f` is also supported.
         /// </para>
         /// <para>
-        /// In contrast to strftime(), this function always produces a UTF-8
+        /// In contrast to `strftime()`, this function always produces a UTF-8
         /// string, regardless of the current locale.  Note that the rendering of
-        /// many formats is locale-dependent and may not match the strftime()
+        /// many formats is locale-dependent and may not match the `strftime()`
         /// output exactly.
         /// </para>
         /// <para>
         /// The following format specifiers are supported:
         /// </para>
         /// <para>
-        /// - \%a: the abbreviated weekday name according to the current locale
-        /// - \%A: the full weekday name according to the current locale
-        /// - \%b: the abbreviated month name according to the current locale
-        /// - \%B: the full month name according to the current locale
-        /// - \%c: the preferred date and time representation for the current locale
-        /// - \%C: the century number (year/100) as a 2-digit integer (00-99)
-        /// - \%d: the day of the month as a decimal number (range 01 to 31)
-        /// - \%e: the day of the month as a decimal number (range 1 to 31);
-        ///   single digits are preceded by a figure space
-        /// - \%F: equivalent to `%Y-%m-%d` (the ISO 8601 date format)
-        /// - \%g: the last two digits of the ISO 8601 week-based year as a
-        ///   decimal number (00-99). This works well with \%V and \%u.
-        /// - \%G: the ISO 8601 week-based year as a decimal number. This works
-        ///   well with \%V and \%u.
-        /// - \%h: equivalent to \%b
-        /// - \%H: the hour as a decimal number using a 24-hour clock (range 00 to 23)
-        /// - \%I: the hour as a decimal number using a 12-hour clock (range 01 to 12)
-        /// - \%j: the day of the year as a decimal number (range 001 to 366)
-        /// - \%k: the hour (24-hour clock) as a decimal number (range 0 to 23);
-        ///   single digits are preceded by a figure space
-        /// - \%l: the hour (12-hour clock) as a decimal number (range 1 to 12);
-        ///   single digits are preceded by a figure space
-        /// - \%m: the month as a decimal number (range 01 to 12)
-        /// - \%M: the minute as a decimal number (range 00 to 59)
-        /// - \%f: the microsecond as a decimal number (range 000000 to 999999)
-        /// - \%p: either "AM" or "PM" according to the given time value, or the
+        /// - `%a`: the abbreviated weekday name according to the current locale
+        /// - `%A`: the full weekday name according to the current locale
+        /// - `%b`: the abbreviated month name according to the current locale
+        /// - `%B`: the full month name according to the current locale
+        /// - `%c`: the preferred date and time representation for the current locale
+        /// - `%C`: the century number (year/100) as a 2-digit integer (00-99)
+        /// - `%d`: the day of the month as a decimal number (range 01 to 31)
+        /// - `%e`: the day of the month as a decimal number (range 1 to 31);
+        ///   single digits are preceded by a figure space (U+2007)
+        /// - `%F`: equivalent to `%Y-%m-%d` (the ISO 8601 date format)
+        /// - `%g`: the last two digits of the ISO 8601 week-based year as a
+        ///   decimal number (00-99). This works well with `%V` and `%u`.
+        /// - `%G`: the ISO 8601 week-based year as a decimal number. This works
+        ///   well with `%V` and `%u`.
+        /// - `%h`: equivalent to `%b`
+        /// - `%H`: the hour as a decimal number using a 24-hour clock (range 00 to 23)
+        /// - `%I`: the hour as a decimal number using a 12-hour clock (range 01 to 12)
+        /// - `%j`: the day of the year as a decimal number (range 001 to 366)
+        /// - `%k`: the hour (24-hour clock) as a decimal number (range 0 to 23);
+        ///   single digits are preceded by a figure space (U+2007)
+        /// - `%l`: the hour (12-hour clock) as a decimal number (range 1 to 12);
+        ///   single digits are preceded by a figure space (U+2007)
+        /// - `%m`: the month as a decimal number (range 01 to 12)
+        /// - `%M`: the minute as a decimal number (range 00 to 59)
+        /// - `%f`: the microsecond as a decimal number (range 000000 to 999999)
+        /// - `%p`: either ‘AM’ or ‘PM’ according to the given time value, or the
         ///   corresponding  strings for the current locale.  Noon is treated as
-        ///   "PM" and midnight as "AM". Use of this format specifier is discouraged, as
-        ///   many locales have no concept of AM/PM formatting. Use \%c or \%X instead.
-        /// - \%P: like \%p but lowercase: "am" or "pm" or a corresponding string for
+        ///   ‘PM’ and midnight as ‘AM’. Use of this format specifier is discouraged, as
+        ///   many locales have no concept of AM/PM formatting. Use `%c` or `%X` instead.
+        /// - `%P`: like `%p` but lowercase: ‘am’ or ‘pm’ or a corresponding string for
         ///   the current locale. Use of this format specifier is discouraged, as
-        ///   many locales have no concept of AM/PM formatting. Use \%c or \%X instead.
-        /// - \%r: the time in a.m. or p.m. notation. Use of this format specifier is
-        ///   discouraged, as many locales have no concept of AM/PM formatting. Use \%c
-        ///   or \%X instead.
-        /// - \%R: the time in 24-hour notation (\%H:\%M)
-        /// - \%s: the number of seconds since the Epoch, that is, since 1970-01-01
+        ///   many locales have no concept of AM/PM formatting. Use `%c` or `%X` instead.
+        /// - `%r`: the time in a.m. or p.m. notation. Use of this format specifier is
+        ///   discouraged, as many locales have no concept of AM/PM formatting. Use `%c`
+        ///   or `%X` instead.
+        /// - `%R`: the time in 24-hour notation (`%H:%M`)
+        /// - `%s`: the number of seconds since the Epoch, that is, since 1970-01-01
         ///   00:00:00 UTC
-        /// - \%S: the second as a decimal number (range 00 to 60)
-        /// - \%t: a tab character
-        /// - \%T: the time in 24-hour notation with seconds (\%H:\%M:\%S)
-        /// - \%u: the ISO 8601 standard day of the week as a decimal, range 1 to 7,
-        ///    Monday being 1. This works well with \%G and \%V.
-        /// - \%V: the ISO 8601 standard week number of the current year as a decimal
+        /// - `%S`: the second as a decimal number (range 00 to 60)
+        /// - `%t`: a tab character
+        /// - `%T`: the time in 24-hour notation with seconds (`%H:%M:%S`)
+        /// - `%u`: the ISO 8601 standard day of the week as a decimal, range 1 to 7,
+        ///    Monday being 1. This works well with `%G` and `%V`.
+        /// - `%V`: the ISO 8601 standard week number of the current year as a decimal
         ///   number, range 01 to 53, where week 1 is the first week that has at
         ///   least 4 days in the new year. See g_date_time_get_week_of_year().
-        ///   This works well with \%G and \%u.
-        /// - \%w: the day of the week as a decimal, range 0 to 6, Sunday being 0.
-        ///   This is not the ISO 8601 standard format -- use \%u instead.
-        /// - \%x: the preferred date representation for the current locale without
+        ///   This works well with `%G` and `%u`.
+        /// - `%w`: the day of the week as a decimal, range 0 to 6, Sunday being 0.
+        ///   This is not the ISO 8601 standard format — use `%u` instead.
+        /// - `%x`: the preferred date representation for the current locale without
         ///   the time
-        /// - \%X: the preferred time representation for the current locale without
+        /// - `%X`: the preferred time representation for the current locale without
         ///   the date
-        /// - \%y: the year as a decimal number without the century
-        /// - \%Y: the year as a decimal number including the century
-        /// - \%z: the time zone as an offset from UTC (+hhmm)
-        /// - \%:z: the time zone as an offset from UTC (+hh:mm).
-        ///   This is a gnulib strftime() extension. Since: 2.38
-        /// - \%::z: the time zone as an offset from UTC (+hh:mm:ss). This is a
-        ///   gnulib strftime() extension. Since: 2.38
-        /// - \%:::z: the time zone as an offset from UTC, with : to necessary
-        ///   precision (e.g., -04, +05:30). This is a gnulib strftime() extension. Since: 2.38
-        /// - \%Z: the time zone or name or abbreviation
-        /// - \%\%: a literal \% character
+        /// - `%y`: the year as a decimal number without the century
+        /// - `%Y`: the year as a decimal number including the century
+        /// - `%z`: the time zone as an offset from UTC (`+hhmm`)
+        /// - `%:z`: the time zone as an offset from UTC (`+hh:mm`).
+        ///   This is a gnulib `strftime()` extension. Since: 2.38
+        /// - `%::z`: the time zone as an offset from UTC (`+hh:mm:ss`). This is a
+        ///   gnulib `strftime()` extension. Since: 2.38
+        /// - `%:::z`: the time zone as an offset from UTC, with `:` to necessary
+        ///   precision (e.g., `-04`, `+05:30`). This is a gnulib `strftime()` extension. Since: 2.38
+        /// - `%Z`: the time zone or name or abbreviation
+        /// - `%%`: a literal `%` character
         /// </para>
         /// <para>
         /// Some conversion specifications can be modified by preceding the
-        /// conversion specifier by one or more modifier characters. The
-        /// following modifiers are supported for many of the numeric
+        /// conversion specifier by one or more modifier characters.
+        /// </para>
+        /// <para>
+        /// The following modifiers are supported for many of the numeric
         /// conversions:
         /// </para>
         /// <para>
-        /// - O: Use alternative numeric symbols, if the current locale supports those.
-        /// - _: Pad a numeric result with spaces. This overrides the default padding
+        /// - `O`: Use alternative numeric symbols, if the current locale supports those.
+        /// - `_`: Pad a numeric result with spaces. This overrides the default padding
         ///   for the specifier.
-        /// - -: Do not pad a numeric result. This overrides the default padding
+        /// - `-`: Do not pad a numeric result. This overrides the default padding
         ///   for the specifier.
-        /// - 0: Pad a numeric result with zeros. This overrides the default padding
+        /// - `0`: Pad a numeric result with zeros. This overrides the default padding
         ///   for the specifier.
         /// </para>
         /// <para>
-        /// Additionally, when O is used with B, b, or h, it produces the alternative
+        /// The following modifiers are supported for many of the alphabetic conversions:
+        /// </para>
+        /// <para>
+        /// - `^`: Use upper case if possible. This is a gnulib `strftime()` extension.
+        ///   Since: 2.80
+        /// - `#`: Use opposite case if possible. This is a gnulib `strftime()`
+        ///   extension. Since: 2.80
+        /// </para>
+        /// <para>
+        /// Additionally, when `O` is used with `B`, `b`, or `h`, it produces the alternative
         /// form of a month name. The alternative form should be used when the month
         /// name is used without a day number (e.g., standalone). It is required in
         /// some languages (Baltic, Slavic, Greek, and more) due to their grammatical
-        /// rules. For other languages there is no difference. \%OB is a GNU and BSD
-        /// strftime() extension expected to be added to the future POSIX specification,
-        /// \%Ob and \%Oh are GNU strftime() extensions. Since: 2.56
+        /// rules. For other languages there is no difference. `%OB` is a GNU and BSD
+        /// `strftime()` extension expected to be added to the future POSIX specification,
+        /// `%Ob` and `%Oh` are GNU `strftime()` extensions. Since: 2.56
+        /// </para>
+        /// <para>
+        /// Since GLib 2.80, when `E` is used with `%c`, `%C`, `%x`, `%X`, `%y` or `%Y`,
+        /// the date is formatted using an alternate era representation specific to the
+        /// locale. This is typically used for the Thai solar calendar or Japanese era
+        /// names, for example.
+        /// </para>
+        /// <para>
+        /// - `%Ec`: the preferred date and time representation for the current locale,
+        ///   using the alternate era representation
+        /// - `%EC`: the name of the era
+        /// - `%Ex`: the preferred date representation for the current locale without
+        ///   the time, using the alternate era representation
+        /// - `%EX`: the preferred time representation for the current locale without
+        ///   the date, using the alternate era representation
+        /// - `%Ey`: the year since the beginning of the era denoted by the `%EC`
+        ///   specifier
+        /// - `%EY`: the full alternative year representation
         /// </para>
         /// </remarks>
         /// <param name="datetime">
@@ -1460,6 +1633,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_format(datetime_,format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1500,6 +1674,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_format_iso8601(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1531,6 +1706,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_day_of_month(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1562,6 +1738,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_day_of_week(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1593,6 +1770,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_day_of_year(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1623,6 +1801,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_hour(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1653,6 +1832,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_microsecond(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1683,6 +1863,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_minute(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1714,6 +1895,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_month(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1744,6 +1926,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_second(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1775,6 +1958,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_seconds(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (double)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1805,6 +1989,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_timezone(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.TimeZone.GetInstance<GISharp.Lib.GLib.TimeZone>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1845,6 +2030,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_timezone_abbreviation(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1887,6 +2073,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_utc_offset(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.GLib.TimeSpan)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1956,6 +2143,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_week_numbering_year(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2004,6 +2192,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_week_of_year(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2034,6 +2223,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_get_year(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2085,6 +2275,7 @@ namespace GISharp.Lib.GLib
             year = (int)year_;
             month = (int)month_;
             day = (int)day_;
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2115,6 +2306,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_hash(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.Int32)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2146,6 +2338,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_is_daylight_savings(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2209,6 +2402,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_to_local(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2269,6 +2463,7 @@ namespace GISharp.Lib.GLib
                 var ret_ = g_date_time_to_timeval(datetime_,tv_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -2317,6 +2512,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_to_timezone(datetime_,tz_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(tz);
             return ret;
         }
 
@@ -2355,6 +2552,45 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_to_unix(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (long)ret_;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gives the Unix time corresponding to @datetime, in microseconds.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Unix time is the number of microseconds that have elapsed since 1970-01-01
+        /// 00:00:00 UTC, regardless of the time zone associated with @datetime.
+        /// </para>
+        /// </remarks>
+        /// <param name="datetime">
+        /// a #GDateTime
+        /// </param>
+        /// <returns>
+        /// the Unix time corresponding to @datetime
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gint64" type="gint64" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern long g_date_time_to_unix_usec(
+        /* <type name="DateTime" type="GDateTime*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.GLib.DateTime.UnmanagedStruct* datetime);
+        partial void CheckToUnixUsecArgs();
+
+        /// <include file="DateTime.xmldoc" path="declaration/member[@name='DateTime.ToUnixUsec()']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        public long ToUnixUsec()
+        {
+            CheckToUnixUsecArgs();
+            var datetime_ = (GISharp.Lib.GLib.DateTime.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = g_date_time_to_unix_usec(datetime_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = (long)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2394,6 +2630,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_date_time_to_utc(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 

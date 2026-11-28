@@ -43,6 +43,9 @@ Domain for VFL parsing errors.
 </member>
 
 <member name='ConstraintVflParserErrorDomain.Quark'>
+<summary>
+Registers an error quark for VFL error parsing.
+</summary>
 </member>
 
 </declaration>

@@ -4,6 +4,8 @@
 namespace GISharp.Lib.Gtk
 {
     /// <include file="FontChooserLevel.xmldoc" path="declaration/member[@name='FontChooserLevel']/*" />
+    [System.ObsoleteAttribute("There is no replacement.")]
+    [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
     [GISharp.Runtime.GTypeAttribute("GtkFontChooserLevel", IsProxyForUnmanagedType = true)]
     [System.FlagsAttribute]
     public enum FontChooserLevel : uint
@@ -27,7 +29,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_font_chooser_level_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_font_chooser_level_get_type();

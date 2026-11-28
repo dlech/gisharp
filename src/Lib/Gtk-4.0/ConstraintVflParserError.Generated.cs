@@ -32,7 +32,13 @@ namespace GISharp.Lib.Gtk
         /// <include file="ConstraintVflParserError.xmldoc" path="declaration/member[@name='ConstraintVflParserErrorDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /// <summary>
+        /// Registers an error quark for VFL error parsing.
+        /// </summary>
+        /// <returns>
+        /// the error quark
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GLib.Quark" type="GQuark" /> */
         /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GLib.Quark gtk_constraint_vfl_parser_error_quark();
@@ -47,7 +53,7 @@ namespace GISharp.Lib.Gtk
             return ret;
         }
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_constraint_vfl_parser_error_get_type();

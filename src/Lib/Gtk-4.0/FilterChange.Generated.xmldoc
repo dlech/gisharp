@@ -3,23 +3,50 @@
 <member name='FilterChange.Different'>
 <summary>
 The filter change cannot be
-  described with any of the other enumeration values.
+  described with any of the other enumeration values
 </summary>
 </member>
 
 <member name='FilterChange.LessStrict'>
 <summary>
 The filter is less strict than
-  it was before: All items that it used to return <c>true</c> for
-  still return <c>true</c>, others now may, too.
+  it was before: All items that it used to return true
+  still return true, others now may, too.
 </summary>
 </member>
 
 <member name='FilterChange.MoreStrict'>
 <summary>
 The filter is more strict than
-  it was before: All items that it used to return <c>false</c> for
-  still return <c>false</c>, others now may, too.
+  it was before: All items that it used to return false
+  still return false, others now may, too.
+</summary>
+</member>
+
+<member name='FilterChange.DifferentRewatch'>
+<summary>
+Similar to [enum<c>gtk</c>.FilterChange.DIFFERENT],
+but signs that item watches should be recreated. This is used by
+[class<c>gtk</c>.FilterListModel] to keep the list up-to-date when items
+change.
+</summary>
+</member>
+
+<member name='FilterChange.LessStrictRewatch'>
+<summary>
+Similar to [enum<c>gtk</c>.FilterChange.LESS_STRICT],
+but signs that item watches should be recreated. This is used by
+[class<c>gtk</c>.FilterListModel] to keep the list up-to-date when items
+change.
+</summary>
+</member>
+
+<member name='FilterChange.MoreStrictRewatch'>
+<summary>
+Similar to [enum<c>gtk</c>.FilterChange.MORE_STRICT],
+but signs that item watches should be recreated. This is used by
+[class<c>gtk</c>.FilterListModel] to keep the list up-to-date when items
+change.
 </summary>
 </member>
 
@@ -31,8 +58,11 @@ using the filter to optimize refiltering items.
 <remarks>
 <para>
 If you are writing an implementation and are not sure which
-value to pass, <see cref="FilterChange.Different"/> is always a correct
+value to pass, `GTK_FILTER_CHANGE_DIFFERENT` is always a correct
 choice.
+</para>
+<para>
+New values may be added in the future.
 </para>
 </remarks>
 </member>

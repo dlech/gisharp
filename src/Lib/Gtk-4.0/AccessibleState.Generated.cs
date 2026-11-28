@@ -22,7 +22,10 @@ namespace GISharp.Lib.Gtk
         /// <include file="AccessibleState.xmldoc" path="declaration/member[@name='AccessibleState.Pressed']/*" />
         Pressed = 6,
         /// <include file="AccessibleState.xmldoc" path="declaration/member[@name='AccessibleState.Selected']/*" />
-        Selected = 7
+        Selected = 7,
+        /// <include file="AccessibleState.xmldoc" path="declaration/member[@name='AccessibleState.Visited']/*" />
+        [GISharp.Runtime.SinceAttribute("4.12")]
+        Visited = 8
     }
 
     /// <summary>
@@ -32,20 +35,36 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_accessible_state_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_accessible_state_get_type();
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+
+        /// <summary>
+        /// Initializes @value with the appropriate type for the @state.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is mostly meant for language bindings, in conjunction
+        /// with gtk_accessible_update_relation_state().
+        /// </para>
+        /// </remarks>
+        /// <param name="state">
+        /// a `GtkAccessibleState`
+        /// </param>
+        /// <param name="value">
+        /// an uninitialized `GValue`
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         private static extern void gtk_accessible_state_init_value(
-/* <type name="AccessibleState" type="GtkAccessibleState" /> */
-/* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.AccessibleState state,
-/* <type name="GObject.Value" type="GValue*" is-pointer="1" /> */
-/* transfer-ownership:none direction:in */
-GISharp.Lib.GObject.Value* value);
+        /* <type name="AccessibleState" type="GtkAccessibleState" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.AccessibleState state,
+        /* <type name="GObject.Value" type="GValue*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.GObject.Value* value);
         static partial void CheckInitValueArgs(this GISharp.Lib.Gtk.AccessibleState state, ref GISharp.Lib.GObject.Value value);
 
         /// <include file="AccessibleState.xmldoc" path="declaration/member[@name='AccessibleStateExtensions.InitValue(GISharp.Lib.Gtk.AccessibleState,GISharp.Lib.GObject.Value)']/*" />

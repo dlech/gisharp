@@ -37,7 +37,7 @@ namespace GISharp.Test.GLib
         {
             ReadOnlyMemory<byte> data = new byte[] { 1, 2, 3, 4 };
             using var b1 = new Bytes(data);
-            using var b2 = b1.NewFromBytes(1, 2);
+            using var b2 = new Bytes(b1, 1, 2);
             // b2 takes a reference to b1 in unmanaged code.
             // to make sure this works, we release the managed
             // reference to b1.
@@ -46,13 +46,13 @@ namespace GISharp.Test.GLib
             Assert.That(b2[0], Is.EqualTo(2));
             Assert.That(b2[1], Is.EqualTo(3));
 
-            Assert.That(() => b1.NewFromBytes(0, 1), Throws.TypeOf<ObjectDisposedException>());
+            Assert.That(() => new Bytes(b1, 0, 1), Throws.TypeOf<ObjectDisposedException>());
 
-            Assert.That(() => b2.NewFromBytes(0, 3), Throws.TypeOf<ArgumentException>());
-            Assert.That(() => b2.NewFromBytes(-1, 0), Throws.TypeOf<ArgumentOutOfRangeException>());
-            Assert.That(() => b2.NewFromBytes(0, -1), Throws.TypeOf<ArgumentOutOfRangeException>());
+            Assert.That(() => new Bytes(b2, 0, 3), Throws.TypeOf<ArgumentException>());
+            Assert.That(() => new Bytes(b2, -1, 0), Throws.TypeOf<ArgumentOutOfRangeException>());
+            Assert.That(() => new Bytes(b2, 0, -1), Throws.TypeOf<ArgumentOutOfRangeException>());
 
-            using var b3 = b2.NewFromBytes(0, 0);
+            using var b3 = new Bytes(b2, 0, 0);
             Assert.That(b3.Size, Is.EqualTo(0));
         }
 

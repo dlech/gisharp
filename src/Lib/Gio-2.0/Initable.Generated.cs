@@ -106,7 +106,7 @@ namespace GISharp.Lib.Gio
         /// If the object is not initialized, or initialization returns with an
         /// error, then all operations on the object except g_object_ref() and
         /// g_object_unref() are considered to be invalid, and have undefined
-        /// behaviour. See the [introduction][ginitable] for more details.
+        /// behaviour. See the [description][iface@Gio.Initable#description] for more details.
         /// </para>
         /// <para>
         /// Callers should not assume that a class which implements #GInitable can be
@@ -175,6 +175,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(initable);
+            System.GC.KeepAlive(cancellable);
         }
     }
 }

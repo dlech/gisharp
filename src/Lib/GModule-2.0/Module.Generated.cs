@@ -197,6 +197,7 @@ namespace GISharp.Lib.GModule
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             CheckCloseReturn(ret);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -223,6 +224,7 @@ namespace GISharp.Lib.GModule
             var module_ = (GISharp.Lib.GModule.Module.UnmanagedStruct*)UnsafeHandle;
             g_module_make_resident(module_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -255,6 +257,7 @@ namespace GISharp.Lib.GModule
             var ret_ = g_module_name(module_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -300,6 +303,7 @@ namespace GISharp.Lib.GModule
             GISharp.Runtime.GMarshal.PopUnhandledException();
             symbol = (System.IntPtr)symbol_;
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

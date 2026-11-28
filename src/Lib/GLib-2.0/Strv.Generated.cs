@@ -17,34 +17,38 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Checks if @strv1 and @strv2 contain exactly the same elements in exactly the
-        /// same order. Elements are compared using g_str_equal(). To match independently
-        /// of order, sort the arrays first (using g_qsort_with_data() or similar).
+        /// Checks if two arrays of strings contain exactly the same elements in
+        /// exactly the same order.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Two empty arrays are considered equal. Neither @strv1 not @strv2 may be
-        /// %NULL.
+        /// Elements are compared using [func@GLib.str_equal]. To match independently
+        /// of order, sort the arrays first (using [func@GLib.qsort_with_data]
+        /// or similar).
+        /// </para>
+        /// <para>
+        /// Two empty arrays are considered equal. Neither @strv1 nor @strv2 may be
+        /// `NULL`.
         /// </para>
         /// </remarks>
         /// <param name="strv1">
-        /// a %NULL-terminated array of strings
+        /// an array of strings to compare to @strv2
         /// </param>
         /// <param name="strv2">
-        /// another %NULL-terminated array of strings
+        /// an array of strings to compare to @strv1
         /// </param>
         /// <returns>
-        /// %TRUE if @strv1 and @strv2 are equal
+        /// true if @strv1 and @strv2 are equal
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.60")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         private static extern GISharp.Runtime.Boolean g_strv_equal(
-        /* <type name="Strv" type="const gchar* const*" is-pointer="1" /> */
+        /* <type type="const gchar* const*" name="Strv" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Strv.UnmanagedStruct* strv1,
-        /* <type name="Strv" type="const gchar* const*" is-pointer="1" /> */
+        /* <type type="const gchar* const*" name="Strv" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Strv.UnmanagedStruct* strv2);
         static partial void CheckEqualArgs(GISharp.Lib.GLib.Strv strv1, GISharp.Lib.GLib.Strv strv2);
@@ -59,25 +63,26 @@ namespace GISharp.Lib.GLib
             var ret_ = g_strv_equal(strv1_,strv2_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(strv1);
+            System.GC.KeepAlive(strv2);
             return ret;
         }
 
         /// <summary>
-        /// Returns the length of the given %NULL-terminated
-        /// string array @str_array. @str_array must not be %NULL.
+        /// Returns the length of an array of strings. @str_array must not be `NULL`.
         /// </summary>
         /// <param name="strArray">
-        /// a %NULL-terminated array of strings
+        /// an array of strings
         /// </param>
         /// <returns>
-        /// length of @str_array.
+        /// length of @str_array
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
         private static extern uint g_strv_length(
-        /* <type name="Strv" type="gchar**" is-pointer="1" /> */
+        /* <type type="gchar**" name="Strv" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Strv.UnmanagedStruct* strArray);
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -86,23 +91,24 @@ namespace GISharp.Lib.GLib
         private static extern GISharp.Runtime.GType g_strv_get_type();
 
         /// <summary>
-        /// Checks if @strv contains @str. @strv must not be %NULL.
+        /// Checks if an array of strings contains the string @str according to
+        /// [func@GLib.str_equal]. @strv must not be `NULL`.
         /// </summary>
         /// <param name="strv">
-        /// a %NULL-terminated array of strings
+        /// an array of strings to search in
         /// </param>
         /// <param name="str">
-        /// a string
+        /// the string to search for
         /// </param>
         /// <returns>
-        /// %TRUE if @str is an element of @strv, according to g_str_equal().
+        /// true if @str is an element of @strv
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.44")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         private static extern GISharp.Runtime.Boolean g_strv_contains(
-        /* <type name="Strv" type="const gchar* const*" is-pointer="1" /> */
+        /* <type type="const gchar* const*" name="Strv" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Strv.UnmanagedStruct* strv,
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
@@ -120,49 +126,54 @@ namespace GISharp.Lib.GLib
             var ret_ = g_strv_contains(strv_,str_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Copies %NULL-terminated array of strings. The copy is a deep copy;
-        /// the new array should be freed by first freeing each string, then
-        /// the array itself. g_strfreev() does this for you. If called
-        /// on a %NULL value, g_strdupv() simply returns %NULL.
+        /// Copies an array of strings. The copy is a deep copy; each string is also
+        /// copied.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If called on a `NULL` value, `g_strdupv()` simply returns `NULL`.
+        /// </para>
+        /// </remarks>
         /// <param name="strArray">
-        /// a %NULL-terminated array of strings
+        /// an array of strings to copy
         /// </param>
         /// <returns>
-        /// a new %NULL-terminated array of strings.
+        /// a
+        ///   newly-allocated array of strings. Use [func@GLib.strfreev] to free it.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array type="gchar**" zero-terminated="1" is-pointer="1">
 *   <type name="utf8" is-pointer="1" />
 * </array> */
-        /* nullable:1 transfer-ownership:full direction:in */
+        /* transfer-ownership:full nullable:1 direction:in */
         private static extern byte** g_strdupv(
-        /* <type name="Strv" type="gchar**" is-pointer="1" /> */
+        /* <type type="gchar**" name="Strv" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GLib.Strv.UnmanagedStruct* strArray);
 
         /// <summary>
-        /// Frees a %NULL-terminated array of strings, as well as each
-        /// string it contains.
+        /// Frees an array of strings, as well as each string it contains.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @str_array is %NULL, this function simply returns.
+        /// If @str_array is `NULL`, this function simply returns.
         /// </para>
         /// </remarks>
         /// <param name="strArray">
-        /// a %NULL-terminated array of strings to free
+        /// an
+        ///   array of strings to free
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         private static extern void g_strfreev(
-        /* <type name="Strv" type="gchar**" is-pointer="1" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        /* <type type="gchar**" name="Strv" is-pointer="1" /> */
+        /* transfer-ownership:full nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GLib.Strv.UnmanagedStruct* strArray);
 
         /// <inheritdoc/>

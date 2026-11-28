@@ -13,7 +13,7 @@ namespace GISharp.Lib.GLib
 {
     unsafe partial class Bytes : IReadOnlyList<byte>
     {
-        partial void CheckNewFromBytesArgs(int offset, int length)
+        static partial void CheckNewFromBytesArgs(Bytes bytes, int offset, int length)
         {
             if (offset < 0)
             {
@@ -23,7 +23,7 @@ namespace GISharp.Lib.GLib
             {
                 throw new ArgumentOutOfRangeException(nameof(length));
             }
-            if (offset + length > Size)
+            if (offset + length > bytes.Size)
             {
                 throw new ArgumentException("offset + length exceeds size");
             }

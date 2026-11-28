@@ -119,7 +119,8 @@ namespace GISharp.Lib.GLib
         {
             var array_ = (UnmanagedStruct*)UnsafeHandle;
             var length = (int)array_->Len;
-            var data = g_ptr_array_free(array_, Runtime.Boolean.False);
+            // GLib 2.80+ annotates the return value as gpointer*
+            var data = (IntPtr)g_ptr_array_free(array_, Runtime.Boolean.False);
             GMarshal.PopUnhandledException();
             handle = IntPtr.Zero; // object becomes disposed
             GC.SuppressFinalize(this);

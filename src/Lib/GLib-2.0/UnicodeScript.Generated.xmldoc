@@ -997,6 +997,72 @@ Nag Mundari.
 </summary>
 </member>
 
+<member name='UnicodeScript.Todhri'>
+<summary>
+Todhri.
+</summary>
+</member>
+
+<member name='UnicodeScript.Garay'>
+<summary>
+Garay.
+</summary>
+</member>
+
+<member name='UnicodeScript.TuluTigalari'>
+<summary>
+Tulu-Tigalari.
+</summary>
+</member>
+
+<member name='UnicodeScript.Sunuwar'>
+<summary>
+Sunuwar.
+</summary>
+</member>
+
+<member name='UnicodeScript.GurungKhema'>
+<summary>
+Gurung Khema.
+</summary>
+</member>
+
+<member name='UnicodeScript.KiratRai'>
+<summary>
+Kirat Rai.
+</summary>
+</member>
+
+<member name='UnicodeScript.OlOnal'>
+<summary>
+Ol Onal.
+</summary>
+</member>
+
+<member name='UnicodeScript.Sidetic'>
+<summary>
+Sidetic.
+</summary>
+</member>
+
+<member name='UnicodeScript.TolongSiki'>
+<summary>
+Tolong Siki.
+</summary>
+</member>
+
+<member name='UnicodeScript.TaiYo'>
+<summary>
+Tai Yo.
+</summary>
+</member>
+
+<member name='UnicodeScript.BeriaErfe'>
+<summary>
+Beria Erfe.
+</summary>
+</member>
+
 <member name='UnicodeScript'>
 <summary>
 The <see cref="UnicodeScript"/> enumeration identifies different writing

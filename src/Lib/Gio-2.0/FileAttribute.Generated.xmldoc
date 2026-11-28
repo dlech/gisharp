@@ -284,6 +284,15 @@ Corresponding <see cref="FileAttributeType"/> is <see cref="FileAttributeType.St
 An example use would be during listing files, to avoid recursive
 directory scanning.
 </para>
+<para>
+For local files on Linux, this is a combination of the file’s device number
+and inode, so is invariant with respect to hard linking. The format used by
+other VFS implementations may vary, and some VFS backends may not set it.
+</para>
+<para>
+For simply seeing if two [iface<c>gio</c>.File] instances refer to the same path
+on disk, see [method<c>gio</c>.File.equal].
+</para>
 </remarks>
 </member>
 
@@ -658,6 +667,12 @@ The value for this key should contain a <see cref="IIcon"/>.
 A key in the "standard" namespace for checking if a file is a backup file.
 </summary>
 <remarks>
+<para>
+The exact semantics of what constitutes a backup file are backend-specific.
+For local files, a file is considered a backup if its name ends with `~`
+and it is a regular file. This follows the POSIX convention used by text
+editors such as Emacs.
+</para>
 <para>
 Corresponding <see cref="FileAttributeType"/> is <see cref="FileAttributeType.Boolean"/>.
 </para>

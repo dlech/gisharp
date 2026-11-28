@@ -183,6 +183,15 @@ System.IntPtr data);
         /// this reason, you should only ever use a toggle reference if there
         /// is important state in the proxy object.
         /// </para>
+        /// <para>
+        /// Note that if you unref the object on another thread, then @notify might
+        /// still be invoked after g_object_remove_toggle_ref(), and the object argument
+        /// might be a dangling pointer. If the object is destroyed on other threads,
+        /// you must take care of that yourself.
+        /// </para>
+        /// <para>
+        /// A g_object_add_toggle_ref() must be released with g_object_remove_toggle_ref().
+        /// </para>
         /// </remarks>
         /// <param name="object">
         /// a #GObject
@@ -307,6 +316,8 @@ System.IntPtr data);
             var ret_ = g_object_bind_property(source_,sourceProperty_,target_,targetProperty_,flags_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Binding.GetInstance<GISharp.Lib.GObject.Binding>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(target);
             return ret;
         }
 
@@ -497,6 +508,10 @@ System.IntPtr data);
             var ret_ = g_object_bind_property_with_closures(source_,sourceProperty_,target_,targetProperty_,flags_,transformTo_,transformFrom_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Binding.GetInstance<GISharp.Lib.GObject.Binding>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(target);
+            System.GC.KeepAlive(transformTo);
+            System.GC.KeepAlive(transformFrom);
             return ret;
         }
 
@@ -616,7 +631,7 @@ System.IntPtr data);
 
         /// <summary>
         /// This function is intended for #GObject implementations to re-enforce
-        /// a [floating][floating-ref] object reference. Doing this is seldom
+        /// a [floating](floating-refs.html) object reference. Doing this is seldom
         /// required: all #GInitiallyUnowneds are created with a floating reference
         /// which usually just needs to be sunken by calling g_object_ref_sink().
         /// </summary>
@@ -665,6 +680,7 @@ System.IntPtr data);
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             g_object_freeze_notify(@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -749,6 +765,7 @@ System.IntPtr data);
                 var propertyName_ = (byte*)propertyName.UnsafeHandle;
                 g_object_get_property(@object_, propertyName_, value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -833,12 +850,13 @@ System.IntPtr data);
                     nProperties_ = nProperties_ == (uint)values.Length ? nProperties_ : throw new System.ArgumentException("Length length of values must be the same as names", nameof(values));
                     g_object_getv(@object_, nProperties_, names_, values_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
                 }
             }
         }
 
         /// <summary>
-        /// Checks whether @object has a [floating][floating-ref] reference.
+        /// Checks whether @object has a [floating](floating-refs.html) reference.
         /// </summary>
         /// <param name="object">
         /// a #GObject
@@ -864,6 +882,7 @@ System.IntPtr data);
             var ret_ = g_object_is_floating(@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -909,6 +928,7 @@ System.IntPtr data);
             var propertyName_ = (byte*)propertyName.UnsafeHandle;
             g_object_notify(@object_, propertyName_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -940,7 +960,7 @@ System.IntPtr data);
         ///   static void
         ///   my_object_class_init (MyObjectClass *klass)
         ///   {
-        ///     properties[PROP_FOO] = g_param_spec_int ("foo", "Foo", "The foo",
+        ///     properties[PROP_FOO] = g_param_spec_int ("foo", NULL, NULL,
         ///                                              0, 100,
         ///                                              50,
         ///                                              G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
@@ -987,6 +1007,8 @@ System.IntPtr data);
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
             g_object_notify_by_pspec(@object_, pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(pspec);
         }
 
         /// <summary>
@@ -1008,7 +1030,7 @@ System.IntPtr data);
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Object" type="gpointer" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         private static extern GISharp.Lib.GObject.Object.UnmanagedStruct* g_object_ref(
         /* <type name="Object" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -1022,7 +1044,7 @@ System.IntPtr data);
 
         /// <summary>
         /// Increase the reference count of @object, and possibly remove the
-        /// [floating][floating-ref] reference, if @object has a floating reference.
+        /// [floating](floating-refs.html) reference, if @object has a floating reference.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -1056,6 +1078,14 @@ System.IntPtr data);
         /// Removes a reference added with g_object_add_toggle_ref(). The
         /// reference count of the object is decreased by one.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Note that if you unref the object on another thread, then @notify might
+        /// still be invoked after g_object_remove_toggle_ref(), and the object argument
+        /// might be a dangling pointer. If the object is destroyed on other threads,
+        /// you must take care of that yourself.
+        /// </para>
+        /// </remarks>
         /// <param name="object">
         /// a #GObject
         /// </param>
@@ -1245,6 +1275,7 @@ System.IntPtr data);
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             g_object_run_dispose(@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1362,6 +1393,7 @@ System.IntPtr data);
                 var propertyName_ = (byte*)propertyName.UnsafeHandle;
                 g_object_set_property(@object_, propertyName_, value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -1555,6 +1587,7 @@ System.IntPtr data);
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             g_object_thaw_notify(@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1570,14 +1603,14 @@ System.IntPtr data);
         /// </para>
         /// </remarks>
         /// <param name="object">
-        /// a #GObject
+        /// : a #GObject
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         private static extern void g_object_unref(
         /* <type name="Object" type="gpointer" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
 
         /// <summary>
@@ -1617,6 +1650,8 @@ System.IntPtr data);
             var closure_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)closure.UnsafeHandle;
             g_object_watch_closure(@object_, closure_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(closure);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoConstructed()']/*" />
@@ -1626,6 +1661,7 @@ System.IntPtr data);
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedConstructed>(_GType)!(@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoDispatchPropertiesChanged(uint,GISharp.Lib.GObject.ParamSpec)']/*" />
@@ -1637,6 +1673,8 @@ System.IntPtr data);
             var pspecs_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspecs.UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedDispatchPropertiesChanged>(_GType)!(@object_, nPspecs_, pspecs_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(pspecs);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoDispose()']/*" />
@@ -1646,6 +1684,7 @@ System.IntPtr data);
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedDispose>(_GType)!(@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoFinalize()']/*" />
@@ -1655,6 +1694,7 @@ System.IntPtr data);
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedFinalize>(_GType)!(@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoGetProperty(uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)']/*" />
@@ -1668,6 +1708,8 @@ System.IntPtr data);
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
                 GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedGetProperty>(_GType)!(@object_, propertyId_, value_, pspec_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(pspec);
             }
         }
 
@@ -1679,6 +1721,8 @@ System.IntPtr data);
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedNotify>(_GType)!(@object_, pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(pspec);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoSetProperty(uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)']/*" />
@@ -1692,6 +1736,8 @@ System.IntPtr data);
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
                 GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedSetProperty>(_GType)!(@object_, propertyId_, value_, pspec_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(pspec);
             }
         }
     }

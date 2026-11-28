@@ -3,6 +3,7 @@
 
 using System.Threading.Tasks;
 using GISharp.Lib.GLib;
+using GISharp.Lib.GLibUnix;
 using GISharp.Test;
 using NUnit.Framework;
 

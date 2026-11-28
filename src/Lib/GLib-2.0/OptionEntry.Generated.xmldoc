@@ -38,18 +38,6 @@ If the <c>arg</c> type is <see cref="OptionArg.Callback"/>, then <c>argData</c>
     called to handle the extra argument. Otherwise, <c>argData</c> is a
     pointer to a location to store the value, the required type of
     the location depends on the <c>arg</c> type:
-    - <see cref="OptionArg.None"/>: %gboolean
-    - <see cref="OptionArg.String"/>: %gchar*
-    - <see cref="OptionArg.Int"/>: %gint
-    - <see cref="OptionArg.Filename"/>: %gchar*
-    - <see cref="OptionArg.StringArray"/>: %gchar**
-    - <see cref="OptionArg.FilenameArray"/>: %gchar**
-    - <see cref="OptionArg.Double"/>: %gdouble
-    If <c>arg</c> type is <see cref="OptionArg.String"/> or <see cref="OptionArg.Filename"/>,
-    the location will contain a newly allocated string if the option
-    was given. That string needs to be freed by the callee using g_free().
-    Likewise if <c>arg</c> type is <see cref="OptionArg.StringArray"/> or
-    <see cref="OptionArg.FilenameArray"/>, the data should be freed using <see cref="Strv.Free()"/>.
 </summary>
 </member>
 
@@ -72,10 +60,26 @@ The placeholder to use for the extra argument parsed
 
 <member name='OptionEntry'>
 <summary>
+- <see cref="OptionArg.None"/>: %gboolean
+    - <see cref="OptionArg.String"/>: %gchar*
+    - <see cref="OptionArg.Int"/>: %gint
+    - <see cref="OptionArg.Filename"/>: %gchar*
+    - <see cref="OptionArg.StringArray"/>: %gchar**
+    - <see cref="OptionArg.FilenameArray"/>: %gchar**
+    - <see cref="OptionArg.Double"/>: %gdouble
+</summary>
+<remarks>
+<para>
+    If <see cref="Arg"/> type is <see cref="OptionArg.String"/> or <see cref="OptionArg.Filename"/>,
+    the location will contain a newly allocated string if the option
+    was given. That string needs to be freed by the callee using g_free().
+    Likewise if <see cref="Arg"/> type is <see cref="OptionArg.StringArray"/> or
+    <see cref="OptionArg.FilenameArray"/>, the data should be freed using <see cref="Strv.Free()"/>.
 A GOptionEntry struct defines a single option. To have an effect, they
 must be added to a <see cref="OptionGroup"/> with g_option_context_add_main_entries()
 or <see cref="OptionGroup.AddEntries(GISharp.Runtime.UnownedZeroTerminatedCArray{GISharp.Lib.GLib.OptionEntry})"/>.
-</summary>
+</para>
+</remarks>
 </member>
 
 </declaration>

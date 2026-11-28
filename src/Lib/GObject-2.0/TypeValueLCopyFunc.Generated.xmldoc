@@ -1,0 +1,61 @@
+<declaration>
+
+<member name='TypeValueLCopyFunc'>
+<summary>
+This function is responsible for storing the `value`
+contents into arguments passed through a variadic argument list which
+got collected into `collect_values` according to `lcopy_format`.
+</summary>
+<remarks>
+<para>
+The `n_collect_values` argument equals the string length of
+`lcopy_format`, and `collect_flags` may contain <see cref="Value.nocopyContents"/>.
+</para>
+<para>
+In contrast to <see cref="TypeValueCollectFunc"/>, this function is obliged to always
+properly support <see cref="Value.nocopyContents"/>.
+</para>
+<para>
+Similar to <see cref="TypeValueCollectFunc"/> the function may prematurely abort by
+returning a newly allocated string describing an error condition. To
+complete the string example:
+</para>
+<para>
+|[&lt;!-- language="C" --&gt;
+gchar **string_p = collect_values[0].v_pointer;
+g_return_val_if_fail (string_p != NULL,
+  g_strdup ("string location passed as NULL"));
+</para>
+<para>
+if (collect_flags &amp; G_VALUE_NOCOPY_CONTENTS)
+  *string_p = value-&gt;data[0].v_pointer;
+else
+  *string_p = g_strdup (value-&gt;data[0].v_pointer);
+]|
+</para>
+<para>
+And an illustrative version of this function for reference-counted
+types:
+</para>
+<para>
+|[&lt;!-- language="C" --&gt;
+GObject **object_p = collect_values[0].v_pointer;
+g_return_val_if_fail (object_p != NULL,
+  g_strdup ("object location passed as NULL"));
+</para>
+<para>
+if (value-&gt;data[0].v_pointer == NULL)
+  *object_p = NULL;
+else if (collect_flags &amp; G_VALUE_NOCOPY_CONTENTS) // always honour
+  *object_p = value-&gt;data[0].v_pointer;
+else
+  *object_p = g_object_ref (value-&gt;data[0].v_pointer);
+</para>
+<para>
+return NULL;
+]|
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -167,7 +167,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.HashTable.UnmanagedStruct* hashTable,
         /* <type name="HRFunc" type="GHRFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr, GISharp.Runtime.Boolean> predicate,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -211,7 +211,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.HashTable.UnmanagedStruct* hashTable,
         /* <type name="HFunc" type="GHFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr, void> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -253,7 +253,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.HashTable.UnmanagedStruct* hashTable,
         /* <type name="HRFunc" type="GHRFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr, GISharp.Runtime.Boolean> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -294,7 +294,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.HashTable.UnmanagedStruct* hashTable,
         /* <type name="HRFunc" type="GHRFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr, GISharp.Runtime.Boolean> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -405,7 +405,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// a #GPtrArray containing each key from
-        /// the table. Unref with with g_ptr_array_unref() when done.
+        /// the table. Unref with g_ptr_array_unref() when done.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -474,7 +474,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// a #GPtrArray containing each value from
-        /// the table. Unref with with g_ptr_array_unref() when done.
+        /// the table. Unref with g_ptr_array_unref() when done.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -932,7 +932,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// a #GPtrArray containing each key of
-        /// the table. Unref with with g_ptr_array_unref() when done.
+        /// the table. Unref with g_ptr_array_unref() when done.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -959,7 +959,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// a #GPtrArray containing each value of
-        /// the table. Unref with with g_ptr_array_unref() when done.
+        /// the table. Unref with g_ptr_array_unref() when done.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -994,8 +994,9 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// <para>
         /// The dictionary implementation optimizes for having all values identical to
-        /// their keys, for example by using g_hash_table_add(). When stealing both the
-        /// key and the value from such a dictionary, the value will be %NULL.
+        /// their keys, for example by using g_hash_table_add(). Before 2.82, when
+        /// stealing both the key and the value from such a dictionary, the value was
+        /// %NULL. Since 2.82, the returned value and key will be the same.
         /// </para>
         /// </remarks>
         /// <param name="hashTable">
@@ -1089,7 +1090,7 @@ namespace GISharp.Lib.GLib
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </type> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GLib.HashTable.UnmanagedStruct* hashTable);
 
         /// <inheritdoc/>

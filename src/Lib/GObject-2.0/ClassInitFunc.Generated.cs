@@ -146,6 +146,7 @@ namespace GISharp.Lib.GObject
                 var classData_ = (System.IntPtr)classData;
                 callback_(gClass_, classData_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(gClass);
             }
 
             return managedCallback;

@@ -9,9 +9,10 @@ Events are handled regardless of what their
 
 <member name='PropagationLimit.SameNative'>
 <summary>
-Events are only handled if their target
-  is in the same [iface<c>native</c>] as the event controllers widget. Note
-  that some event types have two targets (origin and destination).
+Events are only handled if their target is in
+  the same [iface<c>native</c>] (or widget with [property<c>gtk</c>.Widget:limit-events]
+  set) as the event controllers widget.
+  Note that some event types have two targets (origin and destination).
 </summary>
 </member>
 

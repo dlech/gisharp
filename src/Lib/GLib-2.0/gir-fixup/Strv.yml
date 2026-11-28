@@ -36,10 +36,17 @@
   regex: strv_(.*)
   replace: $1
   xpath: gi:repository/gi:namespace/gi:alias[@name='Strv']/gi:function[starts-with(@name,'strv_')]
+# Since GLib 2.80, strv parameters are annotated as arrays of utf8;
+# turn them into the Strv type.
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:alias[@name='Strv']/gi:function/gi:parameters/gi:parameter/gi:array/gi:type
+- !change-element
+  new-name: gi:type
+  xpath: gi:repository/gi:namespace/gi:alias[@name='Strv']/gi:function/gi:parameters/gi:parameter/gi:array
 - !set-attribute
   name: name
   value: Strv
-  xpath: gi:repository/gi:namespace/gi:alias[@name='Strv']/gi:function/gi:parameters/gi:parameter/gi:type[@name='utf8' and not(@c:type='const gchar*')]
+  xpath: gi:repository/gi:namespace/gi:alias[@name='Strv']/gi:function/gi:parameters/gi:parameter/gi:type[not(@name)]
 - !change-element
   new-name: gi:method
   xpath: gi:repository/gi:namespace/gi:alias[@name='Strv']/gi:function[@name='contains']
@@ -57,6 +64,13 @@
 - !change-element
   new-name: glib:boxed
   xpath: gi:repository/gi:namespace/gi:alias[@name='Strv']
+
+# strdupv/strfreev take arrays of utf8 since GLib 2.80
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:function[@name='strdupv' or @name='strfreev']/*/gi:parameter/gi:array/gi:type
+- !change-element
+  new-name: gi:type
+  xpath: gi:repository/gi:namespace/gi:function[@name='strdupv' or @name='strfreev']/*/gi:parameter/gi:array
 
 # boxed copy func
 - !set-attribute

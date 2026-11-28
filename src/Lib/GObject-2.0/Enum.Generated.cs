@@ -39,9 +39,9 @@ namespace GISharp.Lib.GObject
         /// the #GTypeInfo struct to be filled in
         /// </param>
         /// <param name="constValues">
-        /// An array of #GEnumValue structs for the possible
-        ///  enumeration values. The array is terminated by a struct with all
-        ///  members being 0.
+        /// An array of #GEnumValue
+        ///  structs for the possible enumeration values. The array is terminated
+        ///  by a struct with all members being 0.
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -53,8 +53,8 @@ namespace GISharp.Lib.GObject
         /* <type name="TypeInfo" type="GTypeInfo*" /> */
         /* direction:out caller-allocates:0 transfer-ownership:full */
         GISharp.Lib.GObject.TypeInfo* info,
-        /* <array zero-terminated="1" type="const GEnumValue*" is-pointer="1">
-*   <type name="EnumValue" type="const GEnumValue" />
+        /* <array type="const GEnumValue*" zero-terminated="1" is-pointer="1">
+*   <type name="EnumValue" type="GEnumValue" />
 * </array> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.EnumValue* constValues);
@@ -109,6 +109,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_enum_get_value(enumClass_,value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.EnumValue>(ret_);
+            System.GC.KeepAlive(enumClass);
             return ref ret;
         }
 
@@ -147,6 +148,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_enum_get_value_by_name(enumClass_,name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.EnumValue>(ret_);
+            System.GC.KeepAlive(enumClass);
             return ref ret;
         }
 
@@ -185,6 +187,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_enum_get_value_by_nick(enumClass_,nick_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.EnumValue>(ret_);
+            System.GC.KeepAlive(enumClass);
             return ref ret;
         }
 
@@ -202,10 +205,10 @@ namespace GISharp.Lib.GObject
         /// A nul-terminated string used as the name of the new type.
         /// </param>
         /// <param name="constStaticValues">
-        /// An array of #GEnumValue structs for the possible
-        ///  enumeration values. The array is terminated by a struct with all
-        ///  members being 0. GObject keeps a reference to the data, so it cannot
-        ///  be stack-allocated.
+        /// An array of
+        ///  #GEnumValue structs for the possible enumeration values. The array is
+        ///  terminated by a struct with all members being 0. GObject keeps a
+        ///  reference to the data, so it cannot be stack-allocated.
         /// </param>
         /// <returns>
         /// The new type identifier.
@@ -217,8 +220,8 @@ namespace GISharp.Lib.GObject
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name,
-        /* <array zero-terminated="1" type="const GEnumValue*" is-pointer="1">
-*   <type name="EnumValue" type="const GEnumValue" />
+        /* <array type="const GEnumValue*" zero-terminated="1" is-pointer="1">
+*   <type name="EnumValue" type="GEnumValue" />
 * </array> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.EnumValue* constStaticValues);

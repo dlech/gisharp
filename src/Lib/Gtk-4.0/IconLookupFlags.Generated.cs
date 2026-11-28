@@ -8,6 +8,9 @@ namespace GISharp.Lib.Gtk
     [System.FlagsAttribute]
     public enum IconLookupFlags : uint
     {
+        /// <include file="IconLookupFlags.xmldoc" path="declaration/member[@name='IconLookupFlags.None']/*" />
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        None = 0b0000_0000_0000_0000_0000_0000_0000_0000,
         /// <include file="IconLookupFlags.xmldoc" path="declaration/member[@name='IconLookupFlags.ForceRegular']/*" />
         ForceRegular = 0b0000_0000_0000_0000_0000_0000_0000_0001,
         /// <include file="IconLookupFlags.xmldoc" path="declaration/member[@name='IconLookupFlags.ForceSymbolic']/*" />
@@ -23,7 +26,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_icon_lookup_flags_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_icon_lookup_flags_get_type();

@@ -44,7 +44,10 @@ namespace GISharp.Lib.Gtk
         /// <include file="AccessibleProperty.xmldoc" path="declaration/member[@name='AccessibleProperty.ValueNow']/*" />
         ValueNow = 17,
         /// <include file="AccessibleProperty.xmldoc" path="declaration/member[@name='AccessibleProperty.ValueText']/*" />
-        ValueText = 18
+        ValueText = 18,
+        /// <include file="AccessibleProperty.xmldoc" path="declaration/member[@name='AccessibleProperty.HelpText']/*" />
+        [GISharp.Runtime.SinceAttribute("4.16")]
+        HelpText = 19
     }
 
     /// <summary>
@@ -54,20 +57,36 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_accessible_property_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_accessible_property_get_type();
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+
+        /// <summary>
+        /// Initializes @value with the appropriate type for the @property.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is mostly meant for language bindings, in conjunction
+        /// with gtk_accessible_update_property_value().
+        /// </para>
+        /// </remarks>
+        /// <param name="property">
+        /// a `GtkAccessibleProperty`
+        /// </param>
+        /// <param name="value">
+        /// an uninitialized `GValue`
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         private static extern void gtk_accessible_property_init_value(
-/* <type name="AccessibleProperty" type="GtkAccessibleProperty" /> */
-/* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.AccessibleProperty property,
-/* <type name="GObject.Value" type="GValue*" is-pointer="1" /> */
-/* transfer-ownership:none direction:in */
-GISharp.Lib.GObject.Value* value);
+        /* <type name="AccessibleProperty" type="GtkAccessibleProperty" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.AccessibleProperty property,
+        /* <type name="GObject.Value" type="GValue*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.GObject.Value* value);
         static partial void CheckInitValueArgs(this GISharp.Lib.Gtk.AccessibleProperty property, ref GISharp.Lib.GObject.Value value);
 
         /// <include file="AccessibleProperty.xmldoc" path="declaration/member[@name='AccessiblePropertyExtensions.InitValue(GISharp.Lib.Gtk.AccessibleProperty,GISharp.Lib.GObject.Value)']/*" />

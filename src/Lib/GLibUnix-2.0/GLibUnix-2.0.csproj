@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\Runtime\Runtime.csproj" />
+    <ProjectReference Include="..\GLib-2.0\GLib-2.0.csproj" />
+  </ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory)../Lib.props"/>
+</Project>

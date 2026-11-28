@@ -83,8 +83,8 @@ namespace GISharp.Lib.GObject
         /// </summary>
         /// <remarks>
         /// <para>
-        /// See [canonical parameter names][canonical-parameter-names] for details of
-        /// the rules for valid names.
+        /// See [canonical parameter names][class@GObject.ParamSpec#parameter-names]
+        /// for details of the rules for valid names.
         /// </para>
         /// </remarks>
         /// <param name="name">
@@ -140,6 +140,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_param_spec_get_blurb(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -175,6 +176,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_param_spec_get_default_value(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(ret_);
+            System.GC.KeepAlive(this);
             return ref ret;
         }
 
@@ -209,6 +211,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_param_spec_get_name(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -239,6 +242,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_param_spec_get_name_quark(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.GLib.Quark)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -267,6 +271,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_param_spec_get_nick(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -303,6 +308,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_param_spec_get_qdata(pspec_,quark_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.IntPtr)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -340,6 +346,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_param_spec_get_redirect_target(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -425,6 +432,7 @@ namespace GISharp.Lib.GObject
             var data_ = (System.IntPtr)data;
             g_param_spec_set_qdata(pspec_, quark_, data_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -531,6 +539,7 @@ namespace GISharp.Lib.GObject
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedFinalize>(_GType)!(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.DoValueIsValid(GISharp.Lib.GObject.Value)']/*" />
@@ -543,6 +552,7 @@ namespace GISharp.Lib.GObject
                 var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedValueIsValid>(_GType)!(pspec_,value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -556,6 +566,7 @@ namespace GISharp.Lib.GObject
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
                 GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedValueSetDefault>(_GType)!(pspec_, value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -569,6 +580,7 @@ namespace GISharp.Lib.GObject
                 var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedValueValidate>(_GType)!(pspec_,value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -585,6 +597,7 @@ namespace GISharp.Lib.GObject
                     var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedValuesCmp>(_GType)!(pspec_,value1_,value2_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     var ret = (int)ret_;
+                    System.GC.KeepAlive(this);
                     return ret;
                 }
             }

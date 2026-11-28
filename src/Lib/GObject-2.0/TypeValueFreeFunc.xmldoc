@@ -1,0 +1,23 @@
+<declaration>
+
+<member name='TypeValueFreeFunc'>
+<summary>
+Frees any old contents that might be left in the `value-&gt;data` array of
+the given value.
+</summary>
+<remarks>
+<para>
+No resources may remain allocated through the <see cref="Value"/> contents after this
+function returns. E.g. for our above string type:
+</para>
+<para>
+|[&lt;!-- language="C" --&gt;
+// only free strings without a specific flag for static storage
+if (!(value-&gt;data[1].v_uint &amp; G_VALUE_NOCOPY_CONTENTS))
+  g_free (value-&gt;data[0].v_pointer);
+]|
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -51,6 +51,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_value_info_get_value(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (long)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

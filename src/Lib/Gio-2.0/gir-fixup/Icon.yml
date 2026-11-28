@@ -1,14 +1,5 @@
 # Icon
 
-# Change hash to method and fix type
-
-- !change-element
-  new-name: gi:method
-  xpath: gi:repository/gi:namespace/gi:interface[@name='Icon']/gi:function[@name='hash']
-- !change-element
-  new-name: gi:instance-parameter
-  xpath: gi:repository/gi:namespace/gi:interface[@name='Icon']/gi:method[@name='hash']/gi:parameters/gi:parameter[1]
-
 # Fix arg direction
 - !set-attribute
   name: direction

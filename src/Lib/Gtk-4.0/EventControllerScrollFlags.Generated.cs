@@ -18,6 +18,9 @@ namespace GISharp.Lib.Gtk
         Discrete = 0b0000_0000_0000_0000_0000_0000_0000_0100,
         /// <include file="EventControllerScrollFlags.xmldoc" path="declaration/member[@name='EventControllerScrollFlags.Kinetic']/*" />
         Kinetic = 0b0000_0000_0000_0000_0000_0000_0000_1000,
+        /// <include file="EventControllerScrollFlags.xmldoc" path="declaration/member[@name='EventControllerScrollFlags.PhysicalDirection']/*" />
+        [GISharp.Runtime.SinceAttribute("4.20")]
+        PhysicalDirection = 0b0000_0000_0000_0000_0000_0000_0001_0000,
         /// <include file="EventControllerScrollFlags.xmldoc" path="declaration/member[@name='EventControllerScrollFlags.BothAxes']/*" />
         BothAxes = 0b0000_0000_0000_0000_0000_0000_0000_0011
     }
@@ -29,7 +32,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_event_controller_scroll_flags_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_event_controller_scroll_flags_get_type();

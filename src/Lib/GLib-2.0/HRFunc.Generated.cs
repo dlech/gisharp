@@ -5,11 +5,20 @@ namespace GISharp.Lib.GLib
 {
     /// <summary>
     /// Specifies the type of the function passed to
-    /// g_hash_table_foreach_remove(). It is called with each key/value
-    /// pair, together with the @user_data parameter passed to
-    /// g_hash_table_foreach_remove(). It should return %TRUE if the
-    /// key/value pair should be removed from the #GHashTable.
+    /// [func@GLib.HashTable.find], [func@GLib.HashTable.foreach_remove], and
+    /// [func@GLib.HashTable.foreach_steal].
     /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The function is called with each key/value pair, together with
+    /// the @user_data parameter passed to the calling function.
+    /// </para>
+    /// <para>
+    /// The function should return true if the key/value pair should be
+    /// selected, meaning it has been found or it should be removed from the
+    /// [struct@GLib.HashTable], depending on the calling function.
+    /// </para>
+    /// </remarks>
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
     [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
     /* <type name="gboolean" type="gboolean" /> */

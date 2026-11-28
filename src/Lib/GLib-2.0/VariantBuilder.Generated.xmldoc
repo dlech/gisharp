@@ -13,7 +13,7 @@ any other call.
 <para>
 In most cases it is easier to place a <see cref="VariantBuilder"/> directly on
 the stack of the calling function and initialise it with
-g_variant_builder_init().
+g_variant_builder_init_static().
 </para>
 </remarks>
 <param name="type">

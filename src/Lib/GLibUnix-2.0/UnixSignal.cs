@@ -3,15 +3,19 @@
 
 using System;
 
-namespace GISharp.Lib.GLib
+namespace GISharp.Lib.GLibUnix
 {
-    unsafe partial class UnixSignalSource
+    unsafe partial class UnixSignal
     {
         const int SIGHUP = 1;
         const int SIGINT = 2;
         const int SIGQUIT = 3;
 
-        static partial void CheckNewArgs(int signum)
+        static partial void CheckAddArgs(
+            int signum,
+            GISharp.Lib.GLib.SourceFunc handler,
+            int priority
+        )
         {
             if (signum != SIGHUP && signum != SIGINT && signum != SIGQUIT)
             {

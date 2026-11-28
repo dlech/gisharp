@@ -149,6 +149,10 @@ namespace GISharp.Lib.Gio
         /// then the operation's #GAsyncReadyCallback will not be invoked until
         /// the application returns to the main loop.
         /// </para>
+        /// <para>
+        /// It is safe (although useless, since it will be a no-op) to call
+        /// this function from a [signal@Gio.Cancellable::cancelled] signal handler.
+        /// </para>
         /// </remarks>
         /// <param name="cancellable">
         /// a #GCancellable object.
@@ -169,6 +173,7 @@ namespace GISharp.Lib.Gio
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)UnsafeHandle;
             g_cancellable_cancel(cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -178,9 +183,14 @@ namespace GISharp.Lib.Gio
         /// </summary>
         /// <remarks>
         /// <para>
-        /// @callback is called at most once, either directly at the
-        /// time of the connect if @cancellable is already cancelled,
-        /// or when @cancellable is cancelled in some thread.
+        /// @callback is called exactly once each time @cancellable is cancelled,
+        /// either directly at the time of the connect if @cancellable is already
+        /// cancelled, or when @cancellable is cancelled in some thread.
+        /// In case the cancellable is reset via [method@Gio.Cancellable.reset]
+        /// then the callback can be called again if the @cancellable is cancelled and
+        /// if it had not been previously cancelled at the time
+        /// [method@Gio.Cancellable.connect] was called (e.g. if the connection actually
+        /// took place, returning a non-zero value).
         /// </para>
         /// <para>
         /// @data_destroy_func will be called when the handler is
@@ -192,9 +202,22 @@ namespace GISharp.Lib.Gio
         /// </para>
         /// <para>
         /// Since GLib 2.40, the lock protecting @cancellable is not held when
-        /// @callback is invoked.  This lifts a restriction in place for
+        /// @callback is invoked. This lifts a restriction in place for
         /// earlier GLib versions which now makes it easier to write cleanup
-        /// code that unconditionally invokes e.g. g_cancellable_cancel().
+        /// code that unconditionally invokes e.g. [method@Gio.Cancellable.cancel].
+        /// Note that since 2.82 GLib still holds a lock during the callback but it’s
+        /// designed in a way that most of the [class@Gio.Cancellable] methods can be
+        /// called, including [method@Gio.Cancellable.cancel] or
+        /// [method@GObject.Object.unref].
+        /// </para>
+        /// <para>
+        /// There are still some methods that will deadlock (by design) when
+        /// called from the [signal@Gio.Cancellable::cancelled] callbacks:
+        ///  - [method@Gio.Cancellable.connect]
+        ///  - [method@Gio.Cancellable.disconnect]
+        ///  - [method@Gio.Cancellable.reset]
+        ///  - [method@Gio.Cancellable.make_pollfd]
+        ///  - [method@Gio.Cancellable.release_fd]
         /// </para>
         /// </remarks>
         /// <param name="cancellable">
@@ -245,6 +268,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_cancellable_connect(cancellable_,callback_,data_,dataDestroyFunc_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.Runtime.InteropServices.CULong)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -296,6 +320,7 @@ namespace GISharp.Lib.Gio
             var handlerId_ = (System.Runtime.InteropServices.CULong)handlerId;
             g_cancellable_disconnect(cancellable_, handlerId_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -341,6 +366,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_cancellable_get_fd(cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -370,6 +396,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_cancellable_is_cancelled(cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -396,6 +423,12 @@ namespace GISharp.Lib.Gio
         /// You are not supposed to read from the fd yourself, just check for
         /// readable status. Reading to unset the readable status is done
         /// with g_cancellable_reset().
+        /// </para>
+        /// <para>
+        /// Note that in the event that a [signal@Gio.Cancellable::cancelled] signal handler is
+        /// currently running, this call will block until the handler has finished.
+        /// Calling this function from a signal handler will therefore result in a
+        /// deadlock.
         /// </para>
         /// </remarks>
         /// <param name="cancellable">
@@ -432,6 +465,7 @@ namespace GISharp.Lib.Gio
             GISharp.Runtime.GMarshal.PopUnhandledException();
             pollfd = (GISharp.Lib.GLib.PollFD)pollfd_;
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -458,6 +492,7 @@ namespace GISharp.Lib.Gio
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)UnsafeHandle;
             g_cancellable_pop_current(cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -493,6 +528,7 @@ namespace GISharp.Lib.Gio
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)UnsafeHandle;
             g_cancellable_push_current(cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -507,6 +543,12 @@ namespace GISharp.Lib.Gio
         /// block scarce file descriptors until it is finalized if this function
         /// is not called. This can cause the application to run out of file
         /// descriptors when many #GCancellables are used at the same time.
+        /// </para>
+        /// <para>
+        /// Note that in the event that a [signal@Gio.Cancellable::cancelled] signal handler is
+        /// currently running, this call will block until the handler has finished.
+        /// Calling this function from a signal handler will therefore result in a
+        /// deadlock.
         /// </para>
         /// </remarks>
         /// <param name="cancellable">
@@ -530,6 +572,7 @@ namespace GISharp.Lib.Gio
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)UnsafeHandle;
             g_cancellable_release_fd(cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -547,6 +590,12 @@ namespace GISharp.Lib.Gio
         /// is to drop the reference to a cancellable after cancelling it,
         /// and let it die with the outstanding async operations. You should
         /// create a fresh cancellable for further async operations.
+        /// </para>
+        /// <para>
+        /// In the event that a [signal@Gio.Cancellable::cancelled] signal handler is currently
+        /// running, this call will block until the handler has finished.
+        /// Calling this function from a signal handler will therefore result in a
+        /// deadlock.
         /// </para>
         /// </remarks>
         /// <param name="cancellable">
@@ -568,6 +617,7 @@ namespace GISharp.Lib.Gio
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)UnsafeHandle;
             g_cancellable_reset(cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -608,6 +658,8 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="Cancellable.xmldoc" path="declaration/member[@name='Cancellable.DoCancelled()']/*" />
@@ -617,6 +669,7 @@ namespace GISharp.Lib.Gio
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CancellableClass.UnmanagedCancelled>(_GType)!(cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
     }
 }

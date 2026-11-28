@@ -7,282 +7,564 @@ The parent interface.
 </member>
 
 <member name='UnmanagedStruct.Dup'>
+<summary>
+Duplicates a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Hash'>
+<summary>
+Creates a hash of a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Equal'>
+<summary>
+Checks equality of two given #GFiles.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.IsNative'>
+<summary>
+Checks to see if a file is native to the system.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.HasUriScheme'>
+<summary>
+Checks to see if a <see cref="IFile"/> has a given URI scheme.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetUriScheme'>
+<summary>
+Gets the URI scheme for a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetBasename'>
+<summary>
+Gets the basename for a given <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetPath'>
+<summary>
+Gets the current path within a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetUri'>
+<summary>
+Gets a URI for the path within a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetParseName'>
+<summary>
+Gets the parsed name for the <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetParent'>
+<summary>
+Gets the parent directory for the <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.PrefixMatches'>
+<summary>
+Checks whether a <see cref="IFile"/> contains a specified file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetRelativePath'>
+<summary>
+Gets the path for a <see cref="IFile"/> relative to a given path.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ResolveRelativePath'>
+<summary>
+Resolves a relative path for a <see cref="IFile"/> to an absolute path.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetChildForDisplayName'>
+<summary>
+Gets the child <see cref="IFile"/> for a given display name.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.EnumerateChildren'>
+<summary>
+Gets a <see cref="IFile"/>Enumerator with the children of a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.EnumerateChildrenAsync'>
+<summary>
+Asynchronously gets a <see cref="IFile"/>Enumerator with the children of a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.EnumerateChildrenFinish'>
+<summary>
+Finishes asynchronously enumerating the children.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QueryInfo'>
+<summary>
+Gets the <see cref="FileInfo"/> for a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QueryInfoAsync'>
+<summary>
+Asynchronously gets the <see cref="FileInfo"/> for a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QueryInfoFinish'>
+<summary>
+Finishes an asynchronous query info operation.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QueryFilesystemInfo'>
+<summary>
+Gets a <see cref="FileInfo"/> for the file system <see cref="IFile"/> is on.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QueryFilesystemInfoAsync'>
+<summary>
+Asynchronously gets a <see cref="FileInfo"/> for the file system <see cref="IFile"/> is on.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QueryFilesystemInfoFinish'>
+<summary>
+Finishes asynchronously getting the file system info.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.FindEnclosingMount'>
+<summary>
+Gets a #GMount for the <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.FindEnclosingMountAsync'>
+<summary>
+Asynchronously gets the #GMount for a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.FindEnclosingMountFinish'>
+<summary>
+Finishes asynchronously getting the volume.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.SetDisplayName'>
+<summary>
+Sets the display name for a <see cref="IFile"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.SetDisplayNameAsync'>
+<summary>
+Asynchronously sets a <see cref="IFile"/>'s display name.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.SetDisplayNameFinish'>
+<summary>
+Finishes asynchronously setting a <see cref="IFile"/>'s display name.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QuerySettableAttributes'>
+<summary>
+Returns a list of #GFileAttributeInfos that can be set.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QuerySettableAttributesAsync'>
+<summary>
+Asynchronously gets a list of #GFileAttributeInfos that can be set.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QuerySettableAttributesFinish'>
+<summary>
+Finishes asynchronously querying settable attributes.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QueryWritableNamespaces'>
+<summary>
+Returns a list of <see cref="FileAttributeInfo"/> namespaces that are writable.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QueryWritableNamespacesAsync'>
+<summary>
+Asynchronously gets a list of <see cref="FileAttributeInfo"/> namespaces that are writable.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QueryWritableNamespacesFinish'>
+<summary>
+Finishes asynchronously querying the writable namespaces.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.SetAttribute'>
+<summary>
+Sets a <see cref="FileAttributeInfo"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.SetAttributesFromInfo'>
+<summary>
+Sets a <see cref="FileAttributeInfo"/> with information from a <see cref="FileInfo"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.SetAttributesAsync'>
+<summary>
+Asynchronously sets a file's attributes.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.SetAttributesFinish'>
+<summary>
+Finishes setting a file's attributes asynchronously.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ReadFn'>
+<summary>
+Reads a file asynchronously.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ReadAsync'>
+<summary>
+Asynchronously reads a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ReadFinish'>
+<summary>
+Finishes asynchronously reading a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.AppendTo'>
+<summary>
+Writes to the end of a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.AppendToAsync'>
+<summary>
+Asynchronously writes to the end of a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.AppendToFinish'>
+<summary>
+Finishes an asynchronous file append operation.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Create'>
+<summary>
+Creates a new file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.CreateAsync'>
+<summary>
+Asynchronously creates a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.CreateFinish'>
+<summary>
+Finishes asynchronously creating a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Replace'>
+<summary>
+Replaces the contents of a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ReplaceAsync'>
+<summary>
+Asynchronously replaces the contents of a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ReplaceFinish'>
+<summary>
+Finishes asynchronously replacing a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.DeleteFile'>
+<summary>
+Deletes a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.DeleteFileAsync'>
+<summary>
+Asynchronously deletes a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.DeleteFileFinish'>
+<summary>
+Finishes an asynchronous delete.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Trash'>
+<summary>
+Sends a <see cref="IFile"/> to the Trash location.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.TrashAsync'>
+<summary>
+Asynchronously sends a <see cref="IFile"/> to the Trash location.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.TrashFinish'>
+<summary>
+Finishes an asynchronous file trashing operation.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MakeDirectory'>
+<summary>
+Makes a directory.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MakeDirectoryAsync'>
+<summary>
+Asynchronously makes a directory.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MakeDirectoryFinish'>
+<summary>
+Finishes making a directory asynchronously.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MakeSymbolicLink'>
+<summary>
+Makes a symbolic link. <c>null</c> if symbolic
+   links are unsupported.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MakeSymbolicLinkAsync'>
+<summary>
+Asynchronously makes a symbolic link
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MakeSymbolicLinkFinish'>
+<summary>
+Finishes making a symbolic link asynchronously.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Copy'>
+<summary>
+Copies a file. <c>null</c> if copying is unsupported, which will
+    cause `GFile` to use a fallback copy method where it reads from the
+    source and writes to the destination.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.CopyAsync'>
+<summary>
+Asynchronously copies a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.CopyFinish'>
+<summary>
+Finishes an asynchronous copy operation.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Move'>
+<summary>
+Moves a file.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MoveAsync'>
+<summary>
+Asynchronously moves a file. Since: 2.72
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MoveFinish'>
+<summary>
+Finishes an asynchronous move operation. Since: 2.72
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MountMountable'>
+<summary>
+Mounts a mountable object.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MountMountableFinish'>
+<summary>
+Finishes a mounting operation.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.UnmountMountable'>
+<summary>
+Unmounts a mountable object.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.UnmountMountableFinish'>
+<summary>
+Finishes an unmount operation.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.EjectMountable'>
+<summary>
+Ejects a mountable.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.EjectMountableFinish'>
+<summary>
+Finishes an eject operation.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MountEnclosingVolume'>
+<summary>
+Mounts a specified location.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MountEnclosingVolumeFinish'>
+<summary>
+Finishes mounting a specified location.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MonitorDir'>
+<summary>
+Creates a #GFileMonitor for the location.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MonitorFile'>
+<summary>
+Creates a #GFileMonitor for the location.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.OpenReadwrite'>
+<summary>
+Open file read/write. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.OpenReadwriteAsync'>
+<summary>
+Asynchronously opens file read/write. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.OpenReadwriteFinish'>
+<summary>
+Finishes an asynchronous open read/write. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.CreateReadwrite'>
+<summary>
+Creates file read/write. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.CreateReadwriteAsync'>
+<summary>
+Asynchronously creates file read/write. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.CreateReadwriteFinish'>
+<summary>
+Finishes an asynchronous creates read/write. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ReplaceReadwrite'>
+<summary>
+Replaces file read/write. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ReplaceReadwriteAsync'>
+<summary>
+Asynchronously replaces file read/write. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ReplaceReadwriteFinish'>
+<summary>
+Finishes an asynchronous replace read/write. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.StartMountable'>
+<summary>
+Starts a mountable object. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.StartMountableFinish'>
+<summary>
+Finishes a start operation. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.StopMountable'>
+<summary>
+Stops a mountable. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.StopMountableFinish'>
+<summary>
+Finishes a stop operation. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.SupportsThreadContexts'>
@@ -292,30 +574,63 @@ a boolean that indicates whether the <see cref="IFile"/> implementation supports
 </member>
 
 <member name='UnmanagedStruct.UnmountMountableWithOperation'>
+<summary>
+Unmounts a mountable object using a #GMountOperation. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.UnmountMountableWithOperationFinish'>
+<summary>
+Finishes an unmount operation using a #GMountOperation. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.EjectMountableWithOperation'>
+<summary>
+Ejects a mountable object using a #GMountOperation. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.EjectMountableWithOperationFinish'>
+<summary>
+Finishes an eject operation using a #GMountOperation. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.PollMountable'>
+<summary>
+Polls a mountable object for media changes. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.PollMountableFinish'>
+<summary>
+Finishes a poll operation for media changes. Since 2.22.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MeasureDiskUsage'>
+<summary>
+Recursively measures the disk usage of <c>file</c>. Since 2.38
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MeasureDiskUsageAsync'>
+<summary>
+Asynchronously recursively measures the disk usage of <c>file</c>. Since 2.38
+</summary>
 </member>
 
 <member name='UnmanagedStruct.MeasureDiskUsageFinish'>
+<summary>
+Finishes an asynchronous recursive measurement of the disk usage of <c>file</c>. Since 2.38
+</summary>
+</member>
+
+<member name='UnmanagedStruct.QueryExists'>
+<summary>
+Queries whether a file exists. Since 2.84
+</summary>
 </member>
 
 <member name='_Dup'>
@@ -561,7 +876,13 @@ a boolean that indicates whether the <see cref="IFile"/> implementation supports
 <member name='_PollMountableFinish'>
 </member>
 
+<member name='_MeasureDiskUsage'>
+</member>
+
 <member name='_MeasureDiskUsageFinish'>
+</member>
+
+<member name='_QueryExists'>
 </member>
 
 <member name='FileIface'>

@@ -30,18 +30,18 @@ namespace GISharp.Lib.Gio
 
         /// <summary>
         /// Creates a new file attribute matcher, which matches attributes
-        /// against a given string. #GFileAttributeMatchers are reference
+        /// against a given string. [GFileAttributeMatchers][struct@FileAttributeMatcher] are reference
         /// counted structures, and are created with a reference count of 1. If
-        /// the number of references falls to 0, the #GFileAttributeMatcher is
+        /// the number of references falls to 0, the [struct@FileAttributeMatcher] is
         /// automatically destroyed.
         /// </summary>
         /// <remarks>
         /// <para>
         /// The @attributes string should be formatted with specific keys separated
-        /// from namespaces with a double colon. Several "namespace::key" strings may be
-        /// concatenated with a single comma (e.g. "standard::type,standard::is-hidden").
-        /// The wildcard "*" may be used to match all keys and namespaces, or
-        /// "namespace::*" will match all keys in a given namespace.
+        /// from namespaces with a double colon. Several `"namespace::key"` strings may be
+        /// concatenated with a single comma (e.g. `"standard::type,standard::is-hidden"`).
+        /// The wildcard `"*"` may be used to match all keys and namespaces, or
+        /// `"namespace::*"` will match all keys in a given namespace.
         /// </para>
         /// <para>
         /// ## Examples of file attribute matcher strings and results
@@ -91,7 +91,7 @@ namespace GISharp.Lib.Gio
         /// <summary>
         /// Checks if the matcher will match all of the keys in a given namespace.
         /// This will always return %TRUE if a wildcard character is in use (e.g. if
-        /// matcher was created with "standard::*" and @ns is "standard", or if matcher was created
+        /// matcher was created with "standard::\*" and @ns is "standard", or if matcher was created
         /// using "*" and namespace is anything.)
         /// </summary>
         /// <remarks>
@@ -130,6 +130,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_attribute_matcher_enumerate_namespace(matcher_,ns_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -160,6 +161,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_attribute_matcher_enumerate_next(matcher_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -198,6 +200,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_attribute_matcher_matches(matcher_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -235,6 +238,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_attribute_matcher_matches_only(matcher_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -305,6 +309,8 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_attribute_matcher_subtract(matcher_,subtract_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.FileAttributeMatcher.GetInstance<GISharp.Lib.Gio.FileAttributeMatcher>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(subtract);
             return ret;
         }
 
@@ -340,6 +346,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_attribute_matcher_to_string(matcher_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 

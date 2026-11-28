@@ -10,6 +10,8 @@ namespace GISharp.Lib.Gio
     public enum ApplicationFlags : uint
     {
         /// <include file="ApplicationFlags.xmldoc" path="declaration/member[@name='ApplicationFlags.FlagsNone']/*" />
+        [System.ObsoleteAttribute("Use [flags@Gio.ApplicationFlags.DEFAULT_FLAGS].")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("2.74")]
         FlagsNone = 0b0000_0000_0000_0000_0000_0000_0000_0000,
         /// <include file="ApplicationFlags.xmldoc" path="declaration/member[@name='ApplicationFlags.DefaultFlags']/*" />
         [GISharp.Runtime.SinceAttribute("2.74")]

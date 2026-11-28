@@ -47,6 +47,7 @@ namespace GISharp.Lib.GObject
                 var isLastRef_ = GISharp.Runtime.BooleanExtensions.ToBoolean(isLastRef);
                 callback_(data_, @object_, isLastRef_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(@object);
             }
 
             return managedCallback;

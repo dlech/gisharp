@@ -62,6 +62,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_debug_controller_get_debug_enabled(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(self);
             return ret;
         }
 
@@ -96,6 +97,7 @@ namespace GISharp.Lib.Gio
             var debugEnabled_ = GISharp.Runtime.BooleanExtensions.ToBoolean(debugEnabled);
             g_debug_controller_set_debug_enabled(self_, debugEnabled_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(self);
         }
     }
 }

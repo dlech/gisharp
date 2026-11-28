@@ -1,15 +1,56 @@
 <declaration>
 
 <member name='SourceFuncs.prepare'>
+<summary>
+Called before all the file descriptors are polled. If
+    the source can determine that it is ready here (without waiting for the
+    results of the poll() call) it should return <c>true</c>. It can also return
+    a <c>timeout</c> value which should be the maximum timeout (in milliseconds)
+    which should be passed to the poll() call. The actual timeout used will
+    be -1 if all sources returned -1, or it will be the minimum of all
+    the <c>timeout</c> values returned which were &gt;= 0.  Since 2.36 this may
+    be <c>null</c>, in which case the effect is as if the function always returns
+    <c>false</c> with a timeout of -1.  If <c>prepare</c> returns a
+    timeout and the source also has a ready time set, then the
+    lower of the two will be used.
+</summary>
 </member>
 
 <member name='SourceFuncs.check'>
+<summary>
+Called after all the file descriptors are polled. The
+    source should return <c>true</c> if it is ready to be dispatched. Note that
+    some time may have passed since the previous prepare function was called,
+    so the source should be checked again here.  Since 2.36 this may
+    be <c>null</c>, in which case the effect is as if the function always returns
+    <c>false</c>.
+</summary>
 </member>
 
 <member name='SourceFuncs.dispatch'>
+<summary>
+Called to dispatch the event source, after it has returned
+    <c>true</c> in either its <c>prepare</c> or its <c>check</c> function, or if a ready time
+    has been reached. The <c>dispatch</c> function receives a callback function and
+    user data. The callback function may be <c>null</c> if the source was never
+    connected to a callback using [method<c>gLib</c>.Source.set_callback]. The
+    <c>dispatch</c> function should call the callback function with <c>userData</c> and
+    whatever additional parameters are needed for this type of event source.
+    The return value of the <c>dispatch</c> function should be
+    [const<c>gLib</c>.SOURCE_REMOVE] if the source should be removed or
+    [const<c>gLib</c>.SOURCE_CONTINUE] to keep it.
+</summary>
 </member>
 
 <member name='SourceFuncs.finalize'>
+<summary>
+Called when the source is finalized. At this point,
+    the source will have been destroyed, had its callback cleared, and have
+    been removed from its [struct<c>gLib</c>.MainContext], but it will still have
+    its final reference count, so methods can be called on it from within
+    this function. This may be <c>null</c>, in which case the effect is as if the
+    function does nothing and returns.
+</summary>
 </member>
 
 <member name='SourceFuncs.closureCallback'>

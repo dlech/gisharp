@@ -69,6 +69,7 @@ namespace GISharp.Lib.GLib
             var fromAsv_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(fromAsv?.UnsafeHandle ?? System.IntPtr.Zero);
             var ret_ = g_variant_dict_new(fromAsv_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(fromAsv);
             return ret_;
         }
 
@@ -118,6 +119,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_dict_contains(dict_,key_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -158,6 +160,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_dict_end(dict_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -204,6 +207,8 @@ namespace GISharp.Lib.GLib
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.UnsafeHandle;
             g_variant_dict_insert_value(dict_, key_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(value);
         }
 
         /// <summary>
@@ -263,6 +268,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_dict_lookup_value(dict_,key_,expectedType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(expectedType);
             return ret;
         }
 
@@ -331,6 +338,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_dict_remove(dict_,key_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 

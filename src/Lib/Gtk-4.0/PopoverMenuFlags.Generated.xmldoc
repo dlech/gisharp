@@ -1,17 +1,22 @@
 <declaration>
 
+<member name='PopoverMenuFlags.Sliding'>
+<summary>
+Submenus are presented as sliding submenus that replace the main menu.
+</summary>
+</member>
+
 <member name='PopoverMenuFlags.Nested'>
 <summary>
-Create submenus as nested
-   popovers. Without this flag, submenus are created as
-   sliding pages that replace the main menu.
+Submenus are presented as traditional, nested
+  popovers.
 </summary>
 </member>
 
 <member name='PopoverMenuFlags'>
 <summary>
-Flags that affect how popover menus are created from
-a menu model.
+Flags that affect how [class<c>gtk</c>.PopoverMenu] widgets built from
+a [class<c>gio</c>.MenuModel] are created and displayed.
 </summary>
 </member>
 

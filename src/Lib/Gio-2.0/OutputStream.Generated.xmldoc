@@ -663,7 +663,8 @@ classes. However, if you override one you must override all.
 the io priority of the request.
 </param>
 <param name="callback">
-callback to call when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional cancellable object
@@ -735,7 +736,8 @@ result of the operation.
 the io priority of the request.
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -805,7 +807,8 @@ a set of <see cref="OutputStreamSpliceFlags"/>.
 the io priority of the request.
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/>.
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -885,7 +888,8 @@ the buffer containing the data to write.
 the io priority of the request.
 </param>
 <param name="callback">
-callback to call when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+    to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -999,7 +1003,8 @@ the buffer containing the #GOutputVectors to write.
 the I/O priority of the request.
 </param>
 <param name="callback">
-callback to call when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+    to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -1076,21 +1081,29 @@ On error
 
 <member name='OutputStream'>
 <summary>
-<see cref="OutputStream"/> has functions to write to a stream (<see cref="OutputStream.Write(System.ReadOnlySpan{byte},GISharp.Lib.Gio.Cancellable)"/>),
-to close a stream (<see cref="OutputStream.Close(GISharp.Lib.Gio.Cancellable)"/>) and to flush pending writes
-(<see cref="OutputStream.Flush(GISharp.Lib.Gio.Cancellable)"/>).
+`GOutputStream` is a base class for implementing streaming output.
 </summary>
 <remarks>
 <para>
-To copy the content of an input stream to an output stream without
-manually handling the reads and writes, use <see cref="OutputStream.Splice(GISharp.Lib.Gio.InputStream,GISharp.Lib.Gio.OutputStreamSpliceFlags,GISharp.Lib.Gio.Cancellable)"/>.
+It has functions to write to a stream ([method<c>gio</c>.OutputStream.write]),
+to close a stream ([method<c>gio</c>.OutputStream.close]) and to flush pending
+writes ([method<c>gio</c>.OutputStream.flush]).
 </para>
 <para>
-See the documentation for <see cref="IOStream"/> for details of thread safety of
-streaming APIs.
+To copy the content of an input stream to an output stream without
+manually handling the reads and writes, use [method<c>gio</c>.OutputStream.splice].
+</para>
+<para>
+See the documentation for [class<c>gio</c>.IOStream] for details of thread safety
+of streaming APIs.
 </para>
 <para>
 All of these functions have async variants too.
+</para>
+<para>
+All classes derived from `GOutputStream` *should* implement synchronous
+writing, splicing, flushing and closing streams, but *may* implement
+asynchronous versions.
 </para>
 </remarks>
 </member>

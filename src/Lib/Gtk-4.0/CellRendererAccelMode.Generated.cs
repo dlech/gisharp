@@ -4,6 +4,8 @@
 namespace GISharp.Lib.Gtk
 {
     /// <include file="CellRendererAccelMode.xmldoc" path="declaration/member[@name='CellRendererAccelMode']/*" />
+    [System.ObsoleteAttribute("There is no replacement")]
+    [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
     [GISharp.Runtime.GTypeAttribute("GtkCellRendererAccelMode", IsProxyForUnmanagedType = true)]
     public enum CellRendererAccelMode
     {
@@ -20,7 +22,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_cell_renderer_accel_mode_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_cell_renderer_accel_mode_get_type();

@@ -2,7 +2,7 @@
 
 <member name='UnixSignalSource.New(int)'>
 <summary>
-Create a <see cref="Source"/> that will be dispatched upon delivery of the UNIX
+Create a #GSource that will be dispatched upon delivery of the UNIX
 signal <paramref name="signum"/>.  In GLib versions before 2.36, only `SIGHUP`, `SIGINT`,
 `SIGTERM` can be monitored.  In GLib 2.36, `SIGUSR1` and `SIGUSR2`
 were added. In GLib 2.54, `SIGWINCH` was added.
@@ -16,7 +16,7 @@ invoked <see cref="UnixSignalSource.New(int)"/>.
 <para>
 For example, an effective use of this function is to handle `SIGTERM`
 cleanly; flushing any outstanding files, and then calling
-<see cref="MainLoop.Quit()"/>.  It is not safe to do any of this from a regular
+g_main_loop_quit().  It is not safe to do any of this from a regular
 UNIX signal handler; such a handler may be invoked while malloc() or
 another library function is running, causing reentrancy issues if the
 handler attempts to use those functions.  None of the GLib/GObject
@@ -27,8 +27,8 @@ The interaction of this source when combined with native UNIX
 functions like sigprocmask() is not defined.
 </para>
 <para>
-The source will not initially be associated with any <see cref="MainContext"/>
-and must be added to one with <see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/> before it will be
+The source will not initially be associated with any #GMainContext
+and must be added to one with g_source_attach() before it will be
 executed.
 </para>
 </remarks>
@@ -36,7 +36,7 @@ executed.
 A signal number
 </param>
 <returns>
-A newly created <see cref="Source"/>
+A newly created #GSource
 </returns>
 </member>
 

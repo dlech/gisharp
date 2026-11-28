@@ -59,6 +59,14 @@ namespace GISharp.Lib.GLib
         /// Converts an escaped ASCII-encoded URI to a local filename in the
         /// encoding used for filenames.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Since GLib 2.78, the query string and fragment can be present in the URI,
+        /// but are not part of the resulting filename.
+        /// We take inspiration from https://url.spec.whatwg.org/#file-state,
+        /// but we don't support the entire standard.
+        /// </para>
+        /// </remarks>
         /// <param name="uri">
         /// a uri describing a filename (escaped, encoded in ASCII).
         /// </param>
@@ -113,7 +121,7 @@ namespace GISharp.Lib.GLib
         /// Converts a string from UTF-8 to the encoding GLib uses for
         /// filenames. Note that on Windows GLib uses UTF-8 for filenames;
         /// on other platforms, this function indirectly depends on the
-        /// [current locale][setlocale].
+        /// [current locale](running.html#locale).
         /// </summary>
         /// <remarks>
         /// <para>
@@ -211,8 +219,8 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// <para>
         /// `G_FILENAME_ENCODING` may be set to a comma-separated list of
-        /// character set names. The special token "\@locale" is taken
-        /// to  mean the character set for the [current locale][setlocale].
+        /// character set names. The special token `@locale` is taken to mean the
+        /// character set for the [current locale](running.html#locale).
         /// If `G_FILENAME_ENCODING` is not set, but `G_BROKEN_FILENAMES` is,
         /// the character set of the current locale is taken as the filename
         /// encoding. If neither environment variable  is set, UTF-8 is taken
@@ -480,7 +488,7 @@ namespace GISharp.Lib.GLib
         /// Converts a string which is in the encoding used by GLib for
         /// filenames into a UTF-8 string. Note that on Windows GLib uses UTF-8
         /// for filenames; on other platforms, this function indirectly depends on
-        /// the [current locale][setlocale].
+        /// the [current locale](running.html#locale).
         /// </summary>
         /// <remarks>
         /// <para>

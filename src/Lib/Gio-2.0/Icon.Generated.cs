@@ -38,6 +38,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_icon_deserialize(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.IIcon?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(value);
             return ret;
         }
 
@@ -163,6 +164,8 @@ namespace GISharp.Lib.Gio
             var ret_ = g_icon_equal(icon1_,icon2_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(icon1);
+            System.GC.KeepAlive(icon2);
             return ret;
         }
 
@@ -174,7 +177,7 @@ namespace GISharp.Lib.Gio
         /// </param>
         /// <returns>
         /// a #guint containing a hash for the @icon, suitable for
-        /// use in a #GHashTable or similar data structure.
+        ///   use in a #GHashTable or similar data structure.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint" type="guint" managed-name="System.Int32" /> */
@@ -193,6 +196,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_icon_hash(icon_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.Int32)ret_;
+            System.GC.KeepAlive(icon);
             return ret;
         }
 
@@ -228,6 +232,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_icon_serialize(icon_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(icon);
             return ret;
         }
 
@@ -280,6 +285,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_icon_to_string(icon_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(icon);
             return ret;
         }
     }

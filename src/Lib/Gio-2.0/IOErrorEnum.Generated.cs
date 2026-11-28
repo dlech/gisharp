@@ -123,7 +123,10 @@ namespace GISharp.Lib.Gio
         MessageTooLarge = 46,
         /// <include file="IOErrorEnum.xmldoc" path="declaration/member[@name='IOErrorEnum.NoSuchDevice']/*" />
         [GISharp.Runtime.SinceAttribute("2.74")]
-        NoSuchDevice = 47
+        NoSuchDevice = 47,
+        /// <include file="IOErrorEnum.xmldoc" path="declaration/member[@name='IOErrorEnum.DestinationUnset']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        DestinationUnset = 48
     }
 
     /// <summary>
@@ -137,22 +140,39 @@ namespace GISharp.Lib.Gio
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }
 
         /// <summary>
-        /// Converts errno.h error codes into GIO error codes. The fallback
-        /// value %G_IO_ERROR_FAILED is returned for error codes not currently
-        /// handled (but note that future GLib releases may return a more
-        /// specific value instead).
+        /// Converts `errno.h` error codes into GIO error codes.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// As %errno is global and may be modified by intermediate function
-        /// calls, you should save its value as soon as the call which sets it
+        /// The fallback value %G_IO_ERROR_FAILED is returned for error codes not
+        /// currently handled (but note that future GLib releases may return a more
+        /// specific value instead).
+        /// </para>
+        /// <para>
+        /// As `errno` is global and may be modified by intermediate function
+        /// calls, you should save its value immediately after the call returns,
+        /// and use the saved value instead of `errno`:
+        /// </para>
+        /// <para>
+        /// </para>
+        /// <para>
+        /// |[&lt;!-- language="C" --&gt;
+        ///   int saved_errno;
+        /// </para>
+        /// <para>
+        ///   ret = read (blah);
+        ///   saved_errno = errno;
+        /// </para>
+        /// <para>
+        ///   g_io_error_from_errno (saved_errno);
+        /// ]|
         /// </para>
         /// </remarks>
         /// <param name="errno">
         /// Error number as defined in errno.h.
         /// </param>
         /// <returns>
-        /// #GIOErrorEnum value for the given errno.h error number.
+        /// #GIOErrorEnum value for the given `errno.h` error number
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="IOErrorEnum" type="GIOErrorEnum" /> */

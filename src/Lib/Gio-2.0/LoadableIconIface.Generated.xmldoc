@@ -7,12 +7,21 @@ The parent interface.
 </member>
 
 <member name='UnmanagedStruct.Load'>
+<summary>
+Loads an icon.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.LoadAsync'>
+<summary>
+Loads an icon asynchronously.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.LoadFinish'>
+<summary>
+Finishes an asynchronous icon load.
+</summary>
 </member>
 
 <member name='_Load'>

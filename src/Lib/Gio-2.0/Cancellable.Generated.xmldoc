@@ -157,6 +157,10 @@ cancel the operation from the same thread in which it is running,
 then the operation's <see cref="AsyncReadyCallback"/> will not be invoked until
 the application returns to the main loop.
 </para>
+<para>
+It is safe (although useless, since it will be a no-op) to call
+this function from a [signal<c>gio</c>.Cancellable::cancelled] signal handler.
+</para>
 </remarks>
 </member>
 
@@ -168,9 +172,14 @@ if the cancellable is cancelled right before connecting.
 </summary>
 <remarks>
 <para>
-<paramref name="callback"/> is called at most once, either directly at the
-time of the connect if this instance is already cancelled,
-or when this instance is cancelled in some thread.
+<paramref name="callback"/> is called exactly once each time this instance is cancelled,
+either directly at the time of the connect if this instance is already
+cancelled, or when this instance is cancelled in some thread.
+In case the cancellable is reset via [method<c>gio</c>.Cancellable.reset]
+then the callback can be called again if the this instance is cancelled and
+if it had not been previously cancelled at the time
+[method<c>gio</c>.Cancellable.connect] was called (e.g. if the connection actually
+took place, returning a non-zero value).
 </para>
 <para>
 <paramref name="dataDestroyFunc"/> will be called when the handler is
@@ -182,9 +191,22 @@ See <see cref="Cancellable"/>::cancelled for details on how to use this.
 </para>
 <para>
 Since GLib 2.40, the lock protecting this instance is not held when
-<paramref name="callback"/> is invoked.  This lifts a restriction in place for
+<paramref name="callback"/> is invoked. This lifts a restriction in place for
 earlier GLib versions which now makes it easier to write cleanup
-code that unconditionally invokes e.g. <see cref="Cancellable.Cancel()"/>.
+code that unconditionally invokes e.g. [method<c>gio</c>.Cancellable.cancel].
+Note that since 2.82 GLib still holds a lock during the callback but it’s
+designed in a way that most of the [class<c>gio</c>.Cancellable] methods can be
+called, including [method<c>gio</c>.Cancellable.cancel] or
+[method<c>gObject</c>.Object.unref].
+</para>
+<para>
+There are still some methods that will deadlock (by design) when
+called from the [signal<c>gio</c>.Cancellable::cancelled] callbacks:
+ - [method<c>gio</c>.Cancellable.connect]
+ - [method<c>gio</c>.Cancellable.disconnect]
+ - [method<c>gio</c>.Cancellable.reset]
+ - [method<c>gio</c>.Cancellable.make_pollfd]
+ - [method<c>gio</c>.Cancellable.release_fd]
 </para>
 </remarks>
 <param name="callback">
@@ -247,6 +269,12 @@ You are not supposed to read from the fd yourself, just check for
 readable status. Reading to unset the readable status is done
 with <see cref="Cancellable.Reset()"/>.
 </para>
+<para>
+Note that in the event that a [signal<c>gio</c>.Cancellable::cancelled] signal handler is
+currently running, this call will block until the handler has finished.
+Calling this function from a signal handler will therefore result in a
+deadlock.
+</para>
 </remarks>
 <param name="pollfd">
 a pointer to a #GPollFD
@@ -295,6 +323,12 @@ block scarce file descriptors until it is finalized if this function
 is not called. This can cause the application to run out of file
 descriptors when many #GCancellables are used at the same time.
 </para>
+<para>
+Note that in the event that a [signal<c>gio</c>.Cancellable::cancelled] signal handler is
+currently running, this call will block until the handler has finished.
+Calling this function from a signal handler will therefore result in a
+deadlock.
+</para>
 </remarks>
 </member>
 
@@ -315,6 +349,12 @@ is to drop the reference to a cancellable after cancelling it,
 and let it die with the outstanding async operations. You should
 create a fresh cancellable for further async operations.
 </para>
+<para>
+In the event that a [signal<c>gio</c>.Cancellable::cancelled] signal handler is currently
+running, this call will block until the handler has finished.
+Calling this function from a signal handler will therefore result in a
+deadlock.
+</para>
 </remarks>
 </member>
 
@@ -333,10 +373,15 @@ On error
 
 <member name='Cancellable'>
 <summary>
-GCancellable is a thread-safe operation cancellation stack used
+`GCancellable` allows operations to be cancelled.
+</summary>
+<remarks>
+<para>
+`GCancellable` is a thread-safe operation cancellation stack used
 throughout GIO to allow for cancellation of synchronous and
 asynchronous operations.
-</summary>
+</para>
+</remarks>
 </member>
 
 </declaration>

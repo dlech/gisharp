@@ -3,18 +3,18 @@
 <member name='FileAttributeMatcher.FileAttributeMatcher(GISharp.Runtime.UnownedUtf8)'>
 <summary>
 Creates a new file attribute matcher, which matches attributes
-against a given string. <see cref="FileAttributeMatcher"/>s are reference
+against a given string. [GFileAttributeMatchers][struct<c>fileAttributeMatcher</c>] are reference
 counted structures, and are created with a reference count of 1. If
-the number of references falls to 0, the <see cref="FileAttributeMatcher"/> is
+the number of references falls to 0, the [struct<c>fileAttributeMatcher</c>] is
 automatically destroyed.
 </summary>
 <remarks>
 <para>
 The <paramref name="attributes"/> string should be formatted with specific keys separated
-from namespaces with a double colon. Several "namespace::key" strings may be
-concatenated with a single comma (e.g. "standard::type,standard::is-hidden").
-The wildcard "*" may be used to match all keys and namespaces, or
-"namespace::*" will match all keys in a given namespace.
+from namespaces with a double colon. Several `"namespace::key"` strings may be
+concatenated with a single comma (e.g. `"standard::type,standard::is-hidden"`).
+The wildcard `"*"` may be used to match all keys and namespaces, or
+`"namespace::*"` will match all keys in a given namespace.
 </para>
 <para>
 ## Examples of file attribute matcher strings and results
@@ -36,7 +36,7 @@ an attribute string to match.
 <summary>
 Checks if the matcher will match all of the keys in a given namespace.
 This will always return <c>true</c> if a wildcard character is in use (e.g. if
-matcher was created with "standard::*" and <paramref name="ns"/> is "standard", or if matcher was created
+matcher was created with "standard::\*" and <paramref name="ns"/> is "standard", or if matcher was created
 using "*" and namespace is anything.)
 </summary>
 <remarks>

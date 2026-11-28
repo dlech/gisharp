@@ -4,27 +4,52 @@
 </member>
 
 <member name='UnmanagedStruct.GetName'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.Action.get_name]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetParameterType'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.Action.get_parameter_type]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetStateType'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.Action.get_state_type]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetStateHint'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.Action.get_state_hint]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetEnabled'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.Action.get_enabled]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetState'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.Action.get_state]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ChangeState'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.Action.change_state]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Activate'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.Action.activate].  Note that [type<c>gio</c>.Action] does not have an
+           'activate' signal but that implementations of it may have one.
+</summary>
 </member>
 
 <member name='_GetName'>
@@ -53,7 +78,7 @@
 
 <member name='ActionInterface'>
 <summary>
-The virtual function table for <see cref="IAction"/>.
+The virtual function table for [type<c>gio</c>.Action].
 </summary>
 </member>
 

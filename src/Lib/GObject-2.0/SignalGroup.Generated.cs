@@ -155,6 +155,7 @@ namespace GISharp.Lib.GObject
             var self_ = (GISharp.Lib.GObject.SignalGroup.UnmanagedStruct*)UnsafeHandle;
             g_signal_group_block(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -208,6 +209,8 @@ namespace GISharp.Lib.GObject
             var after_ = GISharp.Runtime.BooleanExtensions.ToBoolean(after);
             g_signal_group_connect_closure(self_, detailedSignal_, closure_, after_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(closure);
         }
 
         /// <summary>
@@ -238,6 +241,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_signal_group_dup_target(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -281,6 +285,8 @@ namespace GISharp.Lib.GObject
             var target_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(target?.UnsafeHandle ?? System.IntPtr.Zero);
             g_signal_group_set_target(self_, target_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(target);
         }
 
         /// <summary>
@@ -310,6 +316,7 @@ namespace GISharp.Lib.GObject
             var self_ = (GISharp.Lib.GObject.SignalGroup.UnmanagedStruct*)UnsafeHandle;
             g_signal_group_unblock(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
     }
 }

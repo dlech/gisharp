@@ -207,6 +207,16 @@ namespace GISharp.Lib.GObject
         /// If @closure is a floating reference (see g_closure_sink()), this function
         /// takes ownership of @closure.
         /// </para>
+        /// <para>
+        /// This function cannot fail. If the given signal name doesn’t exist,
+        /// a critical warning is emitted. No validation is performed on the
+        /// ‘detail’ string when specified in @detailed_signal, other than a
+        /// non-empty check.
+        /// </para>
+        /// <para>
+        /// Refer to the [signals documentation](signals.html) for more
+        /// details.
+        /// </para>
         /// </remarks>
         /// <param name="instance">
         /// the instance to connect to.
@@ -222,7 +232,7 @@ namespace GISharp.Lib.GObject
         ///  default handler of the signal.
         /// </param>
         /// <returns>
-        /// the handler ID (always greater than 0 for successful connections)
+        /// the handler ID (always greater than 0)
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gulong" type="gulong" /> */
@@ -253,6 +263,8 @@ namespace GISharp.Lib.GObject
             var ret_ = g_signal_connect_closure(instance_,detailedSignal_,closure_,after_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.Runtime.InteropServices.CULong)ret_;
+            System.GC.KeepAlive(instance);
+            System.GC.KeepAlive(closure);
             return ret;
         }
 
@@ -263,6 +275,16 @@ namespace GISharp.Lib.GObject
         /// <para>
         /// If @closure is a floating reference (see g_closure_sink()), this function
         /// takes ownership of @closure.
+        /// </para>
+        /// <para>
+        /// This function cannot fail. If the given signal name doesn’t exist,
+        /// a critical warning is emitted. No validation is performed on the
+        /// ‘detail’ string when specified in @detailed_signal, other than a
+        /// non-empty check.
+        /// </para>
+        /// <para>
+        /// Refer to the [signals documentation](signals.html) for more
+        /// details.
         /// </para>
         /// </remarks>
         /// <param name="instance">
@@ -282,7 +304,7 @@ namespace GISharp.Lib.GObject
         ///  default handler of the signal.
         /// </param>
         /// <returns>
-        /// the handler ID (always greater than 0 for successful connections)
+        /// the handler ID (always greater than 0)
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gulong" type="gulong" /> */
@@ -317,6 +339,8 @@ namespace GISharp.Lib.GObject
             var ret_ = g_signal_connect_closure_by_id(instance_,signalId_,detail_,closure_,after_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.Runtime.InteropServices.CULong)ret_;
+            System.GC.KeepAlive(instance);
+            System.GC.KeepAlive(closure);
             return ret;
         }
 
@@ -327,6 +351,18 @@ namespace GISharp.Lib.GObject
         /// used. Specify @connect_flags if you need `..._after()` or
         /// `..._swapped()` variants of this function.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function cannot fail. If the given signal name doesn’t exist,
+        /// a critical warning is emitted. No validation is performed on the
+        /// ‘detail’ string when specified in @detailed_signal, other than a
+        /// non-empty check.
+        /// </para>
+        /// <para>
+        /// Refer to the [signals documentation](signals.html) for more
+        /// details.
+        /// </para>
+        /// </remarks>
         /// <param name="instance">
         /// the instance to connect to.
         /// </param>
@@ -346,7 +382,7 @@ namespace GISharp.Lib.GObject
         /// a combination of #GConnectFlags.
         /// </param>
         /// <returns>
-        /// the handler ID (always greater than 0 for successful connections)
+        /// the handler ID (always greater than 0)
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gulong" type="gulong" /> */
@@ -461,6 +497,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_signal_get_invocation_hint(instance_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.SignalInvocationHint>(ret_);
+            System.GC.KeepAlive(instance);
             return ref ret;
         }
 
@@ -503,6 +540,7 @@ namespace GISharp.Lib.GObject
             var handlerId_ = (System.Runtime.InteropServices.CULong)handlerId;
             g_signal_handler_block(instance_, handlerId_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(instance);
         }
 
         /// <summary>
@@ -542,6 +580,7 @@ namespace GISharp.Lib.GObject
             var handlerId_ = (System.Runtime.InteropServices.CULong)handlerId;
             g_signal_handler_disconnect(instance_, handlerId_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(instance);
         }
 
         /// <summary>
@@ -635,6 +674,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_signal_handler_is_connected(instance_,handlerId_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(instance);
             return ret;
         }
 
@@ -682,17 +722,29 @@ namespace GISharp.Lib.GObject
             var handlerId_ = (System.Runtime.InteropServices.CULong)handlerId;
             g_signal_handler_unblock(instance_, handlerId_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(instance);
         }
 
         /// <summary>
         /// Blocks all handlers on an instance that match a certain selection criteria.
-        /// The criteria mask is passed as an OR-ed combination of #GSignalMatchType
-        /// flags, and the criteria values are passed as arguments.
-        /// Passing at least one of the %G_SIGNAL_MATCH_CLOSURE, %G_SIGNAL_MATCH_FUNC
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The criteria mask is passed as a combination of #GSignalMatchType flags, and
+        /// the criteria values are passed as arguments. A handler must match on all
+        /// flags set in @mask to be blocked (i.e. the match is conjunctive).
+        /// </para>
+        /// <para>
+        /// Passing at least one of the %G_SIGNAL_MATCH_ID, %G_SIGNAL_MATCH_CLOSURE,
+        /// %G_SIGNAL_MATCH_FUNC
         /// or %G_SIGNAL_MATCH_DATA match flags is required for successful matches.
         /// If no handlers were found, 0 is returned, the number of blocked handlers
         /// otherwise.
-        /// </summary>
+        /// </para>
+        /// <para>
+        /// Support for %G_SIGNAL_MATCH_ID was added in GLib 2.78.
+        /// </para>
+        /// </remarks>
         /// <param name="instance">
         /// The instance to block handlers from.
         /// </param>
@@ -762,14 +814,25 @@ namespace GISharp.Lib.GObject
 
         /// <summary>
         /// Disconnects all handlers on an instance that match a certain
-        /// selection criteria. The criteria mask is passed as an OR-ed
-        /// combination of #GSignalMatchType flags, and the criteria values are
-        /// passed as arguments.  Passing at least one of the
-        /// %G_SIGNAL_MATCH_CLOSURE, %G_SIGNAL_MATCH_FUNC or
+        /// selection criteria.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The criteria mask is passed as a combination of #GSignalMatchType flags, and
+        /// the criteria values are passed as arguments. A handler must match on all
+        /// flags set in @mask to be disconnected (i.e. the match is conjunctive).
+        /// </para>
+        /// <para>
+        /// Passing at least one of the %G_SIGNAL_MATCH_ID, %G_SIGNAL_MATCH_CLOSURE,
+        /// %G_SIGNAL_MATCH_FUNC or
         /// %G_SIGNAL_MATCH_DATA match flags is required for successful
         /// matches.  If no handlers were found, 0 is returned, the number of
         /// disconnected handlers otherwise.
-        /// </summary>
+        /// </para>
+        /// <para>
+        /// Support for %G_SIGNAL_MATCH_ID was added in GLib 2.78.
+        /// </para>
+        /// </remarks>
         /// <param name="instance">
         /// The instance to remove handlers from.
         /// </param>
@@ -823,14 +886,26 @@ namespace GISharp.Lib.GObject
 
         /// <summary>
         /// Unblocks all handlers on an instance that match a certain selection
-        /// criteria. The criteria mask is passed as an OR-ed combination of
-        /// #GSignalMatchType flags, and the criteria values are passed as arguments.
-        /// Passing at least one of the %G_SIGNAL_MATCH_CLOSURE, %G_SIGNAL_MATCH_FUNC
+        /// criteria.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The criteria mask is passed as a combination of #GSignalMatchType flags, and
+        /// the criteria values are passed as arguments. A handler must match on all
+        /// flags set in @mask to be unblocked (i.e. the match is conjunctive).
+        /// </para>
+        /// <para>
+        /// Passing at least one of the %G_SIGNAL_MATCH_ID, %G_SIGNAL_MATCH_CLOSURE,
+        /// %G_SIGNAL_MATCH_FUNC
         /// or %G_SIGNAL_MATCH_DATA match flags is required for successful matches.
         /// If no handlers were found, 0 is returned, the number of unblocked handlers
         /// otherwise. The match criteria should not apply to any handlers that are
         /// not currently blocked.
-        /// </summary>
+        /// </para>
+        /// <para>
+        /// Support for %G_SIGNAL_MATCH_ID was added in GLib 2.78.
+        /// </para>
+        /// </remarks>
         /// <param name="instance">
         /// The instance to unblock handlers from.
         /// </param>
@@ -950,6 +1025,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_signal_has_handler_pending(instance_,signalId_,detail_,mayBeBlocked_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(instance);
             return ret;
         }
 
@@ -959,9 +1035,8 @@ namespace GISharp.Lib.GObject
         /// </summary>
         /// <remarks>
         /// <para>
-        /// See [canonical parameter names][canonical-parameter-names] for details of
-        /// the rules for valid names. The rules for signal names are the same as those
-        /// for property names.
+        /// See [func@GObject.signal_new] for details of the rules for valid names.
+        /// The rules for signal names are the same as those for property names.
         /// </para>
         /// </remarks>
         /// <param name="name">
@@ -1187,7 +1262,7 @@ namespace GISharp.Lib.GObject
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GObject.Closure.UnmanagedStruct* classClosure,
         /* <type name="SignalAccumulator" type="GSignalAccumulator" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 closure:5 direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:forever closure:5 direction:in */
         delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.SignalInvocationHint*, GISharp.Lib.GObject.Value*, GISharp.Lib.GObject.Value*, System.IntPtr, GISharp.Runtime.Boolean> accumulator,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -1253,6 +1328,7 @@ namespace GISharp.Lib.GObject
             var classClosure_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)classClosure.UnsafeHandle;
             g_signal_override_class_closure(signalId_, instanceType_, classClosure_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(classClosure);
         }
 
         /// <summary>
@@ -1432,6 +1508,7 @@ namespace GISharp.Lib.GObject
             var detail_ = (GISharp.Lib.GLib.Quark)detail;
             g_signal_stop_emission(instance_, signalId_, detail_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(instance);
         }
 
         /// <summary>
@@ -1469,6 +1546,7 @@ namespace GISharp.Lib.GObject
             var detailedSignal_ = (byte*)detailedSignal.UnsafeHandle;
             g_signal_stop_emission_by_name(instance_, detailedSignal_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(instance);
         }
 
         /// <summary>
@@ -1488,7 +1566,7 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GObject.Closure.UnmanagedStruct* g_signal_type_cclosure_new(
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:none direction:in */
@@ -1506,7 +1584,7 @@ namespace GISharp.Lib.GObject
             var structOffset_ = (uint)structOffset;
             var ret_ = g_signal_type_cclosure_new(itype_,structOffset_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GObject.Closure.GetInstance<GISharp.Lib.GObject.Closure>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Lib.GObject.Closure.GetInstance<GISharp.Lib.GObject.Closure>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
             return ret;
         }
     }

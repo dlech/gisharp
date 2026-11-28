@@ -46,6 +46,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_cancellable_source_new(cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Source.GetInstance<GISharp.Lib.GLib.Source>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
     }

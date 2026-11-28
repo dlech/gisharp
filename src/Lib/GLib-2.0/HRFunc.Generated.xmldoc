@@ -3,11 +3,20 @@
 <member name='HRFunc'>
 <summary>
 Specifies the type of the function passed to
-<see cref="HashTable.ForeachRemove(GISharp.Lib.GLib.WeakHashTable{System.IntPtr, System.IntPtr},GISharp.Lib.GLib.HRFunc)"/>. It is called with each key/value
-pair, together with the <paramref name="userData"/> parameter passed to
-<see cref="HashTable.ForeachRemove(GISharp.Lib.GLib.WeakHashTable{System.IntPtr, System.IntPtr},GISharp.Lib.GLib.HRFunc)"/>. It should return <c>true</c> if the
-key/value pair should be removed from the <see cref="HashTable"/>.
+[func<c>gLib</c>.HashTable.find], [func<c>gLib</c>.HashTable.foreach_remove], and
+[func<c>gLib</c>.HashTable.foreach_steal].
 </summary>
+<remarks>
+<para>
+The function is called with each key/value pair, together with
+the <paramref name="userData"/> parameter passed to the calling function.
+</para>
+<para>
+The function should return true if the key/value pair should be
+selected, meaning it has been found or it should be removed from the
+[struct<c>gLib</c>.HashTable], depending on the calling function.
+</para>
+</remarks>
 </member>
 
 </declaration>

@@ -7,19 +7,19 @@ namespace GISharp.Lib.Gtk
     public static unsafe partial class Version
     {
         /// <include file="Version.xmldoc" path="declaration/member[@name='Version.CompileTimeBinaryAge']/*" />
-        public const int CompileTimeBinaryAge = 1001;
+        public const int CompileTimeBinaryAge = 2204;
 
         /// <include file="Version.xmldoc" path="declaration/member[@name='Version.CompileTimeInterfaceAge']/*" />
-        public const int CompileTimeInterfaceAge = 1;
+        public const int CompileTimeInterfaceAge = 4;
 
         /// <include file="Version.xmldoc" path="declaration/member[@name='Version.majorVersion']/*" />
         private const int majorVersion = 4;
 
         /// <include file="Version.xmldoc" path="declaration/member[@name='Version.microVersion']/*" />
-        private const int microVersion = 1;
+        private const int microVersion = 4;
 
         /// <include file="Version.xmldoc" path="declaration/member[@name='Version.minorVersion']/*" />
-        private const int minorVersion = 10;
+        private const int minorVersion = 22;
 
         /// <include file="Version.xmldoc" path="declaration/member[@name='Version.RunTimeBinaryAge']/*" />
         public static uint RunTimeBinaryAge { get => GetRunTimeBinaryAge(); }
@@ -81,7 +81,7 @@ namespace GISharp.Lib.Gtk
         ///   The returned string is owned by GTK and should not be modified
         ///   or freed.
         /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 direction:in */
         private static extern byte* gtk_check_version(
@@ -120,7 +120,7 @@ namespace GISharp.Lib.Gtk
         /// <returns>
         /// the binary age of the GTK library
         /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
         private static extern uint gtk_get_binary_age();
@@ -146,7 +146,7 @@ namespace GISharp.Lib.Gtk
         /// <returns>
         /// the interface age of the GTK library
         /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
         private static extern uint gtk_get_interface_age();
@@ -178,7 +178,7 @@ namespace GISharp.Lib.Gtk
         /// <returns>
         /// the major version number of the GTK library
         /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
         private static extern uint gtk_get_major_version();
@@ -210,7 +210,7 @@ namespace GISharp.Lib.Gtk
         /// <returns>
         /// the micro version number of the GTK library
         /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
         private static extern uint gtk_get_micro_version();
@@ -242,7 +242,7 @@ namespace GISharp.Lib.Gtk
         /// <returns>
         /// the minor version number of the GTK library
         /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
         private static extern uint gtk_get_minor_version();

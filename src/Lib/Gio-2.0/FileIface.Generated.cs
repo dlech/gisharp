@@ -316,13 +316,16 @@ namespace GISharp.Lib.Gio
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean> PollMountableFinish;
 
             /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.MeasureDiskUsage']/*" />
-            public readonly System.IntPtr MeasureDiskUsage;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.FileMeasureFlags, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Runtime.Boolean, ulong, ulong, ulong, System.IntPtr, void>, System.IntPtr, ulong*, ulong*, ulong*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean> MeasureDiskUsage;
 
             /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.MeasureDiskUsageAsync']/*" />
             public readonly System.IntPtr MeasureDiskUsageAsync;
 
             /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.MeasureDiskUsageFinish']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, ulong*, ulong*, ulong*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean> MeasureDiskUsageFinish;
+
+            /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.QueryExists']/*" />
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Runtime.Boolean> QueryExists;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 
@@ -490,8 +493,12 @@ namespace GISharp.Lib.Gio
             RegisterVirtualMethod(pollMountableOffset, PollMountableMarshal.Create);
             int pollMountableFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.PollMountableFinish));
             RegisterVirtualMethod(pollMountableFinishOffset, PollMountableFinishMarshal.Create);
+            int measureDiskUsageOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.MeasureDiskUsage));
+            RegisterVirtualMethod(measureDiskUsageOffset, MeasureDiskUsageMarshal.Create);
             int measureDiskUsageFinishOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.MeasureDiskUsageFinish));
             RegisterVirtualMethod(measureDiskUsageFinishOffset, MeasureDiskUsageFinishMarshal.Create);
+            int queryExistsOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.QueryExists));
+            RegisterVirtualMethod(queryExistsOffset, QueryExistsMarshal.Create);
         }
 
         /// <include file="FileIface.xmldoc" path="declaration/member[@name='_Dup']/*" />
@@ -3823,13 +3830,13 @@ GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
 /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:6 direction:in */
 delegate* unmanaged[Cdecl]<long, long, System.IntPtr, void> progressCallback,
 /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
-/* transfer-ownership:none nullable:1 allow-none:1 closure:5 direction:in */
+/* transfer-ownership:none nullable:1 allow-none:1 direction:in */
 System.IntPtr progressCallbackData,
 /* <type name="AsyncReadyCallback" type="GAsyncReadyCallback" /> */
 /* transfer-ownership:none nullable:1 allow-none:1 scope:async closure:8 direction:in */
 delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback,
 /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
-/* transfer-ownership:none nullable:1 allow-none:1 closure:7 direction:in */
+/* transfer-ownership:none nullable:1 allow-none:1 closure:8 direction:in */
 System.IntPtr userData);
 
         /// <summary>
@@ -5247,6 +5254,86 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             }
         }
 
+        /// <include file="FileIface.xmldoc" path="declaration/member[@name='_MeasureDiskUsage']/*" />
+        public delegate void _MeasureDiskUsage(GISharp.Lib.Gio.FileMeasureFlags flags, GISharp.Lib.Gio.FileMeasureProgressCallback? progressCallback, out ulong diskUsage, out ulong numDirs, out ulong numFiles, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none skip:1 direction:in */
+        public unsafe delegate GISharp.Runtime.Boolean UnmanagedMeasureDiskUsage(
+/* <type name="File" type="GFile*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.File.UnmanagedStruct* file,
+/* <type name="FileMeasureFlags" type="GFileMeasureFlags" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.FileMeasureFlags flags,
+/* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+/* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
+/* <type name="FileMeasureProgressCallback" type="GFileMeasureProgressCallback" /> */
+/* transfer-ownership:none nullable:1 allow-none:1 scope:call closure:4 direction:in */
+delegate* unmanaged[Cdecl]<GISharp.Runtime.Boolean, ulong, ulong, ulong, System.IntPtr, void> progressCallback,
+/* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+/* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+System.IntPtr progressData,
+/* <type name="guint64" type="guint64*" /> */
+/* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
+ulong* diskUsage,
+/* <type name="guint64" type="guint64*" /> */
+/* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
+ulong* numDirs,
+/* <type name="guint64" type="guint64*" /> */
+/* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
+ulong* numFiles,
+/* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+/* direction:inout transfer-ownership:full */
+GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+
+        /// <summary>
+        /// Class for marshalling <see cref="_MeasureDiskUsage"/> methods.
+        /// </summary>
+        public static unsafe class MeasureDiskUsageMarshal
+        {
+            /// <summary>
+            /// Creates an unmanaged delegate from a managed delegate.
+            /// </summary>
+            public static UnmanagedMeasureDiskUsage Create(System.Reflection.MethodInfo methodInfo)
+            {
+                GISharp.Runtime.Boolean unmanagedMeasureDiskUsage(GISharp.Lib.Gio.File.UnmanagedStruct* file_, GISharp.Lib.Gio.FileMeasureFlags flags_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Runtime.Boolean, ulong, ulong, ulong, System.IntPtr, void> progressCallback_, System.IntPtr progressData_, ulong* diskUsage_, ulong* numDirs_, ulong* numFiles_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+                {
+                    try
+                    {
+                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var flags = (GISharp.Lib.Gio.FileMeasureFlags)flags_;
+                        var progressCallback = progressCallback_ is null ? default(GISharp.Lib.Gio.FileMeasureProgressCallback) : GISharp.Lib.Gio.FileMeasureProgressCallbackMarshal.FromPointer(progressCallback_, progressData_);
+                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                        var doMeasureDiskUsage = (_MeasureDiskUsage)methodInfo.CreateDelegate(typeof(_MeasureDiskUsage), file);
+                        doMeasureDiskUsage(flags, progressCallback,out var diskUsage,out var numDirs,out var numFiles, cancellable);
+                        *diskUsage_ = (ulong)diskUsage;
+                        *numDirs_ = (ulong)numDirs;
+                        *numFiles_ = (ulong)numFiles;
+                        return GISharp.Runtime.Boolean.True;
+                    }
+                    catch (GISharp.Lib.GLib.Error.Exception ex)
+                    {
+                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                    }
+
+                    return default(GISharp.Runtime.Boolean);
+                }
+
+                return unmanagedMeasureDiskUsage;
+            }
+        }
+
         /// <include file="FileIface.xmldoc" path="declaration/member[@name='_MeasureDiskUsageFinish']/*" />
         public delegate void _MeasureDiskUsageFinish(GISharp.Lib.Gio.IAsyncResult result, out ulong diskUsage, out ulong numDirs, out ulong numFiles);
 
@@ -5313,6 +5400,57 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 }
 
                 return unmanagedMeasureDiskUsageFinish;
+            }
+        }
+
+        /// <include file="FileIface.xmldoc" path="declaration/member[@name='_QueryExists']/*" />
+        public delegate bool _QueryExists(GISharp.Lib.Gio.Cancellable? cancellable = null);
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate GISharp.Runtime.Boolean UnmanagedQueryExists(
+/* <type name="File" type="GFile*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.File.UnmanagedStruct* file,
+/* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+/* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable);
+
+        /// <summary>
+        /// Class for marshalling <see cref="_QueryExists"/> methods.
+        /// </summary>
+        public static unsafe class QueryExistsMarshal
+        {
+            /// <summary>
+            /// Creates an unmanaged delegate from a managed delegate.
+            /// </summary>
+            public static UnmanagedQueryExists Create(System.Reflection.MethodInfo methodInfo)
+            {
+                GISharp.Runtime.Boolean unmanagedQueryExists(GISharp.Lib.Gio.File.UnmanagedStruct* file_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_)
+                {
+                    try
+                    {
+                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                        var doQueryExists = (_QueryExists)methodInfo.CreateDelegate(typeof(_QueryExists), file);
+                        var ret = doQueryExists(cancellable);
+                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                        return ret_;
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                    }
+
+                    return default(GISharp.Runtime.Boolean);
+                }
+
+                return unmanagedQueryExists;
             }
         }
 

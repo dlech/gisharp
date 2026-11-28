@@ -31,6 +31,14 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Creates a new #GOptionGroup.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// @description is typically used to provide a title for the group. If so, it
+        /// is recommended that it’s written in title case, and has a trailing colon so
+        /// that it matches the style of built-in GLib group titles such as
+        /// ‘Application Options:’.
+        /// </para>
+        /// </remarks>
         /// <param name="name">
         /// the name for the option group, this is used to provide
         ///   help for the options in this group with `--help-`@name
@@ -218,6 +226,7 @@ namespace GISharp.Lib.GLib
             var destroyNotify_ = func is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             g_option_group_set_translate_func(group_, func_, data_, destroyNotify_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -252,6 +261,7 @@ namespace GISharp.Lib.GLib
             var domain_ = (byte*)domain.UnsafeHandle;
             g_option_group_set_translation_domain(group_, domain_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>

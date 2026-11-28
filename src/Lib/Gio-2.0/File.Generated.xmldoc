@@ -1,5 +1,25 @@
 <declaration>
 
+<member name='IFile.NewBuildFilenamev(GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Filename&gt;)'>
+<summary>
+Constructs a <see cref="IFile"/> from a vector of elements using the correct
+separator for filenames.
+</summary>
+<remarks>
+<para>
+Using this function is equivalent to calling g_build_filenamev(),
+followed by <see cref="File.NewForPath(GISharp.Runtime.Filename)"/> on the result.
+</para>
+</remarks>
+<param name="args">
+<c>null</c>-terminated
+  array of strings containing the path elements.
+</param>
+<returns>
+a new <see cref="IFile"/>
+</returns>
+</member>
+
 <member name='IFile.NewForCommandlineArg(GISharp.Runtime.Filename)'>
 <summary>
 Creates a <see cref="IFile"/> with the given argument from the command line.
@@ -141,7 +161,7 @@ Template for the file
   name, as in g_file_open_tmp(), or <c>null</c> for a default template
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore
@@ -165,7 +185,7 @@ Template for the file
   name, as in g_dir_make_tmp(), or <c>null</c> for a default template
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore
@@ -247,11 +267,11 @@ of the operation.
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call
-  when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -378,14 +398,16 @@ destination <see cref="IFile"/>
 set of <see cref="FileCopyFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="progressCallback">
-function to callback with progress
-  information, or <c>null</c> if progress information is not needed
+
+  function to callback with progress information, or <c>null</c> if
+  progress information is not needed
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -472,11 +494,11 @@ of the operation.
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call
-  when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -570,11 +592,11 @@ the result of the operation.
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call
-  when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -646,7 +668,7 @@ only be deleted if it is empty.  This has the same semantics as
 g_unlink().
 </summary>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
 a <see cref="AsyncReadyCallback"/> to call
@@ -754,11 +776,11 @@ an attribute query string
 a set of <see cref="FileQueryInfoFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call when the
-  request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -772,9 +794,19 @@ Checks if the two given #GFiles refer to the same file.
 </summary>
 <remarks>
 <para>
+This function can be used with [method<c>gio</c>.File.hash] to insert
+[iface<c>gio</c>.File]s efficiently in a hash table.
+</para>
+<para>
 Note that two #GFiles that differ can still refer to the same
 file on the filesystem due to various forms of filename
-aliasing.
+aliasing. For local files, this function essentially compares the file paths,
+so two [iface<c>gio</c>.File]s which point to different hard or soft links will not
+be considered equal, despite pointing to the same content.
+</para>
+<para>
+For determining whether two files are hardlinked, see
+[const<c>gio</c>.FILE_ATTRIBUTE_ID_FILE].
 </para>
 <para>
 This call does no blocking I/O.
@@ -1031,15 +1063,21 @@ This call does no blocking I/O.
 
 <member name='IFile.DoMakeDirectory(GISharp.Lib.Gio.Cancellable?)'>
 <summary>
-Creates a directory. Note that this will only create a child directory
+Creates a directory.
+</summary>
+<remarks>
+<para>
+Note that this will only create a child directory
 of the immediate parent directory of the path or URI given by the <see cref="IFile"/>.
 To recursively create directories, see <see cref="File.MakeDirectoryWithParents(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+<para>
 This function will fail if the parent directory does not exist, setting
 <see cref="GISharp.Lib.GLib.Error.Exception"/> to <see cref="IOErrorEnum.NotFound"/>. If the file system doesn't support
 creating directories, this function will fail, setting <see cref="GISharp.Lib.GLib.Error.Exception"/> to
-<see cref="IOErrorEnum.NotSupported"/>.
-</summary>
-<remarks>
+<see cref="IOErrorEnum.NotSupported"/>. If the directory already exists,
+[error<c>gio</c>.IOErrorEnum.EXISTS] will be returned.
+</para>
 <para>
 For a local <see cref="IFile"/> the newly created directory will have the default
 (current) ownership and permissions of the current process.
@@ -1067,7 +1105,7 @@ On error
 Asynchronously creates a directory.
 </summary>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
 a <see cref="AsyncReadyCallback"/> to call
@@ -1133,7 +1171,7 @@ a string with the path for the target
   of the new symlink
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
 a <see cref="AsyncReadyCallback"/> to call
@@ -1161,10 +1199,64 @@ On error
 </exception>
 </member>
 
+<member name='IFile.DoMeasureDiskUsage(GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback?,ulong,ulong,ulong,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Recursively measures the disk usage of this instance.
+</summary>
+<remarks>
+<para>
+This is essentially an analog of the 'du' command, but it also
+reports the number of directories and non-directory files encountered
+(including things like symbolic links).
+</para>
+<para>
+By default, errors are only reported against the toplevel file
+itself.  Errors found while recursing are silently ignored, unless
+<see cref="FileMeasureFlags.ReportAnyError"/> is given in <paramref name="flags"/>.
+</para>
+<para>
+The returned size, <paramref name="diskUsage"/>, is in bytes and should be formatted
+with g_format_size() in order to get something reasonable for showing
+in a user interface.
+</para>
+<para>
+<paramref name="progressCallback"/> and <paramref name="progressData"/> can be given to request
+periodic progress updates while scanning.  See the documentation for
+<see cref="FileMeasureProgressCallback"/> for information about when and how the
+callback will be invoked.
+</para>
+</remarks>
+<param name="flags">
+<see cref="FileMeasureFlags"/>
+</param>
+<param name="progressCallback">
+a <see cref="FileMeasureProgressCallback"/>
+</param>
+<param name="diskUsage">
+the number of bytes of disk space used
+</param>
+<param name="numDirs">
+the number of directories encountered
+</param>
+<param name="numFiles">
+the number of non-directories encountered
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/>
+</param>
+<returns>
+<c>true</c> if successful, with the out parameters set.
+  <c>false</c> otherwise, with <see cref="GISharp.Lib.GLib.Error.Exception"/> set.
+</returns>
+<exception name="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
 <member name='IFile.DoMeasureDiskUsageFinish(GISharp.Lib.Gio.IAsyncResult,ulong,ulong,ulong)'>
 <summary>
 Collects the results from an earlier call to
-g_file_measure_disk_usage_async().  See g_file_measure_disk_usage() for
+g_file_measure_disk_usage_async().  See <see cref="File.MeasureDiskUsage(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback,out ulong,out ulong,out ulong,GISharp.Lib.Gio.Cancellable)"/> for
 more information.
 </summary>
 <param name="result">
@@ -1317,15 +1409,15 @@ When the operation is finished, <paramref name="callback"/> will be called. You 
 set of <see cref="FileCopyFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="progressCallback">
-<see cref="FileProgressCallback"/>
-  function for updates
+
+  <see cref="FileProgressCallback"/> function for updates
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call
-  when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -1400,11 +1492,11 @@ the result of the operation.
 </para>
 </remarks>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call
-  when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -1507,6 +1599,50 @@ input <see cref="IFile"/>
 </returns>
 </member>
 
+<member name='IFile.DoQueryExists(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Utility function to check if a particular file exists.
+</summary>
+<remarks>
+<para>
+The fallback implementation of this API is using [method<c>gio</c>.File.query_info]
+and therefore may do blocking I/O. To asynchronously query the existence
+of a file, use [method<c>gio</c>.File.query_info_async].
+</para>
+<para>
+Note that in many cases it is [racy to first check for file existence](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use)
+and then execute something based on the outcome of that, because the
+file might have been created or removed in between the operations. The
+general approach to handling that is to not check, but just do the
+operation and handle the errors as they come.
+</para>
+<para>
+As an example of race-free checking, take the case of reading a file,
+and if it doesn't exist, creating it. There are two racy versions: read
+it, and on error create it; and: check if it exists, if not create it.
+These can both result in two processes creating the file (with perhaps
+a partially written file as the result). The correct approach is to
+always try to create the file with <see cref="File.Create(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileCreateFlags,GISharp.Lib.Gio.Cancellable)"/> which will either
+atomically create the file or fail with a <see cref="IOErrorEnum.Exists"/> error.
+</para>
+<para>
+However, in many cases an existence check is useful in a user interface,
+for instance to make a menu item sensitive/insensitive, so that you don't
+have to fool users that something is possible and then just show an error
+dialog. If you do this, you should make sure to also handle the errors
+that can happen due to races when you execute the operation.
+</para>
+</remarks>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object,
+  <c>null</c> to ignore
+</param>
+<returns>
+<c>true</c> if the file exists (and can be detected without error),
+  <c>false</c> otherwise (or if cancelled).
+</returns>
+</member>
+
 <member name='IFile.DoQueryFilesystemInfo(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Similar to <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>, but obtains information
@@ -1520,7 +1656,7 @@ The <paramref name="attributes"/> value is a string that specifies the attribute
 that should be gathered. It is not an error if it's not possible
 to read a particular requested attribute from a file - it just
 won't be set. <paramref name="attributes"/> should be a comma-separated list of
-attributes or attribute wildcards. The wildcard "*" means all
+attributes or attribute wildcards. The wildcard "\*" means all
 attributes, and a wildcard like "filesystem::*" means all attributes
 in the filesystem namespace. The standard namespace for filesystem
 attributes is "filesystem". Common attributes of interest are
@@ -1578,11 +1714,11 @@ operation.
 an attribute query string
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call
-  when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -1611,55 +1747,70 @@ On error
 <member name='IFile.DoQueryInfo(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Gets the requested information about specified this instance.
-The result is a <see cref="FileInfo"/> object that contains key-value
-attributes (such as the type or size of the file).
 </summary>
 <remarks>
 <para>
-The <paramref name="attributes"/> value is a string that specifies the file
-attributes that should be gathered. It is not an error if
-it's not possible to read a particular requested attribute
-from a file - it just won't be set. <paramref name="attributes"/> should be a
-comma-separated list of attributes or attribute wildcards.
-The wildcard "*" means all attributes, and a wildcard like
-"standard::*" means all attributes in the standard namespace.
-An example attribute query be "standard::*,owner::user".
-The standard attributes are available as defines, like
-<see cref="FileAttribute.StandardName"/>.
+The result is a [class<c>gio</c>.FileInfo] object that contains key-value
+attributes (such as the type or size of the file).
 </para>
 <para>
-If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled
+The <paramref name="attributes"/> value is a string that specifies the file
+attributes that should be gathered. It is not an error if
+it’s not possible to read a particular requested attribute
+from a file — it just won't be set. In particular this means that if a file
+is inaccessible (due to being in a folder with restrictive permissions), for
+example, you can expect the returned [class<c>gio</c>.FileInfo] to have very few
+attributes set. You should check whether an attribute is set using
+[method<c>gio</c>.FileInfo.has_attribute] before trying to retrieve its value.
+</para>
+<para>
+It is guaranteed that if any of the following attributes are listed in
+<paramref name="attributes"/>, they will always be set in the returned [class<c>gio</c>.FileInfo],
+even if the user doesn’t have permissions to access the file:
+</para>
+<para>
+ - [const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_NAME]
+ - [const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME]
+</para>
+<para>
+<paramref name="attributes"/> should be a comma-separated list of attributes or attribute
+wildcards. The wildcard `"\*"` means all attributes, and a wildcard like
+`"standard::*"` means all attributes in the standard namespace.
+An example attribute query might be `"standard::*,owner::user"`.
+The standard attributes are available as defines, like
+[const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_NAME].
+</para>
+<para>
+If <paramref name="cancellable"/> is not `NULL`, then the operation can be cancelled
 by triggering the cancellable object from another thread. If the
-operation was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be
+operation was cancelled, the error [error<c>gio</c>.IOErrorEnum.CANCELLED] will be
 returned.
 </para>
 <para>
 For symlinks, normally the information about the target of the
 symlink is returned, rather than information about the symlink
-itself. However if you pass <see cref="FileQueryInfoFlags.NoFollowSymlinks"/>
+itself. However if you pass [flags<c>gio</c>.FileQueryInfoFlags.NOFOLLOW_SYMLINKS]
 in <paramref name="flags"/> the information about the symlink itself will be returned.
 Also, for symlinks that point to non-existing files the information
 about the symlink itself will be returned.
 </para>
 <para>
-If the file does not exist, the <see cref="IOErrorEnum.NotFound"/> error will be
+If the file does not exist, the [error<c>gio</c>.IOErrorEnum.NOT_FOUND] error will be
 returned. Other errors are possible too, and depend on what kind of
-filesystem the file is on.
+file system the file is on.
 </para>
 </remarks>
 <param name="attributes">
 an attribute query string
 </param>
 <param name="flags">
-a set of <see cref="FileQueryInfoFlags"/>
+flags to affect the query operation
 </param>
 <param name="cancellable">
-optional <see cref="Cancellable"/> object,
-  <c>null</c> to ignore
+optional cancellable object
 </param>
 <returns>
-a <see cref="FileInfo"/> for the given this instance, or <c>null</c>
-  on error. Free the returned object with g_object_unref().
+a [class<c>gio</c>.FileInfo] for the given this instance
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -1689,11 +1840,11 @@ an attribute query string
 a set of <see cref="FileQueryInfoFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call when the
-  request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -1793,11 +1944,11 @@ of the operation.
 </para>
 </remarks>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call
-  when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -1905,7 +2056,7 @@ possible too, and depend on what kind of filesystem the file is on.
 </para>
 </remarks>
 <param name="etag">
-an optional [entity tag][gfile-etag]
+an optional [entity tag](#entity-tags)
   for the current <see cref="IFile"/>, or #NULL to ignore
 </param>
 <param name="makeBackup">
@@ -1944,7 +2095,7 @@ of the operation.
 </para>
 </remarks>
 <param name="etag">
-an [entity tag][gfile-etag] for the current <see cref="IFile"/>,
+an [entity tag](#entity-tags) for the current <see cref="IFile"/>,
   or <c>null</c> to ignore
 </param>
 <param name="makeBackup">
@@ -1954,11 +2105,11 @@ an [entity tag][gfile-etag] for the current <see cref="IFile"/>,
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call
-  when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -2001,7 +2152,7 @@ rather than just opening for reading or writing.
 </para>
 </remarks>
 <param name="etag">
-an optional [entity tag][gfile-etag]
+an optional [entity tag](#entity-tags)
   for the current <see cref="IFile"/>, or #NULL to ignore
 </param>
 <param name="makeBackup">
@@ -2041,7 +2192,7 @@ the result of the operation.
 </para>
 </remarks>
 <param name="etag">
-an [entity tag][gfile-etag] for the current <see cref="IFile"/>,
+an [entity tag](#entity-tags) for the current <see cref="IFile"/>,
   or <c>null</c> to ignore
 </param>
 <param name="makeBackup">
@@ -2051,11 +2202,11 @@ an [entity tag][gfile-etag] for the current <see cref="IFile"/>,
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call
-  when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -2163,10 +2314,11 @@ a <see cref="FileInfo"/>
 a <see cref="FileQueryInfoFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
 a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -2289,11 +2441,11 @@ the result of the operation.
 a string
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call
-  when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -2366,10 +2518,13 @@ On error
 <summary>
 Sends this instance to the "Trashcan", if possible. This is similar to
 deleting it, but the user can recover it before emptying the trashcan.
-Not all file systems support trashing, so this call can return the
+Trashing is disabled for system mounts by default (see
+g_unix_mount_entry_is_system_internal()), so this call can return the
 <see cref="IOErrorEnum.NotSupported"/> error. Since GLib 2.66, the `x-gvfs-notrash` unix
-mount option can be used to disable <see cref="File.Trash(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/> support for certain
+mount option can be used to disable <see cref="File.Trash(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/> support for particular
 mounts, the <see cref="IOErrorEnum.NotSupported"/> error will be returned in that case.
+Since 2.82, the `x-gvfs-trash` unix mount option can be used to enable
+<see cref="File.Trash(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/> support for particular system mounts.
 </summary>
 <remarks>
 <para>
@@ -2395,7 +2550,7 @@ On error
 Asynchronously sends this instance to the Trash location, if possible.
 </summary>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
 a <see cref="AsyncReadyCallback"/> to call
@@ -2470,100 +2625,110 @@ On error
 
 <member name='IFile'>
 <summary>
-<see cref="IFile"/> is a high level abstraction for manipulating files on a
-virtual file system. <see cref="IFile"/>s are lightweight, immutable objects
+`GFile` is a high level abstraction for manipulating files on a
+virtual file system. `GFile`s are lightweight, immutable objects
 that do no I/O upon creation. It is necessary to understand that
-<see cref="IFile"/> objects do not represent files, merely an identifier for a
+`GFile` objects do not represent files, merely an identifier for a
 file. All file content I/O is implemented as streaming operations
-(see <see cref="InputStream"/> and <see cref="OutputStream"/>).
+(see [class<c>gio</c>.InputStream] and [class<c>gio</c>.OutputStream]).
 </summary>
 <remarks>
 <para>
-To construct a <see cref="IFile"/>, you can use:
-- <see cref="File.NewForPath(GISharp.Runtime.Filename)"/> if you have a path.
-- <see cref="File.NewForUri(GISharp.Runtime.UnownedUtf8)"/> if you have a URI.
-- <see cref="File.NewForCommandlineArg(GISharp.Runtime.Filename)"/> for a command line argument.
-- <see cref="File.NewTmp(GISharp.Runtime.Filename,out GISharp.Lib.Gio.FileIOStream)"/> to create a temporary file from a template.
-- <see cref="File.NewTmpAsync(GISharp.Runtime.Filename,int,GISharp.Lib.Gio.Cancellable)"/> to asynchronously create a temporary file.
-- <see cref="File.NewTmpDirAsync(GISharp.Runtime.Filename,int,GISharp.Lib.Gio.Cancellable)"/> to asynchronously create a temporary directory.
-- <see cref="File.ParseName(GISharp.Runtime.UnownedUtf8)"/> from a UTF-8 string gotten from <see cref="File.GetParseName(GISharp.Lib.Gio.IFile)"/>.
-- g_file_new_build_filename() to create a file from path elements.
+To construct a `GFile`, you can use:
 </para>
 <para>
-One way to think of a <see cref="IFile"/> is as an abstraction of a pathname. For
+- [func<c>gio</c>.File.new_for_path] if you have a path.
+- [func<c>gio</c>.File.new_for_uri] if you have a URI.
+- [func<c>gio</c>.File.new_for_commandline_arg] or
+  [func<c>gio</c>.File.new_for_commandline_arg_and_cwd] for a command line
+  argument.
+- [func<c>gio</c>.File.new_tmp] to create a temporary file from a template.
+- [func<c>gio</c>.File.new_tmp_async] to asynchronously create a temporary file.
+- [func<c>gio</c>.File.new_tmp_dir_async] to asynchronously create a temporary
+  directory.
+- [func<c>gio</c>.File.parse_name] from a UTF-8 string gotten from
+  [method<c>gio</c>.File.get_parse_name].
+- [func<c>gio</c>.File.new_build_filename] or [func<c>gio</c>.File.new_build_filenamev]
+  to create a file from path elements.
+</para>
+<para>
+One way to think of a `GFile` is as an abstraction of a pathname. For
 normal files the system pathname is what is stored internally, but as
-<see cref="IFile"/>s are extensible it could also be something else that corresponds
+`GFile`s are extensible it could also be something else that corresponds
 to a pathname in a userspace implementation of a filesystem.
 </para>
 <para>
-<see cref="IFile"/>s make up hierarchies of directories and files that correspond to
+`GFile`s make up hierarchies of directories and files that correspond to
 the files on a filesystem. You can move through the file system with
-<see cref="IFile"/> using <see cref="File.GetParent(GISharp.Lib.Gio.IFile)"/> to get an identifier for the parent
-directory, <see cref="File.GetChild(GISharp.Lib.Gio.IFile,GISharp.Runtime.Filename)"/> to get a child within a directory,
-<see cref="File.ResolveRelativePath(GISharp.Lib.Gio.IFile,GISharp.Runtime.Filename)"/> to resolve a relative path between two
-<see cref="IFile"/>s. There can be multiple hierarchies, so you may not end up at
-the same root if you repeatedly call <see cref="File.GetParent(GISharp.Lib.Gio.IFile)"/> on two different
-files.
+`GFile` using [method<c>gio</c>.File.get_parent] to get an identifier for the
+parent directory, [method<c>gio</c>.File.get_child] to get a child within a
+directory, and [method<c>gio</c>.File.resolve_relative_path] to resolve a relative
+path between two `GFile`s. There can be multiple hierarchies, so you may not
+end up at the same root if you repeatedly call [method<c>gio</c>.File.get_parent]
+on two different files.
 </para>
 <para>
-All <see cref="IFile"/>s have a basename (get with <see cref="File.GetBasename(GISharp.Lib.Gio.IFile)"/>). These names
-are byte strings that are used to identify the file on the filesystem
+All `GFile`s have a basename (get with [method<c>gio</c>.File.get_basename]). These
+names are byte strings that are used to identify the file on the filesystem
 (relative to its parent directory) and there is no guarantees that they
 have any particular charset encoding or even make any sense at all. If
 you want to use filenames in a user interface you should use the display
 name that you can get by requesting the
-<see cref="FileAttribute.StandardDisplayName"/> attribute with <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>.
-This is guaranteed to be in UTF-8 and can be used in a user interface.
-But always store the real basename or the <see cref="IFile"/> to use to actually
-access the file, because there is no way to go from a display name to
-the actual name.
+`G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME` attribute with
+[method<c>gio</c>.File.query_info]. This is guaranteed to be in UTF-8 and can be
+used in a user interface. But always store the real basename or the `GFile`
+to use to actually access the file, because there is no way to go from a
+display name to the actual name.
 </para>
 <para>
-Using <see cref="IFile"/> as an identifier has the same weaknesses as using a path
+Using `GFile` as an identifier has the same weaknesses as using a path
 in that there may be multiple aliases for the same file. For instance,
-hard or soft links may cause two different <see cref="IFile"/>s to refer to the same
+hard or soft links may cause two different `GFile`s to refer to the same
 file. Other possible causes for aliases are: case insensitive filesystems,
 short and long names on FAT/NTFS, or bind mounts in Linux. If you want to
-check if two <see cref="IFile"/>s point to the same file you can query for the
-<see cref="FileAttribute.IdFile"/> attribute. Note that <see cref="IFile"/> does some trivial
+check if two `GFile`s point to the same file you can query for the
+`G_FILE_ATTRIBUTE_ID_FILE` attribute. Note that `GFile` does some trivial
 canonicalization of pathnames passed in, so that trivial differences in
 the path string used at creation (duplicated slashes, slash at end of
-path, "." or ".." path segments, etc) does not create different <see cref="IFile"/>s.
+path, `.` or `..` path segments, etc) does not create different `GFile`s.
 </para>
 <para>
-Many <see cref="IFile"/> operations have both synchronous and asynchronous versions
+Many `GFile` operations have both synchronous and asynchronous versions
 to suit your application. Asynchronous versions of synchronous functions
-simply have _async() appended to their function names. The asynchronous
-I/O functions call a <see cref="AsyncReadyCallback"/> which is then used to finalize
-the operation, producing a GAsyncResult which is then passed to the
-function's matching _finish() operation.
+simply have `_async()` appended to their function names. The asynchronous
+I/O functions call a [callback<c>gio</c>.AsyncReadyCallback] which is then used to
+finalize the operation, producing a [iface<c>gio</c>.AsyncResult] which is then
+passed to the function’s matching `_finish()` operation.
 </para>
 <para>
 It is highly recommended to use asynchronous calls when running within a
 shared main loop, such as in the main thread of an application. This avoids
 I/O operations blocking other sources on the main loop from being dispatched.
 Synchronous I/O operations should be performed from worker threads. See the
-[introduction to asynchronous programming section][async-programming] for
-more.
+[introduction to asynchronous programming section](overview.html#asynchronous-programming)
+for more.
 </para>
 <para>
-Some <see cref="IFile"/> operations almost always take a noticeable amount of time, and
+Some `GFile` operations almost always take a noticeable amount of time, and
 so do not have synchronous analogs. Notable cases include:
-- g_file_mount_mountable() to mount a mountable file.
-- g_file_unmount_mountable_with_operation() to unmount a mountable file.
-- g_file_eject_mountable_with_operation() to eject a mountable file.
 </para>
 <para>
-## Entity Tags # {#gfile-etag}
+- [method<c>gio</c>.File.mount_mountable] to mount a mountable file.
+- [method<c>gio</c>.File.unmount_mountable_with_operation] to unmount a mountable
+  file.
+- [method<c>gio</c>.File.eject_mountable_with_operation] to eject a mountable file.
 </para>
 <para>
-One notable feature of <see cref="IFile"/>s are entity tags, or "etags" for
+## Entity Tags
+</para>
+<para>
+One notable feature of `GFile`s are entity tags, or ‘etags’ for
 short. Entity tags are somewhat like a more abstract version of the
 traditional mtime, and can be used to quickly determine if the file
 has been modified from the version on the file system. See the
-HTTP 1.1
-[specification](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html)
-for HTTP Etag headers, which are a very similar concept.
+description of HTTP ETags in
+[RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-etag).
+`GFile` Entity Tags are a very similar concept.
 </para>
 </remarks>
 </member>
@@ -2634,7 +2799,7 @@ input <see cref="IFile"/>
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -2780,15 +2945,16 @@ destination <see cref="IFile"/>
 set of <see cref="FileCopyFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
 <param name="progressCallback">
-function to callback with progress
-  information, or <c>null</c> if progress information is not needed
+
+  function to callback with progress information, or <c>null</c> if
+  progress information is not needed
 </param>
 </member>
 
@@ -2894,7 +3060,7 @@ input <see cref="IFile"/>
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -2977,7 +3143,7 @@ input <see cref="IFile"/>
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -3035,7 +3201,7 @@ g_unlink().
 input <see cref="IFile"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -3107,9 +3273,19 @@ Checks if the two given #GFiles refer to the same file.
 </summary>
 <remarks>
 <para>
+This function can be used with [method<c>gio</c>.File.hash] to insert
+[iface<c>gio</c>.File]s efficiently in a hash table.
+</para>
+<para>
 Note that two #GFiles that differ can still refer to the same
 file on the filesystem due to various forms of filename
-aliasing.
+aliasing. For local files, this function essentially compares the file paths,
+so two [iface<c>gio</c>.File]s which point to different hard or soft links will not
+be considered equal, despite pointing to the same content.
+</para>
+<para>
+For determining whether two files are hardlinked, see
+[const<c>gio</c>.FILE_ATTRIBUTE_ID_FILE].
 </para>
 <para>
 This call does no blocking I/O.
@@ -3635,15 +3811,21 @@ On error
 
 <member name='File.MakeDirectory(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
-Creates a directory. Note that this will only create a child directory
+Creates a directory.
+</summary>
+<remarks>
+<para>
+Note that this will only create a child directory
 of the immediate parent directory of the path or URI given by the <see cref="IFile"/>.
 To recursively create directories, see <see cref="File.MakeDirectoryWithParents(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+<para>
 This function will fail if the parent directory does not exist, setting
 <see cref="GISharp.Lib.GLib.Error.Exception"/> to <see cref="IOErrorEnum.NotFound"/>. If the file system doesn't support
 creating directories, this function will fail, setting <see cref="GISharp.Lib.GLib.Error.Exception"/> to
-<see cref="IOErrorEnum.NotSupported"/>.
-</summary>
-<remarks>
+<see cref="IOErrorEnum.NotSupported"/>. If the directory already exists,
+[error<c>gio</c>.IOErrorEnum.EXISTS] will be returned.
+</para>
 <para>
 For a local <see cref="IFile"/> the newly created directory will have the default
 (current) ownership and permissions of the current process.
@@ -3674,7 +3856,7 @@ Asynchronously creates a directory.
 input <see cref="IFile"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -3755,7 +3937,7 @@ a string with the path for the target
   of the new symlink
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -3763,10 +3945,63 @@ optional <see cref="Cancellable"/> object,
 </param>
 </member>
 
+<member name='File.MeasureDiskUsage(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback?,ulong,ulong,ulong,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Recursively measures the disk usage of <paramref name="file"/>.
+</summary>
+<remarks>
+<para>
+This is essentially an analog of the 'du' command, but it also
+reports the number of directories and non-directory files encountered
+(including things like symbolic links).
+</para>
+<para>
+By default, errors are only reported against the toplevel file
+itself.  Errors found while recursing are silently ignored, unless
+<see cref="FileMeasureFlags.ReportAnyError"/> is given in <paramref name="flags"/>.
+</para>
+<para>
+The returned size, <paramref name="diskUsage"/>, is in bytes and should be formatted
+with g_format_size() in order to get something reasonable for showing
+in a user interface.
+</para>
+<para>
+<paramref name="progressCallback"/> and <paramref name="progressData"/> can be given to request
+periodic progress updates while scanning.  See the documentation for
+<see cref="FileMeasureProgressCallback"/> for information about when and how the
+callback will be invoked.
+</para>
+</remarks>
+<param name="file">
+a <see cref="IFile"/>
+</param>
+<param name="flags">
+<see cref="FileMeasureFlags"/>
+</param>
+<param name="progressCallback">
+a <see cref="FileMeasureProgressCallback"/>
+</param>
+<param name="diskUsage">
+the number of bytes of disk space used
+</param>
+<param name="numDirs">
+the number of directories encountered
+</param>
+<param name="numFiles">
+the number of non-directories encountered
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/>
+</param>
+<exception name="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
 <member name='File.MeasureDiskUsageFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult,ulong,ulong,ulong)'>
 <summary>
 Collects the results from an earlier call to
-g_file_measure_disk_usage_async().  See g_file_measure_disk_usage() for
+g_file_measure_disk_usage_async().  See <see cref="File.MeasureDiskUsage(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback,out ulong,out ulong,out ulong,GISharp.Lib.Gio.Cancellable)"/> for
 more information.
 </summary>
 <param name="file">
@@ -3922,11 +4157,11 @@ When the operation is finished, <paramref name="callback"/> will be called. You 
 set of <see cref="FileCopyFlags"/>
 </param>
 <param name="progressCallback">
-<see cref="FileProgressCallback"/>
-  function for updates
+
+  <see cref="FileProgressCallback"/> function for updates
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -3991,7 +4226,7 @@ the result of the operation.
 input <see cref="IFile"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -4072,10 +4307,14 @@ On error
 
 <member name='File.QueryExists(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
-Utility function to check if a particular file exists. This is
-implemented using <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/> and as such does blocking I/O.
+Utility function to check if a particular file exists.
 </summary>
 <remarks>
+<para>
+The fallback implementation of this API is using [method<c>gio</c>.File.query_info]
+and therefore may do blocking I/O. To asynchronously query the existence
+of a file, use [method<c>gio</c>.File.query_info_async].
+</para>
 <para>
 Note that in many cases it is [racy to first check for file existence](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use)
 and then execute something based on the outcome of that, because the
@@ -4153,7 +4392,7 @@ The <paramref name="attributes"/> value is a string that specifies the attribute
 that should be gathered. It is not an error if it's not possible
 to read a particular requested attribute from a file - it just
 won't be set. <paramref name="attributes"/> should be a comma-separated list of
-attributes or attribute wildcards. The wildcard "*" means all
+attributes or attribute wildcards. The wildcard "\*" means all
 attributes, and a wildcard like "filesystem::*" means all attributes
 in the filesystem namespace. The standard namespace for filesystem
 attributes is "filesystem". Common attributes of interest are
@@ -4217,7 +4456,7 @@ input <see cref="IFile"/>
 an attribute query string
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -4228,58 +4467,73 @@ optional <see cref="Cancellable"/> object,
 <member name='File.QueryInfo(GISharp.Lib.Gio.IFile,GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Gets the requested information about specified <paramref name="file"/>.
-The result is a <see cref="FileInfo"/> object that contains key-value
-attributes (such as the type or size of the file).
 </summary>
 <remarks>
 <para>
-The <paramref name="attributes"/> value is a string that specifies the file
-attributes that should be gathered. It is not an error if
-it's not possible to read a particular requested attribute
-from a file - it just won't be set. <paramref name="attributes"/> should be a
-comma-separated list of attributes or attribute wildcards.
-The wildcard "*" means all attributes, and a wildcard like
-"standard::*" means all attributes in the standard namespace.
-An example attribute query be "standard::*,owner::user".
-The standard attributes are available as defines, like
-<see cref="FileAttribute.StandardName"/>.
+The result is a [class<c>gio</c>.FileInfo] object that contains key-value
+attributes (such as the type or size of the file).
 </para>
 <para>
-If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled
+The <paramref name="attributes"/> value is a string that specifies the file
+attributes that should be gathered. It is not an error if
+it’s not possible to read a particular requested attribute
+from a file — it just won't be set. In particular this means that if a file
+is inaccessible (due to being in a folder with restrictive permissions), for
+example, you can expect the returned [class<c>gio</c>.FileInfo] to have very few
+attributes set. You should check whether an attribute is set using
+[method<c>gio</c>.FileInfo.has_attribute] before trying to retrieve its value.
+</para>
+<para>
+It is guaranteed that if any of the following attributes are listed in
+<paramref name="attributes"/>, they will always be set in the returned [class<c>gio</c>.FileInfo],
+even if the user doesn’t have permissions to access the file:
+</para>
+<para>
+ - [const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_NAME]
+ - [const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME]
+</para>
+<para>
+<paramref name="attributes"/> should be a comma-separated list of attributes or attribute
+wildcards. The wildcard `"\*"` means all attributes, and a wildcard like
+`"standard::*"` means all attributes in the standard namespace.
+An example attribute query might be `"standard::*,owner::user"`.
+The standard attributes are available as defines, like
+[const<c>gio</c>.FILE_ATTRIBUTE_STANDARD_NAME].
+</para>
+<para>
+If <paramref name="cancellable"/> is not `NULL`, then the operation can be cancelled
 by triggering the cancellable object from another thread. If the
-operation was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be
+operation was cancelled, the error [error<c>gio</c>.IOErrorEnum.CANCELLED] will be
 returned.
 </para>
 <para>
 For symlinks, normally the information about the target of the
 symlink is returned, rather than information about the symlink
-itself. However if you pass <see cref="FileQueryInfoFlags.NoFollowSymlinks"/>
+itself. However if you pass [flags<c>gio</c>.FileQueryInfoFlags.NOFOLLOW_SYMLINKS]
 in <paramref name="flags"/> the information about the symlink itself will be returned.
 Also, for symlinks that point to non-existing files the information
 about the symlink itself will be returned.
 </para>
 <para>
-If the file does not exist, the <see cref="IOErrorEnum.NotFound"/> error will be
+If the file does not exist, the [error<c>gio</c>.IOErrorEnum.NOT_FOUND] error will be
 returned. Other errors are possible too, and depend on what kind of
-filesystem the file is on.
+file system the file is on.
 </para>
 </remarks>
 <param name="file">
-input <see cref="IFile"/>
+input file
 </param>
 <param name="attributes">
 an attribute query string
 </param>
 <param name="flags">
-a set of <see cref="FileQueryInfoFlags"/>
+flags to affect the query operation
 </param>
 <param name="cancellable">
-optional <see cref="Cancellable"/> object,
-  <c>null</c> to ignore
+optional cancellable object
 </param>
 <returns>
-a <see cref="FileInfo"/> for the given <paramref name="file"/>, or <c>null</c>
-  on error. Free the returned object with g_object_unref().
+a [class<c>gio</c>.FileInfo] for the given <paramref name="file"/>
 </returns>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -4312,7 +4566,7 @@ an attribute query string
 a set of <see cref="FileQueryInfoFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -4436,7 +4690,7 @@ of the operation.
 input <see cref="IFile"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -4500,7 +4754,7 @@ possible too, and depend on what kind of filesystem the file is on.
 input <see cref="IFile"/>
 </param>
 <param name="etag">
-an optional [entity tag][gfile-etag]
+an optional [entity tag](#entity-tags)
   for the current <see cref="IFile"/>, or #NULL to ignore
 </param>
 <param name="makeBackup">
@@ -4542,7 +4796,7 @@ of the operation.
 input <see cref="IFile"/>
 </param>
 <param name="etag">
-an [entity tag][gfile-etag] for the current <see cref="IFile"/>,
+an [entity tag](#entity-tags) for the current <see cref="IFile"/>,
   or <c>null</c> to ignore
 </param>
 <param name="makeBackup">
@@ -4552,7 +4806,7 @@ an [entity tag][gfile-etag] for the current <see cref="IFile"/>,
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -4592,7 +4846,7 @@ input <see cref="IFile"/>
 a string containing the new contents for <paramref name="file"/>
 </param>
 <param name="etag">
-the old [entity-tag][gfile-etag] for the document,
+the old [entity-tag](#entity-tags) for the document,
   or <c>null</c>
 </param>
 <param name="makeBackup">
@@ -4602,7 +4856,7 @@ the old [entity-tag][gfile-etag] for the document,
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="newEtag">
-a location to a new [entity tag][gfile-etag]
+a location to a new [entity tag](#entity-tags)
   for the document. This should be freed with g_free() when no longer
   needed, or <c>null</c>
 </param>
@@ -4649,7 +4903,7 @@ input <see cref="IFile"/>
 string of contents to replace the file with
 </param>
 <param name="etag">
-a new [entity tag][gfile-etag] for the <paramref name="file"/>, or <c>null</c>
+a new [entity tag](#entity-tags) for the <paramref name="file"/>, or <c>null</c>
 </param>
 <param name="makeBackup">
 <c>true</c> if a backup should be created
@@ -4683,7 +4937,7 @@ input <see cref="IFile"/>
 a #GBytes
 </param>
 <param name="etag">
-a new [entity tag][gfile-etag] for the <paramref name="file"/>, or <c>null</c>
+a new [entity tag](#entity-tags) for the <paramref name="file"/>, or <c>null</c>
 </param>
 <param name="makeBackup">
 <c>true</c> if a backup should be created
@@ -4717,7 +4971,7 @@ rather than just opening for reading or writing.
 a <see cref="IFile"/>
 </param>
 <param name="etag">
-an optional [entity tag][gfile-etag]
+an optional [entity tag](#entity-tags)
   for the current <see cref="IFile"/>, or #NULL to ignore
 </param>
 <param name="makeBackup">
@@ -4760,7 +5014,7 @@ the result of the operation.
 input <see cref="IFile"/>
 </param>
 <param name="etag">
-an [entity tag][gfile-etag] for the current <see cref="IFile"/>,
+an [entity tag](#entity-tags) for the current <see cref="IFile"/>,
   or <c>null</c> to ignore
 </param>
 <param name="makeBackup">
@@ -4770,7 +5024,7 @@ an [entity tag][gfile-etag] for the current <see cref="IFile"/>,
 a set of <see cref="FileCreateFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -5066,7 +5320,7 @@ a <see cref="FileInfo"/>
 a <see cref="FileQueryInfoFlags"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -5177,7 +5431,7 @@ input <see cref="IFile"/>
 a string
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -5229,8 +5483,8 @@ On error
 
 <member name='File.SupportsThreadContexts(GISharp.Lib.Gio.IFile)'>
 <summary>
-Checks if <paramref name="file"/> supports
-[thread-default contexts][g-main-context-push-thread-default-context].
+Checks if <paramref name="file"/> supports thread-default main contexts
+(see [method<c>gLib</c>.MainContext.push_thread_default])
 If this returns <c>false</c>, you cannot perform asynchronous operations on
 <paramref name="file"/> in a thread that has a thread-default context.
 </summary>
@@ -5246,10 +5500,13 @@ Whether or not <paramref name="file"/> supports thread-default contexts.
 <summary>
 Sends <paramref name="file"/> to the "Trashcan", if possible. This is similar to
 deleting it, but the user can recover it before emptying the trashcan.
-Not all file systems support trashing, so this call can return the
+Trashing is disabled for system mounts by default (see
+g_unix_mount_entry_is_system_internal()), so this call can return the
 <see cref="IOErrorEnum.NotSupported"/> error. Since GLib 2.66, the `x-gvfs-notrash` unix
-mount option can be used to disable <see cref="File.Trash(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/> support for certain
+mount option can be used to disable <see cref="File.Trash(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/> support for particular
 mounts, the <see cref="IOErrorEnum.NotSupported"/> error will be returned in that case.
+Since 2.82, the `x-gvfs-trash` unix mount option can be used to enable
+<see cref="File.Trash(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable)"/> support for particular system mounts.
 </summary>
 <remarks>
 <para>
@@ -5278,7 +5535,7 @@ Asynchronously sends <paramref name="file"/> to the Trash location, if possible.
 input <see cref="IFile"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,

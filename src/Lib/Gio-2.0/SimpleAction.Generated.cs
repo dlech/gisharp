@@ -89,6 +89,7 @@ namespace GISharp.Lib.Gio
             var parameterType_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(parameterType?.UnsafeHandle ?? System.IntPtr.Zero);
             var ret_ = g_simple_action_new(name_,parameterType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(parameterType);
             return ret_;
         }
 
@@ -148,6 +149,8 @@ namespace GISharp.Lib.Gio
             var state_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)state.UnsafeHandle;
             var ret_ = g_simple_action_new_stateful(name_,parameterType_,state_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(parameterType);
+            System.GC.KeepAlive(state);
             return ret_;
         }
 
@@ -253,6 +256,7 @@ namespace GISharp.Lib.Gio
             var enabled_ = GISharp.Runtime.BooleanExtensions.ToBoolean(enabled);
             g_simple_action_set_enabled(simple_, enabled_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -300,6 +304,8 @@ namespace GISharp.Lib.Gio
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.UnsafeHandle;
             g_simple_action_set_state(simple_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(value);
         }
 
         /// <summary>
@@ -339,6 +345,8 @@ namespace GISharp.Lib.Gio
             var stateHint_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(stateHint?.UnsafeHandle ?? System.IntPtr.Zero);
             g_simple_action_set_state_hint(simple_, stateHint_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(stateHint);
         }
 
         void GISharp.Lib.Gio.IAction.DoActivate(GISharp.Lib.GLib.Variant? parameter)

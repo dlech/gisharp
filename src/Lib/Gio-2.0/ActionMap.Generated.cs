@@ -57,10 +57,10 @@ namespace GISharp.Lib.Gio
         /// </para>
         /// </remarks>
         /// <param name="actionMap">
-        /// a #GActionMap
+        /// an action map
         /// </param>
         /// <param name="action">
-        /// a #GAction
+        /// a [iface@Gio.Action]
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -84,6 +84,8 @@ namespace GISharp.Lib.Gio
             var action_ = (GISharp.Lib.Gio.Action.UnmanagedStruct*)action.UnsafeHandle;
             g_action_map_add_action(actionMap_, action_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(actionMap);
+            System.GC.KeepAlive(action);
         }
 
         /// <summary>
@@ -91,17 +93,17 @@ namespace GISharp.Lib.Gio
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If no such action exists, returns %NULL.
+        /// If no such action exists, returns `NULL`.
         /// </para>
         /// </remarks>
         /// <param name="actionMap">
-        /// a #GActionMap
+        /// an action map
         /// </param>
         /// <param name="actionName">
         /// the name of an action
         /// </param>
         /// <returns>
-        /// a #GAction, or %NULL
+        /// a [iface@Gio.Action]
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -126,6 +128,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_action_map_lookup_action(actionMap_,actionName_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.IAction?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(actionMap);
             return ret;
         }
 
@@ -138,7 +141,7 @@ namespace GISharp.Lib.Gio
         /// </para>
         /// </remarks>
         /// <param name="actionMap">
-        /// a #GActionMap
+        /// an action map
         /// </param>
         /// <param name="actionName">
         /// the name of the action
@@ -165,6 +168,7 @@ namespace GISharp.Lib.Gio
             var actionName_ = (byte*)actionName.UnsafeHandle;
             g_action_map_remove_action(actionMap_, actionName_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(actionMap);
         }
     }
 }

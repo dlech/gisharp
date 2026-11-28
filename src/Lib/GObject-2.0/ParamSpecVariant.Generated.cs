@@ -116,6 +116,8 @@ namespace GISharp.Lib.GObject
             var flags_ = (GISharp.Lib.GObject.ParamFlags)flags;
             var ret_ = g_param_spec_variant(name_,nick_,blurb_,type_,defaultValue_,flags_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(type);
+            System.GC.KeepAlive(defaultValue);
             return ret_;
         }
 

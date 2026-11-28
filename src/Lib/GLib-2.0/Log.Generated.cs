@@ -20,43 +20,48 @@ namespace GISharp.Lib.GLib
         public static bool DebugEnabled { get => GetDebugEnabled(); set => SetDebugEnabled(value); }
 
         /// <summary>
-        /// The default log handler set up by GLib; g_log_set_default_handler()
+        /// The default log handler set up by GLib; [func@GLib.log_set_default_handler]
         /// allows to install an alternate default log handler.
-        /// This is used if no log handler has been set for the particular log
-        /// domain and log level combination. It outputs the message to stderr
-        /// or stdout and if the log level is fatal it calls G_BREAKPOINT(). It automatically
-        /// prints a new-line character after the message, so one does not need to be
-        /// manually included in @message.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// This is used if no log handler has been set for the particular log
+        /// domain and log level combination. It outputs the message to `stderr`
+        /// or `stdout` and if the log level is fatal it calls [func@GLib.BREAKPOINT]. It automatically
+        /// prints a new-line character after the message, so one does not need to be
+        /// manually included in @message.
+        /// </para>
         /// <para>
         /// The behavior of this log handler can be influenced by a number of
         /// environment variables:
         /// </para>
         /// <para>
-        /// - `G_MESSAGES_PREFIXED`: A :-separated list of log levels for which
-        ///   messages should be prefixed by the program name and PID of the
-        ///   application.
+        ///   - `G_MESSAGES_PREFIXED`: A `:`-separated list of log levels for which
+        ///     messages should be prefixed by the program name and PID of the
+        ///     application.
+        ///   - `G_MESSAGES_DEBUG`: A space-separated list of log domains for
+        ///     which debug and informational messages are printed. By default
+        ///     these messages are not printed. If you need to set the allowed
+        ///     domains at runtime, use [func@GLib.log_writer_default_set_debug_domains].
+        ///   - `DEBUG_INVOCATION`: If set to `1`, this is equivalent to
+        ///     `G_MESSAGES_DEBUG=all`. `DEBUG_INVOCATION` is a standard environment
+        ///     variable set by systemd to prompt debug output. (Since: 2.84)
         /// </para>
         /// <para>
-        /// - `G_MESSAGES_DEBUG`: A space-separated list of log domains for
-        ///   which debug and informational messages are printed. By default
-        ///   these messages are not printed.
-        /// </para>
-        /// <para>
-        /// stderr is used for levels %G_LOG_LEVEL_ERROR, %G_LOG_LEVEL_CRITICAL,
-        /// %G_LOG_LEVEL_WARNING and %G_LOG_LEVEL_MESSAGE. stdout is used for
-        /// the rest, unless stderr was requested by
-        /// g_log_writer_default_set_use_stderr().
+        /// `stderr` is used for levels [flags@GLib.LogLevelFlags.LEVEL_ERROR],
+        /// [flags@GLib.LogLevelFlags.LEVEL_CRITICAL], [flags@GLib.LogLevelFlags.LEVEL_WARNING] and
+        /// [flags@GLib.LogLevelFlags.LEVEL_MESSAGE]. `stdout` is used for
+        /// the rest, unless `stderr` was requested by
+        /// [func@GLib.log_writer_default_set_use_stderr].
         /// </para>
         /// <para>
         /// This has no effect if structured logging is enabled; see
-        /// [Using Structured Logging][using-structured-logging].
+        /// [Using Structured Logging](logging.html#using-structured-logging).
         /// </para>
         /// </remarks>
         /// <param name="logDomain">
-        /// the log domain of the message, or %NULL for the
-        /// default "" application domain
+        /// the log domain of the message, or `NULL` for the
+        ///   default `""` application domain
         /// </param>
         /// <param name="logLevel">
         /// the level of the message
@@ -65,7 +70,7 @@ namespace GISharp.Lib.GLib
         /// the message
         /// </param>
         /// <param name="unusedData">
-        /// data passed from g_log() which is unused
+        /// data passed from [func@GLib.log] which is unused
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -89,17 +94,18 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Note that this should not be used to conditionalise calls to g_debug() or
-        /// other logging functions; it should only be used from %GLogWriterFunc
+        /// Note that this should not be used to conditionalise calls to [func@GLib.debug] or
+        /// other logging functions; it should only be used from [type@GLib.LogWriterFunc]
         /// implementations.
         /// </para>
         /// <para>
-        /// Note also that the value of this does not depend on `G_MESSAGES_DEBUG`; see
-        /// the docs for g_log_set_debug_enabled().
+        /// Note also that the value of this does not depend on `G_MESSAGES_DEBUG`, nor
+        /// `DEBUG_INVOCATION`, nor [func@GLib.log_writer_default_set_debug_domains]; see
+        /// the docs for [func@GLib.log_set_debug_enabled].
         /// </para>
         /// </remarks>
         /// <returns>
-        /// %TRUE if debug output is enabled, %FALSE otherwise
+        /// `TRUE` if debug output is enabled, `FALSE` otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.72")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -124,15 +130,15 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// <para>
         /// This has no effect if structured logging is enabled; see
-        /// [Using Structured Logging][using-structured-logging].
+        /// [Using Structured Logging](logging.html#using-structured-logging).
         /// </para>
         /// </remarks>
         /// <param name="logDomain">
         /// the log domain
         /// </param>
         /// <param name="handlerId">
-        /// the id of the handler, which was returned
-        ///     in g_log_set_handler()
+        /// the ID of the handler, which was returned
+        ///   in [func@GLib.log_set_handler]
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -158,30 +164,32 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Sets the message levels which are always fatal, in any log domain.
-        /// When a message with any of these levels is logged the program terminates.
-        /// You can only set the levels defined by GLib to be fatal.
-        /// %G_LOG_LEVEL_ERROR is always fatal.
         /// </summary>
         /// <remarks>
         /// <para>
+        /// When a message with any of these levels is logged the program terminates.
+        /// You can only set the levels defined by GLib to be fatal.
+        /// [flags@GLib.LogLevelFlags.LEVEL_ERROR] is always fatal.
+        /// </para>
+        /// <para>
         /// You can also make some message levels fatal at runtime by setting
         /// the `G_DEBUG` environment variable (see
-        /// [Running GLib Applications](glib-running.html)).
+        /// [Running GLib Applications](running.html)).
         /// </para>
         /// <para>
         /// Libraries should not call this function, as it affects all messages logged
         /// by a process, including those from other libraries.
         /// </para>
         /// <para>
-        /// Structured log messages (using g_log_structured() and
-        /// g_log_structured_array()) are fatal only if the default log writer is used;
+        /// Structured log messages (using [func@GLib.log_structured] and
+        /// [func@GLib.log_structured_array]) are fatal only if the default log writer is used;
         /// otherwise it is up to the writer function to determine which log messages
-        /// are fatal. See [Using Structured Logging][using-structured-logging].
+        /// are fatal. See [Using Structured Logging](logging.html#using-structured-logging).
         /// </para>
         /// </remarks>
         /// <param name="fatalMask">
-        /// the mask containing bits set for each level
-        ///     of error which is to be fatal
+        /// the mask containing bits set for each level of error which is
+        ///   to be fatal
         /// </param>
         /// <returns>
         /// the old fatal mask
@@ -208,17 +216,20 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Enable or disable debug output from the GLib logging system for all domains.
-        /// This value interacts disjunctively with `G_MESSAGES_DEBUG` — if either of
-        /// them would allow a debug message to be outputted, it will be.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// This value interacts disjunctively with `G_MESSAGES_DEBUG`, `DEBUG_INVOCATION` and
+        /// [func@GLib.log_writer_default_set_debug_domains] — if any of them would allow
+        /// a debug message to be outputted, it will be.
+        /// </para>
         /// <para>
         /// Note that this should not be used from within library code to enable debug
         /// output — it is intended for external use.
         /// </para>
         /// </remarks>
         /// <param name="enabled">
-        /// %TRUE to enable debug output, %FALSE otherwise
+        /// `TRUE` to enable debug output, `FALSE` otherwise
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.72")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -242,13 +253,15 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Installs a default log handler which is used if no
         /// log handler has been set for the particular log domain
-        /// and log level combination. By default, GLib uses
-        /// g_log_default_handler() as default log handler.
+        /// and log level combination.
         /// </summary>
         /// <remarks>
         /// <para>
+        /// By default, GLib uses [func@GLib.log_default_handler] as default log handler.
+        /// </para>
+        /// <para>
         /// This has no effect if structured logging is enabled; see
-        /// [Using Structured Logging][using-structured-logging].
+        /// [Using Structured Logging](logging.html#using-structured-logging).
         /// </para>
         /// </remarks>
         /// <param name="logFunc">
@@ -274,21 +287,23 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Sets the log levels which are fatal in the given domain.
-        /// %G_LOG_LEVEL_ERROR is always fatal.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This has no effect on structured log messages (using g_log_structured() or
-        /// g_log_structured_array()). To change the fatal behaviour for specific log
+        /// [flags@GLib.LogLevelFlags.LEVEL_ERROR] is always fatal.
+        /// </para>
+        /// <para>
+        /// This has no effect on structured log messages (using [func@GLib.log_structured] or
+        /// [func@GLib.log_structured_array]). To change the fatal behaviour for specific log
         /// messages, programs must install a custom log writer function using
-        /// g_log_set_writer_func(). See
-        /// [Using Structured Logging][using-structured-logging].
+        /// [func@GLib.log_set_writer_func]. See
+        /// [Using Structured Logging](logging.html#using-structured-logging).
         /// </para>
         /// <para>
         /// This function is mostly intended to be used with
-        /// %G_LOG_LEVEL_CRITICAL.  You should typically not set
-        /// %G_LOG_LEVEL_WARNING, %G_LOG_LEVEL_MESSAGE, %G_LOG_LEVEL_INFO or
-        /// %G_LOG_LEVEL_DEBUG as fatal except inside of test programs.
+        /// [flags@GLib.LogLevelFlags.LEVEL_CRITICAL].  You should typically not set
+        /// [flags@GLib.LogLevelFlags.LEVEL_WARNING], [flags@GLib.LogLevelFlags.LEVEL_MESSAGE], [flags@GLib.LogLevelFlags.LEVEL_INFO] or
+        /// [flags@GLib.LogLevelFlags.LEVEL_DEBUG] as fatal except inside of test programs.
         /// </para>
         /// </remarks>
         /// <param name="logDomain">
@@ -325,23 +340,27 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Like g_log_set_handler(), but takes a destroy notify for the @user_data.
+        /// Like [func@GLib.log_set_handler], but takes a destroy notify for the @user_data.
         /// </summary>
         /// <remarks>
         /// <para>
         /// This has no effect if structured logging is enabled; see
-        /// [Using Structured Logging][using-structured-logging].
+        /// [Using Structured Logging](logging.html#using-structured-logging).
+        /// </para>
+        /// <para>
+        /// The `log_domain` parameter can be set to `NULL` or an empty string to use the default
+        /// application domain.
         /// </para>
         /// </remarks>
         /// <param name="logDomain">
-        /// the log domain, or %NULL for the default ""
+        /// the log domain
         ///   application domain
         /// </param>
         /// <param name="logLevels">
         /// the log levels to apply the log handler for.
         ///   To handle fatal and recursive messages as well, combine
-        ///   the log levels with the %G_LOG_FLAG_FATAL and
-        ///   %G_LOG_FLAG_RECURSION bit flags.
+        ///   the log levels with the [flags@GLib.LogLevelFlags.FLAG_FATAL] and
+        ///   [flags@GLib.LogLevelFlags.FLAG_RECURSION] bit flags.
         /// </param>
         /// <param name="logFunc">
         /// the log handler function
@@ -350,10 +369,10 @@ namespace GISharp.Lib.GLib
         /// data passed to the log handler
         /// </param>
         /// <param name="destroy">
-        /// destroy notify for @user_data, or %NULL
+        /// destroy notify for @user_data, or `NULL`
         /// </param>
         /// <returns>
-        /// the id of the new handler
+        /// the ID of the new handler
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.46")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -395,14 +414,17 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Log a message with structured data. The message will be passed through to the
-        /// log writer set by the application using g_log_set_writer_func(). If the
-        /// message is fatal (i.e. its log level is %G_LOG_LEVEL_ERROR), the program will
-        /// be aborted at the end of this function.
+        /// Log a message with structured data.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// See g_log_structured() for more documentation.
+        /// The message will be passed through to the log writer set by the application
+        /// using [func@GLib.log_set_writer_func]. If the
+        /// message is fatal (i.e. its log level is [flags@GLib.LogLevelFlags.LEVEL_ERROR]), the program will
+        /// be aborted at the end of this function.
+        /// </para>
+        /// <para>
+        /// See [func@GLib.log_structured] for more documentation.
         /// </para>
         /// <para>
         /// This assumes that @log_level is already present in @fields (typically as the
@@ -410,7 +432,7 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="logLevel">
-        /// log level, either from #GLogLevelFlags, or a user-defined
+        /// log level, either from [type@GLib.LogLevelFlags], or a user-defined
         ///    level
         /// </param>
         /// <param name="fields">
@@ -454,35 +476,37 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Log a message with structured data, accepting the data within a #GVariant. This
-        /// version is especially useful for use in other languages, via introspection.
+        /// Log a message with structured data, accepting the data within a [type@GLib.Variant].
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The only mandatory item in the @fields dictionary is the "MESSAGE" which must
+        /// This version is especially useful for use in other languages, via introspection.
+        /// </para>
+        /// <para>
+        /// The only mandatory item in the @fields dictionary is the `"MESSAGE"` which must
         /// contain the text shown to the user.
         /// </para>
         /// <para>
-        /// The values in the @fields dictionary are likely to be of type String
-        /// (%G_VARIANT_TYPE_STRING). Array of bytes (%G_VARIANT_TYPE_BYTESTRING) is also
+        /// The values in the @fields dictionary are likely to be of type `G_VARIANT_TYPE_STRING`.
+        /// Array of bytes (`G_VARIANT_TYPE_BYTESTRING`) is also
         /// supported. In this case the message is handled as binary and will be forwarded
         /// to the log writer as such. The size of the array should not be higher than
-        /// %G_MAXSSIZE. Otherwise it will be truncated to this size. For other types
-        /// g_variant_print() will be used to convert the value into a string.
+        /// `G_MAXSSIZE`. Otherwise it will be truncated to this size. For other types
+        /// [method@GLib.Variant.print] will be used to convert the value into a string.
         /// </para>
         /// <para>
-        /// For more details on its usage and about the parameters, see g_log_structured().
+        /// For more details on its usage and about the parameters, see [func@GLib.log_structured].
         /// </para>
         /// </remarks>
         /// <param name="logDomain">
-        /// log domain, usually %G_LOG_DOMAIN
+        /// log domain, usually `G_LOG_DOMAIN`
         /// </param>
         /// <param name="logLevel">
-        /// log level, either from #GLogLevelFlags, or a user-defined
+        /// log level, either from [type@GLib.LogLevelFlags], or a user-defined
         ///    level
         /// </param>
         /// <param name="fields">
-        /// a dictionary (#GVariant of the type %G_VARIANT_TYPE_VARDICT)
+        /// a dictionary ([type@GLib.Variant] of the type `G_VARIANT_TYPE_VARDICT`)
         /// containing the key-value pairs of message data.
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.50")]
@@ -511,6 +535,7 @@ namespace GISharp.Lib.GLib
             var fields_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)fields.UnsafeHandle;
             g_log_variant(logDomain_, logLevel_, fields_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(fields);
         }
     }
 }

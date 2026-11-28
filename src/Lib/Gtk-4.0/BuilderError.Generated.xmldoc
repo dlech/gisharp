@@ -109,6 +109,9 @@ Error codes that identify various errors that can occur while using
 </member>
 
 <member name='BuilderErrorDomain.Quark'>
+<summary>
+Registers an error quark for [class<c>gtk</c>.Builder] errors.
+</summary>
 </member>
 
 </declaration>

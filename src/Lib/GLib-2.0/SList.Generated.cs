@@ -40,8 +40,8 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The return value is the new start of the list, which may
-        /// have changed, so make sure you store the new value.
+        /// Note that the return value is the new start of the list
+        /// if @list was empty; make sure you store the new value.
         /// </para>
         /// <para>
         /// Note that g_slist_append() has to traverse the entire list
@@ -73,7 +73,7 @@ namespace GISharp.Lib.GLib
         /// the data for the new element
         /// </param>
         /// <returns>
-        /// the new start of the #GSList
+        /// either @list or the new start of the #GSList if @list was %NULL
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GLib.SList" type="GSList*" is-pointer="1">
@@ -84,7 +84,7 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.SList" type="GSList*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </type> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GLib.SList.UnmanagedStruct* list,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -203,7 +203,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.SList.UnmanagedStruct* list,
         /* <type name="CopyFunc" type="GCopyFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -314,7 +314,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr data,
         /* <type name="CompareFunc" type="GCompareFunc" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none scope:call direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, int> func);
 
         /// <summary>
@@ -345,7 +345,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.SList.UnmanagedStruct* list,
         /* <type name="Func" type="GFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, void> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -483,7 +483,7 @@ namespace GISharp.Lib.GLib
         ///     to the end of the list.
         /// </param>
         /// <returns>
-        /// the new start of the #GSList
+        /// the (possibly changed) start of the #GSList
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GLib.SList" type="GSList*" is-pointer="1">
@@ -494,7 +494,7 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.SList" type="GSList*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </type> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GLib.SList.UnmanagedStruct* list,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -527,7 +527,7 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.SList" type="GSList*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </type> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GLib.SList.UnmanagedStruct* slist,
         /* <type name="GLib.SList" type="GSList*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
@@ -571,7 +571,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr data,
         /* <type name="CompareFunc" type="GCompareFunc" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none scope:call direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, int> func);
 
         /// <summary>
@@ -611,7 +611,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr data,
         /* <type name="CompareDataFunc" type="GCompareDataFunc" /> */
-        /* transfer-ownership:none closure:3 direction:in */
+        /* transfer-ownership:none scope:call closure:3 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr, int> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -723,6 +723,12 @@ namespace GISharp.Lib.GLib
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
         uint n);
+        [System.ObsoleteAttribute]
+        [GISharp.Runtime.DeprecatedSinceAttribute("2.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void g_slist_pop_allocator();
 
         /// <summary>
         /// Gets the position of the given element
@@ -758,8 +764,8 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The return value is the new start of the list, which
-        /// may have changed, so make sure you store the new value.
+        /// Note that the return value is the new start of the list,
+        /// which will have changed, so make sure you store the new value.
         /// </para>
         /// <para>
         /// |[&lt;!-- language="C" --&gt;
@@ -777,7 +783,8 @@ namespace GISharp.Lib.GLib
         /// the data for the new element
         /// </param>
         /// <returns>
-        /// the new start of the #GSList
+        /// a pointer to the newly prepended element,
+        /// which is the new start of the #GSList
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GLib.SList" type="GSList*" is-pointer="1">
@@ -788,7 +795,7 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.SList" type="GSList*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </type> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GLib.SList.UnmanagedStruct* list,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -944,7 +951,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.SList.UnmanagedStruct* list,
         /* <type name="CompareFunc" type="GCompareFunc" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none scope:call direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, int> compareFunc);
 
         /// <summary>
@@ -974,7 +981,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.SList.UnmanagedStruct* list,
         /* <type name="CompareDataFunc" type="GCompareDataFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr, int> compareFunc,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */

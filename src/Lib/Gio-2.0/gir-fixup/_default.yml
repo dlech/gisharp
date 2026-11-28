@@ -237,15 +237,3 @@
   name: introspectable
   value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'content_types_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'unix_is_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'unix_mount_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'unix_mounts_')]

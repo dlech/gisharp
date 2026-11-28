@@ -12,24 +12,25 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If the function returns %G_SOURCE_REMOVE or %FALSE it is automatically
+        /// If the function returns [const@GLib.SOURCE_REMOVE] it is automatically
         /// removed from the list of event sources and will not be called again.
         /// </para>
         /// <para>
-        /// See [memory management of sources][mainloop-memory-management] for details
+        /// See [main loop memory management](main-loop.html#memory-management-of-sources) for details
         /// on how to handle the return value and memory management of @data.
         /// </para>
         /// <para>
-        /// This internally creates a main loop source using g_idle_source_new()
-        /// and attaches it to the global #GMainContext using g_source_attach(), so
-        /// the callback will be invoked in whichever thread is running that main
-        /// context. You can do these steps manually if you need greater control or to
-        /// use a custom main context.
+        /// This internally creates a main loop source using [func@GLib.idle_source_new]
+        /// and attaches it to the global [struct@GLib.MainContext] using
+        /// [method@GLib.Source.attach], so the callback will be invoked in whichever
+        /// thread is running that main context. You can do these steps manually if you
+        /// need greater control or to use a custom main context.
         /// </para>
         /// </remarks>
         /// <param name="priority">
-        /// the priority of the idle source. Typically this will be in the
-        ///   range between %G_PRIORITY_DEFAULT_IDLE and %G_PRIORITY_HIGH_IDLE.
+        /// the priority of the idle source; typically this will be in the
+        ///   range between [const@GLib.PRIORITY_DEFAULT_IDLE] and
+        ///   [const@GLib.PRIORITY_HIGH_IDLE]
         /// </param>
         /// <param name="function">
         /// function to call
@@ -38,10 +39,10 @@ namespace GISharp.Lib.GLib
         /// data to pass to @function
         /// </param>
         /// <param name="notify">
-        /// function to call when the idle is removed, or %NULL
+        /// function to call when the idle is removed
         /// </param>
         /// <returns>
-        /// the ID (greater than 0) of the event source.
+        /// the ID (greater than 0) of the event source
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint" type="guint" /> */
@@ -80,10 +81,10 @@ namespace GISharp.Lib.GLib
         /// Removes the idle function with the given data.
         /// </summary>
         /// <param name="data">
-        /// the data for the idle source's callback.
+        /// the data for the idle source’s callback.
         /// </param>
         /// <returns>
-        /// %TRUE if an idle source was found and removed.
+        /// true if an idle source was found and removed, false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */

@@ -381,6 +381,7 @@ namespace GISharp.Lib.GLib
                 var ret_ = g_time_zone_adjust_time(tz_,type_,time_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = (int)ret_;
+                System.GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -449,6 +450,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_time_zone_find_interval(tz_,type_,time_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -495,6 +497,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_time_zone_get_abbreviation(tz_,interval_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -535,6 +538,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_time_zone_get_identifier(tz_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -582,6 +586,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_time_zone_get_offset(tz_,interval_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -621,6 +626,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_time_zone_is_dst(tz_,interval_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 

@@ -7,12 +7,21 @@ The parent interface.
 </member>
 
 <member name='UnmanagedStruct.GetUserData'>
+<summary>
+Gets the user data passed to the callback.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetSourceObject'>
+<summary>
+Gets the source object that issued the asynchronous operation.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.IsTagged'>
+<summary>
+Checks if a result is tagged with a particular source.
+</summary>
 </member>
 
 <member name='_GetUserData'>
@@ -26,7 +35,7 @@ The parent interface.
 
 <member name='AsyncResultIface'>
 <summary>
-Interface definition for <see cref="IAsyncResult"/>.
+Interface definition for [iface<c>gio</c>.AsyncResult].
 </summary>
 </member>
 

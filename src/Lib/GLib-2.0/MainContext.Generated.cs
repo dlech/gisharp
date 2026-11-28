@@ -46,10 +46,10 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a new #GMainContext structure.
+        /// Creates a new [struct@GLib.MainContext] structure.
         /// </summary>
         /// <returns>
-        /// the new #GMainContext
+        /// the new main context
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="MainContext" type="GMainContext*" is-pointer="1" /> */
@@ -71,14 +71,14 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a new #GMainContext structure.
+        /// Creates a new [struct@GLib.MainContext] structure.
         /// </summary>
         /// <param name="flags">
-        /// a bitwise-OR combination of #GMainContextFlags flags that can only be
-        ///         set at creation time.
+        /// a bitwise-OR combination of flags that can only be set at creation
+        ///   time
         /// </param>
         /// <returns>
-        /// the new #GMainContext
+        /// the new main context
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.72")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -107,11 +107,16 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Returns the global-default main context. This is the main context
-        /// used for main loop functions when a main loop is not explicitly
-        /// specified, and corresponds to the "main" main loop. See also
-        /// g_main_context_get_thread_default().
+        /// Returns the global-default main context.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is the main context
+        /// used for main loop functions when a main loop is not explicitly
+        /// specified, and corresponds to the ‘main’ main loop. See also
+        /// [func@GLib.MainContext.get_thread_default].
+        /// </para>
+        /// </remarks>
         /// <returns>
         /// the global-default main context.
         /// </returns>
@@ -131,16 +136,22 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Gets the thread-default #GMainContext for this thread, as with
-        /// g_main_context_get_thread_default(), but also adds a reference to
-        /// it with g_main_context_ref(). In addition, unlike
-        /// g_main_context_get_thread_default(), if the thread-default context
-        /// is the global-default context, this will return that #GMainContext
-        /// (with a ref added to it) rather than returning %NULL.
+        /// Gets a reference to the thread-default [struct@GLib.MainContext] for this
+        /// thread
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is the same as [func@GLib.MainContext.get_thread_default], but it also
+        /// adds a reference to the returned main context with [method@GLib.MainContext.ref].
+        /// In addition, unlike
+        /// [func@GLib.MainContext.get_thread_default], if the thread-default context
+        /// is the global-default context, this will return that
+        /// [struct@GLib.MainContext] (with a ref added to it) rather than returning
+        /// `NULL`.
+        /// </para>
+        /// </remarks>
         /// <returns>
-        /// the thread-default #GMainContext. Unref
-        ///     with g_main_context_unref() when you are done with it.
+        /// the thread-default main context
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -161,20 +172,22 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Returns the depth of the stack of calls to
-        /// g_main_context_dispatch() on any #GMainContext in the current thread.
-        ///  That is, when called from the toplevel, it gives 0. When
-        /// called from within a callback from g_main_context_iteration()
-        /// (or g_main_loop_run(), etc.) it returns 1. When called from within
-        /// a callback to a recursive call to g_main_context_iteration(),
-        /// it returns 2. And so forth.
+        /// [method@GLib.MainContext.dispatch] on any #GMainContext in the current thread.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function is useful in a situation like the following:
-        /// Imagine an extremely simple "garbage collected" system.
+        /// That is, when called from the top level, it gives `0`. When
+        /// called from within a callback from [method@GLib.MainContext.iteration]
+        /// (or [method@GLib.MainLoop.run], etc.) it returns `1`. When called from within
+        /// a callback to a recursive call to [method@GLib.MainContext.iteration],
+        /// it returns `2`. And so forth.
         /// </para>
         /// <para>
-        /// |[&lt;!-- language="C" --&gt;
+        /// This function is useful in a situation like the following:
+        /// Imagine an extremely simple ‘garbage collected’ system.
+        /// </para>
+        /// <para>
+        /// ```c
         /// static GList *free_list;
         /// </para>
         /// <para>
@@ -206,18 +219,18 @@ namespace GISharp.Lib.GLib
         ///    g_main_context_iteration (NULL, TRUE);
         ///    free_allocated_memory();
         ///   }
-        /// ]|
+        /// ```
         /// </para>
         /// <para>
         /// This works from an application, however, if you want to do the same
         /// thing from a library, it gets more difficult, since you no longer
         /// control the main loop. You might think you can simply use an idle
-        /// function to make the call to free_allocated_memory(), but that
-        /// doesn't work, since the idle function could be called from a
-        /// recursive callback. This can be fixed by using g_main_depth()
+        /// function to make the call to `free_allocated_memory()`, but that
+        /// doesn’t work, since the idle function could be called from a
+        /// recursive callback. This can be fixed by using [func@GLib.main_depth]
         /// </para>
         /// <para>
-        /// |[&lt;!-- language="C" --&gt;
+        /// ```c
         /// gpointer
         /// allocate_memory (gsize size)
         /// {
@@ -249,35 +262,35 @@ namespace GISharp.Lib.GLib
         ///       l = next;
         ///     }
         ///   }
-        /// ]|
+        /// ```
         /// </para>
         /// <para>
-        /// There is a temptation to use g_main_depth() to solve
+        /// There is a temptation to use [func@GLib.main_depth] to solve
         /// problems with reentrancy. For instance, while waiting for data
         /// to be received from the network in response to a menu item,
         /// the menu item might be selected again. It might seem that
-        /// one could make the menu item's callback return immediately
-        /// and do nothing if g_main_depth() returns a value greater than 1.
+        /// one could make the menu item’s callback return immediately
+        /// and do nothing if [func@GLib.main_depth] returns a value greater than 1.
         /// However, this should be avoided since the user then sees selecting
-        /// the menu item do nothing. Furthermore, you'll find yourself adding
+        /// the menu item do nothing. Furthermore, you’ll find yourself adding
         /// these checks all over your code, since there are doubtless many,
         /// many things that the user could do. Instead, you can use the
         /// following techniques:
         /// </para>
         /// <para>
-        /// 1. Use gtk_widget_set_sensitive() or modal dialogs to prevent
+        /// 1. Use `gtk_widget_set_sensitive()` or modal dialogs to prevent
         ///    the user from interacting with elements while the main
         ///    loop is recursing.
         /// </para>
         /// <para>
-        /// 2. Avoid main loop recursion in situations where you can't handle
+        /// 2. Avoid main loop recursion in situations where you can’t handle
         ///    arbitrary  callbacks. Instead, structure your code so that you
         ///    simply return to the main loop and then get called again when
         ///    there is more work to do.
         /// </para>
         /// </remarks>
         /// <returns>
-        /// The main loop recursion level in the current thread
+        /// the main loop recursion level in the current thread
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gint" type="gint" /> */
@@ -373,30 +386,32 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Tries to become the owner of the specified context.
-        /// If some other thread is the owner of the context,
-        /// returns %FALSE immediately. Ownership is properly
-        /// recursive: the owner can require ownership again
-        /// and will release ownership when g_main_context_release()
-        /// is called as many times as g_main_context_acquire().
         /// </summary>
         /// <remarks>
         /// <para>
-        /// You must be the owner of a context before you
-        /// can call g_main_context_prepare(), g_main_context_query(),
-        /// g_main_context_check(), g_main_context_dispatch().
+        /// If some other thread is the owner of the context,
+        /// returns false immediately. Ownership is properly
+        /// recursive: the owner can require ownership again
+        /// and will release ownership when [method@GLib.MainContext.release]
+        /// is called as many times as [method@GLib.MainContext.acquire].
         /// </para>
         /// <para>
-        /// Since 2.76 @context can be %NULL to use the global-default
+        /// You must be the owner of a context before you
+        /// can call [method@GLib.MainContext.prepare], [method@GLib.MainContext.query],
+        /// [method@GLib.MainContext.check], [method@GLib.MainContext.dispatch],
+        /// [method@GLib.MainContext.release].
+        /// </para>
+        /// <para>
+        /// Since 2.76 @context can be `NULL` to use the global-default
         /// main context.
         /// </para>
         /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <returns>
-        /// %TRUE if the operation succeeded, and
-        ///   this thread is now the owner of @context.
+        /// true if this thread is now the owner of @context, false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -415,26 +430,32 @@ namespace GISharp.Lib.GLib
             var ret_ = g_main_context_acquire(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Adds a file descriptor to the set of file descriptors polled for
-        /// this context. This will very seldom be used directly. Instead
-        /// a typical event source will use g_source_add_unix_fd() instead.
+        /// this context.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This will very seldom be used directly. Instead
+        /// a typical event source will use `g_source_add_unix_fd()` instead.
+        /// </para>
+        /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (or %NULL for the global-default
+        /// a main context (or `NULL` for the global-default
         ///   main context)
         /// </param>
         /// <param name="fd">
-        /// a #GPollFD structure holding information about a file
-        ///      descriptor to watch.
+        /// a [struct@GLib.PollFD] structure holding information about a file
+        ///   descriptor to watch.
         /// </param>
         /// <param name="priority">
         /// the priority for this file descriptor which should be
-        ///      the same as the priority used for g_source_attach() to ensure that the
-        ///      file descriptor is polled whenever the results may be needed.
+        ///   the same as the priority used for [method@GLib.Source.attach] to ensure
+        ///   that the file descriptor is polled whenever the results may be needed.
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -461,41 +482,45 @@ namespace GISharp.Lib.GLib
                 var priority_ = (int)priority;
                 g_main_context_add_poll(context_, fd_, priority_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
-        /// Passes the results of polling back to the main loop. You should be
-        /// careful to pass @fds and its length @n_fds as received from
-        /// g_main_context_query(), as this functions relies on assumptions
-        /// on how @fds is filled.
+        /// Passes the results of polling back to the main loop.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// You must have successfully acquired the context with
-        /// g_main_context_acquire() before you may call this function.
+        /// You should be
+        /// careful to pass @fds and its length @n_fds as received from
+        /// [method@GLib.MainContext.query], as this functions relies on assumptions
+        /// on how @fds is filled.
         /// </para>
         /// <para>
-        /// Since 2.76 @context can be %NULL to use the global-default
+        /// You must have successfully acquired the context with
+        /// [method@GLib.MainContext.acquire] before you may call this function.
+        /// </para>
+        /// <para>
+        /// Since 2.76 @context can be `NULL` to use the global-default
         /// main context.
         /// </para>
         /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <param name="maxPriority">
         /// the maximum numerical priority of sources to check
         /// </param>
         /// <param name="fds">
-        /// array of #GPollFD's that was passed to
-        ///       the last call to g_main_context_query()
+        /// array of [struct@GLib.PollFD]s that was passed to
+        ///   the last call to [method@GLib.MainContext.query]
         /// </param>
         /// <param name="nFds">
-        /// return value of g_main_context_query()
+        /// return value of [method@GLib.MainContext.query]
         /// </param>
         /// <returns>
-        /// %TRUE if some sources are ready to be dispatched.
+        /// true if some sources are ready to be dispatched, false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -530,6 +555,7 @@ namespace GISharp.Lib.GLib
                 var ret_ = g_main_context_check(context_,maxPriority_,fds_,nFds_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -540,15 +566,15 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// <para>
         /// You must have successfully acquired the context with
-        /// g_main_context_acquire() before you may call this function.
+        /// [method@GLib.MainContext.acquire] before you may call this function.
         /// </para>
         /// <para>
-        /// Since 2.76 @context can be %NULL to use the global-default
+        /// Since 2.76 @context can be `NULL` to use the global-default
         /// main context.
         /// </para>
         /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -567,29 +593,35 @@ namespace GISharp.Lib.GLib
             var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
             g_main_context_dispatch(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Finds a source with the given source functions and user data.  If
-        /// multiple sources exist with the same source function and user data,
-        /// the first one found will be returned.
+        /// Finds a source with the given source functions and user data.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If multiple sources exist with the same source function and user data,
+        /// the first one found will be returned.
+        /// </para>
+        /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used).
         /// </param>
         /// <param name="funcs">
-        /// the @source_funcs passed to g_source_new().
+        /// the @source_funcs passed to [ctor@GLib.Source.new]
         /// </param>
         /// <param name="userData">
-        /// the user data from the callback.
+        /// the user data from the callback
         /// </param>
         /// <returns>
-        /// the source, if one was found, otherwise %NULL
+        /// the source, if one was found,
+        ///   otherwise `NULL`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Source" type="GSource*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern GISharp.Lib.GLib.Source.UnmanagedStruct* g_main_context_find_source_by_funcs_user_data(
         /* <type name="MainContext" type="GMainContext*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -603,7 +635,7 @@ namespace GISharp.Lib.GLib
         partial void CheckFindSourceByFuncsUserDataArgs(ref GISharp.Lib.GLib.SourceFuncs funcs, System.IntPtr userData);
 
         /// <include file="MainContext.xmldoc" path="declaration/member[@name='MainContext.FindSourceByFuncsUserData(GISharp.Lib.GLib.SourceFuncs,System.IntPtr)']/*" />
-        public GISharp.Lib.GLib.Source FindSourceByFuncsUserData(ref GISharp.Lib.GLib.SourceFuncs funcs, System.IntPtr userData)
+        public GISharp.Lib.GLib.Source? FindSourceByFuncsUserData(ref GISharp.Lib.GLib.SourceFuncs funcs, System.IntPtr userData)
         {
             fixed (GISharp.Lib.GLib.SourceFuncs* funcs_ = &funcs)
             {
@@ -612,13 +644,14 @@ namespace GISharp.Lib.GLib
                 var userData_ = (System.IntPtr)userData;
                 var ret_ = g_main_context_find_source_by_funcs_user_data(context_,funcs_,userData_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Lib.GLib.Source.GetInstance<GISharp.Lib.GLib.Source>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+                var ret = GISharp.Lib.GLib.Source.GetInstance<GISharp.Lib.GLib.Source>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+                System.GC.KeepAlive(this);
                 return ret;
             }
         }
 
         /// <summary>
-        /// Finds a #GSource given a pair of context and ID.
+        /// Finds a [struct@GLib.Source] given a pair of context and ID.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -628,7 +661,7 @@ namespace GISharp.Lib.GLib
         /// More specifically: source IDs can be reissued after a source has been
         /// destroyed and therefore it is never valid to use this function with a
         /// source ID which may have already been removed.  An example is when
-        /// scheduling an idle to run in another thread with g_idle_add(): the
+        /// scheduling an idle to run in another thread with [func@GLib.idle_add]: the
         /// idle may already have run and been removed by the time this function
         /// is called on its (now invalid) source ID.  This source ID may have
         /// been reissued, leading to the operation being performed against the
@@ -636,14 +669,14 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <param name="sourceId">
-        /// the source ID, as returned by g_source_get_id().
+        /// the source ID, as returned by [method@GLib.Source.get_id]
         /// </param>
         /// <returns>
-        /// the #GSource
+        /// the source
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Source" type="GSource*" is-pointer="1" /> */
@@ -666,27 +699,33 @@ namespace GISharp.Lib.GLib
             var ret_ = g_main_context_find_source_by_id(context_,sourceId_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Source.GetInstance<GISharp.Lib.GLib.Source>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Finds a source with the given user data for the callback.  If
-        /// multiple sources exist with the same user data, the first
-        /// one found will be returned.
+        /// Finds a source with the given user data for the callback.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If multiple sources exist with the same user data, the first
+        /// one found will be returned.
+        /// </para>
+        /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <param name="userData">
-        /// the user_data for the callback.
+        /// the user_data for the callback
         /// </param>
         /// <returns>
-        /// the source, if one was found, otherwise %NULL
+        /// the source, if one was found,
+        ///   otherwise `NULL`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Source" type="GSource*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern GISharp.Lib.GLib.Source.UnmanagedStruct* g_main_context_find_source_by_user_data(
         /* <type name="MainContext" type="GMainContext*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -697,14 +736,15 @@ namespace GISharp.Lib.GLib
         partial void CheckFindSourceByUserDataArgs(System.IntPtr userData);
 
         /// <include file="MainContext.xmldoc" path="declaration/member[@name='MainContext.FindSourceByUserData(System.IntPtr)']/*" />
-        public GISharp.Lib.GLib.Source FindSourceByUserData(System.IntPtr userData)
+        public GISharp.Lib.GLib.Source? FindSourceByUserData(System.IntPtr userData)
         {
             CheckFindSourceByUserDataArgs(userData);
             var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
             var userData_ = (System.IntPtr)userData;
             var ret_ = g_main_context_find_source_by_user_data(context_,userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.Source.GetInstance<GISharp.Lib.GLib.Source>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            var ret = GISharp.Lib.GLib.Source.GetInstance<GISharp.Lib.GLib.Source>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -714,17 +754,18 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function is the same as g_main_context_invoke() except that it
+        /// This function is the same as [method@GLib.MainContext.invoke] except that it
         /// lets you specify the priority in case @function ends up being
-        /// scheduled as an idle and also lets you give a #GDestroyNotify for @data.
+        /// scheduled as an idle and also lets you give a [callback@GLib.DestroyNotify]
+        /// for @data.
         /// </para>
         /// <para>
-        /// @notify should not assume that it is called from any particular
+        /// The @notify function should not assume that it is called from any particular
         /// thread or with any particular context acquired.
         /// </para>
         /// </remarks>
         /// <param name="context">
-        /// a #GMainContext, or %NULL for the global-default
+        /// a main context, or `NULL` for the global-default
         ///   main context
         /// </param>
         /// <param name="priority">
@@ -737,7 +778,7 @@ namespace GISharp.Lib.GLib
         /// data to pass to @function
         /// </param>
         /// <param name="notify">
-        /// a function to call when @data is no longer in use, or %NULL.
+        /// a function to call when @data is no longer in use
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.28")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -774,20 +815,26 @@ namespace GISharp.Lib.GLib
             var priority_ = (int)priority;
             g_main_context_invoke_full(context_, priority_, function_, data_, notify_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Determines whether this thread holds the (recursive)
-        /// ownership of this #GMainContext. This is useful to
+        /// ownership of this [struct@GLib.MainContext].
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is useful to
         /// know before waiting on another thread that may be
         /// blocking to get ownership of @context.
-        /// </summary>
+        /// </para>
+        /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <returns>
-        /// %TRUE if current thread is owner of @context.
+        /// true if current thread is owner of @context, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.10")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -807,35 +854,38 @@ namespace GISharp.Lib.GLib
             var ret_ = g_main_context_is_owner(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Runs a single iteration for the given main loop. This involves
-        /// checking to see if any event sources are ready to be processed,
-        /// then if no events sources are ready and @may_block is %TRUE, waiting
-        /// for a source to become ready, then dispatching the highest priority
-        /// events sources that are ready. Otherwise, if @may_block is %FALSE
-        /// sources are not waited to become ready, only those highest priority
-        /// events sources will be dispatched (if any), that are ready at this
-        /// given moment without further waiting.
+        /// Runs a single iteration for the given main loop.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Note that even when @may_block is %TRUE, it is still possible for
-        /// g_main_context_iteration() to return %FALSE, since the wait may
+        /// This involves
+        /// checking to see if any event sources are ready to be processed,
+        /// then if no events sources are ready and @may_block is true, waiting
+        /// for a source to become ready, then dispatching the highest priority
+        /// events sources that are ready. Otherwise, if @may_block is false,
+        /// this function does not wait for sources to become ready, and only the highest
+        /// priority sources which are already ready (if any) will be dispatched.
+        /// </para>
+        /// <para>
+        /// Note that even when @may_block is true, it is still possible for
+        /// [method@GLib.MainContext.iteration] to return false, since the wait may
         /// be interrupted for other reasons than an event source becoming ready.
         /// </para>
         /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <param name="mayBlock">
-        /// whether the call may block.
+        /// whether the call may block
         /// </param>
         /// <returns>
-        /// %TRUE if events were dispatched.
+        /// true if events were dispatched, false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -858,6 +908,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_main_context_iteration(context_,mayBlock_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -865,11 +916,11 @@ namespace GISharp.Lib.GLib
         /// Checks if any sources have pending events for the given context.
         /// </summary>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <returns>
-        /// %TRUE if events are pending.
+        /// true if events are pending, false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -887,6 +938,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_main_context_pending(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -895,7 +947,7 @@ namespace GISharp.Lib.GLib
         /// it was on the top of the stack).
         /// </summary>
         /// <param name="context">
-        /// a #GMainContext, or %NULL for the global-default
+        /// a main context, or `NULL` for the global-default
         ///   main context
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.22")]
@@ -916,29 +968,33 @@ namespace GISharp.Lib.GLib
             var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
             g_main_context_pop_thread_default(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Prepares to poll sources within a main loop. The resulting information
-        /// for polling is determined by calling g_main_context_query ().
+        /// Prepares to poll sources within a main loop.
         /// </summary>
         /// <remarks>
         /// <para>
+        /// The resulting information
+        /// for polling is determined by calling [method@GLib.MainContext.query].
+        /// </para>
+        /// <para>
         /// You must have successfully acquired the context with
-        /// g_main_context_acquire() before you may call this function.
+        /// [method@GLib.MainContext.acquire] before you may call this function.
         /// </para>
         /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <param name="priority">
         /// location to store priority of highest priority
-        ///            source already ready.
+        ///   source already ready
         /// </param>
         /// <returns>
-        /// %TRUE if some source is ready to be dispatched
-        ///               prior to polling.
+        /// true if some source is ready to be dispatched prior to polling,
+        ///   false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -962,57 +1018,59 @@ namespace GISharp.Lib.GLib
             GISharp.Runtime.GMarshal.PopUnhandledException();
             priority = (int)priority_;
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Acquires @context and sets it as the thread-default context for the
         /// current thread. This will cause certain asynchronous operations
-        /// (such as most [gio][gio]-based I/O) which are
+        /// (such as most [Gio](../gio/index.html)-based I/O) which are
         /// started in this thread to run under @context and deliver their
         /// results to its main loop, rather than running under the global
         /// default main context in the main thread. Note that calling this function
-        /// changes the context returned by g_main_context_get_thread_default(),
-        /// not the one returned by g_main_context_default(), so it does not affect
-        /// the context used by functions like g_idle_add().
+        /// changes the context returned by [func@GLib.MainContext.get_thread_default],
+        /// not the one returned by [func@GLib.MainContext.default], so it does not
+        /// affect the context used by functions like [func@GLib.idle_add].
         /// </summary>
         /// <remarks>
         /// <para>
         /// Normally you would call this function shortly after creating a new
-        /// thread, passing it a #GMainContext which will be run by a
-        /// #GMainLoop in that thread, to set a new default context for all
+        /// thread, passing it a [struct@GLib.MainContext] which will be run by a
+        /// [struct@GLib.MainLoop] in that thread, to set a new default context for all
         /// async operations in that thread. In this case you may not need to
-        /// ever call g_main_context_pop_thread_default(), assuming you want the
-        /// new #GMainContext to be the default for the whole lifecycle of the
-        /// thread.
+        /// ever call [method@GLib.MainContext.pop_thread_default], assuming you want
+        /// the new [struct@GLib.MainContext] to be the default for the whole lifecycle
+        /// of the thread.
         /// </para>
         /// <para>
-        /// If you don't have control over how the new thread was created (e.g.
-        /// in the new thread isn't newly created, or if the thread life
+        /// If you don’t have control over how the new thread was created (e.g.
+        /// in the new thread isn’t newly created, or if the thread life
         /// cycle is managed by a #GThreadPool), it is always suggested to wrap
-        /// the logic that needs to use the new #GMainContext inside a
-        /// g_main_context_push_thread_default() / g_main_context_pop_thread_default()
-        /// pair, otherwise threads that are re-used will end up never explicitly
-        /// releasing the #GMainContext reference they hold.
+        /// the logic that needs to use the new [struct@GLib.MainContext] inside a
+        /// [method@GLib.MainContext.push_thread_default] /
+        /// [method@GLib.MainContext.pop_thread_default] pair, otherwise threads that
+        /// are re-used will end up never explicitly releasing the
+        /// [struct@GLib.MainContext] reference they hold.
         /// </para>
         /// <para>
         /// In some cases you may want to schedule a single operation in a
         /// non-default context, or temporarily use a non-default context in
         /// the main thread. In that case, you can wrap the call to the
         /// asynchronous operation inside a
-        /// g_main_context_push_thread_default() /
-        /// g_main_context_pop_thread_default() pair, but it is up to you to
+        /// [method@GLib.MainContext.push_thread_default] /
+        /// [method@GLib.MainContext.pop_thread_default] pair, but it is up to you to
         /// ensure that no other asynchronous operations accidentally get
         /// started while the non-default context is active.
         /// </para>
         /// <para>
         /// Beware that libraries that predate this function may not correctly
-        /// handle being used from a thread with a thread-default context. Eg,
-        /// see g_file_supports_thread_contexts().
+        /// handle being used from a thread with a thread-default context. For example,
+        /// see `g_file_supports_thread_contexts()`.
         /// </para>
         /// </remarks>
         /// <param name="context">
-        /// a #GMainContext, or %NULL for the global-default
+        /// a main context, or `NULL` for the global-default
         ///   main context
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.22")]
@@ -1033,22 +1091,26 @@ namespace GISharp.Lib.GLib
             var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
             g_main_context_push_thread_default(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Determines information necessary to poll this main loop. You should
-        /// be careful to pass the resulting @fds array and its length @n_fds
-        /// as is when calling g_main_context_check(), as this function relies
-        /// on assumptions made when the array is filled.
+        /// Determines information necessary to poll this main loop.
         /// </summary>
         /// <remarks>
         /// <para>
+        /// You should
+        /// be careful to pass the resulting @fds array and its length @n_fds
+        /// as-is when calling [method@GLib.MainContext.check], as this function relies
+        /// on assumptions made when the array is filled.
+        /// </para>
+        /// <para>
         /// You must have successfully acquired the context with
-        /// g_main_context_acquire() before you may call this function.
+        /// [method@GLib.MainContext.acquire] before you may call this function.
         /// </para>
         /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <param name="maxPriority">
@@ -1059,15 +1121,15 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <param name="fds">
         /// location to
-        ///       store #GPollFD records that need to be polled.
+        ///   store [struct@GLib.PollFD] records that need to be polled
         /// </param>
         /// <param name="nFds">
-        /// length of @fds.
+        /// length of @fds
         /// </param>
         /// <returns>
         /// the number of records actually stored in @fds,
         ///   or, if more than @n_fds records need to be stored, the number
-        ///   of records that need to be stored.
+        ///   of records that need to be stored
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gint" type="gint" /> */
@@ -1107,15 +1169,16 @@ namespace GISharp.Lib.GLib
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 timeout = (int)timeout_;
                 var ret = (int)ret_;
+                System.GC.KeepAlive(this);
                 return ret;
             }
         }
 
         /// <summary>
-        /// Increases the reference count on a #GMainContext object by one.
+        /// Increases the reference count on a [struct@GLib.MainContext] object by one.
         /// </summary>
         /// <param name="context">
-        /// a #GMainContext
+        /// a main context
         /// </param>
         /// <returns>
         /// the @context that was passed in (since 2.6)
@@ -1136,12 +1199,21 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Releases ownership of a context previously acquired by this thread
-        /// with g_main_context_acquire(). If the context was acquired multiple
-        /// times, the ownership will be released only when g_main_context_release()
-        /// is called as many times as it was acquired.
+        /// with [method@GLib.MainContext.acquire].
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If the context was acquired multiple
+        /// times, the ownership will be released only when [method@GLib.MainContext.release]
+        /// is called as many times as it was acquired.
+        /// </para>
+        /// <para>
+        /// You must have successfully acquired the context with
+        /// [method@GLib.MainContext.acquire] before you may call this function.
+        /// </para>
+        /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1160,6 +1232,7 @@ namespace GISharp.Lib.GLib
             var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
             g_main_context_release(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1167,11 +1240,12 @@ namespace GISharp.Lib.GLib
         /// polled for a particular context.
         /// </summary>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <param name="fd">
-        /// a #GPollFD descriptor previously added with g_main_context_add_poll()
+        /// a [struct@GLib.PollFD] descriptor previously added with
+        ///   [method@GLib.MainContext.add_poll]
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -1194,15 +1268,17 @@ namespace GISharp.Lib.GLib
                 var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
                 g_main_context_remove_poll(context_, fd_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
-        /// Decreases the reference count on a #GMainContext object by one. If
+        /// Decreases the reference count on a [struct@GLib.MainContext] object by one.
+        /// If
         /// the result is zero, free the context and free all associated memory.
         /// </summary>
         /// <param name="context">
-        /// a #GMainContext
+        /// a main context
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -1225,43 +1301,47 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// If @context is currently blocking in g_main_context_iteration()
-        /// waiting for a source to become ready, cause it to stop blocking
-        /// and return.  Otherwise, cause the next invocation of
-        /// g_main_context_iteration() to return without blocking.
+        /// Wake up @context if it’s currently blocking in
+        /// [method@GLib.MainContext.iteration], causing it to stop blocking.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This API is useful for low-level control over #GMainContext; for
+        /// The @context could be blocking waiting for a source to become ready.
+        /// Otherwise, if @context is not currently blocking, this function causes the
+        /// next invocation of [method@GLib.MainContext.iteration] to return without
+        /// blocking.
+        /// </para>
+        /// <para>
+        /// This API is useful for low-level control over [struct@GLib.MainContext]; for
         /// example, integrating it with main loop implementations such as
-        /// #GMainLoop.
+        /// [struct@GLib.MainLoop].
         /// </para>
         /// <para>
         /// Another related use for this function is when implementing a main
         /// loop with a termination condition, computed from multiple threads:
         /// </para>
         /// <para>
-        /// |[&lt;!-- language="C" --&gt;
+        /// ```c
         ///   #define NUM_TASKS 10
         ///   static gint tasks_remaining = NUM_TASKS;  // (atomic)
         ///   ...
         ///  
         ///   while (g_atomic_int_get (&amp;tasks_remaining) != 0)
         ///     g_main_context_iteration (NULL, TRUE);
-        /// ]|
+        /// ```
         ///  
         /// Then in a thread:
-        /// |[&lt;!-- language="C" --&gt;
-        ///   perform_work();
+        /// ```c
+        ///   perform_work ();
         /// </para>
         /// <para>
         ///   if (g_atomic_int_dec_and_test (&amp;tasks_remaining))
         ///     g_main_context_wakeup (NULL);
-        /// ]|
+        /// ```
         /// </para>
         /// </remarks>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1280,6 +1360,7 @@ namespace GISharp.Lib.GLib
             var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
             g_main_context_wakeup(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
     }
 }

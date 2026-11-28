@@ -25,6 +25,9 @@ namespace GISharp.Lib.Gio
             /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.GetStdin']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*, GISharp.Lib.Gio.InputStream.UnmanagedStruct*> GetStdin;
 
+            /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Done']/*" />
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*, void> Done;
+
             /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Padding0']/*" />
             internal readonly System.IntPtr Padding0;
 
@@ -54,9 +57,6 @@ namespace GISharp.Lib.Gio
 
             /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Padding9']/*" />
             internal readonly System.IntPtr Padding9;
-
-            /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Padding10']/*" />
-            internal readonly System.IntPtr Padding10;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 
@@ -68,6 +68,8 @@ namespace GISharp.Lib.Gio
             RegisterVirtualMethod(printerrLiteralOffset, PrinterrLiteralMarshal.Create);
             int getStdinOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetStdin));
             RegisterVirtualMethod(getStdinOffset, GetStdinMarshal.Create);
+            int doneOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Done));
+            RegisterVirtualMethod(doneOffset, DoneMarshal.Create);
         }
 
         /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='_PrintLiteral']/*" />
@@ -208,6 +210,49 @@ GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline);
                 }
 
                 return unmanagedGetStdin;
+            }
+        }
+
+        /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='_Done']/*" />
+        public delegate void _Done();
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate void UnmanagedDone(
+/* <type name="ApplicationCommandLine" type="GApplicationCommandLine*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline);
+
+        /// <summary>
+        /// Class for marshalling <see cref="_Done"/> methods.
+        /// </summary>
+        public static unsafe class DoneMarshal
+        {
+            /// <summary>
+            /// Creates an unmanaged delegate from a managed delegate.
+            /// </summary>
+            public static UnmanagedDone Create(System.Reflection.MethodInfo methodInfo)
+            {
+                void unmanagedDone(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_)
+                {
+                    try
+                    {
+                        var cmdline = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)cmdline_, GISharp.Runtime.Transfer.None)!;
+                        var doDone = (_Done)methodInfo.CreateDelegate(typeof(_Done), cmdline);
+                        doDone();
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                    }
+                }
+
+                return unmanagedDone;
             }
         }
 

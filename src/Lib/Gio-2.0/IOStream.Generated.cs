@@ -26,14 +26,17 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.IsClosed_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GPropertyAttribute("closed")]
         public bool IsClosed_ { get => (bool)GetProperty("closed")!; }
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.InputStream_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GPropertyAttribute("input-stream")]
         public GISharp.Lib.Gio.InputStream? InputStream_ { get => (GISharp.Lib.Gio.InputStream?)GetProperty("input-stream")!; }
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.OutputStream_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.22")]
         [GISharp.Runtime.GPropertyAttribute("output-stream")]
         public GISharp.Lib.Gio.OutputStream? OutputStream_ { get => (GISharp.Lib.Gio.OutputStream?)GetProperty("output-stream")!; }
 
@@ -134,6 +137,7 @@ namespace GISharp.Lib.Gio
             var stream_ = (GISharp.Lib.Gio.IOStream.UnmanagedStruct*)UnsafeHandle;
             g_io_stream_clear_pending(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -223,6 +227,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -251,7 +258,8 @@ namespace GISharp.Lib.Gio
         /// optional cancellable object
         /// </param>
         /// <param name="callback">
-        /// callback to call when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -291,6 +299,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_io_stream_close_async(stream_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -378,6 +388,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_io_stream_get_input_stream(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.InputStream.GetInstance<GISharp.Lib.Gio.InputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -410,6 +421,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_io_stream_get_output_stream(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.OutputStream.GetInstance<GISharp.Lib.Gio.OutputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -441,6 +453,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_io_stream_has_pending(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -471,6 +484,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_io_stream_is_closed(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -515,6 +529,8 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -545,10 +561,11 @@ namespace GISharp.Lib.Gio
         /// optional #GCancellable object, %NULL to ignore.
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback.
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
-        /// user data passed to @callback.
+        /// the data to pass to callback function
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.28")]
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -593,6 +610,9 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_io_stream_splice_async(stream1_, stream2_, flags_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(stream2);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -609,6 +629,8 @@ namespace GISharp.Lib.Gio
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<IOStreamClass.UnmanagedCloseAsync>(_GType)!(stream_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.DoCloseFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
@@ -626,6 +648,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(result);
         }
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.DoCloseFn(GISharp.Lib.Gio.Cancellable?)']/*" />
@@ -642,6 +667,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.DoGetInputStream()']/*" />
@@ -653,6 +681,7 @@ namespace GISharp.Lib.Gio
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<IOStreamClass.UnmanagedGetInputStream>(_GType)!(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.InputStream.GetInstance<GISharp.Lib.Gio.InputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -665,6 +694,7 @@ namespace GISharp.Lib.Gio
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<IOStreamClass.UnmanagedGetOutputStream>(_GType)!(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.OutputStream.GetInstance<GISharp.Lib.Gio.OutputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

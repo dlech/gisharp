@@ -10,7 +10,7 @@ namespace GISharp.Lib.GLib
         private const int major = 2;
 
         /// <include file="Version.xmldoc" path="declaration/member[@name='Version.minor']/*" />
-        private const int minor = 76;
+        private const int minor = 88;
 
         /// <include file="Version.xmldoc" path="declaration/member[@name='Version.micro']/*" />
         private const int micro = 0;

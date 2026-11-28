@@ -24,7 +24,13 @@ namespace GISharp.Lib.Gtk
         /// <include file="IconThemeError.xmldoc" path="declaration/member[@name='IconThemeErrorDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /// <summary>
+        /// Registers an error quark for [class@Gtk.IconTheme] errors.
+        /// </summary>
+        /// <returns>
+        /// the error quark
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GLib.Quark" type="GQuark" /> */
         /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GLib.Quark gtk_icon_theme_error_quark();
@@ -39,7 +45,7 @@ namespace GISharp.Lib.Gtk
             return ret;
         }
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_icon_theme_error_get_type();

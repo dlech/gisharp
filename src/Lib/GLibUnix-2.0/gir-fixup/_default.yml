@@ -1,0 +1,8 @@
+# Top-level GIR elements to generate. Everything else is implicitly
+# introspectable="0", so new upstream API is not generated until it is
+# added here.
+- !generate
+  names:
+    - signal_add
+    - signal_add_full
+    - signal_source_new

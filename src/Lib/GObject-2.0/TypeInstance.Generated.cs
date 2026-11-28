@@ -46,6 +46,7 @@ GISharp.Runtime.GType privateType);
             var ret_ = g_type_instance_get_private(instance_,privateType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.IntPtr)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

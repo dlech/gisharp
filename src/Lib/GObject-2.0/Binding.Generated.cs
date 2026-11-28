@@ -115,6 +115,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_binding_dup_source(binding_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -154,6 +155,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_binding_dup_target(binding_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -184,6 +186,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_binding_get_flags(binding_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.GObject.BindingFlags)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -231,6 +234,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_binding_get_source(binding_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -262,6 +266,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_binding_get_source_property(binding_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -309,6 +314,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_binding_get_target(binding_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -340,6 +346,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_binding_get_target_property(binding_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 

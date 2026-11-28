@@ -4,6 +4,7 @@
 
 using System.Threading.Tasks;
 using GISharp.Lib.GLib;
+using GISharp.Lib.GLibUnix;
 using NUnit.Framework;
 using GISharp.Test;
 

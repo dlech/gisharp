@@ -17,8 +17,8 @@ other event loops.
 
 <member name='MainContextFlags'>
 <summary>
-Flags to pass to <see cref="MainContext.MainContext(GISharp.Lib.GLib.MainContextFlags)"/> which affect the behaviour
-of a <see cref="MainContext"/>.
+Flags to pass to [ctor<c>gLib</c>.MainContext.new_with_flags] which affect the
+behaviour of a [struct<c>gLib</c>.MainContext].
 </summary>
 </member>
 

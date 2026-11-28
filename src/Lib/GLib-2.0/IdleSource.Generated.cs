@@ -11,11 +11,12 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The source will not initially be associated with any #GMainContext
-        /// and must be added to one with g_source_attach() before it will be
-        /// executed. Note that the default priority for idle sources is
-        /// %G_PRIORITY_DEFAULT_IDLE, as compared to other sources which
-        /// have a default priority of %G_PRIORITY_DEFAULT.
+        /// The source will not initially be associated with any
+        /// [struct@GLib.MainContext] and must be added to one with
+        /// [method@GLib.Source.attach] before it will be executed. Note that the
+        /// default priority for idle sources is [const@GLib.PRIORITY_DEFAULT_IDLE], as
+        /// compared to other sources which have a default priority of
+        /// [const@GLib.PRIORITY_DEFAULT].
         /// </para>
         /// </remarks>
         /// <returns>

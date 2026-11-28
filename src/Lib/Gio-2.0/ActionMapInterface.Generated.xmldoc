@@ -4,12 +4,24 @@
 </member>
 
 <member name='UnmanagedStruct.LookupAction'>
+<summary>
+the virtual function pointer for
+  [method<c>gio</c>.ActionMap.lookup_action]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.AddAction'>
+<summary>
+the virtual function pointer for
+  [method<c>gio</c>.ActionMap.add_action]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.RemoveAction'>
+<summary>
+the virtual function pointer for
+  [method<c>gio</c>.ActionMap.remove_action]
+</summary>
 </member>
 
 <member name='_LookupAction'>
@@ -23,7 +35,7 @@
 
 <member name='ActionMapInterface'>
 <summary>
-The virtual function table for <see cref="IActionMap"/>.
+The virtual function table for [iface<c>gio</c>.ActionMap].
 </summary>
 </member>
 

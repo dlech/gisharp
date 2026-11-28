@@ -68,10 +68,10 @@ any interface vtable for the
 </param>
 <returns>
 a
-         pointer to an array of pointers to <see cref="ParamSpec"/>
-         structures. The paramspecs are owned by GLib, but the
-         array should be freed with g_free() when you are done with
-         it.
+  pointer to an array of pointers to <see cref="ParamSpec"/>
+  structures. The paramspecs are owned by GLib, but the
+  array should be freed with g_free() when you are done with
+  it.
 </returns>
 </member>
 

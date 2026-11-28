@@ -2,6 +2,7 @@
   <Import Project="$(MSBuildThisFileDirectory)../test.props"/>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Lib\GLib-2.0\GLib-2.0.csproj" />
+    <ProjectReference Include="..\..\src\Lib\GLibUnix-2.0\GLibUnix-2.0.csproj" />
     <ProjectReference Include="..\..\src\Lib\GObject-2.0\GObject-2.0.csproj" />
   </ItemGroup>
 </Project>

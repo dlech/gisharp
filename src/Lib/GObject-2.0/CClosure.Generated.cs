@@ -51,13 +51,13 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GObject.Closure.UnmanagedStruct* g_cclosure_new(
         /* <type name="Callback" type="GCallback" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 closure:1 direction:in */
+        /* transfer-ownership:none closure:1 direction:in */
         delegate* unmanaged[Cdecl]<void> callbackFunc,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 closure:0 direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr userData,
         /* <type name="ClosureNotify" type="GClosureNotify" /> */
         /* transfer-ownership:none direction:in */
@@ -81,7 +81,7 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GObject.Closure.UnmanagedStruct* g_cclosure_new_object(
         /* <type name="Callback" type="GCallback" /> */
         /* transfer-ownership:none direction:in */
@@ -108,7 +108,7 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GObject.Closure.UnmanagedStruct* g_cclosure_new_object_swap(
         /* <type name="Callback" type="GCallback" /> */
         /* transfer-ownership:none direction:in */
@@ -140,13 +140,13 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GObject.Closure.UnmanagedStruct* g_cclosure_new_swap(
         /* <type name="Callback" type="GCallback" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 closure:1 direction:in */
+        /* transfer-ownership:none closure:1 direction:in */
         delegate* unmanaged[Cdecl]<void> callbackFunc,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 closure:0 direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr userData,
         /* <type name="ClosureNotify" type="GClosureNotify" /> */
         /* transfer-ownership:none direction:in */

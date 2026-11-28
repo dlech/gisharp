@@ -1,0 +1,23 @@
+<declaration>
+
+<member name='TypeValueInitFunc'>
+<summary>
+Initializes the value contents by setting the fields of the `value-&gt;data`
+array.
+</summary>
+<remarks>
+<para>
+The data array of the <see cref="Value"/> passed into this function was zero-filled
+with `memset()`, so no care has to be taken to free any old contents.
+For example, in the case of a string value that may never be <c>null</c>, the
+implementation might look like:
+</para>
+<para>
+|[&lt;!-- language="C" --&gt;
+value-&gt;data[0].v_pointer = g_strdup ("");
+]|
+</para>
+</remarks>
+</member>
+
+</declaration>

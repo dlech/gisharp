@@ -2,12 +2,13 @@
 <!-- This file was automatically generated from C sources - DO NOT EDIT!
 To affect the contents of this file, edit the original C definitions,
 and/or use gtk-doc annotations.  -->
-<repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0" xmlns:c="http://www.gtk.org/introspection/c/1.0" xmlns:glib="http://www.gtk.org/introspection/glib/1.0" xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
+<repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0" xmlns:c="http://www.gtk.org/introspection/c/1.0" xmlns:doc="http://www.gtk.org/introspection/doc/1.0" xmlns:glib="http://www.gtk.org/introspection/glib/1.0" xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
   <include name="GModule" version="2.0" gs:managed-name="GModule" />
   <include name="Gio" version="2.0" gs:managed-name="Gio" />
   <package name="gdk-pixbuf-2.0" gs:managed-name="GdkPixbuf2.0" />
   <c:include name="gdk-pixbuf/gdk-pixbuf.h" gs:managed-name="GdkPixbuf/gdkPixbuf.h" />
-  <namespace name="GdkPixbuf" version="2.0" shared-library="libgdk_pixbuf-2.0.0.dylib" c:identifier-prefixes="Gdk" c:symbol-prefixes="gdk" gs:managed-name="GdkPixbuf">
+  <doc:format name="unknown" gs:managed-name="Unknown" />
+  <namespace name="GdkPixbuf" version="2.0" shared-library="libgdk_pixbuf-2.0.so.0" c:identifier-prefixes="Gdk" c:symbol-prefixes="gdk" gs:managed-name="GdkPixbuf">
     <enumeration name="Colorspace" glib:type-name="GdkColorspace" glib:get-type="gdk_colorspace_get_type" c:type="GdkColorspace" gs:managed-name="Colorspace">
       <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-core.h" line="71">This enumeration defines the color spaces that are supported by
 the gdk-pixbuf library.
@@ -204,23 +205,23 @@ use the `gdk_pixbuf_format_*` family of functions.</doc>
         <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
       </field>
       <method name="copy" c:identifier="gdk_pixbuf_format_copy" version="2.22" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="Copy" gs:special-func="copy" gs:pinvoke-only="1">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3452">Creates a copy of `format`.</doc>
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3555">Creates a copy of `format`.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="92" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3458">the newly allocated copy of a `GdkPixbufFormat`. Use
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3561">the newly allocated copy of a `GdkPixbufFormat`. Use
   gdk_pixbuf_format_free() to free the resources when done</doc>
           <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3454">a pixbuf format</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3557">a pixbuf format</doc>
             <type name="PixbufFormat" c:type="const GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <method name="free" c:identifier="gdk_pixbuf_format_free" version="2.22" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="Free" gs:special-func="free" gs:pinvoke-only="1">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3472">Frees the resources allocated when copying a `GdkPixbufFormat`
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3575">Frees the resources allocated when copying a `GdkPixbufFormat`
 using gdk_pixbuf_format_copy()</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="94" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -228,48 +229,48 @@ using gdk_pixbuf_format_copy()</doc>
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3474">a pixbuf format</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3577">a pixbuf format</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_description" version="2.2" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="Description">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3249">Returns a description of the format.</doc>
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3352">Returns a description of the format.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="56" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3255">a description of the format.</doc>
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3358">a description of the format.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3251">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3354">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_description" c:identifier="gdk_pixbuf_format_get_description" version="2.2" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="GetDescription" gs:property-getter-for="Description" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3249">Returns a description of the format.</doc>
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3352">Returns a description of the format.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="56" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3255">a description of the format.</doc>
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3358">a description of the format.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3251">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3354">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_extensions" version="2.2" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="Extensions">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3293">Returns the filename extensions typically used for files in the
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3396">Returns the filename extensions typically used for files in the
 given format.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="60" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3300">an array of
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3403">an array of
   filename extensions</doc>
           <array c:type="gchar**" zero-terminated="1" gs:is-pointer="1">
             <type name="utf8" gs:is-pointer="1" />
@@ -277,18 +278,18 @@ given format.</doc>
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3295">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3398">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_extensions" c:identifier="gdk_pixbuf_format_get_extensions" version="2.2" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="GetExtensions" gs:property-getter-for="Extensions" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3293">Returns the filename extensions typically used for files in the
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3396">Returns the filename extensions typically used for files in the
 given format.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="60" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3300">an array of
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3403">an array of
   filename extensions</doc>
           <array c:type="gchar**" zero-terminated="1" gs:is-pointer="1">
             <type name="utf8" gs:is-pointer="1" />
@@ -296,243 +297,243 @@ given format.</doc>
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3295">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3398">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_license" version="2.6" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="License">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3397">Returns information about the license of the image loader for the format.
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3500">Returns information about the license of the image loader for the format.
 
 The returned string should be a shorthand for a well known license, e.g.
 "LGPL", "GPL", "QPL", "GPL/QPL", or "other" to indicate some other license.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="74" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3406">a string describing the license of the pixbuf format</doc>
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3509">a string describing the license of the pixbuf format</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3399">a pixbuf format</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3502">a pixbuf format</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_license" c:identifier="gdk_pixbuf_format_get_license" version="2.6" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="GetLicense" gs:property-getter-for="License" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3397">Returns information about the license of the image loader for the format.
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3500">Returns information about the license of the image loader for the format.
 
 The returned string should be a shorthand for a well known license, e.g.
 "LGPL", "GPL", "QPL", "GPL/QPL", or "other" to indicate some other license.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="74" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3406">a string describing the license of the pixbuf format</doc>
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3509">a string describing the license of the pixbuf format</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3399">a pixbuf format</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3502">a pixbuf format</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_mime_types" version="2.2" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="MimeTypes">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3275">Returns the mime types supported by the format.</doc>
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3378">Returns the mime types supported by the format.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="58" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3281">an array of mime types</doc>
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3384">an array of mime types</doc>
           <array c:type="gchar**" zero-terminated="1" gs:is-pointer="1">
             <type name="utf8" gs:is-pointer="1" />
           </array>
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3277">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3380">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_mime_types" c:identifier="gdk_pixbuf_format_get_mime_types" version="2.2" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="GetMimeTypes" gs:property-getter-for="MimeTypes" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3275">Returns the mime types supported by the format.</doc>
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3378">Returns the mime types supported by the format.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="58" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3281">an array of mime types</doc>
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3384">an array of mime types</doc>
           <array c:type="gchar**" zero-terminated="1" gs:is-pointer="1">
             <type name="utf8" gs:is-pointer="1" />
           </array>
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3277">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3380">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_name" version="2.2" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="Name">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3231">Returns the name of the format.</doc>
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3334">Returns the name of the format.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="54" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3237">the name of the format.</doc>
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3340">the name of the format.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3233">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3336">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_name" c:identifier="gdk_pixbuf_format_get_name" version="2.2" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="GetName" gs:property-getter-for="Name" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3231">Returns the name of the format.</doc>
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3334">Returns the name of the format.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="54" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3237">the name of the format.</doc>
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3340">the name of the format.</doc>
           <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3233">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3336">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="is_disabled" version="2.6" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="IsDisabled">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3353">Returns whether this image format is disabled.
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3456">Returns whether this image format is disabled.
 
 See gdk_pixbuf_format_set_disabled().</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="69" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3361">whether this image format is disabled.</doc>
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3464">whether this image format is disabled.</doc>
           <type name="gboolean" c:type="gboolean" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3355">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3458">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="is_disabled" c:identifier="gdk_pixbuf_format_is_disabled" version="2.6" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="GetIsDisabled" gs:property-getter-for="IsDisabled" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3353">Returns whether this image format is disabled.
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3456">Returns whether this image format is disabled.
 
 See gdk_pixbuf_format_set_disabled().</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="69" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3361">whether this image format is disabled.</doc>
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3464">whether this image format is disabled.</doc>
           <type name="gboolean" c:type="gboolean" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3355">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3458">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <method name="is_save_option_supported" c:identifier="gdk_pixbuf_format_is_save_option_supported" version="2.36" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="IsSaveOptionSupported">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3488">Returns `TRUE` if the save option specified by @option_key is supported when
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3591">Returns `TRUE` if the save option specified by @option_key is supported when
 saving a pixbuf using the module implementing @format.
 
 See gdk_pixbuf_save() for more information about option keys.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="62" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3498">`TRUE` if the specified option is supported</doc>
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3601">`TRUE` if the specified option is supported</doc>
           <type name="gboolean" c:type="gboolean" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3490">a pixbuf format</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3593">a pixbuf format</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="option_key" transfer-ownership="none" gs:managed-name="optionKey" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3491">the name of an option</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3594">the name of an option</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="option_key" transfer-ownership="none" gs:managed-name="optionKey" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3491">the name of an option</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3594">the name of an option</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <gs:managed-property name="is_scalable" version="2.6" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="IsScalable">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3331">Returns whether this image format is scalable.
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3434">Returns whether this image format is scalable.
 
 If a file is in a scalable format, it is preferable to load it at
 the desired size, rather than loading it at the default size and
 scaling the resulting pixbuf to the desired size.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="67" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3341">whether this image format is scalable.</doc>
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3444">whether this image format is scalable.</doc>
           <type name="gboolean" c:type="gboolean" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3333">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3436">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="is_scalable" c:identifier="gdk_pixbuf_format_is_scalable" version="2.6" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="GetIsScalable" gs:property-getter-for="IsScalable" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3331">Returns whether this image format is scalable.
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3434">Returns whether this image format is scalable.
 
 If a file is in a scalable format, it is preferable to load it at
 the desired size, rather than loading it at the default size and
 scaling the resulting pixbuf to the desired size.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="67" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3341">whether this image format is scalable.</doc>
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3444">whether this image format is scalable.</doc>
           <type name="gboolean" c:type="gboolean" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3333">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3436">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="is_writable" version="2.2" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="IsWritable">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3313">Returns whether pixbufs can be saved in the given format.</doc>
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3416">Returns whether pixbufs can be saved in the given format.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="65" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3319">whether pixbufs can be saved in the given format.</doc>
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3422">whether pixbufs can be saved in the given format.</doc>
           <type name="gboolean" c:type="gboolean" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3315">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3418">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="is_writable" c:identifier="gdk_pixbuf_format_is_writable" version="2.2" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="GetIsWritable" gs:property-getter-for="IsWritable" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3313">Returns whether pixbufs can be saved in the given format.</doc>
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3416">Returns whether pixbufs can be saved in the given format.</doc>
         <source-position filename="gdk-pixbuf/gdk-pixbuf-io.h" line="65" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3319">whether pixbufs can be saved in the given format.</doc>
+          <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3422">whether pixbufs can be saved in the given format.</doc>
           <type name="gboolean" c:type="gboolean" />
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3315">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3418">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <method name="set_disabled" c:identifier="gdk_pixbuf_format_set_disabled" version="2.6" gs:dll-name="gdk_pixbuf-2.0" gs:managed-name="SetDisabled" gs:property-setter-for="IsDisabled" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3373">Disables or enables an image format.
+        <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3476">Disables or enables an image format.
 
 If a format is disabled, GdkPixbuf won't use the image loader for
 this format to load images.
@@ -545,17 +546,17 @@ inappropriate license, see gdk_pixbuf_format_get_license().</doc>
         </return-value>
         <parameters>
           <instance-parameter name="format" transfer-ownership="none" gs:managed-name="format" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3375">a `GdkPixbufFormat`</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3478">a `GdkPixbufFormat`</doc>
             <type name="PixbufFormat" c:type="GdkPixbufFormat*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="disabled" transfer-ownership="none" gs:managed-name="disabled" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3376">`TRUE` to disable the format @format</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3479">`TRUE` to disable the format @format</doc>
             <type name="gboolean" c:type="gboolean" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="disabled" transfer-ownership="none" gs:managed-name="disabled" direction="in">
-            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3376">`TRUE` to disable the format @format</doc>
+            <doc xml:space="preserve" filename="gdk-pixbuf/gdk-pixbuf-io.c" line="3479">`TRUE` to disable the format @format</doc>
             <type name="gboolean" c:type="gboolean" />
           </parameter>
         </gs:managed-parameters>

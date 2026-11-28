@@ -638,8 +638,8 @@ the child value, or <c>null</c>
 
 <member name='Variant.Variant(GISharp.Lib.GLib.DBusObjectPath)'>
 <summary>
-Creates a D-Bus object path <see cref="Variant"/> with the contents of <c><c>@string</c></c>.
-<c><c>@string</c></c> must be a valid D-Bus object path.  Use
+Creates a D-Bus object path <see cref="Variant"/> with the contents of <paramref name="objectPath"/>.
+<paramref name="objectPath"/> must be a valid D-Bus object path.  Use
 <see cref="Variant.IsObjectPath(GISharp.Runtime.UnownedUtf8)"/> if you're not sure.
 </summary>
 <param name="objectPath">
@@ -685,7 +685,7 @@ Creates a string <see cref="Variant"/> with the contents of <paramref name="stri
 <para>
 <paramref name="string"/> must be valid UTF-8, and must not be <c>null</c>. To encode
 potentially-<c>null</c> strings, use g_variant_new() with `ms` as the
-[format string][gvariant-format-strings-maybe-types].
+[format string](gvariant-format-strings.html#maybe-types).
 </para>
 </remarks>
 <param name="string">
@@ -863,7 +863,7 @@ Parses a <see cref="Variant"/> from a text representation.
 A single <see cref="Variant"/> is parsed from the content of <paramref name="text"/>.
 </para>
 <para>
-The format is described [here][gvariant-text].
+The format is described [here](gvariant-text-format.html).
 </para>
 <para>
 The memory at <paramref name="limit"/> will never be accessed and the parser behaves as
@@ -887,15 +887,16 @@ with empty arrays).
 <para>
 In the event that the parsing is successful, the resulting <see cref="Variant"/>
 is returned. It is never floating, and must be freed with
-<see cref="Variant.Unref()"/>.
+[method<c>gLib</c>.Variant.unref].
 </para>
 <para>
 In case of any error, <c>null</c> will be returned.  If <see cref="GISharp.Lib.GLib.Error.Exception"/> is non-<c>null</c>
 then it will be set to reflect the error that occurred.
 </para>
 <para>
-Officially, the language understood by the parser is "any string
-produced by <see cref="Variant.Print(bool)"/>".
+Officially, the language understood by the parser is “any string
+produced by [method<c>gLib</c>.Variant.print]”. This explicitly includes
+`<see cref="Variant.Print(bool)"/>`’s annotated types like `int64 -1000`.
 </para>
 <para>
 There may be implementation specific restrictions on deeply nested values,
@@ -1057,12 +1058,12 @@ Looks up a value in a dictionary <see cref="Variant"/>.
 </summary>
 <remarks>
 <para>
-This function works with dictionaries of the type a{s*} (and equally
-well with type a{o*}, but we only further discuss the string case
+This function works with dictionaries of the type `a{s*}` (and equally
+well with type `a{o*}`), but we only further discuss the string case
 for sake of clarity).
 </para>
 <para>
-In the event that this instance has the type a{sv}, the <paramref name="expectedType"/>
+In the event that this instance has the type `a{sv}`, the <paramref name="expectedType"/>
 string specifies what type of value is expected to be inside of the
 variant. If the value inside the variant has a different type then
 <c>null</c> is returned. In the event that this instance has a value type other
@@ -1079,7 +1080,7 @@ value will have this type.
 </para>
 <para>
 This function is currently implemented with a linear scan.  If you
-plan to do many lookups then <see cref="VariantDict"/> may be more efficient.
+plan to do many lookups then [struct<c>variantDict</c>] may be more efficient.
 </para>
 </remarks>
 <param name="key">
@@ -1099,7 +1100,7 @@ Pretty-prints this instance in the format understood by <see cref="Variant.Parse
 </summary>
 <remarks>
 <para>
-The format is described [here][gvariant-text].
+The format is described [here](gvariant-text-format.html).
 </para>
 <para>
 If <paramref name="typeAnnotate"/> is <c>true</c>, then type information is included in
@@ -1117,123 +1118,125 @@ a newly-allocated string holding the result.
 
 <member name='Variant'>
 <summary>
-<see cref="Variant"/> is a variant datatype; it can contain one or more values
+`GVariant` is a variant datatype; it can contain one or more values
 along with information about the type of the values.
 </summary>
 <remarks>
 <para>
-A <see cref="Variant"/> may contain simple types, like an integer, or a boolean value;
+A `GVariant` may contain simple types, like an integer, or a boolean value;
 or complex types, like an array of two strings, or a dictionary of key
-value pairs. A <see cref="Variant"/> is also immutable: once it's been created neither
+value pairs. A `GVariant` is also immutable: once it’s been created neither
 its type nor its content can be modified further.
 </para>
 <para>
-GVariant is useful whenever data needs to be serialized, for example when
-sending method parameters in D-Bus, or when saving settings using GSettings.
+`GVariant` is useful whenever data needs to be serialized, for example when
+sending method parameters in D-Bus, or when saving settings using
+[`GSettings`](../gio/class.Settings.html).
 </para>
 <para>
-When creating a new <see cref="Variant"/>, you pass the data you want to store in it
+When creating a new `GVariant`, you pass the data you want to store in it
 along with a string representing the type of data you wish to pass to it.
 </para>
 <para>
-For instance, if you want to create a <see cref="Variant"/> holding an integer value you
+For instance, if you want to create a `GVariant` holding an integer value you
 can use:
 </para>
 <para>
-|[&lt;!-- language="C" --&gt;
-  GVariant *v = g_variant_new ("u", 40);
-]|
+```c
+GVariant *v = g_variant_new ("u", 40);
+```
 </para>
 <para>
-The string "u" in the first argument tells <see cref="Variant"/> that the data passed to
-the constructor (40) is going to be an unsigned integer.
+The string `u` in the first argument tells `GVariant` that the data passed to
+the constructor (`40`) is going to be an unsigned integer.
 </para>
 <para>
-More advanced examples of <see cref="Variant"/> in use can be found in documentation for
-[GVariant format strings][gvariant-format-strings-pointers].
+More advanced examples of `GVariant` in use can be found in documentation for
+[`GVariant` format strings](gvariant-format-strings.html#pointers).
 </para>
 <para>
 The range of possible values is determined by the type.
 </para>
 <para>
-The type system used by <see cref="Variant"/> is <see cref="VariantType"/>.
+The type system used by `GVariant` is [type<c>gLib</c>.VariantType].
 </para>
 <para>
-<see cref="Variant"/> instances always have a type and a value (which are given
-at construction time).  The type and value of a <see cref="Variant"/> instance
-can never change other than by the <see cref="Variant"/> itself being
-destroyed.  A <see cref="Variant"/> cannot contain a pointer.
+`GVariant` instances always have a type and a value (which are given
+at construction time).  The type and value of a `GVariant` instance
+can never change other than by the `GVariant` itself being
+destroyed.  A `GVariant` cannot contain a pointer.
 </para>
 <para>
-<see cref="Variant"/> is reference counted using <see cref="Variant.Ref()"/> and
-<see cref="Variant.Unref()"/>.  <see cref="Variant"/> also has floating reference counts --
-see <see cref="Variant.RefSink()"/>.
+`GVariant` is reference counted using [method<c>gLib</c>.Variant.ref] and
+[method<c>gLib</c>.Variant.unref].  `GVariant` also has floating reference counts —
+see [method<c>gLib</c>.Variant.ref_sink].
 </para>
 <para>
-<see cref="Variant"/> is completely threadsafe.  A <see cref="Variant"/> instance can be
+`GVariant` is completely threadsafe.  A `GVariant` instance can be
 concurrently accessed in any way from any number of threads without
 problems.
 </para>
 <para>
-<see cref="Variant"/> is heavily optimised for dealing with data in serialized
+`GVariant` is heavily optimised for dealing with data in serialized
 form.  It works particularly well with data located in memory-mapped
 files.  It can perform nearly all deserialization operations in a
 small constant time, usually touching only a single memory page.
-Serialized <see cref="Variant"/> data can also be sent over the network.
+Serialized `GVariant` data can also be sent over the network.
 </para>
 <para>
-<see cref="Variant"/> is largely compatible with D-Bus.  Almost all types of
-<see cref="Variant"/> instances can be sent over D-Bus.  See <see cref="VariantType"/> for
-exceptions.  (However, <see cref="Variant"/>'s serialization format is not the same
-as the serialization format of a D-Bus message body: use #GDBusMessage,
-in the gio library, for those.)
+`GVariant` is largely compatible with D-Bus.  Almost all types of
+`GVariant` instances can be sent over D-Bus.  See [type<c>gLib</c>.VariantType] for
+exceptions.  (However, `GVariant`’s serialization format is not the same
+as the serialization format of a D-Bus message body: use
+[GDBusMessage](../gio/class.DBusMessage.html), in the GIO library, for those.)
 </para>
 <para>
-For space-efficiency, the <see cref="Variant"/> serialization format does not
-automatically include the variant's length, type or endianness,
+For space-efficiency, the `GVariant` serialization format does not
+automatically include the variant’s length, type or endianness,
 which must either be implied from context (such as knowledge that a
 particular file format always contains a little-endian
-%G_VARIANT_TYPE_VARIANT which occupies the whole length of the file)
+`G_VARIANT_TYPE_VARIANT` which occupies the whole length of the file)
 or supplied out-of-band (for instance, a length, type and/or endianness
 indicator could be placed at the beginning of a file, network message
 or network stream).
 </para>
 <para>
-A <see cref="Variant"/>'s size is limited mainly by any lower level operating
-system constraints, such as the number of bits in #gsize.  For
+A `GVariant`’s size is limited mainly by any lower level operating
+system constraints, such as the number of bits in `gsize`.  For
 example, it is reasonable to have a 2GB file mapped into memory
-with #GMappedFile, and call <see cref="Variant.Variant(GISharp.Lib.GLib.VariantType,System.ReadOnlySpan{byte},bool,GISharp.Lib.GLib.DestroyNotify,System.IntPtr)"/> on it.
+with [struct<c>gLib</c>.MappedFile], and call [ctor<c>gLib</c>.Variant.new_from_data] on
+it.
 </para>
 <para>
-For convenience to C programmers, <see cref="Variant"/> features powerful
+For convenience to C programmers, `GVariant` features powerful
 varargs-based value construction and destruction.  This feature is
 designed to be embedded in other libraries.
 </para>
 <para>
-There is a Python-inspired text language for describing <see cref="Variant"/>
-values.  <see cref="Variant"/> includes a printer for this language and a parser
+There is a Python-inspired text language for describing `GVariant`
+values.  `GVariant` includes a printer for this language and a parser
 with type inferencing.
 </para>
 <para>
 ## Memory Use
 </para>
 <para>
-<see cref="Variant"/> tries to be quite efficient with respect to memory use.
+`GVariant` tries to be quite efficient with respect to memory use.
 This section gives a rough idea of how much memory is used by the
 current implementation.  The information here is subject to change
 in the future.
 </para>
 <para>
-The memory allocated by <see cref="Variant"/> can be grouped into 4 broad
+The memory allocated by `GVariant` can be grouped into 4 broad
 purposes: memory for serialized data, memory for the type
 information cache, buffer management memory and memory for the
-<see cref="Variant"/> structure itself.
+`GVariant` structure itself.
 </para>
 <para>
 ## Serialized Data Memory
 </para>
 <para>
-This is the memory that is used for storing GVariant data in
+This is the memory that is used for storing `GVariant` data in
 serialized form.  This is what would be sent over the network or
 what would end up on disk, not counting any indicator of the
 endianness, or of the length or type of the top-level variant.
@@ -1241,12 +1244,12 @@ endianness, or of the length or type of the top-level variant.
 <para>
 The amount of memory required to store a boolean is 1 byte. 16,
 32 and 64 bit integers and double precision floating point numbers
-use their "natural" size.  Strings (including object path and
+use their ‘natural’ size.  Strings (including object path and
 signature strings) are stored with a nul terminator, and as such
 use the length of the string plus 1 byte.
 </para>
 <para>
-Maybe types use no space at all to represent the null value and
+‘Maybe’ types use no space at all to represent the null value and
 use the same amount of space (sometimes plus one byte) as the
 equivalent non-maybe-typed value to represent the non-null case.
 </para>
@@ -1277,16 +1280,16 @@ In the case that the dictionary is empty, 0 bytes are required for
 the serialization.
 </para>
 <para>
-If we add an item "width" that maps to the int32 value of 500 then
-we will use 4 byte to store the int32 (so 6 for the variant
+If we add an item ‘width’ that maps to the int32 value of 500 then
+we will use 4 bytes to store the int32 (so 6 for the variant
 containing it) and 6 bytes for the string.  The variant must be
-aligned to 8 after the 6 bytes of the string, so that's 2 extra
+aligned to 8 after the 6 bytes of the string, so that’s 2 extra
 bytes.  6 (string) + 2 (padding) + 6 (variant) is 14 bytes used
 for the dictionary entry.  An additional 1 byte is added to the
 array as a framing offset making a total of 15 bytes.
 </para>
 <para>
-If we add another entry, "title" that maps to a nullable string
+If we add another entry, ‘title’ that maps to a nullable string
 that happens to have a value of null, then we use 0 bytes for the
 null value (and 3 bytes for the variant to contain it along with
 its type string) plus 6 bytes for the string.  Again, we need 2
@@ -1294,7 +1297,7 @@ padding bytes.  That makes a total of 6 + 2 + 3 = 11 bytes.
 </para>
 <para>
 We now require extra padding between the two items in the array.
-After the 14 bytes of the first item, that's 2 bytes required.
+After the 14 bytes of the first item, that’s 2 bytes required.
 We now require 2 framing offsets for an extra two
 bytes. 14 + 2 + 11 + 2 = 29 bytes to encode the entire two-item
 dictionary.
@@ -1303,18 +1306,18 @@ dictionary.
 ## Type Information Cache
 </para>
 <para>
-For each GVariant type that currently exists in the program a type
+For each `GVariant` type that currently exists in the program a type
 information structure is kept in the type information cache.  The
 type information structure is required for rapid deserialization.
 </para>
 <para>
-Continuing with the above example, if a <see cref="Variant"/> exists with the
-type "a{sv}" then a type information struct will exist for
-"a{sv}", "{sv}", "s", and "v".  Multiple uses of the same type
+Continuing with the above example, if a `GVariant` exists with the
+type `a{sv}` then a type information struct will exist for
+`a{sv}`, `{sv}`, `s`, and `v`.  Multiple uses of the same type
 will share the same type information.  Additionally, all
 single-digit types are stored in read-only static memory and do
 not contribute to the writable memory footprint of a program using
-<see cref="Variant"/>.
+`GVariant`.
 </para>
 <para>
 Aside from the type information structures stored in read-only
@@ -1324,26 +1327,26 @@ maybe types.  The other is used for container types where there
 are multiple element types: tuples and dictionary entries.
 </para>
 <para>
-Array type info structures are 6 * sizeof (void *), plus the
+Array type info structures are `6 * sizeof (void *)`, plus the
 memory required to store the type string itself.  This means that
-on 32-bit systems, the cache entry for "a{sv}" would require 30
-bytes of memory (plus malloc overhead).
+on 32-bit systems, the cache entry for `a{sv}` would require 30
+bytes of memory (plus allocation overhead).
 </para>
 <para>
-Tuple type info structures are 6 * sizeof (void *), plus 4 *
-sizeof (void *) for each item in the tuple, plus the memory
+Tuple type info structures are `6 * sizeof (void *)`, plus `4 *
+sizeof (void *)` for each item in the tuple, plus the memory
 required to store the type string itself.  A 2-item tuple, for
 example, would have a type information structure that consumed
-writable memory in the size of 14 * sizeof (void *) (plus type
+writable memory in the size of `14 * sizeof (void *)` (plus type
 string)  This means that on 32-bit systems, the cache entry for
-"{sv}" would require 61 bytes of memory (plus malloc overhead).
+`{sv}` would require 61 bytes of memory (plus allocation overhead).
 </para>
 <para>
-This means that in total, for our "a{sv}" example, 91 bytes of
+This means that in total, for our `a{sv}` example, 91 bytes of
 type information would be allocated.
 </para>
 <para>
-The type information cache, additionally, uses a <see cref="HashTable"/> to
+The type information cache, additionally, uses a [struct<c>gLib</c>.HashTable] to
 store and look up the cached items and stores a pointer to this
 hash table in static storage.  The hash table is freed when there
 are zero items in the type cache.
@@ -1358,39 +1361,39 @@ structure is required for many different values of the same type.
 ## Buffer Management Memory
 </para>
 <para>
-<see cref="Variant"/> uses an internal buffer management structure to deal
+`GVariant` uses an internal buffer management structure to deal
 with the various different possible sources of serialized data
 that it uses.  The buffer is responsible for ensuring that the
 correct call is made when the data is no longer in use by
-<see cref="Variant"/>.  This may involve a g_free() or a g_slice_free() or
-even g_mapped_file_unref().
+`GVariant`.  This may involve a [func<c>gLib</c>.free] or
+even [method<c>gLib</c>.MappedFile.unref].
 </para>
 <para>
 One buffer management structure is used for each chunk of
 serialized data.  The size of the buffer management structure
-is 4 * (void *).  On 32-bit systems, that's 16 bytes.
+is `4 * (void *)`.  On 32-bit systems, that’s 16 bytes.
 </para>
 <para>
 ## GVariant structure
 </para>
 <para>
-The size of a <see cref="Variant"/> structure is 6 * (void *).  On 32-bit
-systems, that's 24 bytes.
+The size of a `GVariant` structure is `6 * (void *)`.  On 32-bit
+systems, that’s 24 bytes.
 </para>
 <para>
-<see cref="Variant"/> structures only exist if they are explicitly created
-with API calls.  For example, if a <see cref="Variant"/> is constructed out of
+`GVariant` structures only exist if they are explicitly created
+with API calls.  For example, if a `GVariant` is constructed out of
 serialized data for the example given above (with the dictionary)
 then although there are 9 individual values that comprise the
 entire dictionary (two keys, two values, two variants containing
 the values, two dictionary entries, plus the dictionary itself),
-only 1 <see cref="Variant"/> instance exists -- the one referring to the
+only 1 `GVariant` instance exists — the one referring to the
 dictionary.
 </para>
 <para>
 If calls are made to start accessing the other values then
-<see cref="Variant"/> instances will exist for those values only for as long
-as they are in use (ie: until you call <see cref="Variant.Unref()"/>).  The
+`GVariant` instances will exist for those values only for as long
+as they are in use (ie: until you call [method<c>gLib</c>.Variant.unref]).  The
 type information is shared.  The serialized data and the buffer
 management structure for that serialized data is shared by the
 child.
@@ -1403,9 +1406,9 @@ To put the entire example together, for our dictionary mapping
 strings to variants (with two entries, as given above), we are
 using 91 bytes of memory for type information, 29 bytes of memory
 for the serialized data, 16 bytes for buffer management and 24
-bytes for the <see cref="Variant"/> instance, or a total of 160 bytes, plus
-malloc overhead.  If we were to use <see cref="Variant.GetChildValue(int)"/> to
-access the two dictionary entries, we would use an additional 48
+bytes for the `GVariant` instance, or a total of 160 bytes, plus
+allocation overhead.  If we were to use [method<c>gLib</c>.Variant.get_child_value]
+to access the two dictionary entries, we would use an additional 48
 bytes.  If we were to have other dictionaries of the same type, we
 would use more memory for the serialized data and buffer
 management for those dictionaries, but the type information would

@@ -8,6 +8,9 @@ namespace GISharp.Lib.Gtk
     [System.FlagsAttribute]
     public enum PopoverMenuFlags : uint
     {
+        /// <include file="PopoverMenuFlags.xmldoc" path="declaration/member[@name='PopoverMenuFlags.Sliding']/*" />
+        [GISharp.Runtime.SinceAttribute("4.14")]
+        Sliding = 0b0000_0000_0000_0000_0000_0000_0000_0000,
         /// <include file="PopoverMenuFlags.xmldoc" path="declaration/member[@name='PopoverMenuFlags.Nested']/*" />
         Nested = 0b0000_0000_0000_0000_0000_0000_0000_0001
     }
@@ -19,7 +22,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_popover_menu_flags_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_popover_menu_flags_get_type();

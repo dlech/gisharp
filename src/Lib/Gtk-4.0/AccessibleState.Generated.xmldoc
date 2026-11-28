@@ -61,6 +61,13 @@ A “selected” state; set when a widget
 </summary>
 </member>
 
+<member name='AccessibleState.Visited'>
+<summary>
+Indicates that a widget with the GTK_ACCESSIBLE_ROLE_LINK has been visited.
+Value type: boolean.
+</summary>
+</member>
+
 <member name='AccessibleState'>
 <summary>
 The possible accessible states of a [iface<c>accessible</c>].
@@ -68,6 +75,21 @@ The possible accessible states of a [iface<c>accessible</c>].
 </member>
 
 <member name='AccessibleStateExtensions.InitValue(GISharp.Lib.Gtk.AccessibleState,GISharp.Lib.GObject.Value)'>
+<summary>
+Initializes <paramref name="value"/> with the appropriate type for the <paramref name="state"/>.
+</summary>
+<remarks>
+<para>
+This function is mostly meant for language bindings, in conjunction
+with gtk_accessible_update_relation_state().
+</para>
+</remarks>
+<param name="state">
+a `GtkAccessibleState`
+</param>
+<param name="value">
+an uninitialized `GValue`
+</param>
 </member>
 
 </declaration>

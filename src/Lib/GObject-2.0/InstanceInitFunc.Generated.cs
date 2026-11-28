@@ -54,6 +54,8 @@ namespace GISharp.Lib.GObject
                 var gClass_ = (GISharp.Lib.GObject.TypeClass.UnmanagedStruct*)gClass.UnsafeHandle;
                 callback_(instance_, gClass_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(instance);
+                System.GC.KeepAlive(gClass);
             }
 
             return managedCallback;

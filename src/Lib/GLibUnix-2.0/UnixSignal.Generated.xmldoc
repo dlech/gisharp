@@ -3,8 +3,8 @@
 <member name='UnixSignal.Add(int,GISharp.Lib.GLib.SourceFunc,int)'>
 <summary>
 A convenience function for <see cref="UnixSignalSource.New(int)"/>, which
-attaches to the default <see cref="MainContext"/>.  You can remove the watch
-using <see cref="Source.RemoveById(uint)"/>.
+attaches to the default #GMainContext.  You can remove the watch
+using g_source_remove().
 </summary>
 <param name="signum">
 Signal number
@@ -14,7 +14,7 @@ Callback
 </param>
 <param name="priority">
 the priority of the signal source. Typically this will be in
-           the range between <see cref="Priority.Default"/> and <see cref="Priority.High"/>.
+           the range between %G_PRIORITY_DEFAULT and %G_PRIORITY_HIGH.
 </param>
 <returns>
 An ID (greater than 0) for the event source

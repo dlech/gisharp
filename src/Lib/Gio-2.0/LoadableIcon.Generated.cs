@@ -104,6 +104,8 @@ namespace GISharp.Lib.Gio
 
             type = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)type_, GISharp.Runtime.Transfer.Full)!;
             var ret = GISharp.Lib.Gio.InputStream.GetInstance<GISharp.Lib.Gio.InputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(icon);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -122,8 +124,8 @@ namespace GISharp.Lib.Gio
         /// optional #GCancellable object, %NULL to ignore.
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call when the
-        ///            request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -161,6 +163,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_loadable_icon_load_async(icon_, size_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(icon);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 

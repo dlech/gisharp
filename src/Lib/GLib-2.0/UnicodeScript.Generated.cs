@@ -4,6 +4,7 @@
 namespace GISharp.Lib.GLib
 {
     /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript']/*" />
+    [GISharp.Runtime.GTypeAttribute("GUnicodeScript", IsProxyForUnmanagedType = true)]
     public enum UnicodeScript
     {
         /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.InvalidCode']/*" />
@@ -435,7 +436,40 @@ namespace GISharp.Lib.GLib
         Kawi = 163,
         /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.NagMundari']/*" />
         [GISharp.Runtime.SinceAttribute("2.74")]
-        NagMundari = 164
+        NagMundari = 164,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.Todhri']/*" />
+        [GISharp.Runtime.SinceAttribute("2.84")]
+        Todhri = 165,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.Garay']/*" />
+        [GISharp.Runtime.SinceAttribute("2.84")]
+        Garay = 166,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.TuluTigalari']/*" />
+        [GISharp.Runtime.SinceAttribute("2.84")]
+        TuluTigalari = 167,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.Sunuwar']/*" />
+        [GISharp.Runtime.SinceAttribute("2.84")]
+        Sunuwar = 168,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.GurungKhema']/*" />
+        [GISharp.Runtime.SinceAttribute("2.84")]
+        GurungKhema = 169,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.KiratRai']/*" />
+        [GISharp.Runtime.SinceAttribute("2.84")]
+        KiratRai = 170,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.OlOnal']/*" />
+        [GISharp.Runtime.SinceAttribute("2.84")]
+        OlOnal = 171,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.Sidetic']/*" />
+        [GISharp.Runtime.SinceAttribute("2.88")]
+        Sidetic = 172,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.TolongSiki']/*" />
+        [GISharp.Runtime.SinceAttribute("2.88")]
+        TolongSiki = 173,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.TaiYo']/*" />
+        [GISharp.Runtime.SinceAttribute("2.88")]
+        TaiYo = 174,
+        /// <include file="UnicodeScript.xmldoc" path="declaration/member[@name='UnicodeScript.BeriaErfe']/*" />
+        [GISharp.Runtime.SinceAttribute("2.88")]
+        BeriaErfe = 175
     }
 
     /// <summary>
@@ -443,6 +477,8 @@ namespace GISharp.Lib.GLib
     /// </summary>
     public static unsafe partial class UnicodeScriptExtensions
     {
+        private static readonly GISharp.Runtime.GType _GType = g_unicode_script_get_type();
+
         /// <summary>
         /// Looks up the Unicode script for @iso15924.  ISO 15924 assigns four-letter
         /// codes to scripts.  For example, the code for Arabic is 'Arab'.
@@ -486,6 +522,11 @@ namespace GISharp.Lib.GLib
             var ret = (GISharp.Lib.GLib.UnicodeScript)ret_;
             return ret;
         }
+
+        [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="GType" type="GType" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Runtime.GType g_unicode_script_get_type();
 
         /// <summary>
         /// Looks up the ISO 15924 code for @script.  ISO 15924 assigns four-letter

@@ -7,9 +7,15 @@ The parent interface.
 </member>
 
 <member name='UnmanagedStruct.InitAsync'>
+<summary>
+Starts initialization of the object.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.InitFinish'>
+<summary>
+Finishes initialization of the object.
+</summary>
 </member>
 
 <member name='_InitAsync'>

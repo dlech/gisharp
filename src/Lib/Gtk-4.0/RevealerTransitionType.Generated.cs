@@ -26,7 +26,19 @@ namespace GISharp.Lib.Gtk
         /// <include file="RevealerTransitionType.xmldoc" path="declaration/member[@name='RevealerTransitionType.SwingUp']/*" />
         SwingUp = 8,
         /// <include file="RevealerTransitionType.xmldoc" path="declaration/member[@name='RevealerTransitionType.SwingDown']/*" />
-        SwingDown = 9
+        SwingDown = 9,
+        /// <include file="RevealerTransitionType.xmldoc" path="declaration/member[@name='RevealerTransitionType.FadeSlideRight']/*" />
+        [GISharp.Runtime.SinceAttribute("4.22")]
+        FadeSlideRight = 10,
+        /// <include file="RevealerTransitionType.xmldoc" path="declaration/member[@name='RevealerTransitionType.FadeSlideLeft']/*" />
+        [GISharp.Runtime.SinceAttribute("4.22")]
+        FadeSlideLeft = 11,
+        /// <include file="RevealerTransitionType.xmldoc" path="declaration/member[@name='RevealerTransitionType.FadeSlideUp']/*" />
+        [GISharp.Runtime.SinceAttribute("4.22")]
+        FadeSlideUp = 12,
+        /// <include file="RevealerTransitionType.xmldoc" path="declaration/member[@name='RevealerTransitionType.FadeSlideDown']/*" />
+        [GISharp.Runtime.SinceAttribute("4.22")]
+        FadeSlideDown = 13
     }
 
     /// <summary>
@@ -36,7 +48,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_revealer_transition_type_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_revealer_transition_type_get_type();

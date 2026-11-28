@@ -2,21 +2,24 @@
 
 <member name='Initialize.IsInitialized'>
 <summary>
-Use this function to check if GTK has been initialized with <see cref="Initialize.Init()"/>
-or <see cref="Initialize.TryInit()"/>.
+Returns whether GTK has been initialized.
 </summary>
+<remarks>
+<para>
+See [func<c>gtk</c>.init].
+</para>
+</remarks>
 </member>
 
 <member name='Initialize.DisableSetlocale()'>
 <summary>
-Prevents [id<c>gtkInit</c>] and [id<c>gtkInitCheck</c>] from automatically calling
-`setlocale (LC_ALL, "")`.
+Prevents [func<c>gtk</c>.init] and [func<c>gtk</c>.init_check] from calling `setlocale()`.
 </summary>
 <remarks>
 <para>
 You would want to use this function if you wanted to set the locale for
-your program to something other than the user’s locale, or if
-you wanted to set different values for different locale categories.
+your program to something other than the user’s locale, or if you wanted
+to set different values for different locale categories.
 </para>
 <para>
 Most programs should not need to call this function.
@@ -26,40 +29,48 @@ Most programs should not need to call this function.
 
 <member name='Initialize.Init()'>
 <summary>
-Call this function before using any other GTK functions in your GUI
-applications.  It will initialize everything needed to operate the
-toolkit.
+Initializes GTK.
 </summary>
 <remarks>
 <para>
-If you are using `GtkApplication`, you don't have to call <see cref="Initialize.Init()"/>
-or <see cref="Initialize.TryInit()"/>; the `GApplication::startup` handler
-does it for you.
+This function must be called before using any other GTK functions
+in your GUI applications.
 </para>
 <para>
-This function will terminate your program if it was unable to
-initialize the windowing system for some reason. If you want
-your program to fall back to a textual interface you want to
-call <see cref="Initialize.TryInit()"/> instead.
+It will initialize everything needed to operate the toolkit. In particular,
+it will open the default display (see [func<c>gdk</c>.Display.get_default]).
 </para>
 <para>
-GTK calls `signal (SIGPIPE, SIG_IGN)`
-during initialization, to ignore SIGPIPE signals, since these are
-almost never wanted in graphical applications. If you do need to
-handle SIGPIPE for some reason, reset the handler after <see cref="Initialize.Init()"/>,
-but notice that other libraries (e.g. libdbus or gvfs) might do
-similar things.
+If you are using [class<c>gtk</c>.Application], you usually don't have to call this
+function; the [vfunc<c>gio</c>.Application.startup] handler does it for you. Though,
+if you are using `GApplication` methods that will be invoked before `startup`,
+such as `local_command_line`, you may need to initialize GTK explicitly.
+</para>
+<para>
+This function will terminate your program if it was unable to initialize
+the windowing system for some reason. If you want your program to fall back
+to a textual interface, call [func<c>gtk</c>.init_check] instead.
+</para>
+<para>
+GTK calls `signal (SIGPIPE, SIG_IGN)` during initialization, to ignore
+SIGPIPE signals, since these are almost never wanted in graphical
+applications. If you do need to handle SIGPIPE for some reason, reset
+the handler after <see cref="Initialize.Init()"/>, but notice that other libraries (e.g.
+libdbus or gvfs) might do similar things.
 </para>
 </remarks>
 </member>
 
 <member name='Initialize.TryInit()'>
 <summary>
-This function does the same work as <see cref="Initialize.Init()"/> with only a single
-change: It does not terminate the program if the windowing system
-can’t be initialized. Instead it returns <c>false</c> on failure.
+Initializes GTK.
 </summary>
 <remarks>
+<para>
+This function does the same work as [func<c>gtk</c>.init] with only a
+single change: It does not terminate the program if the windowing
+system can’t be initialized. Instead it returns false on failure.
+</para>
 <para>
 This way the application can fall back to some other means of
 communication with the user - for example a curses or command line
@@ -67,8 +78,8 @@ interface.
 </para>
 </remarks>
 <returns>
-<c>true</c> if the windowing system has been successfully
-  initialized, <c>false</c> otherwise
+true if the windowing system has been successfully
+  initialized, false otherwise
 </returns>
 </member>
 

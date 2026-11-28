@@ -42,6 +42,13 @@ Leaves target file with default perms, instead of setting the source file perms.
 </summary>
 </member>
 
+<member name='FileCopyFlags.TargetDefaultModifiedTime'>
+<summary>
+Use default modification
+    timestamps instead of copying them from the source file.
+</summary>
+</member>
+
 <member name='FileCopyFlags'>
 <summary>
 Flags used when copying or moving files.

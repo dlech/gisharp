@@ -6,8 +6,8 @@ If <c>action</c> is currently enabled.
 </summary>
 <remarks>
 <para>
-If the action is disabled then calls to <see cref="Action.Activate(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/> and
-<see cref="Action.ChangeState(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/> have no effect.
+If the action is disabled then calls to [method<c>gio</c>.Action.activate] and
+[method<c>gio</c>.Action.change_state] have no effect.
 </para>
 </remarks>
 </member>
@@ -15,27 +15,27 @@ If the action is disabled then calls to <see cref="Action.Activate(GISharp.Lib.G
 <member name='IAction.Name'>
 <summary>
 The name of the action.  This is mostly meaningful for identifying
-the action once it has been added to a <see cref="IActionGroup"/>. It is immutable.
+the action once it has been added to a [type<c>gio</c>.ActionGroup]. It is immutable.
 </summary>
 </member>
 
 <member name='IAction.ParameterType'>
 <summary>
 The type of the parameter that must be given when activating the
-action. This is immutable, and may be <c>null</c> if no parameter is needed when
+action. This is immutable, and may be `NULL` if no parameter is needed when
 activating the action.
 </summary>
 </member>
 
 <member name='IAction.State'>
 <summary>
-The state of the action, or <c>null</c> if the action is stateless.
+The state of the action, or `NULL` if the action is stateless.
 </summary>
 </member>
 
 <member name='IAction.StateType'>
 <summary>
-The #GVariantType of the state that the action has, or <c>null</c> if the
+The [type<c>gLib</c>.VariantType] of the state that the action has, or `NULL` if the
 action is stateless. This is immutable.
 </summary>
 </member>
@@ -47,18 +47,18 @@ Checks if <paramref name="actionName"/> is valid.
 <remarks>
 <para>
 <paramref name="actionName"/> is valid if it consists only of alphanumeric characters,
-plus '-' and '.'.  The empty string is not a valid action name.
+plus `-` and `.`.  The empty string is not a valid action name.
 </para>
 <para>
-It is an error to call this function with a non-utf8 <paramref name="actionName"/>.
-<paramref name="actionName"/> must not be <c>null</c>.
+It is an error to call this function with a non-UTF-8 <paramref name="actionName"/>.
+<paramref name="actionName"/> must not be `NULL`.
 </para>
 </remarks>
 <param name="actionName">
 a potential action name
 </param>
 <returns>
-<c>true</c> if <paramref name="actionName"/> is valid
+`TRUE` if <paramref name="actionName"/> is valid
 </returns>
 </member>
 
@@ -87,7 +87,7 @@ separated by a double colon (`::`).  For example:
 The third format is used to represent an action with any type of
 target value, including strings.  The target value follows the action
 name, surrounded in parens.  For example: `app.action(42)`.  The
-target value is parsed using g_variant_parse().  If a tuple-typed
+target value is parsed using [func<c>gLib</c>.Variant.parse].  If a tuple-typed
 value is desired, it must be specified in the same way, resulting in
 two sets of parens, for example: `app.action((1,2,3))`.  A string
 target can be specified this way as well: `app.action('target')`.
@@ -95,12 +95,12 @@ For strings, this third format must be used if target value is
 empty or contains characters other than alphanumerics, `-` and `.`.
 </para>
 <para>
-If this function returns <c>true</c>, a non-<c>null</c> value is guaranteed to be returned
-in <paramref name="actionName"/> (if a pointer is passed in). A <c>null</c> value may still be
+If this function returns `TRUE`, a non-`NULL` value is guaranteed to be returned
+in <paramref name="actionName"/> (if a pointer is passed in). A `NULL` value may still be
 returned in <paramref name="targetValue"/>, as the <paramref name="detailedName"/> may not contain a target.
 </para>
 <para>
-If returned, the #GVariant in <paramref name="targetValue"/> is guaranteed to not be floating.
+If returned, the [type<c>gLib</c>.Variant] in <paramref name="targetValue"/> is guaranteed to not be floating.
 </para>
 </remarks>
 <param name="detailedName">
@@ -111,7 +111,7 @@ the action name
 </param>
 <param name="targetValue">
 the target value,
-  or <c>null</c> for no target
+  or `NULL` for no target
 </param>
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -127,7 +127,7 @@ Formats a detailed action name from <paramref name="actionName"/> and <paramref 
 It is an error to call this function with an invalid action name.
 </para>
 <para>
-This function is the opposite of <see cref="Action.ParseDetailedName(GISharp.Runtime.UnownedUtf8,out GISharp.Runtime.Utf8,out GISharp.Lib.GLib.Variant)"/>.
+This function is the opposite of [func<c>gio</c>.Action.parse_detailed_name].
 It will produce a string that can be parsed back to the <paramref name="actionName"/>
 and <paramref name="targetValue"/> by that function.
 </para>
@@ -140,7 +140,7 @@ this function.
 a valid action name
 </param>
 <param name="targetValue">
-a #GVariant target value, or <c>null</c>
+a [type<c>gLib</c>.Variant] target value, or `NULL`
 </param>
 <returns>
 a detailed format string
@@ -155,10 +155,10 @@ Activates the action.
 <para>
 <paramref name="parameter"/> must be the correct type of parameter for the action (ie:
 the parameter type given at construction time).  If the parameter
-type was <c>null</c> then <paramref name="parameter"/> must also be <c>null</c>.
+type was `NULL` then <paramref name="parameter"/> must also be `NULL`.
 </para>
 <para>
-If the <paramref name="parameter"/> GVariant is floating, it is consumed.
+If the <paramref name="parameter"/> [type<c>gLib</c>.Variant] is floating, it is consumed.
 </para>
 </remarks>
 <param name="parameter">
@@ -173,15 +173,15 @@ Request for the state of this instance to be changed to <paramref name="value"/>
 <remarks>
 <para>
 The action must be stateful and <paramref name="value"/> must be of the correct type.
-See <see cref="Action.GetStateType(GISharp.Lib.Gio.IAction)"/>.
+See [method<c>gio</c>.Action.get_state_type].
 </para>
 <para>
 This call merely requests a change.  The action may refuse to change
 its state or may change its state to something other than <paramref name="value"/>.
-See <see cref="Action.GetStateHint(GISharp.Lib.Gio.IAction)"/>.
+See [method<c>gio</c>.Action.get_state_hint].
 </para>
 <para>
-If the <paramref name="value"/> GVariant is floating, it is consumed.
+If the <paramref name="value"/> [type<c>gLib</c>.Variant] is floating, it is consumed.
 </para>
 </remarks>
 <param name="value">
@@ -220,12 +220,13 @@ this instance.
 </summary>
 <remarks>
 <para>
-When activating the action using <see cref="Action.Activate(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/>, the #GVariant
-given to that function must be of the type returned by this function.
+When activating the action using [method<c>gio</c>.Action.activate], the
+[type<c>gLib</c>.Variant] given to that function must be of the type returned by
+this function.
 </para>
 <para>
-In the case that this function returns <c>null</c>, you must not give any
-#GVariant, but <c>null</c> instead.
+In the case that this function returns `NULL`, you must not give any
+[type<c>gLib</c>.Variant], but `NULL` instead.
 </para>
 </remarks>
 <returns>
@@ -239,13 +240,13 @@ Queries the current state of this instance.
 </summary>
 <remarks>
 <para>
-If the action is not stateful then <c>null</c> will be returned.  If the
+If the action is not stateful then `NULL` will be returned.  If the
 action is stateful then the type of the return value is the type
-given by <see cref="Action.GetStateType(GISharp.Lib.Gio.IAction)"/>.
+given by [method<c>gio</c>.Action.get_state_type].
 </para>
 <para>
-The return value (if non-<c>null</c>) should be freed with
-g_variant_unref() when it is no longer required.
+The return value (if non-`NULL`) should be freed with
+[method<c>gLib</c>.Variant.unref] when it is no longer required.
 </para>
 </remarks>
 <returns>
@@ -260,13 +261,13 @@ this instance.
 </summary>
 <remarks>
 <para>
-If <c>null</c> is returned it either means that the action is not stateful
+If `NULL` is returned it either means that the action is not stateful
 or that there is no hint about the valid range of values for the
 state of the action.
 </para>
 <para>
-If a #GVariant array is returned then each item in the array is a
-possible value for the state.  If a #GVariant pair (ie: two-tuple) is
+If a [type<c>gLib</c>.Variant] array is returned then each item in the array is a
+possible value for the state.  If a [type<c>gLib</c>.Variant] pair (ie: two-tuple) is
 returned then the tuple specifies the inclusive lower and upper bound
 of valid values for the state.
 </para>
@@ -276,8 +277,8 @@ have a state value outside of the hinted range and setting a value
 within the range may fail.
 </para>
 <para>
-The return value (if non-<c>null</c>) should be freed with
-g_variant_unref() when it is no longer required.
+The return value (if non-`NULL`) should be freed with
+[method<c>gLib</c>.Variant.unref] when it is no longer required.
 </para>
 </remarks>
 <returns>
@@ -292,16 +293,16 @@ Queries the type of the state of this instance.
 <remarks>
 <para>
 If the action is stateful (e.g. created with
-<see cref="SimpleAction.SimpleAction(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.Variant)"/>) then this function returns the
-#GVariantType of the state.  This is the type of the initial value
-given as the state. All calls to <see cref="Action.ChangeState(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/> must give a
-#GVariant of this type and <see cref="Action.GetState(GISharp.Lib.Gio.IAction)"/> will return a
-#GVariant of the same type.
+[ctor<c>gio</c>.SimpleAction.new_stateful]) then this function returns the
+[type<c>gLib</c>.VariantType] of the state.  This is the type of the initial value
+given as the state. All calls to [method<c>gio</c>.Action.change_state] must give a
+[type<c>gLib</c>.Variant] of this type and [method<c>gio</c>.Action.get_state] will return a
+[type<c>gLib</c>.Variant] of the same type.
 </para>
 <para>
-If the action is not stateful (e.g. created with <see cref="SimpleAction.SimpleAction(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.VariantType)"/>)
-then this function will return <c>null</c>. In that case, <see cref="Action.GetState(GISharp.Lib.Gio.IAction)"/>
-will return <c>null</c> and you must not call <see cref="Action.ChangeState(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/>.
+If the action is not stateful (e.g. created with [ctor<c>gio</c>.SimpleAction.new])
+then this function will return `NULL`. In that case, [method<c>gio</c>.Action.get_state]
+will return `NULL` and you must not call [method<c>gio</c>.Action.change_state].
 </para>
 </remarks>
 <returns>
@@ -311,19 +312,19 @@ the state type, if the action is stateful
 
 <member name='IAction'>
 <summary>
-<see cref="IAction"/> represents a single named action.
+`GAction` represents a single named action.
 </summary>
 <remarks>
 <para>
 The main interface to an action is that it can be activated with
-<see cref="Action.Activate(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/>.  This results in the 'activate' signal being
-emitted.  An activation has a #GVariant parameter (which may be
-<c>null</c>).  The correct type for the parameter is determined by a static
+[method<c>gio</c>.Action.activate]. This results in the 'activate' signal being
+emitted. An activation has a `GVariant` parameter (which may be
+`NULL`). The correct type for the parameter is determined by a static
 parameter type (which is given at construction time).
 </para>
 <para>
 An action may optionally have a state, in which case the state may be
-set with <see cref="Action.ChangeState(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/>.  This call takes a #GVariant.  The
+set with [method<c>gio</c>.Action.change_state]. This call takes a [type<c>gLib</c>.Variant]. The
 correct type for the state is determined by a static state type
 (which is given at construction time).
 </para>
@@ -332,21 +333,21 @@ The state may have a hint associated with it, specifying its valid
 range.
 </para>
 <para>
-<see cref="IAction"/> is merely the interface to the concept of an action, as
+`GAction` is merely the interface to the concept of an action, as
 described above.  Various implementations of actions exist, including
-<see cref="SimpleAction"/>.
+[class<c>gio</c>.SimpleAction].
 </para>
 <para>
 In all cases, the implementing class is responsible for storing the
-name of the action, the parameter type, the enabled state, the
-optional state type and the state and emitting the appropriate
-signals when these change.  The implementor is responsible for filtering
-calls to <see cref="Action.Activate(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/> and <see cref="Action.ChangeState(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/> for type
-safety and for the state being enabled.
+name of the action, the parameter type, the enabled state, the optional
+state type and the state and emitting the appropriate signals when these
+change. The implementor is responsible for filtering calls to
+[method<c>gio</c>.Action.activate] and [method<c>gio</c>.Action.change_state]
+for type safety and for the state being enabled.
 </para>
 <para>
-Probably the only useful thing to do with a <see cref="IAction"/> is to put it
-inside of a <see cref="SimpleAction"/>Group.
+Probably the only useful thing to do with a `GAction` is to put it
+inside of a [class<c>gio</c>.SimpleActionGroup].
 </para>
 </remarks>
 </member>
@@ -359,14 +360,14 @@ Activates the action.
 <para>
 <paramref name="parameter"/> must be the correct type of parameter for the action (ie:
 the parameter type given at construction time).  If the parameter
-type was <c>null</c> then <paramref name="parameter"/> must also be <c>null</c>.
+type was `NULL` then <paramref name="parameter"/> must also be `NULL`.
 </para>
 <para>
-If the <paramref name="parameter"/> GVariant is floating, it is consumed.
+If the <paramref name="parameter"/> [type<c>gLib</c>.Variant] is floating, it is consumed.
 </para>
 </remarks>
 <param name="action">
-a <see cref="IAction"/>
+a [type<c>gio</c>.Action]
 </param>
 <param name="parameter">
 the parameter to the activation
@@ -380,19 +381,19 @@ Request for the state of <paramref name="action"/> to be changed to <paramref na
 <remarks>
 <para>
 The action must be stateful and <paramref name="value"/> must be of the correct type.
-See <see cref="Action.GetStateType(GISharp.Lib.Gio.IAction)"/>.
+See [method<c>gio</c>.Action.get_state_type].
 </para>
 <para>
 This call merely requests a change.  The action may refuse to change
 its state or may change its state to something other than <paramref name="value"/>.
-See <see cref="Action.GetStateHint(GISharp.Lib.Gio.IAction)"/>.
+See [method<c>gio</c>.Action.get_state_hint].
 </para>
 <para>
-If the <paramref name="value"/> GVariant is floating, it is consumed.
+If the <paramref name="value"/> [type<c>gLib</c>.Variant] is floating, it is consumed.
 </para>
 </remarks>
 <param name="action">
-a <see cref="IAction"/>
+a [type<c>gio</c>.Action]
 </param>
 <param name="value">
 the new state
@@ -410,7 +411,7 @@ have its state changed from outside callers.
 </para>
 </remarks>
 <param name="action">
-a <see cref="IAction"/>
+a [type<c>gio</c>.Action]
 </param>
 <returns>
 whether the action is enabled
@@ -422,7 +423,7 @@ whether the action is enabled
 Queries the name of <paramref name="action"/>.
 </summary>
 <param name="action">
-a <see cref="IAction"/>
+a [type<c>gio</c>.Action]
 </param>
 <returns>
 the name of the action
@@ -436,16 +437,17 @@ Queries the type of the parameter that must be given when activating
 </summary>
 <remarks>
 <para>
-When activating the action using <see cref="Action.Activate(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/>, the #GVariant
-given to that function must be of the type returned by this function.
+When activating the action using [method<c>gio</c>.Action.activate], the
+[type<c>gLib</c>.Variant] given to that function must be of the type returned by
+this function.
 </para>
 <para>
-In the case that this function returns <c>null</c>, you must not give any
-#GVariant, but <c>null</c> instead.
+In the case that this function returns `NULL`, you must not give any
+[type<c>gLib</c>.Variant], but `NULL` instead.
 </para>
 </remarks>
 <param name="action">
-a <see cref="IAction"/>
+a [type<c>gio</c>.Action]
 </param>
 <returns>
 the parameter type
@@ -458,17 +460,17 @@ Queries the current state of <paramref name="action"/>.
 </summary>
 <remarks>
 <para>
-If the action is not stateful then <c>null</c> will be returned.  If the
+If the action is not stateful then `NULL` will be returned.  If the
 action is stateful then the type of the return value is the type
-given by <see cref="Action.GetStateType(GISharp.Lib.Gio.IAction)"/>.
+given by [method<c>gio</c>.Action.get_state_type].
 </para>
 <para>
-The return value (if non-<c>null</c>) should be freed with
-g_variant_unref() when it is no longer required.
+The return value (if non-`NULL`) should be freed with
+[method<c>gLib</c>.Variant.unref] when it is no longer required.
 </para>
 </remarks>
 <param name="action">
-a <see cref="IAction"/>
+a [type<c>gio</c>.Action]
 </param>
 <returns>
 the current state of the action
@@ -482,13 +484,13 @@ Requests a hint about the valid range of values for the state of
 </summary>
 <remarks>
 <para>
-If <c>null</c> is returned it either means that the action is not stateful
+If `NULL` is returned it either means that the action is not stateful
 or that there is no hint about the valid range of values for the
 state of the action.
 </para>
 <para>
-If a #GVariant array is returned then each item in the array is a
-possible value for the state.  If a #GVariant pair (ie: two-tuple) is
+If a [type<c>gLib</c>.Variant] array is returned then each item in the array is a
+possible value for the state.  If a [type<c>gLib</c>.Variant] pair (ie: two-tuple) is
 returned then the tuple specifies the inclusive lower and upper bound
 of valid values for the state.
 </para>
@@ -498,12 +500,12 @@ have a state value outside of the hinted range and setting a value
 within the range may fail.
 </para>
 <para>
-The return value (if non-<c>null</c>) should be freed with
-g_variant_unref() when it is no longer required.
+The return value (if non-`NULL`) should be freed with
+[method<c>gLib</c>.Variant.unref] when it is no longer required.
 </para>
 </remarks>
 <param name="action">
-a <see cref="IAction"/>
+a [type<c>gio</c>.Action]
 </param>
 <returns>
 the state range hint
@@ -517,20 +519,20 @@ Queries the type of the state of <paramref name="action"/>.
 <remarks>
 <para>
 If the action is stateful (e.g. created with
-<see cref="SimpleAction.SimpleAction(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.VariantType,GISharp.Lib.GLib.Variant)"/>) then this function returns the
-#GVariantType of the state.  This is the type of the initial value
-given as the state. All calls to <see cref="Action.ChangeState(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/> must give a
-#GVariant of this type and <see cref="Action.GetState(GISharp.Lib.Gio.IAction)"/> will return a
-#GVariant of the same type.
+[ctor<c>gio</c>.SimpleAction.new_stateful]) then this function returns the
+[type<c>gLib</c>.VariantType] of the state.  This is the type of the initial value
+given as the state. All calls to [method<c>gio</c>.Action.change_state] must give a
+[type<c>gLib</c>.Variant] of this type and [method<c>gio</c>.Action.get_state] will return a
+[type<c>gLib</c>.Variant] of the same type.
 </para>
 <para>
-If the action is not stateful (e.g. created with <see cref="SimpleAction.SimpleAction(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.VariantType)"/>)
-then this function will return <c>null</c>. In that case, <see cref="Action.GetState(GISharp.Lib.Gio.IAction)"/>
-will return <c>null</c> and you must not call <see cref="Action.ChangeState(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/>.
+If the action is not stateful (e.g. created with [ctor<c>gio</c>.SimpleAction.new])
+then this function will return `NULL`. In that case, [method<c>gio</c>.Action.get_state]
+will return `NULL` and you must not call [method<c>gio</c>.Action.change_state].
 </para>
 </remarks>
 <param name="action">
-a <see cref="IAction"/>
+a [type<c>gio</c>.Action]
 </param>
 <returns>
 the state type, if the action is stateful

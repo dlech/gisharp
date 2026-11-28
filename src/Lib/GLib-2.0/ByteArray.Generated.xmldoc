@@ -3,54 +3,56 @@
 <member name='UnmanagedStruct.Data'>
 <summary>
 a pointer to the element data. The data may be moved as
-    elements are added to the <see cref="ByteArray"/>
+    elements are added to the `GByteArray`
 </summary>
 </member>
 
 <member name='UnmanagedStruct.Len'>
 <summary>
-the number of elements in the <see cref="ByteArray"/>
+the number of elements in the `GByteArray`
 </summary>
 </member>
 
 <member name='ByteArray.ByteArray()'>
 <summary>
-Creates a new <see cref="ByteArray"/> with a reference count of 1.
+Creates a new `GByteArray` with a reference count of 1.
 </summary>
 </member>
 
 <member name='ByteArray.ByteArray(GISharp.Runtime.CArray&lt;byte&gt;)'>
 <summary>
-Create byte array containing the data. The data will be owned by the array
-and will be freed with g_free(), i.e. it could be allocated using g_strdup().
+Creates a byte array containing the <paramref name="data"/>.
+After this call, <paramref name="data"/> belongs to the `GByteArray` and may no longer be
+modified by the caller. The memory of <paramref name="data"/> has to be dynamically
+allocated and will eventually be freed with [func<c>gLib</c>.free].
 </summary>
 <remarks>
 <para>
-Do not use it if the length of <paramref name="data"/> is greater than %G_MAXUINT. <see cref="ByteArray"/>
-stores the length of its data in #guint, which may be shorter than
-#gsize.
+Do not use it if the length of <paramref name="data"/> is greater than [`G_MAXUINT`](types.html#guint).
+`GByteArray` stores the length of its data in `guint`, which may be shorter
+than `gsize`.
 </para>
 </remarks>
 <param name="data">
-byte data for the array
+the byte data for the array
 </param>
 </member>
 
 <member name='ByteArray.ByteArray(uint)'>
 <summary>
-Creates a new <see cref="ByteArray"/> with <paramref name="reservedSize"/> bytes preallocated.
+Creates a new `GByteArray` with <paramref name="reservedSize"/> bytes preallocated.
 This avoids frequent reallocation, if you are going to add many
 bytes to the array. Note however that the size of the array is still
 0.
 </summary>
 <param name="reservedSize">
-number of bytes preallocated
+the number of bytes preallocated
 </param>
 </member>
 
 <member name='ByteArray.Append(System.ReadOnlySpan&lt;byte&gt;)'>
 <summary>
-Adds the given bytes to the end of the <see cref="ByteArray"/>.
+Adds the given bytes to the end of the `GByteArray`.
 The array will grow in size automatically if necessary.
 </summary>
 <param name="data">
@@ -58,46 +60,31 @@ the byte data to be added
 </param>
 </member>
 
-<member name='ByteArray.Free(bool)'>
-<summary>
-Frees the memory allocated by the <see cref="ByteArray"/>. If <paramref name="freeSegment"/> is
-<c>true</c> it frees the actual byte data. If the reference count of
-this instance is greater than one, the <see cref="ByteArray"/> wrapper is preserved but
-the size of this instance will be set to zero.
-</summary>
-<param name="freeSegment">
-if <c>true</c> the actual byte data is freed as well
-</param>
-<returns>
-the element data if <paramref name="freeSegment"/> is <c>false</c>, otherwise
-         <c>null</c>.  The element data should be freed using g_free().
-</returns>
-</member>
-
 <member name='ByteArray.FreeToBytes()'>
 <summary>
-Transfers the data from the <see cref="ByteArray"/> into a new immutable <see cref="Bytes"/>.
+Transfers the data from the `GByteArray` into a new immutable
+[struct<c>gLib</c>.Bytes].
 </summary>
 <remarks>
 <para>
-The <see cref="ByteArray"/> is freed unless the reference count of this instance is greater
-than one, the <see cref="ByteArray"/> wrapper is preserved but the size of this instance
-will be set to zero.
+The `GByteArray` is freed unless the reference count of this instance is greater
+than one, in which the `GByteArray` wrapper is preserved but the size of
+this instance will be set to zero.
 </para>
 <para>
-This is identical to using <see cref="Bytes.Bytes(GISharp.Runtime.CArray{byte})"/> and <see cref="ByteArray.Free(bool)"/>
-together.
+This is identical to using [ctor<c>gLib</c>.Bytes.new_take] and
+[func<c>gLib</c>.ByteArray.free] together.
 </para>
 </remarks>
 <returns>
-a new immutable <see cref="Bytes"/> representing same
-    byte data that was in the array
+The new immutable [struct<c>gLib</c>.Bytes] representing
+  same byte data that was in the array
 </returns>
 </member>
 
 <member name='ByteArray.Prepend(System.ReadOnlySpan&lt;byte&gt;)'>
 <summary>
-Adds the given data to the start of the <see cref="ByteArray"/>.
+Adds the given data to the start of the `GByteArray`.
 The array will grow in size automatically if necessary.
 </summary>
 <param name="data">
@@ -107,7 +94,7 @@ the byte data to be added
 
 <member name='ByteArray.RemoveIndex(uint)'>
 <summary>
-Removes the byte at the given index from a <see cref="ByteArray"/>.
+Removes the byte at the given index from a `GByteArray`.
 The following bytes are moved down one place.
 </summary>
 <param name="index">
@@ -117,10 +104,10 @@ the index of the byte to remove
 
 <member name='ByteArray.RemoveIndexFast(uint)'>
 <summary>
-Removes the byte at the given index from a <see cref="ByteArray"/>. The last
+Removes the byte at the given index from a `GByteArray`. The last
 element in the array is used to fill in the space, so this function
-does not preserve the order of the <see cref="ByteArray"/>. But it is faster
-than <see cref="ByteArray.RemoveIndex(uint)"/>.
+does not preserve the order of the `GByteArray`. But it is faster
+than [func<c>gLib</c>.ByteArray.remove_index].
 </summary>
 <param name="index">
 the index of the byte to remove
@@ -130,7 +117,7 @@ the index of the byte to remove
 <member name='ByteArray.RemoveRange(uint,uint)'>
 <summary>
 Removes the given number of bytes starting at the given index from a
-<see cref="ByteArray"/>.  The following elements are moved to close the gap.
+`GByteArray`. The following elements are moved to close the gap.
 </summary>
 <param name="index">
 the index of the first byte to remove
@@ -142,16 +129,16 @@ the number of bytes to remove
 
 <member name='ByteArray.SetSize(uint)'>
 <summary>
-Sets the size of the <see cref="ByteArray"/>, expanding it if necessary.
+Sets the size of the `GByteArray`, expanding it if necessary.
 </summary>
 <param name="length">
-the new size of the <see cref="ByteArray"/>
+the new size of the `GByteArray`
 </param>
 </member>
 
 <member name='ByteArray'>
 <summary>
-Contains the public fields of a GByteArray.
+Contains the public fields of a `GByteArray`.
 </summary>
 </member>
 

@@ -115,6 +115,7 @@ namespace GISharp.Lib.GLib
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.UnsafeHandle;
             var ret_ = g_variant_iter_new(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(value);
             return ret_;
         }
 
@@ -250,6 +251,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_iter_n_children(iter_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -313,6 +315,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_iter_next_value(iter_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

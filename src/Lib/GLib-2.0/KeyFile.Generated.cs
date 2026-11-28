@@ -137,13 +137,18 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a new empty #GKeyFile object. Use
-        /// g_key_file_load_from_file(), g_key_file_load_from_data(),
-        /// g_key_file_load_from_dirs() or g_key_file_load_from_data_dirs() to
-        /// read an existing key file.
+        /// Creates a new empty [struct@GLib.KeyFile] object.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Use [method@GLib.KeyFile.load_from_file],
+        /// [method@GLib.KeyFile.load_from_data], [method@GLib.KeyFile.load_from_dirs] or
+        /// [method@GLib.KeyFile.load_from_data_dirs] to
+        /// read an existing key file.
+        /// </para>
+        /// </remarks>
         /// <returns>
-        /// an empty #GKeyFile.
+        /// an empty [struct@GLib.KeyFile].
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -178,14 +183,13 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @key cannot be found then %FALSE is returned and @error is set
-        /// to %G_KEY_FILE_ERROR_KEY_NOT_FOUND. Likewise, if the value
-        /// associated with @key cannot be interpreted as a boolean then %FALSE
-        /// is returned and @error is set to %G_KEY_FILE_ERROR_INVALID_VALUE.
+        /// If @key cannot be found then [error@GLib.KeyFileError.KEY_NOT_FOUND] is
+        /// returned. Likewise, if the value associated with @key cannot be interpreted
+        /// as a boolean then [error@GLib.KeyFileError.INVALID_VALUE] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -198,7 +202,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// the value associated with the key as a boolean,
-        ///    or %FALSE if the key was not found or could not be parsed.
+        ///    or false if the key was not found or could not be parsed.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -237,6 +241,7 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -246,14 +251,13 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @key cannot be found then %NULL is returned and @error is set to
-        /// %G_KEY_FILE_ERROR_KEY_NOT_FOUND. Likewise, if the values associated
-        /// with @key cannot be interpreted as booleans then %NULL is returned
-        /// and @error is set to %G_KEY_FILE_ERROR_INVALID_VALUE.
+        /// If @key cannot be found then [error@GLib.KeyFileError.KEY_NOT_FOUND] is
+        /// returned. Likewise, if the values associated with @key cannot be interpreted
+        /// as booleans then [error@GLib.KeyFileError.INVALID_VALUE] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -269,9 +273,9 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// 
-        ///    the values associated with the key as a list of booleans, or %NULL if the
+        ///    the values associated with the key as a list of booleans, or `NULL` if the
         ///    key was not found or could not be parsed. The returned list of booleans
-        ///    should be freed with g_free() when no longer needed.
+        ///    should be freed with [func@GLib.free] when no longer needed.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -316,36 +320,39 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = new GISharp.Runtime.CArray<GISharp.Runtime.Boolean>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Retrieves a comment above @key from @group_name.
-        /// If @key is %NULL then @comment will be read from above
-        /// @group_name. If both @key and @group_name are %NULL, then
-        /// @comment will be read from above the first group in the file.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Note that the returned string does not include the '#' comment markers,
+        /// If @key is `NULL` then @comment will be read from above
+        /// @group_name. If both @key and @group_name are `NULL`, then
+        /// @comment will be read from above the first group in the file.
+        /// </para>
+        /// <para>
+        /// Note that the returned string does not include the `#` comment markers,
         /// but does include any whitespace after them (on each line). It includes
         /// the line breaks between lines, but does not include the final line break.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
-        /// a group name, or %NULL
+        /// a group name, or `NULL` to get a top-level comment
         /// </param>
         /// <param name="key">
-        /// a key
+        /// a key, or `NULL` to get a group comment
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// a comment that should be freed with g_free()
+        /// a comment that should be freed with [func@GLib.free]
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -384,23 +391,22 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Returns the value associated with @key under @group_name as a
-        /// double. If @group_name is %NULL, the start_group is used.
+        /// Returns the value associated with @key under @group_name as a double.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @key cannot be found then 0.0 is returned and @error is set to
-        /// %G_KEY_FILE_ERROR_KEY_NOT_FOUND. Likewise, if the value associated
-        /// with @key cannot be interpreted as a double then 0.0 is returned
-        /// and @error is set to %G_KEY_FILE_ERROR_INVALID_VALUE.
+        /// If @key cannot be found then [error@GLib.KeyFileError.KEY_NOT_FOUND] is
+        /// returned. Likewise, if the value associated with @key cannot be interpreted
+        /// as a double then [error@GLib.KeyFileError.INVALID_VALUE] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -413,7 +419,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// the value associated with the key as a double, or
-        ///     0.0 if the key was not found or could not be parsed.
+        ///     `0.0` if the key was not found or could not be parsed.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.12")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -452,6 +458,7 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = (double)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -461,14 +468,13 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @key cannot be found then %NULL is returned and @error is set to
-        /// %G_KEY_FILE_ERROR_KEY_NOT_FOUND. Likewise, if the values associated
-        /// with @key cannot be interpreted as doubles then %NULL is returned
-        /// and @error is set to %G_KEY_FILE_ERROR_INVALID_VALUE.
+        /// If @key cannot be found then [error@GLib.KeyFileError.KEY_NOT_FOUND] is
+        /// returned. Likewise, if the values associated with @key cannot be interpreted
+        /// as doubles then [error@GLib.KeyFileError.INVALID_VALUE] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -484,9 +490,9 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// 
-        ///     the values associated with the key as a list of doubles, or %NULL if the
+        ///     the values associated with the key as a list of doubles, or `NULL` if the
         ///     key was not found or could not be parsed. The returned list of doubles
-        ///     should be freed with g_free() when no longer needed.
+        ///     should be freed with [func@GLib.free] when no longer needed.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.12")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -531,23 +537,29 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = new GISharp.Runtime.CArray<double>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Returns all groups in the key file loaded with @key_file.
-        /// The array of returned groups will be %NULL-terminated, so
-        /// @length may optionally be %NULL.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The array of returned groups will be `NULL`-terminated, so
+        /// @length may optionally be `NULL`.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="length">
-        /// return location for the number of returned groups, or %NULL
+        /// return location for the number of returned groups,
+        ///    or `NULL` to ignore
         /// </param>
         /// <returns>
-        /// a newly-allocated %NULL-terminated array of strings.
-        ///   Use g_strfreev() to free it.
+        /// a newly-allocated
+        ///    `NULL`-terminated array of strings. Use [func@GLib.strfreev] to free it.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -573,29 +585,35 @@ namespace GISharp.Lib.GLib
             var ret_ = g_key_file_get_groups(keyFile_,&length_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Returns the value associated with @key under @group_name as a signed
-        /// 64-bit integer. This is similar to g_key_file_get_integer() but can return
-        /// 64-bit results without truncation.
+        /// 64-bit integer.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is similar to [method@GLib.KeyFile.get_integer] but can return
+        /// 64-bit results without truncation.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a non-%NULL #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
-        /// a non-%NULL group name
+        /// a group name
         /// </param>
         /// <param name="key">
-        /// a non-%NULL key
+        /// a key
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
         /// the value associated with the key as a signed 64-bit integer, or
-        /// 0 if the key was not found or could not be parsed.
+        ///    `0` if the key was not found or could not be parsed.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.26")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -634,6 +652,7 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = (long)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -643,15 +662,14 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @key cannot be found then 0 is returned and @error is set to
-        /// %G_KEY_FILE_ERROR_KEY_NOT_FOUND. Likewise, if the value associated
-        /// with @key cannot be interpreted as an integer, or is out of range
-        /// for a #gint, then 0 is returned
-        /// and @error is set to %G_KEY_FILE_ERROR_INVALID_VALUE.
+        /// If @key cannot be found then [error@GLib.KeyFileError.KEY_NOT_FOUND] is
+        /// returned. Likewise, if the value associated with @key cannot be interpreted
+        /// as an integer, or is out of range for a `gint`, then
+        /// [error@GLib.KeyFileError.INVALID_VALUE] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -664,7 +682,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// the value associated with the key as an integer, or
-        ///     0 if the key was not found or could not be parsed.
+        ///     `0` if the key was not found or could not be parsed.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -703,6 +721,7 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -712,15 +731,14 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @key cannot be found then %NULL is returned and @error is set to
-        /// %G_KEY_FILE_ERROR_KEY_NOT_FOUND. Likewise, if the values associated
-        /// with @key cannot be interpreted as integers, or are out of range for
-        /// #gint, then %NULL is returned
-        /// and @error is set to %G_KEY_FILE_ERROR_INVALID_VALUE.
+        /// If @key cannot be found then [error@GLib.KeyFileError.KEY_NOT_FOUND] is
+        /// returned. Likewise, if the values associated with @key cannot be interpreted
+        /// as integers, or are out of range for `gint`, then
+        /// [error@GLib.KeyFileError.INVALID_VALUE] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -736,9 +754,9 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// 
-        ///     the values associated with the key as a list of integers, or %NULL if
+        ///     the values associated with the key as a list of integers, or `NULL` if
         ///     the key was not found or could not be parsed. The returned list of
-        ///     integers should be freed with g_free() when no longer needed.
+        ///     integers should be freed with [func@GLib.free] when no longer needed.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -783,31 +801,36 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = new GISharp.Runtime.CArray<int>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Returns all keys for the group name @group_name.  The array of
-        /// returned keys will be %NULL-terminated, so @length may
-        /// optionally be %NULL. In the event that the @group_name cannot
-        /// be found, %NULL is returned and @error is set to
-        /// %G_KEY_FILE_ERROR_GROUP_NOT_FOUND.
+        /// Returns all keys for the group name @group_name.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The array of returned keys will be `NULL`-terminated, so @length may
+        /// optionally be `NULL`. If the @group_name cannot be found,
+        /// [error@GLib.KeyFileError.GROUP_NOT_FOUND] is returned.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
         /// </param>
         /// <param name="length">
-        /// return location for the number of keys returned, or %NULL
+        /// return location for the number of keys returned,
+        ///    or `NULL` to ignore
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// a newly-allocated %NULL-terminated array of strings.
-        ///     Use g_strfreev() to free it.
+        /// a newly-allocated
+        ///    `NULL`-terminated array of strings. Use [func@GLib.strfreev] to free it.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -848,25 +871,26 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Returns the actual locale which the result of
-        /// g_key_file_get_locale_string() or g_key_file_get_locale_string_list()
-        /// came from.
+        /// [method@GLib.KeyFile.get_locale_string] or
+        /// [method@GLib.KeyFile.get_locale_string_list] came from.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If calling g_key_file_get_locale_string() or
-        /// g_key_file_get_locale_string_list() with exactly the same @key_file,
+        /// If calling [method@GLib.KeyFile.get_locale_string] or
+        /// [method@GLib.KeyFile.get_locale_string_list] with exactly the same @key_file,
         /// @group_name, @key and @locale, the result of those functions will
         /// have originally been tagged with the locale that is the result of
         /// this function.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -875,10 +899,10 @@ namespace GISharp.Lib.GLib
         /// a key
         /// </param>
         /// <param name="locale">
-        /// a locale identifier or %NULL
+        /// a locale identifier or `NULL` to use the current locale
         /// </param>
         /// <returns>
-        /// the locale from the file, or %NULL if the key was not
+        /// the locale from the file, or `NULL` if the key was not
         ///   found or the entry in the file was was untranslated
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.56")]
@@ -912,29 +936,36 @@ namespace GISharp.Lib.GLib
             var ret_ = g_key_file_get_locale_for_key(keyFile_,groupName_,key_,locale_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Returns the value associated with @key under @group_name
-        /// translated in the given @locale if available.  If @locale is
-        /// %NULL then the current locale is assumed.
+        /// translated in the given @locale if available.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @locale is to be non-%NULL, or if the current locale will change over
-        /// the lifetime of the #GKeyFile, it must be loaded with
-        /// %G_KEY_FILE_KEEP_TRANSLATIONS in order to load strings for all locales.
+        /// If @locale is `C` then the untranslated value is returned (since GLib 2.84).
         /// </para>
         /// <para>
-        /// If @key cannot be found then %NULL is returned and @error is set
-        /// to %G_KEY_FILE_ERROR_KEY_NOT_FOUND. If the value associated
+        /// If @locale is `NULL` then the current locale is assumed.
+        /// </para>
+        /// <para>
+        /// If @locale is to be non-`NULL`, or if the current locale will change over
+        /// the lifetime of the [struct@GLib.KeyFile], it must be loaded with
+        /// [flags@GLib.KeyFileFlags.KEEP_TRANSLATIONS] in order to load strings for all
+        /// locales.
+        /// </para>
+        /// <para>
+        /// If @key cannot be found then [error@GLib.KeyFileError.KEY_NOT_FOUND] is
+        /// returned. If the value associated
         /// with @key cannot be interpreted or no suitable translation can
         /// be found then the untranslated value is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -943,13 +974,13 @@ namespace GISharp.Lib.GLib
         /// a key
         /// </param>
         /// <param name="locale">
-        /// a locale identifier or %NULL
+        /// a locale identifier or `NULL` to use the current locale
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// a newly allocated string or %NULL if the specified
+        /// a newly allocated string or `NULL` if the specified
         ///   key cannot be found.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
@@ -993,31 +1024,38 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Returns the values associated with @key under @group_name
-        /// translated in the given @locale if available.  If @locale is
-        /// %NULL then the current locale is assumed.
+        /// translated in the given @locale if available.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @locale is to be non-%NULL, or if the current locale will change over
-        /// the lifetime of the #GKeyFile, it must be loaded with
-        /// %G_KEY_FILE_KEEP_TRANSLATIONS in order to load strings for all locales.
+        /// If @locale is `C` then the untranslated value is returned (since GLib 2.84).
         /// </para>
         /// <para>
-        /// If @key cannot be found then %NULL is returned and @error is set
-        /// to %G_KEY_FILE_ERROR_KEY_NOT_FOUND. If the values associated
+        /// If @locale is `NULL` then the current locale is assumed.
+        /// </para>
+        /// <para>
+        /// If @locale is to be non-`NULL`, or if the current locale will change over
+        /// the lifetime of the [struct@GLib.KeyFile], it must be loaded with
+        /// [flags@GLib.KeyFileFlags.KEEP_TRANSLATIONS] in order to load strings for all
+        /// locales.
+        /// </para>
+        /// <para>
+        /// If @key cannot be found then [error@GLib.KeyFileError.KEY_NOT_FOUND] is
+        /// returned. If the values associated
         /// with @key cannot be interpreted or no suitable translations
         /// can be found then the untranslated values are returned. The
-        /// returned array is %NULL-terminated, so @length may optionally
-        /// be %NULL.
+        /// returned array is `NULL`-terminated, so @length may optionally
+        /// be `NULL`.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -1026,18 +1064,19 @@ namespace GISharp.Lib.GLib
         /// a key
         /// </param>
         /// <param name="locale">
-        /// a locale identifier or %NULL
+        /// a locale identifier or `NULL` to use the current locale
         /// </param>
         /// <param name="length">
-        /// return location for the number of returned strings or %NULL
+        /// return location for the number of returned strings
+        ///    or `NULL` to ignore
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// a newly allocated %NULL-terminated string array
-        ///   or %NULL if the key isn't found. The string array should be freed
-        ///   with g_strfreev().
+        /// 
+        ///    a newly allocated `NULL`-terminated string array or `NULL` if the key
+        ///    isn’t found. The string array should be freed with [func@GLib.strfreev].
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1086,6 +1125,7 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1093,7 +1133,7 @@ namespace GISharp.Lib.GLib
         /// Returns the name of the start group of the file.
         /// </summary>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <returns>
         /// The start group of the key file.
@@ -1116,24 +1156,26 @@ namespace GISharp.Lib.GLib
             var ret_ = g_key_file_get_start_group(keyFile_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Returns the string value associated with @key under @group_name.
-        /// Unlike g_key_file_get_value(), this function handles escape sequences
-        /// like \s.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// In the event the key cannot be found, %NULL is returned and
-        /// @error is set to %G_KEY_FILE_ERROR_KEY_NOT_FOUND.  In the
-        /// event that the @group_name cannot be found, %NULL is returned
-        /// and @error is set to %G_KEY_FILE_ERROR_GROUP_NOT_FOUND.
+        /// Unlike [method@GLib.KeyFile.get_value], this function handles escape
+        /// sequences like `\s`.
+        /// </para>
+        /// <para>
+        /// If the key cannot be found, [error@GLib.KeyFileError.KEY_NOT_FOUND] is
+        /// returned. If the @group_name cannot be found,
+        /// [error@GLib.KeyFileError.GROUP_NOT_FOUND] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -1145,7 +1187,7 @@ namespace GISharp.Lib.GLib
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// a newly allocated string or %NULL if the specified
+        /// a newly allocated string or `NULL` if the specified
         ///   key cannot be found.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
@@ -1185,6 +1227,7 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1193,14 +1236,13 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// In the event the key cannot be found, %NULL is returned and
-        /// @error is set to %G_KEY_FILE_ERROR_KEY_NOT_FOUND.  In the
-        /// event that the @group_name cannot be found, %NULL is returned
-        /// and @error is set to %G_KEY_FILE_ERROR_GROUP_NOT_FOUND.
+        /// If the key cannot be found, [error@GLib.KeyFileError.KEY_NOT_FOUND] is
+        /// returned. If the @group_name cannot be found,
+        /// [error@GLib.KeyFileError.GROUP_NOT_FOUND] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -1209,15 +1251,16 @@ namespace GISharp.Lib.GLib
         /// a key
         /// </param>
         /// <param name="length">
-        /// return location for the number of returned strings, or %NULL
+        /// return location for the number of returned
+        ///    strings, or `NULL` to ignore
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
         /// 
-        ///  a %NULL-terminated string array or %NULL if the specified
-        ///  key cannot be found. The array should be freed with g_strfreev().
+        ///  a `NULL`-terminated string array or `NULL` if the specified
+        ///  key cannot be found. The array should be freed with [func@GLib.strfreev].
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1262,29 +1305,35 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Returns the value associated with @key under @group_name as an unsigned
-        /// 64-bit integer. This is similar to g_key_file_get_integer() but can return
-        /// large positive results without truncation.
+        /// 64-bit integer.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is similar to [method@GLib.KeyFile.get_integer] but can return
+        /// large positive results without truncation.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a non-%NULL #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
-        /// a non-%NULL group name
+        /// a group name
         /// </param>
         /// <param name="key">
-        /// a non-%NULL key
+        /// a key
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
         /// the value associated with the key as an unsigned 64-bit integer,
-        /// or 0 if the key was not found or could not be parsed.
+        ///    or `0` if the key was not found or could not be parsed.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.26")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1323,23 +1372,25 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = (ulong)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Returns the raw value associated with @key under @group_name.
-        /// Use g_key_file_get_string() to retrieve an unescaped UTF-8 string.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// In the event the key cannot be found, %NULL is returned and
-        /// @error is set to %G_KEY_FILE_ERROR_KEY_NOT_FOUND.  In the
-        /// event that the @group_name cannot be found, %NULL is returned
-        /// and @error is set to %G_KEY_FILE_ERROR_GROUP_NOT_FOUND.
+        /// Use [method@GLib.KeyFile.get_string] to retrieve an unescaped UTF-8 string.
+        /// </para>
+        /// <para>
+        /// If the key cannot be found, [error@GLib.KeyFileError.KEY_NOT_FOUND]
+        /// is returned.  If the @group_name cannot be found,
+        /// [error@GLib.KeyFileError.GROUP_NOT_FOUND] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -1351,7 +1402,7 @@ namespace GISharp.Lib.GLib
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// a newly allocated string or %NULL if the specified
+        /// a newly allocated string or `NULL` if the specified
         ///  key cannot be found.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
@@ -1391,6 +1442,7 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1398,14 +1450,13 @@ namespace GISharp.Lib.GLib
         /// Looks whether the key file has the group @group_name.
         /// </summary>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
         /// </param>
         /// <returns>
-        /// %TRUE if @group_name is a part of @key_file, %FALSE
-        /// otherwise.
+        /// true if @group_name is a part of @key_file, false otherwise.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1430,27 +1481,33 @@ namespace GISharp.Lib.GLib
             var ret_ = g_key_file_has_group(keyFile_,groupName_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Loads a key file from the data in @bytes into an empty #GKeyFile structure.
-        /// If the object cannot be created then %error is set to a #GKeyFileError.
+        /// Loads a key file from the data in @bytes into an empty [struct@GLib.KeyFile]
+        /// structure.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If the object cannot be created then a [error@GLib.KeyFileError] is returned.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// an empty #GKeyFile struct
+        /// an empty [struct@GLib.KeyFile] struct
         /// </param>
         /// <param name="bytes">
-        /// a #GBytes
+        /// a [struct@GLib.Bytes]
         /// </param>
         /// <param name="flags">
-        /// flags from #GKeyFileFlags
+        /// flags from [flags@GLib.KeyFileFlags]
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if a key file could be loaded, %FALSE otherwise
+        /// true if a key file could be loaded, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.50")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1487,29 +1544,36 @@ namespace GISharp.Lib.GLib
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(bytes);
         }
 
         /// <summary>
-        /// Loads a key file from memory into an empty #GKeyFile structure.
-        /// If the object cannot be created then %error is set to a #GKeyFileError.
+        /// Loads a key file from memory into an empty [struct@GLib.KeyFile] structure.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If the object cannot be created then a [error@GLib.KeyFileError is returned.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// an empty #GKeyFile struct
+        /// an empty key file
         /// </param>
         /// <param name="data">
         /// key file loaded in memory
         /// </param>
         /// <param name="length">
-        /// the length of @data in bytes (or (gsize)-1 if data is nul-terminated)
+        /// the length of @data in bytes (or `(gsize)-1` if data is nul-terminated)
         /// </param>
         /// <param name="flags">
-        /// flags from #GKeyFileFlags
+        /// flags from [flags@GLib.KeyFileFlags]
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if a key file could be loaded, %FALSE otherwise
+        /// true if a key file could be loaded, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1550,33 +1614,43 @@ namespace GISharp.Lib.GLib
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// This function looks for a key file named @file in the paths
-        /// returned from g_get_user_data_dir() and g_get_system_data_dirs(),
-        /// loads the file into @key_file and returns the file's full path in
-        /// @full_path.  If the file could not be loaded then an %error is
-        /// set to either a #GFileError or #GKeyFileError.
+        /// Looks for a key file named @file in the paths returned from
+        /// [func@GLib.get_user_data_dir] and [func@GLib.get_system_data_dirs].
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The search algorithm from [method@GLib.KeyFile.load_from_dirs] is used. If
+        /// @file is found, it’s loaded into @key_file and its full path is returned in
+        /// @full_path.
+        /// </para>
+        /// <para>
+        /// If the file could not be loaded then either a [error@GLib.FileError] or
+        /// [error@GLib.KeyFileError] is returned.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// an empty #GKeyFile struct
+        /// an empty [struct@GLib.KeyFile] struct
         /// </param>
         /// <param name="file">
         /// a relative path to a filename to open and parse
         /// </param>
         /// <param name="fullPath">
-        /// return location for a string containing the full path
-        ///   of the file, or %NULL
+        /// return location for a string
+        ///    containing the full path of the file, or `NULL` to ignore
         /// </param>
         /// <param name="flags">
-        /// flags from #GKeyFileFlags
+        /// flags from [flags@GLib.KeyFileFlags]
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if a key file could be loaded, %FALSE otherwise
+        /// true if a key file could be loaded, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1619,43 +1693,52 @@ namespace GISharp.Lib.GLib
             }
 
             fullPath = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)fullPath_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// This function looks for a key file named @file in the paths
-        /// specified in @search_dirs, loads the file into @key_file and
-        /// returns the file's full path in @full_path.
+        /// Looks for a key file named @file in the paths specified in @search_dirs,
+        /// loads the file into @key_file and returns the file’s full path in @full_path.
         /// </summary>
         /// <remarks>
         /// <para>
+        /// @search_dirs are checked in the order listed in the array, with the highest
+        /// priority directory listed first. Within each directory, @file is looked for.
+        /// If it’s not found, `-` characters in @file are progressively replaced with
+        /// directory separators to search subdirectories of the search directory. If the
+        /// file has not been found after all `-` characters have been replaced, the next
+        /// search directory in @search_dirs is checked.
+        /// </para>
+        /// <para>
         /// If the file could not be found in any of the @search_dirs,
-        /// %G_KEY_FILE_ERROR_NOT_FOUND is returned. If
+        /// [error@GLib.KeyFileError.NOT_FOUND] is returned. If
         /// the file is found but the OS returns an error when opening or reading the
-        /// file, a %G_FILE_ERROR is returned. If there is a problem parsing the file, a
-        /// %G_KEY_FILE_ERROR is returned.
+        /// file, a [error@GLib.FileError] is returned. If there is a problem parsing the
+        /// file, a [error@GLib.KeyFileError] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// an empty #GKeyFile struct
+        /// an empty [struct@GLib.KeyFile] struct
         /// </param>
         /// <param name="file">
         /// a relative path to a filename to open and parse
         /// </param>
         /// <param name="searchDirs">
-        /// %NULL-terminated array of directories to search
+        /// `NULL`-terminated
+        ///    array of directories to search
         /// </param>
         /// <param name="fullPath">
-        /// return location for a string containing the full path
-        ///   of the file, or %NULL
+        /// return location for a string
+        ///    containing the full path of the file, or `NULL` to ignore
         /// </param>
         /// <param name="flags">
-        /// flags from #GKeyFileFlags
+        /// flags from [flags@GLib.KeyFileFlags]
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if a key file could be loaded, %FALSE otherwise
+        /// true if a key file could be loaded, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.14")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1706,37 +1789,38 @@ namespace GISharp.Lib.GLib
                 }
 
                 fullPath = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)fullPath_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
-        /// Loads a key file into an empty #GKeyFile structure.
+        /// Loads a key file into an empty [struct@GLib.KeyFile] structure.
         /// </summary>
         /// <remarks>
         /// <para>
         /// If the OS returns an error when opening or reading the file, a
-        /// %G_FILE_ERROR is returned. If there is a problem parsing the file, a
-        /// %G_KEY_FILE_ERROR is returned.
+        /// [error@GLib.FileError] is returned. If there is a problem parsing the file,
+        /// a [error@GLib.KeyFileError] is returned.
         /// </para>
         /// <para>
-        /// This function will never return a %G_KEY_FILE_ERROR_NOT_FOUND error. If the
-        /// @file is not found, %G_FILE_ERROR_NOENT is returned.
+        /// This function will never return a [error@GLib.KeyFileError.NOT_FOUND]
+        /// error. If the @file is not found, [error@GLib.FileError.NOENT] is returned.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// an empty #GKeyFile struct
+        /// an empty key file
         /// </param>
         /// <param name="file">
         /// the path of a filename to load, in the GLib filename encoding
         /// </param>
         /// <param name="flags">
-        /// flags from #GKeyFileFlags
+        /// flags from [flags@GLib.KeyFileFlags]
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if a key file could be loaded, %FALSE otherwise
+        /// true if a key file could be loaded, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1773,13 +1857,15 @@ namespace GISharp.Lib.GLib
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Increases the reference count of @key_file.
         /// </summary>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <returns>
         /// the same @key_file.
@@ -1801,24 +1887,28 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Removes a comment above @key from @group_name.
-        /// If @key is %NULL then @comment will be removed above @group_name.
-        /// If both @key and @group_name are %NULL, then @comment will
-        /// be removed above the first group in the file.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @key is `NULL` then @comment will be removed above @group_name.
+        /// If both @key and @group_name are `NULL`, then @comment will
+        /// be removed above the first group in the file.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
-        /// a group name, or %NULL
+        /// a group name, or `NULL` to get a top-level comment
         /// </param>
         /// <param name="key">
-        /// a key
+        /// a key, or `NULL` to get a group comment
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if the comment was removed, %FALSE otherwise
+        /// true if the comment was removed, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1855,6 +1945,8 @@ namespace GISharp.Lib.GLib
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1862,7 +1954,7 @@ namespace GISharp.Lib.GLib
         /// from the key file.
         /// </summary>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -1871,7 +1963,7 @@ namespace GISharp.Lib.GLib
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if the group was removed, %FALSE otherwise
+        /// true if the group was removed, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1904,13 +1996,15 @@ namespace GISharp.Lib.GLib
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Removes @key in @group_name from the key file.
         /// </summary>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -1922,7 +2016,7 @@ namespace GISharp.Lib.GLib
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if the key was removed, %FALSE otherwise
+        /// true if the key was removed, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1959,22 +2053,28 @@ namespace GISharp.Lib.GLib
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Writes the contents of @key_file to @filename using
-        /// g_file_set_contents(). If you need stricter guarantees about durability of
-        /// the written file than are provided by g_file_set_contents(), use
-        /// g_file_set_contents_full() with the return value of g_key_file_to_data().
+        /// [func@GLib.file_set_contents].
         /// </summary>
         /// <remarks>
         /// <para>
+        /// If you need stricter guarantees about durability of
+        /// the written file than are provided by [func@GLib.file_set_contents], use
+        /// [func@GLib.file_set_contents_full] with the return value of
+        /// [method@GLib.KeyFile.to_data].
+        /// </para>
+        /// <para>
         /// This function can fail for any of the reasons that
-        /// g_file_set_contents() may fail.
+        /// [func@GLib.file_set_contents] may fail.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="filename">
         /// the name of the file to write to
@@ -1983,7 +2083,7 @@ namespace GISharp.Lib.GLib
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if successful, else %FALSE with @error set
+        /// true if successful, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.40")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -2016,14 +2116,20 @@ namespace GISharp.Lib.GLib
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Associates a new boolean value with @key under @group_name.
-        /// If @key cannot be found then it is created.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @key cannot be found then it is created.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2032,7 +2138,7 @@ namespace GISharp.Lib.GLib
         /// a key
         /// </param>
         /// <param name="value">
-        /// %TRUE or %FALSE
+        /// true or false
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -2064,15 +2170,19 @@ namespace GISharp.Lib.GLib
             var value_ = GISharp.Runtime.BooleanExtensions.ToBoolean(value);
             g_key_file_set_boolean(keyFile_, groupName_, key_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Associates a list of boolean values with @key under @group_name.
-        /// If @key cannot be found then it is created.
-        /// If @group_name is %NULL, the start_group is used.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @key cannot be found then it is created.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2124,6 +2234,7 @@ namespace GISharp.Lib.GLib
                 var length_ = (nuint)list.Length;
                 g_key_file_set_boolean_list(keyFile_, groupName_, key_, list_, length_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -2132,23 +2243,29 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @key is %NULL then @comment will be written above @group_name.
-        /// If both @key and @group_name  are %NULL, then @comment will be
+        /// If @key is `NULL` then @comment will be written above @group_name.
+        /// If both @key and @group_name are `NULL`, then @comment will be
         /// written above the first group in the file.
         /// </para>
         /// <para>
-        /// Note that this function prepends a '#' comment marker to
+        /// Passing a non-existent @group_name or @key to this function returns
+        /// false and populates @error. (In contrast, passing a non-existent
+        /// `group_name` or `key` to [method@GLib.KeyFile.set_string]
+        /// creates the associated group name and key.)
+        /// </para>
+        /// <para>
+        /// Note that this function prepends a `#` comment marker to
         /// each line of @comment.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
-        /// a group name, or %NULL
+        /// a group name, or `NULL` to write a top-level comment
         /// </param>
         /// <param name="key">
-        /// a key
+        /// a key, or `NULL` to write a group comment
         /// </param>
         /// <param name="comment">
         /// a comment
@@ -2157,7 +2274,7 @@ namespace GISharp.Lib.GLib
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if the comment was written, %FALSE otherwise
+        /// true if the comment was written, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -2198,14 +2315,20 @@ namespace GISharp.Lib.GLib
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Associates a new double value with @key under @group_name.
-        /// If @key cannot be found then it is created.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @key cannot be found then it is created.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2246,14 +2369,19 @@ namespace GISharp.Lib.GLib
             var value_ = (double)value;
             g_key_file_set_double(keyFile_, groupName_, key_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Associates a list of double values with @key under
-        /// @group_name.  If @key cannot be found then it is created.
+        /// Associates a list of double values with @key under @group_name.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @key cannot be found then it is created.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2305,15 +2433,20 @@ namespace GISharp.Lib.GLib
                 var length_ = (nuint)list.Length;
                 g_key_file_set_double_list(keyFile_, groupName_, key_, list_, length_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
         /// Associates a new integer value with @key under @group_name.
-        /// If @key cannot be found then it is created.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @key cannot be found then it is created.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2354,14 +2487,19 @@ namespace GISharp.Lib.GLib
             var value_ = (long)value;
             g_key_file_set_int64(keyFile_, groupName_, key_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Associates a new integer value with @key under @group_name.
-        /// If @key cannot be found then it is created.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @key cannot be found then it is created.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2402,14 +2540,19 @@ namespace GISharp.Lib.GLib
             var value_ = (int)value;
             g_key_file_set_integer(keyFile_, groupName_, key_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Associates a list of integer values with @key under @group_name.
-        /// If @key cannot be found then it is created.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @key cannot be found then it is created.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2461,16 +2604,21 @@ namespace GISharp.Lib.GLib
                 var length_ = (nuint)list.Length;
                 g_key_file_set_integer_list(keyFile_, groupName_, key_, list_, length_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
-        /// Sets the character which is used to separate
-        /// values in lists. Typically ';' or ',' are used
-        /// as separators. The default list separator is ';'.
+        /// Sets the character which is used to separate values in lists.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Typically `;` or `,` are used as separators. The default list separator
+        /// is `;`.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="separator">
         /// the separator
@@ -2497,14 +2645,22 @@ namespace GISharp.Lib.GLib
             var separator_ = (sbyte)separator;
             g_key_file_set_list_separator(keyFile_, separator_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Associates a string value for @key and @locale under @group_name.
-        /// If the translation for @key cannot be found then it is created.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If the translation for @key cannot be found then it is created.
+        /// </para>
+        /// <para>
+        /// If @locale is `C` then the untranslated value is set (since GLib 2.84).
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2552,15 +2708,23 @@ namespace GISharp.Lib.GLib
             var @string_ = (byte*)@string.UnsafeHandle;
             g_key_file_set_locale_string(keyFile_, groupName_, key_, locale_, @string_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Associates a list of string values for @key and @locale under
-        /// @group_name.  If the translation for @key cannot be found then
-        /// it is created.
+        /// @group_name.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @locale is `C` then the untranslated value is set (since GLib 2.84).
+        /// </para>
+        /// <para>
+        /// If the translation for @key cannot be found then it is created.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2572,7 +2736,8 @@ namespace GISharp.Lib.GLib
         /// a locale identifier
         /// </param>
         /// <param name="list">
-        /// a %NULL-terminated array of locale string values
+        /// a `NULL`-terminated array of
+        ///    locale string values
         /// </param>
         /// <param name="length">
         /// the length of @list
@@ -2619,18 +2784,23 @@ namespace GISharp.Lib.GLib
                 var length_ = (nuint)list.Length;
                 g_key_file_set_locale_string_list(keyFile_, groupName_, key_, locale_, list_, length_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
         /// Associates a new string value with @key under @group_name.
+        /// </summary>
+        /// <remarks>
+        /// <para>
         /// If @key cannot be found then it is created.
         /// If @group_name cannot be found then it is created.
-        /// Unlike g_key_file_set_value(), this function handles characters
+        /// Unlike [method@GLib.KeyFile.set_value], this function handles characters
         /// that need escaping, such as newlines.
-        /// </summary>
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2671,15 +2841,20 @@ namespace GISharp.Lib.GLib
             var @string_ = (byte*)@string.UnsafeHandle;
             g_key_file_set_string(keyFile_, groupName_, key_, @string_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Associates a list of string values for @key under @group_name.
+        /// </summary>
+        /// <remarks>
+        /// <para>
         /// If @key cannot be found then it is created.
         /// If @group_name cannot be found then it is created.
-        /// </summary>
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2688,7 +2863,8 @@ namespace GISharp.Lib.GLib
         /// a key
         /// </param>
         /// <param name="list">
-        /// an array of string values
+        /// an array
+        ///    of string values
         /// </param>
         /// <param name="length">
         /// number of string values in @list
@@ -2731,15 +2907,20 @@ namespace GISharp.Lib.GLib
                 var length_ = (nuint)list.Length;
                 g_key_file_set_string_list(keyFile_, groupName_, key_, list_, length_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
         /// Associates a new integer value with @key under @group_name.
-        /// If @key cannot be found then it is created.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @key cannot be found then it is created.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2780,6 +2961,7 @@ namespace GISharp.Lib.GLib
             var value_ = (ulong)value;
             g_key_file_set_uint64(keyFile_, groupName_, key_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2790,11 +2972,11 @@ namespace GISharp.Lib.GLib
         /// If @key cannot be found then it is created. If @group_name cannot
         /// be found then it is created. To set an UTF-8 string which may contain
         /// characters that need escaping (such as newlines or spaces), use
-        /// g_key_file_set_string().
+        /// [method@GLib.KeyFile.set_string].
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="groupName">
         /// a group name
@@ -2835,30 +3017,29 @@ namespace GISharp.Lib.GLib
             var value_ = (byte*)value.UnsafeHandle;
             g_key_file_set_value(keyFile_, groupName_, key_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// This function outputs @key_file as a string.
+        /// Outputs @key_file as a string.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Note that this function never reports an error,
-        /// so it is safe to pass %NULL as @error.
+        /// Note that this function never reports an error.
         /// </para>
         /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         /// <param name="length">
         /// return location for the length of the
-        ///   returned string, or %NULL
+        ///   returned string, or `NULL` to ignore
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// a newly allocated string holding
-        ///   the contents of the #GKeyFile
+        /// a newly allocated string holding the contents of the key file
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.6")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -2894,15 +3075,21 @@ namespace GISharp.Lib.GLib
 
             length = (int)length_;
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Decreases the reference count of @key_file by 1. If the reference count
-        /// reaches zero, frees the key file and all its allocated memory.
+        /// Decreases the reference count of @key_file by 1.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If the reference count reaches zero, frees the key file and all its allocated
+        /// memory.
+        /// </para>
+        /// </remarks>
         /// <param name="keyFile">
-        /// a #GKeyFile
+        /// a key file
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -2910,7 +3097,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         private static extern void g_key_file_unref(
         /* <type name="KeyFile" type="GKeyFile*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GLib.KeyFile.UnmanagedStruct* keyFile);
 
         /// <inheritdoc/>

@@ -38,22 +38,27 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a new #GBytes from @data.
+        /// Creates a new [struct@GLib.Bytes] from @data.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// @data is copied. If @size is 0, @data may be %NULL.
+        /// @data is copied. If @size is 0, @data may be `NULL`.
+        /// </para>
+        /// <para>
+        /// As an optimization, [ctor@GLib.Bytes.new] may avoid an extra allocation by
+        /// copying the data within the resulting bytes structure if sufficiently small
+        /// (since GLib 2.84).
         /// </para>
         /// </remarks>
         /// <param name="data">
         /// 
-        ///        the data to be used for the bytes
+        ///   the data to be used for the bytes
         /// </param>
         /// <param name="size">
         /// the size of @data
         /// </param>
         /// <returns>
-        /// a new #GBytes
+        /// a new [struct@GLib.Bytes]
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -91,33 +96,97 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a new #GBytes from @data.
+        /// Creates a [struct@GLib.Bytes] which is a subsection of another `GBytes`.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// After this call, @data belongs to the bytes and may no longer be
-        /// modified by the caller.  g_free() will be called on @data when the
-        /// bytes is no longer in use. Because of this @data must have been created by
-        /// a call to g_malloc(), g_malloc0() or g_realloc() or by one of the many
-        /// functions that wrap these calls (such as g_new(), g_strdup(), etc).
+        /// The @offset + @length may not be longer than the size of @bytes.
         /// </para>
         /// <para>
-        /// For creating #GBytes with memory from other allocators, see
-        /// g_bytes_new_with_free_func().
+        /// A reference to @bytes will be held by the newly created `GBytes` until
+        /// the byte data is no longer needed.
         /// </para>
         /// <para>
-        /// @data may be %NULL if @size is 0.
+        /// Since 2.56, if @offset is 0 and @length matches the size of @bytes, then
+        /// @bytes will be returned with the reference count incremented by 1. If @bytes
+        /// is a slice of another `GBytes`, then the resulting `GBytes` will reference
+        /// the same `GBytes` instead of @bytes. This allows consumers to simplify the
+        /// usage of `GBytes` when asynchronously writing to streams.
+        /// </para>
+        /// </remarks>
+        /// <param name="bytes">
+        /// a [struct@GLib.Bytes]
+        /// </param>
+        /// <param name="offset">
+        /// offset which subsection starts at
+        /// </param>
+        /// <param name="length">
+        /// length of subsection
+        /// </param>
+        /// <returns>
+        /// a new [struct@GLib.Bytes]
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.32")]
+        [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Bytes" type="GBytes*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.GLib.Bytes.UnmanagedStruct* g_bytes_new_from_bytes(
+        /* <type name="Bytes" type="GBytes*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.GLib.Bytes.UnmanagedStruct* bytes,
+        /* <type name="gsize" type="gsize" /> */
+        /* transfer-ownership:none direction:in */
+        nuint offset,
+        /* <type name="gsize" type="gsize" /> */
+        /* transfer-ownership:none direction:in */
+        nuint length);
+        static partial void CheckNewFromBytesArgs(GISharp.Lib.GLib.Bytes bytes, int offset, int length);
+
+        [GISharp.Runtime.SinceAttribute("2.32")]
+        static GISharp.Lib.GLib.Bytes.UnmanagedStruct* NewFromBytes(GISharp.Lib.GLib.Bytes bytes, int offset, int length)
+        {
+            CheckNewFromBytesArgs(bytes, offset, length);
+            var bytes_ = (GISharp.Lib.GLib.Bytes.UnmanagedStruct*)bytes.UnsafeHandle;
+            var offset_ = (nuint)offset;
+            var length_ = (nuint)length;
+            var ret_ = g_bytes_new_from_bytes(bytes_,offset_,length_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(bytes);
+            return ret_;
+        }
+
+        /// <include file="Bytes.xmldoc" path="declaration/member[@name='Bytes.Bytes(GISharp.Lib.GLib.Bytes,int,int)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.32")]
+        public Bytes(GISharp.Lib.GLib.Bytes bytes, int offset, int length) : this((System.IntPtr)NewFromBytes(bytes, offset, length), GISharp.Runtime.Transfer.Full)
+        {
+        }
+
+        /// <summary>
+        /// Creates a new [struct@GLib.Bytes] from @data.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// After this call, @data belongs to the `GBytes` and may no longer be
+        /// modified by the caller. The memory of @data has to be dynamically
+        /// allocated and will eventually be freed with [func@GLib.free].
+        /// </para>
+        /// <para>
+        /// For creating `GBytes` with memory from other allocators, see
+        /// [ctor@GLib.Bytes.new_with_free_func].
+        /// </para>
+        /// <para>
+        /// @data may be `NULL` if @size is 0.
         /// </para>
         /// </remarks>
         /// <param name="data">
         /// 
-        ///        the data to be used for the bytes
+        ///   the data to be used for the bytes
         /// </param>
         /// <param name="size">
         /// the size of @data
         /// </param>
         /// <returns>
-        /// a new #GBytes
+        /// a new [struct@GLib.Bytes]
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -153,7 +222,7 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a #GBytes from @data.
+        /// Creates a [struct@GLib.Bytes] from @data.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -165,12 +234,12 @@ namespace GISharp.Lib.GLib
         /// been called to indicate that the bytes is no longer in use.
         /// </para>
         /// <para>
-        /// @data may be %NULL if @size is 0.
+        /// @data may be `NULL` if @size is 0.
         /// </para>
         /// </remarks>
         /// <param name="data">
         /// 
-        ///        the data to be used for the bytes
+        ///   the data to be used for the bytes
         /// </param>
         /// <param name="size">
         /// the size of @data
@@ -182,7 +251,7 @@ namespace GISharp.Lib.GLib
         /// data to pass to @free_func
         /// </param>
         /// <returns>
-        /// a new #GBytes
+        /// a new [struct@GLib.Bytes]
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -205,11 +274,12 @@ namespace GISharp.Lib.GLib
         System.IntPtr userData);
 
         /// <summary>
-        /// Compares the two #GBytes values.
+        /// Compares the two [struct@GLib.Bytes] values.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function can be used to sort GBytes instances in lexicographical order.
+        /// This function can be used to sort `GBytes` instances in lexicographical
+        /// order.
         /// </para>
         /// <para>
         /// If @bytes1 and @bytes2 have different length but the shorter one is a
@@ -220,15 +290,14 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="bytes1">
-        /// a pointer to a #GBytes
+        /// a pointer to a [struct@GLib.Bytes]
         /// </param>
         /// <param name="bytes2">
-        /// a pointer to a #GBytes to compare with @bytes1
+        /// a pointer to a [struct@GLib.Bytes] to compare with @bytes1
         /// </param>
         /// <returns>
         /// a negative value if @bytes1 is less than @bytes2, a positive value
-        ///          if @bytes1 is greater than @bytes2, and zero if @bytes1 is equal to
-        ///          @bytes2
+        ///   if @bytes1 is greater than @bytes2, and zero if @bytes1 is equal to @bytes2
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -253,6 +322,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_bytes_compare(bytes1_,bytes2_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(bytes1);
+            System.GC.KeepAlive(bytes2);
             return ret;
         }
 
@@ -293,23 +364,24 @@ namespace GISharp.Lib.GLib
         private static extern GISharp.Runtime.GType g_bytes_get_type();
 
         /// <summary>
-        /// Compares the two #GBytes values being pointed to and returns
-        /// %TRUE if they are equal.
+        /// Compares the two [struct@GLib.Bytes] values being pointed to and returns
+        /// `TRUE` if they are equal.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function can be passed to g_hash_table_new() as the @key_equal_func
-        /// parameter, when using non-%NULL #GBytes pointers as keys in a #GHashTable.
+        /// This function can be passed to [func@GLib.HashTable.new] as the
+        /// @key_equal_func parameter, when using non-`NULL` `GBytes` pointers as keys in
+        /// a [struct@GLib.HashTable].
         /// </para>
         /// </remarks>
         /// <param name="bytes1">
-        /// a pointer to a #GBytes
+        /// a pointer to a [struct@GLib.Bytes]
         /// </param>
         /// <param name="bytes2">
-        /// a pointer to a #GBytes to compare with @bytes1
+        /// a pointer to a [struct@GLib.Bytes] to compare with @bytes1
         /// </param>
         /// <returns>
-        /// %TRUE if the two keys match.
+        /// `TRUE` if the two keys match.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -339,6 +411,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_bytes_equal(bytes1_,bytes2_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(bytes2);
             return ret;
         }
 
@@ -366,27 +440,30 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Get the byte data in the #GBytes. This data should not be modified.
+        /// Get the byte data in the [struct@GLib.Bytes].
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function will always return the same pointer for a given #GBytes.
+        /// This data should not be modified.
         /// </para>
         /// <para>
-        /// %NULL may be returned if @size is 0. This is not guaranteed, as the #GBytes
-        /// may represent an empty string with @data non-%NULL and @size as 0. %NULL will
-        /// not be returned if @size is non-zero.
+        /// This function will always return the same pointer for a given `GBytes`.
+        /// </para>
+        /// <para>
+        /// `NULL` may be returned if @size is 0. This is not guaranteed, as the `GBytes`
+        /// may represent an empty string with @data non-`NULL` and @size as 0. `NULL`
+        /// will not be returned if @size is non-zero.
         /// </para>
         /// </remarks>
         /// <param name="bytes">
-        /// a #GBytes
+        /// a [struct@GLib.Bytes]
         /// </param>
         /// <param name="size">
         /// location to return size of byte data
         /// </param>
         /// <returns>
         /// 
-        ///          a pointer to the byte data, or %NULL
+        ///   a pointer to the byte data
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -412,6 +489,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_bytes_get_data(bytes_,&size_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new System.ReadOnlySpan<byte>(ret_, (int)size_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -425,26 +503,26 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// <para>
         /// @n_elements may be zero, but @element_size must always be non-zero.
-        /// Ideally, @element_size is a static constant (eg: sizeof a struct).
+        /// Ideally, @element_size is a static constant (eg: `sizeof` a struct).
         /// </para>
         /// <para>
         /// This function does careful bounds checking (including checking for
-        /// arithmetic overflows) and returns a non-%NULL pointer if the
+        /// arithmetic overflows) and returns a non-`NULL` pointer if the
         /// specified region lies entirely within the @bytes. If the region is
-        /// in some way out of range, or if an overflow has occurred, then %NULL
+        /// in some way out of range, or if an overflow has occurred, then `NULL`
         /// is returned.
         /// </para>
         /// <para>
         /// Note: it is possible to have a valid zero-size region. In this case,
         /// the returned pointer will be equal to the base pointer of the data of
-        /// @bytes, plus @offset.  This will be non-%NULL except for the case
+        /// @bytes, plus @offset.  This will be non-`NULL` except for the case
         /// where @bytes itself was a zero-sized region.  Since it is unlikely
         /// that you will be using this function to check for a zero-sized region
-        /// in a zero-sized @bytes, %NULL effectively always means "error".
+        /// in a zero-sized @bytes, `NULL` effectively always means ‘error’.
         /// </para>
         /// </remarks>
         /// <param name="bytes">
-        /// a #GBytes
+        /// a [struct@GLib.Bytes]
         /// </param>
         /// <param name="elementSize">
         /// a non-zero element size
@@ -456,7 +534,7 @@ namespace GISharp.Lib.GLib
         /// the number of elements in the region
         /// </param>
         /// <returns>
-        /// the requested region, or %NULL in case of an error
+        /// the requested region, or `NULL` in case of an error
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.70")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -489,19 +567,20 @@ namespace GISharp.Lib.GLib
             var ret_ = g_bytes_get_region(bytes_,elementSize_,offset_,nElements_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.IntPtr)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Get the size of the byte data in the #GBytes.
+        /// Get the size of the byte data in the [struct@GLib.Bytes].
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function will always return the same value for a given #GBytes.
+        /// This function will always return the same value for a given `GBytes`.
         /// </para>
         /// </remarks>
         /// <param name="bytes">
-        /// a #GBytes
+        /// a [struct@GLib.Bytes]
         /// </param>
         /// <returns>
         /// the size
@@ -524,20 +603,22 @@ namespace GISharp.Lib.GLib
             var ret_ = g_bytes_get_size(bytes_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Creates an integer hash code for the byte data in the #GBytes.
+        /// Creates an integer hash code for the byte data in the [struct@GLib.Bytes].
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function can be passed to g_hash_table_new() as the @key_hash_func
-        /// parameter, when using non-%NULL #GBytes pointers as keys in a #GHashTable.
+        /// This function can be passed to [func@GLib.HashTable.new] as the
+        /// @key_hash_func parameter, when using non-`NULL` `GBytes` pointers as keys in
+        /// a [struct@GLib.HashTable].
         /// </para>
         /// </remarks>
         /// <param name="bytes">
-        /// a pointer to a #GBytes key
+        /// a pointer to a [struct@GLib.Bytes] key
         /// </param>
         /// <returns>
         /// a hash value corresponding to the key.
@@ -561,65 +642,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_bytes_hash(bytes_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.Int32)ret_;
-            return ret;
-        }
-
-        /// <summary>
-        /// Creates a #GBytes which is a subsection of another #GBytes. The @offset +
-        /// @length may not be longer than the size of @bytes.
-        /// </summary>
-        /// <remarks>
-        /// <para>
-        /// A reference to @bytes will be held by the newly created #GBytes until
-        /// the byte data is no longer needed.
-        /// </para>
-        /// <para>
-        /// Since 2.56, if @offset is 0 and @length matches the size of @bytes, then
-        /// @bytes will be returned with the reference count incremented by 1. If @bytes
-        /// is a slice of another #GBytes, then the resulting #GBytes will reference
-        /// the same #GBytes instead of @bytes. This allows consumers to simplify the
-        /// usage of #GBytes when asynchronously writing to streams.
-        /// </para>
-        /// </remarks>
-        /// <param name="bytes">
-        /// a #GBytes
-        /// </param>
-        /// <param name="offset">
-        /// offset which subsection starts at
-        /// </param>
-        /// <param name="length">
-        /// length of subsection
-        /// </param>
-        /// <returns>
-        /// a new #GBytes
-        /// </returns>
-        [GISharp.Runtime.SinceAttribute("2.32")]
-        [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="Bytes" type="GBytes*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
-        private static extern GISharp.Lib.GLib.Bytes.UnmanagedStruct* g_bytes_new_from_bytes(
-        /* <type name="Bytes" type="GBytes*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
-        GISharp.Lib.GLib.Bytes.UnmanagedStruct* bytes,
-        /* <type name="gsize" type="gsize" /> */
-        /* transfer-ownership:none direction:in */
-        nuint offset,
-        /* <type name="gsize" type="gsize" /> */
-        /* transfer-ownership:none direction:in */
-        nuint length);
-        partial void CheckNewFromBytesArgs(int offset, int length);
-
-        /// <include file="Bytes.xmldoc" path="declaration/member[@name='Bytes.NewFromBytes(int,int)']/*" />
-        [GISharp.Runtime.SinceAttribute("2.32")]
-        public GISharp.Lib.GLib.Bytes NewFromBytes(int offset, int length)
-        {
-            CheckNewFromBytesArgs(offset, length);
-            var bytes_ = (GISharp.Lib.GLib.Bytes.UnmanagedStruct*)UnsafeHandle;
-            var offset_ = (nuint)offset;
-            var length_ = (nuint)length;
-            var ret_ = g_bytes_new_from_bytes(bytes_,offset_,length_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.Bytes.GetInstance<GISharp.Lib.GLib.Bytes>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -627,10 +650,10 @@ namespace GISharp.Lib.GLib
         /// Increase the reference count on @bytes.
         /// </summary>
         /// <param name="bytes">
-        /// a #GBytes
+        /// a [struct@GLib.Bytes]
         /// </param>
         /// <returns>
-        /// the #GBytes
+        /// the [struct@GLib.Bytes]
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -648,11 +671,16 @@ namespace GISharp.Lib.GLib
         public override System.IntPtr Take() => (System.IntPtr)g_bytes_ref((GISharp.Lib.GLib.Bytes.UnmanagedStruct*)UnsafeHandle);
 
         /// <summary>
-        /// Releases a reference on @bytes.  This may result in the bytes being
-        /// freed. If @bytes is %NULL, it will return immediately.
+        /// Releases a reference on @bytes.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This may result in the bytes being freed. If @bytes is `NULL`, it will
+        /// return immediately.
+        /// </para>
+        /// </remarks>
         /// <param name="bytes">
-        /// a #GBytes
+        /// a [struct@GLib.Bytes]
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -676,27 +704,30 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Unreferences the bytes, and returns a new mutable #GByteArray containing
-        /// the same byte data.
+        /// Unreferences the bytes, and returns a new mutable [struct@GLib.ByteArray]
+        /// containing the same byte data.
         /// </summary>
         /// <remarks>
         /// <para>
         /// As an optimization, the byte data is transferred to the array without copying
-        /// if this was the last reference to bytes and bytes was created with
-        /// g_bytes_new(), g_bytes_new_take() or g_byte_array_free_to_bytes(). In all
-        /// other cases the data is copied.
+        /// if this was the last reference to @bytes and @bytes was created with
+        /// [ctor@GLib.Bytes.new], [ctor@GLib.Bytes.new_take] or
+        /// [func@GLib.ByteArray.free_to_bytes] and the buffer was larger than the size
+        /// [struct@GLib.Bytes] may internalize within its allocation. In all other cases
+        /// the data is copied.
         /// </para>
         /// <para>
         /// Do not use it if @bytes contains more than %G_MAXUINT
-        /// bytes. #GByteArray stores the length of its data in #guint, which
-        /// may be shorter than #gsize, that @bytes is using.
+        /// bytes. [struct@GLib.ByteArray] stores the length of its data in `guint`,
+        /// which may be shorter than `gsize`, that @bytes is using.
         /// </para>
         /// </remarks>
         /// <param name="bytes">
-        /// a #GBytes
+        /// a [struct@GLib.Bytes]
         /// </param>
         /// <returns>
-        /// a new mutable #GByteArray containing the same byte data
+        /// a new mutable [struct@GLib.ByteArray] containing
+        ///   the same byte data
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -719,6 +750,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_bytes_unref_to_array(bytes_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.ByteArray.GetInstance<GISharp.Lib.GLib.ByteArray>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -729,20 +761,22 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// <para>
         /// As an optimization, the byte data is returned without copying if this was
-        /// the last reference to bytes and bytes was created with g_bytes_new(),
-        /// g_bytes_new_take() or g_byte_array_free_to_bytes(). In all other cases the
-        /// data is copied.
+        /// the last reference to @bytes and @bytes was created with
+        /// [ctor@GLib.Bytes.new], [ctor@GLib.Bytes.new_take] or
+        /// [func@GLib.ByteArray.free_to_bytes] and the buffer was larger than the size
+        /// [struct@GLib.Bytes] may internalize within its allocation. In all other cases
+        /// the data is copied.
         /// </para>
         /// </remarks>
         /// <param name="bytes">
-        /// a #GBytes
+        /// a [struct@GLib.Bytes]
         /// </param>
         /// <param name="size">
         /// location to place the length of the returned data
         /// </param>
         /// <returns>
-        /// a pointer to the same byte data, which should be
-        ///          freed with g_free()
+        /// 
+        ///   a pointer to the same byte data, which should be freed with [func@GLib.free]
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -769,6 +803,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_bytes_unref_to_data(bytes_,&size_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.CArray<byte>((System.IntPtr)ret_, (int)size_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

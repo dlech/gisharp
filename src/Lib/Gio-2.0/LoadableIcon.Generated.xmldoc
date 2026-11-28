@@ -34,8 +34,8 @@ version of this function, see <see cref="LoadableIcon.Load(GISharp.Lib.Gio.ILoad
 an integer.
 </param>
 <param name="callback">
-a <see cref="AsyncReadyCallback"/> to call when the
-           request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -63,8 +63,8 @@ On error
 
 <member name='ILoadableIcon'>
 <summary>
-Extends the <see cref="IIcon"/> interface and adds the ability to
-load icons from streams.
+`GLoadableIcon` extends the [iface<c>gio</c>.Icon] interface and adds the ability
+to load icons from streams.
 </summary>
 </member>
 

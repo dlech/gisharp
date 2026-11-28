@@ -8,16 +8,16 @@
 
 # Move functions to static-class
 - !move-element
-  xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'unix_signal_') and not(starts-with(@name,'unix_signal_source_'))]
+  xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'signal_') and not(starts-with(@name,'signal_source_'))]
   new-parent-xpath: gi:repository/gi:namespace/gs:static-class[@name='UnixSignal']
 - !change-attribute
   name: name
-  regex:  unix_signal_(.*)
+  regex:  signal_(.*)
   replace: $1
   xpath: gi:repository/gi:namespace/gs:static-class[@name='UnixSignal']/gi:function
 - !change-attribute
   name: shadows
-  regex:  unix_signal_(.*)
+  regex:  signal_(.*)
   replace: $1
   xpath: gi:repository/gi:namespace/gs:static-class[@name='UnixSignal']/gi:function[@shadows!=""]
 

@@ -42,7 +42,25 @@ namespace GISharp.Lib.Gtk
         /// <include file="AccessibleRelation.xmldoc" path="declaration/member[@name='AccessibleRelation.RowSpan']/*" />
         RowSpan = 16,
         /// <include file="AccessibleRelation.xmldoc" path="declaration/member[@name='AccessibleRelation.SetSize']/*" />
-        SetSize = 17
+        SetSize = 17,
+        /// <include file="AccessibleRelation.xmldoc" path="declaration/member[@name='AccessibleRelation.LabelFor']/*" />
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        LabelFor = 18,
+        /// <include file="AccessibleRelation.xmldoc" path="declaration/member[@name='AccessibleRelation.DescriptionFor']/*" />
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        DescriptionFor = 19,
+        /// <include file="AccessibleRelation.xmldoc" path="declaration/member[@name='AccessibleRelation.ControlledBy']/*" />
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        ControlledBy = 20,
+        /// <include file="AccessibleRelation.xmldoc" path="declaration/member[@name='AccessibleRelation.DetailsFor']/*" />
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        DetailsFor = 21,
+        /// <include file="AccessibleRelation.xmldoc" path="declaration/member[@name='AccessibleRelation.ErrorMessageFor']/*" />
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        ErrorMessageFor = 22,
+        /// <include file="AccessibleRelation.xmldoc" path="declaration/member[@name='AccessibleRelation.FlowFrom']/*" />
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        FlowFrom = 23
     }
 
     /// <summary>
@@ -52,20 +70,36 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_accessible_relation_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_accessible_relation_get_type();
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+
+        /// <summary>
+        /// Initializes @value with the appropriate type for the @relation.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is mostly meant for language bindings, in conjunction
+        /// with gtk_accessible_update_relation_value().
+        /// </para>
+        /// </remarks>
+        /// <param name="relation">
+        /// a `GtkAccessibleRelation`
+        /// </param>
+        /// <param name="value">
+        /// an uninitialized `GValue`
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         private static extern void gtk_accessible_relation_init_value(
-/* <type name="AccessibleRelation" type="GtkAccessibleRelation" /> */
-/* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.AccessibleRelation relation,
-/* <type name="GObject.Value" type="GValue*" is-pointer="1" /> */
-/* transfer-ownership:none direction:in */
-GISharp.Lib.GObject.Value* value);
+        /* <type name="AccessibleRelation" type="GtkAccessibleRelation" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.AccessibleRelation relation,
+        /* <type name="GObject.Value" type="GValue*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.GObject.Value* value);
         static partial void CheckInitValueArgs(this GISharp.Lib.Gtk.AccessibleRelation relation, ref GISharp.Lib.GObject.Value value);
 
         /// <include file="AccessibleRelation.xmldoc" path="declaration/member[@name='AccessibleRelationExtensions.InitValue(GISharp.Lib.Gtk.AccessibleRelation,GISharp.Lib.GObject.Value)']/*" />

@@ -36,10 +36,10 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a new #GByteArray with a reference count of 1.
+        /// Creates a new `GByteArray` with a reference count of 1.
         /// </summary>
         /// <returns>
-        /// the new #GByteArray
+        /// The new `GByteArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
@@ -63,24 +63,26 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Create byte array containing the data. The data will be owned by the array
-        /// and will be freed with g_free(), i.e. it could be allocated using g_strdup().
+        /// Creates a byte array containing the @data.
+        /// After this call, @data belongs to the `GByteArray` and may no longer be
+        /// modified by the caller. The memory of @data has to be dynamically
+        /// allocated and will eventually be freed with [func@GLib.free].
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Do not use it if @len is greater than %G_MAXUINT. #GByteArray
-        /// stores the length of its data in #guint, which may be shorter than
-        /// #gsize.
+        /// Do not use it if @len is greater than [`G_MAXUINT`](types.html#guint).
+        /// `GByteArray` stores the length of its data in `guint`, which may be shorter
+        /// than `gsize`.
         /// </para>
         /// </remarks>
         /// <param name="data">
-        /// byte data for the array
+        /// the byte data for the array
         /// </param>
         /// <param name="len">
-        /// length of @data
+        /// the length of @data
         /// </param>
         /// <returns>
-        /// a new #GByteArray
+        /// The new `GByteArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -118,16 +120,16 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a new #GByteArray with @reserved_size bytes preallocated.
+        /// Creates a new `GByteArray` with @reserved_size bytes preallocated.
         /// This avoids frequent reallocation, if you are going to add many
         /// bytes to the array. Note however that the size of the array is still
         /// 0.
         /// </summary>
         /// <param name="reservedSize">
-        /// number of bytes preallocated
+        /// the number of bytes preallocated
         /// </param>
         /// <returns>
-        /// the new #GByteArray
+        /// The new `GByteArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
@@ -160,11 +162,11 @@ namespace GISharp.Lib.GLib
         private static extern GISharp.Runtime.GType g_byte_array_get_type();
 
         /// <summary>
-        /// Adds the given bytes to the end of the #GByteArray.
+        /// Adds the given bytes to the end of the `GByteArray`.
         /// The array will grow in size automatically if necessary.
         /// </summary>
         /// <param name="array">
-        /// a #GByteArray
+        /// a byte array
         /// </param>
         /// <param name="data">
         /// the byte data to be added
@@ -173,13 +175,13 @@ namespace GISharp.Lib.GLib
         /// the number of bytes to add
         /// </param>
         /// <returns>
-        /// the #GByteArray
+        /// The `GByteArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
 * </array> */
-        /* skip:1 transfer-ownership:full direction:in */
+        /* transfer-ownership:none skip:1 direction:in */
         private static extern GISharp.Lib.GLib.ByteArray.UnmanagedStruct* g_byte_array_append(
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
@@ -207,71 +209,62 @@ namespace GISharp.Lib.GLib
                 var len_ = (uint)data.Length;
                 g_byte_array_append(array_, data_, len_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
-        /// Frees the memory allocated by the #GByteArray. If @free_segment is
-        /// %TRUE it frees the actual byte data. If the reference count of
-        /// @array is greater than one, the #GByteArray wrapper is preserved but
+        /// Frees the memory allocated by the `GByteArray`. If @free_segment is
+        /// true it frees the actual byte data. If the reference count of
+        /// @array is greater than one, the `GByteArray` wrapper is preserved but
         /// the size of @array will be set to zero.
         /// </summary>
         /// <param name="array">
-        /// a #GByteArray
+        /// a byte array
         /// </param>
         /// <param name="freeSegment">
-        /// if %TRUE the actual byte data is freed as well
+        /// if true, the actual byte data is freed as well
         /// </param>
         /// <returns>
-        /// the element data if @free_segment is %FALSE, otherwise
-        ///          %NULL.  The element data should be freed using g_free().
+        /// The allocated element data if
+        ///   @free_segment is false, otherwise `NULL`.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="guint8" type="guint8*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* <array zero-terminated="1" type="guint8*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
+        /* transfer-ownership:full nullable:1 direction:in */
         private static extern byte* g_byte_array_free(
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GLib.ByteArray.UnmanagedStruct* array,
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean freeSegment);
-        partial void CheckFreeArgs(bool freeSegment);
-
-        /// <include file="ByteArray.xmldoc" path="declaration/member[@name='ByteArray.Free(bool)']/*" />
-        public ref readonly byte Free(bool freeSegment)
-        {
-            CheckFreeArgs(freeSegment);
-            var array_ = (GISharp.Lib.GLib.ByteArray.UnmanagedStruct*)UnsafeHandle;
-            var freeSegment_ = GISharp.Runtime.BooleanExtensions.ToBoolean(freeSegment);
-            var ret_ = g_byte_array_free(array_,freeSegment_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<byte>(ret_);
-            return ref ret;
-        }
 
         /// <summary>
-        /// Transfers the data from the #GByteArray into a new immutable #GBytes.
+        /// Transfers the data from the `GByteArray` into a new immutable
+        /// [struct@GLib.Bytes].
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The #GByteArray is freed unless the reference count of @array is greater
-        /// than one, the #GByteArray wrapper is preserved but the size of @array
-        /// will be set to zero.
+        /// The `GByteArray` is freed unless the reference count of @array is greater
+        /// than one, in which the `GByteArray` wrapper is preserved but the size of
+        /// @array will be set to zero.
         /// </para>
         /// <para>
-        /// This is identical to using g_bytes_new_take() and g_byte_array_free()
-        /// together.
+        /// This is identical to using [ctor@GLib.Bytes.new_take] and
+        /// [func@GLib.ByteArray.free] together.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GByteArray
+        /// a byte array
         /// </param>
         /// <returns>
-        /// a new immutable #GBytes representing same
-        ///     byte data that was in the array
+        /// The new immutable [struct@GLib.Bytes] representing
+        ///   same byte data that was in the array
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.32")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -294,15 +287,16 @@ namespace GISharp.Lib.GLib
             var ret_ = g_byte_array_free_to_bytes(array_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Bytes.GetInstance<GISharp.Lib.GLib.Bytes>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Adds the given data to the start of the #GByteArray.
+        /// Adds the given data to the start of the `GByteArray`.
         /// The array will grow in size automatically if necessary.
         /// </summary>
         /// <param name="array">
-        /// a #GByteArray
+        /// a byte array
         /// </param>
         /// <param name="data">
         /// the byte data to be added
@@ -311,13 +305,13 @@ namespace GISharp.Lib.GLib
         /// the number of bytes to add
         /// </param>
         /// <returns>
-        /// the #GByteArray
+        /// The `GByteArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
 * </array> */
-        /* skip:1 transfer-ownership:full direction:in */
+        /* transfer-ownership:none skip:1 direction:in */
         private static extern GISharp.Lib.GLib.ByteArray.UnmanagedStruct* g_byte_array_prepend(
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
@@ -345,6 +339,7 @@ namespace GISharp.Lib.GLib
                 var len_ = (uint)data.Length;
                 g_byte_array_prepend(array_, data_, len_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -353,10 +348,10 @@ namespace GISharp.Lib.GLib
         /// This function is thread-safe and may be called from any thread.
         /// </summary>
         /// <param name="array">
-        /// A #GByteArray
+        /// a byte array
         /// </param>
         /// <returns>
-        /// The passed in #GByteArray
+        /// The passed in `GByteArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.22")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -378,23 +373,23 @@ namespace GISharp.Lib.GLib
         public override System.IntPtr Take() => (System.IntPtr)g_byte_array_ref((GISharp.Lib.GLib.ByteArray.UnmanagedStruct*)UnsafeHandle);
 
         /// <summary>
-        /// Removes the byte at the given index from a #GByteArray.
+        /// Removes the byte at the given index from a `GByteArray`.
         /// The following bytes are moved down one place.
         /// </summary>
         /// <param name="array">
-        /// a #GByteArray
+        /// a byte array
         /// </param>
         /// <param name="index">
         /// the index of the byte to remove
         /// </param>
         /// <returns>
-        /// the #GByteArray
+        /// The `GByteArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
 * </array> */
-        /* skip:1 transfer-ownership:full direction:in */
+        /* transfer-ownership:none skip:1 direction:in */
         private static extern GISharp.Lib.GLib.ByteArray.UnmanagedStruct* g_byte_array_remove_index(
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
@@ -414,28 +409,29 @@ namespace GISharp.Lib.GLib
             var index_ = (uint)index;
             g_byte_array_remove_index(array_, index_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Removes the byte at the given index from a #GByteArray. The last
+        /// Removes the byte at the given index from a `GByteArray`. The last
         /// element in the array is used to fill in the space, so this function
-        /// does not preserve the order of the #GByteArray. But it is faster
-        /// than g_byte_array_remove_index().
+        /// does not preserve the order of the `GByteArray`. But it is faster
+        /// than [func@GLib.ByteArray.remove_index].
         /// </summary>
         /// <param name="array">
-        /// a #GByteArray
+        /// a byte array
         /// </param>
         /// <param name="index">
         /// the index of the byte to remove
         /// </param>
         /// <returns>
-        /// the #GByteArray
+        /// The `GByteArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
 * </array> */
-        /* skip:1 transfer-ownership:full direction:in */
+        /* transfer-ownership:none skip:1 direction:in */
         private static extern GISharp.Lib.GLib.ByteArray.UnmanagedStruct* g_byte_array_remove_index_fast(
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
@@ -455,14 +451,15 @@ namespace GISharp.Lib.GLib
             var index_ = (uint)index;
             g_byte_array_remove_index_fast(array_, index_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Removes the given number of bytes starting at the given index from a
-        /// #GByteArray.  The following elements are moved to close the gap.
+        /// `GByteArray`. The following elements are moved to close the gap.
         /// </summary>
         /// <param name="array">
-        /// a @GByteArray
+        /// a byte array
         /// </param>
         /// <param name="index">
         /// the index of the first byte to remove
@@ -471,14 +468,14 @@ namespace GISharp.Lib.GLib
         /// the number of bytes to remove
         /// </param>
         /// <returns>
-        /// the #GByteArray
+        /// The `GByteArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.4")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
 * </array> */
-        /* skip:1 transfer-ownership:full direction:in */
+        /* transfer-ownership:none skip:1 direction:in */
         private static extern GISharp.Lib.GLib.ByteArray.UnmanagedStruct* g_byte_array_remove_range(
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
@@ -503,25 +500,26 @@ namespace GISharp.Lib.GLib
             var length_ = (uint)length;
             g_byte_array_remove_range(array_, index_, length_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Sets the size of the #GByteArray, expanding it if necessary.
+        /// Sets the size of the `GByteArray`, expanding it if necessary.
         /// </summary>
         /// <param name="array">
-        /// a #GByteArray
+        /// a byte array
         /// </param>
         /// <param name="length">
-        /// the new size of the #GByteArray
+        /// the new size of the `GByteArray`
         /// </param>
         /// <returns>
-        /// the #GByteArray
+        /// The `GByteArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
 * </array> */
-        /* skip:1 transfer-ownership:full direction:in */
+        /* transfer-ownership:none skip:1 direction:in */
         private static extern GISharp.Lib.GLib.ByteArray.UnmanagedStruct* g_byte_array_set_size(
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
@@ -541,11 +539,12 @@ namespace GISharp.Lib.GLib
             var length_ = (uint)length;
             g_byte_array_set_size(array_, length_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Sorts a byte array, using @compare_func which should be a
-        /// qsort()-style comparison function (returns less than zero for first
+        /// `qsort()`-style comparison function (returns less than zero for first
         /// arg is less than second arg, zero for equal, greater than zero if
         /// first arg is greater than second arg).
         /// </summary>
@@ -559,10 +558,10 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GByteArray
+        /// a byte array
         /// </param>
         /// <param name="compareFunc">
-        /// comparison function
+        /// the comparison function
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -574,21 +573,21 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.ByteArray.UnmanagedStruct* array,
         /* <type name="CompareFunc" type="GCompareFunc" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none scope:call direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, int> compareFunc);
 
         /// <summary>
-        /// Like g_byte_array_sort(), but the comparison function takes an extra
+        /// Like [func@GLib.ByteArray.sort], but the comparison function takes an extra
         /// user data argument.
         /// </summary>
         /// <param name="array">
-        /// a #GByteArray
+        /// a byte array
         /// </param>
         /// <param name="compareFunc">
-        /// comparison function
+        /// the comparison function
         /// </param>
         /// <param name="userData">
-        /// data to pass to @compare_func
+        /// the data to pass to @compare_func
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -600,7 +599,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.ByteArray.UnmanagedStruct* array,
         /* <type name="CompareDataFunc" type="GCompareDataFunc" /> */
-        /* transfer-ownership:none closure:1 scope:call direction:in */
+        /* transfer-ownership:none scope:call closure:1 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr, int> compareFunc,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -613,7 +612,7 @@ namespace GISharp.Lib.GLib
         /// thread.
         /// </summary>
         /// <param name="array">
-        /// A #GByteArray
+        /// a byte array
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.22")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -623,7 +622,7 @@ namespace GISharp.Lib.GLib
         /* <array name="GLib.ByteArray" type="GByteArray*" is-pointer="1">
 *   <type name="guint8" type="guint8" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GLib.ByteArray.UnmanagedStruct* array);
 
         /// <inheritdoc/>

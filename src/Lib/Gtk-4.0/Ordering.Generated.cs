@@ -33,7 +33,7 @@ namespace GISharp.Lib.Gtk
         /// the corresponding `GtkOrdering`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("4.2")]
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Ordering" type="GtkOrdering" /> */
         /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.Gtk.Ordering gtk_ordering_from_cmpfunc(
@@ -54,7 +54,7 @@ namespace GISharp.Lib.Gtk
             return ret;
         }
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_ordering_get_type();

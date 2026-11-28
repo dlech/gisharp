@@ -12,7 +12,9 @@ namespace GISharp.Lib.Gtk
         /// <include file="PadActionType.xmldoc" path="declaration/member[@name='PadActionType.Ring']/*" />
         Ring = 1,
         /// <include file="PadActionType.xmldoc" path="declaration/member[@name='PadActionType.Strip']/*" />
-        Strip = 2
+        Strip = 2,
+        /// <include file="PadActionType.xmldoc" path="declaration/member[@name='PadActionType.Dial']/*" />
+        Dial = 3
     }
 
     /// <summary>
@@ -22,7 +24,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_pad_action_type_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_pad_action_type_get_type();

@@ -52,25 +52,34 @@ No emissions hooks are supported for this signal.
 
 <member name='SignalFlags.MustCollect'>
 <summary>
-Varargs signal emission will always collect the
-  arguments, even if there are no signal handlers connected.
+Varargs signal emission will always collect the arguments, even if there
+are no signal handlers connected.
 </summary>
 </member>
 
 <member name='SignalFlags.Deprecated'>
 <summary>
-The signal is deprecated and will be removed
-  in a future version. A warning will be generated if it is connected while
-  running with G_ENABLE_DIAGNOSTIC=1.
+The signal is deprecated and will be removed in a future version.
 </summary>
+<remarks>
+<para>
+A warning will be generated if it is connected while running with
+`G_ENABLE_DIAGNOSTIC=1`.
+</para>
+</remarks>
 </member>
 
 <member name='SignalFlags.AccumulatorFirstRun'>
 <summary>
-Only used in <see cref="SignalAccumulator"/> accumulator
-  functions for the <see cref="SignalInvocationHint"/>::run_type field to mark the first
-  call to the accumulator function for a signal emission.
+The signal accumulator was invoked for the first time.
 </summary>
+<remarks>
+<para>
+This flag is only used in [callback<c>gObject</c>.SignalAccumulator][accumulator functions]
+for the `run_type` field of the [struct<c>gObject</c>.SignalInvocationHint], to
+mark the first call to the accumulator function for a signal emission.
+</para>
+</remarks>
 </member>
 
 <member name='SignalFlags'>

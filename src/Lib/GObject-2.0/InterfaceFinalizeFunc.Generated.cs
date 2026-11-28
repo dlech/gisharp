@@ -43,6 +43,7 @@ namespace GISharp.Lib.GObject
                 var ifaceData_ = (System.IntPtr)ifaceData;
                 callback_(gIface_, ifaceData_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(gIface);
             }
 
             return managedCallback;

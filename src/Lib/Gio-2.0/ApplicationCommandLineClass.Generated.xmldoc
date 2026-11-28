@@ -12,6 +12,9 @@
 <member name='UnmanagedStruct.GetStdin'>
 </member>
 
+<member name='UnmanagedStruct.Done'>
+</member>
+
 <member name='UnmanagedStruct.Padding0'>
 </member>
 
@@ -42,9 +45,6 @@
 <member name='UnmanagedStruct.Padding9'>
 </member>
 
-<member name='UnmanagedStruct.Padding10'>
-</member>
-
 <member name='_PrintLiteral'>
 </member>
 
@@ -52,6 +52,9 @@
 </member>
 
 <member name='_GetStdin'>
+</member>
+
+<member name='_Done'>
 </member>
 
 <member name='ApplicationCommandLineClass'>

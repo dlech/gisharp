@@ -10,27 +10,74 @@ the parent class
 </member>
 
 <member name='UnmanagedStruct.Constructor'>
+<summary>
+the <c>constructor</c> function is called by g_object_new () to
+ complete the object initialization after all the construction properties are
+ set. The first thing a <c>constructor</c> implementation must do is chain up to the
+ <c>constructor</c> of the parent class. Overriding <c>constructor</c> should be rarely
+ needed, e.g. to handle construct properties, or to implement singletons.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.SetProperty'>
+<summary>
+the generic setter for all properties of this type. Should be
+ overridden for every type with properties. If implementations of
+ <c>setProperty</c> don't emit property change notification explicitly, this will
+ be done implicitly by the type system. However, if the notify signal is
+ emitted explicitly, the type system will not emit it a second time.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetProperty'>
+<summary>
+the generic getter for all properties of this type. Should be
+ overridden for every type with properties.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Dispose'>
+<summary>
+the <c>dispose</c> function is supposed to drop all references to other
+ objects, but keep the instance otherwise intact, so that client method
+ invocations still work. It may be run multiple times (due to reference
+ loops). Before returning, <c>dispose</c> should chain up to the <c>dispose</c> method
+ of the parent class.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Finalize'>
+<summary>
+instance finalization function, should finish the finalization of
+ the instance begun in <c>dispose</c> and chain up to the <c>finalize</c> method of the
+ parent class.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.DispatchPropertiesChanged'>
+<summary>
+emits property change notification for a bunch
+ of properties. Overriding <c>dispatchPropertiesChanged</c> should be rarely
+ needed.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Notify'>
+<summary>
+the class closure for the notify signal
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Constructed'>
+<summary>
+the <c>constructed</c> function is called by g_object_new() as the
+ final step of the object creation process.  At the point of the call, all
+ construction properties have been set on the object.  The purpose of this
+ call is to allow for object initialisation steps that can only be performed
+ after construction properties have been set.  <c>constructed</c> implementors
+ should chain up to the <c>constructed</c> call of their parent class to allow it
+ to complete its initialisation.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Flags'>
@@ -134,14 +181,14 @@ my_object_class_init (MyObjectClass *klass)
 </para>
 <para>
   obj_properties[PROP_FOO] =
-    g_param_spec_int ("foo", "Foo", "Foo",
+    g_param_spec_int ("foo", NULL, NULL,
                       -1, G_MAXINT,
                       0,
                       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 </para>
 <para>
   obj_properties[PROP_BAR] =
-    g_param_spec_string ("bar", "Bar", "Bar",
+    g_param_spec_string ("bar", NULL, NULL,
                          NULL,
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 </para>

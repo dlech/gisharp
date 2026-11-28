@@ -13,52 +13,52 @@ It goes as follows:
 1. The type is initially introduced (usually upon loading the module
    the first time, or by your main application that knows what modules
    introduces what types), like this:
-   |[&lt;!-- language="C" --&gt;
+   ```c
    new_type_id = g_type_register_dynamic (parent_type_id,
                                           "TypeName",
                                           new_type_plugin,
                                           type_flags);
-   ]|
-   where <c>newTypePlugin</c> is an implementation of the
-   <see cref="ITypePlugin"/> interface.
+   ```
+   where `new_type_plugin` is an implementation of the
+   `GTypePlugin` interface.
 </para>
 <para>
 2. The type's implementation is referenced, e.g. through
-   <see cref="TypeClass.Ref(GISharp.Runtime.GType)"/> or through g_type_create_instance() (this is
-   being called by g_object_new()) or through one of the above done on
-   a type derived from <c>newTypeId</c>.
+   [func<c>gObject</c>.TypeClass.ref] or through [func<c>gObject</c>.type_create_instance]
+   (this is being called by [ctor<c>gObject</c>.Object.new]) or through one of the above
+   done on a type derived from `new_type_id`.
 </para>
 <para>
-3. This causes the type system to load the type's implementation by
-   calling <see cref="TypePlugin.Use(GISharp.Lib.GObject.ITypePlugin)"/> and <see cref="TypePlugin.CompleteTypeInfo(GISharp.Lib.GObject.ITypePlugin,GISharp.Runtime.GType,ref GISharp.Lib.GObject.TypeInfo,ref GISharp.Lib.GObject.TypeValueTable)"/>
-   on <c>newTypePlugin</c>.
+3. This causes the type system to load the type's implementation by calling
+   [method<c>gObject</c>.TypePlugin.use] and [method<c>gObject</c>.TypePlugin.complete_type_info]
+   on `new_type_plugin`.
 </para>
 <para>
-4. At some point the type's implementation isn't required anymore,
-   e.g. after <see cref="TypeClass.Unref()"/> or <see cref="TypeExtensions.FreeInstance(GISharp.Lib.GObject.TypeInstance)"/> (called
-   when the reference count of an instance drops to zero).
+4. At some point the type's implementation isn't required anymore, e.g. after
+   [method<c>gObject</c>.TypeClass.unref] or [func<c>gObject</c>.type_free_instance]
+   (called when the reference count of an instance drops to zero).
 </para>
 <para>
 5. This causes the type system to throw away the information retrieved
-   from <see cref="TypePlugin.CompleteTypeInfo(GISharp.Lib.GObject.ITypePlugin,GISharp.Runtime.GType,ref GISharp.Lib.GObject.TypeInfo,ref GISharp.Lib.GObject.TypeValueTable)"/> and then it calls
-   <see cref="TypePlugin.Unuse(GISharp.Lib.GObject.ITypePlugin)"/> on <c>newTypePlugin</c>.
+   from [method<c>gObject</c>.TypePlugin.complete_type_info] and then it calls
+   [method<c>gObject</c>.TypePlugin.unuse] on `new_type_plugin`.
 </para>
 <para>
 6. Things may repeat from the second step.
 </para>
 <para>
-So basically, you need to implement a <see cref="ITypePlugin"/> type that
+So basically, you need to implement a `GTypePlugin` type that
 carries a use_count, once use_count goes from zero to one, you need
 to load the implementation to successfully handle the upcoming
-<see cref="TypePlugin.CompleteTypeInfo(GISharp.Lib.GObject.ITypePlugin,GISharp.Runtime.GType,ref GISharp.Lib.GObject.TypeInfo,ref GISharp.Lib.GObject.TypeValueTable)"/> call. Later, maybe after
+[method<c>gObject</c>.TypePlugin.complete_type_info] call. Later, maybe after
 succeeding use/unuse calls, once use_count drops to zero, you can
 unload the implementation again. The type system makes sure to call
-<see cref="TypePlugin.Use(GISharp.Lib.GObject.ITypePlugin)"/> and <see cref="TypePlugin.CompleteTypeInfo(GISharp.Lib.GObject.ITypePlugin,GISharp.Runtime.GType,ref GISharp.Lib.GObject.TypeInfo,ref GISharp.Lib.GObject.TypeValueTable)"/> again
-when the type is needed again.
+[method<c>gObject</c>.TypePlugin.use] and [method<c>gObject</c>.TypePlugin.complete_type_info]
+again when the type is needed again.
 </para>
 <para>
-#GTypeModule is an implementation of <see cref="ITypePlugin"/> that already
-implements most of this except for the actual module loading and
+[class<c>gObject</c>.TypeModule] is an implementation of `GTypePlugin` that
+already implements most of this except for the actual module loading and
 unloading. It even handles multiple registered types per module.
 </para>
 </remarks>

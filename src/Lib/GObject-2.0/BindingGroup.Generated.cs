@@ -123,6 +123,8 @@ namespace GISharp.Lib.GObject
             var flags_ = (GISharp.Lib.GObject.BindingFlags)flags;
             g_binding_group_bind(self_, sourceProperty_, target_, targetProperty_, flags_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(target);
         }
 
         /// <summary>
@@ -208,6 +210,10 @@ namespace GISharp.Lib.GObject
             var transformFrom_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)(transformFrom?.UnsafeHandle ?? System.IntPtr.Zero);
             g_binding_group_bind_with_closures(self_, sourceProperty_, target_, targetProperty_, flags_, transformTo_, transformFrom_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(target);
+            System.GC.KeepAlive(transformTo);
+            System.GC.KeepAlive(transformFrom);
         }
 
         /// <summary>
@@ -238,6 +244,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_binding_group_dup_source(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -280,6 +287,8 @@ namespace GISharp.Lib.GObject
             var source_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(source?.UnsafeHandle ?? System.IntPtr.Zero);
             g_binding_group_set_source(self_, source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(source);
         }
     }
 }

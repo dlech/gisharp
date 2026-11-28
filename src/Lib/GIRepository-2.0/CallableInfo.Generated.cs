@@ -75,6 +75,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_callable_info_can_throw_gerror(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -111,6 +112,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_callable_info_get_arg(info_,n_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GIRepository.ArgInfo.GetInstance<GISharp.Lib.GIRepository.ArgInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -140,6 +142,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_callable_info_get_caller_owns(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.GIRepository.Transfer)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -171,6 +174,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_callable_info_get_instance_ownership_transfer(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.GIRepository.Transfer)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -199,6 +203,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_callable_info_get_n_args(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -235,6 +240,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_callable_info_get_return_attribute(info_,name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -264,6 +270,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_callable_info_get_return_type(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GIRepository.TypeInfo.GetInstance<GISharp.Lib.GIRepository.TypeInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -310,7 +317,7 @@ namespace GISharp.Lib.GIRepository
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr function,
-        /* <array length="3" zero-terminated="0" type="const GIArgument*" is-pointer="1">
+        /* <array length="2" zero-terminated="0" type="const GIArgument*" is-pointer="1">
 *   <type name="Argument" type="GIArgument" />
 * </array> */
         /* transfer-ownership:none direction:in */
@@ -318,7 +325,7 @@ namespace GISharp.Lib.GIRepository
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int nInArgs,
-        /* <array length="5" zero-terminated="0" type="const GIArgument*" is-pointer="1">
+        /* <array length="4" zero-terminated="0" type="const GIArgument*" is-pointer="1">
 *   <type name="Argument" type="GIArgument" />
 * </array> */
         /* transfer-ownership:none direction:in */
@@ -377,6 +384,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_callable_info_is_method(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -441,6 +449,7 @@ namespace GISharp.Lib.GIRepository
                 name = new GISharp.Runtime.UnownedUtf8(name_);
                 value = new GISharp.Runtime.UnownedUtf8(value_);
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -530,6 +539,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_callable_info_may_return_null(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -558,6 +568,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_callable_info_skip_return(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

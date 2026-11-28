@@ -60,6 +60,34 @@ Floop in from the top
 </summary>
 </member>
 
+<member name='RevealerTransitionType.FadeSlideRight'>
+<summary>
+Combination of [enum<c>gtk</c>.RevealerTransitionType.CROSSFADE]
+and [enum<c>gtk</c>.RevealerTransitionType.SLIDE_RIGHT].
+</summary>
+</member>
+
+<member name='RevealerTransitionType.FadeSlideLeft'>
+<summary>
+Combination of [enum<c>gtk</c>.RevealerTransitionType.CROSSFADE]
+and [enum<c>gtk</c>.RevealerTransitionType.SLIDE_LEFT].
+</summary>
+</member>
+
+<member name='RevealerTransitionType.FadeSlideUp'>
+<summary>
+Combination of [enum<c>gtk</c>.RevealerTransitionType.CROSSFADE]
+and [enum<c>gtk</c>.RevealerTransitionType.SLIDE_UP].
+</summary>
+</member>
+
+<member name='RevealerTransitionType.FadeSlideDown'>
+<summary>
+Combination of [enum<c>gtk</c>.RevealerTransitionType.CROSSFADE]
+and [enum<c>gtk</c>.RevealerTransitionType.SLIDE_DOWN].
+</summary>
+</member>
+
 <member name='RevealerTransitionType'>
 <summary>
 These enumeration values describe the possible transitions

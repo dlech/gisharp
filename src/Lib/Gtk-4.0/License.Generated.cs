@@ -42,7 +42,9 @@ namespace GISharp.Lib.Gtk
         /// <include file="License.xmldoc" path="declaration/member[@name='License.Apache20']/*" />
         Apache20 = 16,
         /// <include file="License.xmldoc" path="declaration/member[@name='License.Mpl20']/*" />
-        Mpl20 = 17
+        Mpl20 = 17,
+        /// <include file="License.xmldoc" path="declaration/member[@name='License._0bsd']/*" />
+        _0bsd = 18
     }
 
     /// <summary>
@@ -52,7 +54,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_license_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_license_get_type();

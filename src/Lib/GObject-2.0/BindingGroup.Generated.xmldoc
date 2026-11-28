@@ -107,7 +107,7 @@ the source <see cref="Object"/>,
 
 <member name='BindingGroup'>
 <summary>
-The <see cref="BindingGroup"/> can be used to bind multiple properties
+`GBindingGroup` can be used to bind multiple properties
 from an object collectively.
 </summary>
 <remarks>
@@ -115,7 +115,7 @@ from an object collectively.
 Use the various methods to bind properties from a single source
 object to multiple destination objects. Properties can be bound
 bidirectionally and are connected when the source object is set
-with <see cref="BindingGroup.SetSource(GISharp.Lib.GObject.Object)"/>.
+with [method<c>gObject</c>.BindingGroup.set_source].
 </para>
 </remarks>
 </member>

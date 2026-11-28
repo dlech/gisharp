@@ -14,7 +14,7 @@ The action map takes its own reference on <paramref name="action"/>.
 </para>
 </remarks>
 <param name="action">
-a <see cref="IAction"/>
+a [iface<c>gio</c>.Action]
 </param>
 </member>
 
@@ -24,14 +24,14 @@ Looks up the action with the name <paramref name="actionName"/> in this instance
 </summary>
 <remarks>
 <para>
-If no such action exists, returns <c>null</c>.
+If no such action exists, returns `NULL`.
 </para>
 </remarks>
 <param name="actionName">
 the name of an action
 </param>
 <returns>
-a <see cref="IAction"/>, or <c>null</c>
+a [iface<c>gio</c>.Action]
 </returns>
 </member>
 
@@ -51,16 +51,19 @@ the name of the action
 
 <member name='IActionMap'>
 <summary>
-The GActionMap interface is implemented by <see cref="IActionGroup"/>
-implementations that operate by containing a number of
-named <see cref="IAction"/> instances, such as #GSimpleActionGroup.
+`GActionMap` is an interface for action containers.
 </summary>
 <remarks>
+<para>
+The `GActionMap` interface is implemented by [iface<c>gio</c>.ActionGroup]
+implementations that operate by containing a number of named
+[iface<c>gio</c>.Action] instances, such as [class<c>gio</c>.SimpleActionGroup].
+</para>
 <para>
 One useful application of this interface is to map the
 names of actions from various action groups to unique,
 prefixed names (e.g. by prepending "app." or "win.").
-This is the motivation for the 'Map' part of the interface
+This is the motivation for the ‘Map’ part of the interface
 name.
 </para>
 </remarks>
@@ -80,10 +83,10 @@ The action map takes its own reference on <paramref name="action"/>.
 </para>
 </remarks>
 <param name="actionMap">
-a <see cref="IActionMap"/>
+an action map
 </param>
 <param name="action">
-a <see cref="IAction"/>
+a [iface<c>gio</c>.Action]
 </param>
 </member>
 
@@ -93,17 +96,17 @@ Looks up the action with the name <paramref name="actionName"/> in <paramref nam
 </summary>
 <remarks>
 <para>
-If no such action exists, returns <c>null</c>.
+If no such action exists, returns `NULL`.
 </para>
 </remarks>
 <param name="actionMap">
-a <see cref="IActionMap"/>
+an action map
 </param>
 <param name="actionName">
 the name of an action
 </param>
 <returns>
-a <see cref="IAction"/>, or <c>null</c>
+a [iface<c>gio</c>.Action]
 </returns>
 </member>
 
@@ -117,7 +120,7 @@ If no action of this name is in the map then nothing happens.
 </para>
 </remarks>
 <param name="actionMap">
-a <see cref="IActionMap"/>
+an action map
 </param>
 <param name="actionName">
 the name of the action

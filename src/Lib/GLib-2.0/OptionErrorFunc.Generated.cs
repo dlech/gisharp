@@ -50,6 +50,8 @@ namespace GISharp.Lib.GLib
                     var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                     throw new GISharp.Lib.GLib.Error.Exception(error);
                 }
+                System.GC.KeepAlive(context);
+                System.GC.KeepAlive(group);
             }
 
             return managedCallback;

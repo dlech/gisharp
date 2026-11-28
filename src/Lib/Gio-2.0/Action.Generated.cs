@@ -41,18 +41,18 @@ namespace GISharp.Lib.Gio
         /// <remarks>
         /// <para>
         /// @action_name is valid if it consists only of alphanumeric characters,
-        /// plus '-' and '.'.  The empty string is not a valid action name.
+        /// plus `-` and `.`.  The empty string is not a valid action name.
         /// </para>
         /// <para>
-        /// It is an error to call this function with a non-utf8 @action_name.
-        /// @action_name must not be %NULL.
+        /// It is an error to call this function with a non-UTF-8 @action_name.
+        /// @action_name must not be `NULL`.
         /// </para>
         /// </remarks>
         /// <param name="actionName">
         /// a potential action name
         /// </param>
         /// <returns>
-        /// %TRUE if @action_name is valid
+        /// `TRUE` if @action_name is valid
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.38")]
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -100,7 +100,7 @@ namespace GISharp.Lib.Gio
         /// The third format is used to represent an action with any type of
         /// target value, including strings.  The target value follows the action
         /// name, surrounded in parens.  For example: `app.action(42)`.  The
-        /// target value is parsed using g_variant_parse().  If a tuple-typed
+        /// target value is parsed using [func@GLib.Variant.parse].  If a tuple-typed
         /// value is desired, it must be specified in the same way, resulting in
         /// two sets of parens, for example: `app.action((1,2,3))`.  A string
         /// target can be specified this way as well: `app.action('target')`.
@@ -108,12 +108,12 @@ namespace GISharp.Lib.Gio
         /// empty or contains characters other than alphanumerics, `-` and `.`.
         /// </para>
         /// <para>
-        /// If this function returns %TRUE, a non-%NULL value is guaranteed to be returned
-        /// in @action_name (if a pointer is passed in). A %NULL value may still be
+        /// If this function returns `TRUE`, a non-`NULL` value is guaranteed to be returned
+        /// in @action_name (if a pointer is passed in). A `NULL` value may still be
         /// returned in @target_value, as the @detailed_name may not contain a target.
         /// </para>
         /// <para>
-        /// If returned, the #GVariant in @target_value is guaranteed to not be floating.
+        /// If returned, the [type@GLib.Variant] in @target_value is guaranteed to not be floating.
         /// </para>
         /// </remarks>
         /// <param name="detailedName">
@@ -124,13 +124,13 @@ namespace GISharp.Lib.Gio
         /// </param>
         /// <param name="targetValue">
         /// the target value,
-        ///   or %NULL for no target
+        ///   or `NULL` for no target
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// %TRUE if successful, else %FALSE with @error set
+        /// `TRUE` if successful, else `FALSE` with @error set
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.38")]
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -180,7 +180,7 @@ namespace GISharp.Lib.Gio
         /// It is an error to call this function with an invalid action name.
         /// </para>
         /// <para>
-        /// This function is the opposite of g_action_parse_detailed_name().
+        /// This function is the opposite of [func@Gio.Action.parse_detailed_name].
         /// It will produce a string that can be parsed back to the @action_name
         /// and @target_value by that function.
         /// </para>
@@ -193,7 +193,7 @@ namespace GISharp.Lib.Gio
         /// a valid action name
         /// </param>
         /// <param name="targetValue">
-        /// a #GVariant target value, or %NULL
+        /// a [type@GLib.Variant] target value, or `NULL`
         /// </param>
         /// <returns>
         /// a detailed format string
@@ -221,6 +221,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_action_print_detailed_name(actionName_,targetValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(targetValue);
             return ret;
         }
 
@@ -289,14 +290,14 @@ namespace GISharp.Lib.Gio
         /// <para>
         /// @parameter must be the correct type of parameter for the action (ie:
         /// the parameter type given at construction time).  If the parameter
-        /// type was %NULL then @parameter must also be %NULL.
+        /// type was `NULL` then @parameter must also be `NULL`.
         /// </para>
         /// <para>
-        /// If the @parameter GVariant is floating, it is consumed.
+        /// If the @parameter [type@GLib.Variant] is floating, it is consumed.
         /// </para>
         /// </remarks>
         /// <param name="action">
-        /// a #GAction
+        /// a [type@Gio.Action]
         /// </param>
         /// <param name="parameter">
         /// the parameter to the activation
@@ -323,6 +324,8 @@ namespace GISharp.Lib.Gio
             var parameter_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(parameter?.UnsafeHandle ?? System.IntPtr.Zero);
             g_action_activate(action_, parameter_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(action);
+            System.GC.KeepAlive(parameter);
         }
 
         /// <summary>
@@ -331,19 +334,19 @@ namespace GISharp.Lib.Gio
         /// <remarks>
         /// <para>
         /// The action must be stateful and @value must be of the correct type.
-        /// See g_action_get_state_type().
+        /// See [method@Gio.Action.get_state_type].
         /// </para>
         /// <para>
         /// This call merely requests a change.  The action may refuse to change
         /// its state or may change its state to something other than @value.
-        /// See g_action_get_state_hint().
+        /// See [method@Gio.Action.get_state_hint].
         /// </para>
         /// <para>
-        /// If the @value GVariant is floating, it is consumed.
+        /// If the @value [type@GLib.Variant] is floating, it is consumed.
         /// </para>
         /// </remarks>
         /// <param name="action">
-        /// a #GAction
+        /// a [type@Gio.Action]
         /// </param>
         /// <param name="value">
         /// the new state
@@ -370,6 +373,8 @@ namespace GISharp.Lib.Gio
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.UnsafeHandle;
             g_action_change_state(action_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(action);
+            System.GC.KeepAlive(value);
         }
 
         /// <summary>
@@ -382,7 +387,7 @@ namespace GISharp.Lib.Gio
         /// </para>
         /// </remarks>
         /// <param name="action">
-        /// a #GAction
+        /// a [type@Gio.Action]
         /// </param>
         /// <returns>
         /// whether the action is enabled
@@ -406,6 +411,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_action_get_enabled(action_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(action);
             return ret;
         }
 
@@ -413,7 +419,7 @@ namespace GISharp.Lib.Gio
         /// Queries the name of @action.
         /// </summary>
         /// <param name="action">
-        /// a #GAction
+        /// a [type@Gio.Action]
         /// </param>
         /// <returns>
         /// the name of the action
@@ -437,6 +443,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_action_get_name(action_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(action);
             return ret;
         }
 
@@ -446,16 +453,17 @@ namespace GISharp.Lib.Gio
         /// </summary>
         /// <remarks>
         /// <para>
-        /// When activating the action using g_action_activate(), the #GVariant
-        /// given to that function must be of the type returned by this function.
+        /// When activating the action using [method@Gio.Action.activate], the
+        /// [type@GLib.Variant] given to that function must be of the type returned by
+        /// this function.
         /// </para>
         /// <para>
-        /// In the case that this function returns %NULL, you must not give any
-        /// #GVariant, but %NULL instead.
+        /// In the case that this function returns `NULL`, you must not give any
+        /// [type@GLib.Variant], but `NULL` instead.
         /// </para>
         /// </remarks>
         /// <param name="action">
-        /// a #GAction
+        /// a [type@Gio.Action]
         /// </param>
         /// <returns>
         /// the parameter type
@@ -479,6 +487,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_action_get_parameter_type(action_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(action);
             return ret;
         }
 
@@ -487,17 +496,17 @@ namespace GISharp.Lib.Gio
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If the action is not stateful then %NULL will be returned.  If the
+        /// If the action is not stateful then `NULL` will be returned.  If the
         /// action is stateful then the type of the return value is the type
-        /// given by g_action_get_state_type().
+        /// given by [method@Gio.Action.get_state_type].
         /// </para>
         /// <para>
-        /// The return value (if non-%NULL) should be freed with
-        /// g_variant_unref() when it is no longer required.
+        /// The return value (if non-`NULL`) should be freed with
+        /// [method@GLib.Variant.unref] when it is no longer required.
         /// </para>
         /// </remarks>
         /// <param name="action">
-        /// a #GAction
+        /// a [type@Gio.Action]
         /// </param>
         /// <returns>
         /// the current state of the action
@@ -521,6 +530,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_action_get_state(action_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(action);
             return ret;
         }
 
@@ -530,13 +540,13 @@ namespace GISharp.Lib.Gio
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If %NULL is returned it either means that the action is not stateful
+        /// If `NULL` is returned it either means that the action is not stateful
         /// or that there is no hint about the valid range of values for the
         /// state of the action.
         /// </para>
         /// <para>
-        /// If a #GVariant array is returned then each item in the array is a
-        /// possible value for the state.  If a #GVariant pair (ie: two-tuple) is
+        /// If a [type@GLib.Variant] array is returned then each item in the array is a
+        /// possible value for the state.  If a [type@GLib.Variant] pair (ie: two-tuple) is
         /// returned then the tuple specifies the inclusive lower and upper bound
         /// of valid values for the state.
         /// </para>
@@ -546,12 +556,12 @@ namespace GISharp.Lib.Gio
         /// within the range may fail.
         /// </para>
         /// <para>
-        /// The return value (if non-%NULL) should be freed with
-        /// g_variant_unref() when it is no longer required.
+        /// The return value (if non-`NULL`) should be freed with
+        /// [method@GLib.Variant.unref] when it is no longer required.
         /// </para>
         /// </remarks>
         /// <param name="action">
-        /// a #GAction
+        /// a [type@Gio.Action]
         /// </param>
         /// <returns>
         /// the state range hint
@@ -575,6 +585,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_action_get_state_hint(action_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(action);
             return ret;
         }
 
@@ -584,20 +595,20 @@ namespace GISharp.Lib.Gio
         /// <remarks>
         /// <para>
         /// If the action is stateful (e.g. created with
-        /// g_simple_action_new_stateful()) then this function returns the
-        /// #GVariantType of the state.  This is the type of the initial value
-        /// given as the state. All calls to g_action_change_state() must give a
-        /// #GVariant of this type and g_action_get_state() will return a
-        /// #GVariant of the same type.
+        /// [ctor@Gio.SimpleAction.new_stateful]) then this function returns the
+        /// [type@GLib.VariantType] of the state.  This is the type of the initial value
+        /// given as the state. All calls to [method@Gio.Action.change_state] must give a
+        /// [type@GLib.Variant] of this type and [method@Gio.Action.get_state] will return a
+        /// [type@GLib.Variant] of the same type.
         /// </para>
         /// <para>
-        /// If the action is not stateful (e.g. created with g_simple_action_new())
-        /// then this function will return %NULL. In that case, g_action_get_state()
-        /// will return %NULL and you must not call g_action_change_state().
+        /// If the action is not stateful (e.g. created with [ctor@Gio.SimpleAction.new])
+        /// then this function will return `NULL`. In that case, [method@Gio.Action.get_state]
+        /// will return `NULL` and you must not call [method@Gio.Action.change_state].
         /// </para>
         /// </remarks>
         /// <param name="action">
-        /// a #GAction
+        /// a [type@Gio.Action]
         /// </param>
         /// <returns>
         /// the state type, if the action is stateful
@@ -621,6 +632,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_action_get_state_type(action_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(action);
             return ret;
         }
     }

@@ -15,8 +15,16 @@ namespace GISharp.Lib.Gtk
         End = 2,
         /// <include file="Align.xmldoc" path="declaration/member[@name='Align.Center']/*" />
         Center = 3,
+        /// <include file="Align.xmldoc" path="declaration/member[@name='Align.BaselineFill']/*" />
+        [GISharp.Runtime.SinceAttribute("4.12")]
+        BaselineFill = 4,
         /// <include file="Align.xmldoc" path="declaration/member[@name='Align.Baseline']/*" />
-        Baseline = 4
+        [System.ObsoleteAttribute("Use `GTK_ALIGN_BASELINE_FILL` instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.12")]
+        Baseline = 4,
+        /// <include file="Align.xmldoc" path="declaration/member[@name='Align.BaselineCenter']/*" />
+        [GISharp.Runtime.SinceAttribute("4.12")]
+        BaselineCenter = 5
     }
 
     /// <summary>
@@ -26,7 +34,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_align_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_align_get_type();

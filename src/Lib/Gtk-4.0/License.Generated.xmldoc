@@ -109,6 +109,12 @@ The Mozilla Public License, version 2.0
 </summary>
 </member>
 
+<member name='License._0bsd'>
+<summary>
+Zero-Clause BSD license
+</summary>
+</member>
+
 <member name='License'>
 <summary>
 The type of license for an application.

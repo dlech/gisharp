@@ -42,14 +42,14 @@ namespace GISharp.Lib.Gio
         }
 
         /// <summary>
-        /// Gets the source object from a #GAsyncResult.
+        /// Gets the source object from a [iface@Gio.AsyncResult].
         /// </summary>
         /// <param name="res">
-        /// a #GAsyncResult
+        /// a [iface@Gio.AsyncResult]
         /// </param>
         /// <returns>
         /// a new reference to the source
-        ///    object for the @res, or %NULL if there is none.
+        ///    object for the @res, or `NULL` if there is none.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GObject.Object" type="GObject*" is-pointer="1" /> */
@@ -68,14 +68,15 @@ namespace GISharp.Lib.Gio
             var ret_ = g_async_result_get_source_object(res_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(res);
             return ret;
         }
 
         /// <summary>
-        /// Gets the user data from a #GAsyncResult.
+        /// Gets the user data from a [iface@Gio.AsyncResult].
         /// </summary>
         /// <param name="res">
-        /// a #GAsyncResult.
+        /// a [iface@Gio.AsyncResult].
         /// </param>
         /// <returns>
         /// the user data for @res.
@@ -97,6 +98,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_async_result_get_user_data(res_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.IntPtr)ret_;
+            System.GC.KeepAlive(res);
             return ret;
         }
 
@@ -105,13 +107,13 @@ namespace GISharp.Lib.Gio
         /// pointer indicating the function @res was created by).
         /// </summary>
         /// <param name="res">
-        /// a #GAsyncResult
+        /// a [iface@Gio.AsyncResult]
         /// </param>
         /// <param name="sourceTag">
         /// an application-defined tag
         /// </param>
         /// <returns>
-        /// %TRUE if @res has the indicated @source_tag, %FALSE if
+        /// `TRUE` if @res has the indicated @source_tag, `FALSE` if
         ///   not.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.34")]
@@ -137,6 +139,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_async_result_is_tagged(res_,sourceTag_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(res);
             return ret;
         }
     }

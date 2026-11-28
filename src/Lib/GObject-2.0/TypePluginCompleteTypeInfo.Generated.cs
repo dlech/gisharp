@@ -47,6 +47,7 @@ namespace GISharp.Lib.GObject
                         var gType_ = (GISharp.Runtime.GType)gType;
                         callback_(plugin_, gType_, info_, valueTable_);
                         GISharp.Runtime.GMarshal.PopUnhandledException();
+                        System.GC.KeepAlive(plugin);
                     }
                 }
             }

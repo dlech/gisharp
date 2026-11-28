@@ -21,12 +21,12 @@ namespace GISharp.Lib.GObject
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         private static extern void g_type_class_adjust_private_offset(
-       /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
-       /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-       System.IntPtr gClass,
-       /* <type name="gint" type="gint*" is-pointer="1" /> */
-       /* transfer-ownership:none direction:in */
-       int* privateSizeOrOffset);
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr gClass,
+        /* <type name="gint" type="gint*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        int* privateSizeOrOffset);
         static partial void CheckAdjustPrivateOffsetArgs(System.IntPtr gClass, ref int privateSizeOrOffset);
 
         /// <include file="TypeClass.xmldoc" path="declaration/member[@name='TypeClass.AdjustPrivateOffset(System.IntPtr,int)']/*" />
@@ -42,23 +42,30 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// This function is essentially the same as g_type_class_ref(),
-        /// except that the classes reference count isn't incremented.
+        /// Retrieves the class for a give type.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is essentially the same as g_type_class_get(),
+        /// except that the class may have not been instantiated yet.
+        /// </para>
+        /// <para>
         /// As a consequence, this function may return %NULL if the class
         /// of the type passed in does not currently exist (hasn't been
         /// referenced before).
-        /// </summary>
+        /// </para>
+        /// </remarks>
         /// <param name="type">
         /// type ID of a classed type
         /// </param>
         /// <returns>
-        /// the #GTypeClass
-        ///     structure for the given type ID or %NULL if the class does not
-        ///     currently exist
+        /// the
+        ///   #GTypeClass structure for the given type ID or %NULL if the class
+        ///   does not currently exist
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="TypeClass" type="gpointer" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private protected static extern GISharp.Lib.GObject.TypeClass.UnmanagedStruct* g_type_class_peek(
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:none direction:in */
@@ -72,14 +79,14 @@ namespace GISharp.Lib.GObject
         /// type ID of a classed type
         /// </param>
         /// <returns>
-        /// the #GTypeClass
-        ///     structure for the given type ID or %NULL if the class does not
-        ///     currently exist or is dynamically loaded
+        /// the
+        ///   #GTypeClass structure for the given type ID or %NULL if the class
+        ///   does not currently exist or is dynamically loaded
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.4")]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="TypeClass" type="gpointer" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private protected static extern GISharp.Lib.GObject.TypeClass.UnmanagedStruct* g_type_class_peek_static(
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:none direction:in */
@@ -87,16 +94,22 @@ namespace GISharp.Lib.GObject
 
         /// <summary>
         /// Increments the reference count of the class structure belonging to
-        /// @type. This function will demand-create the class if it doesn't
-        /// exist already.
+        /// @type.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function will demand-create the class if it doesn't exist already.
+        /// </para>
+        /// </remarks>
         /// <param name="type">
         /// type ID of a classed type
         /// </param>
         /// <returns>
         /// the #GTypeClass
-        ///     structure for the given type ID
+        ///   structure for the given type ID
         /// </returns>
+        [System.ObsoleteAttribute("Use g_type_class_get() instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("2.84")]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="TypeClass" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -107,6 +120,8 @@ namespace GISharp.Lib.GObject
         static partial void CheckRefArgs(GISharp.Runtime.GType type);
 
         /// <include file="TypeClass.xmldoc" path="declaration/member[@name='TypeClass.Ref(GISharp.Runtime.GType)']/*" />
+        [System.ObsoleteAttribute("Use g_type_class_get() instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("2.84")]
         public static GISharp.Lib.GObject.TypeClass Ref(GISharp.Runtime.GType type)
         {
             CheckRefArgs(type);
@@ -231,6 +246,7 @@ namespace GISharp.Lib.GObject
             var privateSize_ = (nuint)privateSize;
             g_type_class_add_private(gClass_, privateSize_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -254,17 +270,22 @@ GISharp.Runtime.GType privateType);
             var ret_ = g_type_class_get_private(klass_,privateType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.IntPtr)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// This is a convenience function often needed in class initializers.
-        /// It returns the class structure of the immediate parent type of the
-        /// class passed in.  Since derived classes hold a reference count on
-        /// their parent classes as long as they are instantiated, the returned
-        /// class will always exist.
+        /// Retrieves the class structure of the immediate parent type of the
+        /// class passed in.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// This is a convenience function often needed in class initializers.
+        /// </para>
+        /// <para>
+        /// Since derived classes hold a reference on their parent classes as
+        /// long as they are instantiated, the returned class will always exist.
+        /// </para>
         /// <para>
         /// This function is essentially equivalent to:
         /// g_type_class_peek (g_type_parent (G_TYPE_FROM_CLASS (g_class)))
@@ -272,11 +293,11 @@ GISharp.Runtime.GType privateType);
         /// </remarks>
         /// <param name="gClass">
         /// the #GTypeClass structure to
-        ///     retrieve the parent class for
+        ///   retrieve the parent class for
         /// </param>
         /// <returns>
         /// the parent class
-        ///     of @g_class
+        ///   of @g_class
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="TypeClass" type="gpointer" is-pointer="1" /> */
@@ -288,13 +309,19 @@ GISharp.Runtime.GType privateType);
 
         /// <summary>
         /// Decrements the reference count of the class structure being passed in.
+        /// </summary>
+        /// <remarks>
+        /// <para>
         /// Once the last reference count of a class has been released, classes
         /// may be finalized by the type system, so further dereferencing of a
         /// class pointer after g_type_class_unref() are invalid.
-        /// </summary>
+        /// </para>
+        /// </remarks>
         /// <param name="gClass">
         /// a #GTypeClass structure to unref
         /// </param>
+        [System.ObsoleteAttribute("Type class reference counting has been removed and type\n   classes now cannot be finalized. This function no longer does anything.")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("2.84")]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */

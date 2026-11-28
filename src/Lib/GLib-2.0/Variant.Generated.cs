@@ -180,6 +180,7 @@ namespace GISharp.Lib.GLib
                 var nChildren_ = (nuint)children.Length;
                 var ret_ = g_variant_new_array(childType_,children_,nChildren_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(childType);
                 return ret_;
             }
         }
@@ -399,6 +400,8 @@ namespace GISharp.Lib.GLib
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.UnsafeHandle;
             var ret_ = g_variant_new_dict_entry(key_,value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(key);
+            System.GC.KeepAlive(value);
             return ret_;
         }
 
@@ -507,6 +510,7 @@ namespace GISharp.Lib.GLib
             var elementSize_ = (nuint)elementSize;
             var ret_ = g_variant_new_fixed_array(elementType_,elements_,nElements_,elementSize_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(elementType);
             return ret_;
         }
 
@@ -568,6 +572,8 @@ namespace GISharp.Lib.GLib
             var trusted_ = GISharp.Runtime.BooleanExtensions.ToBoolean(trusted);
             var ret_ = g_variant_new_from_bytes(type_,bytes_,trusted_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(type);
+            System.GC.KeepAlive(bytes);
             return ret_;
         }
 
@@ -856,6 +862,8 @@ namespace GISharp.Lib.GLib
             var child_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(child?.UnsafeHandle ?? System.IntPtr.Zero);
             var ret_ = g_variant_new_maybe(childType_,child_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(childType);
+            System.GC.KeepAlive(child);
             return ret_;
         }
 
@@ -866,8 +874,8 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a D-Bus object path #GVariant with the contents of @string.
-        /// @string must be a valid D-Bus object path.  Use
+        /// Creates a D-Bus object path #GVariant with the contents of @object_path.
+        /// @object_path must be a valid D-Bus object path.  Use
         /// g_variant_is_object_path() if you're not sure.
         /// </summary>
         /// <param name="objectPath">
@@ -1003,7 +1011,7 @@ namespace GISharp.Lib.GLib
         /// <para>
         /// @string must be valid UTF-8, and must not be %NULL. To encode
         /// potentially-%NULL strings, use g_variant_new() with `ms` as the
-        /// [format string][gvariant-format-strings-maybe-types].
+        /// [format string](gvariant-format-strings.html#maybe-types).
         /// </para>
         /// </remarks>
         /// <param name="string">
@@ -1287,6 +1295,7 @@ namespace GISharp.Lib.GLib
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.UnsafeHandle;
             var ret_ = g_variant_new_variant(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(value);
             return ret_;
         }
 
@@ -1357,6 +1366,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_compare(one_,two_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(one);
+            System.GC.KeepAlive(two);
             return ret;
         }
 
@@ -1479,7 +1490,7 @@ namespace GISharp.Lib.GLib
         /// A single #GVariant is parsed from the content of @text.
         /// </para>
         /// <para>
-        /// The format is described [here][gvariant-text].
+        /// The format is described [here](gvariant-text-format.html).
         /// </para>
         /// <para>
         /// The memory at @limit will never be accessed and the parser behaves as
@@ -1503,15 +1514,16 @@ namespace GISharp.Lib.GLib
         /// <para>
         /// In the event that the parsing is successful, the resulting #GVariant
         /// is returned. It is never floating, and must be freed with
-        /// g_variant_unref().
+        /// [method@GLib.Variant.unref].
         /// </para>
         /// <para>
         /// In case of any error, %NULL will be returned.  If @error is non-%NULL
         /// then it will be set to reflect the error that occurred.
         /// </para>
         /// <para>
-        /// Officially, the language understood by the parser is "any string
-        /// produced by g_variant_print()".
+        /// Officially, the language understood by the parser is “any string
+        /// produced by [method@GLib.Variant.print]”. This explicitly includes
+        /// `g_variant_print()`’s annotated types like `int64 -1000`.
         /// </para>
         /// <para>
         /// There may be implementation specific restrictions on deeply nested values,
@@ -1576,6 +1588,7 @@ namespace GISharp.Lib.GLib
             }
 
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(type);
             return ret;
         }
 
@@ -1649,6 +1662,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_byteswap(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1711,6 +1725,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_check_format_string(value_,formatString_,copyOnly_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1742,6 +1757,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_classify(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.GLib.VariantClass)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1789,6 +1805,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_dup_bytestring(value_,&length_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.ByteString.GetInstance<GISharp.Runtime.ByteString>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1841,6 +1858,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_dup_bytestring_array(value_,&length_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.ByteString>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1927,6 +1945,7 @@ namespace GISharp.Lib.GLib
             GISharp.Runtime.GMarshal.PopUnhandledException();
             length = (int)length_;
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1979,6 +1998,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_dup_strv(value_,&length_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2028,6 +2048,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_equal(one_,two_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(two);
             return ret;
         }
 
@@ -2087,6 +2109,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_boolean(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2123,6 +2146,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_byte(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (byte)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2180,6 +2204,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_bytestring(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.ByteString.GetInstance<GISharp.Runtime.ByteString>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2232,6 +2257,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_bytestring_array(value_,&length_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.WeakZeroTerminatedCPtrArray<GISharp.Runtime.ByteString>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2298,6 +2324,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_child_value(value_,index_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2357,6 +2384,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_data(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.IntPtr)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2390,6 +2418,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_data_as_bytes(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Bytes.GetInstance<GISharp.Lib.GLib.Bytes>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2426,6 +2455,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_double(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (double)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2467,6 +2497,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_handle(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.GLib.DBusHandle)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2503,6 +2534,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_int16(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (short)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2539,6 +2571,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_int32(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2575,6 +2608,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_int64(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (long)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2606,6 +2640,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_maybe(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2667,6 +2702,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_normal_form(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2719,6 +2755,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_objv(value_,&length_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.WeakZeroTerminatedCPtrArray<GISharp.Lib.GLib.DBusObjectPath>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2763,6 +2800,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_size(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2825,6 +2863,7 @@ namespace GISharp.Lib.GLib
             GISharp.Runtime.GMarshal.PopUnhandledException();
             length = (int)length_;
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2877,6 +2916,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_strv(value_,&length_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.WeakZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>((System.IntPtr)ret_, (int)length_, GISharp.Runtime.Transfer.Container);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2913,6 +2953,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_type(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2945,6 +2986,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_type_string(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2981,6 +3023,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_uint16(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (ushort)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -3017,6 +3060,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_uint32(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (uint)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -3053,6 +3097,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_uint64(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (ulong)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -3084,6 +3129,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_get_variant(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -3127,6 +3173,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_hash(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.Int32)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -3157,6 +3204,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_is_container(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -3199,6 +3247,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_is_floating(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -3246,6 +3295,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_is_normal_form(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -3284,6 +3334,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_is_of_type(value_,type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(type);
             return ret;
         }
 
@@ -3292,12 +3344,12 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This function works with dictionaries of the type a{s*} (and equally
-        /// well with type a{o*}, but we only further discuss the string case
+        /// This function works with dictionaries of the type `a{s*}` (and equally
+        /// well with type `a{o*}`), but we only further discuss the string case
         /// for sake of clarity).
         /// </para>
         /// <para>
-        /// In the event that @dictionary has the type a{sv}, the @expected_type
+        /// In the event that @dictionary has the type `a{sv}`, the @expected_type
         /// string specifies what type of value is expected to be inside of the
         /// variant. If the value inside the variant has a different type then
         /// %NULL is returned. In the event that @dictionary has a value type other
@@ -3314,7 +3366,7 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// <para>
         /// This function is currently implemented with a linear scan.  If you
-        /// plan to do many lookups then #GVariantDict may be more efficient.
+        /// plan to do many lookups then [struct@VariantDict] may be more efficient.
         /// </para>
         /// </remarks>
         /// <param name="dictionary">
@@ -3356,6 +3408,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_lookup_value(dictionary_,key_,expectedType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(expectedType);
             return ret;
         }
 
@@ -3400,6 +3454,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_n_children(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -3408,7 +3463,7 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The format is described [here][gvariant-text].
+        /// The format is described [here](gvariant-text-format.html).
         /// </para>
         /// <para>
         /// If @type_annotate is %TRUE, then type information is included in
@@ -3448,6 +3503,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_print(value_,typeAnnotate_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 

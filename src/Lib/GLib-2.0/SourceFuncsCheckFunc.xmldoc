@@ -1,0 +1,21 @@
+<declaration>
+
+<member name='SourceFuncsCheckFunc'>
+<summary>
+Checks if the source is ready to be dispatched.
+</summary>
+<remarks>
+<para>
+Called after all the file descriptors are polled. The source
+should return <c>true</c> if it is ready to be dispatched. Note that some
+time may have passed since the previous prepare function was called,
+so the source should be checked again here.
+</para>
+<para>
+Since 2.36 this may be `NULL`, in which case the effect is
+as if the function always returns `FALSE`.
+</para>
+</remarks>
+</member>
+
+</declaration>

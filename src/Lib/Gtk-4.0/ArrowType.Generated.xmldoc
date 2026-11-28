@@ -32,7 +32,7 @@ No arrow.
 
 <member name='ArrowType'>
 <summary>
-Used to indicate the direction in which an arrow should point.
+Indicates the direction in which an arrow should point.
 </summary>
 </member>
 

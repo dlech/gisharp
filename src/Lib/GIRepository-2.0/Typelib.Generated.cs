@@ -60,6 +60,7 @@ GISharp.Lib.GIRepository.Typelib.UnmanagedStruct* typelib);
             var ret_ = g_typelib_get_namespace(typelib_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -89,6 +90,7 @@ System.IntPtr* symbol);
                 var ret_ = g_typelib_symbol(typelib_,symbolName_,symbol_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
                 return ret;
             }
         }

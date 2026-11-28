@@ -151,11 +151,11 @@ namespace GISharp.Lib.GLib
         /// decompositions. It does, however, include algorithmic
         /// Hangul Jamo decomposition, as well as 'singleton'
         /// decompositions which replace a character by a single
-        /// other character. In the case of singletons *@b will
+        /// other character. In the case of singletons `*b` will
         /// be set to zero.
         /// </para>
         /// <para>
-        /// If @ch is not decomposable, *@a is set to @ch and *@b
+        /// If @ch is not decomposable, `*a` is set to @ch and `*b`
         /// is set to zero.
         /// </para>
         /// <para>
@@ -298,7 +298,7 @@ namespace GISharp.Lib.GLib
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean compat,
-        /* <array length="2" zero-terminated="0" type="gunichar*" is-pointer="1">
+        /* <array length="1" zero-terminated="0" type="gunichar*" is-pointer="1">
 *   <type name="gunichar" type="gunichar" />
 * </array> */
         /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
@@ -339,7 +339,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         uint ch,
         /* <type name="gunichar" type="gunichar*" /> */
-        /* transfer-ownership:none direction:out */
+        /* direction:out caller-allocates:0 transfer-ownership:full */
         uint* mirroredCh);
         static partial void CheckTryGetMirrorCharArgs(this System.Text.Rune ch);
 
@@ -973,11 +973,11 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <param name="outbuf">
         /// output buffer, must have at
-        ///       least 6 bytes of space. If %NULL, the length will be computed and
-        ///       returned and nothing will be written to @outbuf.
+        ///   least 6 bytes of space. If `NULL`, the length will be computed and
+        ///   returned and nothing will be written to @outbuf.
         /// </param>
         /// <returns>
-        /// number of bytes written
+        /// number of bytes written, guaranteed to be in the range [1, 6]
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gint" type="gint" /> */
@@ -1113,15 +1113,19 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Checks whether @ch is a valid Unicode character. Some possible
-        /// integer values of @ch will not be valid. 0 is considered a valid
-        /// character, though it's normally a string terminator.
+        /// Checks whether @ch is a valid Unicode character.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Some possible integer values of @ch will not be valid. U+0000 is considered a
+        /// valid character, though it’s normally a string terminator.
+        /// </para>
+        /// </remarks>
         /// <param name="ch">
         /// a Unicode character
         /// </param>
         /// <returns>
-        /// %TRUE if @ch is a valid Unicode character
+        /// `TRUE` if @ch is a valid Unicode character
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */

@@ -60,8 +60,8 @@ Identifies the element (or elements) that
 
 <member name='AccessibleRelation.ErrorMessage'>
 <summary>
-Identifies the element that provides
-   an error message for an object. Value type: reference
+Identifies the element (or elements) that
+   provide an error message for an object. Value type: reference
 </summary>
 </member>
 
@@ -115,7 +115,7 @@ Defines an element's row index or position
 <member name='AccessibleRelation.RowIndexText'>
 <summary>
 Defines a human readable text
-   alternative of aria-rowindex. Value type: string
+   alternative of [enum<c>gtk</c>.AccessibleRelation.ROW_INDEX]. Value type: string
 </summary>
 </member>
 
@@ -133,6 +133,80 @@ Defines the number of items in the current
 </summary>
 </member>
 
+<member name='AccessibleRelation.LabelFor'>
+<summary>
+Identifies the element (or elements) that are labeled by the
+current element. Value type: reference
+</summary>
+<remarks>
+<para>
+This relation is managed by GTK and should not be set from application code.
+</para>
+</remarks>
+</member>
+
+<member name='AccessibleRelation.DescriptionFor'>
+<summary>
+Identifies the element (or elements) that are described by
+the current element. Value type: reference
+</summary>
+<remarks>
+<para>
+This relation is managed by GTK and should not be set from application code.
+</para>
+</remarks>
+</member>
+
+<member name='AccessibleRelation.ControlledBy'>
+<summary>
+Identifies the element (or elements) that the current
+element is controlled by. Value type: reference
+</summary>
+<remarks>
+<para>
+This relation is managed by GTK and should not be set from application code.
+</para>
+</remarks>
+</member>
+
+<member name='AccessibleRelation.DetailsFor'>
+<summary>
+Identifies the element (or elements) for which the current
+element provides additional information. Value type: reference
+</summary>
+<remarks>
+<para>
+This relation is managed by GTK and should not be set from application code.
+</para>
+</remarks>
+</member>
+
+<member name='AccessibleRelation.ErrorMessageFor'>
+<summary>
+Identifies the element (or elements) for which the current
+element provides an error message. Value type: reference
+</summary>
+<remarks>
+<para>
+This relation is managed by GTK and should not be set from application code.
+</para>
+</remarks>
+</member>
+
+<member name='AccessibleRelation.FlowFrom'>
+<summary>
+Identifies the previous element (or elements) in an alternate
+reading order of content which, at the user's discretion, allows
+assistive technology to override the general default of reading in
+document source order. Value type: reference
+</summary>
+<remarks>
+<para>
+This relation is managed by GTK and should not be set from application code.
+</para>
+</remarks>
+</member>
+
 <member name='AccessibleRelation'>
 <summary>
 The possible accessible relations of a [iface<c>accessible</c>].
@@ -146,6 +220,21 @@ integers or strings.
 </member>
 
 <member name='AccessibleRelationExtensions.InitValue(GISharp.Lib.Gtk.AccessibleRelation,GISharp.Lib.GObject.Value)'>
+<summary>
+Initializes <paramref name="value"/> with the appropriate type for the <paramref name="relation"/>.
+</summary>
+<remarks>
+<para>
+This function is mostly meant for language bindings, in conjunction
+with gtk_accessible_update_relation_value().
+</para>
+</remarks>
+<param name="relation">
+a `GtkAccessibleRelation`
+</param>
+<param name="value">
+an uninitialized `GValue`
+</param>
 </member>
 
 </declaration>

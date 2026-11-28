@@ -7,18 +7,33 @@ The parent interface.
 </member>
 
 <member name='UnmanagedStruct.Tell'>
+<summary>
+Tells the current location within a stream.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.CanSeek'>
+<summary>
+Checks if seeking is supported by the stream.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Seek'>
+<summary>
+Seeks to a location within a stream.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.CanTruncate'>
+<summary>
+Checks if truncation is supported by the stream.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.TruncateFn'>
+<summary>
+Truncates a stream.
+</summary>
 </member>
 
 <member name='_Tell'>

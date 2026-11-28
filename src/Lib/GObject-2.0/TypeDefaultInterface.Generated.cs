@@ -33,9 +33,11 @@ namespace GISharp.Lib.GObject
         /// </param>
         /// <returns>
         /// the default
-        ///     vtable for the interface; call g_type_default_interface_unref()
-        ///     when you are done using the interface.
+        ///   vtable for the interface; call g_type_default_interface_unref()
+        ///   when you are done using the interface.
         /// </returns>
+        [System.ObsoleteAttribute("Use g_type_default_interface_get() instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("2.84")]
         [GISharp.Runtime.SinceAttribute("2.4")]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="TypeInterface" type="gpointer" is-pointer="1" /> */
@@ -46,6 +48,8 @@ namespace GISharp.Lib.GObject
         GISharp.Runtime.GType gType);
         static partial void CheckRefArgs(GISharp.Runtime.GType gType);
 
+        [System.ObsoleteAttribute("Use g_type_default_interface_get() instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("2.84")]
         [GISharp.Runtime.SinceAttribute("2.4")]
         static GISharp.Lib.GObject.TypeInterface.UnmanagedStruct* Ref(GISharp.Runtime.GType gType)
         {
@@ -57,6 +61,8 @@ namespace GISharp.Lib.GObject
         }
 
         /// <include file="TypeDefaultInterface.xmldoc" path="declaration/member[@name='TypeDefaultInterface.TypeDefaultInterface(GISharp.Runtime.GType)']/*" />
+        [System.ObsoleteAttribute("Use g_type_default_interface_get() instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("2.84")]
         [GISharp.Runtime.SinceAttribute("2.4")]
         public TypeDefaultInterface(GISharp.Runtime.GType gType) : this((System.IntPtr)Ref(gType), GISharp.Runtime.Transfer.Full)
         {
@@ -71,8 +77,8 @@ namespace GISharp.Lib.GObject
         /// </param>
         /// <returns>
         /// the default
-        ///     vtable for the interface, or %NULL if the type is not currently
-        ///     in use
+        ///   vtable for the interface, or %NULL if the type is not currently
+        ///   in use
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.4")]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -85,15 +91,21 @@ namespace GISharp.Lib.GObject
 
         /// <summary>
         /// Decrements the reference count for the type corresponding to the
-        /// interface default vtable @g_iface. If the type is dynamic, then
-        /// when no one is using the interface and all references have
-        /// been released, the finalize function for the interface's default
-        /// vtable (the @class_finalize member of #GTypeInfo) will be called.
+        /// interface default vtable @g_iface.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If the type is dynamic, then when no one is using the interface and all
+        /// references have been released, the finalize function for the interface's
+        /// default vtable (the @class_finalize member of #GTypeInfo) will be called.
+        /// </para>
+        /// </remarks>
         /// <param name="gIface">
         /// the default vtable
         ///     structure for an interface, as returned by g_type_default_interface_ref()
         /// </param>
+        [System.ObsoleteAttribute("Interface reference counting has been removed and\n  interface types now cannot be finalized. This function no longer does\n  anything.")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("2.84")]
         [GISharp.Runtime.SinceAttribute("2.4")]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */

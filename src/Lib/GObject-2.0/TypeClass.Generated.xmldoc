@@ -9,15 +9,19 @@
 <member name='TypeClass.Ref(GISharp.Runtime.GType)'>
 <summary>
 Increments the reference count of the class structure belonging to
-<paramref name="type"/>. This function will demand-create the class if it doesn't
-exist already.
+<paramref name="type"/>.
 </summary>
+<remarks>
+<para>
+This function will demand-create the class if it doesn't exist already.
+</para>
+</remarks>
 <param name="type">
 type ID of a classed type
 </param>
 <returns>
 the <see cref="TypeClass"/>
-    structure for the given type ID
+  structure for the given type ID
 </returns>
 </member>
 

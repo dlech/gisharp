@@ -4,14 +4,15 @@
 namespace GISharp.Lib.GLib
 {
     /// <summary>
-    /// Specifies the type of function passed to g_timeout_add(),
-    /// g_timeout_add_full(), g_idle_add(), and g_idle_add_full().
+    /// Specifies the type of function passed to [func@GLib.timeout_add],
+    /// [func@GLib.timeout_add_full], [func@GLib.idle_add], and
+    /// [func@GLib.idle_add_full].
     /// </summary>
     /// <remarks>
     /// <para>
-    /// When calling g_source_set_callback(), you may need to cast a function of a
-    /// different type to this type. Use G_SOURCE_FUNC() to avoid warnings about
-    /// incompatible function types.
+    /// When calling [method@GLib.Source.set_callback], you may need to cast a
+    /// function of a different type to this type. Use [func@GLib.SOURCE_FUNC] to
+    /// avoid warnings about incompatible function types.
     /// </para>
     /// </remarks>
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]

@@ -103,8 +103,8 @@ On error
 
 <member name='ISeekable'>
 <summary>
-<see cref="ISeekable"/> is implemented by streams (implementations of
-<see cref="InputStream"/> or <see cref="OutputStream"/>) that support seeking.
+`GSeekable` is implemented by streams (implementations of
+[class<c>gio</c>.InputStream] or [class<c>gio</c>.OutputStream]) that support seeking.
 </summary>
 <remarks>
 <para>
@@ -112,15 +112,15 @@ Seekable streams largely fall into two categories: resizable and
 fixed-size.
 </para>
 <para>
-<see cref="ISeekable"/> on fixed-sized streams is approximately the same as POSIX
-lseek() on a block device (for example: attempting to seek past the
-end of the device is an error).  Fixed streams typically cannot be
+`GSeekable` on fixed-sized streams is approximately the same as POSIX
+[`lseek()`](man:lseek(2)) on a block device (for example: attempting to seek
+past the end of the device is an error).  Fixed streams typically cannot be
 truncated.
 </para>
 <para>
-<see cref="ISeekable"/> on resizable streams is approximately the same as POSIX
-lseek() on a normal file.  Seeking past the end and writing data will
-usually cause the stream to resize by introducing zero bytes.
+`GSeekable` on resizable streams is approximately the same as POSIX
+[`lseek()`](man:lseek(2)) on a normal file.  Seeking past the end and writing
+data will usually cause the stream to resize by introducing zero bytes.
 </para>
 </remarks>
 </member>

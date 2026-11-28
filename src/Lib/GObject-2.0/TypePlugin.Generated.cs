@@ -74,6 +74,7 @@ namespace GISharp.Lib.GObject
                 var interfaceType_ = (GISharp.Runtime.GType)interfaceType;
                 g_type_plugin_complete_interface_info(plugin_, instanceType_, interfaceType_, info_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(plugin);
             }
         }
 
@@ -124,6 +125,7 @@ namespace GISharp.Lib.GObject
                     var gType_ = (GISharp.Runtime.GType)gType;
                     g_type_plugin_complete_type_info(plugin_, gType_, info_, valueTable_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(plugin);
                 }
             }
         }
@@ -152,6 +154,7 @@ namespace GISharp.Lib.GObject
             var plugin_ = (GISharp.Lib.GObject.TypePlugin.UnmanagedStruct*)plugin.UnsafeHandle;
             g_type_plugin_unuse(plugin_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(plugin);
         }
 
         /// <summary>
@@ -178,6 +181,7 @@ namespace GISharp.Lib.GObject
             var plugin_ = (GISharp.Lib.GObject.TypePlugin.UnmanagedStruct*)plugin.UnsafeHandle;
             g_type_plugin_use(plugin_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(plugin);
         }
     }
 }

@@ -8,10 +8,13 @@ namespace GISharp.Lib.GLib
     {
         /// <summary>
         /// Set a writer function which will be called to format and write out each log
-        /// message. Each program should set a writer function, or the default writer
-        /// (g_log_writer_default()) will be used.
+        /// message.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// Each program should set a writer function, or the default writer
+        /// ([func@GLib.log_writer_default]) will be used.
+        /// </para>
         /// <para>
         /// Libraries **must not** call this function — only programs are allowed to
         /// install a writer function, as there must be a single, central point where
@@ -22,14 +25,14 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="func">
-        /// log writer function, which must not be %NULL
+        /// log writer function, which must not be `NULL`
         /// </param>
         /// <param name="userData">
         /// user data to pass to @func
         /// </param>
         /// <param name="userDataFree">
         /// function to free @user_data once it’s
-        ///    finished with, if non-%NULL
+        ///    finished with, if non-`NULL`
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.50")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -37,7 +40,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         private static extern void g_log_set_writer_func(
         /* <type name="LogWriterFunc" type="GLogWriterFunc" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:1 destroy:2 direction:in */
+        /* transfer-ownership:none scope:notified closure:1 destroy:2 direction:in */
         delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.LogLevelFlags, GISharp.Lib.GLib.LogField*, nuint, System.IntPtr, GISharp.Lib.GLib.LogWriterOutput> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -48,33 +51,37 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Format a structured log message and output it to the default log destination
-        /// for the platform. On Linux, this is typically the systemd journal, falling
-        /// back to `stdout` or `stderr` if running from the terminal or if output is
-        /// being redirected to a file.
+        /// for the platform.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// On Linux, this is typically the systemd journal, falling
+        /// back to `stdout` or `stderr` if running from the terminal or if output is
+        /// being redirected to a file.
+        /// </para>
         /// <para>
         /// Support for other platform-specific logging mechanisms may be added in
         /// future. Distributors of GLib may modify this function to impose their own
         /// (documented) platform-specific log writing policies.
         /// </para>
         /// <para>
-        /// This is suitable for use as a #GLogWriterFunc, and is the default writer used
-        /// if no other is set using g_log_set_writer_func().
+        /// This is suitable for use as a [type@GLib.LogWriterFunc], and is the default writer used
+        /// if no other is set using [func@GLib.log_set_writer_func].
         /// </para>
         /// <para>
-        /// As with g_log_default_handler(), this function drops debug and informational
+        /// As with [func@GLib.log_default_handler], this function drops debug and informational
         /// messages unless their log domain (or `all`) is listed in the space-separated
-        /// `G_MESSAGES_DEBUG` environment variable.
+        /// `G_MESSAGES_DEBUG` environment variable, or `DEBUG_INVOCATION=1` is set in
+        /// the environment, or set at runtime by [func@GLib.log_writer_default_set_debug_domains].
         /// </para>
         /// <para>
-        /// g_log_writer_default() uses the mask set by g_log_set_always_fatal() to
-        /// determine which messages are fatal. When using a custom writer func instead it is
+        /// [func@GLib.log_writer_default] uses the mask set by [func@GLib.log_set_always_fatal] to
+        /// determine which messages are fatal. When using a custom writer function instead it is
         /// up to the writer function to determine which log messages are fatal.
         /// </para>
         /// </remarks>
         /// <param name="logLevel">
-        /// log level, either from #GLogLevelFlags, or a user-defined
+        /// log level, either from [type@GLib.LogLevelFlags], or a user-defined
         ///    level
         /// </param>
         /// <param name="fields">
@@ -85,10 +92,11 @@ namespace GISharp.Lib.GLib
         /// number of elements in the @fields array
         /// </param>
         /// <param name="userData">
-        /// user data passed to g_log_set_writer_func()
+        /// user data passed to [func@GLib.log_set_writer_func]
         /// </param>
         /// <returns>
-        /// %G_LOG_WRITER_HANDLED on success, %G_LOG_WRITER_UNHANDLED otherwise
+        /// [enum@GLib.LogWriterOutput.HANDLED] on success,
+        ///   [enum@GLib.LogWriterOutput.UNHANDLED] otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.50")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -111,15 +119,18 @@ namespace GISharp.Lib.GLib
         System.IntPtr userData);
 
         /// <summary>
-        /// Configure whether the built-in log functions
-        /// (g_log_default_handler() for the old-style API, and both
-        /// g_log_writer_default() and g_log_writer_standard_streams() for the
-        /// structured API) will output all log messages to `stderr`.
+        /// Configure whether the built-in log functions will output all log messages to
+        /// `stderr`.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// By default, log messages of levels %G_LOG_LEVEL_INFO and
-        /// %G_LOG_LEVEL_DEBUG are sent to `stdout`, and other log messages are
+        /// The built-in log functions are [func@GLib.log_default_handler] for the
+        /// old-style API, and both [func@GLib.log_writer_default] and
+        /// [func@GLib.log_writer_standard_streams] for the structured API.
+        /// </para>
+        /// <para>
+        /// By default, log messages of levels [flags@GLib.LogLevelFlags.LEVEL_INFO] and
+        /// [flags@GLib.LogLevelFlags.LEVEL_DEBUG] are sent to `stdout`, and other log messages are
         /// sent to `stderr`. This is problematic for applications that intend
         /// to reserve `stdout` for structured output such as JSON or XML.
         /// </para>
@@ -130,7 +141,7 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="useStderr">
-        /// If %TRUE, use `stderr` for log messages that would
+        /// If `TRUE`, use `stderr` for log messages that would
         ///  normally have appeared on `stdout`
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.68")]
@@ -154,52 +165,52 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Check whether g_log_writer_default() and g_log_default_handler() would
+        /// Check whether [func@GLib.log_writer_default] and [func@GLib.log_default_handler] would
         /// ignore a message with the given domain and level.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// As with g_log_default_handler(), this function drops debug and informational
+        /// As with [func@GLib.log_default_handler], this function drops debug and informational
         /// messages unless their log domain (or `all`) is listed in the space-separated
-        /// `G_MESSAGES_DEBUG` environment variable.
+        /// `G_MESSAGES_DEBUG` environment variable, or `DEBUG_INVOCATION=1` is set in
+        /// the environment, or by [func@GLib.log_writer_default_set_debug_domains].
         /// </para>
         /// <para>
         /// This can be used when implementing log writers with the same filtering
         /// behaviour as the default, but a different destination or output format:
         /// </para>
         /// <para>
-        /// |[&lt;!-- language="C" --&gt;
-        ///   if (g_log_writer_default_would_drop (log_level, log_domain))
-        ///     return G_LOG_WRITER_HANDLED;
+        /// ```c
+        /// if (g_log_writer_default_would_drop (log_level, log_domain))
+        ///   return G_LOG_WRITER_HANDLED;
         /// ]|
         /// </para>
         /// <para>
         /// or to skip an expensive computation if it is only needed for a debugging
-        /// message, and `G_MESSAGES_DEBUG` is not set:
+        /// message, and `G_MESSAGES_DEBUG` and `DEBUG_INVOCATION` are not set:
         /// </para>
         /// <para>
-        /// |[&lt;!-- language="C" --&gt;
-        ///   if (!g_log_writer_default_would_drop (G_LOG_LEVEL_DEBUG, G_LOG_DOMAIN))
-        ///     {
-        ///       gchar *result = expensive_computation (my_object);
+        /// ```c
+        /// if (!g_log_writer_default_would_drop (G_LOG_LEVEL_DEBUG, G_LOG_DOMAIN))
+        ///   {
+        ///     g_autofree gchar *result = expensive_computation (my_object);
         /// </para>
         /// <para>
-        ///       g_debug ("my_object result: %s", result);
-        ///       g_free (result);
-        ///     }
-        /// ]|
+        ///     g_debug ("my_object result: %s", result);
+        ///   }
+        /// ```
         /// </para>
         /// </remarks>
         /// <param name="logLevel">
-        /// log level, either from #GLogLevelFlags, or a user-defined
+        /// log level, either from [type@GLib.LogLevelFlags], or a user-defined
         ///    level
         /// </param>
         /// <param name="logDomain">
         /// log domain
         /// </param>
         /// <returns>
-        /// %TRUE if the log message would be dropped by GLib's
-        ///  default log handlers
+        /// `TRUE` if the log message would be dropped by GLib’s
+        ///   default log handlers
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.68")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -229,12 +240,15 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Format a structured log message as a string suitable for outputting to the
-        /// terminal (or elsewhere). This will include the values of all fields it knows
-        /// how to interpret, which includes `MESSAGE` and `GLIB_DOMAIN` (see the
-        /// documentation for g_log_structured()). It does not include values from
-        /// unknown fields.
+        /// terminal (or elsewhere).
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// This will include the values of all fields it knows
+        /// how to interpret, which includes `MESSAGE` and `GLIB_DOMAIN` (see the
+        /// documentation for [func@GLib.log_structured]). It does not include values from
+        /// unknown fields.
+        /// </para>
         /// <para>
         /// The returned string does **not** have a trailing new-line character. It is
         /// encoded in the character set of the current locale, which is not necessarily
@@ -242,7 +256,7 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="logLevel">
-        /// log level, either from #GLogLevelFlags, or a user-defined
+        /// log level, either from [type@GLib.LogLevelFlags], or a user-defined
         ///    level
         /// </param>
         /// <param name="fields">
@@ -253,8 +267,9 @@ namespace GISharp.Lib.GLib
         /// number of elements in the @fields array
         /// </param>
         /// <param name="useColor">
-        /// %TRUE to use ANSI color escape sequences when formatting the
-        ///    message, %FALSE to not
+        /// `TRUE` to use
+        ///   [ANSI color escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code)
+        ///   when formatting the message, `FALSE` to not
         /// </param>
         /// <returns>
         /// string containing the formatted log message, in
@@ -306,18 +321,18 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Invalid file descriptors are accepted and return %FALSE, which allows for
+        /// Invalid file descriptors are accepted and return `FALSE`, which allows for
         /// the following construct without needing any additional error handling:
-        /// |[&lt;!-- language="C" --&gt;
-        ///   is_journald = g_log_writer_is_journald (fileno (stderr));
-        /// ]|
+        /// ```c
+        /// is_journald = g_log_writer_is_journald (fileno (stderr));
+        /// ```
         /// </para>
         /// </remarks>
         /// <param name="outputFd">
         /// output file descriptor to check
         /// </param>
         /// <returns>
-        /// %TRUE if @output_fd points to the journal, %FALSE otherwise
+        /// `TRUE` if @output_fd points to the journal, `FALSE` otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.50")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -343,21 +358,24 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Format a structured log message and send it to the systemd journal as a set
-        /// of key–value pairs. All fields are sent to the journal, but if a field has
-        /// length zero (indicating program-specific data) then only its key will be
-        /// sent.
+        /// of key–value pairs.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This is suitable for use as a #GLogWriterFunc.
+        /// All fields are sent to the journal, but if a field has
+        /// length zero (indicating program-specific data) then only its key will be
+        /// sent.
+        /// </para>
+        /// <para>
+        /// This is suitable for use as a [type@GLib.LogWriterFunc].
         /// </para>
         /// <para>
         /// If GLib has been compiled without systemd support, this function is still
-        /// defined, but will always return %G_LOG_WRITER_UNHANDLED.
+        /// defined, but will always return [enum@GLib.LogWriterOutput.UNHANDLED].
         /// </para>
         /// </remarks>
         /// <param name="logLevel">
-        /// log level, either from #GLogLevelFlags, or a user-defined
+        /// log level, either from [type@GLib.LogLevelFlags], or a user-defined
         ///    level
         /// </param>
         /// <param name="fields">
@@ -368,10 +386,10 @@ namespace GISharp.Lib.GLib
         /// number of elements in the @fields array
         /// </param>
         /// <param name="userData">
-        /// user data passed to g_log_set_writer_func()
+        /// user data passed to [func@GLib.log_set_writer_func]
         /// </param>
         /// <returns>
-        /// %G_LOG_WRITER_HANDLED on success, %G_LOG_WRITER_UNHANDLED otherwise
+        /// [enum@GLib.LogWriterOutput.HANDLED] on success, [enum@GLib.LogWriterOutput.UNHANDLED] otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.50")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -395,27 +413,31 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Format a structured log message and print it to either `stdout` or `stderr`,
-        /// depending on its log level. %G_LOG_LEVEL_INFO and %G_LOG_LEVEL_DEBUG messages
-        /// are sent to `stdout`, or to `stderr` if requested by
-        /// g_log_writer_default_set_use_stderr();
-        /// all other log levels are sent to `stderr`. Only fields
-        /// which are understood by this function are included in the formatted string
-        /// which is printed.
+        /// depending on its log level.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If the output stream supports ANSI color escape sequences, they will be used
-        /// in the output.
+        /// [flags@GLib.LogLevelFlags.LEVEL_INFO] and [flags@GLib.LogLevelFlags.LEVEL_DEBUG] messages
+        /// are sent to `stdout`, or to `stderr` if requested by
+        /// [func@GLib.log_writer_default_set_use_stderr];
+        /// all other log levels are sent to `stderr`. Only fields
+        /// which are understood by this function are included in the formatted string
+        /// which is printed.
+        /// </para>
+        /// <para>
+        /// If the output stream supports
+        /// [ANSI color escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code),
+        /// they will be used in the output.
         /// </para>
         /// <para>
         /// A trailing new-line character is added to the log message when it is printed.
         /// </para>
         /// <para>
-        /// This is suitable for use as a #GLogWriterFunc.
+        /// This is suitable for use as a [type@GLib.LogWriterFunc].
         /// </para>
         /// </remarks>
         /// <param name="logLevel">
-        /// log level, either from #GLogLevelFlags, or a user-defined
+        /// log level, either from [type@GLib.LogLevelFlags], or a user-defined
         ///    level
         /// </param>
         /// <param name="fields">
@@ -426,10 +448,11 @@ namespace GISharp.Lib.GLib
         /// number of elements in the @fields array
         /// </param>
         /// <param name="userData">
-        /// user data passed to g_log_set_writer_func()
+        /// user data passed to [func@GLib.log_set_writer_func]
         /// </param>
         /// <returns>
-        /// %G_LOG_WRITER_HANDLED on success, %G_LOG_WRITER_UNHANDLED otherwise
+        /// [enum@GLib.LogWriterOutput.HANDLED] on success,
+        ///   [enum@GLib.LogWriterOutput.UNHANDLED] otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.50")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -452,15 +475,19 @@ namespace GISharp.Lib.GLib
         System.IntPtr userData);
 
         /// <summary>
-        /// Check whether the given @output_fd file descriptor supports ANSI color
-        /// escape sequences. If so, they can safely be used when formatting log
-        /// messages.
+        /// Check whether the given @output_fd file descriptor supports
+        /// [ANSI color escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code).
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If so, they can safely be used when formatting log messages.
+        /// </para>
+        /// </remarks>
         /// <param name="outputFd">
         /// output file descriptor to check
         /// </param>
         /// <returns>
-        /// %TRUE if ANSI color escapes are supported, %FALSE otherwise
+        /// `TRUE` if ANSI color escapes are supported, `FALSE` otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.50")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]

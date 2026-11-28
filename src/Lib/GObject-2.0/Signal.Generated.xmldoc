@@ -46,6 +46,16 @@ Connects a closure to a signal for a particular object.
 If <paramref name="closure"/> is a floating reference (see <see cref="Closure.Sink()"/>), this function
 takes ownership of <paramref name="closure"/>.
 </para>
+<para>
+This function cannot fail. If the given signal name doesn’t exist,
+a critical warning is emitted. No validation is performed on the
+‘detail’ string when specified in <paramref name="detailedSignal"/>, other than a
+non-empty check.
+</para>
+<para>
+Refer to the [signals documentation](signals.html) for more
+details.
+</para>
 </remarks>
 <param name="instance">
 the instance to connect to.
@@ -61,7 +71,7 @@ whether the handler should be called before or after the
  default handler of the signal.
 </param>
 <returns>
-the handler ID (always greater than 0 for successful connections)
+the handler ID (always greater than 0)
 </returns>
 </member>
 
@@ -73,6 +83,16 @@ Connects a closure to a signal for a particular object.
 <para>
 If <paramref name="closure"/> is a floating reference (see <see cref="Closure.Sink()"/>), this function
 takes ownership of <paramref name="closure"/>.
+</para>
+<para>
+This function cannot fail. If the given signal name doesn’t exist,
+a critical warning is emitted. No validation is performed on the
+‘detail’ string when specified in <c>detailedSignal</c>, other than a
+non-empty check.
+</para>
+<para>
+Refer to the [signals documentation](signals.html) for more
+details.
 </para>
 </remarks>
 <param name="instance">
@@ -92,7 +112,7 @@ whether the handler should be called before or after the
  default handler of the signal.
 </param>
 <returns>
-the handler ID (always greater than 0 for successful connections)
+the handler ID (always greater than 0)
 </returns>
 </member>
 
@@ -271,9 +291,8 @@ which need to be validated at run-time before actually trying to create them.
 </summary>
 <remarks>
 <para>
-See [canonical parameter names][canonical-parameter-names] for details of
-the rules for valid names. The rules for signal names are the same as those
-for property names.
+See [func<c>gObject</c>.signal_new] for details of the rules for valid names.
+The rules for signal names are the same as those for property names.
 </para>
 </remarks>
 <param name="name">

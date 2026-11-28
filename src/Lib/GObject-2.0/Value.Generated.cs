@@ -87,19 +87,24 @@ namespace GISharp.Lib.GObject
         public GISharp.Lib.GLib.Variant? Variant { get => GetVariant(); set => SetVariant(value); }
 
         /// <summary>
-        /// Registers a value transformation function for use in g_value_transform().
-        /// A previously registered transformation function for @src_type and @dest_type
-        /// will be replaced.
+        /// Registers a value transformation function for use in
+        /// [method@GObject.Value.transform].
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Any previously registered transformation function for @src_type and
+        /// @dest_type will be replaced.
+        /// </para>
+        /// </remarks>
         /// <param name="srcType">
-        /// Source type.
+        /// source type
         /// </param>
         /// <param name="destType">
-        /// Target type.
+        /// target type
         /// </param>
         /// <param name="transformFunc">
         /// a function which transforms values of type @src_type
-        ///  into value of type @dest_type
+        ///   into values of type @dest_type
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -116,17 +121,17 @@ namespace GISharp.Lib.GObject
         delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Value*, GISharp.Lib.GObject.Value*, void> transformFunc);
 
         /// <summary>
-        /// Returns whether a #GValue of type @src_type can be copied into
-        /// a #GValue of type @dest_type.
+        /// Checks whether a [method@GObject.Value.copy] is able to copy values of type
+        /// @src_type into values of type @dest_type.
         /// </summary>
         /// <param name="srcType">
-        /// source type to be copied.
+        /// source type to be copied
         /// </param>
         /// <param name="destType">
-        /// destination type for copying.
+        /// destination type for copying
         /// </param>
         /// <returns>
-        /// %TRUE if g_value_copy() is possible with @src_type and @dest_type.
+        /// true if the copy is possible; false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -153,19 +158,24 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Check whether g_value_transform() is able to transform values
-        /// of type @src_type into values of type @dest_type. Note that for
-        /// the types to be transformable, they must be compatible or a
-        /// transformation function must be registered.
+        /// Checks whether [method@GObject.Value.transform] is able to transform values
+        /// of type @src_type into values of type @dest_type.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Note that for the types to be transformable, they must be compatible or a
+        /// transformation function must be registered using
+        /// [func@GObject.Value.register_transform_func].
+        /// </para>
+        /// </remarks>
         /// <param name="srcType">
-        /// Source type.
+        /// source type
         /// </param>
         /// <param name="destType">
-        /// Target type.
+        /// target type
         /// </param>
         /// <returns>
-        /// %TRUE if the transformation is possible, %FALSE otherwise.
+        /// true if the transformation is possible; false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -219,10 +229,11 @@ namespace GISharp.Lib.GObject
         /// Copies the value of @src_value into @dest_value.
         /// </summary>
         /// <param name="srcValue">
-        /// An initialized #GValue structure.
+        /// an initialized [struct@GObject.Value] structure
         /// </param>
         /// <param name="destValue">
-        /// An initialized #GValue structure of the same type as @src_value.
+        /// an initialized [struct@GObject.Value] structure of the same type
+        ///   as @src_value
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -376,13 +387,17 @@ namespace GISharp.Lib.GObject
 
         /// <summary>
         /// Determines if @value will fit inside the size of a pointer value.
-        /// This is an internal function introduced mainly for C marshallers.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is an internal function introduced mainly for C marshallers.
+        /// </para>
+        /// </remarks>
         /// <param name="value">
-        /// An initialized #GValue structure.
+        /// an initialized [struct@GObject.Value] structure
         /// </param>
         /// <returns>
-        /// %TRUE if @value will fit inside a pointer value.
+        /// true if @value will fit inside a pointer value; false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -1020,16 +1035,34 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Initializes @value with the default value of @type.
+        /// Initializes @value to store values of the given @type, and sets its value
+        /// to the initial value for @type.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This must be called before any other methods on a [struct@GObject.Value], so
+        /// the value knows what type it’s meant to store.
+        /// </para>
+        /// <para>
+        /// ```c
+        ///   GValue value = G_VALUE_INIT;
+        /// </para>
+        /// <para>
+        ///   g_value_init (&amp;value, SOME_G_TYPE);
+        ///   …
+        ///   g_value_unset (&amp;value);
+        /// ```
+        /// </para>
+        /// </remarks>
         /// <param name="value">
-        /// A zero-filled (uninitialized) #GValue structure.
+        /// a zero-filled (cleared) [struct@GObject.Value] structure
         /// </param>
         /// <param name="gType">
-        /// Type the #GValue should hold values of.
+        /// type the [struct@GObject.Value] should hold values of
         /// </param>
         /// <returns>
-        /// the #GValue structure that has been passed in
+        /// the [struct@GObject.Value] structure that has been
+        ///   passed in
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Value" type="GValue*" is-pointer="1" /> */
@@ -1059,19 +1092,22 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Initializes and sets @value from an instantiatable type via the
-        /// value_table's collect_value() function.
+        /// Initializes and sets @value from an instantiatable type.
         /// </summary>
         /// <remarks>
         /// <para>
+        /// This calls the [callback@GObject.TypeValueCollectFunc] function for the type
+        /// the [struct@GObject.Value] contains.
+        /// </para>
+        /// <para>
         /// Note: The @value will be initialised with the exact type of
-        /// @instance.  If you wish to set the @value's type to a different GType
-        /// (such as a parent class GType), you need to manually call
-        /// g_value_init() and g_value_set_instance().
+        /// @instance.  If you wish to set the @value’s type to a different
+        /// [type@GObject.Type] (such as a parent class type), you need to manually call
+        /// [method@GObject.Value.init] and [method@GObject.Value.set_instance].
         /// </para>
         /// </remarks>
         /// <param name="value">
-        /// An uninitialized #GValue structure.
+        /// a zero-filled (cleared) [struct@GObject.Value] structure
         /// </param>
         /// <param name="instance">
         /// the instance
@@ -1100,19 +1136,27 @@ namespace GISharp.Lib.GObject
                 var instance_ = (GISharp.Lib.GObject.TypeInstance.UnmanagedStruct*)instance.UnsafeHandle;
                 g_value_init_from_instance(value_, instance_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(instance);
             }
         }
 
         /// <summary>
-        /// Returns the value contents as pointer. This function asserts that
-        /// g_value_fits_pointer() returned %TRUE for the passed in value.
-        /// This is an internal function introduced mainly for C marshallers.
+        /// Returns the value contents as a pointer.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function asserts that [method@GObject.Value.fits_pointer] returned true
+        /// for the passed in value.
+        /// </para>
+        /// <para>
+        /// This is an internal function introduced mainly for C marshallers.
+        /// </para>
+        /// </remarks>
         /// <param name="value">
-        /// An initialized #GValue structure
+        /// an initialized [struct@GObject.Value] structure
         /// </param>
         /// <returns>
-        /// the value contents as pointer
+        /// the value contents as a pointer
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
@@ -1123,14 +1167,15 @@ namespace GISharp.Lib.GObject
         GISharp.Lib.GObject.Value* value);
 
         /// <summary>
-        /// Clears the current value in @value and resets it to the default value
-        /// (as if the value had just been initialized).
+        /// Clears the current value in @value and resets it to the initial value
+        /// (as if the value had just been initialized using
+        /// [method@GObject.Value.init]).
         /// </summary>
         /// <param name="value">
-        /// An initialized #GValue structure.
+        /// an initialized [struct@GObject.Value] structure
         /// </param>
         /// <returns>
-        /// the #GValue structure that has been passed in
+        /// the [struct@GObject.Value] structure that has been passed in
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Value" type="GValue*" is-pointer="1" /> */
@@ -1195,7 +1240,7 @@ namespace GISharp.Lib.GObject
         /// a valid #GValue of %G_TYPE_BOXED derived type
         /// </param>
         /// <param name="vBoxed">
-        /// boxed value to be set
+        /// caller-owned boxed object to be duplicated for the #GValue
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -1398,11 +1443,16 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Sets @value from an instantiatable type via the
-        /// value_table's collect_value() function.
+        /// Sets @value from an instantiatable type.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This calls the [callback@GObject.TypeValueCollectFunc] function for the type
+        /// the [struct@GObject.Value] contains.
+        /// </para>
+        /// </remarks>
         /// <param name="value">
-        /// An initialized #GValue structure.
+        /// an initialized [struct@GObject.Value] structure
         /// </param>
         /// <param name="instance">
         /// the instance
@@ -1429,6 +1479,7 @@ namespace GISharp.Lib.GObject
                 var instance_ = (GISharp.Lib.GObject.TypeInstance.UnmanagedStruct*)(instance?.UnsafeHandle ?? System.IntPtr.Zero);
                 g_value_set_instance(value_, instance_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(instance);
             }
         }
 
@@ -1613,6 +1664,7 @@ namespace GISharp.Lib.GObject
                 var vObject_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(vObject?.UnsafeHandle ?? System.IntPtr.Zero);
                 g_value_set_object(value_, vObject_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(vObject);
             }
         }
 
@@ -1646,6 +1698,7 @@ namespace GISharp.Lib.GObject
                 var param_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)(param?.UnsafeHandle ?? System.IntPtr.Zero);
                 g_value_set_param(value_, param_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(param);
             }
         }
 
@@ -2005,6 +2058,54 @@ namespace GISharp.Lib.GObject
                 var variant_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(variant?.UnsafeHandle ?? System.IntPtr.Zero);
                 g_value_set_variant(value_, variant_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(variant);
+            }
+        }
+
+        /// <summary>
+        /// Steal ownership on contents of a %G_TYPE_STRING #GValue.
+        /// As a result of this operation the value's contents will be reset to %NULL.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The purpose of this call is to provide a way to avoid an extra copy
+        /// when some object have been serialized into string through #GValue API.
+        /// </para>
+        /// <para>
+        /// NOTE: for safety and compatibility purposes, if #GValue contains
+        /// static string, or an interned one, this function will return a copy
+        /// of the string. Otherwise the transfer notation would be ambiguous.
+        /// </para>
+        /// </remarks>
+        /// <param name="value">
+        /// a valid #GValue of type %G_TYPE_STRING
+        /// </param>
+        /// <returns>
+        /// string content of @value;
+        ///  Should be freed with g_free() when no longer needed.
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="utf8" type="gchar*" is-pointer="1" /> */
+        /* transfer-ownership:full nullable:1 direction:in */
+        private static extern byte* g_value_steal_string(
+        /* <type name="Value" type="GValue*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.GObject.Value* value);
+        partial void CheckStealStringArgs();
+
+        /// <include file="Value.xmldoc" path="declaration/member[@name='Value.StealString()']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        public GISharp.Runtime.Utf8? StealString()
+        {
+            fixed (GISharp.Lib.GObject.Value* this_ = &this)
+            {
+                CheckStealStringArgs();
+                var value_ = this_;
+                var ret_ = g_value_steal_string(value_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+                return ret;
             }
         }
 
@@ -2091,22 +2192,31 @@ namespace GISharp.Lib.GObject
 
         /// <summary>
         /// Tries to cast the contents of @src_value into a type appropriate
-        /// to store in @dest_value, e.g. to transform a %G_TYPE_INT value
-        /// into a %G_TYPE_FLOAT value. Performing transformations between
-        /// value types might incur precision lossage. Especially
-        /// transformations into strings might reveal seemingly arbitrary
-        /// results and shouldn't be relied upon for production code (such
-        /// as rcfile value or object property serialization).
+        /// to store in @dest_value.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If a transformation is not possible, @dest_value is not modified.
+        /// </para>
+        /// <para>
+        /// For example, this could transform a `G_TYPE_INT` value into a `G_TYPE_FLOAT`
+        /// value.
+        /// </para>
+        /// <para>
+        /// Performing transformations between value types might incur precision loss.
+        /// Especially transformations into strings might reveal seemingly arbitrary
+        /// results and the format of particular transformations to strings is not
+        /// guaranteed over time.
+        /// </para>
+        /// </remarks>
         /// <param name="srcValue">
-        /// Source value.
+        /// source value
         /// </param>
         /// <param name="destValue">
-        /// Target value.
+        /// target value
         /// </param>
         /// <returns>
-        /// Whether a transformation rule was found and could be applied.
-        ///  Upon failing transformations, @dest_value is left untouched.
+        /// true on success; false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -2138,13 +2248,17 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Clears the current value in @value (if any) and "unsets" the type,
-        /// this releases all resources associated with this GValue. An unset
-        /// value is the same as an uninitialized (zero-filled) #GValue
-        /// structure.
+        /// Clears the current value in @value (if any) and ‘unsets’ the type.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This releases all resources associated with this [struct@GObject.Value]. An
+        /// unset value is the same as a cleared (zero-filled)
+        /// [struct@GObject.Value] structure set to `G_VALUE_INIT`.
+        /// </para>
+        /// </remarks>
         /// <param name="value">
-        /// An initialized #GValue structure.
+        /// an initialized [struct@GObject.Value] structure
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */

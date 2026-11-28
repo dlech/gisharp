@@ -42,7 +42,7 @@ Information about printing
 </summary>
 </member>
 
-<member name='DebugFlags.Builder'>
+<member name='DebugFlags.BuilderTrace'>
 <summary>
 Trace GtkBuilder operation
 </summary>
@@ -68,7 +68,7 @@ Open the GTK inspector
 
 <member name='DebugFlags.Touchscreen'>
 <summary>
-Pretend the pointer is a touchscreen
+Show touch UI elements for pointer events.
 </summary>
 </member>
 
@@ -115,6 +115,27 @@ Information about icon fallback.
 </member>
 
 <member name='DebugFlags.InvertTextDir'>
+<summary>
+Inverts the default text-direction.
+</summary>
+</member>
+
+<member name='DebugFlags.Css'>
+<summary>
+Information about deprecated CSS features.
+</summary>
+</member>
+
+<member name='DebugFlags.Builder'>
+<summary>
+Information about deprecated GtkBuilder features.
+</summary>
+</member>
+
+<member name='DebugFlags.Session'>
+<summary>
+Information about session saving.
+</summary>
 </member>
 
 <member name='DebugFlags'>

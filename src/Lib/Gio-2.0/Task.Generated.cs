@@ -72,8 +72,8 @@ namespace GISharp.Lib.Gio
 
         /// <summary>
         /// Creates a #GTask acting on @source_object, which will eventually be
-        /// used to invoke @callback in the current
-        /// [thread-default main context][g-main-context-push-thread-default].
+        /// used to invoke @callback in the current thread-default main context
+        /// (see [method@GLib.MainContext.push_thread_default]).
         /// </summary>
         /// <remarks>
         /// <para>
@@ -138,6 +138,8 @@ namespace GISharp.Lib.Gio
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var ret_ = g_task_new(sourceObject_,cancellable_,callback_,callbackData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(sourceObject);
+            System.GC.KeepAlive(cancellable);
             return ret_;
         }
 
@@ -186,6 +188,8 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_is_valid(result_,sourceObject_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(result);
+            System.GC.KeepAlive(sourceObject);
             return ret;
         }
 
@@ -253,6 +257,8 @@ namespace GISharp.Lib.Gio
             var error_ = (GISharp.Lib.GLib.Error.UnmanagedStruct*)error.Take();
             g_task_report_error(sourceObject_, callback_, callbackData_, sourceTag_, error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(sourceObject);
+            System.GC.KeepAlive(error);
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -287,6 +293,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_get_cancellable(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -315,6 +322,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_get_check_cancellable(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -347,13 +355,14 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_get_completed(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// Gets the #GMainContext that @task will return its result in (that
-        /// is, the context that was the
-        /// [thread-default main context][g-main-context-push-thread-default]
+        /// is, the context that was the thread-default main context
+        /// (see [method@GLib.MainContext.push_thread_default])
         /// at the point when @task was created).
         /// </summary>
         /// <remarks>
@@ -386,6 +395,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_get_context(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.MainContext.GetInstance<GISharp.Lib.GLib.MainContext>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -416,6 +426,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_get_name(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -446,6 +457,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_get_priority(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -474,6 +486,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_get_return_on_cancel(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -505,6 +518,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_get_source_object(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -535,6 +549,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_get_source_tag(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.IntPtr)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -565,6 +580,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_get_task_data(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.IntPtr)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -596,6 +612,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_had_error(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -648,6 +665,8 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -701,6 +720,7 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -756,6 +776,7 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = (System.IntPtr)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -819,6 +840,8 @@ namespace GISharp.Lib.Gio
                     var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                     throw new GISharp.Lib.GLib.Error.Exception(error);
                 }
+
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -855,6 +878,7 @@ namespace GISharp.Lib.Gio
             var result_ = GISharp.Runtime.BooleanExtensions.ToBoolean(result);
             g_task_return_boolean(task_, result_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -871,7 +895,8 @@ namespace GISharp.Lib.Gio
         /// as well.
         /// </para>
         /// <para>
-        /// See also g_task_return_new_error().
+        /// See also [method@Gio.Task.return_new_error],
+        /// [method@Gio.Task.return_new_error_literal].
         /// </para>
         /// </remarks>
         /// <param name="task">
@@ -902,6 +927,8 @@ namespace GISharp.Lib.Gio
             var error_ = (GISharp.Lib.GLib.Error.UnmanagedStruct*)error.Take();
             g_task_return_error(task_, error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(error);
         }
 
         /// <summary>
@@ -935,6 +962,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_return_error_if_cancelled(task_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -971,6 +999,65 @@ namespace GISharp.Lib.Gio
             var result_ = (nint)result;
             g_task_return_int(task_, result_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets @task’s result to a new [type@GLib.Error] created from @domain, @code,
+        /// @message and completes the task.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// See [method@Gio.Task.return_pointer] for more discussion of exactly what
+        /// ‘completing the task’ means.
+        /// </para>
+        /// <para>
+        /// See also [method@Gio.Task.return_new_error].
+        /// </para>
+        /// </remarks>
+        /// <param name="task">
+        /// a #GTask.
+        /// </param>
+        /// <param name="domain">
+        /// a #GQuark.
+        /// </param>
+        /// <param name="code">
+        /// an error code.
+        /// </param>
+        /// <param name="message">
+        /// an error message
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void g_task_return_new_error_literal(
+        /* <type name="Task" type="GTask*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.Task.UnmanagedStruct* task,
+        /* <type name="GLib.Quark" type="GQuark" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.GLib.Quark domain,
+        /* <type name="gint" type="gint" /> */
+        /* transfer-ownership:none direction:in */
+        int code,
+        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* message);
+        partial void CheckReturnNewErrorLiteralArgs(GISharp.Lib.GLib.Quark domain, int code, GISharp.Runtime.UnownedUtf8 message);
+
+        /// <include file="Task.xmldoc" path="declaration/member[@name='Task.ReturnNewErrorLiteral(GISharp.Lib.GLib.Quark,int,GISharp.Runtime.UnownedUtf8)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        public void ReturnNewErrorLiteral(GISharp.Lib.GLib.Quark domain, int code, GISharp.Runtime.UnownedUtf8 message)
+        {
+            CheckReturnNewErrorLiteralArgs(domain, code, message);
+            var task_ = (GISharp.Lib.Gio.Task.UnmanagedStruct*)UnsafeHandle;
+            var domain_ = (GISharp.Lib.GLib.Quark)domain;
+            var code_ = (int)code;
+            var message_ = (byte*)message.UnsafeHandle;
+            g_task_return_new_error_literal(task_, domain_, code_, message_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1066,6 +1153,7 @@ namespace GISharp.Lib.Gio
                 var task_ = (GISharp.Lib.Gio.Task.UnmanagedStruct*)UnsafeHandle;
                 g_task_return_value(task_, result_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -1086,6 +1174,14 @@ namespace GISharp.Lib.Gio
         /// do this. If you have a very large number of tasks to run (several tens of
         /// tasks), but don't want them to all run at once, you should only queue a
         /// limited number of them (around ten) at a time.
+        /// </para>
+        /// <para>
+        /// Be aware that if your task depends on other tasks to complete, use of this
+        /// function could lead to a livelock if the other tasks also use this function
+        /// and enough of them (around 10) execute in a dependency chain, as that will
+        /// exhaust the thread pool. If this situation is possible, consider using a
+        /// separate worker thread or thread pool explicitly, rather than using
+        /// g_task_run_in_thread().
         /// </para>
         /// </remarks>
         /// <param name="task">
@@ -1195,6 +1291,7 @@ namespace GISharp.Lib.Gio
             var checkCancellable_ = GISharp.Runtime.BooleanExtensions.ToBoolean(checkCancellable);
             g_task_set_check_cancellable(task_, checkCancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1209,8 +1306,7 @@ namespace GISharp.Lib.Gio
         /// </para>
         /// <para>
         /// This function may only be called before the @task is first used in a thread
-        /// other than the one it was constructed in. It is called automatically by
-        /// g_task_set_source_tag() if not called already.
+        /// other than the one it was constructed in.
         /// </para>
         /// </remarks>
         /// <param name="task">
@@ -1240,6 +1336,7 @@ namespace GISharp.Lib.Gio
             var name_ = (byte*)name.UnsafeHandle;
             g_task_set_name(task_, name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1258,7 +1355,7 @@ namespace GISharp.Lib.Gio
         /// the #GTask
         /// </param>
         /// <param name="priority">
-        /// the [priority][io-priority] of the request
+        /// the [priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.36")]
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1281,6 +1378,7 @@ namespace GISharp.Lib.Gio
             var priority_ = (int)priority;
             g_task_set_priority(task_, priority_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1354,6 +1452,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_task_set_return_on_cancel(task_,returnOnCancel_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1402,6 +1501,7 @@ namespace GISharp.Lib.Gio
             var sourceTag_ = (System.IntPtr)sourceTag;
             g_task_set_source_tag(task_, sourceTag_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1410,6 +1510,10 @@ namespace GISharp.Lib.Gio
         /// <remarks>
         /// <para>
         /// This is a variant of g_task_set_name() that avoids copying @name.
+        /// </para>
+        /// <para>
+        /// This function is called automatically by [method@Gio.Task.set_source_tag]
+        /// unless a name is set.
         /// </para>
         /// </remarks>
         /// <param name="task">
@@ -1440,6 +1544,7 @@ namespace GISharp.Lib.Gio
             var name_ = (byte*)name.UnsafeHandle;
             g_task_set_static_name(task_, name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>

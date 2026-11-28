@@ -2,11 +2,12 @@
 <!-- This file was automatically generated from C sources - DO NOT EDIT!
 To affect the contents of this file, edit the original C definitions,
 and/or use gtk-doc annotations.  -->
-<repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0" xmlns:c="http://www.gtk.org/introspection/c/1.0" xmlns:glib="http://www.gtk.org/introspection/glib/1.0" xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
+<repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0" xmlns:c="http://www.gtk.org/introspection/c/1.0" xmlns:doc="http://www.gtk.org/introspection/doc/1.0" xmlns:glib="http://www.gtk.org/introspection/glib/1.0" xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
   <include name="GObject" version="2.0" gs:managed-name="GObject" />
   <package name="gobject-introspection-1.0" gs:managed-name="GobjectIntrospection1.0" />
   <c:include name="girepository.h" gs:managed-name="Girepository.h" />
-  <namespace name="GIRepository" version="2.0" shared-library="libgirepository-1.0.1.dylib" c:identifier-prefixes="GI" c:symbol-prefixes="g,gi" gs:managed-name="GIRepository">
+  <doc:format name="unknown" gs:managed-name="Unknown" />
+  <namespace name="GIRepository" version="2.0" shared-library="libgirepository-1.0.so.1" c:identifier-prefixes="GI" c:symbol-prefixes="g,gi" gs:managed-name="GIRepository">
     <alias name="ArgInfo" c:type="GIArgInfo" gs:managed-name="ArgInfo">
       <doc xml:space="preserve" filename="girepository/gitypes.h" line="168">Represents an argument.</doc>
       <source-position filename="girepository/gitypes.h" line="173" />
@@ -632,7 +633,7 @@ g_base_info_unref() when done.</doc>
           </parameter>
           <parameter name="in_args" transfer-ownership="none" gs:managed-name="inArgs" direction="in">
             <doc xml:space="preserve" filename="girepository/gicallableinfo.c" line="585">TODO</doc>
-            <array length="3" zero-terminated="0" c:type="const GIArgument*" gs:is-pointer="1">
+            <array length="2" zero-terminated="0" c:type="const GIArgument*" gs:is-pointer="1">
               <type name="Argument" c:type="GIArgument" />
             </array>
           </parameter>
@@ -642,7 +643,7 @@ g_base_info_unref() when done.</doc>
           </parameter>
           <parameter name="out_args" transfer-ownership="none" gs:managed-name="outArgs" direction="in">
             <doc xml:space="preserve" filename="girepository/gicallableinfo.c" line="587">TODO</doc>
-            <array length="5" zero-terminated="0" c:type="const GIArgument*" gs:is-pointer="1">
+            <array length="4" zero-terminated="0" c:type="const GIArgument*" gs:is-pointer="1">
               <type name="Argument" c:type="GIArgument" />
             </array>
           </parameter>
@@ -674,17 +675,19 @@ g_base_info_unref() when done.</doc>
           </parameter>
           <parameter name="in_args" transfer-ownership="none" gs:managed-name="inArgs" direction="in">
             <doc xml:space="preserve" filename="girepository/gicallableinfo.c" line="585">TODO</doc>
-            <array length="3" zero-terminated="0" c:type="const GIArgument*" gs:is-pointer="1">
+            <array length="2" zero-terminated="0" c:type="const GIArgument*" gs:is-pointer="1">
               <type name="Argument" c:type="GIArgument" />
             </array>
           </parameter>
-          <parameter name="n_in_args" transfer-ownership="none" gs:managed-name="nInArgs" direction="in">
-            <doc xml:space="preserve" filename="girepository/gicallableinfo.c" line="586">TODO</doc>
-            <type name="gint" c:type="int" />
+          <parameter name="out_args" transfer-ownership="none" gs:managed-name="outArgs" direction="in">
+            <doc xml:space="preserve" filename="girepository/gicallableinfo.c" line="587">TODO</doc>
+            <array length="4" zero-terminated="0" c:type="const GIArgument*" gs:is-pointer="1">
+              <type name="Argument" c:type="GIArgument" />
+            </array>
           </parameter>
-          <parameter name="n_out_args" transfer-ownership="none" gs:managed-name="nOutArgs" direction="in">
-            <doc xml:space="preserve" filename="girepository/gicallableinfo.c" line="588">TODO</doc>
-            <type name="gint" c:type="int" />
+          <parameter name="return_value" transfer-ownership="none" gs:managed-name="returnValue" direction="in">
+            <doc xml:space="preserve" filename="girepository/gicallableinfo.c" line="589">TODO</doc>
+            <type name="Argument" c:type="GIArgument*" gs:is-pointer="1" />
           </parameter>
           <parameter name="is_method" transfer-ownership="none" gs:managed-name="isMethod" direction="in">
             <doc xml:space="preserve" filename="girepository/gicallableinfo.c" line="590">TODO</doc>
@@ -1937,31 +1940,31 @@ g_base_info_unref() when done.</doc>
         </gs:managed-parameters>
       </method>
       <method name="find_signal" c:identifier="g_object_info_find_signal" gs:dll-name="girepository-1.0" gs:managed-name="FindSignal">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="586">TODO</doc>
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="611">TODO</doc>
         <source-position filename="girepository/giobjectinfo.h" line="147" />
         <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="593">Info for the signal with name @name in @info, or %NULL on failure.</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="618">Info for the signal with name @name in @info, or %NULL on failure.</doc>
           <type name="SignalInfo" c:type="GISignalInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="588">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="613">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="name" transfer-ownership="none" gs:managed-name="name" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="589">Name of signal</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="614">Name of signal</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="name" transfer-ownership="none" gs:managed-name="name" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="589">Name of signal</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="614">Name of signal</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="find_v_func" c:identifier="g_object_info_find_vfunc" gs:dll-name="girepository-1.0" gs:managed-name="FindVFunc">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="679">Locate a virtual function slot with name @name. Note that the namespace
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="694">Locate a virtual function slot with name @name. Note that the namespace
 for virtuals is distinct from that of methods; there may or may not be
 a concrete method associated for a virtual. If there is one, it may
 be retrieved using g_vfunc_info_get_invoker(), otherwise %NULL will be
@@ -1970,29 +1973,29 @@ See the documentation for g_vfunc_info_get_invoker() for more
 information on invoking virtuals.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="159" />
         <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="692">the #GIVFuncInfo, or %NULL. Free it with
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="707">the #GIVFuncInfo, or %NULL. Free it with
 g_base_info_unref() when done.</doc>
           <type name="VFuncInfo" c:type="GIVFuncInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="681">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="696">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="name" transfer-ownership="none" gs:managed-name="name" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="682">The name of a virtual function to find.</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="697">The name of a virtual function to find.</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="name" transfer-ownership="none" gs:managed-name="name" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="682">The name of a virtual function to find.</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="697">The name of a virtual function to find.</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="find_v_func_using_interfaces" c:identifier="g_object_info_find_vfunc_using_interfaces" gs:dll-name="girepository-1.0" gs:managed-name="FindVFuncUsingInterfaces">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="721">Locate a virtual function slot with name @name, searching both the object
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="736">Locate a virtual function slot with name @name, searching both the object
 @info and any interfaces it implements.  Note that the namespace for
 virtuals is distinct from that of methods; there may or may not be a
 concrete method associated for a virtual. If there is one, it may be
@@ -2003,31 +2006,31 @@ Note that this function does *not* search parent classes; you will have
 to chain up if that's desired.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="163" />
         <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="737">the #GIVFuncInfo. Free the struct by calling
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="752">the #GIVFuncInfo. Free the struct by calling
 g_base_info_unref() when done.</doc>
           <type name="VFuncInfo" c:type="GIVFuncInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="723">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="738">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="name" transfer-ownership="none" gs:managed-name="name" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="724">name of vfunc to obtain</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="739">name of vfunc to obtain</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="implementor" direction="out" caller-allocates="0" transfer-ownership="full" gs:managed-name="implementor">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="725">The implementor of the interface</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="740">The implementor of the interface</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo**" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="name" transfer-ownership="none" gs:managed-name="name" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="724">name of vfunc to obtain</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="739">name of vfunc to obtain</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="implementor" direction="out" caller-allocates="0" transfer-ownership="full" gs:managed-name="implementor">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="725">The implementor of the interface</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="740">The implementor of the interface</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo**" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
@@ -2065,60 +2068,60 @@ instantiated</doc>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_class_struct" gs:dll-name="girepository-1.0" gs:managed-name="ClassStruct">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="842">Every #GObject has two structures; an instance structure and a class
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="857">Every #GObject has two structures; an instance structure and a class
 structure.  This function returns the metadata for the class structure.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="175" />
         <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="849">the #GIStructInfo or %NULL. Free with
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="864">the #GIStructInfo or %NULL. Free with
 g_base_info_unref() when done.</doc>
           <type name="StructInfo" c:type="GIStructInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="844">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="859">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_class_struct" c:identifier="g_object_info_get_class_struct" gs:dll-name="girepository-1.0" gs:managed-name="GetClassStruct" gs:property-getter-for="ClassStruct" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="842">Every #GObject has two structures; an instance structure and a class
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="857">Every #GObject has two structures; an instance structure and a class
 structure.  This function returns the metadata for the class structure.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="175" />
         <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="849">the #GIStructInfo or %NULL. Free with
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="864">the #GIStructInfo or %NULL. Free with
 g_base_info_unref() when done.</doc>
           <type name="StructInfo" c:type="GIStructInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="844">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="859">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <method name="get_constant" c:identifier="g_object_info_get_constant" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="GetConstant">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="803">Obtain an object type constant at index @n.</doc>
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="818">Obtain an object type constant at index @n.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="171" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="810">the #GIConstantInfo. Free the struct by calling
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="825">the #GIConstantInfo. Free the struct by calling
 g_base_info_unref() when done.</doc>
           <type name="ConstantInfo" c:type="GIConstantInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="805">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="820">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="n" transfer-ownership="none" gs:managed-name="n" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="806">index of constant to get</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="821">index of constant to get</doc>
             <type name="gint" c:type="gint" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="n" transfer-ownership="none" gs:managed-name="n" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="806">index of constant to get</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="821">index of constant to get</doc>
             <type name="gint" c:type="gint" />
           </parameter>
         </gs:managed-parameters>
@@ -2213,38 +2216,38 @@ G_TYPE_OBJECT. This is mostly for supporting GstMiniObject.</doc>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_get_value_function" gs:dll-name="girepository-1.0" gs:managed-name="GetValueFunction">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1049">Obtain the symbol name of the function that should be called to convert
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1064">Obtain the symbol name of the function that should be called to convert
 an object instance pointer of this object type to a GValue.
 I's mainly used fundamental types. The type signature for the symbol
 is %GIObjectInfoGetValueFunction, to fetch the function pointer
 see g_object_info_get_get_value_function().</doc>
         <source-position filename="girepository/giobjectinfo.h" line="200" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1059">the symbol or %NULL</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1074">the symbol or %NULL</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1051">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1066">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_get_value_function" c:identifier="g_object_info_get_get_value_function" gs:dll-name="girepository-1.0" gs:managed-name="GetGetValueFunction" gs:property-getter-for="GetValueFunction" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1049">Obtain the symbol name of the function that should be called to convert
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1064">Obtain the symbol name of the function that should be called to convert
 an object instance pointer of this object type to a GValue.
 I's mainly used fundamental types. The type signature for the symbol
 is %GIObjectInfoGetValueFunction, to fetch the function pointer
 see g_object_info_get_get_value_function().</doc>
         <source-position filename="girepository/giobjectinfo.h" line="200" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1059">the symbol or %NULL</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1074">the symbol or %NULL</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1051">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1066">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
@@ -2301,30 +2304,30 @@ g_base_info_unref() when done.</doc>
         </gs:managed-parameters>
       </method>
       <gs:managed-property name="get_n_constants" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="NConstants">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="781">Obtain the number of constants that this object type has.</doc>
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="796">Obtain the number of constants that this object type has.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="168" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="787">number of constants</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="802">number of constants</doc>
           <type name="gint" c:type="gint" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="783">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="798">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_n_constants" c:identifier="g_object_info_get_n_constants" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="GetNConstants" gs:property-getter-for="NConstants">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="781">Obtain the number of constants that this object type has.</doc>
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="796">Obtain the number of constants that this object type has.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="168" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="787">number of constants</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="802">number of constants</doc>
           <type name="gint" c:type="gint" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="783">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="798">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
@@ -2481,30 +2484,30 @@ g_base_info_unref() when done.</doc>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_n_v_funcs" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="NVFuncs">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="619">Obtain the number of virtual functions that this object type has.</doc>
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="634">Obtain the number of virtual functions that this object type has.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="152" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="625">number of virtual functions</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="640">number of virtual functions</doc>
           <type name="gint" c:type="gint" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="621">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="636">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_n_v_funcs" c:identifier="g_object_info_get_n_vfuncs" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="GetNVFuncs" gs:property-getter-for="NVFuncs">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="619">Obtain the number of virtual functions that this object type has.</doc>
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="634">Obtain the number of virtual functions that this object type has.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="152" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="625">number of virtual functions</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="640">number of virtual functions</doc>
           <type name="gint" c:type="gint" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="621">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="636">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
@@ -2568,100 +2571,100 @@ g_base_info_unref() when done.</doc>
         </gs:managed-parameters>
       </method>
       <gs:managed-property name="get_ref_function" gs:dll-name="girepository-1.0" gs:managed-name="RefFunction">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="904">Obtain the symbol name of the function that should be called to ref this
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="919">Obtain the symbol name of the function that should be called to ref this
 object type. It's mainly used fundamental types. The type signature for
 the symbol is %GIObjectInfoRefFunction, to fetch the function pointer
 see g_object_info_get_ref_function().</doc>
         <source-position filename="girepository/giobjectinfo.h" line="179" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="913">the symbol or %NULL</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="928">the symbol or %NULL</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="906">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="921">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_ref_function" c:identifier="g_object_info_get_ref_function" gs:dll-name="girepository-1.0" gs:managed-name="GetRefFunction" gs:property-getter-for="RefFunction" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="904">Obtain the symbol name of the function that should be called to ref this
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="919">Obtain the symbol name of the function that should be called to ref this
 object type. It's mainly used fundamental types. The type signature for
 the symbol is %GIObjectInfoRefFunction, to fetch the function pointer
 see g_object_info_get_ref_function().</doc>
         <source-position filename="girepository/giobjectinfo.h" line="179" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="913">the symbol or %NULL</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="928">the symbol or %NULL</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="906">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="921">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_set_value_function" gs:dll-name="girepository-1.0" gs:managed-name="SetValueFunction">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1000">Obtain the symbol name of the function that should be called to convert
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1015">Obtain the symbol name of the function that should be called to convert
 set a GValue giving an object instance pointer of this object type.
 I's mainly used fundamental types. The type signature for the symbol
 is %GIObjectInfoSetValueFunction, to fetch the function pointer
 see g_object_info_get_set_value_function().</doc>
         <source-position filename="girepository/giobjectinfo.h" line="193" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1010">the symbol or %NULL</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1025">the symbol or %NULL</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1002">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1017">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_set_value_function" c:identifier="g_object_info_get_set_value_function" gs:dll-name="girepository-1.0" gs:managed-name="GetSetValueFunction" gs:property-getter-for="SetValueFunction" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1000">Obtain the symbol name of the function that should be called to convert
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1015">Obtain the symbol name of the function that should be called to convert
 set a GValue giving an object instance pointer of this object type.
 I's mainly used fundamental types. The type signature for the symbol
 is %GIObjectInfoSetValueFunction, to fetch the function pointer
 see g_object_info_get_set_value_function().</doc>
         <source-position filename="girepository/giobjectinfo.h" line="193" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1010">the symbol or %NULL</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1025">the symbol or %NULL</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1002">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="1017">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <method name="get_signal" c:identifier="g_object_info_get_signal" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="GetSignal">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="549">Obtain an object type signal at index @n.</doc>
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="565">Obtain an object type signal at index @n.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="142" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="556">the #GISignalInfo. Free the struct by calling
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="572">the #GISignalInfo. Free the struct by calling
 g_base_info_unref() when done.</doc>
           <type name="SignalInfo" c:type="GISignalInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="551">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="567">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="n" transfer-ownership="none" gs:managed-name="n" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="552">index of signal to get</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="568">index of signal to get</doc>
             <type name="gint" c:type="gint" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="n" transfer-ownership="none" gs:managed-name="n" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="552">index of signal to get</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="568">index of signal to get</doc>
             <type name="gint" c:type="gint" />
           </parameter>
         </gs:managed-parameters>
@@ -2729,62 +2732,62 @@ function for which this object type is registered.</doc>
         <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_unref_function" gs:dll-name="girepository-1.0" gs:managed-name="UnrefFunction">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="952">Obtain the symbol name of the function that should be called to unref this
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="967">Obtain the symbol name of the function that should be called to unref this
 object type. It's mainly used fundamental types. The type signature for
 the symbol is %GIObjectInfoUnrefFunction, to fetch the function pointer
 see g_object_info_get_unref_function().</doc>
         <source-position filename="girepository/giobjectinfo.h" line="186" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="961">the symbol or %NULL</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="976">the symbol or %NULL</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="954">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="969">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_unref_function" c:identifier="g_object_info_get_unref_function" gs:dll-name="girepository-1.0" gs:managed-name="GetUnrefFunction" gs:property-getter-for="UnrefFunction" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="952">Obtain the symbol name of the function that should be called to unref this
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="967">Obtain the symbol name of the function that should be called to unref this
 object type. It's mainly used fundamental types. The type signature for
 the symbol is %GIObjectInfoUnrefFunction, to fetch the function pointer
 see g_object_info_get_unref_function().</doc>
         <source-position filename="girepository/giobjectinfo.h" line="186" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="961">the symbol or %NULL</doc>
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="976">the symbol or %NULL</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="954">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="969">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters />
       </method>
       <method name="get_v_func" c:identifier="g_object_info_get_vfunc" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="GetVFunc">
-        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="641">Obtain an object type virtual function at index @n.</doc>
+        <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="656">Obtain an object type virtual function at index @n.</doc>
         <source-position filename="girepository/giobjectinfo.h" line="155" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="648">the #GIVFuncInfo. Free the struct by calling
+          <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="663">the #GIVFuncInfo. Free the struct by calling
 g_base_info_unref() when done.</doc>
           <type name="VFuncInfo" c:type="GIVFuncInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="643">a #GIObjectInfo</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="658">a #GIObjectInfo</doc>
             <type name="ObjectInfo" c:type="GIObjectInfo*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="n" transfer-ownership="none" gs:managed-name="n" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="644">index of virtual function to get</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="659">index of virtual function to get</doc>
             <type name="gint" c:type="gint" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="n" transfer-ownership="none" gs:managed-name="n" direction="in">
-            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="644">index of virtual function to get</doc>
+            <doc xml:space="preserve" filename="girepository/giobjectinfo.c" line="659">index of virtual function to get</doc>
             <type name="gint" c:type="gint" />
           </parameter>
         </gs:managed-parameters>
@@ -5141,21 +5144,21 @@ drops to 0, the info is freed.</doc>
   the typelib, or any of its dependencies.</doc>
       </member>
       <method name="to_string" c:identifier="g_info_type_to_string" gs:dll-name="girepository-1.0" gs:managed-name="ToString" gs:to-string="1" gs:extension-method="1">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1826">Obtain a string representation of @type</doc>
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1855">Obtain a string representation of @type</doc>
         <source-position filename="girepository/gitypeinfo.h" line="109" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1832">the string</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1861">the string</doc>
           <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1828">the info type</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1857">the info type</doc>
             <type name="InfoType" c:type="GIInfoType" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters>
           <instance-parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1828">the info type</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1857">the info type</doc>
             <type name="InfoType" c:type="GIInfoType" />
           </instance-parameter>
         </gs:managed-parameters>
@@ -5208,7 +5211,7 @@ Comma-separated pair of input and output filenames
         </gs:managed-parameters>
       </function>
       <gs:managed-property name="get_default" gs:dll-name="girepository-1.0" gs:managed-name="Default">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="667">Returns the singleton process-global default #GIRepository. It is
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="677">Returns the singleton process-global default #GIRepository. It is
 not currently supported to have multiple repositories in a
 particular process, but this function is provided in the unlikely
 eventuality that it would become possible, and as a convenience for
@@ -5220,14 +5223,14 @@ parameter to mean this default repository, which is usually more
 convenient for C.</doc>
         <source-position filename="girepository/girepository.h" line="101" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="681">The global singleton #GIRepository</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="691">The global singleton #GIRepository</doc>
           <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
         </return-value>
         <parameters />
         <gs:managed-parameters />
       </gs:managed-property>
       <function name="get_default" c:identifier="g_irepository_get_default" gs:dll-name="girepository-1.0" gs:managed-name="GetDefault" gs:property-getter-for="Default" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="667">Returns the singleton process-global default #GIRepository. It is
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="677">Returns the singleton process-global default #GIRepository. It is
 not currently supported to have multiple repositories in a
 particular process, but this function is provided in the unlikely
 eventuality that it would become possible, and as a convenience for
@@ -5239,19 +5242,19 @@ parameter to mean this default repository, which is usually more
 convenient for C.</doc>
         <source-position filename="girepository/girepository.h" line="101" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="681">The global singleton #GIRepository</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="691">The global singleton #GIRepository</doc>
           <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
         </return-value>
         <parameters />
         <gs:managed-parameters />
       </function>
       <gs:managed-property name="get_search_path" gs:dll-name="girepository-1.0" gs:managed-name="SearchPath">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="246">Returns the current search path #GIRepository will use when loading
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="256">Returns the current search path #GIRepository will use when loading
 typelib files. The list is internal to #GIRepository and should not
 be freed, nor should its string elements.</doc>
         <source-position filename="girepository/girepository.h" line="110" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="253">#GSList of strings</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="263">#GSList of strings</doc>
           <type name="GLib.SList" c:type="GSList*" gs:is-pointer="1">
             <type name="filename" gs:is-pointer="1" />
           </type>
@@ -5260,12 +5263,12 @@ be freed, nor should its string elements.</doc>
         <gs:managed-parameters />
       </gs:managed-property>
       <function name="get_search_path" c:identifier="g_irepository_get_search_path" gs:dll-name="girepository-1.0" gs:managed-name="GetSearchPath" gs:property-getter-for="SearchPath" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="246">Returns the current search path #GIRepository will use when loading
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="256">Returns the current search path #GIRepository will use when loading
 typelib files. The list is internal to #GIRepository and should not
 be freed, nor should its string elements.</doc>
         <source-position filename="girepository/girepository.h" line="110" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="253">#GSList of strings</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="263">#GSList of strings</doc>
           <type name="GLib.SList" c:type="GSList*" gs:is-pointer="1">
             <type name="filename" gs:is-pointer="1" />
           </type>
@@ -5290,7 +5293,7 @@ be freed, nor should its string elements.</doc>
         </gs:managed-parameters>
       </function>
       <function name="prepend_search_path" c:identifier="g_irepository_prepend_search_path" gs:dll-name="girepository-1.0" gs:managed-name="PrependSearchPath">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="230">Prepends @directory to the typelib search path.
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="240">Prepends @directory to the typelib search path.
 
 See also: g_irepository_get_search_path().</doc>
         <source-position filename="girepository/girepository.h" line="104" />
@@ -5299,78 +5302,78 @@ See also: g_irepository_get_search_path().</doc>
         </return-value>
         <parameters>
           <parameter name="directory" transfer-ownership="none" gs:managed-name="directory" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="232">directory name to prepend to the typelib
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="242">directory name to prepend to the typelib
   search path</doc>
             <type name="filename" c:type="const char*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="directory" transfer-ownership="none" gs:managed-name="directory" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="232">directory name to prepend to the typelib
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="242">directory name to prepend to the typelib
   search path</doc>
             <type name="filename" c:type="const char*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </function>
       <method name="enumerate_versions" c:identifier="g_irepository_enumerate_versions" gs:dll-name="girepository-1.0" gs:managed-name="EnumerateVersions">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1488">Obtain an unordered list of versions (either currently loaded or
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1517">Obtain an unordered list of versions (either currently loaded or
 available) for @namespace_ in this @repository.</doc>
         <source-position filename="girepository/girepository.h" line="129" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1497">the array of versions.</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1526">the array of versions.</doc>
           <type name="GLib.List" c:type="GList*" gs:is-pointer="1">
             <type name="utf8" gs:is-pointer="1" />
           </type>
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1490">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1519">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1492">GI namespace, e.g. "Gtk"</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1521">GI namespace, e.g. "Gtk"</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1492">GI namespace, e.g. "Gtk"</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1521">GI namespace, e.g. "Gtk"</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="find_by_error_domain" c:identifier="g_irepository_find_by_error_domain" version="1.30" gs:dll-name="girepository-1.0" gs:managed-name="FindByErrorDomain">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="931">Searches for the enum type corresponding to the given #GError
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="941">Searches for the enum type corresponding to the given #GError
 domain. Before calling this function for a particular namespace,
 you must call g_irepository_require() once to load the namespace, or
 otherwise ensure the namespace has already been loaded.</doc>
         <source-position filename="girepository/girepository.h" line="178" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="942">#GIEnumInfo representing metadata about @domain's
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="952">#GIEnumInfo representing metadata about @domain's
 enum type, or %NULL</doc>
           <type name="EnumInfo" c:type="GIEnumInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="933">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="943">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="domain" transfer-ownership="none" gs:managed-name="domain" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="935">a #GError domain</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="945">a #GError domain</doc>
             <type name="GLib.Quark" c:type="GQuark" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="domain" transfer-ownership="none" gs:managed-name="domain" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="935">a #GError domain</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="945">a #GError domain</doc>
             <type name="GLib.Quark" c:type="GQuark" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="find_by_gtype" c:identifier="g_irepository_find_by_gtype" gs:dll-name="girepository-1.0" gs:managed-name="FindByGtype">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="793">Searches all loaded namespaces for a particular #GType.  Note that
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="803">Searches all loaded namespaces for a particular #GType.  Note that
 in order to locate the metadata, the namespace corresponding to
 the type must first have been loaded.  There is currently no
 mechanism for determining the namespace which corresponds to an
@@ -5378,65 +5381,65 @@ arbitrary GType - thus, this function will operate most reliably
 when you know the GType to originate from be from a loaded namespace.</doc>
         <source-position filename="girepository/girepository.h" line="159" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="806">#GIBaseInfo representing metadata about @type, or %NULL</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="816">#GIBaseInfo representing metadata about @type, or %NULL</doc>
           <type name="BaseInfo" c:type="GIBaseInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="795">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="805">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="gtype" transfer-ownership="none" gs:managed-name="gtype" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="797">GType to search for</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="807">GType to search for</doc>
             <type name="GType" c:type="GType" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="gtype" transfer-ownership="none" gs:managed-name="gtype" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="797">GType to search for</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="807">GType to search for</doc>
             <type name="GType" c:type="GType" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="find_by_name" c:identifier="g_irepository_find_by_name" gs:dll-name="girepository-1.0" gs:managed-name="FindByName">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="871">Searches for a particular entry in a namespace.  Before calling
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="881">Searches for a particular entry in a namespace.  Before calling
 this function for a particular namespace, you must call
 g_irepository_require() once to load the namespace, or otherwise
 ensure the namespace has already been loaded.</doc>
         <source-position filename="girepository/girepository.h" line="124" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="883">#GIBaseInfo representing metadata about @name, or %NULL</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="893">#GIBaseInfo representing metadata about @name, or %NULL</doc>
           <type name="BaseInfo" c:type="GIBaseInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="873">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="883">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="875">Namespace which will be searched</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="885">Namespace which will be searched</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="name" transfer-ownership="none" gs:managed-name="name" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="876">Entry name to find</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="886">Entry name to find</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="875">Namespace which will be searched</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="885">Namespace which will be searched</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="name" transfer-ownership="none" gs:managed-name="name" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="876">Entry name to find</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="886">Entry name to find</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="get_c_prefix" c:identifier="g_irepository_get_c_prefix" gs:dll-name="girepository-1.0" gs:managed-name="GetCPrefix">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1175">This function returns the "C prefix", or the C level namespace
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1185">This function returns the "C prefix", or the C level namespace
 associated with the given introspection namespace.  Each C symbol
 starts with this prefix, as well each #GType in the library.
 
@@ -5444,29 +5447,29 @@ Note: The namespace must have already been loaded using a function
 such as g_irepository_require() before calling this function.</doc>
         <source-position filename="girepository/girepository.h" line="188" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1188">C namespace prefix, or %NULL if none associated</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1198">C namespace prefix, or %NULL if none associated</doc>
           <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1177">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1187">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1179">Namespace to inspect</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1189">Namespace to inspect</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1179">Namespace to inspect</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1189">Namespace to inspect</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="get_dependencies" c:identifier="g_irepository_get_dependencies" gs:dll-name="girepository-1.0" gs:managed-name="GetDependencies">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="534">Retrieves all (transitive) versioned dependencies for
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="544">Retrieves all (transitive) versioned dependencies for
 @namespace_.
 
 The strings are of the form `namespace-version`.
@@ -5478,7 +5481,7 @@ To get only the immediate dependencies for @namespace_, use
 g_irepository_get_immediate_dependencies().</doc>
         <source-position filename="girepository/girepository.h" line="152" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="551">all versioned
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="561">all versioned
   dependencies</doc>
           <array c:type="gchar**" zero-terminated="1" gs:is-pointer="1">
             <type name="utf8" gs:is-pointer="1" />
@@ -5486,24 +5489,24 @@ g_irepository_get_immediate_dependencies().</doc>
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="536">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="546">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="538">Namespace of interest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="548">Namespace of interest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="538">Namespace of interest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="548">Namespace of interest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="get_immediate_dependencies" c:identifier="g_irepository_get_immediate_dependencies" version="1.44" gs:dll-name="girepository-1.0" gs:managed-name="GetImmediateDependencies">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="451">Return an array of the immediate versioned dependencies for @namespace_.
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="461">Return an array of the immediate versioned dependencies for @namespace_.
 Returned strings are of the form `namespace-version`.
 
 Note: @namespace_ must have already been loaded using a function
@@ -5513,7 +5516,7 @@ To get the transitive closure of dependencies for @namespace_, use
 g_irepository_get_dependencies().</doc>
         <source-position filename="girepository/girepository.h" line="148" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="466">Zero-terminated string array of immediate versioned
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="476">Zero-terminated string array of immediate versioned
   dependencies</doc>
           <array c:type="gchar**" zero-terminated="1" gs:is-pointer="1">
             <type name="utf8" gs:is-pointer="1" />
@@ -5521,71 +5524,71 @@ g_irepository_get_dependencies().</doc>
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="453">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="463">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="455">Namespace of interest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="465">Namespace of interest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="455">Namespace of interest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="465">Namespace of interest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="get_info" c:identifier="g_irepository_get_info" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="GetInfo">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="721">This function returns a particular metadata entry in the
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="731">This function returns a particular metadata entry in the
 given namespace @namespace_.  The namespace must have
 already been loaded before calling this function.
 See g_irepository_get_n_infos() to find the maximum number of
 entries.</doc>
         <source-position filename="girepository/girepository.h" line="173" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="734">#GIBaseInfo containing metadata</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="744">#GIBaseInfo containing metadata</doc>
           <type name="BaseInfo" c:type="GIBaseInfo*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="723">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="733">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="725">Namespace to inspect</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="735">Namespace to inspect</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="index" transfer-ownership="none" gs:managed-name="index" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="726">0-based offset into namespace metadata for entry</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="736">0-based offset into namespace metadata for entry</doc>
             <type name="gint" c:type="gint" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="725">Namespace to inspect</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="735">Namespace to inspect</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="index" transfer-ownership="none" gs:managed-name="index" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="726">0-based offset into namespace metadata for entry</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="736">0-based offset into namespace metadata for entry</doc>
             <type name="gint" c:type="gint" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <gs:managed-property name="get_loaded_namespaces" gs:dll-name="girepository-1.0" gs:managed-name="LoadedNamespaces">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1073">Return the list of currently loaded namespaces.</doc>
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1083">Return the list of currently loaded namespaces.</doc>
         <source-position filename="girepository/girepository.h" line="156" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1080">List of namespaces</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1090">List of namespaces</doc>
           <array c:type="gchar**" zero-terminated="1" gs:is-pointer="1">
             <type name="utf8" gs:is-pointer="1" />
           </array>
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1075">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1085">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
@@ -5593,17 +5596,17 @@ entries.</doc>
         <gs:managed-parameters />
       </gs:managed-property>
       <method name="get_loaded_namespaces" c:identifier="g_irepository_get_loaded_namespaces" gs:dll-name="girepository-1.0" gs:managed-name="GetLoadedNamespaces" gs:property-getter-for="LoadedNamespaces" gs:access-modifiers="private">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1073">Return the list of currently loaded namespaces.</doc>
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1083">Return the list of currently loaded namespaces.</doc>
         <source-position filename="girepository/girepository.h" line="156" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1080">List of namespaces</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1090">List of namespaces</doc>
           <array c:type="gchar**" zero-terminated="1" gs:is-pointer="1">
             <type name="utf8" gs:is-pointer="1" />
           </array>
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1075">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1085">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
@@ -5611,34 +5614,34 @@ entries.</doc>
         <gs:managed-parameters />
       </method>
       <method name="get_n_infos" c:identifier="g_irepository_get_n_infos" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="GetNInfos">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="689">This function returns the number of metadata entries in
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="699">This function returns the number of metadata entries in
 given namespace @namespace_.  The namespace must have
 already been loaded before calling this function.</doc>
         <source-position filename="girepository/girepository.h" line="169" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="699">number of metadata entries</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="709">number of metadata entries</doc>
           <type name="gint" c:type="gint" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="691">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="701">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="693">Namespace to inspect</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="703">Namespace to inspect</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="693">Namespace to inspect</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="703">Namespace to inspect</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="get_object_g_type_interfaces" c:identifier="g_irepository_get_object_gtype_interfaces" version="1.62" gs:dll-name="girepository-1.0" gs:managed-name="GetObjectGTypeInterfaces">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="984">Look up the implemented interfaces for @gtype.  This function
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="994">Look up the implemented interfaces for @gtype.  This function
 cannot fail per se; but for a totally "unknown" #GType, it may
 return 0 implemented interfaces.
 
@@ -5655,19 +5658,19 @@ see at runtime, but not statically.</doc>
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="986">a #GIRepository, or %NULL for the default repository</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="996">a #GIRepository, or %NULL for the default repository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="gtype" transfer-ownership="none" gs:managed-name="gtype" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="987">a #GType whose fundamental type is G_TYPE_OBJECT</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="997">a #GType whose fundamental type is G_TYPE_OBJECT</doc>
             <type name="GType" c:type="GType" />
           </parameter>
           <parameter name="n_interfaces_out" direction="out" caller-allocates="0" transfer-ownership="full" gs:managed-name="nInterfacesOut">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="988">Number of interfaces</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="998">Number of interfaces</doc>
             <type name="guint" c:type="guint*" />
           </parameter>
           <parameter name="interfaces_out" direction="out" caller-allocates="0" transfer-ownership="none" gs:managed-name="interfacesOut">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="989">Interfaces for @gtype</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="999">Interfaces for @gtype</doc>
             <array length="1" zero-terminated="0" c:type="GIInterfaceInfo***" gs:is-pointer="1">
               <type name="InterfaceInfo" c:type="GIInterfaceInfo**" gs:is-pointer="1" />
             </array>
@@ -5675,11 +5678,11 @@ see at runtime, but not statically.</doc>
         </parameters>
         <gs:managed-parameters>
           <parameter name="gtype" transfer-ownership="none" gs:managed-name="gtype" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="987">a #GType whose fundamental type is G_TYPE_OBJECT</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="997">a #GType whose fundamental type is G_TYPE_OBJECT</doc>
             <type name="GType" c:type="GType" />
           </parameter>
           <parameter name="interfaces_out" direction="out" caller-allocates="0" transfer-ownership="none" gs:managed-name="interfacesOut">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="989">Interfaces for @gtype</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="999">Interfaces for @gtype</doc>
             <array length="1" zero-terminated="0" c:type="GIInterfaceInfo***" gs:is-pointer="1">
               <type name="InterfaceInfo" c:type="GIInterfaceInfo**" gs:is-pointer="1" />
             </array>
@@ -5687,7 +5690,7 @@ see at runtime, but not statically.</doc>
         </gs:managed-parameters>
       </method>
       <method name="get_shared_library" c:identifier="g_irepository_get_shared_library" gs:dll-name="girepository-1.0" gs:managed-name="GetSharedLibrary">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1136">This function returns a comma-separated list of paths to the
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1146">This function returns a comma-separated list of paths to the
 shared C libraries associated with the given namespace @namespace_.
 There may be no shared library path associated, in which case this
 function will return %NULL.
@@ -5696,87 +5699,87 @@ Note: The namespace must have already been loaded using a function
 such as g_irepository_require() before calling this function.</doc>
         <source-position filename="girepository/girepository.h" line="185" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1150">Comma-separated list of paths to shared libraries,
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1160">Comma-separated list of paths to shared libraries,
   or %NULL if none are associated</doc>
           <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1138">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1148">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1140">Namespace to inspect</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1150">Namespace to inspect</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1140">Namespace to inspect</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1150">Namespace to inspect</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="get_typelib_path" c:identifier="g_irepository_get_typelib_path" nullable="1" gs:dll-name="girepository-1.0" gs:managed-name="GetTypelibPath">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1212">If namespace @namespace_ is loaded, return the full path to the
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1222">If namespace @namespace_ is loaded, return the full path to the
 .typelib file it was loaded from.  If the typelib for
 namespace @namespace_ was included in a shared library, return
 the special string "&amp;lt;builtin&amp;gt;".</doc>
         <source-position filename="girepository/girepository.h" line="182" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1223">Filesystem path (or $lt;builtin$gt;) if successful, %NULL if namespace is not loaded</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1233">Filesystem path (or $lt;builtin$gt;) if successful, %NULL if namespace is not loaded</doc>
           <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1214">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1224">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1216">GI namespace to use, e.g. "Gtk"</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1226">GI namespace to use, e.g. "Gtk"</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1216">GI namespace to use, e.g. "Gtk"</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1226">GI namespace to use, e.g. "Gtk"</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="get_version" c:identifier="g_irepository_get_version" gs:dll-name="girepository-1.0" gs:managed-name="GetVersion">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1103">This function returns the loaded version associated with the given
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1113">This function returns the loaded version associated with the given
 namespace @namespace_.
 
 Note: The namespace must have already been loaded using a function
 such as g_irepository_require() before calling this function.</doc>
         <source-position filename="girepository/girepository.h" line="191" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1115">Loaded version</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1125">Loaded version</doc>
           <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1105">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1115">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1107">Namespace to inspect</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1117">Namespace to inspect</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1107">Namespace to inspect</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1117">Namespace to inspect</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="is_registered" c:identifier="g_irepository_is_registered" gs:dll-name="girepository-1.0" gs:managed-name="IsRegistered">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="642">Check whether a particular namespace (and optionally, a specific
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="652">Check whether a particular namespace (and optionally, a specific
 version thereof) is currently loaded.  This function is likely to
 only be useful in unusual circumstances; in order to act upon
 metadata in the namespace, you should call g_irepository_require()
@@ -5784,53 +5787,53 @@ instead which will ensure the namespace is loaded, and return as
 quickly as this function will if it has already been loaded.</doc>
         <source-position filename="girepository/girepository.h" line="119" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="656">%TRUE if namespace-version is loaded, %FALSE otherwise</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="666">%TRUE if namespace-version is loaded, %FALSE otherwise</doc>
           <type name="gboolean" c:type="gboolean" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="644">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="654">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="646">Namespace of interest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="656">Namespace of interest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="version" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="version" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="647">Required version, may be %NULL for latest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="657">Required version, may be %NULL for latest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="646">Namespace of interest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="656">Namespace of interest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="version" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="version" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="647">Required version, may be %NULL for latest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="657">Required version, may be %NULL for latest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="load_typelib" c:identifier="g_irepository_load_typelib" throws="1" gs:dll-name="girepository-1.0" gs:managed-name="LoadTypelib">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="596">TODO</doc>
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="606">TODO</doc>
         <source-position filename="girepository/girepository.h" line="113" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="598">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="608">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="typelib" transfer-ownership="none" gs:managed-name="typelib" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="600">TODO</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="610">TODO</doc>
             <type name="Typelib" c:type="GITypelib*" gs:is-pointer="1" />
           </parameter>
           <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="601">TODO</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="611">TODO</doc>
             <type name="RepositoryLoadFlags" c:type="GIRepositoryLoadFlags" />
           </parameter>
           <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
@@ -5840,42 +5843,42 @@ quickly as this function will if it has already been loaded.</doc>
         </parameters>
         <gs:managed-parameters>
           <parameter name="typelib" transfer-ownership="none" gs:managed-name="typelib" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="600">TODO</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="610">TODO</doc>
             <type name="Typelib" c:type="GITypelib*" gs:is-pointer="1" />
           </parameter>
           <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="601">TODO</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="611">TODO</doc>
             <type name="RepositoryLoadFlags" c:type="GIRepositoryLoadFlags" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="require" c:identifier="g_irepository_require" throws="1" gs:dll-name="girepository-1.0" gs:managed-name="Require">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1647">Force the namespace @namespace_ to be loaded if it isn't already.
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1676">Force the namespace @namespace_ to be loaded if it isn't already.
 If @namespace_ is not loaded, this function will search for a
 ".typelib" file using the repository search path.  In addition, a
 version @version of namespace may be specified.  If @version is
 not specified, the latest will be used.</doc>
         <source-position filename="girepository/girepository.h" line="133" />
         <return-value transfer-ownership="none" skip="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1662">a pointer to the #GITypelib if successful, %NULL otherwise</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1691">a pointer to the #GITypelib if successful, %NULL otherwise</doc>
           <type name="Typelib" c:type="GITypelib*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1649">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1678">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1651">GI namespace to use, e.g. "Gtk"</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1680">GI namespace to use, e.g. "Gtk"</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="version" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="version" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1652">Version of namespace, may be %NULL for latest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1681">Version of namespace, may be %NULL for latest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="flags" transfer-ownership="none" gs:default="default" gs:managed-name="flags" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1653">Set of %GIRepositoryLoadFlags, may be 0</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1682">Set of %GIRepositoryLoadFlags, may be 0</doc>
             <type name="RepositoryLoadFlags" c:type="GIRepositoryLoadFlags" />
           </parameter>
           <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
@@ -5885,50 +5888,50 @@ not specified, the latest will be used.</doc>
         </parameters>
         <gs:managed-parameters>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1651">GI namespace to use, e.g. "Gtk"</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1680">GI namespace to use, e.g. "Gtk"</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="version" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="version" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1652">Version of namespace, may be %NULL for latest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1681">Version of namespace, may be %NULL for latest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="flags" transfer-ownership="none" gs:default="default" gs:managed-name="flags" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1653">Set of %GIRepositoryLoadFlags, may be 0</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1682">Set of %GIRepositoryLoadFlags, may be 0</doc>
             <type name="RepositoryLoadFlags" c:type="GIRepositoryLoadFlags" />
           </parameter>
         </gs:managed-parameters>
       </method>
       <method name="require_private" c:identifier="g_irepository_require_private" throws="1" gs:dll-name="girepository-1.0" gs:managed-name="RequirePrivate">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1680">Force the namespace @namespace_ to be loaded if it isn't already.
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1709">Force the namespace @namespace_ to be loaded if it isn't already.
 If @namespace_ is not loaded, this function will search for a
 ".typelib" file within the private directory only. In addition, a
 version @version of namespace should be specified.  If @version is
 not specified, the latest will be used.</doc>
         <source-position filename="girepository/girepository.h" line="140" />
         <return-value transfer-ownership="none" skip="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1696">a pointer to the #GITypelib if successful, %NULL otherwise</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1725">a pointer to the #GITypelib if successful, %NULL otherwise</doc>
           <type name="Typelib" c:type="GITypelib*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="repository" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="repository" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1682">A #GIRepository or %NULL for the singleton
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1711">A #GIRepository or %NULL for the singleton
   process-global default #GIRepository</doc>
             <type name="Repository" c:type="GIRepository*" gs:is-pointer="1" />
           </instance-parameter>
           <parameter name="typelib_dir" transfer-ownership="none" gs:managed-name="typelibDir" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1684">Private directory where to find the requested typelib</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1713">Private directory where to find the requested typelib</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1685">GI namespace to use, e.g. "Gtk"</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1714">GI namespace to use, e.g. "Gtk"</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="version" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="version" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1686">Version of namespace, may be %NULL for latest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1715">Version of namespace, may be %NULL for latest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="flags" transfer-ownership="none" gs:default="default" gs:managed-name="flags" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1687">Set of %GIRepositoryLoadFlags, may be 0</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1716">Set of %GIRepositoryLoadFlags, may be 0</doc>
             <type name="RepositoryLoadFlags" c:type="GIRepositoryLoadFlags" />
           </parameter>
           <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
@@ -5938,19 +5941,19 @@ not specified, the latest will be used.</doc>
         </parameters>
         <gs:managed-parameters>
           <parameter name="typelib_dir" transfer-ownership="none" gs:managed-name="typelibDir" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1684">Private directory where to find the requested typelib</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1713">Private directory where to find the requested typelib</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="namespace_" transfer-ownership="none" gs:managed-name="@namespace" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1685">GI namespace to use, e.g. "Gtk"</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1714">GI namespace to use, e.g. "Gtk"</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="version" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="version" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1686">Version of namespace, may be %NULL for latest</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1715">Version of namespace, may be %NULL for latest</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <parameter name="flags" transfer-ownership="none" gs:default="default" gs:managed-name="flags" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1687">Set of %GIRepositoryLoadFlags, may be 0</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1716">Set of %GIRepositoryLoadFlags, may be 0</doc>
             <type name="RepositoryLoadFlags" c:type="GIRepositoryLoadFlags" />
           </parameter>
         </gs:managed-parameters>
@@ -6227,21 +6230,21 @@ depending on @storage_type.</doc>
         </gs:managed-parameters>
       </method>
       <method name="to_string" c:identifier="g_type_tag_to_string" gs:dll-name="girepository-1.0" gs:managed-name="ToString" gs:to-string="1" gs:extension-method="1">
-        <doc xml:space="preserve" filename="girepository/girepository.c" line="1764">Obtain a string representation of @type</doc>
+        <doc xml:space="preserve" filename="girepository/girepository.c" line="1793">Obtain a string representation of @type</doc>
         <source-position filename="girepository/gitypeinfo.h" line="106" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="girepository/girepository.c" line="1770">the string</doc>
+          <doc xml:space="preserve" filename="girepository/girepository.c" line="1799">the string</doc>
           <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
           <instance-parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1766">the type_tag</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1795">the type_tag</doc>
             <type name="TypeTag" c:type="GITypeTag" />
           </instance-parameter>
         </parameters>
         <gs:managed-parameters>
           <instance-parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
-            <doc xml:space="preserve" filename="girepository/girepository.c" line="1766">the type_tag</doc>
+            <doc xml:space="preserve" filename="girepository/girepository.c" line="1795">the type_tag</doc>
             <type name="TypeTag" c:type="GITypeTag" />
           </instance-parameter>
         </gs:managed-parameters>
@@ -6503,23 +6506,23 @@ the expected arguments for the functions type signature.</doc>
     <gs:static-class name="Version" gs:managed-name="Version">
       <constant name="COMPILE_TIME_MAJOR_VERSION" value="1" c:type="GI_MAJOR_VERSION" version="1.60" gs:access-modifiers="private" gs:managed-name="compileTimeMajorVersion">
         <doc xml:space="preserve" filename="girepository/giversion.c" line="29">The major version number of the girepository library.</doc>
-        <source-position filename="build/girepository/giversion.h" line="28" />
+        <source-position filename="_build/girepository/giversion.h" line="28" />
         <type name="gint" c:type="gint" />
       </constant>
-      <constant name="COMPILE_TIME_MICRO_VERSION" value="1" c:type="GI_MICRO_VERSION" version="1.60" gs:access-modifiers="private" gs:managed-name="compileTimeMicroVersion">
+      <constant name="COMPILE_TIME_MICRO_VERSION" value="0" c:type="GI_MICRO_VERSION" version="1.60" gs:access-modifiers="private" gs:managed-name="compileTimeMicroVersion">
         <doc xml:space="preserve" filename="girepository/giversion.c" line="45">The micro version number of the girepository library.</doc>
-        <source-position filename="build/girepository/giversion.h" line="30" />
+        <source-position filename="_build/girepository/giversion.h" line="30" />
         <type name="gint" c:type="gint" />
       </constant>
-      <constant name="COMPILE_TIME_MINOR_VERSION" value="76" c:type="GI_MINOR_VERSION" version="1.60" gs:access-modifiers="private" gs:managed-name="compileTimeMinorVersion">
+      <constant name="COMPILE_TIME_MINOR_VERSION" value="86" c:type="GI_MINOR_VERSION" version="1.60" gs:access-modifiers="private" gs:managed-name="compileTimeMinorVersion">
         <doc xml:space="preserve" filename="girepository/giversion.c" line="37">The minor version number of the girepository library.</doc>
-        <source-position filename="build/girepository/giversion.h" line="29" />
+        <source-position filename="_build/girepository/giversion.h" line="29" />
         <type name="gint" c:type="gint" />
       </constant>
       <gs:managed-property name="get_run_time_major_version" version="1.60" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="RunTimeMajorVersion">
         <doc xml:space="preserve" filename="girepository/giversion.c" line="68">Returns the major version number of the girepository library.
 (e.g. in version 1.58.2 this is 1.)</doc>
-        <source-position filename="build/girepository/giversion.h" line="39" />
+        <source-position filename="_build/girepository/giversion.h" line="39" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="girepository/giversion.c" line="74">the major version number of the girepository library</doc>
           <type name="guint" c:type="guint" />
@@ -6530,7 +6533,7 @@ the expected arguments for the functions type signature.</doc>
       <function name="get_run_time_major_version" c:identifier="gi_get_major_version" version="1.60" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="GetRunTimeMajorVersion" gs:property-getter-for="RunTimeMajorVersion">
         <doc xml:space="preserve" filename="girepository/giversion.c" line="68">Returns the major version number of the girepository library.
 (e.g. in version 1.58.2 this is 1.)</doc>
-        <source-position filename="build/girepository/giversion.h" line="39" />
+        <source-position filename="_build/girepository/giversion.h" line="39" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="girepository/giversion.c" line="74">the major version number of the girepository library</doc>
           <type name="guint" c:type="guint" />
@@ -6541,7 +6544,7 @@ the expected arguments for the functions type signature.</doc>
       <gs:managed-property name="get_run_time_micro_version" version="1.60" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="RunTimeMicroVersion">
         <doc xml:space="preserve" filename="girepository/giversion.c" line="100">Returns the micro version number of the girepository library.
 (e.g. in version 1.58.2 this is 2.)</doc>
-        <source-position filename="build/girepository/giversion.h" line="43" />
+        <source-position filename="_build/girepository/giversion.h" line="43" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="girepository/giversion.c" line="106">the micro version number of the girepository library</doc>
           <type name="guint" c:type="guint" />
@@ -6552,7 +6555,7 @@ the expected arguments for the functions type signature.</doc>
       <function name="get_run_time_micro_version" c:identifier="gi_get_micro_version" version="1.60" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="GetRunTimeMicroVersion" gs:property-getter-for="RunTimeMicroVersion">
         <doc xml:space="preserve" filename="girepository/giversion.c" line="100">Returns the micro version number of the girepository library.
 (e.g. in version 1.58.2 this is 2.)</doc>
-        <source-position filename="build/girepository/giversion.h" line="43" />
+        <source-position filename="_build/girepository/giversion.h" line="43" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="girepository/giversion.c" line="106">the micro version number of the girepository library</doc>
           <type name="guint" c:type="guint" />
@@ -6563,7 +6566,7 @@ the expected arguments for the functions type signature.</doc>
       <gs:managed-property name="get_run_time_minor_version" version="1.60" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="RunTimeMinorVersion">
         <doc xml:space="preserve" filename="girepository/giversion.c" line="84">Returns the minor version number of the girepository library.
 (e.g. in version 1.58.2 this is 58.)</doc>
-        <source-position filename="build/girepository/giversion.h" line="41" />
+        <source-position filename="_build/girepository/giversion.h" line="41" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="girepository/giversion.c" line="90">the minor version number of the girepository library</doc>
           <type name="guint" c:type="guint" />
@@ -6574,7 +6577,7 @@ the expected arguments for the functions type signature.</doc>
       <function name="get_run_time_minor_version" c:identifier="gi_get_minor_version" version="1.60" gs:access-modifiers="private" gs:dll-name="girepository-1.0" gs:managed-name="GetRunTimeMinorVersion" gs:property-getter-for="RunTimeMinorVersion">
         <doc xml:space="preserve" filename="girepository/giversion.c" line="84">Returns the minor version number of the girepository library.
 (e.g. in version 1.58.2 this is 58.)</doc>
-        <source-position filename="build/girepository/giversion.h" line="41" />
+        <source-position filename="_build/girepository/giversion.h" line="41" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="girepository/giversion.c" line="90">the minor version number of the girepository library</doc>
           <type name="guint" c:type="guint" />

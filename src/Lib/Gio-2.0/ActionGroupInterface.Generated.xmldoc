@@ -4,45 +4,87 @@
 </member>
 
 <member name='UnmanagedStruct.HasAction'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.ActionGroup.has_action]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ListActions'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.ActionGroup.list_actions]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetActionEnabled'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.ActionGroup.get_action_enabled]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetActionParameterType'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.ActionGroup.get_action_parameter_type]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetActionStateType'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.ActionGroup.get_action_state_type]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetActionStateHint'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.ActionGroup.get_action_state_hint]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.GetActionState'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.ActionGroup.get_action_state]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ChangeActionState'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.ActionGroup.change_action_state]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ActivateAction'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.ActionGroup.activate_action]
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ActionAdded'>
+<summary>
+the class closure for the [signal<c>gio</c>.ActionGroup::action-added] signal
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ActionRemoved'>
+<summary>
+the class closure for the [signal<c>gio</c>.ActionGroup::action-removed] signal
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ActionEnabledChanged'>
+<summary>
+the class closure for the [signal<c>gio</c>.ActionGroup::action-enabled-changed] signal
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ActionStateChanged'>
+<summary>
+the class closure for the [signal<c>gio</c>.ActionGroup::action-enabled-changed] signal
+</summary>
 </member>
 
 <member name='UnmanagedStruct.QueryAction'>
+<summary>
+the virtual function pointer for [method<c>gio</c>.ActionGroup.query_action]
+</summary>
 </member>
 
 <member name='_HasAction'>
@@ -86,7 +128,7 @@
 
 <member name='ActionGroupInterface'>
 <summary>
-The virtual function table for <see cref="IActionGroup"/>.
+The virtual function table for [type<c>gio</c>.ActionGroup].
 </summary>
 </member>
 

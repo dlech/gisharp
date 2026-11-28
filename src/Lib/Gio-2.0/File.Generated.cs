@@ -11,6 +11,50 @@ namespace GISharp.Lib.Gio
         private static readonly GISharp.Runtime.GType _GType = g_file_get_type();
 
         /// <summary>
+        /// Constructs a #GFile from a vector of elements using the correct
+        /// separator for filenames.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Using this function is equivalent to calling g_build_filenamev(),
+        /// followed by g_file_new_for_path() on the result.
+        /// </para>
+        /// </remarks>
+        /// <param name="args">
+        /// %NULL-terminated
+        ///   array of strings containing the path elements.
+        /// </param>
+        /// <returns>
+        /// a new #GFile
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.78")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="File" type="GFile*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.Gio.File.UnmanagedStruct* g_file_new_build_filenamev(
+        /* <array type="const gchar* const*" zero-terminated="1" is-pointer="1">
+*   <type name="filename" is-pointer="1" />
+* </array> */
+        /* transfer-ownership:none direction:in */
+        byte** args);
+        static partial void CheckNewBuildFilenamevArgs(GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Filename> args);
+
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.NewBuildFilenamev(GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Filename&gt;)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.78")]
+        public static GISharp.Lib.Gio.IFile NewBuildFilenamev(GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Filename> args)
+        {
+            fixed (System.IntPtr* argsData_ = args)
+            {
+                CheckNewBuildFilenamevArgs(args);
+                var args_ = (byte**)argsData_;
+                var ret_ = g_file_new_build_filenamev(args_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                return ret;
+            }
+        }
+
+        /// <summary>
         /// Creates a #GFile with the given argument from the command line.
         /// The value of @arg can be either a URI, an absolute path or a
         /// relative path resolved relative to the current working directory.
@@ -258,7 +302,7 @@ namespace GISharp.Lib.Gio
         ///   name, as in g_file_open_tmp(), or %NULL for a default template
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object, %NULL to ignore
@@ -304,6 +348,7 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_new_tmp_async(tmpl_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -323,7 +368,7 @@ namespace GISharp.Lib.Gio
         ///   name, as in g_dir_make_tmp(), or %NULL for a default template
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object, %NULL to ignore
@@ -369,6 +414,7 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_new_tmp_dir_async(tmpl_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -678,6 +724,11 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMakeSymbolicLinkFinish))]
         void DoMakeSymbolicLinkFinish(GISharp.Lib.Gio.IAsyncResult result);
 
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMeasureDiskUsage(GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback?,ulong,ulong,ulong,GISharp.Lib.Gio.Cancellable?)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.38")]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMeasureDiskUsage))]
+        void DoMeasureDiskUsage(GISharp.Lib.Gio.FileMeasureFlags flags, GISharp.Lib.Gio.FileMeasureProgressCallback? progressCallback, out ulong diskUsage, out ulong numDirs, out ulong numFiles, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
         /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoMeasureDiskUsageFinish(GISharp.Lib.Gio.IAsyncResult,ulong,ulong,ulong)']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMeasureDiskUsageFinish))]
@@ -733,6 +784,10 @@ namespace GISharp.Lib.Gio
         /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoPrefixMatches(GISharp.Lib.Gio.IFile)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedPrefixMatches))]
         bool DoPrefixMatches(GISharp.Lib.Gio.IFile file);
+
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQueryExists(GISharp.Lib.Gio.Cancellable?)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQueryExists))]
+        bool DoQueryExists(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <include file="File.xmldoc" path="declaration/member[@name='IFile.DoQueryFilesystemInfo(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedQueryFilesystemInfo))]
@@ -961,6 +1016,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileOutputStream.GetInstance<GISharp.Lib.Gio.FileOutputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -985,15 +1042,15 @@ namespace GISharp.Lib.Gio
         /// a set of #GFileCreateFlags
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call
-        ///   when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -1035,6 +1092,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_append_to_async(file_, flags_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -1164,6 +1223,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -1298,6 +1359,10 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(source);
+            System.GC.KeepAlive(destination);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -1326,24 +1391,26 @@ namespace GISharp.Lib.Gio
         /// set of #GFileCopyFlags
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="progressCallback">
-        /// function to callback with progress
-        ///   information, or %NULL if progress information is not needed
+        /// 
+        ///   function to callback with progress information, or %NULL if
+        ///   progress information is not needed
         /// </param>
         /// <param name="progressCallbackData">
         /// user data to pass to @progress_callback
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
-        /// the data to pass to callback function
+        /// the data to pass to callback
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -1395,6 +1462,9 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_copy_async(source_, destination_, flags_, ioPriority_, cancellable_, progressCallback_, progressCallbackData_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(source);
+            System.GC.KeepAlive(destination);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -1468,6 +1538,10 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(source);
+            System.GC.KeepAlive(destination);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -1603,6 +1677,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileOutputStream.GetInstance<GISharp.Lib.Gio.FileOutputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -1628,15 +1704,15 @@ namespace GISharp.Lib.Gio
         /// a set of #GFileCreateFlags
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call
-        ///   when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -1678,6 +1754,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_create_async(file_, flags_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -1824,6 +1902,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileIOStream.GetInstance<GISharp.Lib.Gio.FileIOStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -1849,15 +1929,15 @@ namespace GISharp.Lib.Gio
         /// a set of #GFileCreateFlags
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call
-        ///   when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -1901,6 +1981,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_create_readwrite_async(file_, flags_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -2031,6 +2113,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -2042,7 +2127,7 @@ namespace GISharp.Lib.Gio
         /// input #GFile
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
@@ -2090,6 +2175,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_delete_async(file_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -2188,6 +2275,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_dup(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2241,6 +2329,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(result);
         }
 
         /// <summary>
@@ -2291,6 +2382,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(result);
         }
 
         /// <summary>
@@ -2298,9 +2392,19 @@ namespace GISharp.Lib.Gio
         /// </summary>
         /// <remarks>
         /// <para>
+        /// This function can be used with [method@Gio.File.hash] to insert
+        /// [iface@Gio.File]s efficiently in a hash table.
+        /// </para>
+        /// <para>
         /// Note that two #GFiles that differ can still refer to the same
         /// file on the filesystem due to various forms of filename
-        /// aliasing.
+        /// aliasing. For local files, this function essentially compares the file paths,
+        /// so two [iface@Gio.File]s which point to different hard or soft links will not
+        /// be considered equal, despite pointing to the same content.
+        /// </para>
+        /// <para>
+        /// For determining whether two files are hardlinked, see
+        /// [const@Gio.FILE_ATTRIBUTE_ID_FILE].
         /// </para>
         /// <para>
         /// This call does no blocking I/O.
@@ -2336,6 +2440,8 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_equal(file1_,file2_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(file1);
+            System.GC.KeepAlive(file2);
             return ret;
         }
 
@@ -2384,6 +2490,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_get_basename(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2431,6 +2538,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_get_child(file_,name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2492,6 +2600,7 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2530,6 +2639,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_get_parent(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.IFile?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2579,6 +2689,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_get_parse_name(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2616,6 +2727,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_get_path(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2660,6 +2772,8 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_get_relative_path(parent_,descendant_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(parent);
+            System.GC.KeepAlive(descendant);
             return ret;
         }
 
@@ -2697,6 +2811,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_get_uri(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2742,6 +2857,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_get_uri_scheme(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2788,6 +2904,8 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_has_parent(file_,parent_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(parent);
             return ret;
         }
 
@@ -2843,6 +2961,8 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_has_prefix(file_,prefix_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(prefix);
             return ret;
         }
 
@@ -2886,6 +3006,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_has_uri_scheme(file_,uriScheme_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2923,6 +3044,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_hash(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.Int32)ret_;
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -2967,6 +3089,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_is_native(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -3042,6 +3165,8 @@ namespace GISharp.Lib.Gio
 
             etagOut = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)etagOut_, GISharp.Runtime.Transfer.Full);
             var ret = GISharp.Lib.GLib.Bytes.GetInstance<GISharp.Lib.GLib.Bytes>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -3069,8 +3194,8 @@ namespace GISharp.Lib.Gio
         /// a #GCancellable or %NULL
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call when the
-        ///   request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -3106,6 +3231,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_load_bytes_async(file_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -3270,6 +3397,8 @@ namespace GISharp.Lib.Gio
 
             contents = new GISharp.Runtime.CArray<byte>((System.IntPtr)contents_, (int)length_, GISharp.Runtime.Transfer.Full);
             etagOut = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)etagOut_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -3333,6 +3462,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_load_contents_async(file_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -3499,18 +3630,26 @@ namespace GISharp.Lib.Gio
 
             contents = new GISharp.Runtime.CArray<byte>((System.IntPtr)contents_, (int)length_, GISharp.Runtime.Transfer.Full);
             etagOut = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)etagOut_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(res);
         }
 
         /// <summary>
-        /// Creates a directory. Note that this will only create a child directory
+        /// Creates a directory.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Note that this will only create a child directory
         /// of the immediate parent directory of the path or URI given by the #GFile.
         /// To recursively create directories, see g_file_make_directory_with_parents().
+        /// </para>
+        /// <para>
         /// This function will fail if the parent directory does not exist, setting
         /// @error to %G_IO_ERROR_NOT_FOUND. If the file system doesn't support
         /// creating directories, this function will fail, setting @error to
-        /// %G_IO_ERROR_NOT_SUPPORTED.
-        /// </summary>
-        /// <remarks>
+        /// %G_IO_ERROR_NOT_SUPPORTED. If the directory already exists,
+        /// [error@Gio.IOErrorEnum.EXISTS] will be returned.
+        /// </para>
         /// <para>
         /// For a local #GFile the newly created directory will have the default
         /// (current) ownership and permissions of the current process.
@@ -3563,6 +3702,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -3572,7 +3714,7 @@ namespace GISharp.Lib.Gio
         /// input #GFile
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
@@ -3620,6 +3762,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_make_directory_async(file_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -3743,6 +3887,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -3806,6 +3953,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -3820,7 +3970,7 @@ namespace GISharp.Lib.Gio
         ///   of the new symlink
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
@@ -3872,6 +4022,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_make_symbolic_link_async(file_, symlinkValue_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -3929,6 +4081,132 @@ namespace GISharp.Lib.Gio
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+        }
+
+        /// <summary>
+        /// Recursively measures the disk usage of @file.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is essentially an analog of the 'du' command, but it also
+        /// reports the number of directories and non-directory files encountered
+        /// (including things like symbolic links).
+        /// </para>
+        /// <para>
+        /// By default, errors are only reported against the toplevel file
+        /// itself.  Errors found while recursing are silently ignored, unless
+        /// %G_FILE_MEASURE_REPORT_ANY_ERROR is given in @flags.
+        /// </para>
+        /// <para>
+        /// The returned size, @disk_usage, is in bytes and should be formatted
+        /// with g_format_size() in order to get something reasonable for showing
+        /// in a user interface.
+        /// </para>
+        /// <para>
+        /// @progress_callback and @progress_data can be given to request
+        /// periodic progress updates while scanning.  See the documentation for
+        /// #GFileMeasureProgressCallback for information about when and how the
+        /// callback will be invoked.
+        /// </para>
+        /// </remarks>
+        /// <param name="file">
+        /// a #GFile
+        /// </param>
+        /// <param name="flags">
+        /// #GFileMeasureFlags
+        /// </param>
+        /// <param name="cancellable">
+        /// optional #GCancellable
+        /// </param>
+        /// <param name="progressCallback">
+        /// a #GFileMeasureProgressCallback
+        /// </param>
+        /// <param name="progressData">
+        /// user_data for @progress_callback
+        /// </param>
+        /// <param name="diskUsage">
+        /// the number of bytes of disk space used
+        /// </param>
+        /// <param name="numDirs">
+        /// the number of directories encountered
+        /// </param>
+        /// <param name="numFiles">
+        /// the number of non-directories encountered
+        /// </param>
+        /// <param name="error">
+        /// return location for a #GError
+        /// </param>
+        /// <returns>
+        /// %TRUE if successful, with the out parameters set.
+        ///   %FALSE otherwise, with @error set.
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.38")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none skip:1 direction:in */
+        private static extern GISharp.Runtime.Boolean g_file_measure_disk_usage(
+        /* <type name="File" type="GFile*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.File.UnmanagedStruct* file,
+        /* <type name="FileMeasureFlags" type="GFileMeasureFlags" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.FileMeasureFlags flags,
+        /* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
+        /* <type name="FileMeasureProgressCallback" type="GFileMeasureProgressCallback" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:call closure:3 direction:in */
+        delegate* unmanaged[Cdecl]<GISharp.Runtime.Boolean, ulong, ulong, ulong, System.IntPtr, void> progressCallback,
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr progressData,
+        /* <type name="guint64" type="guint64*" /> */
+        /* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
+        ulong* diskUsage,
+        /* <type name="guint64" type="guint64*" /> */
+        /* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
+        ulong* numDirs,
+        /* <type name="guint64" type="guint64*" /> */
+        /* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
+        ulong* numFiles,
+        /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+        /* direction:inout transfer-ownership:full */
+        GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+        static partial void CheckMeasureDiskUsageArgs(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.FileMeasureFlags flags, GISharp.Lib.Gio.FileMeasureProgressCallback? progressCallback, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
+        /// <include file="File.xmldoc" path="declaration/member[@name='File.MeasureDiskUsage(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback?,ulong,ulong,ulong,GISharp.Lib.Gio.Cancellable?)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.38")]
+        public static void MeasureDiskUsage(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.FileMeasureFlags flags, GISharp.Lib.Gio.FileMeasureProgressCallback? progressCallback, out ulong diskUsage, out ulong numDirs, out ulong numFiles, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        {
+            CheckMeasureDiskUsageArgs(file, flags, progressCallback, cancellable);
+            var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
+            var flags_ = (GISharp.Lib.Gio.FileMeasureFlags)flags;
+            var progressCallback_ = progressCallback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Runtime.Boolean, ulong, ulong, ulong, System.IntPtr, void>)&GISharp.Lib.Gio.FileMeasureProgressCallbackMarshal.Callback;
+            var progressCallbackHandle = progressCallback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((progressCallback, GISharp.Runtime.CallbackScope.Call));
+            var progressData_ = (System.IntPtr)progressCallbackHandle;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
+            ulong diskUsage_;
+            ulong numDirs_;
+            ulong numFiles_;
+            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+            g_file_measure_disk_usage(file_, flags_, cancellable_, progressCallback_, progressData_, &diskUsage_, &numDirs_, &numFiles_, &error_);
+            if (progressCallback is not null)
+            {
+                progressCallbackHandle.Free();
+            }
+
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            if (error_ is not null)
+            {
+                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                throw new GISharp.Lib.GLib.Error.Exception(error);
+            }
+
+            diskUsage = (ulong)diskUsage_;
+            numDirs = (ulong)numDirs_;
+            numFiles = (ulong)numFiles_;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -4005,6 +4283,8 @@ namespace GISharp.Lib.Gio
             diskUsage = (ulong)diskUsage_;
             numDirs = (ulong)numDirs_;
             numFiles = (ulong)numFiles_;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(result);
         }
 
         /// <summary>
@@ -4053,6 +4333,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(location);
+            System.GC.KeepAlive(result);
         }
 
         /// <summary>
@@ -4108,6 +4391,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(result);
             return ret;
         }
 
@@ -4233,6 +4518,10 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(source);
+            System.GC.KeepAlive(destination);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -4260,23 +4549,22 @@ namespace GISharp.Lib.Gio
         /// set of #GFileCopyFlags
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="progressCallback">
-        /// #GFileProgressCallback
-        ///   function for updates
+        /// 
+        ///   #GFileProgressCallback function for updates
         /// </param>
         /// <param name="progressCallbackData">
-        /// gpointer to user data for
-        ///   the callback function
+        /// gpointer to user data for the callback function
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call
-        ///   when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -4338,6 +4626,9 @@ namespace GISharp.Lib.Gio
             }
 
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(source);
+            System.GC.KeepAlive(destination);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -4465,6 +4756,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileIOStream.GetInstance<GISharp.Lib.Gio.FileIOStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -4486,15 +4779,15 @@ namespace GISharp.Lib.Gio
         /// input #GFile
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call
-        ///   when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -4534,6 +4827,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_open_readwrite_async(file_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -4633,6 +4928,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_peek_path(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -4695,6 +4991,8 @@ namespace GISharp.Lib.Gio
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             g_file_poll_mountable(file_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -4750,13 +5048,20 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(result);
         }
 
         /// <summary>
-        /// Utility function to check if a particular file exists. This is
-        /// implemented using g_file_query_info() and as such does blocking I/O.
+        /// Utility function to check if a particular file exists.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// The fallback implementation of this API is using [method@Gio.File.query_info]
+        /// and therefore may do blocking I/O. To asynchronously query the existence
+        /// of a file, use [method@Gio.File.query_info_async].
+        /// </para>
         /// <para>
         /// Note that in many cases it is [racy to first check for file existence](https://en.wikipedia.org/wiki/Time_of_check_to_time_of_use)
         /// and then execute something based on the outcome of that, because the
@@ -4813,6 +5118,8 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_query_exists(file_,cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -4867,6 +5174,8 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_query_file_type(file_,flags_,cancellable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.FileType)ret_;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -4882,7 +5191,7 @@ namespace GISharp.Lib.Gio
         /// that should be gathered. It is not an error if it's not possible
         /// to read a particular requested attribute from a file - it just
         /// won't be set. @attributes should be a comma-separated list of
-        /// attributes or attribute wildcards. The wildcard "*" means all
+        /// attributes or attribute wildcards. The wildcard "\*" means all
         /// attributes, and a wildcard like "filesystem::*" means all attributes
         /// in the filesystem namespace. The standard namespace for filesystem
         /// attributes is "filesystem". Common attributes of interest are
@@ -4954,6 +5263,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileInfo.GetInstance<GISharp.Lib.Gio.FileInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -4981,15 +5292,15 @@ namespace GISharp.Lib.Gio
         /// an attribute query string
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call
-        ///   when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -5031,6 +5342,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_query_filesystem_info_async(file_, attributes_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -5094,61 +5407,76 @@ namespace GISharp.Lib.Gio
 
         /// <summary>
         /// Gets the requested information about specified @file.
-        /// The result is a #GFileInfo object that contains key-value
-        /// attributes (such as the type or size of the file).
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The @attributes value is a string that specifies the file
-        /// attributes that should be gathered. It is not an error if
-        /// it's not possible to read a particular requested attribute
-        /// from a file - it just won't be set. @attributes should be a
-        /// comma-separated list of attributes or attribute wildcards.
-        /// The wildcard "*" means all attributes, and a wildcard like
-        /// "standard::*" means all attributes in the standard namespace.
-        /// An example attribute query be "standard::*,owner::user".
-        /// The standard attributes are available as defines, like
-        /// %G_FILE_ATTRIBUTE_STANDARD_NAME.
+        /// The result is a [class@Gio.FileInfo] object that contains key-value
+        /// attributes (such as the type or size of the file).
         /// </para>
         /// <para>
-        /// If @cancellable is not %NULL, then the operation can be cancelled
+        /// The @attributes value is a string that specifies the file
+        /// attributes that should be gathered. It is not an error if
+        /// it’s not possible to read a particular requested attribute
+        /// from a file — it just won't be set. In particular this means that if a file
+        /// is inaccessible (due to being in a folder with restrictive permissions), for
+        /// example, you can expect the returned [class@Gio.FileInfo] to have very few
+        /// attributes set. You should check whether an attribute is set using
+        /// [method@Gio.FileInfo.has_attribute] before trying to retrieve its value.
+        /// </para>
+        /// <para>
+        /// It is guaranteed that if any of the following attributes are listed in
+        /// @attributes, they will always be set in the returned [class@Gio.FileInfo],
+        /// even if the user doesn’t have permissions to access the file:
+        /// </para>
+        /// <para>
+        ///  - [const@Gio.FILE_ATTRIBUTE_STANDARD_NAME]
+        ///  - [const@Gio.FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME]
+        /// </para>
+        /// <para>
+        /// @attributes should be a comma-separated list of attributes or attribute
+        /// wildcards. The wildcard `"\*"` means all attributes, and a wildcard like
+        /// `"standard::*"` means all attributes in the standard namespace.
+        /// An example attribute query might be `"standard::*,owner::user"`.
+        /// The standard attributes are available as defines, like
+        /// [const@Gio.FILE_ATTRIBUTE_STANDARD_NAME].
+        /// </para>
+        /// <para>
+        /// If @cancellable is not `NULL`, then the operation can be cancelled
         /// by triggering the cancellable object from another thread. If the
-        /// operation was cancelled, the error %G_IO_ERROR_CANCELLED will be
+        /// operation was cancelled, the error [error@Gio.IOErrorEnum.CANCELLED] will be
         /// returned.
         /// </para>
         /// <para>
         /// For symlinks, normally the information about the target of the
         /// symlink is returned, rather than information about the symlink
-        /// itself. However if you pass %G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS
+        /// itself. However if you pass [flags@Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS]
         /// in @flags the information about the symlink itself will be returned.
         /// Also, for symlinks that point to non-existing files the information
         /// about the symlink itself will be returned.
         /// </para>
         /// <para>
-        /// If the file does not exist, the %G_IO_ERROR_NOT_FOUND error will be
+        /// If the file does not exist, the [error@Gio.IOErrorEnum.NOT_FOUND] error will be
         /// returned. Other errors are possible too, and depend on what kind of
-        /// filesystem the file is on.
+        /// file system the file is on.
         /// </para>
         /// </remarks>
         /// <param name="file">
-        /// input #GFile
+        /// input file
         /// </param>
         /// <param name="attributes">
         /// an attribute query string
         /// </param>
         /// <param name="flags">
-        /// a set of #GFileQueryInfoFlags
+        /// flags to affect the query operation
         /// </param>
         /// <param name="cancellable">
-        /// optional #GCancellable object,
-        ///   %NULL to ignore
+        /// optional cancellable object
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
-        /// a #GFileInfo for the given @file, or %NULL
-        ///   on error. Free the returned object with g_object_unref().
+        /// a [class@Gio.FileInfo] for the given @file
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="FileInfo" type="GFileInfo*" is-pointer="1" /> */
@@ -5189,6 +5517,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileInfo.GetInstance<GISharp.Lib.Gio.FileInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -5217,15 +5547,15 @@ namespace GISharp.Lib.Gio
         /// a set of #GFileQueryInfoFlags
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call when the
-        ///   request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -5271,6 +5601,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_query_info_async(file_, attributes_, flags_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -5394,6 +5726,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileAttributeInfoList.GetInstance<GISharp.Lib.Gio.FileAttributeInfoList>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -5455,6 +5789,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileAttributeInfoList.GetInstance<GISharp.Lib.Gio.FileAttributeInfoList>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -5519,6 +5855,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileInputStream.GetInstance<GISharp.Lib.Gio.FileInputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -5540,15 +5878,15 @@ namespace GISharp.Lib.Gio
         /// input #GFile
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call
-        ///   when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -5586,6 +5924,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_read_async(file_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -5701,7 +6041,7 @@ namespace GISharp.Lib.Gio
         /// input #GFile
         /// </param>
         /// <param name="etag">
-        /// an optional [entity tag][gfile-etag]
+        /// an optional [entity tag](#entity-tags)
         ///   for the current #GFile, or #NULL to ignore
         /// </param>
         /// <param name="makeBackup">
@@ -5764,6 +6104,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileOutputStream.GetInstance<GISharp.Lib.Gio.FileOutputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -5786,7 +6128,7 @@ namespace GISharp.Lib.Gio
         /// input #GFile
         /// </param>
         /// <param name="etag">
-        /// an [entity tag][gfile-etag] for the current #GFile,
+        /// an [entity tag](#entity-tags) for the current #GFile,
         ///   or %NULL to ignore
         /// </param>
         /// <param name="makeBackup">
@@ -5796,15 +6138,15 @@ namespace GISharp.Lib.Gio
         /// a set of #GFileCreateFlags
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call
-        ///   when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -5854,6 +6196,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_replace_async(file_, etag_, makeBackup_, flags_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -5891,7 +6235,7 @@ namespace GISharp.Lib.Gio
         /// the length of @contents in bytes
         /// </param>
         /// <param name="etag">
-        /// the old [entity-tag][gfile-etag] for the document,
+        /// the old [entity-tag](#entity-tags) for the document,
         ///   or %NULL
         /// </param>
         /// <param name="makeBackup">
@@ -5901,7 +6245,7 @@ namespace GISharp.Lib.Gio
         /// a set of #GFileCreateFlags
         /// </param>
         /// <param name="newEtag">
-        /// a location to a new [entity tag][gfile-etag]
+        /// a location to a new [entity tag](#entity-tags)
         ///   for the document. This should be freed with g_free() when no longer
         ///   needed, or %NULL
         /// </param>
@@ -5974,6 +6318,8 @@ namespace GISharp.Lib.Gio
                 }
 
                 newEtag = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)newEtag_, GISharp.Runtime.Transfer.Full);
+                System.GC.KeepAlive(file);
+                System.GC.KeepAlive(cancellable);
             }
         }
 
@@ -6014,7 +6360,7 @@ namespace GISharp.Lib.Gio
         /// the length of @contents in bytes
         /// </param>
         /// <param name="etag">
-        /// a new [entity tag][gfile-etag] for the @file, or %NULL
+        /// a new [entity tag](#entity-tags) for the @file, or %NULL
         /// </param>
         /// <param name="makeBackup">
         /// %TRUE if a backup should be created
@@ -6082,6 +6428,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_replace_contents_async(file_, contents_, length_, etag_, makeBackup_, flags_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -6105,7 +6453,7 @@ namespace GISharp.Lib.Gio
         /// a #GBytes
         /// </param>
         /// <param name="etag">
-        /// a new [entity tag][gfile-etag] for the @file, or %NULL
+        /// a new [entity tag](#entity-tags) for the @file, or %NULL
         /// </param>
         /// <param name="makeBackup">
         /// %TRUE if a backup should be created
@@ -6169,6 +6517,9 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_replace_contents_bytes_async(file_, contents_, etag_, makeBackup_, flags_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(contents);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -6184,7 +6535,7 @@ namespace GISharp.Lib.Gio
         /// a #GAsyncResult
         /// </param>
         /// <param name="newEtag">
-        /// a location of a new [entity tag][gfile-etag]
+        /// a location of a new [entity tag](#entity-tags)
         ///   for the document. This should be freed with g_free() when it is no
         ///   longer needed, or %NULL
         /// </param>
@@ -6315,7 +6666,7 @@ namespace GISharp.Lib.Gio
         /// a #GFile
         /// </param>
         /// <param name="etag">
-        /// an optional [entity tag][gfile-etag]
+        /// an optional [entity tag](#entity-tags)
         ///   for the current #GFile, or #NULL to ignore
         /// </param>
         /// <param name="makeBackup">
@@ -6380,6 +6731,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.FileIOStream.GetInstance<GISharp.Lib.Gio.FileIOStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -6403,7 +6756,7 @@ namespace GISharp.Lib.Gio
         /// input #GFile
         /// </param>
         /// <param name="etag">
-        /// an [entity tag][gfile-etag] for the current #GFile,
+        /// an [entity tag](#entity-tags) for the current #GFile,
         ///   or %NULL to ignore
         /// </param>
         /// <param name="makeBackup">
@@ -6413,15 +6766,15 @@ namespace GISharp.Lib.Gio
         /// a set of #GFileCreateFlags
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call
-        ///   when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -6473,6 +6826,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_replace_readwrite_async(file_, etag_, makeBackup_, flags_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -6576,6 +6931,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_resolve_relative_path(file_,relativePath_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
             return ret;
         }
 
@@ -6664,6 +7020,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -6742,6 +7101,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -6819,6 +7181,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -6895,6 +7260,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -6971,6 +7339,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -7048,6 +7419,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -7125,6 +7499,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -7151,7 +7528,7 @@ namespace GISharp.Lib.Gio
         /// a #GFileQueryInfoFlags
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
@@ -7159,9 +7536,10 @@ namespace GISharp.Lib.Gio
         /// </param>
         /// <param name="callback">
         /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
-        /// a #gpointer
+        /// the data to pass to callback function
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -7204,6 +7582,9 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_set_attributes_async(file_, info_, flags_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(info);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -7343,6 +7724,10 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(info);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -7421,6 +7806,8 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return ret;
         }
 
@@ -7445,15 +7832,15 @@ namespace GISharp.Lib.Gio
         /// a string
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
         ///   %NULL to ignore
         /// </param>
         /// <param name="callback">
-        /// a #GAsyncReadyCallback to call
-        ///   when the request is satisfied
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
         /// </param>
         /// <param name="userData">
         /// the data to pass to callback function
@@ -7495,6 +7882,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_set_display_name_async(file_, displayName_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -7608,6 +7997,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(result);
         }
 
         /// <summary>
@@ -7663,11 +8055,14 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(result);
         }
 
         /// <summary>
-        /// Checks if @file supports
-        /// [thread-default contexts][g-main-context-push-thread-default-context].
+        /// Checks if @file supports thread-default main contexts
+        /// (see [method@GLib.MainContext.push_thread_default])
         /// If this returns %FALSE, you cannot perform asynchronous operations on
         /// @file in a thread that has a thread-default context.
         /// </summary>
@@ -7696,16 +8091,20 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_supports_thread_contexts(file_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(file);
             return ret;
         }
 
         /// <summary>
         /// Sends @file to the "Trashcan", if possible. This is similar to
         /// deleting it, but the user can recover it before emptying the trashcan.
-        /// Not all file systems support trashing, so this call can return the
+        /// Trashing is disabled for system mounts by default (see
+        /// g_unix_mount_entry_is_system_internal()), so this call can return the
         /// %G_IO_ERROR_NOT_SUPPORTED error. Since GLib 2.66, the `x-gvfs-notrash` unix
-        /// mount option can be used to disable g_file_trash() support for certain
+        /// mount option can be used to disable g_file_trash() support for particular
         /// mounts, the %G_IO_ERROR_NOT_SUPPORTED error will be returned in that case.
+        /// Since 2.82, the `x-gvfs-trash` unix mount option can be used to enable
+        /// g_file_trash() support for particular system mounts.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -7756,6 +8155,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -7765,7 +8167,7 @@ namespace GISharp.Lib.Gio
         /// input #GFile
         /// </param>
         /// <param name="ioPriority">
-        /// the [I/O priority][io-priority] of the request
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
         /// </param>
         /// <param name="cancellable">
         /// optional #GCancellable object,
@@ -7813,6 +8215,8 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_trash_async(file_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
 
@@ -7927,6 +8331,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(result);
         }
 
         /// <summary>
@@ -7983,6 +8390,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(result);
         }
     }
 }

@@ -21,7 +21,10 @@ namespace GISharp.Lib.Gio
         /// <include file="FileCopyFlags.xmldoc" path="declaration/member[@name='FileCopyFlags.NoFallbackForMove']/*" />
         NoFallbackForMove = 0b0000_0000_0000_0000_0000_0000_0001_0000,
         /// <include file="FileCopyFlags.xmldoc" path="declaration/member[@name='FileCopyFlags.TargetDefaultPerms']/*" />
-        TargetDefaultPerms = 0b0000_0000_0000_0000_0000_0000_0010_0000
+        TargetDefaultPerms = 0b0000_0000_0000_0000_0000_0000_0010_0000,
+        /// <include file="FileCopyFlags.xmldoc" path="declaration/member[@name='FileCopyFlags.TargetDefaultModifiedTime']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        TargetDefaultModifiedTime = 0b0000_0000_0000_0000_0000_0000_0100_0000
     }
 
     /// <summary>

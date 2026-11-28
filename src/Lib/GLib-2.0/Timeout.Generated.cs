@@ -8,43 +8,48 @@ namespace GISharp.Lib.GLib
     {
         /// <summary>
         /// Sets a function to be called at regular intervals, with the given
-        /// priority.  The function is called repeatedly until it returns
-        /// %FALSE, at which point the timeout is automatically destroyed and
+        /// priority.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The function is called repeatedly until it returns
+        /// [const@GLib.SOURCE_REMOVE], at which point the timeout is automatically
+        /// destroyed and
         /// the function will not be called again.  The @notify function is
         /// called when the timeout is destroyed.  The first call to the
         /// function will be at the end of the first @interval.
-        /// </summary>
-        /// <remarks>
+        /// </para>
         /// <para>
         /// Note that timeout functions may be delayed, due to the processing of other
         /// event sources. Thus they should not be relied on for precise timing.
         /// After each call to the timeout function, the time of the next
         /// timeout is recalculated based on the current time and the given interval
-        /// (it does not try to 'catch up' time lost in delays).
+        /// (it does not try to ‘catch up’ time lost in delays).
         /// </para>
         /// <para>
-        /// See [memory management of sources][mainloop-memory-management] for details
+        /// See [main loop memory management](main-loop.html#memory-management-of-sources) for details
         /// on how to handle the return value and memory management of @data.
         /// </para>
         /// <para>
-        /// This internally creates a main loop source using g_timeout_source_new()
-        /// and attaches it to the global #GMainContext using g_source_attach(), so
-        /// the callback will be invoked in whichever thread is running that main
-        /// context. You can do these steps manually if you need greater control or to
-        /// use a custom main context.
+        /// This internally creates a main loop source using
+        /// [func@GLib.timeout_source_new] and attaches it to the global
+        /// [struct@GLib.MainContext] using [method@GLib.Source.attach], so the callback
+        /// will be invoked in whichever thread is running that main context. You can do
+        /// these steps manually if you need greater control or to use a custom main
+        /// context.
         /// </para>
         /// <para>
         /// The interval given is in terms of monotonic time, not wall clock time.
-        /// See g_get_monotonic_time().
+        /// See [func@GLib.get_monotonic_time].
         /// </para>
         /// </remarks>
         /// <param name="priority">
-        /// the priority of the timeout source. Typically this will be in
-        ///   the range between %G_PRIORITY_DEFAULT and %G_PRIORITY_HIGH.
+        /// the priority of the timeout source; typically this will be in
+        ///   the range between [const@GLib.PRIORITY_DEFAULT] and
+        ///   [const@GLib.PRIORITY_HIGH]
         /// </param>
         /// <param name="interval">
         /// the time between calls to the function, in milliseconds
-        ///   (1/1000ths of a second)
         /// </param>
         /// <param name="function">
         /// function to call
@@ -53,10 +58,10 @@ namespace GISharp.Lib.GLib
         /// data to pass to @function
         /// </param>
         /// <param name="notify">
-        /// function to call when the timeout is removed, or %NULL
+        /// function to call when the timeout is removed
         /// </param>
         /// <returns>
-        /// the ID (greater than 0) of the event source.
+        /// the ID (greater than 0) of the event source
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint" type="guint" /> */
@@ -100,18 +105,18 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The function is called repeatedly until it returns %G_SOURCE_REMOVE
-        /// or %FALSE, at which point the timeout is automatically destroyed and
+        /// The function is called repeatedly until it returns [const@GLib.SOURCE_REMOVE],
+        /// at which point the timeout is automatically destroyed and
         /// the function will not be called again.
         /// </para>
         /// <para>
-        /// Unlike g_timeout_add(), this function operates at whole second granularity.
-        /// The initial starting point of the timer is determined by the implementation
-        /// and the implementation is expected to group multiple timers together so that
-        /// they fire all at the same time. To allow this grouping, the @interval to the
-        /// first timer is rounded and can deviate up to one second from the specified
-        /// interval. Subsequent timer iterations will generally run at the specified
-        /// interval.
+        /// Unlike [func@GLib.timeout_add], this function operates at whole second
+        /// granularity. The initial starting point of the timer is determined by the
+        /// implementation and the implementation is expected to group multiple timers
+        /// together so that they fire all at the same time. To allow this grouping,
+        /// the @interval to the first timer is rounded and can deviate up to one second
+        /// from the specified interval. Subsequent timer iterations will generally run
+        /// at the specified interval.
         /// </para>
         /// <para>
         /// Note that timeout functions may be delayed, due to the processing of other
@@ -120,36 +125,38 @@ namespace GISharp.Lib.GLib
         /// timeout is recalculated based on the current time and the given @interval
         /// </para>
         /// <para>
-        /// See [memory management of sources][mainloop-memory-management] for details
+        /// See [main loop memory management](main-loop.html#memory-management-of-sources) for details
         /// on how to handle the return value and memory management of @data.
         /// </para>
         /// <para>
-        /// If you want timing more precise than whole seconds, use g_timeout_add()
-        /// instead.
+        /// If you want timing more precise than whole seconds, use
+        /// [func@GLib.timeout_add] instead.
         /// </para>
         /// <para>
         /// The grouping of timers to fire at the same time results in a more power
         /// and CPU efficient behavior so if your timer is in multiples of seconds
-        /// and you don't require the first timer exactly one second from now, the
-        /// use of g_timeout_add_seconds() is preferred over g_timeout_add().
+        /// and you don’t require the first timer exactly one second from now, the
+        /// use of [func@GLib.timeout_add_seconds] is preferred over
+        /// [func@GLib.timeout_add].
         /// </para>
         /// <para>
         /// This internally creates a main loop source using
-        /// g_timeout_source_new_seconds() and attaches it to the main loop context
-        /// using g_source_attach(). You can do these steps manually if you need
-        /// greater control.
+        /// [func@GLib.timeout_source_new_seconds] and attaches it to the main loop
+        /// context using [method@GLib.Source.attach]. You can do these steps manually
+        /// if you need greater control.
         /// </para>
         /// <para>
         /// It is safe to call this function from any thread.
         /// </para>
         /// <para>
         /// The interval given is in terms of monotonic time, not wall clock
-        /// time.  See g_get_monotonic_time().
+        /// time. See [func@GLib.get_monotonic_time].
         /// </para>
         /// </remarks>
         /// <param name="priority">
-        /// the priority of the timeout source. Typically this will be in
-        ///   the range between %G_PRIORITY_DEFAULT and %G_PRIORITY_HIGH.
+        /// the priority of the timeout source; typically this will be in
+        ///   the range between [const@GLib.PRIORITY_DEFAULT] and
+        ///   [const@GLib.PRIORITY_HIGH]
         /// </param>
         /// <param name="interval">
         /// the time between calls to the function, in seconds
@@ -161,10 +168,10 @@ namespace GISharp.Lib.GLib
         /// data to pass to @function
         /// </param>
         /// <param name="notify">
-        /// function to call when the timeout is removed, or %NULL
+        /// function to call when the timeout is removed
         /// </param>
         /// <returns>
-        /// the ID (greater than 0) of the event source.
+        /// the ID (greater than 0) of the event source
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.14")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]

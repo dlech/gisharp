@@ -58,6 +58,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_registered_type_info_get_g_type(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Runtime.GType)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -90,6 +91,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_registered_type_info_get_type_init(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -119,6 +121,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_registered_type_info_get_type_name(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

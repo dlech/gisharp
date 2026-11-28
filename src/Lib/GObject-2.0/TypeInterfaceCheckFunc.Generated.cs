@@ -44,6 +44,7 @@ namespace GISharp.Lib.GObject
                 var gIface_ = (GISharp.Lib.GObject.TypeInterface.UnmanagedStruct*)gIface.UnsafeHandle;
                 callback_(checkData_, gIface_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(gIface);
             }
 
             return managedCallback;

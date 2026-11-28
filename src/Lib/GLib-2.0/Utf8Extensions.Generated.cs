@@ -45,7 +45,7 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Compares two strings for ordering using the linguistically
-        /// correct rules for the [current locale][setlocale].
+        /// correct rules for the [current locale](running.html#locale).
         /// When sorting a large number of strings, it will be significantly
         /// faster to obtain collation keys with g_utf8_collate_key() and
         /// compare the keys with strcmp() when sorting instead of sorting
@@ -91,7 +91,12 @@ namespace GISharp.Lib.GLib
         /// original keys with g_utf8_collate().
         /// </para>
         /// <para>
-        /// Note that this function depends on the [current locale][setlocale].
+        /// Note that this function depends on the [current locale](running.html#locale).
+        /// </para>
+        /// <para>
+        /// Note that the returned string is not guaranteed to be in any
+        /// encoding, especially UTF-8. The returned value is meant to be
+        /// used only for comparisons.
         /// </para>
         /// </remarks>
         /// <param name="str">
@@ -101,11 +106,12 @@ namespace GISharp.Lib.GLib
         /// length of @str, in bytes, or -1 if @str is nul-terminated.
         /// </param>
         /// <returns>
-        /// a newly allocated string. This string should
-        ///   be freed with g_free() when you are done with it.
+        /// a newly allocated string.
+        ///   The contents of the string are only meant to be used when sorting.
+        ///   This string should be freed with g_free() when you are done with it.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="utf8" type="gchar*" is-pointer="1" /> */
+        /* <type name="filename" type="gchar*" is-pointer="1" /> */
         /* transfer-ownership:full direction:in */
         private static extern byte* g_utf8_collate_key(
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
@@ -129,7 +135,12 @@ namespace GISharp.Lib.GLib
         /// is sorted as "file1" "file5" "file10".
         /// </para>
         /// <para>
-        /// Note that this function depends on the [current locale][setlocale].
+        /// Note that this function depends on the [current locale](running.html#locale).
+        /// </para>
+        /// <para>
+        /// Note that the returned string is not guaranteed to be in any
+        /// encoding, especially UTF-8. The returned value is meant to be
+        /// used only for comparisons.
         /// </para>
         /// </remarks>
         /// <param name="str">
@@ -139,12 +150,13 @@ namespace GISharp.Lib.GLib
         /// length of @str, in bytes, or -1 if @str is nul-terminated.
         /// </param>
         /// <returns>
-        /// a newly allocated string. This string should
-        ///   be freed with g_free() when you are done with it.
+        /// a newly allocated string.
+        ///   The contents of the string are only meant to be used when sorting.
+        ///   This string should be freed with g_free() when you are done with it.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.8")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="utf8" type="gchar*" is-pointer="1" /> */
+        /* <type name="filename" type="gchar*" is-pointer="1" /> */
         /* transfer-ownership:full direction:in */
         private static extern byte* g_utf8_collate_key_for_filename(
         /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
@@ -164,9 +176,9 @@ namespace GISharp.Lib.GLib
         /// it starts with an appropriate byte.
         /// </para>
         /// <para>
-        /// If @end is %NULL, the return value will never be %NULL: if the end of the
+        /// If @end is `NULL`, the return value will never be `NULL`: if the end of the
         /// string is reached, a pointer to the terminating nul byte is returned. If
-        /// @end is non-%NULL, the return value will be %NULL if the end of the string
+        /// @end is non-`NULL`, the return value will be `NULL` if the end of the string
         /// is reached.
         /// </para>
         /// </remarks>
@@ -175,10 +187,10 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <param name="end">
         /// a pointer to the byte following the end of the string,
-        ///     or %NULL to indicate that the string is nul-terminated
+        ///     or `NULL` to indicate that the string is nul-terminated
         /// </param>
         /// <returns>
-        /// a pointer to the found character or %NULL if @end is
+        /// a pointer to the found character or `NULL` if @end is
         ///    set and is reached
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -194,7 +206,7 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Given a position @p with a UTF-8 encoded string @str, find the start
-        /// of the previous UTF-8 character starting before @p. Returns %NULL if no
+        /// of the previous UTF-8 character starting before @p. Returns `NULL` if no
         /// UTF-8 characters are present in @str before @p.
         /// </summary>
         /// <remarks>
@@ -211,7 +223,7 @@ namespace GISharp.Lib.GLib
         /// pointer to some position within @str
         /// </param>
         /// <returns>
-        /// a pointer to the found character or %NULL.
+        /// a pointer to the found character
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="utf8" type="gchar*" is-pointer="1" /> */
@@ -231,7 +243,7 @@ namespace GISharp.Lib.GLib
         /// <para>
         /// If @p does not point to a valid UTF-8 encoded character, results
         /// are undefined. If you are not sure that the bytes are complete
-        /// valid Unicode characters, you should use g_utf8_get_char_validated()
+        /// valid Unicode characters, you should use [func@GLib.utf8_get_char_validated]
         /// instead.
         /// </para>
         /// </remarks>
@@ -251,13 +263,15 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Convert a sequence of bytes encoded as UTF-8 to a Unicode character.
-        /// This function checks for incomplete characters, for invalid characters
-        /// such as characters that are out of the range of Unicode, and for
-        /// overlong encodings of valid characters.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Note that g_utf8_get_char_validated() returns (gunichar)-2 if
+        /// This function checks for incomplete characters, for invalid characters
+        /// such as characters that are out of the range of Unicode, and for
+        /// overlong encodings of valid characters.
+        /// </para>
+        /// <para>
+        /// Note that [func@GLib.utf8_get_char_validated] returns `(gunichar)-2` if
         /// @max_len is positive and any of the bytes in the first UTF-8 character
         /// sequence are nul.
         /// </para>
@@ -266,14 +280,14 @@ namespace GISharp.Lib.GLib
         /// a pointer to Unicode character encoded as UTF-8
         /// </param>
         /// <param name="maxLen">
-        /// the maximum number of bytes to read, or -1 if @p is nul-terminated
+        /// the maximum number of bytes to read, or `-1` if @p is nul-terminated
         /// </param>
         /// <returns>
         /// the resulting character. If @p points to a partial
-        ///     sequence at the end of a string that could begin a valid
-        ///     character (or if @max_len is zero), returns (gunichar)-2;
-        ///     otherwise, if @p does not point to a valid UTF-8 encoded
-        ///     Unicode character, returns (gunichar)-1.
+        ///   sequence at the end of a string that could begin a valid
+        ///   character (or if @max_len is zero), returns `(gunichar)-2`;
+        ///   otherwise, if @p does not point to a valid UTF-8 encoded
+        ///   Unicode character, returns `(gunichar)-1`.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gunichar" type="gunichar" /> */
@@ -304,8 +318,8 @@ namespace GISharp.Lib.GLib
         /// string to coerce into UTF-8
         /// </param>
         /// <param name="len">
-        /// the maximum length of @str to use, in bytes. If @len &lt; 0,
-        ///     then the string is nul-terminated.
+        /// the maximum length of @str to use, in bytes. If @len is negative,
+        ///   then the string is nul-terminated.
         /// </param>
         /// <returns>
         /// a valid UTF-8 string whose content resembles @str
@@ -393,9 +407,9 @@ namespace GISharp.Lib.GLib
         /// since moving forward is about 3 times faster than moving backward.
         /// </para>
         /// <para>
-        /// Note that this function doesn't abort when reaching the end of @str.
+        /// Note that this function doesn’t abort when reaching the end of @str.
         /// Therefore you should be sure that @offset is within string boundaries
-        /// before calling that function. Call g_utf8_strlen() when unsure.
+        /// before calling that function. Call [func@GLib.utf8_strlen] when unsure.
         /// This limitation exists as this function is called frequently during
         /// text rendering and therefore has to be as fast as possible.
         /// </para>
@@ -458,7 +472,8 @@ namespace GISharp.Lib.GLib
         /// @p does not have to be at the beginning of a UTF-8 character. No check
         /// is made to see if the character found is actually valid other than
         /// it starts with an appropriate byte. If @p might be the first
-        /// character of the string, you must use g_utf8_find_prev_char() instead.
+        /// character of the string, you must use [func@GLib.utf8_find_prev_char]
+        /// instead.
         /// </para>
         /// </remarks>
         /// <param name="p">
@@ -478,8 +493,12 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Finds the leftmost occurrence of the given Unicode character
         /// in a UTF-8 encoded string, while limiting the search to @len bytes.
-        /// If @len is -1, allow unbounded search.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @len is `-1`, allow unbounded search.
+        /// </para>
+        /// </remarks>
         /// <param name="p">
         /// a nul-terminated UTF-8 encoded string
         /// </param>
@@ -490,9 +509,9 @@ namespace GISharp.Lib.GLib
         /// a Unicode character
         /// </param>
         /// <returns>
-        /// %NULL if the string does not contain the character,
-        ///     otherwise, a pointer to the start of the leftmost occurrence
-        ///     of the character in the string.
+        /// `NULL` if the string does not contain
+        ///   the character, otherwise, a pointer to the start of the leftmost occurrence
+        ///   of the character in the string.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="utf8" type="gchar*" is-pointer="1" /> */
@@ -537,7 +556,7 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Computes the length of the string in characters, not including
-        /// the terminating nul character. If the @max'th byte falls in the
+        /// the terminating nul character. If the @max’th byte falls in the
         /// middle of a character, the last (partial) character is not counted.
         /// </summary>
         /// <param name="p">
@@ -545,10 +564,10 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <param name="max">
         /// the maximum number of bytes to examine. If @max
-        ///       is less than 0, then the string is assumed to be
-        ///       nul-terminated. If @max is 0, @p will not be examined and
-        ///       may be %NULL. If @max is greater than 0, up to @max
-        ///       bytes are examined
+        ///   is less than 0, then the string is assumed to be
+        ///   nul-terminated. If @max is 0, @p will not be examined and
+        ///   may be `NULL`. If @max is greater than 0, up to @max
+        ///   bytes are examined
         /// </param>
         /// <returns>
         /// the length of the string in characters
@@ -565,12 +584,15 @@ namespace GISharp.Lib.GLib
         nint max);
 
         /// <summary>
-        /// Like the standard C strncpy() function, but copies a given number
-        /// of characters instead of a given number of bytes. The @src string
-        /// must be valid UTF-8 encoded text. (Use g_utf8_validate() on all
-        /// text before trying to use UTF-8 utility functions with it.)
+        /// Like the standard C [`strncpy()`](man:strncpy) function, but copies a given
+        /// number of characters instead of a given number of bytes.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// The @src string must be valid UTF-8 encoded text. (Use
+        /// [func@GLib.utf8_validate] on all text before trying to use UTF-8 utility
+        /// functions with it.)
+        /// </para>
         /// <para>
         /// Note you must ensure @dest is at least 4 * @n + 1 to fit the
         /// largest possible UTF-8 characters
@@ -605,8 +627,12 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Find the rightmost occurrence of the given Unicode character
         /// in a UTF-8 encoded string, while limiting the search to @len bytes.
-        /// If @len is -1, allow unbounded search.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @len is `-1`, allow unbounded search.
+        /// </para>
+        /// </remarks>
         /// <param name="p">
         /// a nul-terminated UTF-8 encoded string
         /// </param>
@@ -617,9 +643,9 @@ namespace GISharp.Lib.GLib
         /// a Unicode character
         /// </param>
         /// <returns>
-        /// %NULL if the string does not contain the character,
-        ///     otherwise, a pointer to the start of the rightmost occurrence
-        ///     of the character in the string.
+        /// `NULL` if the string does not contain
+        ///   the character, otherwise, a pointer to the start of the rightmost
+        ///   occurrence of the character in the string.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="utf8" type="gchar*" is-pointer="1" /> */
@@ -636,11 +662,13 @@ namespace GISharp.Lib.GLib
         uint c);
 
         /// <summary>
-        /// Reverses a UTF-8 string. @str must be valid UTF-8 encoded text.
-        /// (Use g_utf8_validate() on all text before trying to use UTF-8
-        /// utility functions with it.)
+        /// Reverses a UTF-8 string.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// @str must be valid UTF-8 encoded text. (Use [func@GLib.utf8_validate] on all
+        /// text before trying to use UTF-8 utility functions with it.)
+        /// </para>
         /// <para>
         /// This function is intended for programmatic uses of reversed strings.
         /// It pays no attention to decomposed characters, combining marks, byte
@@ -649,8 +677,8 @@ namespace GISharp.Lib.GLib
         /// for display purposes.
         /// </para>
         /// <para>
-        /// Note that unlike g_strreverse(), this function returns
-        /// newly-allocated memory, which should be freed with g_free() when
+        /// Note that unlike [func@GLib.strreverse], this function returns
+        /// newly-allocated memory, which should be freed with [func@GLib.free] when
         /// no longer needed.
         /// </para>
         /// </remarks>
@@ -658,8 +686,8 @@ namespace GISharp.Lib.GLib
         /// a UTF-8 encoded string
         /// </param>
         /// <param name="len">
-        /// the maximum length of @str to use, in bytes. If @len &lt; 0,
-        ///     then the string is nul-terminated.
+        /// the maximum length of @str to use, in bytes. If @len is negative,
+        ///   then the string is nul-terminated.
         /// </param>
         /// <returns>
         /// a newly-allocated string which is the reverse of @str
@@ -726,7 +754,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         /// <returns>
         /// a newly allocated copy of the requested
-        ///     substring. Free with g_free() when no longer needed.
+        ///   substring. Free with [func@GLib.free] when no longer needed.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.30")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -759,37 +787,39 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Convert a string from UTF-8 to a 32-bit fixed width
-        /// representation as UCS-4. A trailing 0 character will be added to the
-        /// string after the converted text.
+        /// Convert a string from UTF-8 to a 32-bit fixed width representation as UCS-4.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// A trailing nul character (U+0000) will be added to the string after the
+        /// converted text.
+        /// </para>
+        /// </remarks>
         /// <param name="str">
         /// a UTF-8 encoded string
         /// </param>
         /// <param name="len">
-        /// the maximum length of @str to use, in bytes. If @len &lt; 0,
-        ///     then the string is nul-terminated.
+        /// the maximum length of @str to use, in bytes. If @len is negative,
+        ///   then the string is nul-terminated.
         /// </param>
         /// <param name="itemsRead">
-        /// location to store number of
-        ///    bytes read, or %NULL.
-        ///     If %NULL, then %G_CONVERT_ERROR_PARTIAL_INPUT will be
-        ///     returned in case @str contains a trailing partial
-        ///     character. If an error occurs then the index of the
-        ///     invalid input is stored here.
+        /// location to store number of bytes read, or
+        ///   `NULL` to ignore. If `NULL`, then [error@GLib.ConvertError.PARTIAL_INPUT]
+        ///   will be returned in case @str contains a trailing partial character. If
+        ///   an error occurs then the index of the invalid input is stored here. The
+        ///   value stored here will never be negative.
         /// </param>
         /// <param name="itemsWritten">
         /// location to store number
-        ///     of characters written or %NULL. The value here stored does not include
-        ///     the trailing 0 character.
+        ///   of characters written, or `NULL` to ignore. The value stored here does not
+        ///   include the trailing nul, and will never be negative.
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
         /// a pointer to a newly allocated UCS-4 string.
-        ///     This value must be freed with g_free(). If an error occurs,
-        ///     %NULL will be returned and @error set.
+        ///   This value must be freed with [func@GLib.free].
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gunichar" type="gunichar*" is-pointer="1" /> */
@@ -814,24 +844,28 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Convert a string from UTF-8 to a 32-bit fixed width
         /// representation as UCS-4, assuming valid UTF-8 input.
-        /// This function is roughly twice as fast as g_utf8_to_ucs4()
-        /// but does no error checking on the input. A trailing 0 character
-        /// will be added to the string after the converted text.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is roughly twice as fast as [func@GLib.utf8_to_ucs4]
+        /// but does no error checking on the input. A trailing nul character (U+0000)
+        /// will be added to the string after the converted text.
+        /// </para>
+        /// </remarks>
         /// <param name="str">
         /// a UTF-8 encoded string
         /// </param>
         /// <param name="len">
-        /// the maximum length of @str to use, in bytes. If @len &lt; 0,
-        ///     then the string is nul-terminated.
+        /// the maximum length of @str to use, in bytes. If @len is negative,
+        ///   then the string is nul-terminated.
         /// </param>
         /// <param name="itemsWritten">
         /// location to store the
-        ///     number of characters in the result, or %NULL.
+        ///   number of characters in the result, or `NULL`.
         /// </param>
         /// <returns>
         /// a pointer to a newly allocated UCS-4 string.
-        ///     This value must be freed with g_free().
+        ///   This value must be freed with [func@GLib.free].
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gunichar" type="gunichar*" is-pointer="1" /> */
@@ -848,34 +882,38 @@ namespace GISharp.Lib.GLib
         System.Runtime.InteropServices.CLong* itemsWritten);
 
         /// <summary>
-        /// Convert a string from UTF-8 to UTF-16. A 0 character will be
-        /// added to the result after the converted text.
+        /// Convert a string from UTF-8 to UTF-16.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// A nul character (U+0000) will be added to the result after the converted text.
+        /// </para>
+        /// </remarks>
         /// <param name="str">
         /// a UTF-8 encoded string
         /// </param>
         /// <param name="len">
         /// the maximum length (number of bytes) of @str to use.
-        ///     If @len &lt; 0, then the string is nul-terminated.
+        ///   If @len is negative, then the string is nul-terminated.
         /// </param>
         /// <param name="itemsRead">
-        /// location to store number of
-        ///     bytes read, or %NULL. If %NULL, then %G_CONVERT_ERROR_PARTIAL_INPUT will
-        ///     be returned in case @str contains a trailing partial character. If
-        ///     an error occurs then the index of the invalid input is stored here.
+        /// location to store number of bytes read, or
+        ///   `NULL` to ignore. If `NULL`, then [error@GLib.ConvertError.PARTIAL_INPUT]
+        ///   will be returned in case @str contains a trailing partial character. If
+        ///   an error occurs then the index of the invalid input is stored here. The
+        ///   value stored here will never be negative.
         /// </param>
         /// <param name="itemsWritten">
         /// location to store number
-        ///     of #gunichar2 written, or %NULL. The value stored here does not include
-        ///     the trailing 0.
+        ///   of `gunichar2` written, or `NULL` to ignore. The value stored here does not
+        ///   include the trailing nul, and will never be negative.
         /// </param>
         /// <param name="error">
         /// return location for a #GError
         /// </param>
         /// <returns>
         /// a pointer to a newly allocated UTF-16 string.
-        ///     This value must be freed with g_free(). If an error occurs,
-        ///     %NULL will be returned and @error set.
+        ///   This value must be freed with [func@GLib.free].
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint16" type="gunichar2*" is-pointer="1" /> */
@@ -898,23 +936,27 @@ namespace GISharp.Lib.GLib
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Validates UTF-8 encoded text. @str is the text to validate;
-        /// if @str is nul-terminated, then @max_len can be -1, otherwise
-        /// @max_len should be the number of bytes to validate.
-        /// If @end is non-%NULL, then the end of the valid range
-        /// will be stored there (i.e. the start of the first invalid
-        /// character if some bytes were invalid, or the end of the text
-        /// being validated otherwise).
+        /// Validates UTF-8 encoded text.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Note that g_utf8_validate() returns %FALSE if @max_len is
-        /// positive and any of the @max_len bytes are nul.
+        /// @str is the text to validate; if @str is nul-terminated, then @max_len can be
+        /// `-1`, otherwise @max_len should be the number of bytes to validate.
         /// </para>
         /// <para>
-        /// Returns %TRUE if all of @str was valid. Many GLib and GTK+
+        /// If @end is non-`NULL`, then the end of the valid range will be stored there.
+        /// This is the first byte of the first invalid character if some bytes were
+        /// invalid, or the end of the text being validated otherwise — either the
+        /// trailing nul byte, or the first byte beyond @max_len (if it’s positive).
+        /// </para>
+        /// <para>
+        /// Note that `g_utf8_validate()` returns `FALSE` if @max_len is  positive and
+        /// any of the @max_len bytes are nul.
+        /// </para>
+        /// <para>
+        /// Returns `TRUE` if all of @str was valid. Many GLib and GTK
         /// routines require valid UTF-8 as input; so data read from a file
-        /// or the network should be checked with g_utf8_validate() before
+        /// or the network should be checked with `g_utf8_validate()` before
         /// doing anything else with it.
         /// </para>
         /// </remarks>
@@ -922,13 +964,13 @@ namespace GISharp.Lib.GLib
         /// a pointer to character data
         /// </param>
         /// <param name="maxLen">
-        /// max bytes to validate, or -1 to go until NUL
+        /// max bytes to validate, or `-1` to go until nul
         /// </param>
         /// <param name="end">
         /// return location for end of valid data
         /// </param>
         /// <returns>
-        /// %TRUE if the text was valid UTF-8
+        /// `TRUE` if the text was valid UTF-8
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -942,7 +984,9 @@ namespace GISharp.Lib.GLib
         /* <type name="gssize" type="gssize" /> */
         /* transfer-ownership:none direction:in */
         nint maxLen,
-        /* <type name="utf8" type="const gchar**" is-pointer="1" /> */
+        /* <array type="const gchar**" zero-terminated="1" is-pointer="1">
+*   <type name="guint8" />
+* </array> */
         /* direction:out caller-allocates:0 transfer-ownership:none optional:1 allow-none:1 */
         byte** end);
 
@@ -951,8 +995,8 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// As with g_utf8_validate(), but @max_len must be set, and hence this function
-        /// will always return %FALSE if any of the bytes of @str are nul.
+        /// As with [func@GLib.utf8_validate], but @max_len must be set, and hence this
+        /// function will always return `FALSE` if any of the bytes of @str are nul.
         /// </para>
         /// </remarks>
         /// <param name="str">
@@ -965,7 +1009,7 @@ namespace GISharp.Lib.GLib
         /// return location for end of valid data
         /// </param>
         /// <returns>
-        /// %TRUE if the text was valid UTF-8
+        /// `TRUE` if the text was valid UTF-8
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.60")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -980,7 +1024,9 @@ namespace GISharp.Lib.GLib
         /* <type name="gsize" type="gsize" /> */
         /* transfer-ownership:none direction:in */
         nuint maxLen,
-        /* <type name="utf8" type="const gchar**" is-pointer="1" /> */
+        /* <array type="const gchar**" zero-terminated="1" is-pointer="1">
+*   <type name="guint8" />
+* </array> */
         /* direction:out caller-allocates:0 transfer-ownership:none optional:1 allow-none:1 */
         byte** end);
     }

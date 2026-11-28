@@ -57,39 +57,39 @@ a context-dependent invocation hint
 
 <member name='Closure'>
 <summary>
-A <see cref="Closure"/> represents a callback supplied by the programmer.
+A `GClosure` represents a callback supplied by the programmer.
 </summary>
 <remarks>
 <para>
 It will generally comprise a function of some kind and a marshaller
 used to call it. It is the responsibility of the marshaller to
-convert the arguments for the invocation from <see cref="Value"/>s into
+convert the arguments for the invocation from [GValues][struct<c>value</c>] into
 a suitable form, perform the callback on the converted arguments,
-and transform the return value back into a <see cref="Value"/>.
+and transform the return value back into a [struct<c>value</c>].
 </para>
 <para>
 In the case of C programs, a closure usually just holds a pointer
 to a function and maybe a data argument, and the marshaller
-converts between <see cref="Value"/> and native C types. The GObject
-library provides the <see cref="CClosure"/> type for this purpose. Bindings for
-other languages need marshallers which convert between <see cref="Value"/>s
+converts between [struct<c>value</c>] and native C types. The GObject
+library provides the [struct<c>cClosure</c>] type for this purpose. Bindings for
+other languages need marshallers which convert between [GValues][struct<c>value</c>]
 and suitable representations in the runtime of the language in
 order to use functions written in that language as callbacks. Use
-<see cref="Closure.SetMarshal(GISharp.Lib.GObject.ClosureMarshal)"/> to set the marshaller on such a custom
+[method<c>closure</c>.set_marshal] to set the marshaller on such a custom
 closure implementation.
 </para>
 <para>
 Within GObject, closures play an important role in the
 implementation of signals. When a signal is registered, the
-<c>cMarshaller</c> argument to g_signal_new() specifies the default C
+<c>cMarshaller</c> argument to [func<c>signalNew</c>] specifies the default C
 marshaller for any closure which is connected to this
 signal. GObject provides a number of C marshallers for this
-purpose, see the g_cclosure_marshal_*() functions. Additional C
+purpose, see the `g_cclosure_marshal_*()` functions. Additional C
 marshallers can be generated with the [glib-genmarshal][glib-genmarshal]
 utility.  Closures can be explicitly connected to signals with
-<see cref="Signal.Connect(GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Closure,bool)"/>, but it usually more convenient to let
+[func<c>signalConnectClosure</c>], but it usually more convenient to let
 GObject create a closure automatically by using one of the
-g_signal_connect_*() functions which take a callback function/user
+`g_signal_connect_*()` functions which take a callback function/user
 data pair.
 </para>
 <para>
@@ -102,12 +102,12 @@ callback function/data pointer combination:
   for each callback type.
 </para>
 <para>
-- The reference counting of <see cref="Closure"/> makes it easy to handle reentrancy
+- The reference counting of [struct<c>closure</c>] makes it easy to handle reentrancy
   right; if a callback is removed while it is being invoked, the closure
   and its parameters won't be freed until the invocation finishes.
 </para>
 <para>
-- <see cref="Closure.Invalidate()"/> and invalidation notifiers allow callbacks to be
+- [method<c>closure</c>.invalidate] and invalidation notifiers allow callbacks to be
   automatically removed when the objects they point to go away.
 </para>
 </remarks>

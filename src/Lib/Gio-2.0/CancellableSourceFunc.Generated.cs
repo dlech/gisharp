@@ -41,6 +41,7 @@ namespace GISharp.Lib.Gio
                 var ret_ = callback_(cancellable_,data_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(cancellable);
                 return ret;
             }
 

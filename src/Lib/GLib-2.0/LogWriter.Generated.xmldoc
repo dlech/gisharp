@@ -2,15 +2,18 @@
 
 <member name='LogWriter.DefaultSetUseStderr(bool)'>
 <summary>
-Configure whether the built-in log functions
-(<see cref="Log.DefaultHandler(GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GLib.LogLevelFlags,GISharp.Runtime.NullableUnownedUtf8,System.IntPtr)"/> for the old-style API, and both
-<see cref="LogWriter.Default(GISharp.Lib.GLib.LogLevelFlags,System.ReadOnlySpan{GISharp.Lib.GLib.LogField},System.IntPtr)"/> and <see cref="LogWriter.StandardStreams(GISharp.Lib.GLib.LogLevelFlags,System.ReadOnlySpan{GISharp.Lib.GLib.LogField},System.IntPtr)"/> for the
-structured API) will output all log messages to `stderr`.
+Configure whether the built-in log functions will output all log messages to
+`stderr`.
 </summary>
 <remarks>
 <para>
-By default, log messages of levels <see cref="LogLevelFlags.Info"/> and
-<see cref="LogLevelFlags.Debug"/> are sent to `stdout`, and other log messages are
+The built-in log functions are [func<c>gLib</c>.log_default_handler] for the
+old-style API, and both [func<c>gLib</c>.log_writer_default] and
+[func<c>gLib</c>.log_writer_standard_streams] for the structured API.
+</para>
+<para>
+By default, log messages of levels [flags<c>gLib</c>.LogLevelFlags.LEVEL_INFO] and
+[flags<c>gLib</c>.LogLevelFlags.LEVEL_DEBUG] are sent to `stdout`, and other log messages are
 sent to `stderr`. This is problematic for applications that intend
 to reserve `stdout` for structured output such as JSON or XML.
 </para>
@@ -21,71 +24,74 @@ or creating objects that could create worker threads of their own.
 </para>
 </remarks>
 <param name="useStderr">
-If <c>true</c>, use `stderr` for log messages that would
+If `TRUE`, use `stderr` for log messages that would
  normally have appeared on `stdout`
 </param>
 </member>
 
 <member name='LogWriter.DefaultWouldDrop(GISharp.Lib.GLib.LogLevelFlags,GISharp.Runtime.NullableUnownedUtf8)'>
 <summary>
-Check whether <see cref="LogWriter.Default(GISharp.Lib.GLib.LogLevelFlags,System.ReadOnlySpan{GISharp.Lib.GLib.LogField},System.IntPtr)"/> and <see cref="Log.DefaultHandler(GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GLib.LogLevelFlags,GISharp.Runtime.NullableUnownedUtf8,System.IntPtr)"/> would
+Check whether [func<c>gLib</c>.log_writer_default] and [func<c>gLib</c>.log_default_handler] would
 ignore a message with the given domain and level.
 </summary>
 <remarks>
 <para>
-As with <see cref="Log.DefaultHandler(GISharp.Runtime.NullableUnownedUtf8,GISharp.Lib.GLib.LogLevelFlags,GISharp.Runtime.NullableUnownedUtf8,System.IntPtr)"/>, this function drops debug and informational
+As with [func<c>gLib</c>.log_default_handler], this function drops debug and informational
 messages unless their log domain (or `all`) is listed in the space-separated
-`G_MESSAGES_DEBUG` environment variable.
+`G_MESSAGES_DEBUG` environment variable, or `DEBUG_INVOCATION=1` is set in
+the environment, or by [func<c>gLib</c>.log_writer_default_set_debug_domains].
 </para>
 <para>
 This can be used when implementing log writers with the same filtering
 behaviour as the default, but a different destination or output format:
 </para>
 <para>
-|[&lt;!-- language="C" --&gt;
-  if (g_log_writer_default_would_drop (log_level, log_domain))
-    return G_LOG_WRITER_HANDLED;
+```c
+if (g_log_writer_default_would_drop (log_level, log_domain))
+  return G_LOG_WRITER_HANDLED;
 ]|
 </para>
 <para>
 or to skip an expensive computation if it is only needed for a debugging
-message, and `G_MESSAGES_DEBUG` is not set:
+message, and `G_MESSAGES_DEBUG` and `DEBUG_INVOCATION` are not set:
 </para>
 <para>
-|[&lt;!-- language="C" --&gt;
-  if (!g_log_writer_default_would_drop (G_LOG_LEVEL_DEBUG, G_LOG_DOMAIN))
-    {
-      gchar *result = expensive_computation (my_object);
+```c
+if (!g_log_writer_default_would_drop (G_LOG_LEVEL_DEBUG, G_LOG_DOMAIN))
+  {
+    g_autofree gchar *result = expensive_computation (my_object);
 </para>
 <para>
-      g_debug ("my_object result: %s", result);
-      g_free (result);
-    }
-]|
+    g_debug ("my_object result: %s", result);
+  }
+```
 </para>
 </remarks>
 <param name="logLevel">
-log level, either from <see cref="LogLevelFlags"/>, or a user-defined
+log level, either from [type<c>gLib</c>.LogLevelFlags], or a user-defined
    level
 </param>
 <param name="logDomain">
 log domain
 </param>
 <returns>
-<c>true</c> if the log message would be dropped by GLib's
- default log handlers
+`TRUE` if the log message would be dropped by GLib’s
+  default log handlers
 </returns>
 </member>
 
 <member name='LogWriter.FormatFields(GISharp.Lib.GLib.LogLevelFlags,System.ReadOnlySpan&lt;GISharp.Lib.GLib.LogField&gt;,bool)'>
 <summary>
 Format a structured log message as a string suitable for outputting to the
-terminal (or elsewhere). This will include the values of all fields it knows
-how to interpret, which includes `MESSAGE` and `GLIB_DOMAIN` (see the
-documentation for g_log_structured()). It does not include values from
-unknown fields.
+terminal (or elsewhere).
 </summary>
 <remarks>
+<para>
+This will include the values of all fields it knows
+how to interpret, which includes `MESSAGE` and `GLIB_DOMAIN` (see the
+documentation for [func<c>gLib</c>.log_structured]). It does not include values from
+unknown fields.
+</para>
 <para>
 The returned string does **not** have a trailing new-line character. It is
 encoded in the character set of the current locale, which is not necessarily
@@ -93,7 +99,7 @@ UTF-8.
 </para>
 </remarks>
 <param name="logLevel">
-log level, either from <see cref="LogLevelFlags"/>, or a user-defined
+log level, either from [type<c>gLib</c>.LogLevelFlags], or a user-defined
    level
 </param>
 <param name="fields">
@@ -101,8 +107,9 @@ key–value pairs of structured data forming
    the log message
 </param>
 <param name="useColor">
-<c>true</c> to use ANSI color escape sequences when formatting the
-   message, <c>false</c> to not
+`TRUE` to use
+  [ANSI color escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code)
+  when formatting the message, `FALSE` to not
 </param>
 <returns>
 string containing the formatted log message, in
@@ -118,32 +125,36 @@ systemd journal, or something else (like a log file or `stdout` or
 </summary>
 <remarks>
 <para>
-Invalid file descriptors are accepted and return <c>false</c>, which allows for
+Invalid file descriptors are accepted and return `FALSE`, which allows for
 the following construct without needing any additional error handling:
-|[&lt;!-- language="C" --&gt;
-  is_journald = g_log_writer_is_journald (fileno (stderr));
-]|
+```c
+is_journald = g_log_writer_is_journald (fileno (stderr));
+```
 </para>
 </remarks>
 <param name="outputFd">
 output file descriptor to check
 </param>
 <returns>
-<c>true</c> if <paramref name="outputFd"/> points to the journal, <c>false</c> otherwise
+`TRUE` if <paramref name="outputFd"/> points to the journal, `FALSE` otherwise
 </returns>
 </member>
 
 <member name='LogWriter.SupportsColor(int)'>
 <summary>
-Check whether the given <paramref name="outputFd"/> file descriptor supports ANSI color
-escape sequences. If so, they can safely be used when formatting log
-messages.
+Check whether the given <paramref name="outputFd"/> file descriptor supports
+[ANSI color escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code).
 </summary>
+<remarks>
+<para>
+If so, they can safely be used when formatting log messages.
+</para>
+</remarks>
 <param name="outputFd">
 output file descriptor to check
 </param>
 <returns>
-<c>true</c> if ANSI color escapes are supported, <c>false</c> otherwise
+`TRUE` if ANSI color escapes are supported, `FALSE` otherwise
 </returns>
 </member>
 

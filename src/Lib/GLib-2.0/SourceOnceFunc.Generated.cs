@@ -9,7 +9,7 @@ namespace GISharp.Lib.GLib
     /// </summary>
     /// <remarks>
     /// <para>
-    /// See: g_idle_add_once(), g_timeout_add_once()
+    /// See: [func@GLib.idle_add_once], [func@GLib.timeout_add_once]
     /// </para>
     /// </remarks>
     [GISharp.Runtime.SinceAttribute("2.74")]

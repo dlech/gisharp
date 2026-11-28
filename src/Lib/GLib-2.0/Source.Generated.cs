@@ -108,27 +108,30 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a new #GSource structure. The size is specified to
-        /// allow creating structures derived from #GSource that contain
-        /// additional data. The size passed in must be at least
-        /// `sizeof (GSource)`.
+        /// Creates a new [struct@GLib.Source] structure.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The source will not initially be associated with any #GMainContext
-        /// and must be added to one with g_source_attach() before it will be
+        /// The size is specified to
+        /// allow creating structures derived from [struct@GLib.Source] that contain
+        /// additional data. The size passed in must be at least
+        /// `sizeof (GSource)`.
+        /// </para>
+        /// <para>
+        /// The source will not initially be associated with any [struct@GLib.MainContext]
+        /// and must be added to one with [method@GLib.Source.attach] before it will be
         /// executed.
         /// </para>
         /// </remarks>
         /// <param name="sourceFuncs">
         /// structure containing functions that implement
-        ///                the sources behavior.
+        ///   the source‘s behavior
         /// </param>
         /// <param name="structSize">
-        /// size of the #GSource structure to create.
+        /// size of the [struct@GLib.Source] structure to create, in bytes
         /// </param>
         /// <returns>
-        /// the newly-created #GSource.
+        /// the newly-created source
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Source" type="GSource*" is-pointer="1" /> */
@@ -160,16 +163,20 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Removes the source with the given ID from the default main context. You must
-        /// use g_source_destroy() for sources added to a non-default main context.
+        /// Removes the source with the given ID from the default main context.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The ID of a #GSource is given by g_source_get_id(), or will be
-        /// returned by the functions g_source_attach(), g_idle_add(),
-        /// g_idle_add_full(), g_timeout_add(), g_timeout_add_full(),
-        /// g_child_watch_add(), g_child_watch_add_full(), g_io_add_watch(), and
-        /// g_io_add_watch_full().
+        /// You must
+        /// use [method@GLib.Source.destroy] for sources added to a non-default main context.
+        /// </para>
+        /// <para>
+        /// The ID of a [struct@GLib.Source] is given by [method@GLib.Source.get_id], or will be
+        /// returned by the functions [method@GLib.Source.attach], [func@GLib.idle_add],
+        /// [func@GLib.idle_add_full], [func@GLib.timeout_add],
+        /// [func@GLib.timeout_add_full], [func@GLib.child_watch_add],
+        /// [func@GLib.child_watch_add_full], [func@GLib.io_add_watch], and
+        /// [func@GLib.io_add_watch_full].
         /// </para>
         /// <para>
         /// It is a programmer error to attempt to remove a non-existent source.
@@ -178,7 +185,7 @@ namespace GISharp.Lib.GLib
         /// More specifically: source IDs can be reissued after a source has been
         /// destroyed and therefore it is never valid to use this function with a
         /// source ID which may have already been removed.  An example is when
-        /// scheduling an idle to run in another thread with g_idle_add(): the
+        /// scheduling an idle to run in another thread with [func@GLib.idle_add]: the
         /// idle may already have run and been removed by the time this function
         /// is called on its (now invalid) source ID.  This source ID may have
         /// been reissued, leading to the operation being performed against the
@@ -189,7 +196,7 @@ namespace GISharp.Lib.GLib
         /// the ID of the source to remove.
         /// </param>
         /// <returns>
-        /// %TRUE if the source was found and removed.
+        /// true if the source was found and removed, false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -213,17 +220,22 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Removes a source from the default main loop context given the
-        /// source functions and user data. If multiple sources exist with the
-        /// same source functions and user data, only one will be destroyed.
+        /// source functions and user data.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If multiple sources exist with the same source functions and user data, only
+        /// one will be destroyed.
+        /// </para>
+        /// </remarks>
         /// <param name="funcs">
-        /// The @source_funcs passed to g_source_new()
+        /// the @source_funcs passed to [ctor@GLib.Source.new]
         /// </param>
         /// <param name="userData">
         /// the user data for the callback
         /// </param>
         /// <returns>
-        /// %TRUE if a source was found and removed.
+        /// true if a source was found and removed, false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -253,14 +265,18 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Removes a source from the default main loop context given the user
-        /// data for the callback. If multiple sources exist with the same user
-        /// data, only one will be destroyed.
+        /// data for the callback.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If multiple sources exist with the same user data, only one will be destroyed.
+        /// </para>
+        /// </remarks>
         /// <param name="userData">
-        /// the user_data for the callback.
+        /// the user_data for the callback
         /// </param>
         /// <returns>
-        /// %TRUE if a source was found and removed.
+        /// true if a source was found and removed, false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -288,7 +304,7 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// <para>
         /// This is a convenience utility to set source names from the return
-        /// value of g_idle_add(), g_timeout_add(), etc.
+        /// value of [func@GLib.idle_add], [func@GLib.timeout_add], etc.
         /// </para>
         /// <para>
         /// It is a programmer error to attempt to set the name of a non-existent
@@ -298,7 +314,7 @@ namespace GISharp.Lib.GLib
         /// More specifically: source IDs can be reissued after a source has been
         /// destroyed and therefore it is never valid to use this function with a
         /// source ID which may have already been removed.  An example is when
-        /// scheduling an idle to run in another thread with g_idle_add(): the
+        /// scheduling an idle to run in another thread with [func@GLib.idle_add]: the
         /// idle may already have run and been removed by the time this function
         /// is called on its (now invalid) source ID.  This source ID may have
         /// been reissued, leading to the operation being performed against the
@@ -306,7 +322,7 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="tag">
-        /// a #GSource ID
+        /// a source ID
         /// </param>
         /// <param name="name">
         /// debug name for the source
@@ -339,7 +355,8 @@ namespace GISharp.Lib.GLib
         /// Returns the currently firing source for this thread.
         /// </summary>
         /// <returns>
-        /// The currently firing source or %NULL.
+        /// the currently firing source, or `NULL`
+        ///   if none is firing
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.12")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -364,34 +381,38 @@ namespace GISharp.Lib.GLib
         private static extern GISharp.Runtime.GType g_source_get_type();
 
         /// <summary>
-        /// Adds @child_source to @source as a "polled" source; when @source is
-        /// added to a #GMainContext, @child_source will be automatically added
-        /// with the same priority, when @child_source is triggered, it will
-        /// cause @source to dispatch (in addition to calling its own
-        /// callback), and when @source is destroyed, it will destroy
-        /// @child_source as well. (@source will also still be dispatched if
-        /// its own prepare/check functions indicate that it is ready.)
+        /// Adds @child_source to @source as a ‘polled’ source.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If you don't need @child_source to do anything on its own when it
-        /// triggers, you can call g_source_set_dummy_callback() on it to set a
-        /// callback that does nothing (except return %TRUE if appropriate).
+        /// When @source is added to a [struct@GLib.MainContext], @child_source will be
+        /// automatically added with the same priority. When @child_source is triggered,
+        /// it will cause @source to dispatch (in addition to calling its own callback),
+        /// and when @source is destroyed, it will destroy @child_source as well.
         /// </para>
         /// <para>
-        /// @source will hold a reference on @child_source while @child_source
+        /// The @source will also still be dispatched if its own prepare/check functions
+        /// indicate that it is ready.
+        /// </para>
+        /// <para>
+        /// If you don’t need @child_source to do anything on its own when it
+        /// triggers, you can call `g_source_set_dummy_callback()` on it to set a
+        /// callback that does nothing (except return true if appropriate).
+        /// </para>
+        /// <para>
+        /// The @source will hold a reference on @child_source while @child_source
         /// is attached to it.
         /// </para>
         /// <para>
-        /// This API is only intended to be used by implementations of #GSource.
-        /// Do not call this API on a #GSource that you did not create.
+        /// This API is only intended to be used by implementations of [struct@GLib.Source].
+        /// Do not call this API on a [struct@GLib.Source] that you did not create.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="childSource">
-        /// a second #GSource that @source should "poll"
+        /// a second source that @source should ‘poll’
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.28")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -415,32 +436,37 @@ namespace GISharp.Lib.GLib
             var childSource_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)childSource.UnsafeHandle;
             g_source_add_child_source(source_, childSource_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(childSource);
         }
 
         /// <summary>
         /// Adds a file descriptor to the set of file descriptors polled for
-        /// this source. This is usually combined with g_source_new() to add an
-        /// event source. The event source's check function will typically test
-        /// the @revents field in the #GPollFD struct and return %TRUE if events need
-        /// to be processed.
+        /// this source.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This API is only intended to be used by implementations of #GSource.
-        /// Do not call this API on a #GSource that you did not create.
+        /// This is usually combined with [ctor@GLib.Source.new] to add an
+        /// event source. The event source’s check function will typically test
+        /// the @revents field in the [struct@GLib.PollFD] struct and return true if
+        /// events need to be processed.
+        /// </para>
+        /// <para>
+        /// This API is only intended to be used by implementations of [struct@GLib.Source].
+        /// Do not call this API on a [struct@GLib.Source] that you did not create.
         /// </para>
         /// <para>
         /// Using this API forces the linear scanning of event sources on each
         /// main loop iteration.  Newly-written event sources should try to use
-        /// g_source_add_unix_fd() instead of this API.
+        /// `g_source_add_unix_fd()` instead of this API.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="fd">
-        /// a #GPollFD structure holding information about a file
-        ///      descriptor to watch.
+        /// a [struct@GLib.PollFD] structure holding information about a file
+        ///   descriptor to watch
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -463,6 +489,7 @@ namespace GISharp.Lib.GLib
                 var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
                 g_source_add_poll(source_, fd_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -472,26 +499,26 @@ namespace GISharp.Lib.GLib
         /// <remarks>
         /// <para>
         /// The tag returned by this function can be used to remove or modify the
-        /// monitoring of the fd using g_source_remove_unix_fd() or
-        /// g_source_modify_unix_fd().
+        /// monitoring of the @fd using [method@GLib.Source.remove_unix_fd] or
+        /// [method@GLib.Source.modify_unix_fd].
         /// </para>
         /// <para>
-        /// It is not necessary to remove the fd before destroying the source; it
-        /// will be cleaned up automatically.
+        /// It is not necessary to remove the file descriptor before destroying the
+        /// source; it will be cleaned up automatically.
         /// </para>
         /// <para>
-        /// This API is only intended to be used by implementations of #GSource.
-        /// Do not call this API on a #GSource that you did not create.
+        /// This API is only intended to be used by implementations of [struct@GLib.Source].
+        /// Do not call this API on a [struct@GLib.Source] that you did not create.
         /// </para>
         /// <para>
         /// As the name suggests, this function is not available on Windows.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="fd">
-        /// the fd to monitor
+        /// the file descriptor to monitor
         /// </param>
         /// <param name="events">
         /// an event mask
@@ -526,29 +553,33 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_add_unix_fd(source_,fd_,events_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (System.IntPtr)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Adds a #GSource to a @context so that it will be executed within
-        /// that context. Remove it by calling g_source_destroy().
+        /// Adds a [struct@GLib.Source] to a @context so that it will be executed within
+        /// that context.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// Remove it by calling [method@GLib.Source.destroy].
+        /// </para>
         /// <para>
         /// This function is safe to call from any thread, regardless of which thread
         /// the @context is running in.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="context">
-        /// a #GMainContext (if %NULL, the global-default
+        /// a main context (if `NULL`, the global-default
         ///   main context will be used)
         /// </param>
         /// <returns>
         /// the ID (greater than 0) for the source within the
-        ///   #GMainContext.
+        ///   [struct@GLib.MainContext]
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="guint" type="guint" /> */
@@ -571,32 +602,38 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_attach(source_,context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (uint)ret_;
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(context);
             return ret;
         }
 
         /// <summary>
-        /// Removes a source from its #GMainContext, if any, and mark it as
-        /// destroyed.  The source cannot be subsequently added to another
-        /// context. It is safe to call this on sources which have already been
-        /// removed from their context.
+        /// Removes a source from its [struct@GLib.MainContext], if any, and marks it as
+        /// destroyed.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This does not unref the #GSource: if you still hold a reference, use
-        /// g_source_unref() to drop it.
+        /// The source cannot be subsequently added to another
+        /// context. It is safe to call this on sources which have already been
+        /// removed from their context.
+        /// </para>
+        /// <para>
+        /// This does not unref the [struct@GLib.Source]: if you still hold a reference,
+        /// use [method@GLib.Source.unref] to drop it.
         /// </para>
         /// <para>
         /// This function is safe to call from any thread, regardless of which thread
-        /// the #GMainContext is running in.
+        /// the [struct@GLib.MainContext] is running in.
         /// </para>
         /// <para>
-        /// If the source is currently attached to a #GMainContext, destroying it
-        /// will effectively unset the callback similar to calling g_source_set_callback().
-        /// This can mean, that the data's #GDestroyNotify gets called right away.
+        /// If the source is currently attached to a [struct@GLib.MainContext],
+        /// destroying it will effectively unset the callback similar to calling
+        /// [method@GLib.Source.set_callback]. This can mean, that the data’s
+        /// [callback@GLib.DestroyNotify] gets called right away.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -614,17 +651,64 @@ namespace GISharp.Lib.GLib
             var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
             g_source_destroy(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Gets a reference to the [struct@GLib.MainContext] with which the source is
+        /// associated.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// You can call this on a source that has been destroyed. You can
+        /// always call this function on the source returned from
+        /// [func@GLib.main_current_source].
+        /// </para>
+        /// </remarks>
+        /// <param name="source">
+        /// a source
+        /// </param>
+        /// <returns>
+        /// the [struct@GLib.MainContext] with which
+        ///   the source is associated, or `NULL` if the context has not yet been added
+        ///   to a source
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.86")]
+        [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="MainContext" type="GMainContext*" is-pointer="1" /> */
+        /* transfer-ownership:full nullable:1 direction:in */
+        private static extern GISharp.Lib.GLib.MainContext.UnmanagedStruct* g_source_dup_context(
+        /* <type name="Source" type="GSource*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.GLib.Source.UnmanagedStruct* source);
+        partial void CheckDupContextArgs();
+
+        /// <include file="Source.xmldoc" path="declaration/member[@name='Source.DupContext()']/*" />
+        [GISharp.Runtime.SinceAttribute("2.86")]
+        public GISharp.Lib.GLib.MainContext? DupContext()
+        {
+            CheckDupContextArgs();
+            var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = g_source_dup_context(source_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.GLib.MainContext.GetInstance<GISharp.Lib.GLib.MainContext>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
+            return ret;
         }
 
         /// <summary>
         /// Checks whether a source is allowed to be called recursively.
-        /// see g_source_set_can_recurse().
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// See [method@GLib.Source.set_can_recurse].
+        /// </para>
+        /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <returns>
-        /// whether recursion is allowed.
+        /// whether recursion is allowed
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -642,29 +726,35 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_get_can_recurse(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Gets the #GMainContext with which the source is associated.
+        /// Gets the [struct@GLib.MainContext] with which the source is associated.
         /// </summary>
         /// <remarks>
         /// <para>
         /// You can call this on a source that has been destroyed, provided
-        /// that the #GMainContext it was attached to still exists (in which
-        /// case it will return that #GMainContext). In particular, you can
+        /// that the [struct@GLib.MainContext] it was attached to still exists (in which
+        /// case it will return that [struct@GLib.MainContext]). In particular, you can
         /// always call this function on the source returned from
-        /// g_main_current_source(). But calling this function on a source
-        /// whose #GMainContext has been destroyed is an error.
+        /// [func@GLib.main_current_source]. But calling this function on a source
+        /// whose [struct@GLib.MainContext] has been destroyed is an error.
+        /// </para>
+        /// <para>
+        /// If the associated [struct@GLib.MainContext] could be destroy concurrently from
+        /// a different thread, then this function is not safe to call and
+        /// [method@GLib.Source.dup_context] should be used instead.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <returns>
-        /// the #GMainContext with which the
-        ///               source is associated, or %NULL if the context has not
-        ///               yet been added to a source.
+        /// the main context with which the
+        ///   source is associated, or `NULL` if the context has not yet been added to a
+        ///   source
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="MainContext" type="GMainContext*" is-pointer="1" /> */
@@ -682,20 +772,21 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_get_context(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.MainContext.GetInstance<GISharp.Lib.GLib.MainContext>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
         /// This function ignores @source and is otherwise the same as
-        /// g_get_current_time().
+        /// [func@GLib.get_current_time].
         /// </summary>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="timeval">
-        /// #GTimeVal structure in which to store current time.
+        /// [struct@GLib.TimeVal] structure in which to store current time
         /// </param>
-        [System.ObsoleteAttribute("use g_source_get_time() instead")]
+        [System.ObsoleteAttribute("use [method@GLib.Source.get_time] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("2.28")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -710,7 +801,7 @@ namespace GISharp.Lib.GLib
         partial void CheckGetCurrentTimeArgs(ref GISharp.Lib.GLib.TimeVal timeval);
 
         /// <include file="Source.xmldoc" path="declaration/member[@name='Source.GetCurrentTime(GISharp.Lib.GLib.TimeVal)']/*" />
-        [System.ObsoleteAttribute("use g_source_get_time() instead")]
+        [System.ObsoleteAttribute("use [method@GLib.Source.get_time] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("2.28")]
         public void GetCurrentTime(ref GISharp.Lib.GLib.TimeVal timeval)
         {
@@ -720,25 +811,30 @@ namespace GISharp.Lib.GLib
                 var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
                 g_source_get_current_time(source_, timeval_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
-        /// Returns the numeric ID for a particular source. The ID of a source
-        /// is a positive integer which is unique within a particular main loop
-        /// context. The reverse
-        /// mapping from ID to source is done by g_main_context_find_source_by_id().
+        /// Returns the numeric ID for a particular source.
         /// </summary>
         /// <remarks>
         /// <para>
+        /// The ID of a source
+        /// is a positive integer which is unique within a particular main loop
+        /// context. The reverse mapping from ID to source is done by
+        /// [method@GLib.MainContext.find_source_by_id].
+        /// </para>
+        /// <para>
         /// You can only call this function while the source is associated to a
-        /// #GMainContext instance; calling this function before g_source_attach()
-        /// or after g_source_destroy() yields undefined behavior. The ID returned
-        /// is unique within the #GMainContext instance passed to g_source_attach().
+        /// [struct@GLib.MainContext] instance; calling this function before
+        /// [method@GLib.Source.attach] or after [method@GLib.Source.destroy] yields
+        /// undefined behavior. The ID returned is unique within the
+        /// [struct@GLib.MainContext] instance passed to [method@GLib.Source.attach].
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <returns>
         /// the ID (greater than 0) for the source
@@ -759,15 +855,21 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_get_id(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (uint)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Gets a name for the source, used in debugging and profiling.  The
-        /// name may be #NULL if it has never been set with g_source_set_name().
+        /// Gets a name for the source, used in debugging and profiling.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The
+        /// name may be `NULL` if it has never been set with [method@GLib.Source.set_name].
+        /// </para>
+        /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <returns>
         /// the name of the source
@@ -790,6 +892,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_get_name(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -797,7 +900,7 @@ namespace GISharp.Lib.GLib
         /// Gets the priority of a source.
         /// </summary>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <returns>
         /// the priority of the source
@@ -818,24 +921,25 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_get_priority(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Gets the "ready time" of @source, as set by
-        /// g_source_set_ready_time().
+        /// Gets the ‘ready time’ of @source, as set by
+        /// [method@GLib.Source.set_ready_time].
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Any time before the current monotonic time (including 0) is an
-        /// indication that the source will fire immediately.
+        /// Any time before or equal to the current monotonic time (including zero)
+        /// is an indication that the source will fire immediately.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <returns>
-        /// the monotonic ready time, -1 for "never"
+        /// the monotonic ready time, `-1` for ‘never’
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gint64" type="gint64" /> */
@@ -853,23 +957,27 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_get_ready_time(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (long)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Gets the time to be used when checking this source. The advantage of
-        /// calling this function over calling g_get_monotonic_time() directly is
-        /// that when checking multiple sources, GLib can cache a single value
-        /// instead of having to repeatedly get the system monotonic time.
+        /// Gets the time to be used when checking this source.
         /// </summary>
         /// <remarks>
         /// <para>
+        /// The advantage of
+        /// calling this function over calling [func@GLib.get_monotonic_time] directly is
+        /// that when checking multiple sources, GLib can cache a single value
+        /// instead of having to repeatedly get the system monotonic time.
+        /// </para>
+        /// <para>
         /// The time here is the system monotonic time, if available, or some
-        /// other reasonable alternative otherwise.  See g_get_monotonic_time().
+        /// other reasonable alternative otherwise.  See [func@GLib.get_monotonic_time].
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <returns>
         /// the monotonic time in microseconds
@@ -892,6 +1000,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_get_time(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (long)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -905,7 +1014,7 @@ namespace GISharp.Lib.GLib
         /// before the dispatch of your idle handler.
         /// </para>
         /// <para>
-        /// |[&lt;!-- language="C" --&gt;
+        /// ```c
         /// static gboolean
         /// idle_callback (gpointer data)
         /// {
@@ -950,7 +1059,7 @@ namespace GISharp.Lib.GLib
         /// <para>
         ///   G_OBJECT_CLASS (parent_class)-&gt;finalize (object);
         /// }
-        /// ]|
+        /// ```
         /// </para>
         /// <para>
         /// This will fail in a multi-threaded application if the
@@ -960,7 +1069,7 @@ namespace GISharp.Lib.GLib
         /// has already been destroy within the callback.
         /// </para>
         /// <para>
-        /// |[&lt;!-- language="C" --&gt;
+        /// ```c
         /// static gboolean
         /// idle_callback (gpointer data)
         /// {
@@ -975,21 +1084,21 @@ namespace GISharp.Lib.GLib
         ///   
         ///   return FALSE;
         /// }
-        /// ]|
+        /// ```
         /// </para>
         /// <para>
         /// Calls to this function from a thread other than the one acquired by the
-        /// #GMainContext the #GSource is attached to are typically redundant, as the
-        /// source could be destroyed immediately after this function returns. However,
-        /// once a source is destroyed it cannot be un-destroyed, so this function can be
-        /// used for opportunistic checks from any thread.
+        /// [struct@GLib.MainContext] the [struct@GLib.Source] is attached to are typically
+        /// redundant, as the source could be destroyed immediately after this function
+        /// returns. However, once a source is destroyed it cannot be un-destroyed, so
+        /// this function can be used for opportunistic checks from any thread.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <returns>
-        /// %TRUE if the source has been destroyed
+        /// true if the source has been destroyed, false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.12")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1009,33 +1118,34 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_is_destroyed(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Updates the event mask to watch for the fd identified by @tag.
+        /// Updates the event mask to watch for the file descriptor identified by @tag.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// @tag is the tag returned from g_source_add_unix_fd().
+        /// The @tag is the tag returned from [method@GLib.Source.add_unix_fd].
         /// </para>
         /// <para>
-        /// If you want to remove a fd, don't set its event mask to zero.
-        /// Instead, call g_source_remove_unix_fd().
+        /// If you want to remove a file descriptor, don’t set its event mask to zero.
+        /// Instead, call [method@GLib.Source.remove_unix_fd].
         /// </para>
         /// <para>
-        /// This API is only intended to be used by implementations of #GSource.
-        /// Do not call this API on a #GSource that you did not create.
+        /// This API is only intended to be used by implementations of [struct@GLib.Source].
+        /// Do not call this API on a [struct@GLib.Source] that you did not create.
         /// </para>
         /// <para>
         /// As the name suggests, this function is not available on Windows.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="tag">
-        /// the tag from g_source_add_unix_fd()
+        /// the tag from [method@GLib.Source.add_unix_fd]
         /// </param>
         /// <param name="newEvents">
         /// the new event mask to watch
@@ -1066,11 +1176,12 @@ namespace GISharp.Lib.GLib
             var newEvents_ = (GISharp.Lib.GLib.IOCondition)newEvents;
             g_source_modify_unix_fd(source_, tag_, newEvents_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Queries the events reported for the fd corresponding to @tag on
-        /// @source during the last poll.
+        /// Queries the events reported for the file descriptor corresponding to @tag
+        /// on @source during the last poll.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -1078,21 +1189,21 @@ namespace GISharp.Lib.GLib
         /// is called from the check or dispatch functions for @source.
         /// </para>
         /// <para>
-        /// This API is only intended to be used by implementations of #GSource.
-        /// Do not call this API on a #GSource that you did not create.
+        /// This API is only intended to be used by implementations of [struct@GLib.Source].
+        /// Do not call this API on a [struct@GLib.Source] that you did not create.
         /// </para>
         /// <para>
         /// As the name suggests, this function is not available on Windows.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="tag">
-        /// the tag from g_source_add_unix_fd()
+        /// the tag from [method@GLib.Source.add_unix_fd]
         /// </param>
         /// <returns>
-        /// the conditions reported on the fd
+        /// the conditions reported on the file descriptor
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.36")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1117,6 +1228,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_source_query_unix_fd(source_,tag_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.GLib.IOCondition)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1124,7 +1236,7 @@ namespace GISharp.Lib.GLib
         /// Increases the reference count on a source by one.
         /// </summary>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <returns>
         /// @source
@@ -1148,16 +1260,16 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This API is only intended to be used by implementations of #GSource.
-        /// Do not call this API on a #GSource that you did not create.
+        /// This API is only intended to be used by implementations of [struct@GLib.Source].
+        /// Do not call this API on a [struct@GLib.Source] that you did not create.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="childSource">
-        /// a #GSource previously passed to
-        ///     g_source_add_child_source().
+        /// a source previously passed to
+        ///   [method@GLib.Source.add_child_source]
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.28")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1181,6 +1293,8 @@ namespace GISharp.Lib.GLib
             var childSource_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)childSource.UnsafeHandle;
             g_source_remove_child_source(source_, childSource_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(childSource);
         }
 
         /// <summary>
@@ -1189,15 +1303,16 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This API is only intended to be used by implementations of #GSource.
-        /// Do not call this API on a #GSource that you did not create.
+        /// This API is only intended to be used by implementations of [struct@GLib.Source].
+        /// Do not call this API on a [struct@GLib.Source] that you did not create.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="fd">
-        /// a #GPollFD structure previously passed to g_source_add_poll().
+        /// a [struct@GLib.PollFD] structure previously passed to
+        ///   [method@GLib.Source.add_poll]
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -1220,31 +1335,32 @@ namespace GISharp.Lib.GLib
                 var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
                 g_source_remove_poll(source_, fd_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
-        /// Reverses the effect of a previous call to g_source_add_unix_fd().
+        /// Reverses the effect of a previous call to [method@GLib.Source.add_unix_fd].
         /// </summary>
         /// <remarks>
         /// <para>
-        /// You only need to call this if you want to remove an fd from being
+        /// You only need to call this if you want to remove a file descriptor from being
         /// watched while keeping the same source around.  In the normal case you
         /// will just want to destroy the source.
         /// </para>
         /// <para>
-        /// This API is only intended to be used by implementations of #GSource.
-        /// Do not call this API on a #GSource that you did not create.
+        /// This API is only intended to be used by implementations of [struct@GLib.Source].
+        /// Do not call this API on a [struct@GLib.Source] that you did not create.
         /// </para>
         /// <para>
         /// As the name suggests, this function is not available on Windows.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="tag">
-        /// the tag from g_source_add_unix_fd()
+        /// the tag from [method@GLib.Source.add_unix_fd]
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.36")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1268,26 +1384,28 @@ namespace GISharp.Lib.GLib
             var tag_ = (System.IntPtr)tag;
             g_source_remove_unix_fd(source_, tag_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
         /// Sets the callback function for a source. The callback for a source is
-        /// called from the source's dispatch function.
+        /// called from the source’s dispatch function.
         /// </summary>
         /// <remarks>
         /// <para>
         /// The exact type of @func depends on the type of source; ie. you
         /// should not count on @func being called with @data as its first
-        /// parameter. Cast @func with G_SOURCE_FUNC() to avoid warnings about
+        /// parameter. Cast @func with [func@GLib.SOURCE_FUNC] to avoid warnings about
         /// incompatible function types.
         /// </para>
         /// <para>
-        /// See [memory management of sources][mainloop-memory-management] for details
+        /// See [main loop memory management](main-loop.html#memory-management-of-sources) for details
         /// on how to handle memory management of @data.
         /// </para>
         /// <para>
-        /// Typically, you won't use this function. Instead use functions specific
-        /// to the type of source you are using, such as g_idle_add() or g_timeout_add().
+        /// Typically, you won’t use this function. Instead use functions specific
+        /// to the type of source you are using, such as [func@GLib.idle_add] or
+        /// [func@GLib.timeout_add].
         /// </para>
         /// <para>
         /// It is safe to call this function multiple times on a source which has already
@@ -1295,7 +1413,7 @@ namespace GISharp.Lib.GLib
         /// the source is dispatched after this call returns.
         /// </para>
         /// <para>
-        /// Note that g_source_destroy() for a currently attached source has the effect
+        /// Note that [method@GLib.Source.destroy] for a currently attached source has the effect
         /// of also unsetting the callback.
         /// </para>
         /// </remarks>
@@ -1309,7 +1427,7 @@ namespace GISharp.Lib.GLib
         /// the data to pass to callback function
         /// </param>
         /// <param name="notify">
-        /// a function to call when @data is no longer in use, or %NULL.
+        /// a function to call when @data is no longer in use
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -1340,17 +1458,21 @@ namespace GISharp.Lib.GLib
             var notify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             g_source_set_callback(source_, func_, data_, notify_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Sets the callback function storing the data as a refcounted callback
-        /// "object". This is used internally. Note that calling
-        /// g_source_set_callback_indirect() assumes
-        /// an initial reference count on @callback_data, and thus
-        /// @callback_funcs-&gt;unref will eventually be called once more
-        /// than @callback_funcs-&gt;ref.
+        /// Sets the callback function storing the data as a reference counted callback
+        /// ‘object’.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// This is used internally. Note that calling
+        /// [method@GLib.Source.set_callback_indirect] assumes
+        /// an initial reference count on @callback_data, and thus
+        /// `callback_funcs-&gt;unref` will eventually be called once more than
+        /// `callback_funcs-&gt;ref`.
+        /// </para>
         /// <para>
         /// It is safe to call this function multiple times on a source which has already
         /// been attached to a context. The changes will take effect for the next time
@@ -1361,11 +1483,11 @@ namespace GISharp.Lib.GLib
         /// the source
         /// </param>
         /// <param name="callbackData">
-        /// pointer to callback data "object"
+        /// pointer to callback data ‘object’
         /// </param>
         /// <param name="callbackFuncs">
         /// functions for reference counting @callback_data
-        ///                  and getting the callback and data
+        ///   and getting the callback and data
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -1392,17 +1514,22 @@ namespace GISharp.Lib.GLib
                 var callbackData_ = (System.IntPtr)callbackData;
                 g_source_set_callback_indirect(source_, callbackData_, callbackFuncs_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
-        /// Sets whether a source can be called recursively. If @can_recurse is
-        /// %TRUE, then while the source is being dispatched then this source
-        /// will be processed normally. Otherwise, all processing of this
-        /// source is blocked until the dispatch function returns.
+        /// Sets whether a source can be called recursively.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @can_recurse is true, then while the source is being dispatched then this
+        /// source will be processed normally. Otherwise, all processing of this
+        /// source is blocked until the dispatch function returns.
+        /// </para>
+        /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="canRecurse">
         /// whether recursion is allowed for this source
@@ -1426,17 +1553,23 @@ namespace GISharp.Lib.GLib
             var canRecurse_ = GISharp.Runtime.BooleanExtensions.ToBoolean(canRecurse);
             g_source_set_can_recurse(source_, canRecurse_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Sets the source functions (can be used to override
-        /// default implementations) of an unattached source.
+        /// Sets the source functions of an unattached source.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// These can be used to override the default implementations for the type
+        /// of @source.
+        /// </para>
+        /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="funcs">
-        /// the new #GSourceFuncs
+        /// the new source functions
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.12")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1461,37 +1594,41 @@ namespace GISharp.Lib.GLib
                 var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
                 g_source_set_funcs(source_, funcs_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
         /// <summary>
         /// Sets a name for the source, used in debugging and profiling.
-        /// The name defaults to #NULL.
         /// </summary>
         /// <remarks>
         /// <para>
+        /// The name defaults to `NULL`.
+        /// </para>
+        /// <para>
         /// The source name should describe in a human-readable way
-        /// what the source does. For example, "X11 event queue"
-        /// or "GTK+ repaint idle handler" or whatever it is.
+        /// what the source does. For example, ‘X11 event queue’
+        /// or ‘GTK repaint idle handler’.
         /// </para>
         /// <para>
         /// It is permitted to call this function multiple times, but is not
         /// recommended due to the potential performance impact.  For example,
-        /// one could change the name in the "check" function of a #GSourceFuncs
-        /// to include details like the event type in the source name.
+        /// one could change the name in the `check` function of a
+        /// [struct@GLib.SourceFuncs] to include details like the event type in the
+        /// source name.
         /// </para>
         /// <para>
         /// Use caution if changing the name while another thread may be
-        /// accessing it with g_source_get_name(); that function does not copy
+        /// accessing it with [method@GLib.Source.get_name]; that function does not copy
         /// the value, and changing the value will free it while the other thread
         /// may be attempting to use it.
         /// </para>
         /// <para>
-        /// Also see g_source_set_static_name().
+        /// Also see [method@GLib.Source.set_static_name].
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="name">
         /// debug name for the source
@@ -1517,15 +1654,19 @@ namespace GISharp.Lib.GLib
             var name_ = (byte*)name.UnsafeHandle;
             g_source_set_name(source_, name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Sets the priority of a source. While the main loop is being run, a
+        /// Sets the priority of a source.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// While the main loop is being run, a
         /// source will be dispatched if it is ready to be dispatched and no
         /// sources at a higher (numerically smaller) priority are ready to be
         /// dispatched.
-        /// </summary>
-        /// <remarks>
+        /// </para>
         /// <para>
         /// A child source always has the same priority as its parent.  It is not
         /// permitted to change the priority of a source once it has been added
@@ -1533,10 +1674,10 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="priority">
-        /// the new priority.
+        /// the new priority
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -1557,17 +1698,21 @@ namespace GISharp.Lib.GLib
             var priority_ = (int)priority;
             g_source_set_priority(source_, priority_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Sets a #GSource to be dispatched when the given monotonic time is
-        /// reached (or passed).  If the monotonic time is in the past (as it
-        /// always will be if @ready_time is 0) then the source will be
-        /// dispatched immediately.
+        /// Sets a source to be dispatched when the given monotonic time is
+        /// reached (or passed).
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @ready_time is -1 then the source is never woken up on the basis
+        /// If the monotonic time is in the past (as it
+        /// always will be if @ready_time is `0`) then the source will be
+        /// dispatched immediately.
+        /// </para>
+        /// <para>
+        /// If @ready_time is `-1` then the source is never woken up on the basis
         /// of the passage of time.
         /// </para>
         /// <para>
@@ -1582,20 +1727,20 @@ namespace GISharp.Lib.GLib
         /// then the order of dispatch is undefined.
         /// </para>
         /// <para>
-        /// It is a no-op to call this function on a #GSource which has already been
-        /// destroyed with g_source_destroy().
+        /// It is a no-op to call this function on a [struct@GLib.Source] which has
+        /// already been destroyed with [method@GLib.Source.destroy].
         /// </para>
         /// <para>
-        /// This API is only intended to be used by implementations of #GSource.
-        /// Do not call this API on a #GSource that you did not create.
+        /// This API is only intended to be used by implementations of [struct@GLib.Source].
+        /// Do not call this API on a [struct@GLib.Source] that you did not create.
         /// </para>
         /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="readyTime">
-        /// the monotonic time at which the source will be ready,
-        ///              0 for "immediately", -1 for "never"
+        /// the monotonic time at which the source will be ready;
+        ///   `0` for ‘immediately’, `-1` for ‘never’
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.36")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1618,15 +1763,16 @@ namespace GISharp.Lib.GLib
             var readyTime_ = (long)readyTime;
             g_source_set_ready_time(source_, readyTime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// A variant of g_source_set_name() that does not
+        /// A variant of [method@GLib.Source.set_name] that does not
         /// duplicate the @name, and can only be used with
         /// string literals.
         /// </summary>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         /// <param name="name">
         /// debug name for the source
@@ -1653,15 +1799,20 @@ namespace GISharp.Lib.GLib
             var name_ = (byte*)name.UnsafeHandle;
             g_source_set_static_name(source_, name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Decreases the reference count of a source by one. If the
-        /// resulting reference count is zero the source and associated
-        /// memory will be destroyed.
+        /// Decreases the reference count of a source by one.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If the resulting reference count is zero the source and associated
+        /// memory will be destroyed.
+        /// </para>
+        /// </remarks>
         /// <param name="source">
-        /// a #GSource
+        /// a source
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */

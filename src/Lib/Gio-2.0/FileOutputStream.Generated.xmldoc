@@ -68,7 +68,8 @@ For the synchronous version of this function, see
 a file attribute query string.
 </param>
 <param name="ioPriority">
-the [I/O priority][gio-GIOScheduler] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the
+  request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -146,7 +147,8 @@ For the synchronous version of this function, see
 a file attribute query string.
 </param>
 <param name="ioPriority">
-the [I/O priority][gio-GIOScheduler] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the
+  request
 </param>
 <param name="callback">
 callback to call when the request is satisfied
@@ -189,23 +191,23 @@ On error
 
 <member name='FileOutputStream'>
 <summary>
-GFileOutputStream provides output streams that write their
+`GFileOutputStream` provides output streams that write their
 content to a file.
 </summary>
 <remarks>
 <para>
-GFileOutputStream implements <see cref="ISeekable"/>, which allows the output
+`GFileOutputStream` implements [iface<c>gio</c>.Seekable], which allows the output
 stream to jump to arbitrary positions in the file and to truncate
 the file, provided the filesystem of the file supports these
 operations.
 </para>
 <para>
-To find the position of a file output stream, use <see cref="Seekable.Tell(GISharp.Lib.Gio.ISeekable)"/>.
+To find the position of a file output stream, use [method<c>gio</c>.Seekable.tell].
 To find out if a file output stream supports seeking, use
-<see cref="Seekable.CanSeek(GISharp.Lib.Gio.ISeekable)"/>.To position a file output stream, use
-<see cref="Seekable.Seek(GISharp.Lib.Gio.ISeekable,long,GISharp.Lib.GLib.SeekType,GISharp.Lib.Gio.Cancellable)"/>. To find out if a file output stream supports
-truncating, use <see cref="Seekable.CanTruncate(GISharp.Lib.Gio.ISeekable)"/>. To truncate a file output
-stream, use <see cref="Seekable.Truncate(GISharp.Lib.Gio.ISeekable,long,GISharp.Lib.Gio.Cancellable)"/>.
+[method<c>gio</c>.Seekable.can_seek].To position a file output stream, use
+[method<c>gio</c>.Seekable.seek]. To find out if a file output stream supports
+truncating, use [method<c>gio</c>.Seekable.can_truncate]. To truncate a file output
+stream, use [method<c>gio</c>.Seekable.truncate].
 </para>
 </remarks>
 </member>

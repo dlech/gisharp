@@ -1,0 +1,25 @@
+<declaration>
+
+<member name='TypeValueCopyFunc'>
+<summary>
+Copies the content of a <see cref="Value"/> into another.
+</summary>
+<remarks>
+<para>
+The <paramref name="destValue"/> is a <see cref="Value"/> with zero-filled data section and <paramref name="srcValue"/>
+is a properly initialized <see cref="Value"/> of same type, or derived type.
+</para>
+<para>
+The purpose of this function is to copy the contents of <paramref name="srcValue"/>
+into <paramref name="destValue"/> in a way, that even after <paramref name="srcValue"/> has been freed, the
+contents of <paramref name="destValue"/> remain valid. String type example:
+</para>
+<para>
+|[&lt;!-- language="C" --&gt;
+dest_value-&gt;data[0].v_pointer = g_strdup (src_value-&gt;data[0].v_pointer);
+]|
+</para>
+</remarks>
+</member>
+
+</declaration>

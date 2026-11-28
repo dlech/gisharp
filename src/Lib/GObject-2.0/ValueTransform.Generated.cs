@@ -5,7 +5,7 @@ namespace GISharp.Lib.GObject
 {
     /// <summary>
     /// The type of value transformation functions which can be registered with
-    /// g_value_register_transform_func().
+    /// [func@GObject.Value.register_transform_func].
     /// </summary>
     /// <remarks>
     /// <para>

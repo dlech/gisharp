@@ -2,7 +2,7 @@
 
 <member name='UnmanagedStruct.GTypeInstance'>
 <summary>
-private <see cref="TypeInstance"/> portion
+private `GTypeInstance` portion
 </summary>
 </member>
 
@@ -14,19 +14,19 @@ name of this parameter: always an interned string
 
 <member name='UnmanagedStruct.Flags'>
 <summary>
-<see cref="ParamFlags"/> flags for this parameter
+`GParamFlags` flags for this parameter
 </summary>
 </member>
 
 <member name='UnmanagedStruct.ValueType'>
 <summary>
-the <see cref="Value"/> type for this parameter
+the `GValue` type for this parameter
 </summary>
 </member>
 
 <member name='UnmanagedStruct.OwnerType'>
 <summary>
-#GType type that uses (introduces) this parameter
+`GType` type that uses (introduces) this parameter
 </summary>
 </member>
 
@@ -138,8 +138,8 @@ before actually trying to create them.
 </summary>
 <remarks>
 <para>
-See [canonical parameter names][canonical-parameter-names] for details of
-the rules for valid names.
+See [canonical parameter names][class<c>gObject</c>.ParamSpec#parameter-names]
+for details of the rules for valid names.
 </para>
 </remarks>
 <param name="name">
@@ -180,37 +180,59 @@ an opaque user data pointer
 </member>
 
 <member name='ParamSpec.DoFinalize()'>
+<summary>
+The instance finalization function (optional), should chain
+ up to the finalize method of the parent class.
+</summary>
 </member>
 
 <member name='ParamSpec.DoValueIsValid(GISharp.Lib.GObject.Value)'>
+<summary>
+Checks if contents of <paramref name="value"/> comply with the specifications
+  set out by this type, without modifying the value. This vfunc is optional.
+  If it isn't set, GObject will use <c>valueValidate</c>. Since 2.74
+</summary>
 </member>
 
 <member name='ParamSpec.DoValueSetDefault(GISharp.Lib.GObject.Value)'>
+<summary>
+Resets a <paramref name="value"/> to the default value for this type
+ (recommended, the default is <see cref="Value.Reset()"/>), see
+ g_param_value_set_default().
+</summary>
 </member>
 
 <member name='ParamSpec.DoValueValidate(GISharp.Lib.GObject.Value)'>
+<summary>
+Ensures that the contents of <paramref name="value"/> comply with the
+ specifications set out by this type (optional), see
+ g_param_value_validate().
+</summary>
 </member>
 
 <member name='ParamSpec.DoValuesCmp(GISharp.Lib.GObject.Value,GISharp.Lib.GObject.Value)'>
+<summary>
+Compares <paramref name="value1"/> with <paramref name="value2"/> according to this type
+ (recommended, the default is memcmp()), see g_param_values_cmp().
+</summary>
 </member>
 
 <member name='ParamSpec'>
 <summary>
-<see cref="ParamSpec"/> is an object structure that encapsulates the metadata
-required to specify parameters, such as e.g. <see cref="Object"/> properties.
+`GParamSpec` encapsulates the metadata required to specify parameters, such as `GObject` properties.
 </summary>
 <remarks>
 <para>
-## Parameter names # {#canonical-parameter-names}
+## Parameter names
 </para>
 <para>
 A property name consists of one or more segments consisting of ASCII letters
 and digits, separated by either the `-` or `_` character. The first
 character of a property name must be a letter. These are the same rules as
-for signal naming (see g_signal_new()).
+for signal naming (see [func<c>gObject</c>.signal_new]).
 </para>
 <para>
-When creating and looking up a <see cref="ParamSpec"/>, either separator can be
+When creating and looking up a `GParamSpec`, either separator can be
 used, but they cannot be mixed. Using `-` is considerably more
 efficient, and is the ‘canonical form’. Using `_` is discouraged.
 </para>

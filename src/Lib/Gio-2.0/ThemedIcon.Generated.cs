@@ -198,6 +198,7 @@ namespace GISharp.Lib.Gio
             var iconname_ = (byte*)iconname.UnsafeHandle;
             g_themed_icon_append_name(icon_, iconname_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -227,6 +228,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_themed_icon_get_names(icon_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>(ret_, -1);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -267,6 +269,7 @@ namespace GISharp.Lib.Gio
             var iconname_ = (byte*)iconname.UnsafeHandle;
             g_themed_icon_prepend_name(icon_, iconname_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         bool GISharp.Lib.Gio.IIcon.DoEqual(GISharp.Lib.Gio.IIcon? icon2)

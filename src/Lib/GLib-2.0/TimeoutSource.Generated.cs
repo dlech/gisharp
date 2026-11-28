@@ -11,17 +11,17 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The source will not initially be associated with any #GMainContext
-        /// and must be added to one with g_source_attach() before it will be
+        /// The source will not initially be associated with any [struct@GLib.MainContext]
+        /// and must be added to one with [method@GLib.Source.attach] before it will be
         /// executed.
         /// </para>
         /// <para>
         /// The interval given is in terms of monotonic time, not wall clock
-        /// time.  See g_get_monotonic_time().
+        /// time.  See [func@GLib.get_monotonic_time].
         /// </para>
         /// </remarks>
         /// <param name="interval">
-        /// the timeout interval in milliseconds.
+        /// the timeout interval in milliseconds
         /// </param>
         /// <returns>
         /// the newly-created timeout source
@@ -51,9 +51,9 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The source will not initially be associated with any #GMainContext
-        /// and must be added to one with g_source_attach() before it will be
-        /// executed.
+        /// The source will not initially be associated with any
+        /// [struct@GLib.MainContext] and must be added to one with
+        /// [method@GLib.Source.attach] before it will be executed.
         /// </para>
         /// <para>
         /// The scheduling granularity/accuracy of this timeout source will be
@@ -61,7 +61,7 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// <para>
         /// The interval given is in terms of monotonic time, not wall clock time.
-        /// See g_get_monotonic_time().
+        /// See [func@GLib.get_monotonic_time].
         /// </para>
         /// </remarks>
         /// <param name="interval">

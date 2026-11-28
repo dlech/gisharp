@@ -114,12 +114,12 @@ namespace GISharp.Lib.GObject
         /// </param>
         /// <returns>
         /// the #GTypeInterface
-        ///     structure of @iface_type if implemented by @instance_class, %NULL
-        ///     otherwise
+        ///   structure of @iface_type if implemented by @instance_class, %NULL
+        ///   otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="TypeInterface" type="gpointer" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern GISharp.Lib.GObject.TypeInterface.UnmanagedStruct* g_type_interface_peek(
         /* <type name="TypeClass" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -173,22 +173,26 @@ namespace GISharp.Lib.GObject
 
         /// <summary>
         /// Returns the corresponding #GTypeInterface structure of the parent type
-        /// of the instance type to which @g_iface belongs. This is useful when
-        /// deriving the implementation of an interface from the parent type and
-        /// then possibly overriding some methods.
+        /// of the instance type to which @g_iface belongs.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is useful when deriving the implementation of an interface from the
+        /// parent type and then possibly overriding some methods.
+        /// </para>
+        /// </remarks>
         /// <param name="gIface">
         /// a #GTypeInterface structure
         /// </param>
         /// <returns>
         /// the
-        ///     corresponding #GTypeInterface structure of the parent type of the
-        ///     instance type to which @g_iface belongs, or %NULL if the parent
-        ///     type doesn't conform to the interface
+        ///   corresponding #GTypeInterface structure of the parent type of the
+        ///   instance type to which @g_iface belongs, or %NULL if the parent
+        ///   type doesn't conform to the interface
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="TypeInterface" type="gpointer" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern GISharp.Lib.GObject.TypeInterface.UnmanagedStruct* g_type_interface_peek_parent(
         /* <type name="TypeInterface" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */

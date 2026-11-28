@@ -233,6 +233,7 @@ byte* directory);
             var ret_ = g_irepository_enumerate_versions(repository_,@namespace_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>.GetInstance<GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -276,6 +277,7 @@ byte* directory);
             var ret_ = g_irepository_find_by_error_domain(repository_,domain_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GIRepository.EnumInfo.GetInstance<GISharp.Lib.GIRepository.EnumInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -318,6 +320,7 @@ byte* directory);
             var ret_ = g_irepository_find_by_gtype(repository_,gtype_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GIRepository.BaseInfo.GetInstance<GISharp.Lib.GIRepository.BaseInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -365,6 +368,7 @@ byte* directory);
             var ret_ = g_irepository_find_by_name(repository_,@namespace_,name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GIRepository.BaseInfo.GetInstance<GISharp.Lib.GIRepository.BaseInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -410,6 +414,7 @@ byte* directory);
             var ret_ = g_irepository_get_c_prefix(repository_,@namespace_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -464,6 +469,7 @@ byte* directory);
             var ret_ = g_irepository_get_dependencies(repository_,@namespace_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -517,6 +523,7 @@ byte* directory);
             var ret_ = g_irepository_get_immediate_dependencies(repository_,@namespace_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -564,6 +571,7 @@ byte* directory);
             var ret_ = g_irepository_get_info(repository_,@namespace_,index_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GIRepository.BaseInfo.GetInstance<GISharp.Lib.GIRepository.BaseInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -595,6 +603,7 @@ byte* directory);
             var ret_ = g_irepository_get_loaded_namespaces(repository_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -633,6 +642,7 @@ byte* directory);
             var ret_ = g_irepository_get_n_infos(repository_,@namespace_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -697,6 +707,7 @@ byte* directory);
             g_irepository_get_object_gtype_interfaces(repository_, gtype_, &nInterfacesOut_, &interfacesOut_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             interfacesOut = new GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.GIRepository.InterfaceInfo>(interfacesOut_, (int)nInterfacesOut_);
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -743,6 +754,7 @@ byte* directory);
             var ret_ = g_irepository_get_shared_library(repository_,@namespace_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -783,6 +795,7 @@ byte* directory);
             var ret_ = g_irepository_get_typelib_path(repository_,@namespace_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -827,6 +840,7 @@ byte* directory);
             var ret_ = g_irepository_get_version(repository_,@namespace_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -876,6 +890,7 @@ byte* directory);
             var ret_ = g_irepository_is_registered(repository_,@namespace_,version_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -930,6 +945,8 @@ byte* directory);
             }
 
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(typelib);
             return ret;
         }
 
@@ -996,6 +1013,8 @@ byte* directory);
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1068,6 +1087,8 @@ byte* directory);
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
         }
     }
 }

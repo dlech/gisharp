@@ -13,9 +13,9 @@ the type identifier of the type being completed
 the <see cref="TypeInfo"/> struct to be filled in
 </param>
 <param name="constValues">
-An array of <see cref="FlagsValue"/> structs for the possible
- enumeration values. The array is terminated by a struct with all
- members being 0.
+An array of <see cref="FlagsValue"/>
+ structs for the possible enumeration values. The array is terminated
+ by a struct with all members being 0.
 </param>
 </member>
 
@@ -82,9 +82,10 @@ definition than to write one yourself using <see cref="Flags.RegisterStatic(GISh
 A nul-terminated string used as the name of the new type.
 </param>
 <param name="constStaticValues">
-An array of <see cref="FlagsValue"/> structs for the possible
- flags values. The array is terminated by a struct with all members being 0.
- GObject keeps a reference to the data, so it cannot be stack-allocated.
+An array of
+ <see cref="FlagsValue"/> structs for the possible flags values. The array is
+ terminated by a struct with all members being 0. GObject keeps a
+ reference to the data, so it cannot be stack-allocated.
 </param>
 <returns>
 The new type identifier.

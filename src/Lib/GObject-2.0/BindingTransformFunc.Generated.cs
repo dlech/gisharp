@@ -58,6 +58,7 @@ namespace GISharp.Lib.GObject
                         var ret_ = callback_(binding_,fromValue_,toValue_,userData_);
                         GISharp.Runtime.GMarshal.PopUnhandledException();
                         var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                        System.GC.KeepAlive(binding);
                         return ret;
                     }
                 }

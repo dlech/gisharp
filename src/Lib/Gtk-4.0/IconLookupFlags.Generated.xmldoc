@@ -1,5 +1,11 @@
 <declaration>
 
+<member name='IconLookupFlags.None'>
+<summary>
+Perform a regular lookup.
+</summary>
+</member>
+
 <member name='IconLookupFlags.ForceRegular'>
 <summary>
 Try to always load regular icons, even

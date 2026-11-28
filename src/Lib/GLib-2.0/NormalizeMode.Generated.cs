@@ -4,6 +4,7 @@
 namespace GISharp.Lib.GLib
 {
     /// <include file="NormalizeMode.xmldoc" path="declaration/member[@name='NormalizeMode']/*" />
+    [GISharp.Runtime.GTypeAttribute("GNormalizeMode", IsProxyForUnmanagedType = true)]
     public enum NormalizeMode
     {
         /// <include file="NormalizeMode.xmldoc" path="declaration/member[@name='NormalizeMode.Default']/*" />
@@ -22,5 +23,18 @@ namespace GISharp.Lib.GLib
         AllCompose = 3,
         /// <include file="NormalizeMode.xmldoc" path="declaration/member[@name='NormalizeMode.NFKC']/*" />
         NFKC = 3
+    }
+
+    /// <summary>
+    /// Extension methods for <see cref="NormalizeMode"/>.
+    /// </summary>
+    public static unsafe partial class NormalizeModeExtensions
+    {
+        private static readonly GISharp.Runtime.GType _GType = g_normalize_mode_get_type();
+
+        [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="GType" type="GType" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Runtime.GType g_normalize_mode_get_type();
     }
 }

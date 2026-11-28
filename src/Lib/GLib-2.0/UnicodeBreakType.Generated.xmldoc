@@ -264,17 +264,53 @@ Zero Width Joiner (ZWJ).
 </summary>
 </member>
 
+<member name='UnicodeBreakType.Aksara'>
+<summary>
+Aksara (AK).
+</summary>
+</member>
+
+<member name='UnicodeBreakType.AksaraPreBase'>
+<summary>
+Aksara Pre-Base (AP).
+</summary>
+</member>
+
+<member name='UnicodeBreakType.AksaraStart'>
+<summary>
+Aksara Start (AS).
+</summary>
+</member>
+
+<member name='UnicodeBreakType.ViramaFinal'>
+<summary>
+Virama Final (VF).
+</summary>
+</member>
+
+<member name='UnicodeBreakType.Virama'>
+<summary>
+Virama (VI).
+</summary>
+</member>
+
+<member name='UnicodeBreakType.UnambiguousHyphen'>
+<summary>
+Unambiguous Hyphen (HH).
+</summary>
+</member>
+
 <member name='UnicodeBreakType'>
 <summary>
 These are the possible line break classifications.
 </summary>
 <remarks>
 <para>
-Since new unicode versions may add new types here, applications should be ready
+Since new Unicode versions may add new types here, applications should be ready
 to handle unknown values. They may be regarded as <see cref="UnicodeBreakType.Unknown"/>.
 </para>
 <para>
-See [Unicode Line Breaking Algorithm](http://www.unicode.org/unicode/reports/tr14/).
+See [Unicode Line Breaking Algorithm](https://www.unicode.org/reports/tr14/).
 </para>
 </remarks>
 </member>

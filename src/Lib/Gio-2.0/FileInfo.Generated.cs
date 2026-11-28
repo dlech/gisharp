@@ -79,7 +79,8 @@ namespace GISharp.Lib.Gio
         public GISharp.Lib.Gio.IIcon? SymbolicIcon { get => GetSymbolicIcon(); set => SetSymbolicIcon(value!); }
 
         /// <include file="FileInfo.xmldoc" path="declaration/member[@name='FileInfo.SymlinkTarget']/*" />
-        public GISharp.Runtime.NullableUnownedUtf8 SymlinkTarget { get => GetSymlinkTarget(); set => SetSymlinkTarget(value.Value); }
+        [System.Diagnostics.CodeAnalysis.DisallowNullAttribute]
+        public GISharp.Runtime.Filename? SymlinkTarget { get => GetSymlinkTarget(); set => SetSymlinkTarget(value!); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -141,11 +142,12 @@ namespace GISharp.Lib.Gio
             var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
             g_file_info_clear_status(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// First clears all of the [GFileAttribute][gio-GFileAttribute] of @dest_info,
-        /// and then copies all of the file attributes from @src_info to @dest_info.
+        /// First clears all of the [GFileAttribute](file-attributes.html#file-attributes) of
+        /// @dest_info, and then copies all of the file attributes from @src_info to @dest_info.
         /// </summary>
         /// <param name="srcInfo">
         /// source to copy attributes from.
@@ -173,6 +175,8 @@ namespace GISharp.Lib.Gio
             var destInfo_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)destInfo.UnsafeHandle;
             g_file_info_copy_into(srcInfo_, destInfo_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(destInfo);
         }
 
         /// <summary>
@@ -201,6 +205,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_dup(other_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.FileInfo.GetInstance<GISharp.Lib.Gio.FileInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -244,14 +249,35 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_access_date_time(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Gets the value of an attribute, formatted as a string.
-        /// This escapes things as needed to make the string valid
-        /// UTF-8.
+        /// Gets the value of an attribute, formatted as a human readable string.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This escapes things as needed to make the string valid UTF-8 and readable by
+        /// humans. It’s not meant to be a machine readable or reversible escaping
+        /// format.
+        /// </para>
+        /// <para>
+        /// To format file name attributes of type
+        /// [enum@Gio.FileAttributeType.BYTE_STRING] for output as UTF-8, use
+        /// [func@GLib.filename_to_utf8] instead:
+        /// ```c
+        /// const char *trash_orig_path_byte_string;
+        /// g_autofree char *trash_orig_path_utf8 = NULL;
+        /// </para>
+        /// <para>
+        /// trash_orig_path_byte_string = g_file_info_get_attribute_byte_string (info, G_FILE_ATTRIBUTE_TRASH_ORIG_PATH);
+        /// trash_orig_path_utf8 = g_filename_to_utf8 (trash_orig_path_byte_string, -1, NULL, NULL, NULL);
+        /// if (trash_orig_path_utf8 != NULL)
+        ///   g_message ("Some larger UTF-8 string with filename embedded as %s", trash_orig_path_utf8);
+        /// ```
+        /// </para>
+        /// </remarks>
         /// <param name="info">
         /// a #GFileInfo.
         /// </param>
@@ -284,6 +310,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_as_string(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -321,6 +348,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_boolean(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -359,6 +387,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_byte_string(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -421,6 +450,56 @@ namespace GISharp.Lib.Gio
             valuePp = (System.IntPtr)valuePp_;
             status = (GISharp.Lib.Gio.FileAttributeStatus)status_;
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the value of a byte string attribute as a file path.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If the attribute does not contain a byte string, `NULL` will be returned.
+        /// </para>
+        /// <para>
+        /// This function is meant to be used by language bindings that have specific
+        /// handling for Unix paths.
+        /// </para>
+        /// </remarks>
+        /// <param name="info">
+        /// a #GFileInfo.
+        /// </param>
+        /// <param name="attribute">
+        /// a file attribute key.
+        /// </param>
+        /// <returns>
+        /// the contents of the @attribute value as
+        /// a file path, or %NULL otherwise.
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.78")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="filename" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern byte* g_file_info_get_attribute_file_path(
+        /* <type name="FileInfo" type="GFileInfo*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.FileInfo.UnmanagedStruct* info,
+        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* attribute);
+        partial void CheckGetAttributeFilePathArgs(GISharp.Runtime.UnownedUtf8 attribute);
+
+        /// <include file="FileInfo.xmldoc" path="declaration/member[@name='FileInfo.GetAttributeFilePath(GISharp.Runtime.UnownedUtf8)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.78")]
+        public GISharp.Runtime.Filename? GetAttributeFilePath(GISharp.Runtime.UnownedUtf8 attribute)
+        {
+            CheckGetAttributeFilePathArgs(attribute);
+            var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
+            var attribute_ = (byte*)attribute.UnsafeHandle;
+            var ret_ = g_file_info_get_attribute_file_path(info_,attribute_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -459,6 +538,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_int32(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -497,6 +577,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_int64(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (long)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -535,6 +616,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_object(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -572,6 +654,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_status(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.FileAttributeStatus)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -610,6 +693,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_string(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -652,6 +736,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_stringv(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>(ret_, -1);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -689,6 +774,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_type(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.FileAttributeType)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -727,6 +813,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_uint32(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (uint)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -765,6 +852,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_attribute_uint64(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (ulong)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -800,6 +888,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_content_type(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -843,6 +932,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_creation_date_time(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -875,6 +965,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_deletion_date(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -909,6 +1000,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_display_name(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -943,11 +1035,12 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_edit_name(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Gets the [entity tag][gfile-etag] for a given
+        /// Gets the [entity tag][iface@Gio.File#entity-tags] for a given
         /// #GFileInfo. See %G_FILE_ATTRIBUTE_ETAG_VALUE.
         /// </summary>
         /// <remarks>
@@ -978,6 +1071,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_etag(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1013,6 +1107,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_file_type(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.FileType)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1047,6 +1142,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_icon(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.IIcon?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1054,6 +1150,12 @@ namespace GISharp.Lib.Gio
         /// Checks if a file is a backup file.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// The exact semantics of what constitutes a backup file are
+        /// backend-specific. For local files, a file is considered a backup
+        /// if its name ends with `~` and it is a regular file. This follows
+        /// the POSIX convention used by text editors such as Emacs.
+        /// </para>
         /// <para>
         /// It is an error to call this if the #GFileInfo does not contain
         /// %G_FILE_ATTRIBUTE_STANDARD_IS_BACKUP.
@@ -1081,6 +1183,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_is_backup(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1115,6 +1218,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_is_hidden(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1149,6 +1253,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_is_symlink(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1192,6 +1297,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_modification_date_time(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.DateTime.GetInstance<GISharp.Lib.GLib.DateTime>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1237,6 +1343,7 @@ namespace GISharp.Lib.Gio
                 var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
                 g_file_info_get_modification_time(info_, result_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -1271,6 +1378,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_name(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1307,6 +1415,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_size(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (long)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1342,6 +1451,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_sort_order(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1378,6 +1488,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_get_symbolic_icon(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.IIcon?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1397,7 +1508,7 @@ namespace GISharp.Lib.Gio
         /// a string containing the symlink target.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <type name="filename" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 direction:in */
         private static extern byte* g_file_info_get_symlink_target(
         /* <type name="FileInfo" type="GFileInfo*" is-pointer="1" /> */
@@ -1405,13 +1516,14 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.FileInfo.UnmanagedStruct* info);
         partial void CheckGetSymlinkTargetArgs();
 
-        private GISharp.Runtime.NullableUnownedUtf8 GetSymlinkTarget()
+        private GISharp.Runtime.Filename? GetSymlinkTarget()
         {
             CheckGetSymlinkTargetArgs();
             var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_file_info_get_symlink_target(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1449,6 +1561,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_has_attribute(info_,attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1489,6 +1602,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_has_namespace(info_,nameSpace_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1530,6 +1644,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_list_attributes(info_,nameSpace_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1562,6 +1677,7 @@ namespace GISharp.Lib.Gio
             var attribute_ = (byte*)attribute.UnsafeHandle;
             g_file_info_remove_attribute(info_, attribute_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1601,6 +1717,8 @@ namespace GISharp.Lib.Gio
             var atime_ = (GISharp.Lib.GLib.DateTime.UnmanagedStruct*)atime.UnsafeHandle;
             g_file_info_set_access_date_time(info_, atime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(atime);
         }
 
         /// <summary>
@@ -1647,6 +1765,7 @@ namespace GISharp.Lib.Gio
             var valueP_ = (System.IntPtr)valueP;
             g_file_info_set_attribute(info_, attribute_, type_, valueP_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1686,6 +1805,7 @@ namespace GISharp.Lib.Gio
             var attrValue_ = GISharp.Runtime.BooleanExtensions.ToBoolean(attrValue);
             g_file_info_set_attribute_boolean(info_, attribute_, attrValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1725,6 +1845,55 @@ namespace GISharp.Lib.Gio
             var attrValue_ = (byte*)attrValue.UnsafeHandle;
             g_file_info_set_attribute_byte_string(info_, attribute_, attrValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets the @attribute to contain the given @attr_value,
+        /// if possible.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is meant to be used by language bindings that have specific
+        /// handling for Unix paths.
+        /// </para>
+        /// </remarks>
+        /// <param name="info">
+        /// a #GFileInfo.
+        /// </param>
+        /// <param name="attribute">
+        /// a file attribute key.
+        /// </param>
+        /// <param name="attrValue">
+        /// a file path.
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("2.78")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void g_file_info_set_attribute_file_path(
+        /* <type name="FileInfo" type="GFileInfo*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.FileInfo.UnmanagedStruct* info,
+        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* attribute,
+        /* <type name="filename" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* attrValue);
+        partial void CheckSetAttributeFilePathArgs(GISharp.Runtime.UnownedUtf8 attribute, GISharp.Runtime.Filename attrValue);
+
+        /// <include file="FileInfo.xmldoc" path="declaration/member[@name='FileInfo.SetAttributeFilePath(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.Filename)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.78")]
+        public void SetAttributeFilePath(GISharp.Runtime.UnownedUtf8 attribute, GISharp.Runtime.Filename attrValue)
+        {
+            CheckSetAttributeFilePathArgs(attribute, attrValue);
+            var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
+            var attribute_ = (byte*)attribute.UnsafeHandle;
+            var attrValue_ = (byte*)attrValue.UnsafeHandle;
+            g_file_info_set_attribute_file_path(info_, attribute_, attrValue_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1764,6 +1933,7 @@ namespace GISharp.Lib.Gio
             var attrValue_ = (int)attrValue;
             g_file_info_set_attribute_int32(info_, attribute_, attrValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1803,6 +1973,7 @@ namespace GISharp.Lib.Gio
             var attrValue_ = (long)attrValue;
             g_file_info_set_attribute_int64(info_, attribute_, attrValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1834,6 +2005,8 @@ namespace GISharp.Lib.Gio
             var mask_ = (GISharp.Lib.Gio.FileAttributeMatcher.UnmanagedStruct*)mask.UnsafeHandle;
             g_file_info_set_attribute_mask(info_, mask_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(mask);
         }
 
         /// <summary>
@@ -1873,6 +2046,8 @@ namespace GISharp.Lib.Gio
             var attrValue_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)attrValue.UnsafeHandle;
             g_file_info_set_attribute_object(info_, attribute_, attrValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(attrValue);
         }
 
         /// <summary>
@@ -1925,6 +2100,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_info_set_attribute_status(info_,attribute_,status_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1965,6 +2141,7 @@ namespace GISharp.Lib.Gio
             var attrValue_ = (byte*)attrValue.UnsafeHandle;
             g_file_info_set_attribute_string(info_, attribute_, attrValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2014,6 +2191,7 @@ namespace GISharp.Lib.Gio
                 var attrValue_ = (byte**)attrValueData_;
                 g_file_info_set_attribute_stringv(info_, attribute_, attrValue_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -2054,6 +2232,7 @@ namespace GISharp.Lib.Gio
             var attrValue_ = (uint)attrValue;
             g_file_info_set_attribute_uint32(info_, attribute_, attrValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2093,6 +2272,7 @@ namespace GISharp.Lib.Gio
             var attrValue_ = (ulong)attrValue;
             g_file_info_set_attribute_uint64(info_, attribute_, attrValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2103,7 +2283,7 @@ namespace GISharp.Lib.Gio
         /// a #GFileInfo.
         /// </param>
         /// <param name="contentType">
-        /// a content type. See [GContentType][gio-GContentType]
+        /// a [content type](content-types.html#content-types).
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -2124,6 +2304,7 @@ namespace GISharp.Lib.Gio
             var contentType_ = (byte*)contentType.UnsafeHandle;
             g_file_info_set_content_type(info_, contentType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2163,6 +2344,8 @@ namespace GISharp.Lib.Gio
             var creationTime_ = (GISharp.Lib.GLib.DateTime.UnmanagedStruct*)creationTime.UnsafeHandle;
             g_file_info_set_creation_date_time(info_, creationTime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(creationTime);
         }
 
         /// <summary>
@@ -2194,6 +2377,7 @@ namespace GISharp.Lib.Gio
             var displayName_ = (byte*)displayName.UnsafeHandle;
             g_file_info_set_display_name(info_, displayName_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2225,6 +2409,7 @@ namespace GISharp.Lib.Gio
             var editName_ = (byte*)editName.UnsafeHandle;
             g_file_info_set_edit_name(info_, editName_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2256,6 +2441,7 @@ namespace GISharp.Lib.Gio
             var type_ = (GISharp.Lib.Gio.FileType)type;
             g_file_info_set_file_type(info_, type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2287,6 +2473,8 @@ namespace GISharp.Lib.Gio
             var icon_ = (GISharp.Lib.Gio.Icon.UnmanagedStruct*)icon.UnsafeHandle;
             g_file_info_set_icon(info_, icon_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(icon);
         }
 
         /// <summary>
@@ -2318,6 +2506,7 @@ namespace GISharp.Lib.Gio
             var isHidden_ = GISharp.Runtime.BooleanExtensions.ToBoolean(isHidden);
             g_file_info_set_is_hidden(info_, isHidden_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2349,6 +2538,7 @@ namespace GISharp.Lib.Gio
             var isSymlink_ = GISharp.Runtime.BooleanExtensions.ToBoolean(isSymlink);
             g_file_info_set_is_symlink(info_, isSymlink_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2388,6 +2578,8 @@ namespace GISharp.Lib.Gio
             var mtime_ = (GISharp.Lib.GLib.DateTime.UnmanagedStruct*)mtime.UnsafeHandle;
             g_file_info_set_modification_date_time(info_, mtime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(mtime);
         }
 
         /// <summary>
@@ -2431,6 +2623,7 @@ namespace GISharp.Lib.Gio
                 var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
                 g_file_info_set_modification_time(info_, mtime_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -2463,6 +2656,7 @@ namespace GISharp.Lib.Gio
             var name_ = (byte*)name.UnsafeHandle;
             g_file_info_set_name(info_, name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2494,6 +2688,7 @@ namespace GISharp.Lib.Gio
             var size_ = (long)size;
             g_file_info_set_size(info_, size_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2525,6 +2720,7 @@ namespace GISharp.Lib.Gio
             var sortOrder_ = (int)sortOrder;
             g_file_info_set_sort_order(info_, sortOrder_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2558,6 +2754,8 @@ namespace GISharp.Lib.Gio
             var icon_ = (GISharp.Lib.Gio.Icon.UnmanagedStruct*)icon.UnsafeHandle;
             g_file_info_set_symbolic_icon(info_, icon_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(icon);
         }
 
         /// <summary>
@@ -2577,18 +2775,19 @@ namespace GISharp.Lib.Gio
         /* <type name="FileInfo" type="GFileInfo*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gio.FileInfo.UnmanagedStruct* info,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <type name="filename" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* symlinkTarget);
-        partial void CheckSetSymlinkTargetArgs(GISharp.Runtime.UnownedUtf8 symlinkTarget);
+        partial void CheckSetSymlinkTargetArgs(GISharp.Runtime.Filename symlinkTarget);
 
-        private void SetSymlinkTarget(GISharp.Runtime.UnownedUtf8 symlinkTarget)
+        private void SetSymlinkTarget(GISharp.Runtime.Filename symlinkTarget)
         {
             CheckSetSymlinkTargetArgs(symlinkTarget);
             var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
             var symlinkTarget_ = (byte*)symlinkTarget.UnsafeHandle;
             g_file_info_set_symlink_target(info_, symlinkTarget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2614,6 +2813,7 @@ namespace GISharp.Lib.Gio
             var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
             g_file_info_unset_attribute_mask(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
     }
 }

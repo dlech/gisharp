@@ -1,0 +1,20 @@
+<declaration>
+
+<member name='TypeValuePeekPointerFunc'>
+<summary>
+If the value contents fit into a pointer, such as objects or strings,
+return this pointer, so the caller can peek at the current contents.
+</summary>
+<remarks>
+<para>
+To extend on our above string example:
+</para>
+<para>
+|[&lt;!-- language="C" --&gt;
+return value-&gt;data[0].v_pointer;
+]|
+</para>
+</remarks>
+</member>
+
+</declaration>

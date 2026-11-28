@@ -58,6 +58,7 @@ namespace GISharp.Lib.GObject
                         var marshalData_ = (System.IntPtr)marshalData;
                         callback_(closure_, returnValue_, nParamValues_, paramValues_, invocationHint_, marshalData_);
                         GISharp.Runtime.GMarshal.PopUnhandledException();
+                        System.GC.KeepAlive(closure);
                     }
                 }
             }

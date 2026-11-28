@@ -35,19 +35,19 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// Creates a new #GMainLoop structure.
+        /// Creates a new [struct@GLib.MainLoop] structure.
         /// </summary>
         /// <param name="context">
-        /// a #GMainContext  (if %NULL, the global-default
+        /// a main context  (if `NULL`, the global-default
         ///   main context will be used).
         /// </param>
         /// <param name="isRunning">
-        /// set to %TRUE to indicate that the loop is running. This
-        /// is not very important since calling g_main_loop_run() will set this to
-        /// %TRUE anyway.
+        /// set to true to indicate that the loop is running. This
+        ///   is not very important since calling [method@GLib.MainLoop.run] will set this
+        ///   to true anyway.
         /// </param>
         /// <returns>
-        /// a new #GMainLoop.
+        /// a new main loop
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="MainLoop" type="GMainLoop*" is-pointer="1" /> */
@@ -68,6 +68,7 @@ namespace GISharp.Lib.GLib
             var isRunning_ = GISharp.Runtime.BooleanExtensions.ToBoolean(isRunning);
             var ret_ = g_main_loop_new(context_,isRunning_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(context);
             return ret_;
         }
 
@@ -82,13 +83,13 @@ namespace GISharp.Lib.GLib
         private static extern GISharp.Runtime.GType g_main_loop_get_type();
 
         /// <summary>
-        /// Returns the #GMainContext of @loop.
+        /// Returns the [struct@GLib.MainContext] of @loop.
         /// </summary>
         /// <param name="loop">
-        /// a #GMainLoop.
+        /// a main loop
         /// </param>
         /// <returns>
-        /// the #GMainContext of @loop
+        /// the [struct@GLib.MainContext] of @loop
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="MainContext" type="GMainContext*" is-pointer="1" /> */
@@ -106,17 +107,19 @@ namespace GISharp.Lib.GLib
             var ret_ = g_main_loop_get_context(loop_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.MainContext.GetInstance<GISharp.Lib.GLib.MainContext>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Checks to see if the main loop is currently being run via g_main_loop_run().
+        /// Checks to see if the main loop is currently being run via
+        /// [method@GLib.MainLoop.run].
         /// </summary>
         /// <param name="loop">
-        /// a #GMainLoop.
+        /// a main loop
         /// </param>
         /// <returns>
-        /// %TRUE if the mainloop is currently being run.
+        /// true if the main loop is currently being run, false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -134,21 +137,22 @@ namespace GISharp.Lib.GLib
             var ret_ = g_main_loop_is_running(loop_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <summary>
-        /// Stops a #GMainLoop from running. Any calls to g_main_loop_run()
-        /// for the loop will return.
+        /// Stops a [struct@GLib.MainLoop] from running. Any calls to
+        /// [method@GLib.MainLoop.run] for the loop will return.
         /// </summary>
         /// <remarks>
         /// <para>
         /// Note that sources that have already been dispatched when
-        /// g_main_loop_quit() is called will still be executed.
+        /// [method@GLib.MainLoop.quit] is called will still be executed.
         /// </para>
         /// </remarks>
         /// <param name="loop">
-        /// a #GMainLoop
+        /// a main loop
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -166,13 +170,14 @@ namespace GISharp.Lib.GLib
             var loop_ = (GISharp.Lib.GLib.MainLoop.UnmanagedStruct*)UnsafeHandle;
             g_main_loop_quit(loop_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
-        /// Increases the reference count on a #GMainLoop object by one.
+        /// Increases the reference count on a [struct@GLib.MainLoop] object by one.
         /// </summary>
         /// <param name="loop">
-        /// a #GMainLoop
+        /// a main loop
         /// </param>
         /// <returns>
         /// @loop
@@ -192,13 +197,17 @@ namespace GISharp.Lib.GLib
         public override System.IntPtr Take() => (System.IntPtr)g_main_loop_ref((GISharp.Lib.GLib.MainLoop.UnmanagedStruct*)UnsafeHandle);
 
         /// <summary>
-        /// Runs a main loop until g_main_loop_quit() is called on the loop.
-        /// If this is called for the thread of the loop's #GMainContext,
+        /// Runs a main loop until [method@GLib.MainLoop.quit] is called on the loop.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If this is called from the thread of the loop’s [struct@GLib.MainContext],
         /// it will process events from the loop, otherwise it will
         /// simply wait.
-        /// </summary>
+        /// </para>
+        /// </remarks>
         /// <param name="loop">
-        /// a #GMainLoop
+        /// a main loop
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -209,11 +218,15 @@ namespace GISharp.Lib.GLib
         GISharp.Lib.GLib.MainLoop.UnmanagedStruct* loop);
 
         /// <summary>
-        /// Decreases the reference count on a #GMainLoop object by one. If
-        /// the result is zero, free the loop and free all associated memory.
+        /// Decreases the reference count on a [struct@GLib.MainLoop] object by one.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If the result is zero, the loop and all associated memory are freed.
+        /// </para>
+        /// </remarks>
         /// <param name="loop">
-        /// a #GMainLoop
+        /// a main loop
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */

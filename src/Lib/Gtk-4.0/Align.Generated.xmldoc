@@ -25,10 +25,21 @@ center natural width of widget inside the allocation
 </summary>
 </member>
 
+<member name='Align.BaselineFill'>
+<summary>
+a different name for `GTK_ALIGN_BASELINE`.
+</summary>
+</member>
+
 <member name='Align.Baseline'>
 <summary>
 align the widget according to the baseline.
-  See [class<c>gtk</c>.Widget].
+</summary>
+</member>
+
+<member name='Align.BaselineCenter'>
+<summary>
+stretch to fill all space, but align the baseline.
 </summary>
 </member>
 
@@ -46,13 +57,14 @@ could be scaled and stretched, it could be centered, or it could be
 positioned to one side of the space.
 </para>
 <para>
-Note that in horizontal context <see cref="Align.Start"/> and <see cref="Align.End"/>
+Note that in horizontal context `GTK_ALIGN_START` and `GTK_ALIGN_END`
 are interpreted relative to text direction.
 </para>
 <para>
-<see cref="Align.Baseline"/> support is optional for containers and widgets, and
-it is only supported for vertical alignment.  When it's not supported by
-a child or a container it is treated as <see cref="Align.Fill"/>.
+Baseline support is optional for containers and widgets, and is only available
+for vertical alignment. `GTK_ALIGN_BASELINE_CENTER` and `GTK_ALIGN_BASELINE_FILL`
+are treated similar to `GTK_ALIGN_CENTER` and `GTK_ALIGN_FILL`, except that it
+positions the widget to line up the baselines, where that is supported.
 </para>
 </remarks>
 </member>

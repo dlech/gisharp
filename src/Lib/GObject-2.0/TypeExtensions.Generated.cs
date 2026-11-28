@@ -10,7 +10,7 @@ namespace GISharp.Lib.GObject
         private const int flagReservedIdBit = 1;
 
         /// <include file="TypeExtensions.xmldoc" path="declaration/member[@name='TypeExtensions.fundamentalMax']/*" />
-        private const int fundamentalMax = 255;
+        private const int fundamentalMax = 1020;
 
         /// <include file="TypeExtensions.xmldoc" path="declaration/member[@name='TypeExtensions.fundamentalShift']/*" />
         private const int fundamentalShift = 2;
@@ -55,6 +55,7 @@ GISharp.Runtime.GType isAType);
             var ret_ = g_type_check_class_is_a(gClass_,isAType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(gClass);
             return ret;
         }
 
@@ -85,6 +86,7 @@ GISharp.Runtime.GType isAType);
             var ret_ = g_type_check_instance(instance_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(instance);
             return ret;
         }
 
@@ -109,6 +111,7 @@ GISharp.Runtime.GType ifaceType);
             var ret_ = g_type_check_instance_is_a(instance_,ifaceType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(instance);
             return ret;
         }
 
@@ -133,6 +136,7 @@ GISharp.Runtime.GType fundamentalType);
             var ret_ = g_type_check_instance_is_fundamentally_a(instance_,fundamentalType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(instance);
             return ret;
         }
 
@@ -213,6 +217,7 @@ GISharp.Runtime.GType type);
             var instance_ = (GISharp.Lib.GObject.TypeInstance.UnmanagedStruct*)instance.UnsafeHandle;
             g_type_free_instance(instance_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(instance);
         }
 
         /// <summary>
@@ -298,7 +303,7 @@ GISharp.Runtime.GType type);
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If you need to enable debugging features, use the GOBJECT_DEBUG
+        /// If you need to enable debugging features, use the `GOBJECT_DEBUG`
         /// environment variable.
         /// </para>
         /// </remarks>
@@ -345,6 +350,7 @@ GISharp.Lib.GObject.TypeClass.UnmanagedStruct* gClass);
             var ret_ = g_type_name_from_class(gClass_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(gClass);
             return ret;
         }
 
@@ -365,6 +371,7 @@ GISharp.Lib.GObject.TypeInstance.UnmanagedStruct* instance);
             var ret_ = g_type_name_from_instance(instance_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(instance);
             return ret;
         }
 
@@ -539,8 +546,8 @@ nuint privateSize);
         /// <summary>
         /// Returns the number of instances allocated of the particular type;
         /// this is only available if GLib is built with debugging support and
-        /// the instance_count debug flag is set (by setting the GOBJECT_DEBUG
-        /// variable to include instance-count).
+        /// the `instance-count` debug flag is set (by setting the `GOBJECT_DEBUG`
+        /// variable to include `instance-count`).
         /// </summary>
         /// <param name="type">
         /// a #GType
@@ -729,12 +736,20 @@ nuint privateSize);
 
         /// <summary>
         /// Queries the type system for information about a specific type.
+        /// </summary>
+        /// <remarks>
+        /// <para>
         /// This function will fill in a user-provided structure to hold
         /// type-specific information. If an invalid #GType is passed in, the
         /// @type member of the #GTypeQuery is 0. All members filled into the
         /// #GTypeQuery structure should be considered constant and have to be
         /// left untouched.
-        /// </summary>
+        /// </para>
+        /// <para>
+        /// Since GLib 2.78, this function allows queries on dynamic types. Previously
+        /// it only supported static types.
+        /// </para>
+        /// </remarks>
         /// <param name="type">
         /// #GType of a static, classed type
         /// </param>

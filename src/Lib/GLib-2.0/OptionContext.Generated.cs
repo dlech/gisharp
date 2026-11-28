@@ -133,6 +133,8 @@ namespace GISharp.Lib.GLib
             var group_ = (GISharp.Lib.GLib.OptionGroup.UnmanagedStruct*)group.Take();
             g_option_context_add_group(context_, group_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(group);
         }
 
         /// <summary>
@@ -154,7 +156,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         private static extern void g_option_context_free(
         /* <type name="OptionContext" type="GOptionContext*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GLib.OptionContext.UnmanagedStruct* context);
 
         /// <inheritdoc/>
@@ -196,6 +198,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_option_context_get_description(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -247,6 +250,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_option_context_get_help(context_,mainHelp_,group_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(group);
             return ret;
         }
 
@@ -278,6 +283,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_option_context_get_help_enabled(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -309,6 +315,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_option_context_get_ignore_unknown_options(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -341,6 +348,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_option_context_get_main_group(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.OptionGroup.GetInstance<GISharp.Lib.GLib.OptionGroup>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -376,6 +384,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_option_context_get_strict_posix(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -406,6 +415,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_option_context_get_summary(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -447,6 +457,7 @@ namespace GISharp.Lib.GLib
             var description_ = (byte*)description.UnsafeHandle;
             g_option_context_set_description(context_, description_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -482,6 +493,7 @@ namespace GISharp.Lib.GLib
             var helpEnabled_ = GISharp.Runtime.BooleanExtensions.ToBoolean(helpEnabled);
             g_option_context_set_help_enabled(context_, helpEnabled_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -524,6 +536,7 @@ namespace GISharp.Lib.GLib
             var ignoreUnknown_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ignoreUnknown);
             g_option_context_set_ignore_unknown_options(context_, ignoreUnknown_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -559,6 +572,8 @@ namespace GISharp.Lib.GLib
             var group_ = (GISharp.Lib.GLib.OptionGroup.UnmanagedStruct*)group.Take();
             g_option_context_set_main_group(context_, group_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(group);
         }
 
         /// <summary>
@@ -621,6 +636,7 @@ namespace GISharp.Lib.GLib
             var strictPosix_ = GISharp.Runtime.BooleanExtensions.ToBoolean(strictPosix);
             g_option_context_set_strict_posix(context_, strictPosix_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -662,6 +678,7 @@ namespace GISharp.Lib.GLib
             var summary_ = (byte*)summary.UnsafeHandle;
             g_option_context_set_summary(context_, summary_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -724,6 +741,7 @@ namespace GISharp.Lib.GLib
             var destroyNotify_ = func is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             g_option_context_set_translate_func(context_, func_, data_, destroyNotify_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -758,6 +776,7 @@ namespace GISharp.Lib.GLib
             var domain_ = (byte*)domain.UnsafeHandle;
             g_option_context_set_translation_domain(context_, domain_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
     }
 }

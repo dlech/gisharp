@@ -2,17 +2,17 @@
 
 <member name='IAsyncResult.DoGetSourceObject()'>
 <summary>
-Gets the source object from a <see cref="IAsyncResult"/>.
+Gets the source object from a [iface<c>gio</c>.AsyncResult].
 </summary>
 <returns>
 a new reference to the source
-   object for the this instance, or <c>null</c> if there is none.
+   object for the this instance, or `NULL` if there is none.
 </returns>
 </member>
 
 <member name='IAsyncResult.DoGetUserData()'>
 <summary>
-Gets the user data from a <see cref="IAsyncResult"/>.
+Gets the user data from a [iface<c>gio</c>.AsyncResult].
 </summary>
 <returns>
 the user data for this instance.
@@ -28,48 +28,50 @@ pointer indicating the function this instance was created by).
 an application-defined tag
 </param>
 <returns>
-<c>true</c> if this instance has the indicated <paramref name="sourceTag"/>, <c>false</c> if
+`TRUE` if this instance has the indicated <paramref name="sourceTag"/>, `FALSE` if
   not.
 </returns>
 </member>
 
 <member name='IAsyncResult'>
 <summary>
-Provides a base class for implementing asynchronous function results.
+`GAsyncResult` provides a base class for implementing asynchronous function results.
 </summary>
 <remarks>
 <para>
 Asynchronous operations are broken up into two separate operations
-which are chained together by a <see cref="AsyncReadyCallback"/>. To begin
-an asynchronous operation, provide a <see cref="AsyncReadyCallback"/> to the
+which are chained together by a `GAsyncReadyCallback`. To begin
+an asynchronous operation, provide a `GAsyncReadyCallback` to the
 asynchronous function. This callback will be triggered when the
 operation has completed, and must be run in a later iteration of
-the [thread-default main context][g-main-context-push-thread-default]
-from where the operation was initiated. It will be passed a
-<see cref="IAsyncResult"/> instance filled with the details of the operation's
-success or failure, the object the asynchronous function was
-started for and any error codes returned. The asynchronous callback
-function is then expected to call the corresponding "_finish()"
+the thread-default main context (see
+[method<c>gLib</c>.MainContext.push_thread_default]) from where the operation was
+initiated. It will be passed a `GAsyncResult` instance filled with the
+details of the operation's success or failure, the object the asynchronous
+function was started for and any error codes returned. The asynchronous
+callback function is then expected to call the corresponding `_finish()`
 function, passing the object the function was called for, the
-<see cref="IAsyncResult"/> instance, and (optionally) an <c>error</c> to grab any
+`GAsyncResult` instance, and (optionally) an <c>error</c> to grab any
 error conditions that may have occurred.
 </para>
 <para>
-The "_finish()" function for an operation takes the generic result
-(of type <see cref="IAsyncResult"/>) and returns the specific result that the
-operation in question yields (e.g. a #GFileEnumerator for a
+The `_finish()` function for an operation takes the generic result
+(of type `GAsyncResult`) and returns the specific result that the
+operation in question yields (e.g. a [class<c>gio</c>.FileEnumerator] for a
 "enumerate children" operation). If the result or error status of the
-operation is not needed, there is no need to call the "_finish()"
+operation is not needed, there is no need to call the `_finish()`
 function; GIO will take care of cleaning up the result and error
-information after the <see cref="AsyncReadyCallback"/> returns. You can pass
-<c>null</c> for the <see cref="AsyncReadyCallback"/> if you don't need to take any
+information after the `GAsyncReadyCallback` returns. You can pass
+`NULL` for the `GAsyncReadyCallback` if you don't need to take any
 action at all after the operation completes. Applications may also
-take a reference to the <see cref="IAsyncResult"/> and call "_finish()" later;
-however, the "_finish()" function may be called at most once.
+take a reference to the `GAsyncResult` and call `_finish()` later;
+however, the `_finish()` function may be called at most once.
 </para>
 <para>
 Example of a typical asynchronous operation flow:
-|[&lt;!-- language="C" --&gt;
+</para>
+<para>
+```c
 void _theoretical_frobnitz_async (Theoretical         *t,
                                   GCancellable        *c,
                                   GAsyncReadyCallback  cb,
@@ -117,15 +119,15 @@ int main (int argc, void *argv[])
 <para>
    ...
 }
-]|
+```
 </para>
 <para>
 The callback for an asynchronous operation is called only once, and is
 always called, even in the case of a cancelled operation. On cancellation
-the result is a <see cref="IOErrorEnum.Cancelled"/> error.
+the result is a `G_IO_ERROR_CANCELLED` error.
 </para>
 <para>
-## I/O Priority # {#io-priority}
+## I/O Priority
 </para>
 <para>
 Many I/O-related asynchronous operations have a priority parameter,
@@ -133,7 +135,7 @@ which is used in certain cases to determine the order in which
 operations are executed. They are not used to determine system-wide
 I/O scheduling. Priorities are integers, with lower numbers indicating
 higher priority. It is recommended to choose priorities between
-%G_PRIORITY_LOW and %G_PRIORITY_HIGH, with %G_PRIORITY_DEFAULT
+`G_PRIORITY_LOW` and `G_PRIORITY_HIGH`, with `G_PRIORITY_DEFAULT`
 as a default.
 </para>
 </remarks>
@@ -141,23 +143,23 @@ as a default.
 
 <member name='AsyncResult.GetSourceObject(GISharp.Lib.Gio.IAsyncResult)'>
 <summary>
-Gets the source object from a <see cref="IAsyncResult"/>.
+Gets the source object from a [iface<c>gio</c>.AsyncResult].
 </summary>
 <param name="res">
-a <see cref="IAsyncResult"/>
+a [iface<c>gio</c>.AsyncResult]
 </param>
 <returns>
 a new reference to the source
-   object for the <paramref name="res"/>, or <c>null</c> if there is none.
+   object for the <paramref name="res"/>, or `NULL` if there is none.
 </returns>
 </member>
 
 <member name='AsyncResult.GetUserData(GISharp.Lib.Gio.IAsyncResult)'>
 <summary>
-Gets the user data from a <see cref="IAsyncResult"/>.
+Gets the user data from a [iface<c>gio</c>.AsyncResult].
 </summary>
 <param name="res">
-a <see cref="IAsyncResult"/>.
+a [iface<c>gio</c>.AsyncResult].
 </param>
 <returns>
 the user data for <paramref name="res"/>.
@@ -170,13 +172,13 @@ Checks if <paramref name="res"/> has the given <paramref name="sourceTag"/> (gen
 pointer indicating the function <paramref name="res"/> was created by).
 </summary>
 <param name="res">
-a <see cref="IAsyncResult"/>
+a [iface<c>gio</c>.AsyncResult]
 </param>
 <param name="sourceTag">
 an application-defined tag
 </param>
 <returns>
-<c>true</c> if <paramref name="res"/> has the indicated <paramref name="sourceTag"/>, <c>false</c> if
+`TRUE` if <paramref name="res"/> has the indicated <paramref name="sourceTag"/>, `FALSE` if
   not.
 </returns>
 </member>

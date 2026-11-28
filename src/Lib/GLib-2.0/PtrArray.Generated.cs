@@ -40,7 +40,7 @@ namespace GISharp.Lib.GLib
         /// in size automatically if necessary.
         /// </summary>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="data">
         /// the pointer to add
@@ -59,37 +59,39 @@ namespace GISharp.Lib.GLib
         System.IntPtr data);
 
         /// <summary>
-        /// Makes a full (deep) copy of a #GPtrArray.
+        /// Makes a full (deep) copy of a `GPtrArray`.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// @func, as a #GCopyFunc, takes two arguments, the data to be copied
-        /// and a @user_data pointer. On common processor architectures, it's safe to
-        /// pass %NULL as @user_data if the copy function takes only one argument. You
+        /// @func, as a [callback@GLib.CopyFunc], takes two arguments, the data to be
+        /// copied
+        /// and a @user_data pointer. On common processor architectures, it’s safe to
+        /// pass `NULL` as @user_data if the copy function takes only one argument. You
         /// may get compiler warnings from this though if compiling with GCC’s
         /// `-Wcast-function-type` warning.
         /// </para>
         /// <para>
-        /// If @func is %NULL, then only the pointers (and not what they are
-        /// pointing to) are copied to the new #GPtrArray.
+        /// If @func is `NULL`, then only the pointers (and not what they are
+        /// pointing to) are copied to the new `GPtrArray`.
         /// </para>
         /// <para>
-        /// The copy of @array will have the same #GDestroyNotify for its elements as
-        /// @array. The copy will also be %NULL terminated if (and only if) the source
+        /// The copy of @array will have the same [callback@GLib.DestroyNotify] for its
+        /// elements as
+        /// @array. The copy will also be `NULL` terminated if (and only if) the source
         /// array is.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// #GPtrArray to duplicate
+        /// a pointer array to duplicate
         /// </param>
         /// <param name="func">
         /// a copy function used to copy every element in the array
         /// </param>
         /// <param name="userData">
-        /// user data passed to the copy function @func, or %NULL
+        /// the user data passed to the copy function @func
         /// </param>
         /// <returns>
-        /// a deep copy of the initial #GPtrArray.
+        /// The deep copy of the initial `GPtrArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.62")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -104,7 +106,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array,
         /* <type name="CopyFunc" type="GCopyFunc" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 closure:2 direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -117,31 +119,32 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// @func, as a #GCopyFunc, takes two arguments, the data to be copied
-        /// and a @user_data pointer. On common processor architectures, it's safe to
-        /// pass %NULL as @user_data if the copy function takes only one argument. You
+        /// @func, as a [callback@GLib.CopyFunc], takes two arguments, the data to be
+        /// copied
+        /// and a @user_data pointer. On common processor architectures, it’s safe to
+        /// pass `NULL` as @user_data if the copy function takes only one argument. You
         /// may get compiler warnings from this though if compiling with GCC’s
         /// `-Wcast-function-type` warning.
         /// </para>
         /// <para>
-        /// If @func is %NULL, then only the pointers (and not what they are
-        /// pointing to) are copied to the new #GPtrArray.
+        /// If @func is `NULL`, then only the pointers (and not what they are
+        /// pointing to) are copied to the new `GPtrArray`.
         /// </para>
         /// <para>
-        /// Whether @array_to_extend is %NULL terminated stays unchanged by this function.
+        /// Whether @array_to_extend is `NULL` terminated stays unchanged by this function.
         /// </para>
         /// </remarks>
         /// <param name="arrayToExtend">
-        /// a #GPtrArray.
+        /// a pointer array
         /// </param>
         /// <param name="array">
-        /// a #GPtrArray to add to the end of @array_to_extend.
+        /// a pointer array to add to the end of @array_to_extend
         /// </param>
         /// <param name="func">
         /// a copy function used to copy every element in the array
         /// </param>
         /// <param name="userData">
-        /// user data passed to the copy function @func, or %NULL
+        /// the user data passed to the copy function @func
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.62")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -159,7 +162,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array,
         /* <type name="CopyFunc" type="GCopyFunc" /> */
-        /* transfer-ownership:none nullable:1 allow-none:1 closure:3 direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:call closure:3 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -172,17 +175,17 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// As with g_ptr_array_free(), @array will be destroyed if its reference count
-        /// is 1. If its reference count is higher, it will be decremented and the
+        /// As with [func@GLib.PtrArray.free], @array will be destroyed if its reference
+        /// count is 1. If its reference count is higher, it will be decremented and the
         /// length of @array set to zero.
         /// </para>
         /// </remarks>
         /// <param name="arrayToExtend">
-        /// a #GPtrArray.
+        /// a pointer array
         /// </param>
         /// <param name="array">
-        /// a #GPtrArray to add to the end of
-        ///     @array_to_extend.
+        /// a pointer array to add to the end of
+        ///     @array_to_extend
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.62")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -201,29 +204,30 @@ namespace GISharp.Lib.GLib
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array);
 
         /// <summary>
-        /// Checks whether @needle exists in @haystack. If the element is found, %TRUE is
-        /// returned and the element’s index is returned in @index_ (if non-%NULL).
-        /// Otherwise, %FALSE is returned and @index_ is undefined. If @needle exists
+        /// Checks whether @needle exists in @haystack. If the element is found, true
+        /// is returned and the element’s index is returned in @index_ (if non-`NULL`).
+        /// Otherwise, false is returned and @index_ is undefined. If @needle exists
         /// multiple times in @haystack, the index of the first instance is returned.
         /// </summary>
         /// <remarks>
         /// <para>
         /// This does pointer comparisons only. If you want to use more complex equality
-        /// checks, such as string comparisons, use g_ptr_array_find_with_equal_func().
+        /// checks, such as string comparisons, use
+        /// [func@GLib.PtrArray.find_with_equal_func].
         /// </para>
         /// </remarks>
         /// <param name="haystack">
-        /// pointer array to be searched
+        /// the pointer array to be searched
         /// </param>
         /// <param name="needle">
-        /// pointer to look for
+        /// the pointer to look for
         /// </param>
         /// <param name="index">
-        /// return location for the index of
+        /// the return location for the index of
         ///    the element, if found
         /// </param>
         /// <returns>
-        /// %TRUE if @needle is one of the elements of @haystack
+        /// true if @needle is one of the elements of @haystack; false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.54")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -244,35 +248,35 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Checks whether @needle exists in @haystack, using the given @equal_func.
-        /// If the element is found, %TRUE is returned and the element’s index is
-        /// returned in @index_ (if non-%NULL). Otherwise, %FALSE is returned and @index_
+        /// If the element is found, true is returned and the element’s index is
+        /// returned in @index_ (if non-`NULL`). Otherwise, false is returned and @index_
         /// is undefined. If @needle exists multiple times in @haystack, the index of
         /// the first instance is returned.
         /// </summary>
         /// <remarks>
         /// <para>
         /// @equal_func is called with the element from the array as its first parameter,
-        /// and @needle as its second parameter. If @equal_func is %NULL, pointer
+        /// and @needle as its second parameter. If @equal_func is `NULL`, pointer
         /// equality is used.
         /// </para>
         /// </remarks>
         /// <param name="haystack">
-        /// pointer array to be searched
+        /// the pointer array to be searched
         /// </param>
         /// <param name="needle">
-        /// pointer to look for
+        /// the pointer to look for
         /// </param>
         /// <param name="equalFunc">
         /// the function to call for each element, which should
-        ///    return %TRUE when the desired element is found; or %NULL to use pointer
+        ///    return true when the desired element is found; or `NULL` to use pointer
         ///    equality
         /// </param>
         /// <param name="index">
-        /// return location for the index of
+        /// the return location for the index of
         ///    the element, if found
         /// </param>
         /// <returns>
-        /// %TRUE if @needle is one of the elements of @haystack
+        /// true if @needle is one of the elements of @haystack; false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.54")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -295,17 +299,17 @@ namespace GISharp.Lib.GLib
         uint* index);
 
         /// <summary>
-        /// Calls a function for each element of a #GPtrArray. @func must not
+        /// Calls a function for each element of a `GPtrArray`. @func must not
         /// add elements to or remove elements from the array.
         /// </summary>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="func">
         /// the function to call for each array element
         /// </param>
         /// <param name="userData">
-        /// user data to pass to the function
+        /// the user data to pass to the function
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.4")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -318,72 +322,74 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array,
         /* <type name="Func" type="GFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, void> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr userData);
 
         /// <summary>
-        /// Frees the memory allocated for the #GPtrArray. If @free_seg is %TRUE
-        /// it frees the memory block holding the elements as well. Pass %FALSE
-        /// if you want to free the #GPtrArray wrapper but preserve the
+        /// Frees the memory allocated for the `GPtrArray`. If @free_segment is true
+        /// it frees the memory block holding the elements as well. Pass false
+        /// if you want to free the `GPtrArray` wrapper but preserve the
         /// underlying array for use elsewhere. If the reference count of @array
-        /// is greater than one, the #GPtrArray wrapper is preserved but the
+        /// is greater than one, the `GPtrArray` wrapper is preserved but the
         /// size of @array will be set to zero.
         /// </summary>
         /// <remarks>
         /// <para>
         /// If array contents point to dynamically-allocated memory, they should
-        /// be freed separately if @free_seg is %TRUE and no #GDestroyNotify
-        /// function has been set for @array.
+        /// be freed separately if @free_segment is true and no
+        /// [callback@GLib.DestroyNotify] function has been set for @array.
         /// </para>
         /// <para>
-        /// Note that if the array is %NULL terminated and @free_seg is %FALSE
-        /// then this will always return an allocated %NULL terminated buffer.
-        /// If pdata is previously %NULL, a new buffer will be allocated.
+        /// Note that if the array is `NULL` terminated and @free_segment is false
+        /// then this will always return an allocated `NULL` terminated buffer.
+        /// If `pdata` is previously `NULL`, a new buffer will be allocated.
         /// </para>
         /// <para>
-        /// This function is not thread-safe. If using a #GPtrArray from multiple
-        /// threads, use only the atomic g_ptr_array_ref() and g_ptr_array_unref()
-        /// functions.
+        /// This function is not thread-safe. If using a `GPtrArray` from multiple
+        /// threads, use only the atomic [func@GLib.PtrArray.ref] and
+        /// [func@GLib.PtrArray.unref] functions.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
-        /// <param name="freeSeg">
-        /// if %TRUE the actual pointer array is freed as well
+        /// <param name="freeSegment">
+        /// if true, the actual pointer array is freed as well
         /// </param>
         /// <returns>
-        /// the pointer array if @free_seg is
-        ///     %FALSE, otherwise %NULL. The pointer array should be freed using g_free().
+        /// The allocated pointer array if
+        ///   @free_segment is false, otherwise `NULL`.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="gpointer" type="gpointer*" is-pointer="1" /> */
+        /* <array zero-terminated="1" type="gpointer*" is-pointer="1">
+*   <type name="gpointer" type="gpointer" is-pointer="1" />
+* </array> */
         /* transfer-ownership:full nullable:1 direction:in */
-        private static extern System.IntPtr g_ptr_array_free(
+        private static extern System.IntPtr* g_ptr_array_free(
         /* <array name="GLib.PtrArray" type="GPtrArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array,
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Runtime.Boolean freeSeg);
+        GISharp.Runtime.Boolean freeSegment);
 
         /// <summary>
         /// Inserts an element into the pointer array at the given index. The
         /// array will grow in size automatically if necessary.
         /// </summary>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="index">
         /// the index to place the new element at, or -1 to append
         /// </param>
         /// <param name="data">
-        /// the pointer to add.
+        /// the pointer to add
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.40")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -403,21 +409,21 @@ namespace GISharp.Lib.GLib
         System.IntPtr data);
 
         /// <summary>
-        /// Gets whether the @array was constructed as %NULL-terminated.
+        /// Checks whether the @array was constructed as `NULL`-terminated.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This will only return %TRUE for arrays constructed by passing %TRUE to the
-        /// `null_terminated` argument of g_ptr_array_new_null_terminated(). It will not
-        /// return %TRUE for normal arrays which have had a %NULL element appended to
-        /// them.
+        /// This will only return true for arrays constructed by passing true to the
+        /// `null_terminated` argument of [func@GLib.PtrArray.new_null_terminated]. It
+        /// will not return true for normal arrays which have had a `NULL` element
+        /// appended to them.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// the #GPtrArray
+        /// a pointer array
         /// </param>
         /// <returns>
-        /// %TRUE if the array is made to be %NULL terminated.
+        /// true if the array is made to be `NULL` terminated; false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.74")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -431,10 +437,10 @@ namespace GISharp.Lib.GLib
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array);
 
         /// <summary>
-        /// Creates a new #GPtrArray with a reference count of 1.
+        /// Creates a new `GPtrArray` with a reference count of 1.
         /// </summary>
         /// <returns>
-        /// the new #GPtrArray
+        /// The new `GPtrArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.PtrArray" type="GPtrArray*" is-pointer="1">
@@ -444,7 +450,7 @@ namespace GISharp.Lib.GLib
         private static extern GISharp.Lib.GLib.PtrArray.UnmanagedStruct* g_ptr_array_new();
 
         /// <summary>
-        /// Creates a new #GPtrArray, copying @len pointers from @data, and setting
+        /// Creates a new `GPtrArray`, copying @len pointers from @data, and setting
         /// the array’s reference count to 1.
         /// </summary>
         /// <remarks>
@@ -453,40 +459,40 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// <para>
         /// If @copy_func is provided, then it is used to copy each element before
-        /// adding them to the new array. If it is %NULL then the pointers are copied
+        /// adding them to the new array. If it is `NULL` then the pointers are copied
         /// directly.
         /// </para>
         /// <para>
         /// It also sets @element_free_func for freeing each element when the array is
-        /// destroyed either via g_ptr_array_unref(), when g_ptr_array_free() is called
-        /// with @free_segment set to %TRUE or when removing elements.
+        /// destroyed either via [func@GLib.PtrArray.unref], when
+        /// [func@GLib.PtrArray.free] is called with @free_segment set to true or when
+        /// removing elements.
         /// </para>
         /// <para>
-        /// Do not use it if @len is greater than %G_MAXUINT. #GPtrArray
-        /// stores the length of its data in #guint, which may be shorter than
-        /// #gsize.
+        /// Do not use it if @len is greater than [`G_MAXUINT`](types.html#guint).
+        /// `GPtrArray` stores the length of its data in `guint`, which may be shorter
+        /// than `gsize`.
         /// </para>
         /// </remarks>
         /// <param name="data">
-        /// an array of pointers,
-        /// or %NULL for an empty array
+        /// an array of pointers
         /// </param>
         /// <param name="len">
         /// the number of pointers in @data
         /// </param>
         /// <param name="copyFunc">
         /// a copy function used to copy every element in the
-        ///   array or %NULL.
+        ///   array
         /// </param>
         /// <param name="copyFuncUserData">
-        /// user data passed to @copy_func, or %NULL
+        /// the user data passed to @copy_func
         /// </param>
         /// <param name="elementFreeFunc">
         /// a function to free elements on @array
-        ///   destruction or %NULL
+        ///   destruction
         /// </param>
         /// <returns>
-        /// A new #GPtrArray
+        /// The new `GPtrArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -514,39 +520,40 @@ namespace GISharp.Lib.GLib
         delegate* unmanaged[Cdecl]<System.IntPtr, void> elementFreeFunc);
 
         /// <summary>
-        /// Creates a new #GPtrArray copying the pointers from @data after having
+        /// Creates a new `GPtrArray` copying the pointers from @data after having
         /// computed the length of it and with a reference count of 1.
         /// This avoids having to manually add each element one by one.
         /// If @copy_func is provided, then it is used to copy the data in the new
         /// array.
-        /// It also set @element_free_func for freeing each element when the array is
-        /// destroyed either via g_ptr_array_unref(), when g_ptr_array_free() is called
-        /// with @free_segment set to %TRUE or when removing elements.
+        /// It also sets @element_free_func for freeing each element when the array is
+        /// destroyed either via [func@GLib.PtrArray.unref], when
+        /// [func@GLib.PtrArray.free] is called with @free_segment set to true or when
+        /// removing elements.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Do not use it if the @data has more than %G_MAXUINT elements. #GPtrArray
-        /// stores the length of its data in #guint, which may be shorter than
-        /// #gsize.
+        /// Do not use it if the @data has more than [`G_MAXUINT`](types.html#guint)
+        /// elements. `GPtrArray` stores the length of its data in `guint`, which may be
+        /// shorter than `gsize`.
         /// </para>
         /// </remarks>
         /// <param name="data">
         /// an array of
-        ///   pointers, %NULL terminated; or %NULL for an empty array
+        ///   pointers, `NULL` terminated
         /// </param>
         /// <param name="copyFunc">
         /// a copy function used to copy every element in the
-        ///   array or %NULL.
+        ///   array
         /// </param>
         /// <param name="copyFuncUserData">
-        /// user data passed to @copy_func, or %NULL
+        /// the user data passed to @copy_func
         /// </param>
         /// <param name="elementFreeFunc">
         /// a function to free elements on @array
-        ///   destruction or %NULL
+        ///   destruction
         /// </param>
         /// <returns>
-        /// A new #GPtrArray
+        /// The new `GPtrArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -571,23 +578,23 @@ namespace GISharp.Lib.GLib
         delegate* unmanaged[Cdecl]<System.IntPtr, void> elementFreeFunc);
 
         /// <summary>
-        /// Creates a new #GPtrArray with @reserved_size pointers preallocated
+        /// Creates a new `GPtrArray` with @reserved_size pointers preallocated
         /// and a reference count of 1. This avoids frequent reallocation, if
         /// you are going to add many pointers to the array. Note however that
-        /// the size of the array is still 0. It also set @element_free_func
+        /// the size of the array is still 0. It also sets @element_free_func
         /// for freeing each element when the array is destroyed either via
-        /// g_ptr_array_unref(), when g_ptr_array_free() is called with
-        /// @free_segment set to %TRUE or when removing elements.
+        /// [func@GLib.PtrArray.unref], when [func@GLib.PtrArray.free] is called with
+        /// @free_segment set to true or when removing elements.
         /// </summary>
         /// <param name="reservedSize">
-        /// number of pointers preallocated
+        /// the number of pointers preallocated
         /// </param>
         /// <param name="elementFreeFunc">
-        /// A function to free elements with
-        ///     destroy @array or %NULL
+        /// a function to free elements with
+        ///     destroy @array
         /// </param>
         /// <returns>
-        /// A new #GPtrArray
+        /// The new `GPtrArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.30")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -604,41 +611,41 @@ namespace GISharp.Lib.GLib
         delegate* unmanaged[Cdecl]<System.IntPtr, void> elementFreeFunc);
 
         /// <summary>
-        /// Like g_ptr_array_new_full() but also allows to set the array to
-        /// be %NULL terminated. A %NULL terminated pointer array has an
-        /// additional %NULL pointer after the last element, beyond the
+        /// Like [func@GLib.PtrArray.new_full] but also allows to set the array to
+        /// be `NULL` terminated. A `NULL` terminated pointer array has an
+        /// additional `NULL` pointer after the last element, beyond the
         /// current length.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// #GPtrArray created by other constructors are not automatically %NULL
+        /// `GPtrArray` created by other constructors are not automatically `NULL`
         /// terminated.
         /// </para>
         /// <para>
-        /// Note that if the @array's length is zero and currently no
-        /// data array is allocated, then pdata will still be %NULL.
-        /// %GPtrArray will only %NULL terminate pdata, if an actual
+        /// Note that if the @array’s length is zero and currently no
+        /// data array is allocated, then `pdata` will still be `NULL`.
+        /// `GPtrArray` will only `NULL` terminate `pdata`, if an actual
         /// array is allocated. It does not guarantee that an array
         /// is always allocated. In other words, if the length is zero,
-        /// then pdata may either point to a %NULL terminated array of length
-        /// zero or be %NULL.
+        /// then `pdata` may either point to a `NULL` terminated array of length
+        /// zero or be `NULL`.
         /// </para>
         /// </remarks>
         /// <param name="reservedSize">
-        /// number of pointers preallocated.
-        ///     If @null_terminated is %TRUE, the actually allocated
+        /// the number of pointers preallocated.
+        ///     If @null_terminated is `TRUE`, the actually allocated
         ///     buffer size is @reserved_size plus 1, unless @reserved_size
         ///     is zero, in which case no initial buffer gets allocated.
         /// </param>
         /// <param name="elementFreeFunc">
-        /// A function to free elements with
-        ///     destroy @array or %NULL
+        /// a function to free elements during
+        ///     destruction of @array
         /// </param>
         /// <param name="nullTerminated">
-        /// whether to make the array as %NULL terminated.
+        /// if true, make the array `NULL` terminated
         /// </param>
         /// <returns>
-        /// A new #GPtrArray
+        /// The new `GPtrArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.74")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -658,38 +665,40 @@ namespace GISharp.Lib.GLib
         GISharp.Runtime.Boolean nullTerminated);
 
         /// <summary>
-        /// Creates a new #GPtrArray with @data as pointers, @len as length and a
+        /// Creates a new `GPtrArray` with @data as pointers, @len as length and a
         /// reference count of 1.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This avoids having to copy such data manually. @data will eventually be
-        /// freed using g_free(), so must have been allocated with a suitable allocator.
+        /// This avoids having to copy such data manually.
+        /// After this call, @data belongs to the `GPtrArray` and may no longer be
+        /// modified by the caller. The memory of @data has to be dynamically
+        /// allocated and will eventually be freed with [func@GLib.free].
         /// </para>
         /// <para>
         /// It also sets @element_free_func for freeing each element when the array is
-        /// destroyed either via g_ptr_array_unref(), when g_ptr_array_free() is called
-        /// with @free_segment set to %TRUE or when removing elements.
+        /// destroyed either via [func@GLib.PtrArray.unref], when
+        /// [func@GLib.PtrArray.free] is called with @free_segment set to true or when
+        /// removing elements.
         /// </para>
         /// <para>
-        /// Do not use it if @len is greater than %G_MAXUINT. #GPtrArray
-        /// stores the length of its data in #guint, which may be shorter than
-        /// #gsize.
+        /// Do not use it if @len is greater than [`G_MAXUINT`](types.html#guint).
+        /// `GPtrArray` stores the length of its data in `guint`, which may be shorter
+        /// than `gsize`.
         /// </para>
         /// </remarks>
         /// <param name="data">
-        /// an array of pointers,
-        ///    or %NULL for an empty array
+        /// an array of pointers
         /// </param>
         /// <param name="len">
         /// the number of pointers in @data
         /// </param>
         /// <param name="elementFreeFunc">
-        /// A function to free elements on @array
-        ///   destruction or %NULL
+        /// a function to free elements on @array
+        ///   destruction
         /// </param>
         /// <returns>
-        /// A new #GPtrArray
+        /// The new `GPtrArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -711,39 +720,42 @@ namespace GISharp.Lib.GLib
         delegate* unmanaged[Cdecl]<System.IntPtr, void> elementFreeFunc);
 
         /// <summary>
-        /// Creates a new #GPtrArray with @data as pointers, computing the length of it
+        /// Creates a new `GPtrArray` with @data as pointers, computing the length of it
         /// and setting the reference count to 1.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This avoids having to copy such data manually. @data will eventually be
-        /// freed using g_free(), so must have been allocated with a suitable allocator.
+        /// This avoids having to copy such data manually.
+        /// After this call, @data belongs to the `GPtrArray` and may no longer be
+        /// modified by the caller. The memory of @data has to be dynamically
+        /// allocated and will eventually be freed with [func@GLib.free].
         /// </para>
         /// <para>
-        /// The length is calculated by iterating through @data until the first %NULL
+        /// The length is calculated by iterating through @data until the first `NULL`
         /// element is found.
         /// </para>
         /// <para>
         /// It also sets @element_free_func for freeing each element when the array is
-        /// destroyed either via g_ptr_array_unref(), when g_ptr_array_free() is called
-        /// with @free_segment set to %TRUE or when removing elements.
+        /// destroyed either via [func@GLib.PtrArray.unref], when
+        /// [func@GLib.PtrArray.free] is called with @free_segment set to true or when
+        /// removing elements.
         /// </para>
         /// <para>
-        /// Do not use it if the @data length is greater than %G_MAXUINT. #GPtrArray
-        /// stores the length of its data in #guint, which may be shorter than
-        /// #gsize.
+        /// Do not use it if the @data length is greater than
+        /// [`G_MAXUINT`](types.html#guint). `GPtrArray` stores the length of its data
+        /// in `guint`, which may be shorter than `gsize`.
         /// </para>
         /// </remarks>
         /// <param name="data">
         /// an array
-        ///  of pointers, %NULL terminated, or %NULL for an empty array
+        ///  of pointers, `NULL` terminated
         /// </param>
         /// <param name="elementFreeFunc">
         /// a function to free elements on @array
-        ///   destruction or %NULL
+        ///   destruction
         /// </param>
         /// <returns>
-        /// A new #GPtrArray
+        /// The new `GPtrArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -762,17 +774,17 @@ namespace GISharp.Lib.GLib
         delegate* unmanaged[Cdecl]<System.IntPtr, void> elementFreeFunc);
 
         /// <summary>
-        /// Creates a new #GPtrArray with a reference count of 1 and use
+        /// Creates a new `GPtrArray` with a reference count of 1 and use
         /// @element_free_func for freeing each element when the array is destroyed
-        /// either via g_ptr_array_unref(), when g_ptr_array_free() is called with
-        /// @free_segment set to %TRUE or when removing elements.
+        /// either via [func@GLib.PtrArray.unref], when [func@GLib.PtrArray.free] is
+        /// called with @free_segment set to true or when removing elements.
         /// </summary>
         /// <param name="elementFreeFunc">
-        /// A function to free elements with
-        ///     destroy @array or %NULL
+        /// a function to free elements with
+        ///     destroy @array
         /// </param>
         /// <returns>
-        /// A new #GPtrArray
+        /// The new `GPtrArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.22")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -788,24 +800,23 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Removes the first occurrence of the given pointer from the pointer
         /// array. The following elements are moved down one place. If @array
-        /// has a non-%NULL #GDestroyNotify function it is called for the
+        /// has a non-`NULL` [callback@GLib.DestroyNotify] function it is called for the
         /// removed element.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// It returns %TRUE if the pointer was removed, or %FALSE if the
+        /// It returns true if the pointer was removed, or false if the
         /// pointer was not found.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="data">
         /// the pointer to remove
         /// </param>
         /// <returns>
-        /// %TRUE if the pointer is removed, %FALSE if the pointer
-        ///     is not found in the array
+        /// true if the pointer is found and removed; false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -824,23 +835,23 @@ namespace GISharp.Lib.GLib
         /// Removes the first occurrence of the given pointer from the pointer
         /// array. The last element in the array is used to fill in the space,
         /// so this function does not preserve the order of the array. But it
-        /// is faster than g_ptr_array_remove(). If @array has a non-%NULL
-        /// #GDestroyNotify function it is called for the removed element.
+        /// is faster than [func@GLib.PtrArray.remove]. If @array has a non-`NULL`
+        /// [callback@GLib.DestroyNotify] function it is called for the removed element.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// It returns %TRUE if the pointer was removed, or %FALSE if the
+        /// It returns true if the pointer was removed, or false if the
         /// pointer was not found.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="data">
         /// the pointer to remove
         /// </param>
         /// <returns>
-        /// %TRUE if the pointer was found in the array
+        /// true if the pointer is found and removed; false otherwise
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
@@ -858,18 +869,20 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Removes the pointer at the given index from the pointer array.
         /// The following elements are moved down one place. If @array has
-        /// a non-%NULL #GDestroyNotify function it is called for the removed
+        /// a non-`NULL` [callback@GLib.DestroyNotify] function it is called for the
+        /// removed
         /// element. If so, the return value from this function will potentially point
-        /// to freed memory (depending on the #GDestroyNotify implementation).
+        /// to freed memory (depending on the [callback@GLib.DestroyNotify]
+        /// implementation).
         /// </summary>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="index">
         /// the index of the pointer to remove
         /// </param>
         /// <returns>
-        /// the pointer which was removed
+        /// The pointer which was removed
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
@@ -888,19 +901,20 @@ namespace GISharp.Lib.GLib
         /// Removes the pointer at the given index from the pointer array.
         /// The last element in the array is used to fill in the space, so
         /// this function does not preserve the order of the array. But it
-        /// is faster than g_ptr_array_remove_index(). If @array has a non-%NULL
-        /// #GDestroyNotify function it is called for the removed element. If so, the
+        /// is faster than [func@GLib.PtrArray.remove_index]. If @array has a non-`NULL`
+        /// [callback@GLib.DestroyNotify] function it is called for the removed element.
+        /// If so, the
         /// return value from this function will potentially point to freed memory
-        /// (depending on the #GDestroyNotify implementation).
+        /// (depending on the [callback@GLib.DestroyNotify] implementation).
         /// </summary>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="index">
         /// the index of the pointer to remove
         /// </param>
         /// <returns>
-        /// the pointer which was removed
+        /// The pointer which was removed
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
@@ -917,12 +931,12 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Removes the given number of pointers starting at the given index
-        /// from a #GPtrArray. The following elements are moved to close the
-        /// gap. If @array has a non-%NULL #GDestroyNotify function it is
+        /// from a `GPtrArray`. The following elements are moved to close the
+        /// gap. If @array has a non-`NULL` [callback@GLib.DestroyNotify] function it is
         /// called for the removed elements.
         /// </summary>
         /// <param name="array">
-        /// a @GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="index">
         /// the index of the first pointer to remove
@@ -931,14 +945,14 @@ namespace GISharp.Lib.GLib
         /// the number of pointers to remove
         /// </param>
         /// <returns>
-        /// the @array
+        /// The @array
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.4")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.PtrArray" type="GPtrArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GLib.PtrArray.UnmanagedStruct* g_ptr_array_remove_range(
         /* <array name="GLib.PtrArray" type="GPtrArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
@@ -954,15 +968,15 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Sets a function for freeing each element when @array is destroyed
-        /// either via g_ptr_array_unref(), when g_ptr_array_free() is called
-        /// with @free_segment set to %TRUE or when removing elements.
+        /// either via [func@GLib.PtrArray.unref], when [func@GLib.PtrArray.free] is
+        /// called with @free_segment set to true or when removing elements.
         /// </summary>
         /// <param name="array">
-        /// A #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="elementFreeFunc">
-        /// A function to free elements with
-        ///     destroy @array or %NULL
+        /// a function to free elements during
+        ///     destruction of @array
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.22")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -980,12 +994,12 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Sets the size of the array. When making the array larger,
-        /// newly-added elements will be set to %NULL. When making it smaller,
-        /// if @array has a non-%NULL #GDestroyNotify function then it will be
-        /// called for the removed elements.
+        /// newly-added elements will be set to `NULL`. When making it smaller,
+        /// if @array has a non-`NULL` [callback@GLib.DestroyNotify] function then it
+        /// will be called for the removed elements.
         /// </summary>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="length">
         /// the new length of the pointer array
@@ -1004,16 +1018,16 @@ namespace GISharp.Lib.GLib
         int length);
 
         /// <summary>
-        /// Creates a new #GPtrArray with @reserved_size pointers preallocated
+        /// Creates a new `GPtrArray` with @reserved_size pointers preallocated
         /// and a reference count of 1. This avoids frequent reallocation, if
         /// you are going to add many pointers to the array. Note however that
         /// the size of the array is still 0.
         /// </summary>
         /// <param name="reservedSize">
-        /// number of pointers preallocated
+        /// the number of pointers preallocated
         /// </param>
         /// <returns>
-        /// the new #GPtrArray
+        /// The new `GPtrArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.PtrArray" type="GPtrArray*" is-pointer="1">
@@ -1026,23 +1040,24 @@ namespace GISharp.Lib.GLib
         uint reservedSize);
 
         /// <summary>
-        /// Sorts the array, using @compare_func which should be a qsort()-style
+        /// Sorts the array, using @compare_func which should be a `qsort()`-style
         /// comparison function (returns less than zero for first arg is less
         /// than second arg, zero for equal, greater than zero if first arg is
         /// greater than second arg).
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Note that the comparison function for g_ptr_array_sort() doesn't
+        /// Note that the comparison function for [func@GLib.PtrArray.sort] doesn’t
         /// take the pointers from the array as arguments, it takes pointers to
         /// the pointers in the array.
         /// </para>
         /// <para>
-        /// Use g_ptr_array_sort_with_data() if you want to use normal
-        /// #GCompareFuncs, otherwise here is a full example of use:
+        /// Use [func@GLib.PtrArray.sort_values] if you want to use normal
+        /// [callback@GLib.CompareFunc] instances, otherwise here is a full example of
+        /// use:
         /// </para>
         /// <para>
-        /// |[&lt;!-- language="C" --&gt;
+        /// ```c
         /// typedef struct
         /// {
         ///   gchar *name;
@@ -1069,17 +1084,17 @@ namespace GISharp.Lib.GLib
         /// ...
         /// // now sort it with
         /// g_ptr_array_sort (file_list, sort_filelist);
-        /// ]|
+        /// ```
         /// </para>
         /// <para>
         /// This is guaranteed to be a stable sort since version 2.32.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="compareFunc">
-        /// comparison function
+        /// a comparison function
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -1091,11 +1106,11 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array,
         /* <type name="CompareFunc" type="GCompareFunc" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none scope:call direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, int> compareFunc);
 
         /// <summary>
-        /// Sorts the array, using @compare_func which should be a qsort()-style
+        /// Sorts the array, using @compare_func which should be a `qsort()`-style
         /// comparison function (returns less than zero for first arg is less
         /// than second arg, zero for equal, greater than zero if first arg is
         /// greater than second arg).
@@ -1106,10 +1121,10 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="compareFunc">
-        /// a #GCompareFunc comparison function
+        /// a comparison function
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1122,12 +1137,12 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array,
         /* <type name="CompareFunc" type="GCompareFunc" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none scope:call direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, int> compareFunc);
 
         /// <summary>
-        /// Like g_ptr_array_sort_values(), but the comparison function has an extra
-        /// user data argument.
+        /// Like [func@GLib.PtrArray.sort_values], but the comparison function has an
+        /// extra user data argument.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -1135,13 +1150,13 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="compareFunc">
-        /// a #GCompareDataFunc comparison function
+        /// a comparison function
         /// </param>
         /// <param name="userData">
-        /// data to pass to @compare_func
+        /// the data to pass to @compare_func
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1154,28 +1169,29 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array,
         /* <type name="CompareDataFunc" type="GCompareDataFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr, int> compareFunc,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr userData);
 
         /// <summary>
-        /// Like g_ptr_array_sort(), but the comparison function has an extra
+        /// Like [func@GLib.PtrArray.sort], but the comparison function has an extra
         /// user data argument.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Note that the comparison function for g_ptr_array_sort_with_data()
-        /// doesn't take the pointers from the array as arguments, it takes
+        /// Note that the comparison function for [func@GLib.PtrArray.sort_with_data]
+        /// doesn’t take the pointers from the array as arguments, it takes
         /// pointers to the pointers in the array.
         /// </para>
         /// <para>
-        /// Use g_ptr_array_sort_with_data() if you want to use normal
-        /// #GCompareDataFuncs, otherwise here is a full example of use:
+        /// Use [func@GLib.PtrArray.sort_values_with_data] if you want to use normal
+        /// [callback@GLib.CompareDataFunc] instances, otherwise here is a full example
+        /// of use:
         /// </para>
         /// <para>
-        /// |[&lt;!-- language="C" --&gt;
+        /// ```c
         /// typedef enum { SORT_NAME, SORT_SIZE } SortMode;
         /// </para>
         /// <para>
@@ -1223,20 +1239,20 @@ namespace GISharp.Lib.GLib
         /// g_ptr_array_sort_with_data (file_list,
         ///                             sort_filelist,
         ///                             GINT_TO_POINTER (sort_mode));
-        /// ]|
+        /// ```
         /// </para>
         /// <para>
         /// This is guaranteed to be a stable sort since version 2.32.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="compareFunc">
-        /// comparison function
+        /// a comparison function
         /// </param>
         /// <param name="userData">
-        /// data to pass to @compare_func
+        /// the data to pass to @compare_func
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -1248,7 +1264,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array,
         /* <type name="CompareDataFunc" type="GCompareDataFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr, int> compareFunc,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -1261,18 +1277,18 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// Note that if the array is %NULL terminated this may still return
-        /// %NULL if the length of the array was zero and pdata was not yet
+        /// Note that if the array is `NULL` terminated this may still return
+        /// `NULL` if the length of the array was zero and pdata was not yet
         /// allocated.
         /// </para>
         /// <para>
-        /// Even if set, the #GDestroyNotify function will never be called
+        /// Even if set, the [callback@GLib.DestroyNotify] function will never be called
         /// on the current contents of the array and the caller is
         /// responsible for freeing the array elements.
         /// </para>
         /// <para>
         /// An example of use:
-        /// |[&lt;!-- language="C" --&gt;
+        /// ```c
         /// g_autoptr(GPtrArray) chunk_buffer = g_ptr_array_new_with_free_func (g_bytes_unref);
         /// </para>
         /// <para>
@@ -1309,26 +1325,27 @@ namespace GISharp.Lib.GLib
         /// // After calling g_ptr_array_steal(), the pointer array can be reused for the
         /// // next set of chunks.
         /// g_assert (chunk_buffer-&gt;len == 0);
-        /// ]|
+        /// ```
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GPtrArray.
+        /// a pointer array
         /// </param>
         /// <param name="len">
-        /// pointer to retrieve the number of
+        /// a pointer to retrieve the number of
         ///    elements of the original array
         /// </param>
         /// <returns>
-        /// the element data, which should be
-        ///     freed using g_free(). This may be %NULL if the array doesn’t have any
-        ///     elements (i.e. if `*len` is zero).
+        /// The allocated element data.
+        ///   This may be `NULL`if the array doesn’t have any elements (i.e. if `*len` is zero).
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.64")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="gpointer" type="gpointer*" is-pointer="1" /> */
+        /* <array length="1" zero-terminated="0" type="gpointer*" is-pointer="1">
+*   <type name="gpointer" type="gpointer" is-pointer="1" />
+* </array> */
         /* transfer-ownership:full nullable:1 direction:in */
-        private static extern System.IntPtr g_ptr_array_steal(
+        private static extern System.IntPtr* g_ptr_array_steal(
         /* <array name="GLib.PtrArray" type="GPtrArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
@@ -1340,18 +1357,19 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Removes the pointer at the given index from the pointer array.
-        /// The following elements are moved down one place. The #GDestroyNotify for
+        /// The following elements are moved down one place. The
+        /// [callback@GLib.DestroyNotify] for
         /// @array is *not* called on the removed element; ownership is transferred to
         /// the caller of this function.
         /// </summary>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="index">
         /// the index of the pointer to steal
         /// </param>
         /// <returns>
-        /// the pointer which was removed
+        /// The pointer which was removed
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.58")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1371,18 +1389,19 @@ namespace GISharp.Lib.GLib
         /// Removes the pointer at the given index from the pointer array.
         /// The last element in the array is used to fill in the space, so
         /// this function does not preserve the order of the array. But it
-        /// is faster than g_ptr_array_steal_index(). The #GDestroyNotify for @array is
+        /// is faster than [func@GLib.PtrArray.steal_index]. The
+        /// [callback@GLib.DestroyNotify] for @array is
         /// *not* called on the removed element; ownership is transferred to the caller
         /// of this function.
         /// </summary>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <param name="index">
         /// the index of the pointer to steal
         /// </param>
         /// <returns>
-        /// the pointer which was removed
+        /// The pointer which was removed
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.58")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1407,10 +1426,10 @@ namespace GISharp.Lib.GLib
         /// This function is thread-safe and may be called from any thread.
         /// </summary>
         /// <param name="array">
-        /// a #GPtrArray
+        /// a pointer array
         /// </param>
         /// <returns>
-        /// The passed in #GPtrArray
+        /// The passed in `GPtrArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.22")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1434,11 +1453,11 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Atomically decrements the reference count of @array by one. If the
         /// reference count drops to 0, the effect is the same as calling
-        /// g_ptr_array_free() with @free_segment set to %TRUE. This function
+        /// [func@GLib.PtrArray.free] with @free_segment set to true. This function
         /// is thread-safe and may be called from any thread.
         /// </summary>
         /// <param name="array">
-        /// A #GPtrArray
+        /// a pointer array
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.22")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -1448,7 +1467,7 @@ namespace GISharp.Lib.GLib
         /* <array name="GLib.PtrArray" type="GPtrArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GLib.PtrArray.UnmanagedStruct* array);
 
         /// <inheritdoc/>

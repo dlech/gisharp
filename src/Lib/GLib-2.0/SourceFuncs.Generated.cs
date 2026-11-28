@@ -14,7 +14,7 @@ namespace GISharp.Lib.GLib
         private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, GISharp.Runtime.Boolean> check;
 
         /// <include file="SourceFuncs.xmldoc" path="declaration/member[@name='SourceFuncs.dispatch']/*" />
-        private readonly System.IntPtr dispatch;
+        private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean>, System.IntPtr, GISharp.Runtime.Boolean> dispatch;
 
         /// <include file="SourceFuncs.xmldoc" path="declaration/member[@name='SourceFuncs.finalize']/*" />
         private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, void> finalize;

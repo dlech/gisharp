@@ -1,0 +1,8 @@
+
+### FileMeasureProgressCallback ###
+
+# user data parameter is not annotated as (closure) upstream
+- !set-attribute
+  name: closure
+  value: 4
+  xpath: gi:repository/gi:namespace/gi:callback[@name='FileMeasureProgressCallback']/gi:parameters/gi:parameter[@name='data']

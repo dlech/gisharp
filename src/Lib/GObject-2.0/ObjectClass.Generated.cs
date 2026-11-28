@@ -519,6 +519,7 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
             var ret_ = g_object_class_find_property(oclass_,propertyName_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -564,14 +565,14 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
         /// </para>
         /// <para>
         ///   obj_properties[PROP_FOO] =
-        ///     g_param_spec_int ("foo", "Foo", "Foo",
+        ///     g_param_spec_int ("foo", NULL, NULL,
         ///                       -1, G_MAXINT,
         ///                       0,
         ///                       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
         /// </para>
         /// <para>
         ///   obj_properties[PROP_BAR] =
-        ///     g_param_spec_string ("bar", "Bar", "Bar",
+        ///     g_param_spec_string ("bar", NULL, NULL,
         ///                          NULL,
         ///                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
         /// </para>
@@ -641,6 +642,7 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
                 var nPspecs_ = (uint)pspecs.Length;
                 g_object_class_install_properties(oclass_, nPspecs_, pspecs_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -693,6 +695,8 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
             g_object_class_install_property(oclass_, propertyId_, pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(pspec);
         }
 
         /// <summary>
@@ -731,6 +735,7 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
             var ret_ = g_object_class_list_properties(oclass_,&nProperties_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.WeakCPtrArray<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, (int)nProperties_, GISharp.Runtime.Transfer.Container);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -791,6 +796,7 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
             var name_ = (byte*)name.UnsafeHandle;
             g_object_class_override_property(oclass_, propertyId_, name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
     }
 }

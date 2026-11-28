@@ -165,7 +165,25 @@ namespace GISharp.Lib.Gtk
         Window = 77,
         /// <include file="AccessibleRole.xmldoc" path="declaration/member[@name='AccessibleRole.ToggleButton']/*" />
         [GISharp.Runtime.SinceAttribute("4.10")]
-        ToggleButton = 78
+        ToggleButton = 78,
+        /// <include file="AccessibleRole.xmldoc" path="declaration/member[@name='AccessibleRole.Application']/*" />
+        [GISharp.Runtime.SinceAttribute("4.12")]
+        Application = 79,
+        /// <include file="AccessibleRole.xmldoc" path="declaration/member[@name='AccessibleRole.Paragraph']/*" />
+        [GISharp.Runtime.SinceAttribute("4.14")]
+        Paragraph = 80,
+        /// <include file="AccessibleRole.xmldoc" path="declaration/member[@name='AccessibleRole.BlockQuote']/*" />
+        [GISharp.Runtime.SinceAttribute("4.14")]
+        BlockQuote = 81,
+        /// <include file="AccessibleRole.xmldoc" path="declaration/member[@name='AccessibleRole.Article']/*" />
+        [GISharp.Runtime.SinceAttribute("4.14")]
+        Article = 82,
+        /// <include file="AccessibleRole.xmldoc" path="declaration/member[@name='AccessibleRole.Comment']/*" />
+        [GISharp.Runtime.SinceAttribute("4.14")]
+        Comment = 83,
+        /// <include file="AccessibleRole.xmldoc" path="declaration/member[@name='AccessibleRole.Terminal']/*" />
+        [GISharp.Runtime.SinceAttribute("4.14")]
+        Terminal = 84
     }
 
     /// <summary>
@@ -175,7 +193,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_accessible_role_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_accessible_role_get_type();

@@ -6,3 +6,10 @@
   name: name
   value: from_compare_result
   xpath: gi:repository/gi:namespace/gi:enumeration[@name='Ordering']/gi:function[@name='from_cmpfunc']
+
+# not introspectable since GTK 4.22 (because of the C function pointer type),
+# but it is just a static helper that maps an int to an Ordering
+- !set-attribute
+  name: introspectable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:enumeration[@name='Ordering']/gi:function[@name='from_compare_result']

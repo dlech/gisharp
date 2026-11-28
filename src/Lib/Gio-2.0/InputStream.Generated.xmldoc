@@ -77,7 +77,7 @@ override one you must override all.
 </para>
 </remarks>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional cancellable object
@@ -126,7 +126,7 @@ On error -1 is returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> is se
 </remarks>
 <param name="buffer">
 
-    a buffer to read data into (which should be at least count bytes long).
+  a buffer to read data into (which should be at least count bytes long).
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -169,7 +169,7 @@ write your own loop around <see cref="InputStream.Read(System.Span{byte},GISharp
 </remarks>
 <param name="buffer">
 
-    a buffer to read data into (which should be at least count bytes long).
+  a buffer to read data into (which should be at least count bytes long).
 </param>
 <param name="bytesRead">
 location to store the number of bytes that was read from the stream
@@ -189,10 +189,10 @@ buffer starting at <paramref name="buffer"/>.
 </summary>
 <remarks>
 <para>
-This is the asynchronous equivalent of <see cref="InputStream.ReadAll(System.Span{byte},out int,GISharp.Lib.Gio.Cancellable)"/>.
+This is the asynchronous equivalent of [method<c>inputStream</c>.read_all].
 </para>
 <para>
-Call <see cref="InputStream.ReadAllFinish(GISharp.Lib.Gio.IAsyncResult,out int)"/> to collect the result.
+Call [method<c>inputStream</c>.read_all_finish] to collect the result.
 </para>
 <para>
 Any outstanding I/O request with higher priority (lower numerical
@@ -202,10 +202,10 @@ priority. Default priority is %G_PRIORITY_DEFAULT.
 </remarks>
 <param name="buffer">
 
-    a buffer to read data into (which should be at least count bytes long)
+  a buffer to read data into (which should be at least count bytes long)
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore
@@ -247,10 +247,10 @@ override one you must override all.
 </remarks>
 <param name="buffer">
 
-    a buffer to read data into (which should be at least count bytes long).
+  a buffer to read data into (which should be at least count bytes long).
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority]
+the [I/O priority](iface.AsyncResult.html#io-priority)
 of the request.
 </param>
 <param name="cancellable">
@@ -338,7 +338,7 @@ priority. Default priority is %G_PRIORITY_DEFAULT.
 the number of bytes that will be read from the stream
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -429,7 +429,7 @@ However, if you override one, you must override all.
 the number of bytes that will be skipped from the stream
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -454,10 +454,11 @@ override one you must override all.
 </para>
 </remarks>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-callback to call when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional cancellable object
@@ -520,14 +521,15 @@ override one you must override all.
 </remarks>
 <param name="buffer">
 
-    a buffer to read data into (which should be at least count bytes long).
+  a buffer to read data into (which should be at least count bytes long).
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority]
+the [I/O priority](iface.AsyncResult.html#io-priority)
 of the request.
 </param>
 <param name="callback">
-callback to call when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -628,10 +630,11 @@ However, if you override one, you must override all.
 the number of bytes that will be skipped from the stream
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="callback">
-callback to call when the request is satisfied
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
@@ -655,18 +658,21 @@ On error
 
 <member name='InputStream'>
 <summary>
-<see cref="InputStream"/> has functions to read from a stream (<see cref="InputStream.Read(System.Span{byte},GISharp.Lib.Gio.Cancellable)"/>),
-to close a stream (<see cref="InputStream.Close(GISharp.Lib.Gio.Cancellable)"/>) and to skip some content
-(<see cref="InputStream.Skip(int,GISharp.Lib.Gio.Cancellable)"/>).
+`GInputStream` is a base class for implementing streaming input.
 </summary>
 <remarks>
 <para>
-To copy the content of an input stream to an output stream without
-manually handling the reads and writes, use <see cref="OutputStream.Splice(GISharp.Lib.Gio.InputStream,GISharp.Lib.Gio.OutputStreamSpliceFlags,GISharp.Lib.Gio.Cancellable)"/>.
+It has functions to read from a stream ([method<c>gio</c>.InputStream.read]),
+to close a stream ([method<c>gio</c>.InputStream.close]) and to skip some content
+([method<c>gio</c>.InputStream.skip]).
 </para>
 <para>
-See the documentation for <see cref="IOStream"/> for details of thread safety of
-streaming APIs.
+To copy the content of an input stream to an output stream without
+manually handling the reads and writes, use [method<c>gio</c>.OutputStream.splice].
+</para>
+<para>
+See the documentation for [class<c>gio</c>.IOStream] for details of thread safety
+of streaming APIs.
 </para>
 <para>
 All of these functions have async variants too.

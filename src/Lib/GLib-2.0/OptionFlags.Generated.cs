@@ -27,6 +27,9 @@ namespace GISharp.Lib.GLib
         OptionalArg = 0b0000_0000_0000_0000_0000_0000_0010_0000,
         /// <include file="OptionFlags.xmldoc" path="declaration/member[@name='OptionFlags.NoAlias']/*" />
         [GISharp.Runtime.SinceAttribute("2.8")]
-        NoAlias = 0b0000_0000_0000_0000_0000_0000_0100_0000
+        NoAlias = 0b0000_0000_0000_0000_0000_0000_0100_0000,
+        /// <include file="OptionFlags.xmldoc" path="declaration/member[@name='OptionFlags.Deprecated']/*" />
+        [GISharp.Runtime.SinceAttribute("2.84")]
+        Deprecated = 0b0000_0000_0000_0000_0000_0000_1000_0000
     }
 }

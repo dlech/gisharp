@@ -58,6 +58,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_function_info_get_flags(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.GIRepository.FunctionInfoFlags)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -90,6 +91,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_function_info_get_property(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GIRepository.PropertyInfo.GetInstance<GISharp.Lib.GIRepository.PropertyInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -120,6 +122,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_function_info_get_symbol(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -151,6 +154,7 @@ namespace GISharp.Lib.GIRepository
             var ret_ = g_function_info_get_vfunc(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GIRepository.VFuncInfo.GetInstance<GISharp.Lib.GIRepository.VFuncInfo>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

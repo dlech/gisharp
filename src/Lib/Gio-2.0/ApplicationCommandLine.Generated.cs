@@ -26,20 +26,24 @@ namespace GISharp.Lib.Gio
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.Arguments_']/*" />
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("arguments", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public GISharp.Lib.GLib.Variant? Arguments_ { set => SetProperty("arguments", value); }
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.IsRemote_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("is-remote")]
         public bool IsRemote_ { get => (bool)GetProperty("is-remote")!; }
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.Options_']/*" />
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("options", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public GISharp.Lib.GLib.Variant? Options_ { set => SetProperty("options", value); }
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.PlatformData_']/*" />
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("platform-data", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public GISharp.Lib.GLib.Variant? PlatformData_ { set => SetProperty("platform-data", value); }
 
@@ -131,7 +135,56 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_command_line_create_file_for_arg(cmdline_,arg_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
+        }
+
+        /// <summary>
+        /// Signals that command line processing is completed.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// For remote invocation, it causes the invoking process to terminate.
+        /// </para>
+        /// <para>
+        /// For local invocation, it does nothing.
+        /// </para>
+        /// <para>
+        /// This method should be called in the [signal@Gio.Application::command-line]
+        /// handler, after the exit status is set and all messages are printed.
+        /// </para>
+        /// <para>
+        /// After this call, g_application_command_line_set_exit_status() has no effect.
+        /// Subsequent calls to this method are no-ops.
+        /// </para>
+        /// <para>
+        /// This method is automatically called when the #GApplicationCommandLine
+        /// object is disposed — so you can omit the call in non-garbage collected
+        /// languages.
+        /// </para>
+        /// </remarks>
+        /// <param name="cmdline">
+        /// a #GApplicationCommandLine
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void g_application_command_line_done(
+        /* <type name="ApplicationCommandLine" type="GApplicationCommandLine*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline);
+        partial void CheckDoneArgs();
+
+        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.Done()']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        public void Done()
+        {
+            CheckDoneArgs();
+            var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
+            g_application_command_line_done(cmdline_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -186,6 +239,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_command_line_get_arguments(cmdline_,&argc_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.CPtrArray<GISharp.Runtime.Filename>((System.IntPtr)ret_, (int)argc_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -227,6 +281,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_command_line_get_cwd(cmdline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -264,7 +319,7 @@ namespace GISharp.Lib.Gio
         /* <array type="const gchar* const*" zero-terminated="1" is-pointer="1">
 *   <type name="filename" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern byte** g_application_command_line_get_environ(
         /* <type name="ApplicationCommandLine" type="GApplicationCommandLine*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -279,6 +334,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_command_line_get_environ(cmdline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Filename>(ret_, -1);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -310,6 +366,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_command_line_get_exit_status(cmdline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -340,6 +397,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_command_line_get_is_remote(cmdline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -386,6 +444,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_command_line_get_options_dict(cmdline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.VariantDict.GetInstance<GISharp.Lib.GLib.VariantDict>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -431,6 +490,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_command_line_get_platform_data(cmdline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -474,6 +534,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_command_line_get_stdin(cmdline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.InputStream.GetInstance<GISharp.Lib.Gio.InputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -526,7 +587,90 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_command_line_getenv(cmdline_,name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
+        }
+
+        /// <summary>
+        /// Prints a message using the stdout print handler in the invoking process.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Unlike g_application_command_line_print(), @message is not a `printf()`-style
+        /// format string. Use this function if @message contains text you don't have
+        /// control over, that could include `printf()` escape sequences.
+        /// </para>
+        /// </remarks>
+        /// <param name="cmdline">
+        /// a #GApplicationCommandLine
+        /// </param>
+        /// <param name="message">
+        /// the message
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void g_application_command_line_print_literal(
+        /* <type name="ApplicationCommandLine" type="GApplicationCommandLine*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline,
+        /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* message);
+        partial void CheckPrintLiteralArgs(GISharp.Runtime.UnownedUtf8 message);
+
+        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.PrintLiteral(GISharp.Runtime.UnownedUtf8)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        public void PrintLiteral(GISharp.Runtime.UnownedUtf8 message)
+        {
+            CheckPrintLiteralArgs(message);
+            var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
+            var message_ = (byte*)message.UnsafeHandle;
+            g_application_command_line_print_literal(cmdline_, message_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Prints a message using the stderr print handler in the invoking process.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Unlike g_application_command_line_printerr(), @message is not
+        /// a `printf()`-style format string. Use this function if @message contains text
+        /// you don't have control over, that could include `printf()` escape sequences.
+        /// </para>
+        /// </remarks>
+        /// <param name="cmdline">
+        /// a #GApplicationCommandLine
+        /// </param>
+        /// <param name="message">
+        /// the message
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void g_application_command_line_printerr_literal(
+        /* <type name="ApplicationCommandLine" type="GApplicationCommandLine*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline,
+        /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* message);
+        partial void CheckPrinterrLiteralArgs(GISharp.Runtime.UnownedUtf8 message);
+
+        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.PrinterrLiteral(GISharp.Runtime.UnownedUtf8)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        public void PrinterrLiteral(GISharp.Runtime.UnownedUtf8 message)
+        {
+            CheckPrinterrLiteralArgs(message);
+            var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
+            var message_ = (byte*)message.UnsafeHandle;
+            g_application_command_line_printerr_literal(cmdline_, message_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -556,6 +700,10 @@ namespace GISharp.Lib.Gio
         /// always zero.  If the application use count is zero, though, the exit
         /// status of the local #GApplicationCommandLine is used.
         /// </para>
+        /// <para>
+        /// This method is a no-op if g_application_command_line_done() has
+        /// been called.
+        /// </para>
         /// </remarks>
         /// <param name="cmdline">
         /// a #GApplicationCommandLine
@@ -584,6 +732,18 @@ namespace GISharp.Lib.Gio
             var exitStatus_ = (int)exitStatus;
             g_application_command_line_set_exit_status(cmdline_, exitStatus_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoDone()']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedDone))]
+        protected virtual void DoDone()
+        {
+            var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
+            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedDone>(_GType)!(cmdline_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoGetStdin()']/*" />
@@ -595,10 +755,12 @@ namespace GISharp.Lib.Gio
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedGetStdin>(_GType)!(cmdline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.InputStream.GetInstance<GISharp.Lib.Gio.InputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoPrintLiteral(GISharp.Runtime.UnownedUtf8)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedPrintLiteral))]
         protected virtual void DoPrintLiteral(GISharp.Runtime.UnownedUtf8 message)
         {
@@ -606,9 +768,11 @@ namespace GISharp.Lib.Gio
             var message_ = (byte*)message.UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedPrintLiteral>(_GType)!(cmdline_, message_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoPrinterrLiteral(GISharp.Runtime.UnownedUtf8)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedPrinterrLiteral))]
         protected virtual void DoPrinterrLiteral(GISharp.Runtime.UnownedUtf8 message)
         {
@@ -616,6 +780,7 @@ namespace GISharp.Lib.Gio
             var message_ = (byte*)message.UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedPrinterrLiteral>(_GType)!(cmdline_, message_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
     }
 }

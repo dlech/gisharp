@@ -4,6 +4,7 @@
 namespace GISharp.Lib.GLib
 {
     /// <include file="UnicodeType.xmldoc" path="declaration/member[@name='UnicodeType']/*" />
+    [GISharp.Runtime.GTypeAttribute("GUnicodeType", IsProxyForUnmanagedType = true)]
     public enum UnicodeType
     {
         /// <include file="UnicodeType.xmldoc" path="declaration/member[@name='UnicodeType.Control']/*" />
@@ -66,5 +67,18 @@ namespace GISharp.Lib.GLib
         ParagraphSeparator = 28,
         /// <include file="UnicodeType.xmldoc" path="declaration/member[@name='UnicodeType.SpaceSeparator']/*" />
         SpaceSeparator = 29
+    }
+
+    /// <summary>
+    /// Extension methods for <see cref="UnicodeType"/>.
+    /// </summary>
+    public static unsafe partial class UnicodeTypeExtensions
+    {
+        private static readonly GISharp.Runtime.GType _GType = g_unicode_type_get_type();
+
+        [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="GType" type="GType" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Runtime.GType g_unicode_type_get_type();
     }
 }

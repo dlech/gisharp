@@ -231,15 +231,10 @@ a #GVariant representing the state hint
 
 <member name='SimpleAction'>
 <summary>
-A <see cref="SimpleAction"/> is the obvious simple implementation of the <see cref="IAction"/>
-interface. This is the easiest way to create an action for purposes of
-adding it to a <see cref="SimpleAction"/>Group.
+A `GSimpleAction` is the obvious simple implementation of the
+[iface<c>gio</c>.Action] interface. This is the easiest way to create an action for
+purposes of adding it to a [class<c>gio</c>.SimpleActionGroup].
 </summary>
-<remarks>
-<para>
-See also #GtkAction.
-</para>
-</remarks>
 </member>
 
 </declaration>

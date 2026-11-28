@@ -4,6 +4,8 @@
 namespace GISharp.Lib.Gtk
 {
     /// <include file="DialogFlags.xmldoc" path="declaration/member[@name='DialogFlags']/*" />
+    [System.ObsoleteAttribute("There is no replacement.")]
+    [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
     [GISharp.Runtime.GTypeAttribute("GtkDialogFlags", IsProxyForUnmanagedType = true)]
     [System.FlagsAttribute]
     public enum DialogFlags : uint
@@ -23,7 +25,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_dialog_flags_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_dialog_flags_get_type();

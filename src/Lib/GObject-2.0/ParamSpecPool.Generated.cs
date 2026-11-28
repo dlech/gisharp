@@ -22,6 +22,33 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
+        /// Frees the resources allocated by a #GParamSpecPool.
+        /// </summary>
+        /// <param name="pool">
+        /// a #GParamSpecPool
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void g_param_spec_pool_free(
+        /* <type name="ParamSpecPool" type="GParamSpecPool*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        GISharp.Lib.GObject.ParamSpecPool.UnmanagedStruct* pool);
+
+        /// <inheritdoc/>
+        protected override void Dispose(bool disposing)
+        {
+            if (handle != System.IntPtr.Zero)
+            {
+                g_param_spec_pool_free((UnmanagedStruct*)handle);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
+
+            base.Dispose(disposing);
+        }
+
+        /// <summary>
         /// Inserts a #GParamSpec in the pool.
         /// </summary>
         /// <param name="pool">
@@ -57,6 +84,8 @@ namespace GISharp.Lib.GObject
             var ownerType_ = (GISharp.Runtime.GType)ownerType;
             g_param_spec_pool_insert(pool_, pspec_, ownerType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(pspec);
         }
 
         /// <summary>
@@ -104,6 +133,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_param_spec_pool_list(pool_,ownerType_,&nPspecsP_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.WeakCPtrArray<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, (int)nPspecsP_, GISharp.Runtime.Transfer.Container);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -145,6 +175,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_param_spec_pool_list_owned(pool_,ownerType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.GObject.ParamSpec>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.GObject.ParamSpec>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -197,6 +228,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_param_spec_pool_lookup(pool_,paramName_,ownerType_,walkAncestors_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -229,6 +261,8 @@ namespace GISharp.Lib.GObject
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
             g_param_spec_pool_remove(pool_, pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(pspec);
         }
     }
 }

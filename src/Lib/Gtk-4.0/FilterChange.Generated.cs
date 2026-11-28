@@ -12,7 +12,16 @@ namespace GISharp.Lib.Gtk
         /// <include file="FilterChange.xmldoc" path="declaration/member[@name='FilterChange.LessStrict']/*" />
         LessStrict = 1,
         /// <include file="FilterChange.xmldoc" path="declaration/member[@name='FilterChange.MoreStrict']/*" />
-        MoreStrict = 2
+        MoreStrict = 2,
+        /// <include file="FilterChange.xmldoc" path="declaration/member[@name='FilterChange.DifferentRewatch']/*" />
+        [GISharp.Runtime.SinceAttribute("4.20")]
+        DifferentRewatch = 3,
+        /// <include file="FilterChange.xmldoc" path="declaration/member[@name='FilterChange.LessStrictRewatch']/*" />
+        [GISharp.Runtime.SinceAttribute("4.20")]
+        LessStrictRewatch = 4,
+        /// <include file="FilterChange.xmldoc" path="declaration/member[@name='FilterChange.MoreStrictRewatch']/*" />
+        [GISharp.Runtime.SinceAttribute("4.20")]
+        MoreStrictRewatch = 5
     }
 
     /// <summary>
@@ -22,7 +31,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_filter_change_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_filter_change_get_type();

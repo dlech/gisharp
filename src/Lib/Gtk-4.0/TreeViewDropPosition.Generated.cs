@@ -4,6 +4,8 @@
 namespace GISharp.Lib.Gtk
 {
     /// <include file="TreeViewDropPosition.xmldoc" path="declaration/member[@name='TreeViewDropPosition']/*" />
+    [System.ObsoleteAttribute("There is no replacement.")]
+    [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
     [GISharp.Runtime.GTypeAttribute("GtkTreeViewDropPosition", IsProxyForUnmanagedType = true)]
     public enum TreeViewDropPosition
     {
@@ -24,7 +26,7 @@ namespace GISharp.Lib.Gtk
     {
         private static readonly GISharp.Runtime.GType _GType = gtk_tree_view_drop_position_get_type();
 
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_tree_view_drop_position_get_type();

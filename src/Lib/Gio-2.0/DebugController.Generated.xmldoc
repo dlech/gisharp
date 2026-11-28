@@ -9,24 +9,25 @@ the journal), <c>false</c> otherwise.
 
 <member name='IDebugController'>
 <summary>
-<see cref="IDebugController"/> is an interface to expose control of debugging features and
+`GDebugController` is an interface to expose control of debugging features and
 debug output.
 </summary>
 <remarks>
 <para>
-It is implemented on Linux using <see cref="IDebugController"/>DBus, which exposes a D-Bus
-interface to allow authenticated peers to control debug features in this
-process.
+It is implemented on Linux using [class<c>gio</c>.DebugControllerDBus], which
+exposes a D-Bus interface to allow authenticated peers to control debug
+features in this process.
 </para>
 <para>
 Whether debug output is enabled is exposed as
-<see cref="IDebugController"/>:debug-enabled. This controls g_log_set_debug_enabled() by
-default. Application code may connect to the #GObject::notify signal for it
+[property<c>gio</c>.DebugController:debug-enabled]. This controls
+[func<c>gLib</c>.log_set_debug_enabled] by default. Application code may
+connect to the [signal<c>gObject</c>.Object::notify] signal for it
 to control other parts of its debug infrastructure as necessary.
 </para>
 <para>
 If your application or service is using the default GLib log writer function,
-creating one of the built-in implementations of <see cref="IDebugController"/> should be
+creating one of the built-in implementations of `GDebugController` should be
 all that’s needed to dynamically enable or disable debug output.
 </para>
 </remarks>

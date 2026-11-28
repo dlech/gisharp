@@ -48,6 +48,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_object_interface_find_property(gIface_,propertyName_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(gIface);
             return ret;
         }
 
@@ -103,6 +104,8 @@ namespace GISharp.Lib.GObject
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
             g_object_interface_install_property(gIface_, pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(gIface);
+            System.GC.KeepAlive(pspec);
         }
 
         /// <summary>
@@ -120,10 +123,10 @@ namespace GISharp.Lib.GObject
         /// </param>
         /// <returns>
         /// a
-        ///          pointer to an array of pointers to #GParamSpec
-        ///          structures. The paramspecs are owned by GLib, but the
-        ///          array should be freed with g_free() when you are done with
-        ///          it.
+        ///   pointer to an array of pointers to #GParamSpec
+        ///   structures. The paramspecs are owned by GLib, but the
+        ///   array should be freed with g_free() when you are done with
+        ///   it.
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.4")]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -150,6 +153,7 @@ namespace GISharp.Lib.GObject
             var ret_ = g_object_interface_list_properties(gIface_,&nPropertiesP_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.WeakCPtrArray<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, (int)nPropertiesP_, GISharp.Runtime.Transfer.Container);
+            System.GC.KeepAlive(gIface);
             return ret;
         }
     }

@@ -38,6 +38,7 @@ namespace GISharp.Lib.GObject
                 var closure_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)closure.UnsafeHandle;
                 callback_(data_, closure_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(closure);
             }
 
             return managedCallback;

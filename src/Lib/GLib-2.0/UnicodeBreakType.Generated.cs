@@ -4,6 +4,7 @@
 namespace GISharp.Lib.GLib
 {
     /// <include file="UnicodeBreakType.xmldoc" path="declaration/member[@name='UnicodeBreakType']/*" />
+    [GISharp.Runtime.GTypeAttribute("GUnicodeBreakType", IsProxyForUnmanagedType = true)]
     public enum UnicodeBreakType
     {
         /// <include file="UnicodeBreakType.xmldoc" path="declaration/member[@name='UnicodeBreakType.Mandatory']/*" />
@@ -101,6 +102,37 @@ namespace GISharp.Lib.GLib
         EmojiModifier = 41,
         /// <include file="UnicodeBreakType.xmldoc" path="declaration/member[@name='UnicodeBreakType.ZeroWidthJoiner']/*" />
         [GISharp.Runtime.SinceAttribute("2.50")]
-        ZeroWidthJoiner = 42
+        ZeroWidthJoiner = 42,
+        /// <include file="UnicodeBreakType.xmldoc" path="declaration/member[@name='UnicodeBreakType.Aksara']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        Aksara = 43,
+        /// <include file="UnicodeBreakType.xmldoc" path="declaration/member[@name='UnicodeBreakType.AksaraPreBase']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        AksaraPreBase = 44,
+        /// <include file="UnicodeBreakType.xmldoc" path="declaration/member[@name='UnicodeBreakType.AksaraStart']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        AksaraStart = 45,
+        /// <include file="UnicodeBreakType.xmldoc" path="declaration/member[@name='UnicodeBreakType.ViramaFinal']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        ViramaFinal = 46,
+        /// <include file="UnicodeBreakType.xmldoc" path="declaration/member[@name='UnicodeBreakType.Virama']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        Virama = 47,
+        /// <include file="UnicodeBreakType.xmldoc" path="declaration/member[@name='UnicodeBreakType.UnambiguousHyphen']/*" />
+        [GISharp.Runtime.SinceAttribute("2.88")]
+        UnambiguousHyphen = 48
+    }
+
+    /// <summary>
+    /// Extension methods for <see cref="UnicodeBreakType"/>.
+    /// </summary>
+    public static unsafe partial class UnicodeBreakTypeExtensions
+    {
+        private static readonly GISharp.Runtime.GType _GType = g_unicode_break_type_get_type();
+
+        [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="GType" type="GType" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Runtime.GType g_unicode_break_type_get_type();
     }
 }

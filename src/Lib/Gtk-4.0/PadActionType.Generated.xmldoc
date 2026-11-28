@@ -18,6 +18,12 @@ Action is triggered by a pad strip
 </summary>
 </member>
 
+<member name='PadActionType.Dial'>
+<summary>
+Action is triggered by a pad dial
+</summary>
+</member>
+
 <member name='PadActionType'>
 <summary>
 The type of a pad action.

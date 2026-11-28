@@ -26,18 +26,24 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.ActionGroup']/*" />
+        [System.ObsoleteAttribute("Use the [iface@Gio.ActionMap] interface instead.\n  Never ever mix use of this API with use of `GActionMap` on the\n  same @application or things will go very badly wrong.")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("2.32")]
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("action-group")]
         public GISharp.Lib.Gio.IActionGroup? ActionGroup { set => SetProperty("action-group", value); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.ApplicationId_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("application-id", Construct = GISharp.Runtime.GPropertyConstruct.Yes)]
         public GISharp.Runtime.Utf8? ApplicationId_ { get => (GISharp.Runtime.Utf8?)GetProperty("application-id")!; set => SetProperty("application-id", value); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Flags_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("flags")]
         public GISharp.Lib.Gio.ApplicationFlags Flags_ { get => (GISharp.Lib.Gio.ApplicationFlags)GetProperty("flags")!; set => SetProperty("flags", value); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.InactivityTimeout_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("inactivity-timeout")]
         public uint InactivityTimeout_ { get => (uint)GetProperty("inactivity-timeout")!; set => SetProperty("inactivity-timeout", value); }
 
@@ -47,16 +53,24 @@ namespace GISharp.Lib.Gio
         public bool IsBusy_ { get => (bool)GetProperty("is-busy")!; }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.IsRegistered_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("is-registered")]
         public bool IsRegistered_ { get => (bool)GetProperty("is-registered")!; }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.IsRemote_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("is-remote")]
         public bool IsRemote_ { get => (bool)GetProperty("is-remote")!; }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.ResourceBasePath_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("resource-base-path")]
         public GISharp.Runtime.Utf8? ResourceBasePath_ { get => (GISharp.Runtime.Utf8?)GetProperty("resource-base-path")!; set => SetProperty("resource-base-path", value); }
+
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Version_']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [GISharp.Runtime.GPropertyAttribute("version")]
+        public GISharp.Runtime.Utf8? Version_ { get => (GISharp.Runtime.Utf8?)GetProperty("version")!; set => SetProperty("version", value); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Default']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
@@ -93,6 +107,10 @@ namespace GISharp.Lib.Gio
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.ResourceBasePath']/*" />
         [GISharp.Runtime.SinceAttribute("2.42")]
         public GISharp.Runtime.NullableUnownedUtf8 ResourceBasePath { get => GetResourceBasePath(); set => SetResourceBasePath(value); }
+
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Version']/*" />
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        public GISharp.Runtime.NullableUnownedUtf8 Version { get => GetVersion(); set => SetVersion(value.Value); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -498,6 +516,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             g_application_activate(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -584,6 +603,7 @@ namespace GISharp.Lib.Gio
             var argDescription_ = (byte*)argDescription.UnsafeHandle;
             g_application_add_main_option(application_, longName_, shortName_, flags_, arg_, description_, argDescription_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -627,8 +647,8 @@ namespace GISharp.Lib.Gio
         /// was to send all of the commandline arguments (options and all) to the
         /// primary instance for handling.  #GApplication ignored them completely
         /// on the local side.  Calling this function "opts in" to the new
-        /// behaviour, and in particular, means that unrecognised options will be
-        /// treated as errors.  Unrecognised options have never been ignored when
+        /// behaviour, and in particular, means that unrecognized options will be
+        /// treated as errors.  Unrecognized options have never been ignored when
         /// %G_APPLICATION_HANDLES_COMMAND_LINE is unset.
         /// </para>
         /// <para>
@@ -657,8 +677,8 @@ namespace GISharp.Lib.Gio
         /// a #GApplication
         /// </param>
         /// <param name="entries">
-        /// a
-        ///           %NULL-terminated list of #GOptionEntrys
+        /// the
+        ///   main options for the application
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.40")]
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -686,6 +706,7 @@ namespace GISharp.Lib.Gio
                 var entries_ = (GISharp.Lib.GLib.OptionEntry*)entriesData_;
                 g_application_add_main_option_entries(application_, entries_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -719,7 +740,7 @@ namespace GISharp.Lib.Gio
         /// <para>
         /// Calling this function will cause the options in the supplied option
         /// group to be parsed, but it does not cause you to be "opted in" to the
-        /// new functionality whereby unrecognised options are rejected even if
+        /// new functionality whereby unrecognized options are rejected even if
         /// %G_APPLICATION_HANDLES_COMMAND_LINE was given.
         /// </para>
         /// </remarks>
@@ -751,6 +772,8 @@ namespace GISharp.Lib.Gio
             var group_ = (GISharp.Lib.GLib.OptionGroup.UnmanagedStruct*)group.Take();
             g_application_add_option_group(application_, group_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(group);
         }
 
         /// <summary>
@@ -799,6 +822,8 @@ namespace GISharp.Lib.Gio
             var property_ = (byte*)property.UnsafeHandle;
             g_application_bind_busy_property(application_, @object_, property_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(@object);
         }
 
         /// <summary>
@@ -828,6 +853,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_get_application_id(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -876,6 +902,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_get_dbus_object_path(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -911,6 +938,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_get_flags(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gio.ApplicationFlags)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -947,6 +975,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_get_inactivity_timeout(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (uint)ret_;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -978,6 +1007,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_get_is_busy(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1014,6 +1044,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_get_is_registered(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1057,6 +1088,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_get_is_remote(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1092,6 +1124,38 @@ namespace GISharp.Lib.Gio
             var ret_ = g_application_get_resource_base_path(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the version of @application.
+        /// </summary>
+        /// <param name="application">
+        /// a #GApplication
+        /// </param>
+        /// <returns>
+        /// the version of @application
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern byte* g_application_get_version(
+        /* <type name="Application" type="GApplication*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.Application.UnmanagedStruct* application);
+        partial void CheckGetVersionArgs();
+
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        private GISharp.Runtime.NullableUnownedUtf8 GetVersion()
+        {
+            CheckGetVersionArgs();
+            var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = g_application_get_version(application_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -1101,7 +1165,7 @@ namespace GISharp.Lib.Gio
         /// <remarks>
         /// <para>
         /// Use this function to indicate that the application has a reason to
-        /// continue to run.  For example, g_application_hold() is called by GTK+
+        /// continue to run.  For example, g_application_hold() is called by GTK
         /// when a toplevel window is on the screen.
         /// </para>
         /// <para>
@@ -1127,6 +1191,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             g_application_hold(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1170,6 +1235,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             g_application_mark_busy(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1240,6 +1306,7 @@ namespace GISharp.Lib.Gio
                 var hint_ = (byte*)hint.UnsafeHandle;
                 g_application_open(application_, files_, nFiles_, hint_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -1284,6 +1351,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             g_application_quit(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1370,6 +1438,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -1403,6 +1474,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             g_application_release(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1450,7 +1522,7 @@ namespace GISharp.Lib.Gio
         /// and override local_command_line(). In this case, you most likely want
         /// to return %TRUE from your local_command_line() implementation to
         /// suppress the default handling. See
-        /// [gapplication-example-cmdline2.c][https://gitlab.gnome.org/GNOME/glib/-/blob/HEAD/gio/tests/gapplication-example-cmdline2.c]
+        /// [gapplication-example-cmdline2.c](https://gitlab.gnome.org/GNOME/glib/-/blob/HEAD/gio/tests/gapplication-example-cmdline2.c)
         /// for an example.
         /// </para>
         /// <para>
@@ -1538,6 +1610,7 @@ namespace GISharp.Lib.Gio
                 var ret_ = g_application_run(application_,argc_,argv_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = (int)ret_;
+                System.GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -1578,6 +1651,8 @@ namespace GISharp.Lib.Gio
             var actionGroup_ = (GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*)(actionGroup?.UnsafeHandle ?? System.IntPtr.Zero);
             g_application_set_action_group(application_, actionGroup_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(actionGroup);
         }
 
         /// <summary>
@@ -1620,6 +1695,7 @@ namespace GISharp.Lib.Gio
             var applicationId_ = (byte*)applicationId.UnsafeHandle;
             g_application_set_application_id(application_, applicationId_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1654,6 +1730,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             g_application_set_default(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1695,6 +1772,7 @@ namespace GISharp.Lib.Gio
             var flags_ = (GISharp.Lib.Gio.ApplicationFlags)flags;
             g_application_set_flags(application_, flags_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1738,6 +1816,7 @@ namespace GISharp.Lib.Gio
             var inactivityTimeout_ = (uint)inactivityTimeout;
             g_application_set_inactivity_timeout(application_, inactivityTimeout_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1777,6 +1856,7 @@ namespace GISharp.Lib.Gio
             var description_ = (byte*)description.UnsafeHandle;
             g_application_set_option_context_description(application_, description_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1820,6 +1900,7 @@ namespace GISharp.Lib.Gio
             var parameterString_ = (byte*)parameterString.UnsafeHandle;
             g_application_set_option_context_parameter_string(application_, parameterString_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1859,6 +1940,7 @@ namespace GISharp.Lib.Gio
             var summary_ = (byte*)summary.UnsafeHandle;
             g_application_set_option_context_summary(application_, summary_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1866,10 +1948,10 @@ namespace GISharp.Lib.Gio
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The path is used to automatically load various [application
-        /// resources][gresource] such as menu layouts and action descriptions.
-        /// The various types of resources will be found at fixed names relative
-        /// to the given base path.
+        /// The path is used to automatically load various
+        /// [application resources][struct@Gio.Resource] such as menu layouts and
+        /// action descriptions. The various types of resources will be found at
+        /// fixed names relative to the given base path.
         /// </para>
         /// <para>
         /// By default, the resource base path is determined from the application
@@ -1931,6 +2013,47 @@ namespace GISharp.Lib.Gio
             var resourcePath_ = (byte*)resourcePath.UnsafeHandle;
             g_application_set_resource_base_path(application_, resourcePath_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets the version number of @application. This will be used to implement
+        /// a `--version` command line argument
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The application version can only be modified if @application has not yet
+        /// been registered.
+        /// </para>
+        /// </remarks>
+        /// <param name="application">
+        /// a #GApplication
+        /// </param>
+        /// <param name="version">
+        /// the version of @application
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void g_application_set_version(
+        /* <type name="Application" type="GApplication*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.Application.UnmanagedStruct* application,
+        /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* version);
+        partial void CheckSetVersionArgs(GISharp.Runtime.UnownedUtf8 version);
+
+        [GISharp.Runtime.SinceAttribute("2.80")]
+        private void SetVersion(GISharp.Runtime.UnownedUtf8 version)
+        {
+            CheckSetVersionArgs(version);
+            var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
+            var version_ = (byte*)version.UnsafeHandle;
+            g_application_set_version(application_, version_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -1973,6 +2096,8 @@ namespace GISharp.Lib.Gio
             var property_ = (byte*)property.UnsafeHandle;
             g_application_unbind_busy_property(application_, @object_, property_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(@object);
         }
 
         /// <summary>
@@ -2009,6 +2134,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             g_application_unmark_busy(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -2059,6 +2185,7 @@ namespace GISharp.Lib.Gio
             var id_ = (byte*)id.UnsafeHandle;
             g_application_withdraw_notification(application_, id_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoActivate()']/*" />
@@ -2069,6 +2196,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedActivate>(_GType)!(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoAddPlatformData(GISharp.Lib.GLib.VariantBuilder)']/*" />
@@ -2079,6 +2207,8 @@ namespace GISharp.Lib.Gio
             var builder_ = (GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct*)builder.UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedAddPlatformData>(_GType)!(application_, builder_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(builder);
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoAfterEmit(GISharp.Lib.GLib.Variant)']/*" />
@@ -2089,6 +2219,8 @@ namespace GISharp.Lib.Gio
             var platformData_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)platformData.UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedAfterEmit>(_GType)!(application_, platformData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(platformData);
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoBeforeEmit(GISharp.Lib.GLib.Variant)']/*" />
@@ -2099,6 +2231,8 @@ namespace GISharp.Lib.Gio
             var platformData_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)platformData.UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedBeforeEmit>(_GType)!(application_, platformData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(platformData);
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoCommandLine(GISharp.Lib.Gio.ApplicationCommandLine)']/*" />
@@ -2110,6 +2244,8 @@ namespace GISharp.Lib.Gio
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedCommandLine>(_GType)!(application_,commandLine_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(commandLine);
             return ret;
         }
 
@@ -2122,6 +2258,8 @@ namespace GISharp.Lib.Gio
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedHandleLocalOptions>(_GType)!(application_,options_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(options);
             return ret;
         }
 
@@ -2137,6 +2275,7 @@ namespace GISharp.Lib.Gio
             arguments = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)arguments_, -1, GISharp.Runtime.Transfer.Full);
             exitStatus = (int)exitStatus_;
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2148,6 +2287,7 @@ namespace GISharp.Lib.Gio
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedNameLost>(_GType)!(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -2164,6 +2304,7 @@ namespace GISharp.Lib.Gio
                 var hint_ = (byte*)hint.UnsafeHandle;
                 GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedOpen>(_GType)!(application_, files_, nFiles_, hint_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
             }
         }
 
@@ -2174,6 +2315,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedQuitMainloop>(_GType)!(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoRunMainloop()']/*" />
@@ -2183,6 +2325,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedRunMainloop>(_GType)!(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoShutdown()']/*" />
@@ -2192,6 +2335,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedShutdown>(_GType)!(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoStartup()']/*" />
@@ -2201,6 +2345,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedStartup>(_GType)!(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         void GISharp.Lib.Gio.IActionGroup.DoActionAdded(GISharp.Runtime.UnownedUtf8 actionName)

@@ -10,20 +10,19 @@ namespace GISharp.Lib.Gtk
         public static bool IsInitialized { get => GetIsInitialized(); }
 
         /// <summary>
-        /// Prevents [id@gtk_init] and [id@gtk_init_check] from automatically calling
-        /// `setlocale (LC_ALL, "")`.
+        /// Prevents [func@Gtk.init] and [func@Gtk.init_check] from calling `setlocale()`.
         /// </summary>
         /// <remarks>
         /// <para>
         /// You would want to use this function if you wanted to set the locale for
-        /// your program to something other than the user’s locale, or if
-        /// you wanted to set different values for different locale categories.
+        /// your program to something other than the user’s locale, or if you wanted
+        /// to set different values for different locale categories.
         /// </para>
         /// <para>
         /// Most programs should not need to call this function.
         /// </para>
         /// </remarks>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         private static extern void gtk_disable_setlocale();
@@ -38,32 +37,37 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
-        /// Call this function before using any other GTK functions in your GUI
-        /// applications.  It will initialize everything needed to operate the
-        /// toolkit.
+        /// Initializes GTK.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If you are using `GtkApplication`, you don't have to call gtk_init()
-        /// or gtk_init_check(); the `GApplication::startup` handler
-        /// does it for you.
+        /// This function must be called before using any other GTK functions
+        /// in your GUI applications.
         /// </para>
         /// <para>
-        /// This function will terminate your program if it was unable to
-        /// initialize the windowing system for some reason. If you want
-        /// your program to fall back to a textual interface you want to
-        /// call gtk_init_check() instead.
+        /// It will initialize everything needed to operate the toolkit. In particular,
+        /// it will open the default display (see [func@Gdk.Display.get_default]).
         /// </para>
         /// <para>
-        /// GTK calls `signal (SIGPIPE, SIG_IGN)`
-        /// during initialization, to ignore SIGPIPE signals, since these are
-        /// almost never wanted in graphical applications. If you do need to
-        /// handle SIGPIPE for some reason, reset the handler after gtk_init(),
-        /// but notice that other libraries (e.g. libdbus or gvfs) might do
-        /// similar things.
+        /// If you are using [class@Gtk.Application], you usually don't have to call this
+        /// function; the [vfunc@Gio.Application.startup] handler does it for you. Though,
+        /// if you are using `GApplication` methods that will be invoked before `startup`,
+        /// such as `local_command_line`, you may need to initialize GTK explicitly.
+        /// </para>
+        /// <para>
+        /// This function will terminate your program if it was unable to initialize
+        /// the windowing system for some reason. If you want your program to fall back
+        /// to a textual interface, call [func@Gtk.init_check] instead.
+        /// </para>
+        /// <para>
+        /// GTK calls `signal (SIGPIPE, SIG_IGN)` during initialization, to ignore
+        /// SIGPIPE signals, since these are almost never wanted in graphical
+        /// applications. If you do need to handle SIGPIPE for some reason, reset
+        /// the handler after gtk_init(), but notice that other libraries (e.g.
+        /// libdbus or gvfs) might do similar things.
         /// </para>
         /// </remarks>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         private static extern void gtk_init();
@@ -78,11 +82,14 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
-        /// This function does the same work as gtk_init() with only a single
-        /// change: It does not terminate the program if the windowing system
-        /// can’t be initialized. Instead it returns %FALSE on failure.
+        /// Initializes GTK.
         /// </summary>
         /// <remarks>
+        /// <para>
+        /// This function does the same work as [func@Gtk.init] with only a
+        /// single change: It does not terminate the program if the windowing
+        /// system can’t be initialized. Instead it returns false on failure.
+        /// </para>
         /// <para>
         /// This way the application can fall back to some other means of
         /// communication with the user - for example a curses or command line
@@ -90,10 +97,10 @@ namespace GISharp.Lib.Gtk
         /// </para>
         /// </remarks>
         /// <returns>
-        /// %TRUE if the windowing system has been successfully
-        ///   initialized, %FALSE otherwise
+        /// true if the windowing system has been successfully
+        ///   initialized, false otherwise
         /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         private static extern GISharp.Runtime.Boolean gtk_init_check();
@@ -110,13 +117,17 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
-        /// Use this function to check if GTK has been initialized with gtk_init()
-        /// or gtk_init_check().
+        /// Returns whether GTK has been initialized.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// See [func@Gtk.init].
+        /// </para>
+        /// </remarks>
         /// <returns>
         /// the initialization status
         /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4.1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         private static extern GISharp.Runtime.Boolean gtk_is_initialized();

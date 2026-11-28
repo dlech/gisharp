@@ -9,7 +9,8 @@ Show the print dialog.
 <member name='PrintOperationAction.Print'>
 <summary>
 Start to print without showing
-  the print dialog, based on the current print settings.
+  the print dialog, based on the current print settings, if possible.
+  Depending on the platform, a print dialog might appear anyway.
 </summary>
 </member>
 

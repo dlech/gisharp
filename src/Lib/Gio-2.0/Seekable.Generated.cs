@@ -74,6 +74,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_seekable_can_seek(seekable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(seekable);
             return ret;
         }
 
@@ -104,6 +105,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_seekable_can_truncate(seekable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(seekable);
             return ret;
         }
 
@@ -185,6 +187,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(seekable);
+            System.GC.KeepAlive(cancellable);
         }
 
         /// <summary>
@@ -214,6 +219,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_seekable_tell(seekable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (long)ret_;
+            System.GC.KeepAlive(seekable);
             return ret;
         }
 
@@ -281,6 +287,9 @@ namespace GISharp.Lib.Gio
                 var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
+
+            System.GC.KeepAlive(seekable);
+            System.GC.KeepAlive(cancellable);
         }
     }
 }

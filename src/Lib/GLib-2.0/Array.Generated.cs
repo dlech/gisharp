@@ -38,8 +38,14 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Adds @len elements onto the end of the array.
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// @data may be `NULL` if (and only if) @len is zero. If @len is zero, this
+        /// function is a no-op.
+        /// </para>
+        /// </remarks>
         /// <param name="array">
-        /// a #GArray
+        /// an array
         /// </param>
         /// <param name="data">
         /// a pointer to the elements to append to the end of the array
@@ -48,13 +54,13 @@ namespace GISharp.Lib.GLib
         /// the number of elements to append
         /// </param>
         /// <returns>
-        /// the #GArray
+        /// The `GArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GLib.Array.UnmanagedStruct* g_array_append_vals(
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
@@ -62,7 +68,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Array.UnmanagedStruct* array,
         /* <type name="gpointer" type="gconstpointer" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr data,
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
@@ -71,18 +77,18 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Checks whether @target exists in @array by performing a binary
         /// search based on the given comparison function @compare_func which
-        /// get pointers to items as arguments. If the element is found, %TRUE
+        /// gets pointers to items as arguments. If the element is found, true
         /// is returned and the element’s index is returned in @out_match_index
-        /// (if non-%NULL). Otherwise, %FALSE is returned and @out_match_index
-        /// is undefined. If @target exists multiple times in @array, the index
-        /// of the first instance is returned. This search is using a binary
-        /// search, so the @array must absolutely be sorted to return a correct
-        /// result (if not, the function may produce false-negative).
+        /// (if non-`NULL`). Otherwise, false is returned and @out_match_index
+        /// is undefined. This search is using a binary search, so the @array must
+        /// absolutely be sorted to return a correct result (if not, the function may
+        /// produce false-negative).
         /// </summary>
         /// <remarks>
         /// <para>
-        /// This example defines a comparison function and search an element in a #GArray:
-        /// |[&lt;!-- language="C" --&gt;
+        /// This example defines a comparison function and searches an element in a
+        /// `GArray`:
+        /// ```c
         /// static gint
         /// cmpint (gconstpointer a, gconstpointer b)
         /// {
@@ -97,24 +103,24 @@ namespace GISharp.Lib.GLib
         /// guint matched_index;
         /// gboolean result = g_array_binary_search (garray, &amp;i, cmpint, &amp;matched_index);
         /// ...
-        /// ]|
+        /// ```
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GArray.
+        /// an array
         /// </param>
         /// <param name="target">
-        /// a pointer to the item to look up.
+        /// a pointer to the item to look up
         /// </param>
         /// <param name="compareFunc">
-        /// A #GCompareFunc used to locate @target.
+        /// a comparison function to locate @target
         /// </param>
         /// <param name="outMatchIndex">
-        /// return location
-        ///    for the index of the element, if found.
+        /// the return location
+        ///    for the index of the element, if found
         /// </param>
         /// <returns>
-        /// %TRUE if @target is one of the elements of @array, %FALSE otherwise.
+        /// true if @target is one of the elements of @array; false otherwise
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.62")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -130,21 +136,21 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr target,
         /* <type name="CompareFunc" type="GCompareFunc" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none scope:call direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, int> compareFunc,
         /* <type name="guint" type="guint*" /> */
         /* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
         uint* outMatchIndex);
 
         /// <summary>
-        /// Create a shallow copy of a #GArray. If the array elements consist of
+        /// Creates a shallow copy of a #GArray. If the array elements consist of
         /// pointers to data, the pointers are copied but the actual data is not.
         /// </summary>
         /// <param name="array">
-        /// A #GArray.
+        /// an array
         /// </param>
         /// <returns>
-        /// A copy of @array.
+        /// The copy of @array
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.62")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -160,34 +166,34 @@ namespace GISharp.Lib.GLib
         GISharp.Lib.GLib.Array.UnmanagedStruct* array);
 
         /// <summary>
-        /// Frees the memory allocated for the #GArray. If @free_segment is
-        /// %TRUE it frees the memory block holding the elements as well. Pass
-        /// %FALSE if you want to free the #GArray wrapper but preserve the
+        /// Frees the memory allocated for the `GArray`. If @free_segment is
+        /// true it frees the memory block holding the elements as well. Pass
+        /// false if you want to free the `GArray` wrapper but preserve the
         /// underlying array for use elsewhere. If the reference count of
-        /// @array is greater than one, the #GArray wrapper is preserved but
-        /// the size of  @array will be set to zero.
+        /// @array is greater than one, the `GArray` wrapper is preserved but
+        /// the size of @array will be set to zero.
         /// </summary>
         /// <remarks>
         /// <para>
         /// If array contents point to dynamically-allocated memory, they should
-        /// be freed separately if @free_seg is %TRUE and no @clear_func
+        /// be freed separately if @free_segment is true and no @clear_func
         /// function has been set for @array.
         /// </para>
         /// <para>
-        /// This function is not thread-safe. If using a #GArray from multiple
-        /// threads, use only the atomic g_array_ref() and g_array_unref()
-        /// functions.
+        /// This function is not thread-safe. If using a `GArray` from multiple
+        /// threads, use only the atomic [func@GLib.Array.ref] and
+        /// [func@GLib.Array.unref] functions.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GArray
+        /// an array
         /// </param>
         /// <param name="freeSegment">
-        /// if %TRUE the actual element data is freed as well
+        /// if true, the actual element data is freed as well
         /// </param>
         /// <returns>
-        /// the element data if @free_segment is %FALSE, otherwise
-        ///     %NULL. The element data should be freed using g_free().
+        /// The allocated element data if @free_segment is false, otherwise
+        ///     `NULL`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="utf8" type="gchar*" is-pointer="1" /> */
@@ -196,7 +202,7 @@ namespace GISharp.Lib.GLib
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GLib.Array.UnmanagedStruct* array,
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -206,10 +212,10 @@ namespace GISharp.Lib.GLib
         /// Gets the size of the elements in @array.
         /// </summary>
         /// <param name="array">
-        /// A #GArray
+        /// an array
         /// </param>
         /// <returns>
-        /// Size of each element, in bytes
+        /// The size of each element, in bytes
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.22")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -223,7 +229,7 @@ namespace GISharp.Lib.GLib
         GISharp.Lib.GLib.Array.UnmanagedStruct* array);
 
         /// <summary>
-        /// Inserts @len elements into a #GArray at the given index.
+        /// Inserts @len elements into a `GArray` at the given index.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -238,12 +244,12 @@ namespace GISharp.Lib.GLib
         /// upwards.
         /// </para>
         /// <para>
-        /// @data may be %NULL if (and only if) @len is zero. If @len is zero, this
+        /// @data may be `NULL` if (and only if) @len is zero. If @len is zero, this
         /// function is a no-op.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GArray
+        /// an array
         /// </param>
         /// <param name="index">
         /// the index to place the elements at
@@ -255,7 +261,7 @@ namespace GISharp.Lib.GLib
         /// the number of elements to insert
         /// </param>
         /// <returns>
-        /// the #GArray
+        /// The `GArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
@@ -279,21 +285,21 @@ namespace GISharp.Lib.GLib
         uint len);
 
         /// <summary>
-        /// Creates a new #GArray with a reference count of 1.
+        /// Creates a new `GArray` with a reference count of 1.
         /// </summary>
         /// <param name="zeroTerminated">
-        /// %TRUE if the array should have an extra element at
+        /// if true, the array should have an extra element at
         ///     the end which is set to 0
         /// </param>
         /// <param name="clear">
-        /// %TRUE if #GArray elements should be automatically cleared
+        /// if true, `GArray` elements should be automatically cleared
         ///     to 0 when they are allocated
         /// </param>
         /// <param name="elementSize">
         /// the size of each element in bytes
         /// </param>
         /// <returns>
-        /// the new #GArray
+        /// The new `GArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
@@ -312,42 +318,44 @@ namespace GISharp.Lib.GLib
         uint elementSize);
 
         /// <summary>
-        /// Creates a new #GArray with @data as array data, @len as length and a
+        /// Creates a new `GArray` with @data as array data, @len as length and a
         /// reference count of 1.
         /// </summary>
         /// <remarks>
         /// <para>
         /// This avoids having to copy the data manually, when it can just be
-        /// inherited. @data will eventually be freed using g_free(), so must
-        /// have been allocated with a suitable allocator.
+        /// inherited.
+        /// After this call, @data belongs to the `GArray` and may no longer be
+        /// modified by the caller. The memory of @data has to be dynamically
+        /// allocated and will eventually be freed with [func@GLib.free].
         /// </para>
         /// <para>
         /// In case the elements need to be cleared when the array is freed, use
-        /// g_array_set_clear_func() to set a #GDestroyNotify function to perform
-        /// such task.
+        /// [func@GLib.Array.set_clear_func] to set a [callback@GLib.DestroyNotify]
+        /// function to perform such task.
         /// </para>
         /// <para>
-        /// Do not use it if @len or @element_size are greater than %G_MAXUINT.
-        /// #GArray stores the length of its data in #guint, which may be shorter
-        /// than #gsize.
+        /// Do not use it if @len or @element_size are greater than
+        ///  [`G_MAXUINT`](types.html#guint). `GArray` stores the length of its data in
+        ///  `guint`, which may be shorter than `gsize`.
         /// </para>
         /// </remarks>
         /// <param name="data">
         /// an array of
-        ///   elements of @element_size, or %NULL for an empty array
+        ///   elements of @element_size
         /// </param>
         /// <param name="len">
         /// the number of elements in @data
         /// </param>
         /// <param name="clear">
-        /// %TRUE if #GArray elements should be automatically cleared
+        /// if true, `GArray` elements should be automatically cleared
         ///     to 0 when they are allocated
         /// </param>
         /// <param name="elementSize">
         /// the size of each element in bytes
         /// </param>
         /// <returns>
-        /// A new #GArray
+        /// The new #GArray
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -372,42 +380,45 @@ namespace GISharp.Lib.GLib
         nuint elementSize);
 
         /// <summary>
-        /// Creates a new #GArray with @data as array data, computing the length of it
+        /// Creates a new `GArray` with @data as array data, computing the length of it
         /// and setting the reference count to 1.
         /// </summary>
         /// <remarks>
         /// <para>
         /// This avoids having to copy the data manually, when it can just be
-        /// inherited. @data will eventually be freed using g_free(), so must
-        /// have been allocated with a suitable allocator.
+        /// inherited.
+        /// After this call, @data belongs to the `GArray` and may no longer be
+        /// modified by the caller. The memory of @data has to be dynamically
+        /// allocated and will eventually be freed with [func@GLib.free].
         /// </para>
         /// <para>
-        /// The length is calculated by iterating through @data until the first %NULL
+        /// The length is calculated by iterating through @data until the first `NULL`
         /// element is found.
         /// </para>
         /// <para>
         /// In case the elements need to be cleared when the array is freed, use
-        /// g_array_set_clear_func() to set a #GDestroyNotify function to perform
-        /// such task.
+        /// [func@GLib.Array.set_clear_func] to set a [callback@GLib.DestroyNotify]
+        /// function to perform such task.
         /// </para>
         /// <para>
-        /// Do not use it if @data length or @element_size are greater than %G_MAXUINT.
-        /// #GArray stores the length of its data in #guint, which may be shorter
-        /// than #gsize.
+        /// Do not use it if @data length or @element_size are greater than
+        /// [`G_MAXUINT`](types.html#guint). `GArray` stores the length of its data in
+        /// `guint`, which may be shorter than `gsize`.
         /// </para>
         /// </remarks>
         /// <param name="data">
-        /// an array of elements of @element_size
+        /// an array
+        ///     of elements of @element_size, `NULL` terminated
         /// </param>
         /// <param name="clear">
-        /// %TRUE if #GArray elements should be automatically cleared
+        /// if true, `GArray` elements should be automatically cleared
         ///     to 0 when they are allocated
         /// </param>
         /// <param name="elementSize">
         /// the size of each element in bytes
         /// </param>
         /// <returns>
-        /// A new #GArray
+        /// The new `GArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.76")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -419,7 +430,7 @@ namespace GISharp.Lib.GLib
         /* <array type="gpointer" zero-terminated="1" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full nullable:1 allow-none:1 direction:in */
         System.IntPtr* data,
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -433,17 +444,17 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// @data may be %NULL if (and only if) @len is zero. If @len is zero, this
+        /// @data may be `NULL` if (and only if) @len is zero. If @len is zero, this
         /// function is a no-op.
         /// </para>
         /// <para>
-        /// This operation is slower than g_array_append_vals() since the
+        /// This operation is slower than [func@GLib.Array.append_vals] since the
         /// existing elements in the array have to be moved to make space for
         /// the new elements.
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GArray
+        /// an array
         /// </param>
         /// <param name="data">
         /// a pointer to the elements to prepend to the start of the array
@@ -452,13 +463,13 @@ namespace GISharp.Lib.GLib
         /// the number of elements to prepend, which may be zero
         /// </param>
         /// <returns>
-        /// the #GArray
+        /// The `GArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GLib.Array.UnmanagedStruct* g_array_prepend_vals(
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
@@ -473,23 +484,23 @@ namespace GISharp.Lib.GLib
         uint len);
 
         /// <summary>
-        /// Removes the element at the given index from a #GArray. The following
+        /// Removes the element at the given index from a `GArray`. The following
         /// elements are moved down one place.
         /// </summary>
         /// <param name="array">
-        /// a #GArray
+        /// an array
         /// </param>
         /// <param name="index">
         /// the index of the element to remove
         /// </param>
         /// <returns>
-        /// the #GArray
+        /// The `GArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GLib.Array.UnmanagedStruct* g_array_remove_index(
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
@@ -501,25 +512,25 @@ namespace GISharp.Lib.GLib
         uint index);
 
         /// <summary>
-        /// Removes the element at the given index from a #GArray. The last
+        /// Removes the element at the given index from a `GArray`. The last
         /// element in the array is used to fill in the space, so this function
-        /// does not preserve the order of the #GArray. But it is faster than
-        /// g_array_remove_index().
+        /// does not preserve the order of the `GArray`. But it is faster than
+        /// [func@GLib.Array.remove_index].
         /// </summary>
         /// <param name="array">
-        /// a @GArray
+        /// an array
         /// </param>
         /// <param name="index">
         /// the index of the element to remove
         /// </param>
         /// <returns>
-        /// the #GArray
+        /// The `GArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GLib.Array.UnmanagedStruct* g_array_remove_index_fast(
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
@@ -532,10 +543,10 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Removes the given number of elements starting at the given index
-        /// from a #GArray.  The following elements are moved to close the gap.
+        /// from a `GArray`. The following elements are moved to close the gap.
         /// </summary>
         /// <param name="array">
-        /// a @GArray
+        /// an array
         /// </param>
         /// <param name="index">
         /// the index of the first element to remove
@@ -544,14 +555,14 @@ namespace GISharp.Lib.GLib
         /// the number of elements to remove
         /// </param>
         /// <returns>
-        /// the #GArray
+        /// The `GArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.4")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GLib.Array.UnmanagedStruct* g_array_remove_range(
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
@@ -576,12 +587,12 @@ namespace GISharp.Lib.GLib
         /// pointer to the element to clear, rather than the element itself.
         /// </para>
         /// <para>
-        /// Note that in contrast with other uses of #GDestroyNotify
+        /// Note that in contrast with other uses of [callback@GLib.DestroyNotify]
         /// functions, @clear_func is expected to clear the contents of
         /// the array element it is given, but not free the element itself.
         /// </para>
         /// <para>
-        /// |[&lt;!-- language="C" --&gt;
+        /// ```c
         /// typedef struct
         /// {
         ///   gchar *str;
@@ -602,11 +613,11 @@ namespace GISharp.Lib.GLib
         /// g_array_set_clear_func (garray, (GDestroyNotify) array_element_clear);
         /// // assign data to the structure
         /// g_array_free (garray, TRUE);
-        /// ]|
+        /// ```
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// A #GArray
+        /// an array
         /// </param>
         /// <param name="clearFunc">
         /// a function to clear an element of @array
@@ -622,27 +633,27 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Array.UnmanagedStruct* array,
         /* <type name="DestroyNotify" type="GDestroyNotify" /> */
-        /* transfer-ownership:none scope:async direction:in */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:async direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, void> clearFunc);
 
         /// <summary>
         /// Sets the size of the array, expanding it if necessary. If the array
-        /// was created with @clear_ set to %TRUE, the new elements are set to 0.
+        /// was created with @clear_ set to true, the new elements are set to 0.
         /// </summary>
         /// <param name="array">
-        /// a #GArray
+        /// an array
         /// </param>
         /// <param name="length">
         /// the new size of the #GArray
         /// </param>
         /// <returns>
-        /// the #GArray
+        /// The `GArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:full direction:in */
+        /* transfer-ownership:none direction:in */
         private static extern GISharp.Lib.GLib.Array.UnmanagedStruct* g_array_set_size(
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
@@ -654,27 +665,27 @@ namespace GISharp.Lib.GLib
         uint length);
 
         /// <summary>
-        /// Creates a new #GArray with @reserved_size elements preallocated and
+        /// Creates a new `GArray` with @reserved_size elements preallocated and
         /// a reference count of 1. This avoids frequent reallocation, if you
         /// are going to add many elements to the array. Note however that the
         /// size of the array is still 0.
         /// </summary>
         /// <param name="zeroTerminated">
-        /// %TRUE if the array should have an extra element at
+        /// if true, the array should have an extra element at
         ///     the end with all bits cleared
         /// </param>
         /// <param name="clear">
-        /// %TRUE if all bits in the array should be cleared to 0 on
+        /// if true, all bits in the array should be cleared to 0 on
         ///     allocation
         /// </param>
         /// <param name="elementSize">
-        /// size of each element in the array
+        /// the size of each element in the array
         /// </param>
         /// <param name="reservedSize">
-        /// number of elements preallocated
+        /// the number of elements preallocated
         /// </param>
         /// <returns>
-        /// the new #GArray
+        /// The new `GArray`
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
@@ -696,7 +707,7 @@ namespace GISharp.Lib.GLib
         uint reservedSize);
 
         /// <summary>
-        /// Sorts a #GArray using @compare_func which should be a qsort()-style
+        /// Sorts a `GArray` using @compare_func which should be a `qsort()`-style
         /// comparison function (returns less than zero for first arg is less
         /// than second arg, zero for equal, greater zero if first arg is
         /// greater than second arg).
@@ -707,10 +718,10 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GArray
+        /// an array
         /// </param>
         /// <param name="compareFunc">
-        /// comparison function
+        /// a comparison function
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -722,11 +733,11 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Array.UnmanagedStruct* array,
         /* <type name="CompareFunc" type="GCompareFunc" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none scope:call direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, int> compareFunc);
 
         /// <summary>
-        /// Like g_array_sort(), but the comparison function receives an extra
+        /// Like [func@GLib.Array.sort], but the comparison function receives an extra
         /// user data argument.
         /// </summary>
         /// <remarks>
@@ -740,13 +751,13 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GArray
+        /// an array
         /// </param>
         /// <param name="compareFunc">
-        /// comparison function
+        /// a comparison function
         /// </param>
         /// <param name="userData">
-        /// data to pass to @compare_func
+        /// the data to pass to @compare_func
         /// </param>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
@@ -758,7 +769,7 @@ namespace GISharp.Lib.GLib
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.Array.UnmanagedStruct* array,
         /* <type name="CompareDataFunc" type="GCompareDataFunc" /> */
-        /* transfer-ownership:none closure:2 direction:in */
+        /* transfer-ownership:none scope:call closure:2 direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, System.IntPtr, System.IntPtr, int> compareFunc,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
@@ -771,8 +782,9 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If the array was created with the @zero_terminate property
-        /// set to %TRUE, the returned data is zero terminated too.
+        /// Note that if the array was created with the @zero_terminate
+        /// property set to true, this may still return `NULL` if the length
+        /// of the array was zero and data was not yet allocated.
         /// </para>
         /// <para>
         /// If array elements contain dynamically-allocated memory,
@@ -780,25 +792,24 @@ namespace GISharp.Lib.GLib
         /// </para>
         /// <para>
         /// A short example of use:
-        /// |[&lt;!-- language="C" --&gt;
+        /// ```c
         /// ...
         /// gpointer data;
         /// gsize data_len;
         /// data = g_array_steal (some_array, &amp;data_len);
         /// ...
-        /// ]|
+        /// ```
         /// </para>
         /// </remarks>
         /// <param name="array">
-        /// a #GArray.
+        /// an array
         /// </param>
         /// <param name="len">
-        /// pointer to retrieve the number of
+        /// a pointer to retrieve the number of
         ///    elements of the original array
         /// </param>
         /// <returns>
-        /// the element data, which should be
-        ///     freed using g_free().
+        /// The allocated element data
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.64")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -823,10 +834,10 @@ namespace GISharp.Lib.GLib
         /// This function is thread-safe and may be called from any thread.
         /// </summary>
         /// <param name="array">
-        /// A #GArray
+        /// an array
         /// </param>
         /// <returns>
-        /// The passed in #GArray
+        /// The passed in `GArray`
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.22")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -849,12 +860,12 @@ namespace GISharp.Lib.GLib
 
         /// <summary>
         /// Atomically decrements the reference count of @array by one. If the
-        /// reference count drops to 0, all memory allocated by the array is
-        /// released. This function is thread-safe and may be called from any
-        /// thread.
+        /// reference count drops to 0, the effect is the same as calling
+        /// [func@GLib.Array.free] with @free_segment set to true. This function is
+        /// thread-safe and may be called from any thread.
         /// </summary>
         /// <param name="array">
-        /// A #GArray
+        /// an array
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.22")]
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -864,7 +875,7 @@ namespace GISharp.Lib.GLib
         /* <array name="GLib.Array" type="GArray*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:full direction:in */
         GISharp.Lib.GLib.Array.UnmanagedStruct* array);
 
         /// <inheritdoc/>

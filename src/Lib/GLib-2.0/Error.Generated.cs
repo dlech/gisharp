@@ -88,7 +88,7 @@ namespace GISharp.Lib.GLib
         }
 
         /// <summary>
-        /// If @dest is %NULL, free @src; otherwise, moves @src into *@dest.
+        /// If @dest is %NULL, free @src; otherwise, moves @src into `*dest`.
         /// The error variable @dest points to must be %NULL.
         /// </summary>
         /// <remarks>
@@ -217,6 +217,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_error_matches(error_,domain_,code_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
             return ret;
         }
     }

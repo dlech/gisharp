@@ -7,8 +7,8 @@ namespace GISharp.Lib.Gio
     /// Type definition for a function that will be called back when an asynchronous
     /// operation within GIO has been completed. #GAsyncReadyCallback
     /// callbacks from #GTask are guaranteed to be invoked in a later
-    /// iteration of the
-    /// [thread-default main context][g-main-context-push-thread-default]
+    /// iteration of the thread-default main context
+    /// (see [method@GLib.MainContext.push_thread_default])
     /// where the #GTask was created. All other users of
     /// #GAsyncReadyCallback must likewise call it asynchronously in a
     /// later iteration of the main context.
@@ -55,6 +55,8 @@ namespace GISharp.Lib.Gio
                 var res_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)res.UnsafeHandle;
                 callback_(sourceObject_, res_, data_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(sourceObject);
+                System.GC.KeepAlive(res);
             }
 
             return managedCallback;

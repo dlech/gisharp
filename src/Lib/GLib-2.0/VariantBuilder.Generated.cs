@@ -40,7 +40,7 @@ namespace GISharp.Lib.GLib
         /// <para>
         /// In most cases it is easier to place a #GVariantBuilder directly on
         /// the stack of the calling function and initialise it with
-        /// g_variant_builder_init().
+        /// g_variant_builder_init_static().
         /// </para>
         /// </remarks>
         /// <param name="type">
@@ -66,6 +66,7 @@ namespace GISharp.Lib.GLib
             var type_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)type.UnsafeHandle;
             var ret_ = g_variant_builder_new(type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(type);
             return ret_;
         }
 
@@ -124,6 +125,8 @@ namespace GISharp.Lib.GLib
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.UnsafeHandle;
             g_variant_builder_add_value(builder_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(value);
         }
 
         /// <summary>
@@ -158,6 +161,7 @@ namespace GISharp.Lib.GLib
             var builder_ = (GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct*)UnsafeHandle;
             g_variant_builder_close(builder_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -208,6 +212,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_variant_builder_end(builder_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 
@@ -285,6 +290,8 @@ namespace GISharp.Lib.GLib
             var type_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)type.UnsafeHandle;
             g_variant_builder_open(builder_, type_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(type);
         }
 
         /// <summary>
