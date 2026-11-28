@@ -309,7 +309,8 @@ namespace GISharp.Test.Gio
         {
             using var action = TestExplicitAction.New();
             Assert.That((bool)action.GetProperty("enabled")!, Is.True);
-            Assert.That(((Utf8?)action.GetProperty("name"))?.ToString(), Is.EqualTo("explicit"));
+            // strings are System.String
+            Assert.That(action.GetProperty("name"), Is.EqualTo("explicit"));
         }
     }
 
@@ -352,7 +353,7 @@ namespace GISharp.Test.Gio
 
         bool IAction.Enabled => true;
 
-        Utf8? IAction.Name => name;
+        string? IAction.Name => name;
 
         VariantType? IAction.ParameterType => null;
 
@@ -384,7 +385,7 @@ namespace GISharp.Test.Gio
 
         public bool Enabled => ((IActionImplementation)this).DoGetEnabled();
 
-        public Utf8? Name => name;
+        public string? Name => name;
 
         public VariantType? ParameterType => ((IActionImplementation)this).DoGetParameterType();
 

@@ -190,7 +190,7 @@ binding then this function will return %NULL.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_flags" glib:get-property="flags" version="2.26" gs:dll-name="gobject-2.0" gs:managed-name="Flags">
+      <gs:managed-property name="get_flags" glib:get-property="flags" version="2.26" gs:dll-name="gobject-2.0" gs:managed-name="Flags" gs:gobject-property="flags">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="968">Retrieves the flags passed when constructing the #GBinding.</doc>
         <source-position filename="gobject/gbinding.h" line="105" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -220,7 +220,7 @@ binding then this function will return %NULL.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_source" glib:get-property="source" version="2.26" deprecated="1" deprecated-version="2.68" gs:dll-name="gobject-2.0" gs:managed-name="Source">
+      <gs:managed-property name="get_source" glib:get-property="source" version="2.26" deprecated="1" deprecated-version="2.68" gs:dll-name="gobject-2.0" gs:managed-name="Source" gs:gobject-property="source">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="986">Retrieves the #GObject instance used as the source of the binding.
 
 A #GBinding can outlive the source #GObject as the binding does not hold a
@@ -272,7 +272,7 @@ function.</doc-deprecated>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_source_property" glib:get-property="source-property" version="2.26" gs:dll-name="gobject-2.0" gs:managed-name="SourceProperty">
+      <gs:managed-property name="get_source_property" glib:get-property="source-property" version="2.26" gs:dll-name="gobject-2.0" gs:managed-name="SourceProperty" gs:gobject-property="source-property">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="1108">Retrieves the name of the property of #GBinding:source used as the source
 of the binding.</doc>
         <source-position filename="gobject/gbinding.h" line="115" />
@@ -304,7 +304,7 @@ of the binding.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_target" glib:get-property="target" version="2.26" deprecated="1" deprecated-version="2.68" gs:dll-name="gobject-2.0" gs:managed-name="Target">
+      <gs:managed-property name="get_target" glib:get-property="target" version="2.26" deprecated="1" deprecated-version="2.68" gs:dll-name="gobject-2.0" gs:managed-name="Target" gs:gobject-property="target">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="1047">Retrieves the #GObject instance used as the target of the binding.
 
 A #GBinding can outlive the target #GObject as the binding does not hold a
@@ -356,7 +356,7 @@ function.</doc-deprecated>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_target_property" glib:get-property="target-property" version="2.26" gs:dll-name="gobject-2.0" gs:managed-name="TargetProperty">
+      <gs:managed-property name="get_target_property" glib:get-property="target-property" version="2.26" gs:dll-name="gobject-2.0" gs:managed-name="TargetProperty" gs:gobject-property="target-property">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="1127">Retrieves the name of the property of #GBinding:target used as the target
 of the binding.</doc>
         <source-position filename="gobject/gbinding.h" line="117" />
@@ -412,15 +412,15 @@ g_object_bind_property() and is owned by the binding.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <property name="flags" version="2.26" writable="1" construct-only="1" transfer-ownership="none" getter="get_flags" default-value="G_BINDING_DEFAULT" gs:managed-name="Flags_">
+      <property name="flags" version="2.26" writable="1" construct-only="1" transfer-ownership="none" getter="get_flags" default-value="G_BINDING_DEFAULT" gs:managed-name="Flags" gs:merged="1">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="941">Flags to be used to control the #GBinding</doc>
         <type name="BindingFlags" />
       </property>
-      <property name="source" version="2.26" writable="1" construct-only="1" transfer-ownership="none" getter="get_source" gs:managed-name="Source_">
+      <property name="source" version="2.26" writable="1" construct-only="1" transfer-ownership="none" getter="get_source" gs:managed-name="Source" gs:merged="1">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="881">The #GObject that should be used as the source of the binding</doc>
         <type name="Object" />
       </property>
-      <property name="source-property" version="2.26" writable="1" construct-only="1" transfer-ownership="none" getter="get_source_property" default-value="NULL" gs:managed-name="SourceProperty_">
+      <property name="source-property" version="2.26" writable="1" construct-only="1" transfer-ownership="none" getter="get_source_property" default-value="NULL" gs:managed-name="SourceProperty" gs:merged="1">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="907">The name of the property of #GBinding:source that should be used
 as the source of the binding.
 
@@ -428,11 +428,11 @@ This should be in [canonical form][class@GObject.ParamSpec#parameter-names] to g
 best performance.</doc>
         <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
       </property>
-      <property name="target" version="2.26" writable="1" construct-only="1" transfer-ownership="none" getter="get_target" gs:managed-name="Target_">
+      <property name="target" version="2.26" writable="1" construct-only="1" transfer-ownership="none" getter="get_target" gs:managed-name="Target" gs:merged="1">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="894">The #GObject that should be used as the target of the binding</doc>
         <type name="Object" />
       </property>
-      <property name="target-property" version="2.26" writable="1" construct-only="1" transfer-ownership="none" getter="get_target_property" default-value="NULL" gs:managed-name="TargetProperty_">
+      <property name="target-property" version="2.26" writable="1" construct-only="1" transfer-ownership="none" getter="get_target_property" default-value="NULL" gs:managed-name="TargetProperty" gs:merged="1">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="924">The name of the property of #GBinding:target that should be used
 as the target of the binding.
 

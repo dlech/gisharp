@@ -9,31 +9,6 @@
 <member name='Application.ActionGroup'>
 </member>
 
-<member name='Application.ApplicationId_'>
-</member>
-
-<member name='Application.Flags_'>
-</member>
-
-<member name='Application.InactivityTimeout_'>
-</member>
-
-<member name='Application.IsBusy_'>
-<summary>
-Whether the application is currently marked as busy through
-<see cref="Application.MarkBusy()"/> or <see cref="Application.BindBusyProperty(GISharp.Lib.GObject.Object,string)"/>.
-</summary>
-</member>
-
-<member name='Application.IsRegistered_'>
-</member>
-
-<member name='Application.IsRemote_'>
-</member>
-
-<member name='Application.ResourceBasePath_'>
-</member>
-
 <member name='Application.Default'>
 <summary>
 Returns the default <see cref="Application"/> instance for this process.

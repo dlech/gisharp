@@ -1,49 +1,5 @@
 <declaration>
 
-<member name='Binding.Flags_'>
-<summary>
-Flags to be used to control the <see cref="Binding"/>
-</summary>
-</member>
-
-<member name='Binding.Source_'>
-<summary>
-The <see cref="Object"/> that should be used as the source of the binding
-</summary>
-</member>
-
-<member name='Binding.SourceProperty_'>
-<summary>
-The name of the property of <see cref="Binding"/>:source that should be used
-as the source of the binding.
-</summary>
-<remarks>
-<para>
-This should be in [canonical form][canonical-parameter-names] to get the
-best performance.
-</para>
-</remarks>
-</member>
-
-<member name='Binding.Target_'>
-<summary>
-The <see cref="Object"/> that should be used as the target of the binding
-</summary>
-</member>
-
-<member name='Binding.TargetProperty_'>
-<summary>
-The name of the property of <see cref="Binding"/>:target that should be used
-as the target of the binding.
-</summary>
-<remarks>
-<para>
-This should be in [canonical form][canonical-parameter-names] to get the
-best performance.
-</para>
-</remarks>
-</member>
-
 <member name='Binding.Flags'>
 <summary>
 Retrieves the flags passed when constructing the <see cref="Binding"/>.
@@ -73,6 +29,12 @@ invalid if the source is finalized from another thread in the meantime.
 Retrieves the name of the property of <see cref="Binding"/>:source used as the source
 of the binding.
 </summary>
+<remarks>
+<para>
+This should be in [canonical form][canonical-parameter-names] to get the
+best performance.
+</para>
+</remarks>
 </member>
 
 <member name='Binding.Target'>
@@ -98,6 +60,12 @@ invalid if the target is finalized from another thread in the meantime.
 Retrieves the name of the property of <see cref="Binding"/>:target used as the target
 of the binding.
 </summary>
+<remarks>
+<para>
+This should be in [canonical form][canonical-parameter-names] to get the
+best performance.
+</para>
+</remarks>
 </member>
 
 <member name='Binding.DupSource()'>

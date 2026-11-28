@@ -24,7 +24,7 @@ namespace GISharp.Lib.Gio
         /// <include file="SimpleAction.xmldoc" path="declaration/member[@name='SimpleAction.Name']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("name", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Runtime.Utf8? Name { get => (GISharp.Runtime.Utf8?)GetProperty("name")!; set => SetProperty("name", value); }
+        public string? Name { get => (string?)GetProperty("name")!; set => SetProperty("name", value); }
 
         /// <include file="SimpleAction.xmldoc" path="declaration/member[@name='SimpleAction.ParameterType']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]

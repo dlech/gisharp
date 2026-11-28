@@ -112,7 +112,7 @@ namespace GISharp.Lib.GObject
                 paramValues_[i].Unset();
             }
 
-            var ret = returnValue.Get();
+            var ret = returnValue.Get(typeof(T));
             returnValue.Unset();
 
             return (T)ret!;

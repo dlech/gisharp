@@ -13,6 +13,34 @@ namespace GISharp.Test.Gio
     public class ApplicationTests
     {
         [Test]
+        public void TestMergedPropertyWithOtherName()
+        {
+            // "closed" is the GObject property of the getter of IsClosed
+            var property = typeof(IOStream).GetProperty(nameof(IOStream.IsClosed))!;
+            Assert.That(
+                property.GetCustomAttributes(typeof(GPropertyAttribute), false),
+                Has.One.Property(nameof(GPropertyAttribute.Name)).EqualTo("closed")
+            );
+            Assert.That(typeof(IOStream).GetProperty("IsClosed_"), Is.Null);
+        }
+
+        [Test]
+        public void TestApplicationId()
+        {
+            // one property for the GObject property and its C accessors
+            using var app = new Application("org.gisharp.Test1", ApplicationFlags.DefaultFlags);
+            Assert.That(app.ApplicationId, Is.EqualTo("org.gisharp.Test1"));
+
+            var names = new System.Collections.Generic.List<string?>();
+            ((System.ComponentModel.INotifyPropertyChanged)app).PropertyChanged += (_, e) =>
+                names.Add(e.PropertyName);
+            app.ApplicationId = "org.gisharp.Test2";
+            Assert.That(app.ApplicationId, Is.EqualTo("org.gisharp.Test2"));
+            Assert.That(app.GetProperty("application-id"), Is.EqualTo("org.gisharp.Test2"));
+            Assert.That(names, Is.EqualTo(new[] { nameof(Application.ApplicationId) }));
+        }
+
+        [Test]
         public void TestSubclass()
         {
             // GApplication implements GActionMap; the subclass uses its

@@ -32,52 +32,13 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GPropertyAttribute("action-group")]
         public GISharp.Lib.Gio.IActionGroup? ActionGroup { set => SetProperty("action-group", value); }
 
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.ApplicationId_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GPropertyAttribute("application-id", Construct = GISharp.Runtime.GPropertyConstruct.Yes)]
-        public GISharp.Runtime.Utf8? ApplicationId_ { get => (GISharp.Runtime.Utf8?)GetProperty("application-id")!; set => SetProperty("application-id", value); }
-
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Flags_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GPropertyAttribute("flags")]
-        public GISharp.Lib.Gio.ApplicationFlags Flags_ { get => (GISharp.Lib.Gio.ApplicationFlags)GetProperty("flags")!; set => SetProperty("flags", value); }
-
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.InactivityTimeout_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GPropertyAttribute("inactivity-timeout")]
-        public uint InactivityTimeout_ { get => (uint)GetProperty("inactivity-timeout")!; set => SetProperty("inactivity-timeout", value); }
-
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.IsBusy_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.44")]
-        [GISharp.Runtime.GPropertyAttribute("is-busy")]
-        public bool IsBusy_ { get => (bool)GetProperty("is-busy")!; }
-
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.IsRegistered_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GPropertyAttribute("is-registered")]
-        public bool IsRegistered_ { get => (bool)GetProperty("is-registered")!; }
-
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.IsRemote_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GPropertyAttribute("is-remote")]
-        public bool IsRemote_ { get => (bool)GetProperty("is-remote")!; }
-
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.ResourceBasePath_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GPropertyAttribute("resource-base-path")]
-        public GISharp.Runtime.Utf8? ResourceBasePath_ { get => (GISharp.Runtime.Utf8?)GetProperty("resource-base-path")!; set => SetProperty("resource-base-path", value); }
-
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Version_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.80")]
-        [GISharp.Runtime.GPropertyAttribute("version")]
-        public GISharp.Runtime.Utf8? Version_ { get => (GISharp.Runtime.Utf8?)GetProperty("version")!; set => SetProperty("version", value); }
-
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Default']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
         public static GISharp.Lib.Gio.Application? Default { get => GetDefault(); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.ApplicationId']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
+        [GISharp.Runtime.GPropertyAttribute("application-id", Construct = GISharp.Runtime.GPropertyConstruct.Yes)]
         public string? ApplicationId { get => GetApplicationId(); set => SetApplicationId(value); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DbusObjectPath']/*" />
@@ -86,30 +47,37 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Flags']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
+        [GISharp.Runtime.GPropertyAttribute("flags")]
         public GISharp.Lib.Gio.ApplicationFlags Flags { get => GetFlags(); set => SetFlags(value); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.InactivityTimeout']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
+        [GISharp.Runtime.GPropertyAttribute("inactivity-timeout")]
         public uint InactivityTimeout { get => GetInactivityTimeout(); set => SetInactivityTimeout(value); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.IsBusy']/*" />
         [GISharp.Runtime.SinceAttribute("2.44")]
+        [GISharp.Runtime.GPropertyAttribute("is-busy")]
         public bool IsBusy { get => GetIsBusy(); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.IsRegistered']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
+        [GISharp.Runtime.GPropertyAttribute("is-registered")]
         public bool IsRegistered { get => GetIsRegistered(); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.IsRemote']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
+        [GISharp.Runtime.GPropertyAttribute("is-remote")]
         public bool IsRemote { get => GetIsRemote(); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.ResourceBasePath']/*" />
         [GISharp.Runtime.SinceAttribute("2.42")]
+        [GISharp.Runtime.GPropertyAttribute("resource-base-path")]
         public string? ResourceBasePath { get => GetResourceBasePath(); set => SetResourceBasePath(value); }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Version']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
+        [GISharp.Runtime.GPropertyAttribute("version")]
         [System.Diagnostics.CodeAnalysis.DisallowNullAttribute]
         public string? Version { get => GetVersion(); set => SetVersion(value!); }
 

@@ -6,12 +6,6 @@ The icon name.
 </summary>
 </member>
 
-<member name='ThemedIcon.Names_'>
-<summary>
-A <c>null</c>-terminated array of icon names.
-</summary>
-</member>
-
 <member name='ThemedIcon.UseDefaultFallbacks'>
 <summary>
 Whether to use the default fallbacks found by shortening the icon name

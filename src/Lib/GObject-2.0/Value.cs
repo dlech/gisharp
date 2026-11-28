@@ -27,8 +27,43 @@ namespace GISharp.Lib.GObject
         const int NocopyContents = 134217728;
 
         /// <summary>
+        /// Gets the value as <paramref name="type"/>, which may also be a
+        /// native string type for a string (<see cref="Utf8"/> or
+        /// <see cref="Filename"/>), which <see cref="Get()"/> returns as
+        /// <see cref="string"/>.
+        /// </summary>
+        public object? Get(Type type)
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            return ConvertString(Get(), type);
+        }
+
+        /// <summary>
+        /// Converts a string (as returned by <see cref="Get()"/>) to a native
+        /// string type if <paramref name="type"/> is one.
+        /// </summary>
+        internal static object? ConvertString(object? value, Type type)
+        {
+            if (value is string str)
+            {
+                if (type == typeof(Utf8))
+                {
+                    return new Utf8(str);
+                }
+                if (type == typeof(Filename))
+                {
+                    return new Filename(str);
+                }
+            }
+            return value;
+        }
+
+        /// <summary>
         /// Gets the value.
         /// </summary>
+        /// <remarks>
+        /// Strings are returned as <see cref="string"/>.
+        /// </remarks>
         public object? Get()
         {
             AssertInitialized();
@@ -112,7 +147,7 @@ namespace GISharp.Lib.GObject
             }
             if (gtype == GType.String)
             {
-                return String is string str ? (Utf8)str : null;
+                return String;
             }
             if (gtype == GType.Variant)
             {
@@ -218,6 +253,17 @@ namespace GISharp.Lib.GObject
                             GMarshal.PopUnhandledException();
                         }
                         GC.KeepAlive(utf8);
+                    }
+                    else if (obj is Filename filename)
+                    {
+                        // (G_TYPE_STRING may hold file names, which are not
+                        // necessarily UTF-8)
+                        fixed (Value* value_ = &this)
+                        {
+                            g_value_set_string(value_, (byte*)filename.UnsafeHandle);
+                            GMarshal.PopUnhandledException();
+                        }
+                        GC.KeepAlive(filename);
                     }
                     else if (obj?.GetType() == typeof(UnownedUtf8))
                     {

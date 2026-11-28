@@ -13,12 +13,6 @@ signal emission.
 </summary>
 </member>
 
-<member name='ApplicationCommandLine.IsRemote_'>
-<summary>
-Whether this is a remote commandline.
-</summary>
-</member>
-
 <member name='ApplicationCommandLine.Options_'>
 <summary>
 The options sent along with the commandline.

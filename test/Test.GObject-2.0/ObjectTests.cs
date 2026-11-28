@@ -348,6 +348,112 @@ namespace GISharp.Test.GObject
             public int Value => 1;
         }
 
+        [Test]
+        public void TestUtf8Property()
+        {
+            // Value.Get() returns strings as System.String
+            using var obj = TestUtf8PropertyObject.New();
+            obj.SetProperty("value", "test");
+            Assert.That(obj.Value?.ToString(), Is.EqualTo("test"));
+            Assert.That(obj.GetProperty("value"), Is.TypeOf<string>().And.EqualTo("test"));
+        }
+
+        [Test]
+        public void TestFilenameProperty()
+        {
+            using var obj = TestFilenamePropertyObject.New();
+            obj.SetProperty("value", "/tmp/test");
+            Assert.That(obj.Value?.ToString(), Is.EqualTo("/tmp/test"));
+            obj.Value = new Filename("/tmp/test2");
+            Assert.That(obj.GetProperty("value"), Is.EqualTo("/tmp/test2"));
+        }
+
+        [GType]
+        sealed class TestFilenamePropertyObject : Object
+        {
+            public static TestFilenamePropertyObject New() =>
+                CreateInstance<TestFilenamePropertyObject>();
+
+            public TestFilenamePropertyObject(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+
+            [GProperty("value")]
+            public Filename? Value { get; set; }
+        }
+
+        [Test]
+        public void TestStringProperty()
+        {
+            using var obj = TestStringPropertyObject.New();
+            obj.SetProperty("value", "test");
+            Assert.That(obj.Value, Is.EqualTo("test"));
+            obj.Value = "test2";
+            Assert.That(obj.GetProperty("value"), Is.TypeOf<string>().And.EqualTo("test2"));
+        }
+
+        [GType]
+        sealed class TestStringPropertyObject : Object
+        {
+            public static TestStringPropertyObject New() =>
+                CreateInstance<TestStringPropertyObject>();
+
+            public TestStringPropertyObject(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+
+            [GProperty("value")]
+            public string? Value { get; set; }
+        }
+
+        [Test]
+        public void TestStringSignals()
+        {
+            // string arguments of managed signals are given as declared
+            using var obj = TestStringSignalObject.New();
+            string? utf8Arg = null;
+            string? stringArg = null;
+            obj.Utf8Happened += x => utf8Arg = x.ToString();
+            obj.StringHappened += x => stringArg = x;
+            obj.Emit(
+                Signal.Lookup<TestStringSignalObject>(nameof(obj.Utf8Happened)),
+                default,
+                new Utf8("utf8")
+            );
+            obj.Emit(
+                Signal.Lookup<TestStringSignalObject>(nameof(obj.StringHappened)),
+                default,
+                "string"
+            );
+            Assert.That(utf8Arg, Is.EqualTo("utf8"));
+            Assert.That(stringArg, Is.EqualTo("string"));
+        }
+
+        [GType]
+        sealed class TestStringSignalObject : Object
+        {
+            [GSignal]
+            public event Action<Utf8>? Utf8Happened;
+
+            [GSignal]
+            public event Action<string>? StringHappened;
+
+            public static TestStringSignalObject New() => CreateInstance<TestStringSignalObject>();
+
+            public TestStringSignalObject(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+
+        [GType]
+        sealed class TestUtf8PropertyObject : Object
+        {
+            public static TestUtf8PropertyObject New() => CreateInstance<TestUtf8PropertyObject>();
+
+            public TestUtf8PropertyObject(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+
+            [GProperty("value")]
+            public Utf8? Value { get; set; }
+        }
+
         // This will fail because it lacks the GTypeAttribute
         sealed class TestObject1 : Object { }
 

@@ -17,53 +17,33 @@ namespace GISharp.Lib.GObject
         {
         }
 
-        /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.Flags_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GPropertyAttribute("flags", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.GObject.BindingFlags Flags_ { get => (GISharp.Lib.GObject.BindingFlags)GetProperty("flags")!; set => SetProperty("flags", value); }
-
-        /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.Source_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GPropertyAttribute("source", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.GObject.Object? Source_ { get => (GISharp.Lib.GObject.Object?)GetProperty("source")!; set => SetProperty("source", value); }
-
-        /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.SourceProperty_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GPropertyAttribute("source-property", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Runtime.Utf8? SourceProperty_ { get => (GISharp.Runtime.Utf8?)GetProperty("source-property")!; set => SetProperty("source-property", value); }
-
-        /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.Target_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GPropertyAttribute("target", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.GObject.Object? Target_ { get => (GISharp.Lib.GObject.Object?)GetProperty("target")!; set => SetProperty("target", value); }
-
-        /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.TargetProperty_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GPropertyAttribute("target-property", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Runtime.Utf8? TargetProperty_ { get => (GISharp.Runtime.Utf8?)GetProperty("target-property")!; set => SetProperty("target-property", value); }
-
         /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.Flags']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
+        [GISharp.Runtime.GPropertyAttribute("flags", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public GISharp.Lib.GObject.BindingFlags Flags { get => GetFlags(); }
 
         /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.Source']/*" />
         [System.ObsoleteAttribute("Use g_binding_dup_source() for a safer version of this\nfunction.")]
         [GISharp.Runtime.DeprecatedSinceAttribute("2.68")]
         [GISharp.Runtime.SinceAttribute("2.26")]
+        [GISharp.Runtime.GPropertyAttribute("source", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public GISharp.Lib.GObject.Object? Source { get => GetSource(); }
 
         /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.SourceProperty']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
+        [GISharp.Runtime.GPropertyAttribute("source-property", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public string SourceProperty { get => GetSourceProperty(); }
 
         /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.Target']/*" />
         [System.ObsoleteAttribute("Use g_binding_dup_target() for a safer version of this\nfunction.")]
         [GISharp.Runtime.DeprecatedSinceAttribute("2.68")]
         [GISharp.Runtime.SinceAttribute("2.26")]
+        [GISharp.Runtime.GPropertyAttribute("target", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public GISharp.Lib.GObject.Object? Target { get => GetTarget(); }
 
         /// <include file="Binding.xmldoc" path="declaration/member[@name='Binding.TargetProperty']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
+        [GISharp.Runtime.GPropertyAttribute("target-property", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public string TargetProperty { get => GetTargetProperty(); }
 
         /// <summary>

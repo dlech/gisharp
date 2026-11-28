@@ -3640,7 +3640,7 @@ finalized.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <gs:managed-property name="get_application_id" glib:get-property="application-id" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="ApplicationId">
+      <gs:managed-property name="get_application_id" glib:get-property="application-id" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="ApplicationId" gs:gobject-property="application-id">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="1910">Gets the unique identifier for @application.</doc>
         <source-position filename="gio/gapplication.h" line="137" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
@@ -3726,7 +3726,7 @@ registered.  See g_application_get_is_registered().</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_flags" glib:get-property="flags" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="Flags">
+      <gs:managed-property name="get_flags" glib:get-property="flags" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="Flags" gs:gobject-property="flags">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="2005">Gets the flags for @application.
 
 See #GApplicationFlags.</doc>
@@ -3760,7 +3760,7 @@ See #GApplicationFlags.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_inactivity_timeout" glib:get-property="inactivity-timeout" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="InactivityTimeout">
+      <gs:managed-property name="get_inactivity_timeout" glib:get-property="inactivity-timeout" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="InactivityTimeout" gs:gobject-property="inactivity-timeout">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="2133">Gets the current inactivity timeout for the application.
 
 This is the amount of time (in milliseconds) after the last call to
@@ -3796,7 +3796,7 @@ g_application_release() before the application stops running.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_is_busy" glib:get-property="is-busy" version="2.44" gs:dll-name="gio-2.0" gs:managed-name="IsBusy">
+      <gs:managed-property name="get_is_busy" glib:get-property="is-busy" version="2.44" gs:dll-name="gio-2.0" gs:managed-name="IsBusy" gs:gobject-property="is-busy">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="3059">Gets the application's current busy state, as set through
 g_application_mark_busy() or g_application_bind_busy_property().</doc>
         <source-position filename="gio/gapplication.h" line="241" />
@@ -3828,7 +3828,7 @@ g_application_mark_busy() or g_application_bind_busy_property().</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_is_registered" glib:get-property="is-registered" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="IsRegistered">
+      <gs:managed-property name="get_is_registered" glib:get-property="is-registered" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="IsRegistered" gs:gobject-property="is-registered">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="2184">Checks if @application is registered.
 
 An application is registered if g_application_register() has been
@@ -3864,7 +3864,7 @@ successfully called.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_is_remote" glib:get-property="is-remote" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="IsRemote">
+      <gs:managed-property name="get_is_remote" glib:get-property="is-remote" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="IsRemote" gs:gobject-property="is-remote">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="2205">Checks if @application is remote.
 
 If @application is remote then it means that another instance of
@@ -3912,7 +3912,7 @@ g_application_get_is_registered().</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_resource_base_path" glib:get-property="resource-base-path" version="2.42" gs:dll-name="gio-2.0" gs:managed-name="ResourceBasePath">
+      <gs:managed-property name="get_resource_base_path" glib:get-property="resource-base-path" version="2.42" gs:dll-name="gio-2.0" gs:managed-name="ResourceBasePath" gs:gobject-property="resource-base-path">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="2055">Gets the resource base path of @application.
 
 See g_application_set_resource_base_path() for more information.</doc>
@@ -3946,7 +3946,7 @@ See g_application_set_resource_base_path() for more information.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_version" glib:get-property="version" version="2.80" gs:dll-name="gio-2.0" gs:managed-name="Version">
+      <gs:managed-property name="get_version" glib:get-property="version" version="2.80" gs:dll-name="gio-2.0" gs:managed-name="Version" gs:gobject-property="version">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="1961">Gets the version of @application.</doc>
         <source-position filename="gio/gapplication.h" line="143" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
@@ -4679,36 +4679,36 @@ there is no need to explicitly withdraw the notification in that case.</doc>
   same @application or things will go very badly wrong.</doc-deprecated>
         <type name="ActionGroup" />
       </property>
-      <property name="application-id" version="2.28" writable="1" construct="1" transfer-ownership="none" setter="set_application_id" getter="get_application_id" default-value="NULL" gs:managed-name="ApplicationId_">
+      <property name="application-id" version="2.28" writable="1" construct="1" transfer-ownership="none" setter="set_application_id" getter="get_application_id" default-value="NULL" gs:managed-name="ApplicationId" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="1543">The unique identifier for the application.</doc>
         <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
       </property>
-      <property name="flags" version="2.28" writable="1" transfer-ownership="none" setter="set_flags" getter="get_flags" default-value="G_APPLICATION_FLAGS_NONE" gs:managed-name="Flags_">
+      <property name="flags" version="2.28" writable="1" transfer-ownership="none" setter="set_flags" getter="get_flags" default-value="G_APPLICATION_FLAGS_NONE" gs:managed-name="Flags" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="1567">Flags specifying the behaviour of the application.</doc>
         <type name="ApplicationFlags" />
       </property>
-      <property name="inactivity-timeout" version="2.28" writable="1" transfer-ownership="none" setter="set_inactivity_timeout" getter="get_inactivity_timeout" default-value="0" gs:managed-name="InactivityTimeout_">
+      <property name="inactivity-timeout" version="2.28" writable="1" transfer-ownership="none" setter="set_inactivity_timeout" getter="get_inactivity_timeout" default-value="0" gs:managed-name="InactivityTimeout" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="1612">Time (in milliseconds) to stay alive after becoming idle.</doc>
         <type name="guint" c:type="guint" />
       </property>
-      <property name="is-busy" version="2.44" transfer-ownership="none" getter="get_is_busy" default-value="FALSE" gs:managed-name="IsBusy_">
+      <property name="is-busy" version="2.44" transfer-ownership="none" getter="get_is_busy" default-value="FALSE" gs:managed-name="IsBusy" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="1639">Whether the application is currently marked as busy through
 g_application_mark_busy() or g_application_bind_busy_property().</doc>
         <type name="gboolean" c:type="gboolean" />
       </property>
-      <property name="is-registered" version="2.28" transfer-ownership="none" getter="get_is_registered" default-value="FALSE" gs:managed-name="IsRegistered_">
+      <property name="is-registered" version="2.28" transfer-ownership="none" getter="get_is_registered" default-value="FALSE" gs:managed-name="IsRegistered" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="1590">Whether [method@Gio.Application.register] has been called.</doc>
         <type name="gboolean" c:type="gboolean" />
       </property>
-      <property name="is-remote" version="2.28" transfer-ownership="none" getter="get_is_remote" default-value="FALSE" gs:managed-name="IsRemote_">
+      <property name="is-remote" version="2.28" transfer-ownership="none" getter="get_is_remote" default-value="FALSE" gs:managed-name="IsRemote" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="1601">Whether this application instance is remote.</doc>
         <type name="gboolean" c:type="gboolean" />
       </property>
-      <property name="resource-base-path" version="2.28" writable="1" transfer-ownership="none" setter="set_resource_base_path" getter="get_resource_base_path" default-value="NULL" gs:managed-name="ResourceBasePath_">
+      <property name="resource-base-path" version="2.28" writable="1" transfer-ownership="none" setter="set_resource_base_path" getter="get_resource_base_path" default-value="NULL" gs:managed-name="ResourceBasePath" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="1579">The base resource path for the application.</doc>
         <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
       </property>
-      <property name="version" version="2.80" writable="1" transfer-ownership="none" setter="set_version" getter="get_version" default-value="NULL" gs:managed-name="Version_">
+      <property name="version" version="2.80" writable="1" transfer-ownership="none" setter="set_version" getter="get_version" default-value="NULL" gs:managed-name="Version" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gapplication.c" line="1555">The human-readable version number of the application.</doc>
         <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
       </property>
@@ -5898,7 +5898,7 @@ g_application_command_line_set_exit_status() for more information.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_is_remote" glib:get-property="is-remote" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="IsRemote">
+      <gs:managed-property name="get_is_remote" glib:get-property="is-remote" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="IsRemote" gs:gobject-property="is-remote">
         <doc xml:space="preserve" filename="gio/gapplicationcommandline.c" line="682">Determines if @cmdline represents a remote invocation.</doc>
         <source-position filename="gio/gapplicationcommandline.h" line="99" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -6217,7 +6217,7 @@ been called.</doc>
 signal emission.</doc>
         <type name="GLib.Variant" />
       </property>
-      <property name="is-remote" version="2.28" transfer-ownership="none" getter="get_is_remote" default-value="FALSE" gs:managed-name="IsRemote_">
+      <property name="is-remote" version="2.28" transfer-ownership="none" getter="get_is_remote" default-value="FALSE" gs:managed-name="IsRemote" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gapplicationcommandline.c" line="480">Whether this is a remote commandline.</doc>
         <type name="gboolean" c:type="gboolean" />
       </property>
@@ -27251,7 +27251,7 @@ classes. However, if you override one you must override all.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <gs:managed-property name="get_input_stream" glib:get-property="input-stream" version="2.22" gs:dll-name="gio-2.0" gs:managed-name="InputStream">
+      <gs:managed-property name="get_input_stream" glib:get-property="input-stream" version="2.22" gs:dll-name="gio-2.0" gs:managed-name="InputStream" gs:gobject-property="input-stream">
         <doc xml:space="preserve" filename="gio/giostream.c" line="229">Gets the input stream for this object. This is used
 for reading.</doc>
         <source-position filename="gio/giostream.h" line="87" />
@@ -27285,7 +27285,7 @@ Do not free.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_output_stream" glib:get-property="output-stream" version="2.22" gs:dll-name="gio-2.0" gs:managed-name="OutputStream">
+      <gs:managed-property name="get_output_stream" glib:get-property="output-stream" version="2.22" gs:dll-name="gio-2.0" gs:managed-name="OutputStream" gs:gobject-property="output-stream">
         <doc xml:space="preserve" filename="gio/giostream.c" line="253">Gets the output stream for this object. This is used for
 writing.</doc>
         <source-position filename="gio/giostream.h" line="89" />
@@ -27334,7 +27334,7 @@ Do not free.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="is_closed" glib:get-property="closed" version="2.22" gs:dll-name="gio-2.0" gs:managed-name="IsClosed">
+      <gs:managed-property name="is_closed" glib:get-property="closed" version="2.22" gs:dll-name="gio-2.0" gs:managed-name="IsClosed" gs:gobject-property="closed">
         <doc xml:space="preserve" filename="gio/giostream.c" line="211">Checks if a stream is closed.</doc>
         <source-position filename="gio/giostream.h" line="121" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -27447,15 +27447,15 @@ result of the operation.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <property name="closed" version="2.22" transfer-ownership="none" getter="is_closed" default-value="FALSE" gs:managed-name="IsClosed_">
+      <property name="closed" version="2.22" transfer-ownership="none" getter="is_closed" default-value="FALSE" gs:managed-name="Closed" gs:merged="1">
         <doc xml:space="preserve" filename="gio/giostream.c" line="174">Whether the stream is closed.</doc>
         <type name="gboolean" c:type="gboolean" />
       </property>
-      <property name="input-stream" version="2.22" transfer-ownership="none" getter="get_input_stream" gs:managed-name="InputStream_">
+      <property name="input-stream" version="2.22" transfer-ownership="none" getter="get_input_stream" gs:managed-name="InputStream" gs:merged="1">
         <doc xml:space="preserve" filename="gio/giostream.c" line="186">The [class@Gio.InputStream] to read from.</doc>
         <type name="InputStream" />
       </property>
-      <property name="output-stream" version="2.22" transfer-ownership="none" getter="get_output_stream" gs:managed-name="OutputStream_">
+      <property name="output-stream" version="2.22" transfer-ownership="none" getter="get_output_stream" gs:managed-name="OutputStream" gs:merged="1">
         <doc xml:space="preserve" filename="gio/giostream.c" line="198">The [class@Gio.OutputStream] to write to.</doc>
         <type name="OutputStream" />
       </property>
@@ -35035,7 +35035,7 @@ g_task_set_check_cancellable() for more details.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_completed" glib:get-property="completed" version="2.44" gs:dll-name="gio-2.0" gs:managed-name="Completed">
+      <gs:managed-property name="get_completed" glib:get-property="completed" version="2.44" gs:dll-name="gio-2.0" gs:managed-name="Completed" gs:gobject-property="completed">
         <doc xml:space="preserve" filename="gio/gtask.c" line="2316">Gets the value of #GTask:completed. This changes from %FALSE to %TRUE after
 the task’s callback is invoked, and will return %FALSE if called from inside
 the callback.</doc>
@@ -35975,7 +35975,7 @@ unless a name is set.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <property name="completed" version="2.44" transfer-ownership="none" getter="get_completed" default-value="FALSE" gs:managed-name="Completed_">
+      <property name="completed" version="2.44" transfer-ownership="none" getter="get_completed" default-value="FALSE" gs:managed-name="Completed" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gtask.c" line="2455">Whether the task has completed, meaning its callback (if set) has been
 invoked.
 
@@ -36185,7 +36185,7 @@ to g_icon_hash().</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <gs:managed-property name="get_names" glib:get-property="names" gs:dll-name="gio-2.0" gs:managed-name="Names">
+      <gs:managed-property name="get_names" glib:get-property="names" gs:dll-name="gio-2.0" gs:managed-name="Names" gs:gobject-property="names">
         <doc xml:space="preserve" filename="gio/gthemedicon.c" line="443">Gets the names of icons from within @icon.</doc>
         <source-position filename="gio/gthemedicon.h" line="61" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -36249,7 +36249,7 @@ to g_icon_hash().</doc>
         <doc xml:space="preserve" filename="gio/gthemedicon.c" line="176">The icon name.</doc>
         <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
       </property>
-      <property name="names" writable="1" construct-only="1" transfer-ownership="none" getter="get_names" gs:managed-name="Names_">
+      <property name="names" writable="1" construct-only="1" transfer-ownership="none" getter="get_names" gs:managed-name="Names" gs:merged="1">
         <doc xml:space="preserve" filename="gio/gthemedicon.c" line="186">A %NULL-terminated array of icon names.</doc>
         <array zero-terminated="1" gs:is-pointer="1">
           <type name="utf8" gs:is-pointer="1" />

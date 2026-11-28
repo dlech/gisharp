@@ -17,11 +17,6 @@ namespace GISharp.Lib.Gio
         {
         }
 
-        /// <include file="Task.xmldoc" path="declaration/member[@name='Task.Completed_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.44")]
-        [GISharp.Runtime.GPropertyAttribute("completed")]
-        public bool Completed_ { get => (bool)GetProperty("completed")!; }
-
         /// <include file="Task.xmldoc" path="declaration/member[@name='Task.Cancellable']/*" />
         [GISharp.Runtime.SinceAttribute("2.36")]
         public GISharp.Lib.Gio.Cancellable? Cancellable { get => GetCancellable(); }
@@ -32,6 +27,7 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Task.xmldoc" path="declaration/member[@name='Task.Completed']/*" />
         [GISharp.Runtime.SinceAttribute("2.44")]
+        [GISharp.Runtime.GPropertyAttribute("completed")]
         public bool Completed { get => GetCompleted(); }
 
         /// <include file="Task.xmldoc" path="declaration/member[@name='Task.Context']/*" />

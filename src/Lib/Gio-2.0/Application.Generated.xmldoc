@@ -12,55 +12,6 @@ The group of actions that the application exports.
 </summary>
 </member>
 
-<member name='Application.ApplicationId_'>
-<summary>
-The unique identifier for the application.
-</summary>
-</member>
-
-<member name='Application.Flags_'>
-<summary>
-Flags specifying the behaviour of the application.
-</summary>
-</member>
-
-<member name='Application.InactivityTimeout_'>
-<summary>
-Time (in milliseconds) to stay alive after becoming idle.
-</summary>
-</member>
-
-<member name='Application.IsBusy_'>
-<summary>
-Whether the application is currently marked as busy through
-<see cref="Application.MarkBusy()"/> or <see cref="Application.BindBusyProperty(GISharp.Lib.GObject.Object,string)"/>.
-</summary>
-</member>
-
-<member name='Application.IsRegistered_'>
-<summary>
-Whether [method<c>gio</c>.Application.register] has been called.
-</summary>
-</member>
-
-<member name='Application.IsRemote_'>
-<summary>
-Whether this application instance is remote.
-</summary>
-</member>
-
-<member name='Application.ResourceBasePath_'>
-<summary>
-The base resource path for the application.
-</summary>
-</member>
-
-<member name='Application.Version_'>
-<summary>
-The human-readable version number of the application.
-</summary>
-</member>
-
 <member name='Application.Default'>
 <summary>
 Returns the default <see cref="Application"/> instance for this process.

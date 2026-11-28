@@ -6,24 +6,6 @@
 <member name='UnmanagedStruct.Priv'>
 </member>
 
-<member name='IOStream.IsClosed_'>
-<summary>
-Whether the stream is closed.
-</summary>
-</member>
-
-<member name='IOStream.InputStream_'>
-<summary>
-The [class<c>gio</c>.InputStream] to read from.
-</summary>
-</member>
-
-<member name='IOStream.OutputStream_'>
-<summary>
-The [class<c>gio</c>.OutputStream] to write to.
-</summary>
-</member>
-
 <member name='IOStream.InputStream'>
 <summary>
 Gets the input stream for this object. This is used

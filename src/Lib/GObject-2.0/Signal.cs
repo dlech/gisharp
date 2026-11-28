@@ -272,7 +272,7 @@ namespace GISharp.Lib.GObject
                     var returnValue = new Value(type.ToGType());
                     g_signal_emitv(instanceAndParams, signalId, detail, &returnValue);
                     GMarshal.PopUnhandledException();
-                    ret = returnValue.Get();
+                    ret = returnValue.Get(type);
                     returnValue.Unset();
                 }
 

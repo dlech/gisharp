@@ -82,6 +82,7 @@ namespace GISharp.Lib.GObject
                 Add(GType.Double, typeof(double));
                 Add(GType.String, typeof(ByteString));
                 // strings are a bit ambiguous as to character encoding
+                typeMap.Add(typeof(string), GType.String);
                 typeMap.Add(typeof(Utf8), GType.String);
                 typeMap.Add(typeof(Filename), GType.String);
                 Add(GType.Pointer, typeof(IntPtr));

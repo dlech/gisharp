@@ -25,31 +25,19 @@ namespace GISharp.Lib.Gio
 #pragma warning restore CS0169, CS0414, CS0649
         }
 
-        /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.IsClosed_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GPropertyAttribute("closed")]
-        public bool IsClosed_ { get => (bool)GetProperty("closed")!; }
-
-        /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.InputStream_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GPropertyAttribute("input-stream")]
-        public GISharp.Lib.Gio.InputStream? InputStream_ { get => (GISharp.Lib.Gio.InputStream?)GetProperty("input-stream")!; }
-
-        /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.OutputStream_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GPropertyAttribute("output-stream")]
-        public GISharp.Lib.Gio.OutputStream? OutputStream_ { get => (GISharp.Lib.Gio.OutputStream?)GetProperty("output-stream")!; }
-
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.InputStream']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
+        [GISharp.Runtime.GPropertyAttribute("input-stream")]
         public GISharp.Lib.Gio.InputStream InputStream { get => GetInputStream(); }
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.OutputStream']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
+        [GISharp.Runtime.GPropertyAttribute("output-stream")]
         public GISharp.Lib.Gio.OutputStream OutputStream { get => GetOutputStream(); }
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.IsClosed']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
+        [GISharp.Runtime.GPropertyAttribute("closed")]
         public bool IsClosed { get => GetIsClosed(); }
 
         /// <summary>

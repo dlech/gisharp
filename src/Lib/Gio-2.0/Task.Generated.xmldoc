@@ -1,34 +1,5 @@
 <declaration>
 
-<member name='Task.Completed_'>
-<summary>
-Whether the task has completed, meaning its callback (if set) has been
-invoked.
-</summary>
-<remarks>
-<para>
-This can only happen after <see cref="Task.ReturnPointer(System.IntPtr,GISharp.Lib.GLib.DestroyNotify)"/>,
-<see cref="Task.ReturnError(GISharp.Lib.GLib.Error)"/> or one of the other return functions have been called
-on the task. However, it is not guaranteed to happen immediately after
-those functions are called, as the task’s callback may need to be scheduled
-to run in a different thread.
-</para>
-<para>
-That means it is **not safe** to use this property to track whether a
-return function has been called on the <see cref="Task"/>. Callers must do that
-tracking themselves, typically by linking the lifetime of the <see cref="Task"/> to the
-control flow of their code.
-</para>
-<para>
-This property is guaranteed to change from <c>false</c> to <c>true</c> exactly once.
-</para>
-<para>
-The #GObject::notify signal for this change is emitted in the same main
-context as the task’s callback, immediately after that callback is invoked.
-</para>
-</remarks>
-</member>
-
 <member name='Task.Cancellable'>
 <summary>
 Gets this instance's <see cref="Cancellable"/>

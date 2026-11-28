@@ -1,23 +1,5 @@
 <declaration>
 
-<member name='Task.Completed_'>
-<summary>
-Whether the task has completed, meaning its callback (if set) has been
-invoked. This can only happen after g_task_return_pointer(),
-<see cref="Task.ReturnError(GISharp.Lib.GLib.Error)"/> or one of the other return functions have been called
-on the task.
-</summary>
-<remarks>
-<para>
-This property is guaranteed to change from <c>false</c> to <c>true</c> exactly once.
-</para>
-<para>
-The #GObject::notify signal for this change is emitted in the same main
-context as the task’s callback, immediately after that callback is invoked.
-</para>
-</remarks>
-</member>
-
 <member name='Task.Cancellable'>
 <summary>
 Gets this instance's <see cref="Cancellable"/>
@@ -37,6 +19,15 @@ Gets the value of <see cref="Task"/>:completed. This changes from <c>false</c> t
 the task’s callback is invoked, and will return <c>false</c> if called from inside
 the callback.
 </summary>
+<remarks>
+<para>
+This property is guaranteed to change from <c>false</c> to <c>true</c> exactly once.
+</para>
+<para>
+The #GObject::notify signal for this change is emitted in the same main
+context as the task’s callback, immediately after that callback is invoked.
+</para>
+</remarks>
 </member>
 
 <member name='Task.Context'>

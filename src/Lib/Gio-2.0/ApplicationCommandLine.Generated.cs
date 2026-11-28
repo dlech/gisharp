@@ -30,11 +30,6 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GPropertyAttribute("arguments", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public GISharp.Lib.GLib.Variant? Arguments_ { set => SetProperty("arguments", value); }
 
-        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.IsRemote_']/*" />
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GPropertyAttribute("is-remote")]
-        public bool IsRemote_ { get => (bool)GetProperty("is-remote")!; }
-
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.Options_']/*" />
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.SinceAttribute("2.28")]
@@ -65,6 +60,7 @@ namespace GISharp.Lib.Gio
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.IsRemote']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
+        [GISharp.Runtime.GPropertyAttribute("is-remote")]
         public bool IsRemote { get => GetIsRemote(); }
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.Options']/*" />

@@ -29,5 +29,15 @@ namespace GISharp.Test.GObject
             Assert.That(callbackInvoked, Is.True);
             Assert.That(ret, Is.True);
         }
+
+        [Test]
+        public void TestInvokeReturningUtf8()
+        {
+            // the return value is converted to the requested string type
+            using var closure = new Closure(_ => new GISharp.Runtime.Utf8("ret"));
+            using var ret = closure.Invoke<GISharp.Runtime.Utf8>();
+            Assert.That(ret.ToString(), Is.EqualTo("ret"));
+            Assert.That(closure.Invoke<string>(), Is.EqualTo("ret"));
+        }
     }
 }

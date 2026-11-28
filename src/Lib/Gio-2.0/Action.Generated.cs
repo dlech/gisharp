@@ -19,7 +19,7 @@ namespace GISharp.Lib.Gio
         /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.Name']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         [GISharp.Runtime.GPropertyAttribute("name")]
-        GISharp.Runtime.Utf8? Name { get => (GISharp.Runtime.Utf8?)((GISharp.Lib.GObject.Object)this).GetProperty("name"); }
+        string? Name { get => (string?)((GISharp.Lib.GObject.Object)this).GetProperty("name"); }
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.ParameterType']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
@@ -280,7 +280,7 @@ namespace GISharp.Lib.Gio
     public unsafe partial interface IActionImplementation : GISharp.Lib.Gio.IAction
     {
         abstract bool GISharp.Lib.Gio.IAction.Enabled { get; }
-        abstract GISharp.Runtime.Utf8? GISharp.Lib.Gio.IAction.Name { get; }
+        abstract string? GISharp.Lib.Gio.IAction.Name { get; }
         abstract GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IAction.ParameterType { get; }
         abstract GISharp.Lib.GLib.Variant? GISharp.Lib.Gio.IAction.State { get; }
         abstract GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IAction.StateType { get; }

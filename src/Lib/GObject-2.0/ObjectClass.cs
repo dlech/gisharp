@@ -558,7 +558,13 @@ namespace GISharp.Lib.GObject
                         (p) =>
                         {
                             var eventDelegate = (MulticastDelegate)fieldInfo.GetValue(p[0])!;
-                            return eventDelegate.DynamicInvoke(p.Skip(1).ToArray())!;
+                            var args = p.Skip(1).ToArray();
+                            for (var i = 0; i < args.Length; i++)
+                            {
+                                // strings are System.String
+                                args[i] = Value.ConvertString(args[i], parameters[i].ParameterType);
+                            }
+                            return eventDelegate.DynamicInvoke(args)!;
                         }
                     );
 
@@ -671,7 +677,7 @@ namespace GISharp.Lib.GObject
                 var pspec = ParamSpec.GetInstance((IntPtr)pspec_, Transfer.None)!;
 
                 var propInfo = GetPropertyInfo(obj!.GetType(), pspec.Name);
-                propInfo.SetValue(obj, value->Get());
+                propInfo.SetValue(obj, value->Get(propInfo.PropertyType));
             }
             catch (Exception ex)
             {

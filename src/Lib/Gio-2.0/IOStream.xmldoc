@@ -6,15 +6,6 @@
 <member name='UnmanagedStruct.Priv'>
 </member>
 
-<member name='IOStream.IsClosed_'>
-</member>
-
-<member name='IOStream.InputStream_'>
-</member>
-
-<member name='IOStream.OutputStream_'>
-</member>
-
 <member name='IOStream.InputStream'>
 <summary>
 Gets the input stream for this object. This is used
