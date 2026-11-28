@@ -94,49 +94,6 @@ whether the handler should be called before or after the
 </param>
 </member>
 
-<member name='SignalGroup.ConnectData(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Callback,GISharp.Lib.GObject.ConnectFlags)'>
-<summary>
-Connects <paramref name="cHandler"/> to the signal <paramref name="detailedSignal"/>
-on the target instance of this instance.
-</summary>
-<remarks>
-<para>
-You cannot connect a signal handler after <see cref="SignalGroup"/>:target has been set.
-</para>
-</remarks>
-<param name="detailedSignal">
-a string of the form "signal-name::detail"
-</param>
-<param name="cHandler">
-the <see cref="Callback"/> to connect
-</param>
-<param name="flags">
-the flags used to create the signal connection
-</param>
-</member>
-
-<member name='SignalGroup.ConnectSwapped(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Callback)'>
-<summary>
-Connects <paramref name="cHandler"/> to the signal <paramref name="detailedSignal"/>
-on the target instance of this instance.
-</summary>
-<remarks>
-<para>
-The instance on which the signal is emitted and <paramref name="data"/>
-will be swapped when calling <paramref name="cHandler"/>.
-</para>
-<para>
-You cannot connect a signal handler after <see cref="SignalGroup"/>:target has been set.
-</para>
-</remarks>
-<param name="detailedSignal">
-a string of the form "signal-name::detail"
-</param>
-<param name="cHandler">
-the <see cref="Callback"/> to connect
-</param>
-</member>
-
 <member name='SignalGroup.DupTarget()'>
 <summary>
 Gets the target instance used when connecting signals.

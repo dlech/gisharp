@@ -174,35 +174,6 @@ a hash value corresponding to the key.
 </returns>
 </member>
 
-<member name='Bytes.NewFromBytes(int,int)'>
-<summary>
-Creates a <see cref="Bytes"/> which is a subsection of another <see cref="Bytes"/>. The <paramref name="offset"/> +
-<paramref name="length"/> may not be longer than the size of this instance.
-</summary>
-<remarks>
-<para>
-A reference to this instance will be held by the newly created <see cref="Bytes"/> until
-the byte data is no longer needed.
-</para>
-<para>
-Since 2.56, if <paramref name="offset"/> is 0 and <paramref name="length"/> matches the size of this instance, then
-this instance will be returned with the reference count incremented by 1. If this instance
-is a slice of another <see cref="Bytes"/>, then the resulting <see cref="Bytes"/> will reference
-the same <see cref="Bytes"/> instead of this instance. This allows consumers to simplify the
-usage of <see cref="Bytes"/> when asynchronously writing to streams.
-</para>
-</remarks>
-<param name="offset">
-offset which subsection starts at
-</param>
-<param name="length">
-length of subsection
-</param>
-<returns>
-a new <see cref="Bytes"/>
-</returns>
-</member>
-
 <member name='Bytes.UnrefToArray()'>
 <summary>
 Unreferences the bytes, and returns a new mutable <see cref="ByteArray"/> containing

@@ -21,9 +21,6 @@
 <member name='UnmanagedStruct.Dummy7'>
 </member>
 
-<member name='UnmanagedStruct.Padding'>
-</member>
-
 <member name='BaseInfo.Container'>
 <summary>
 Obtain the container of this instance. The container is the parent

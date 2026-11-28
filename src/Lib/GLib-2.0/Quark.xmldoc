@@ -21,18 +21,6 @@ the <see cref="Quark"/> identifying the string, or <see cref="Quark.Zero"/> if <
 </returns>
 </member>
 
-<member name='Quark.ToString(GISharp.Lib.GLib.Quark)'>
-<summary>
-Gets the string associated with the given <see cref="Quark"/>.
-</summary>
-<param name="quark">
-a <see cref="Quark"/>.
-</param>
-<returns>
-the string associated with the <see cref="Quark"/>
-</returns>
-</member>
-
 <member name='Quark.TryString(string?)'>
 <summary>
 Gets the <see cref="Quark"/> associated with the given string, or <see cref="Quark.Zero"/> if string is

@@ -141,25 +141,6 @@ the name of an option
 </returns>
 </member>
 
-<member name='PixbufFormat.SetDisabled(bool)'>
-<summary>
-Disables or enables an image format.
-</summary>
-<remarks>
-<para>
-If a format is disabled, GdkPixbuf won't use the image loader for
-this format to load images.
-</para>
-<para>
-Applications can use this to avoid using image loaders with an
-inappropriate license, see <see cref="PixbufFormat.GetLicense()"/>.
-</para>
-</remarks>
-<param name="disabled">
-`TRUE` to disable the format this instance
-</param>
-</member>
-
 <member name='PixbufFormat'>
 <summary>
 A `GdkPixbufFormat` contains information about the image format accepted

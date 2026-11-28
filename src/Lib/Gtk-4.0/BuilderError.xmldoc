@@ -108,7 +108,4 @@ Error codes that identify various errors that can occur while using
 </summary>
 </member>
 
-<member name='BuilderErrorDomain.Quark()'>
-</member>
-
 </declaration>

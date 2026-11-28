@@ -32,13 +32,4 @@ using the GTK printing support.
 </summary>
 </member>
 
-<member name='PrintErrorDomain.Quark()'>
-<summary>
-Registers an error quark for `GtkPrintOperation` if necessary.
-</summary>
-<returns>
-The error quark used for #GtkPrintOperation errors.
-</returns>
-</member>
-
 </declaration>

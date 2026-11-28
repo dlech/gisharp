@@ -144,39 +144,6 @@ the <see cref="Binding"/> instance representing the
 </returns>
 </member>
 
-<member name='Object.BindProperty(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Object,GISharp.Runtime.UnownedUtf8,GISharp.Lib.GObject.Closure,GISharp.Lib.GObject.Closure,GISharp.Lib.GObject.BindingFlags)'>
-<summary>
-Creates a binding between <paramref name="sourceProperty"/> on this instance and <paramref name="targetProperty"/>
-on <paramref name="target"/>, allowing you to set the transformation functions to be used by
-the binding.
-</summary>
-<param name="sourceProperty">
-the property on this instance to bind
-</param>
-<param name="target">
-the target <see cref="Object"/>
-</param>
-<param name="targetProperty">
-the property on <paramref name="target"/> to bind
-</param>
-<param name="transformTo">
-a <see cref="Closure"/> wrapping the transformation function
-    from this instance to the <paramref name="target"/>, or <c>null</c> to use the default
-</param>
-<param name="transformFrom">
-a <see cref="Closure"/> wrapping the transformation function
-    from the <paramref name="target"/> to this instance, or <c>null</c> to use the default
-</param>
-<param name="flags">
-flags to pass to <see cref="Binding"/>
-</param>
-<returns>
-the <see cref="Binding"/> instance representing the
-    binding between the two <see cref="Object"/> instances. The binding is released
-    whenever the <see cref="Binding"/> reference count reaches zero.
-</returns>
-</member>
-
 <member name='Object.FreezeNotify()'>
 <summary>
 Increases the freeze count on this instance. If the freeze count is

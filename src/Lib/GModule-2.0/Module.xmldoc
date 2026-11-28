@@ -57,9 +57,6 @@ the complete path of the module, including the standard library
 </returns>
 </member>
 
-<member name='Module.ErrorQuark()'>
-</member>
-
 <member name='Module.Open(string?,GISharp.Lib.GModule.ModuleFlags)'>
 <summary>
 A thin wrapper function around g_module_open_full()

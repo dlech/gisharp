@@ -18,7 +18,4 @@ Error codes for `GtkIconTheme` operations.
 </summary>
 </member>
 
-<member name='IconThemeErrorDomain.Quark()'>
-</member>
-
 </declaration>

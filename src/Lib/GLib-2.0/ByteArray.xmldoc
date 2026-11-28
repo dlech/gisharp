@@ -58,22 +58,6 @@ the byte data to be added
 </param>
 </member>
 
-<member name='ByteArray.Free(bool)'>
-<summary>
-Frees the memory allocated by the <see cref="ByteArray"/>. If <paramref name="freeSegment"/> is
-<c>true</c> it frees the actual byte data. If the reference count of
-this instance is greater than one, the <see cref="ByteArray"/> wrapper is preserved but
-the size of this instance will be set to zero.
-</summary>
-<param name="freeSegment">
-if <c>true</c> the actual byte data is freed as well
-</param>
-<returns>
-the element data if <paramref name="freeSegment"/> is <c>false</c>, otherwise
-         <c>null</c>.  The element data should be freed using g_free().
-</returns>
-</member>
-
 <member name='ByteArray.FreeToBytes()'>
 <summary>
 Transfers the data from the <see cref="ByteArray"/> into a new immutable <see cref="Bytes"/>.

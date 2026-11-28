@@ -1,17 +1,5 @@
 <declaration>
 
-<member name='OutputVector.Buffer'>
-<summary>
-Pointer to a buffer of data to read.
-</summary>
-</member>
-
-<member name='OutputVector.Size'>
-<summary>
-the size of <see cref="OutputVector.Buffer"/>.
-</summary>
-</member>
-
 <member name='OutputVector'>
 <summary>
 Structure used for scatter/gather data output.

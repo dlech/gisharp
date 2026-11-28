@@ -510,8 +510,7 @@ a <see cref="DateTime"/> or <c>null</c>
 
 <member name='DateTime.Compare(GISharp.Lib.GLib.DateTime,GISharp.Lib.GLib.DateTime)'>
 <summary>
-A comparison function for <see cref="DateTime"/>s that is suitable
-as a <see cref="CompareFunc"/>. Both <see cref="DateTime"/>s must be non-<c>null</c>.
+Compares two <see cref="DateTime"/>s. Both must be non-<c>null</c>.
 </summary>
 <param name="dt1">
 first <see cref="DateTime"/> to compare
@@ -682,21 +681,6 @@ a <see cref="DateTime"/>
 <returns>
 the difference between the two <see cref="DateTime"/>, as a time
   span expressed in microseconds.
-</returns>
-</member>
-
-<member name='DateTime.Equal()'>
-<summary>
-Checks to see if this instance and <c>dt2</c> are equal.
-</summary>
-<remarks>
-<para>
-Equal here means that they represent the same moment after converting
-them to the same time zone.
-</para>
-</remarks>
-<returns>
-<c>true</c> if this instance and <c>dt2</c> are equal
 </returns>
 </member>
 
