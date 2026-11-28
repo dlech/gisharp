@@ -314,6 +314,24 @@ namespace GISharp.CodeGen.Syntax
 
         static BlockSyntax GetCallbackTryBlock(this Callback callback)
         {
+            var dataParam = callback.Parameters.RegularParameters.SingleOrDefault(x =>
+                x.ClosureIndex >= 0
+            );
+            var dataParamName = dataParam.ManagedName;
+
+            var ghHandleType = typeof(GCHandle).FullName;
+            var handleStatements = new StatementSyntax[]
+            {
+                ExpressionStatement(
+                    ParseExpression($"var {dataParamName}Handle = ({ghHandleType}){dataParamName}_")
+                ),
+                ExpressionStatement(
+                    ParseExpression(
+                        $"var ({dataParamName}, {dataParamName}Scope) = (({callback.ManagedName}, GISharp.Runtime.CallbackScope)){dataParamName}Handle.Target!"
+                    )
+                ),
+            };
+
             var block = Block();
             var fixedStatements = new List<FixedStatementSyntax>();
 
@@ -324,23 +342,6 @@ namespace GISharp.CodeGen.Syntax
                     block = block.AddStatements(s);
                 }
             }
-
-            var dataParam = callback.Parameters.RegularParameters.SingleOrDefault(x =>
-                x.ClosureIndex >= 0
-            );
-            var dataParamName = dataParam.ManagedName;
-
-            var ghHandleType = typeof(GCHandle).FullName;
-            block = block.AddStatements(
-                ExpressionStatement(
-                    ParseExpression($"var {dataParamName}Handle = ({ghHandleType}){dataParamName}_")
-                ),
-                ExpressionStatement(
-                    ParseExpression(
-                        $"var ({dataParamName}, {dataParamName}Scope) = (({callback.ManagedName}, GISharp.Runtime.CallbackScope)){dataParamName}Handle.Target!"
-                    )
-                )
-            );
 
             var skipReturnValue =
                 callback.ThrowsGErrorException && callback.ReturnValue.Type.GirName == "gboolean";
@@ -349,13 +350,6 @@ namespace GISharp.CodeGen.Syntax
                 callback.GetInvocationStatement($"{dataParamName}.Invoke", skipReturnValue)
             );
 
-            block = block.AddStatements(
-                IfStatement(
-                    ParseExpression($"{dataParamName}Scope == GISharp.Runtime.CallbackScope.Async"),
-                    Block(ExpressionStatement(ParseExpression($"{dataParamName}Handle.Free()")))
-                )
-            );
-
             if (skipReturnValue)
             {
                 // callbacks that throw and return bool should always return true
@@ -382,11 +376,37 @@ namespace GISharp.CodeGen.Syntax
                 block = Block(s.WithStatement(block));
             }
 
-            return block;
+            // an async callback is only called once, so free the handle even if
+            // marshalling or the callback throws
+            var freeHandle = IfStatement(
+                ParseExpression($"{dataParamName}Scope == GISharp.Runtime.CallbackScope.Async"),
+                Block(ExpressionStatement(ParseExpression($"{dataParamName}Handle.Free()")))
+            );
+
+            return Block(handleStatements)
+                .AddStatements(
+                    TryStatement().WithBlock(block).WithFinally(FinallyClause(Block(freeHandle)))
+                );
         }
 
         static BlockSyntax GetOldCallbackTryBlock(this Callback callback)
         {
+            var dataParam = callback.Parameters.RegularParameters.SingleOrDefault(x =>
+                x.ClosureIndex >= 0
+            );
+            var dataParamName = dataParam.ManagedName;
+
+            var ghHandleType = typeof(GCHandle).FullName;
+            var handleStatements = new StatementSyntax[]
+            {
+                ExpressionStatement(
+                    ParseExpression($"var gcHandle = ({ghHandleType}){dataParamName}_")
+                ),
+                ExpressionStatement(
+                    ParseExpression($"var {dataParamName} = (UserData)gcHandle.Target!")
+                ),
+            };
+
             var block = Block();
             var fixedStatements = new List<FixedStatementSyntax>();
 
@@ -398,40 +418,11 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
-            var dataParam = callback.Parameters.RegularParameters.SingleOrDefault(x =>
-                x.ClosureIndex >= 0
-            );
-            var dataParamName = dataParam.ManagedName;
-
-            var ghHandleType = typeof(GCHandle).FullName;
-            block = block.AddStatements(
-                ExpressionStatement(
-                    ParseExpression($"var gcHandle = ({ghHandleType}){dataParamName}_")
-                ),
-                ExpressionStatement(
-                    ParseExpression($"var {dataParamName} = (UserData)gcHandle.Target!")
-                )
-            );
-
             var skipReturnValue =
                 callback.ThrowsGErrorException && callback.ReturnValue.Type.GirName == "gboolean";
 
             block = block.AddStatements(
-                callback.GetInvocationStatement(
-                    $"{dataParamName}.ManagedDelegate",
-                    skipReturnValue
-                ),
-                ParseStatement(
-                    string.Format(
-                        @"if ({0}.Scope == {1}.{2}) {{
-                        Destroy({0}_);
-                    }}
-                    ",
-                        dataParamName,
-                        typeof(CallbackScope),
-                        nameof(CallbackScope.Async)
-                    )
-                )
+                callback.GetInvocationStatement($"{dataParamName}.ManagedDelegate", skipReturnValue)
             );
 
             if (skipReturnValue)
@@ -460,7 +451,24 @@ namespace GISharp.CodeGen.Syntax
                 block = Block(s.WithStatement(block));
             }
 
-            return block;
+            // an async callback is only called once, so free the handle even if
+            // marshalling or the callback throws
+            var destroy = ParseStatement(
+                string.Format(
+                    @"if ({0}.Scope == {1}.{2}) {{
+                        Destroy({0}_);
+                    }}
+                    ",
+                    dataParamName,
+                    typeof(CallbackScope),
+                    nameof(CallbackScope.Async)
+                )
+            );
+
+            return Block(handleStatements)
+                .AddStatements(
+                    TryStatement().WithBlock(block).WithFinally(FinallyClause(Block(destroy)))
+                );
         }
 
         static StatementSyntax GetInvocationStatement(
