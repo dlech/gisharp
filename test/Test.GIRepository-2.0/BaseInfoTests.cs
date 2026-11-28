@@ -47,22 +47,29 @@ namespace GISharp.Test.GIRepository
             // Assert.That(default != default(BaseInfo?), Is.False);
         }
 
+        // A well-known entry; the order of infos depends on the GLib version.
+        static BaseInfo FindMajorVersion() =>
+            Repository.Default.FindByName("GLib", "MAJOR_VERSION");
+
         [Test]
         public void TestGetType()
         {
-            Assert.That(infos[0].InfoType, Is.EqualTo(InfoType.Constant));
+            using var info = FindMajorVersion();
+            Assert.That(info.InfoType, Is.EqualTo(InfoType.Constant));
         }
 
         [Test]
         public void TestGetNameSpace()
         {
-            Assert.That<string>(infos[0].Namespace, Is.EqualTo("GLib"));
+            using var info = FindMajorVersion();
+            Assert.That<string>(info.Namespace, Is.EqualTo("GLib"));
         }
 
         [Test]
         public void TestGetName()
         {
-            Assert.That<string?>(infos[0].Name, Is.EqualTo("ANALYZER_ANALYZING"));
+            using var info = FindMajorVersion();
+            Assert.That<string?>(info.Name, Is.EqualTo("MAJOR_VERSION"));
         }
 
         [Test]

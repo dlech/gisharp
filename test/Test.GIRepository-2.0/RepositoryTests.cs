@@ -35,7 +35,11 @@ namespace GISharp.Test.GIRepository
         public void TestGetLoadedNamespaces()
         {
             using var namespaces = Repository.Default.LoadedNamespaces;
-            Assert.That(namespaces.Length, Is.EqualTo(3));
+            // Gio also loads its dependencies (GModule, and GioUnix/GLibUnix on GLib 2.80+)
+            Assert.That(
+                namespaces,
+                Is.SubsetOf(new[] { "GLib", "GObject", "GModule", "Gio", "GLibUnix", "GioUnix" })
+            );
             Assert.That(namespaces, Contains.Item("GLib"));
             Assert.That(namespaces, Contains.Item("GObject"));
             Assert.That(namespaces, Contains.Item("Gio"));
@@ -137,8 +141,13 @@ namespace GISharp.Test.GIRepository
             Assert.That<string>(version, Is.EqualTo("2.0"));
         }
 
-        [System.Runtime.InteropServices.DllImport("libgio-2.0")]
+        [System.Runtime.InteropServices.DllImport("gio-2.0")]
         static extern Quark g_io_error_quark();
+
+        [System.Runtime.InteropServices.DllImport("glib-2.0")]
+        static extern Quark g_file_error_quark();
+
+        const int G_FILE_ERROR_NOENT = 4;
 
         const int G_IO_ERROR_NOT_FOUND = 1;
 
@@ -161,8 +170,16 @@ namespace GISharp.Test.GIRepository
         {
             static void dump() => Repository.Dump("NonExistentFile");
             var exception = Assert.Throws<Error.Exception>(dump)!;
-            Assert.That(exception.Error.Domain, Is.EqualTo(g_io_error_quark()));
-            Assert.That(exception.Error.Code, Is.EqualTo(G_IO_ERROR_NOT_FOUND));
+            // older GLib reports G_IO_ERROR_NOT_FOUND, newer G_FILE_ERROR_NOENT
+            if (exception.Error.Domain == g_file_error_quark())
+            {
+                Assert.That(exception.Error.Code, Is.EqualTo(G_FILE_ERROR_NOENT));
+            }
+            else
+            {
+                Assert.That(exception.Error.Domain, Is.EqualTo(g_io_error_quark()));
+                Assert.That(exception.Error.Code, Is.EqualTo(G_IO_ERROR_NOT_FOUND));
+            }
         }
     }
 }
