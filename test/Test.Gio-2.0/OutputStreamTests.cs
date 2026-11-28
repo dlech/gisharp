@@ -2,7 +2,10 @@
 // Copyright (c) 2018-2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Buffers;
 using System.ComponentModel;
+using System.Runtime.InteropServices;
+using System.Threading;
 using GISharp.Lib.Gio;
 using GISharp.Runtime;
 using NUnit.Framework;
@@ -75,6 +78,50 @@ namespace GISharp.Test.Gio
                 var count = await stream.WriteAsync(buffer);
                 Assert.That(count, Is.EqualTo(10));
             });
+        }
+
+        [Test]
+        public void TestWriteAsyncUnpinsBuffer()
+        {
+            RunAsyncTest(async () =>
+            {
+                using var stream = TestOutputStream.New();
+                using var buffer = new PinCountingMemory(10);
+                var count = await stream.WriteAsync(buffer.Memory);
+                Assert.That(count, Is.EqualTo(10));
+                Assert.That(buffer.PinCount, Is.EqualTo(1));
+                Assert.That(buffer.UnpinCount, Is.EqualTo(1));
+                // unpinned synchronously when the task completed (on the main
+                // context, where this continues), not later on the thread pool
+                Assert.That(buffer.UnpinThread, Is.EqualTo(Environment.CurrentManagedThreadId));
+            });
+        }
+
+        sealed unsafe class PinCountingMemory(int length) : MemoryManager<byte>
+        {
+            readonly byte[] array = new byte[length];
+
+            public int PinCount;
+            public int UnpinCount;
+            public int UnpinThread;
+
+            public override Span<byte> GetSpan() => array;
+
+            public override MemoryHandle Pin(int elementIndex = 0)
+            {
+                Interlocked.Increment(ref PinCount);
+                var handle = GCHandle.Alloc(array, GCHandleType.Pinned);
+                var pointer = (byte*)handle.AddrOfPinnedObject() + elementIndex;
+                return new MemoryHandle(pointer, handle, this);
+            }
+
+            public override void Unpin()
+            {
+                UnpinThread = Environment.CurrentManagedThreadId;
+                Interlocked.Increment(ref UnpinCount);
+            }
+
+            protected override void Dispose(bool disposing) { }
         }
 
         [Test]

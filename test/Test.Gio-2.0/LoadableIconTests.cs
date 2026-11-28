@@ -40,6 +40,26 @@ namespace GISharp.Test.Gio
             Assert.That<string>(type, Is.EqualTo("test"));
         }
 
+        [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern IntPtr g_loadable_icon_load(
+            IntPtr icon,
+            int size,
+            IntPtr type,
+            IntPtr cancellable,
+            IntPtr error
+        );
+
+        [Test]
+        public void TestLoadWithoutType()
+        {
+            using var icon = TestLoadableIcon.New();
+            // type is an optional out parameter, so C callers may pass NULL
+            var ret = g_loadable_icon_load(icon.UnsafeHandle, 16, default, default, default);
+            Assert.That(ret, Is.Not.EqualTo(IntPtr.Zero));
+            using var stream = Opaque.GetInstance<InputStream>(ret, Transfer.Full);
+            Assert.That(stream, Is.Not.Null);
+        }
+
         [Test]
         public void TestSubclassOfWrappedClass()
         {
