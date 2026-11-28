@@ -126,6 +126,24 @@
                 "additionalProperties": false
             },
             {
+                "title": "!generate",
+                "description": "Allowlist of top-level GIR elements to generate. All other top-level elements are implicitly not introspectable.",
+                "type": "object",
+                "properties": {
+                    "names": {
+                        "description": "Names of top-level elements (name or glib:name attribute).",
+                        "type": ["array", "null"],
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "names"
+                ],
+                "additionalProperties": false
+            },
+            {
                 "title": "!remove-element",
                 "description": "Remove and XML element",
                 "properties": {

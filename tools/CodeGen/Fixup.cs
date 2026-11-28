@@ -49,12 +49,13 @@ namespace GISharp.CodeGen
         private readonly static ILogger logger = Globals.LoggerFactory.CreateLogger("Fixup");
 
         /// <summary>
-        /// Creates a new gir-fixup/*.yml file that skips everything in the GIR
-        /// XML file.
+        /// Creates a new gir-fixup/_default.yml file with an empty
+        /// <c>!generate</c> allowlist (nothing is generated) and all top-level
+        /// element names of the GIR file as comments to choose from.
         /// </summary>
         /// <param name="gir">The GIR XML document</param>
         /// <param name="writer">TextWriter where the YAML will be written</param>
-        public static void Generate(this XDocument gir, TextWriter writer)
+        public static void GenerateFixupFile(this XDocument gir, TextWriter writer)
         {
             if (gir is null)
             {
@@ -65,69 +66,25 @@ namespace GISharp.CodeGen
             {
                 throw new ArgumentNullException(nameof(writer));
             }
-            // we want everything lower-case and hyphenated
-            var hyphenator = HyphenatedNamingConvention.Instance;
 
-            var builder = new SerializerBuilder().WithNamingConvention(hyphenator);
-
-            // Since each command has a unique type, we need to add a
-            // type discriminator. This is done by adding a tag mapping
-            // for each type that inherits from Command.
-            var commandTypes = typeof(Fixup)
-                .GetNestedTypes()
-                .Where(t => t.BaseType == typeof(Command));
-            foreach (var type in commandTypes)
-            {
-                var name = hyphenator.Apply(type.Name);
-                builder.WithTagMapping("!" + name, type);
-            }
-
-            var serializer = builder.Build();
-
-            static string resolveElementNamespace(XElement element)
-            {
-                var @namespace = element.Name.Namespace;
-
-                if (@namespace == gi)
-                {
-                    return "gi";
-                }
-                if (@namespace == glib)
-                {
-                    return "glib";
-                }
-                throw new Exception($"Unexpected namespace: {@namespace}");
-            }
-
-            static string resolveNameAttribute(XElement element)
-            {
-                var isGI = element.Name.Namespace == gi;
-                var xpath = isGI ? "name" : element.Name.Namespace.GetName("name");
-
-                var value = element.Attribute(xpath).Value;
-
-                return isGI
-                    ? $"@name='{value}'"
-                    : $"@{resolveElementNamespace(element)}:name='{value}'";
-            }
-
-            var commands = gir.Element(gi + "repository")
+            var names = gir.Element(gi + "repository")
                 .Element(gi + "namespace")
                 .Elements()
                 .Where(e => !e.IsSkipped()) // these will be handled by ApplyBuiltinFixup()
-                .Select(
-                    e =>
-                        new SetAttribute
-                        {
-                            Name = "introspectable",
-                            Value = "0",
-                            Xpath =
-                                $"gi:repository/gi:namespace/{resolveElementNamespace(e)}:{e.Name.LocalName}[{resolveNameAttribute(e)}]"
-                        }
-                )
-                .ToList<Command>();
+                .Select(e => (e.Attribute("name") ?? e.Attribute(glib + "name"))?.Value)
+                .Where(n => n is not null)
+                .Distinct()
+                .Order(StringComparer.OrdinalIgnoreCase);
 
-            serializer.Serialize(writer, commands);
+            writer.WriteLine("# Top-level GIR elements to generate. Everything else is implicitly");
+            writer.WriteLine("# introspectable=\"0\", so new upstream API is not generated until it is");
+            writer.WriteLine("# added here. Uncomment names to generate them (and remove the []).");
+            writer.WriteLine("- !generate");
+            writer.WriteLine("  names: []");
+            foreach (var name in names)
+            {
+                writer.WriteLine($"#    - {name}");
+            }
         }
 
         /// <summary>
@@ -177,10 +134,53 @@ namespace GISharp.CodeGen
                 throw new ArgumentNullException(nameof(commands));
             }
 
+            commands = commands.ToList();
+
+            // The allowlist is applied first so that it only depends on the
+            // names in the original GIR file.
+            var generateCommands = commands.OfType<Generate>().ToList();
+            HashSet<string> generateNames = null;
+            List<XElement> allowedElements = null;
+            if (generateCommands.Count > 0)
+            {
+                // an empty list means "generate nothing"
+                generateNames = generateCommands
+                    .SelectMany(x => x.Names ?? [])
+                    .ToHashSet(StringComparer.Ordinal);
+                var ns = document.Element(gi + "repository").Element(gi + "namespace");
+                var unused = new HashSet<string>(generateNames);
+                allowedElements = [];
+                foreach (var element in ns.Elements())
+                {
+                    // glib:boxed elements only have glib:name
+                    var name = (
+                        element.Attribute("name") ?? element.Attribute(glib + "name")
+                    )?.Value;
+                    if (name is null)
+                    {
+                        continue;
+                    }
+                    if (generateNames.Contains(name))
+                    {
+                        unused.Remove(name);
+                        allowedElements.Add(element);
+                        continue;
+                    }
+                    element.SetAttributeValue("introspectable", "0");
+                }
+                foreach (var name in unused.Order())
+                {
+                    logger.LogWarning("!generate: '{Name}' not found in GIR", name);
+                }
+
+            }
+
             foreach (var command in commands)
             {
                 switch (command)
                 {
+                    case Generate:
+                        break;
                     case AddElement addElement:
                         var newElement = ParseElement(addElement.Xml);
                         var addParent = document.XPathSelectElement(addElement.Xpath, Manager);
@@ -350,6 +350,11 @@ namespace GISharp.CodeGen
                         break;
                 }
             }
+
+            if (allowedElements is not null)
+            {
+                CheckFieldTypesAreGenerated(document, allowedElements);
+            }
         }
 
         /// <summary>
@@ -400,6 +405,58 @@ namespace GISharp.CodeGen
                     .Attribute("name")
                     .AsString("")
                     .EndsWith("_autoptr", StringComparison.Ordinal);
+            }
+        }
+
+        /// <summary>
+        /// Warns when an allowed struct has a field whose type is not generated
+        /// and that is stored in the struct itself (a callback or a struct by
+        /// value). Such a struct can't be laid out and is not generated either.
+        /// </summary>
+        static void CheckFieldTypesAreGenerated(XDocument document, List<XElement> allowedElements)
+        {
+            var ns = document.Element(gi + "repository").Element(gi + "namespace");
+            var notGenerated = ns.Elements()
+                .Where(e => e.Attribute("introspectable").AsString() == "0")
+                .Where(e => e.Attribute("name") is not null)
+                .ToDictionary(e => e.Attribute("name").Value, e => e.Name == gi + "callback");
+
+            // the elements from !generate (they may have been renamed or moved since)
+            var missing = allowedElements
+                .Where(e => e.Parent is not null)
+                .Where(e => e.Attribute("introspectable").AsString() != "0")
+                .SelectMany(e =>
+                    e.Elements(gi + "field")
+                        .Elements(gi + "type")
+                        .Concat(
+                            // fixed-size arrays are stored in the struct
+                            e.Elements(gi + "field")
+                                .Elements(gi + "array")
+                                .Where(a => a.Attribute("fixed-size") is not null)
+                                .Elements(gi + "type")
+                        )
+                        .Select(t =>
+                            (
+                                Owner: e.Attribute("name").Value,
+                                Type: t.Attribute("name")?.Value,
+                                IsPointer: t.Attribute(c + "type")?.Value.EndsWith('*') == true
+                            )
+                        )
+                )
+                .Where(x =>
+                    x.Type is not null
+                    && notGenerated.TryGetValue(x.Type, out var isCallback)
+                    && (isCallback || !x.IsPointer)
+                )
+                .Select(x => (x.Owner, x.Type))
+                .Distinct();
+            foreach (var (owner, type) in missing)
+            {
+                logger.LogWarning(
+                    "'{Type}' is used by fields of '{Owner}' but is not generated (add it to !generate or make it introspectable)",
+                    type,
+                    owner
+                );
             }
         }
 
@@ -1978,6 +2035,16 @@ namespace GISharp.CodeGen
         public class RemoveElement : Command
         {
             public string Xpath { get; set; }
+        }
+
+        /// <summary>
+        /// Allowlist of top-level namespace elements (by GIR name) to generate.
+        /// When present, every other top-level element is implicitly
+        /// introspectable="0". Applied before all other commands.
+        /// </summary>
+        public class Generate : Command
+        {
+            public List<string> Names { get; set; } = [];
         }
 #pragma warning restore CS0649
     }

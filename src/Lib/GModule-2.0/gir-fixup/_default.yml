@@ -1,3 +1,13 @@
+# Top-level GIR elements to generate. Everything else is implicitly
+# introspectable="0", so new upstream API is not generated until it is
+# added here.
+- !generate
+  names:
+    - Module
+    - module_build_path
+    - module_error
+    - module_supported
+    - ModuleFlags
 # GModule-2.0
 
 # expose open function
@@ -41,22 +51,6 @@
   name: name
   value: get_name
   xpath: gi:repository/gi:namespace/gi:record[@name='Module']/gi:method[@name='name']
-
-# callbacks are for implementing modules, which we don't currently do
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ModuleCheckInit']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ModuleUnload']
-
-# TODO
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='ModuleError']
 - !set-attribute
   name: introspectable
   value: 0

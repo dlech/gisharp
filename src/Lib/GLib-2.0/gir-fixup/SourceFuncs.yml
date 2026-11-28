@@ -1,0 +1,10 @@
+
+### SourceFuncs ###
+
+# Since GLib 2.82, GSourceFuncs uses named callback typedefs for its fields.
+# The dispatch callback is not introspectable upstream (it takes a bare
+# GSourceFunc), but we only need it as a function pointer field type.
+- !set-attribute
+  name: introspectable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:callback[@name='SourceFuncsDispatchFunc']

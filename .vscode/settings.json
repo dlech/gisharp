@@ -7,7 +7,9 @@
         "!add-element mapping",
         "!change-attribute mapping",
         "!change-element mapping",
+        "!generate mapping",
         "!move-element mapping",
+        "!remove-element mapping",
         "!set-attribute mapping",
     ],
     "yaml.schemas": {

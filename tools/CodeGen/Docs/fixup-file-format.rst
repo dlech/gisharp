@@ -164,6 +164,24 @@ Commands
         ``length`` indices of the remaining parameters are adjusted
         automatically.
 
+``!generate``
+    Parameters
+        ``names``
+              A list of top-level GIR element names (as found in the ``name``
+              or ``glib:name`` attribute of the children of ``<namespace>``)
+    Description
+        Allowlist of top-level elements to generate code for. When present,
+        every other top-level element is implicitly set to
+        ``introspectable="0"``. This is applied before all other commands, so
+        it only depends on the names in the original GIR file, and other
+        commands can still override ``introspectable`` afterwards. New API in
+        newer versions of a library is not generated until it is added here.
+        An empty list means nothing is generated. Names that do not exist in
+        the GIR file are reported as warnings. If there are multiple
+        ``!generate`` commands (in any of the files), their lists are combined.
+        The ``create-fixup`` command creates a ``_default.yml`` with an empty
+        list and all available names as comments.
+
 ``!move-element``
     Parameters
         ``xpath``

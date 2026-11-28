@@ -1,422 +1,197 @@
-
-# Everything that is not implemented yet
-
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ActionEntry']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='AppInfo']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='AppInfoCreateFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='AppInfoIface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='AppInfoMonitor']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='AppLaunchContext']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='AppLaunchContextClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='AskPasswordFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='BufferedInputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='BufferedInputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='BufferedOutputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='BufferedOutputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='BusAcquiredCallback']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='BusNameAcquiredCallback']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='BusNameAppearedCallback']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='BusNameLostCallback']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='BusNameOwnerFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='BusNameVanishedCallback']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='BusNameWatcherFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='BusType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='BytesIcon']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='CharsetConverter']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='CharsetConverterClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='Converter']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='ConverterFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ConverterIface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='ConverterInputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ConverterInputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='ConverterOutputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ConverterOutputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='ConverterResult']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='Credentials']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='CredentialsClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='CredentialsType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusActionGroup']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusAnnotationInfo']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusArgInfo']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusAuthObserver']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusCallFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusCapabilityFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusConnectionFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='DBusError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusErrorEntry']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='DBusInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DBusInterfaceGetPropertyFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusInterfaceIface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusInterfaceInfo']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DBusInterfaceMethodCallFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DBusInterfaceSetPropertyFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusInterfaceSkeleton']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusInterfaceSkeletonClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusInterfaceSkeletonFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusInterfaceVTable']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusMenuModel']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusMessage']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='DBusMessageByteOrder']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DBusMessageFilterFunction']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusMessageFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='DBusMessageHeaderField']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='DBusMessageType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusMethodInfo']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusMethodInvocation']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusNodeInfo']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='DBusObject']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusObjectIface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='DBusObjectManager']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusObjectManagerClient']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusObjectManagerClientClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusObjectManagerClientFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusObjectManagerIface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusObjectManagerServer']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusObjectManagerServerClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusObjectProxy']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusObjectProxyClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusObjectSkeleton']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusObjectSkeletonClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusPropertyInfo']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusPropertyInfoFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusProxy']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusProxyClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusProxyFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DBusProxyTypeFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusSendMessageFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DBusServer']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusServerFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DBusSignalCallback']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusSignalFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusSignalInfo']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DBusSubtreeDispatchFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DBusSubtreeEnumerateFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DBusSubtreeFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DBusSubtreeIntrospectFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DBusSubtreeVTable']
-# - !set-attribute
-#   name: introspectable
-#   value: 0
-#   xpath: gi:repository/gi:namespace/gi:constant[@name='DESKTOP_APP_INFO_LOOKUP_EXTENSION_POINT_NAME']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DataInputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DataInputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DataOutputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DataOutputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='DataStreamByteOrder']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='DataStreamNewlineType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='DatagramBased']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DatagramBasedInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DatagramBasedSourceFunc']
+# Top-level GIR elements to generate. Everything else is implicitly
+# introspectable="0", so new upstream API is not generated until it is
+# added here.
+- !generate
+  names:
+    - Action
+    - action_name_is_valid
+    - action_parse_detailed_name
+    - action_print_detailed_name
+    - ActionGroup
+    - ActionGroupInterface
+    - ActionInterface
+    - ActionMap
+    - ActionMapInterface
+    - Application
+    - ApplicationClass
+    - ApplicationCommandLine
+    - ApplicationCommandLineClass
+    - ApplicationFlags
+    - async_initable_newv_async
+    - AsyncInitable
+    - AsyncInitableIface
+    - AsyncReadyCallback
+    - AsyncResult
+    - AsyncResultIface
+    - Cancellable
+    - CancellableClass
+    - CancellableSourceFunc
+    - DebugController
+    - DebugControllerInterface
+    - File
+    - FILE_ATTRIBUTE_ACCESS_CAN_DELETE
+    - FILE_ATTRIBUTE_ACCESS_CAN_EXECUTE
+    - FILE_ATTRIBUTE_ACCESS_CAN_READ
+    - FILE_ATTRIBUTE_ACCESS_CAN_RENAME
+    - FILE_ATTRIBUTE_ACCESS_CAN_TRASH
+    - FILE_ATTRIBUTE_ACCESS_CAN_WRITE
+    - FILE_ATTRIBUTE_DOS_IS_ARCHIVE
+    - FILE_ATTRIBUTE_DOS_IS_MOUNTPOINT
+    - FILE_ATTRIBUTE_DOS_IS_SYSTEM
+    - FILE_ATTRIBUTE_DOS_REPARSE_POINT_TAG
+    - FILE_ATTRIBUTE_ETAG_VALUE
+    - FILE_ATTRIBUTE_FILESYSTEM_FREE
+    - FILE_ATTRIBUTE_FILESYSTEM_READONLY
+    - FILE_ATTRIBUTE_FILESYSTEM_REMOTE
+    - FILE_ATTRIBUTE_FILESYSTEM_SIZE
+    - FILE_ATTRIBUTE_FILESYSTEM_TYPE
+    - FILE_ATTRIBUTE_FILESYSTEM_USE_PREVIEW
+    - FILE_ATTRIBUTE_FILESYSTEM_USED
+    - FILE_ATTRIBUTE_GVFS_BACKEND
+    - FILE_ATTRIBUTE_ID_FILE
+    - FILE_ATTRIBUTE_ID_FILESYSTEM
+    - FILE_ATTRIBUTE_MOUNTABLE_CAN_EJECT
+    - FILE_ATTRIBUTE_MOUNTABLE_CAN_MOUNT
+    - FILE_ATTRIBUTE_MOUNTABLE_CAN_POLL
+    - FILE_ATTRIBUTE_MOUNTABLE_CAN_START
+    - FILE_ATTRIBUTE_MOUNTABLE_CAN_START_DEGRADED
+    - FILE_ATTRIBUTE_MOUNTABLE_CAN_STOP
+    - FILE_ATTRIBUTE_MOUNTABLE_CAN_UNMOUNT
+    - FILE_ATTRIBUTE_MOUNTABLE_HAL_UDI
+    - FILE_ATTRIBUTE_MOUNTABLE_IS_MEDIA_CHECK_AUTOMATIC
+    - FILE_ATTRIBUTE_MOUNTABLE_START_STOP_TYPE
+    - FILE_ATTRIBUTE_MOUNTABLE_UNIX_DEVICE
+    - FILE_ATTRIBUTE_MOUNTABLE_UNIX_DEVICE_FILE
+    - FILE_ATTRIBUTE_OWNER_GROUP
+    - FILE_ATTRIBUTE_OWNER_USER
+    - FILE_ATTRIBUTE_OWNER_USER_REAL
+    - FILE_ATTRIBUTE_PREVIEW_ICON
+    - FILE_ATTRIBUTE_RECENT_MODIFIED
+    - FILE_ATTRIBUTE_SELINUX_CONTEXT
+    - FILE_ATTRIBUTE_STANDARD_ALLOCATED_SIZE
+    - FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE
+    - FILE_ATTRIBUTE_STANDARD_COPY_NAME
+    - FILE_ATTRIBUTE_STANDARD_DESCRIPTION
+    - FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME
+    - FILE_ATTRIBUTE_STANDARD_EDIT_NAME
+    - FILE_ATTRIBUTE_STANDARD_FAST_CONTENT_TYPE
+    - FILE_ATTRIBUTE_STANDARD_ICON
+    - FILE_ATTRIBUTE_STANDARD_IS_BACKUP
+    - FILE_ATTRIBUTE_STANDARD_IS_HIDDEN
+    - FILE_ATTRIBUTE_STANDARD_IS_SYMLINK
+    - FILE_ATTRIBUTE_STANDARD_IS_VIRTUAL
+    - FILE_ATTRIBUTE_STANDARD_IS_VOLATILE
+    - FILE_ATTRIBUTE_STANDARD_NAME
+    - FILE_ATTRIBUTE_STANDARD_SIZE
+    - FILE_ATTRIBUTE_STANDARD_SORT_ORDER
+    - FILE_ATTRIBUTE_STANDARD_SYMBOLIC_ICON
+    - FILE_ATTRIBUTE_STANDARD_SYMLINK_TARGET
+    - FILE_ATTRIBUTE_STANDARD_TARGET_URI
+    - FILE_ATTRIBUTE_STANDARD_TYPE
+    - FILE_ATTRIBUTE_THUMBNAIL_IS_VALID
+    - FILE_ATTRIBUTE_THUMBNAIL_IS_VALID_LARGE
+    - FILE_ATTRIBUTE_THUMBNAIL_IS_VALID_NORMAL
+    - FILE_ATTRIBUTE_THUMBNAIL_IS_VALID_XLARGE
+    - FILE_ATTRIBUTE_THUMBNAIL_IS_VALID_XXLARGE
+    - FILE_ATTRIBUTE_THUMBNAIL_PATH
+    - FILE_ATTRIBUTE_THUMBNAIL_PATH_LARGE
+    - FILE_ATTRIBUTE_THUMBNAIL_PATH_NORMAL
+    - FILE_ATTRIBUTE_THUMBNAIL_PATH_XLARGE
+    - FILE_ATTRIBUTE_THUMBNAIL_PATH_XXLARGE
+    - FILE_ATTRIBUTE_THUMBNAILING_FAILED
+    - FILE_ATTRIBUTE_THUMBNAILING_FAILED_LARGE
+    - FILE_ATTRIBUTE_THUMBNAILING_FAILED_NORMAL
+    - FILE_ATTRIBUTE_THUMBNAILING_FAILED_XLARGE
+    - FILE_ATTRIBUTE_THUMBNAILING_FAILED_XXLARGE
+    - FILE_ATTRIBUTE_TIME_ACCESS
+    - FILE_ATTRIBUTE_TIME_ACCESS_NSEC
+    - FILE_ATTRIBUTE_TIME_ACCESS_USEC
+    - FILE_ATTRIBUTE_TIME_CHANGED
+    - FILE_ATTRIBUTE_TIME_CHANGED_NSEC
+    - FILE_ATTRIBUTE_TIME_CHANGED_USEC
+    - FILE_ATTRIBUTE_TIME_CREATED
+    - FILE_ATTRIBUTE_TIME_CREATED_NSEC
+    - FILE_ATTRIBUTE_TIME_CREATED_USEC
+    - FILE_ATTRIBUTE_TIME_MODIFIED
+    - FILE_ATTRIBUTE_TIME_MODIFIED_NSEC
+    - FILE_ATTRIBUTE_TIME_MODIFIED_USEC
+    - FILE_ATTRIBUTE_TRASH_DELETION_DATE
+    - FILE_ATTRIBUTE_TRASH_ITEM_COUNT
+    - FILE_ATTRIBUTE_TRASH_ORIG_PATH
+    - FILE_ATTRIBUTE_UNIX_BLOCK_SIZE
+    - FILE_ATTRIBUTE_UNIX_BLOCKS
+    - FILE_ATTRIBUTE_UNIX_DEVICE
+    - FILE_ATTRIBUTE_UNIX_GID
+    - FILE_ATTRIBUTE_UNIX_INODE
+    - FILE_ATTRIBUTE_UNIX_IS_MOUNTPOINT
+    - FILE_ATTRIBUTE_UNIX_MODE
+    - FILE_ATTRIBUTE_UNIX_NLINK
+    - FILE_ATTRIBUTE_UNIX_RDEV
+    - FILE_ATTRIBUTE_UNIX_UID
+    - file_new_for_commandline_arg
+    - file_new_for_commandline_arg_and_cwd
+    - file_new_for_path
+    - file_new_for_uri
+    - file_new_tmp
+    - file_new_tmp_async
+    - file_new_tmp_dir_async
+    - file_new_tmp_dir_finish
+    - file_new_tmp_finish
+    - file_parse_name
+    - FileAttributeInfo
+    - FileAttributeInfoFlags
+    - FileAttributeInfoList
+    - FileAttributeMatcher
+    - FileAttributeStatus
+    - FileAttributeType
+    - FileCopyFlags
+    - FileCreateFlags
+    - FileIface
+    - FileInfo
+    - FileInfoClass
+    - FileInputStream
+    - FileInputStreamClass
+    - FileIOStream
+    - FileIOStreamClass
+    - FileMeasureFlags
+    - FileMeasureProgressCallback
+    - FileMonitorFlags
+    - FileOutputStream
+    - FileOutputStreamClass
+    - FileProgressCallback
+    - FileQueryInfoFlags
+    - FileReadMoreCallback
+    - FilesystemPreviewType
+    - FileType
+    - Icon
+    - icon_deserialize
+    - icon_new_for_string
+    - IconIface
+    - Initable
+    - initable_newv
+    - InitableIface
+    - InputStream
+    - InputStreamClass
+    - io_error_from_errno
+    - io_error_quark
+    - IOErrorEnum
+    - IOStream
+    - IOStreamClass
+    - IOStreamSpliceFlags
+    - LoadableIcon
+    - LoadableIconIface
+    - OutputStream
+    - OutputStreamClass
+    - OutputStreamSpliceFlags
+    - OutputVector
+    - Seekable
+    - SeekableIface
+    - SimpleAction
+    - Task
+    - TaskClass
+    - TaskThreadFunc
+    - ThemedIcon
+    - ThemedIconClass
 # FIXME: these need to be ignored on Linux but cause warning on macOS
 # - !set-attribute
 #   name: introspectable
@@ -445,527 +220,7 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='Drive']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DriveIface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='DriveStartFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='DriveStartStopType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='DtlsClientConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DtlsClientConnectionInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='DtlsConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DtlsConnectionInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='DtlsServerConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DtlsServerConnectionInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='Emblem']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='EmblemClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='EmblemOrigin']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='EmblemedIcon']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='EmblemedIconClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='FileDescriptorBased']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='FileDescriptorBasedIface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='FileEnumerator']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='FileEnumeratorClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='FileIcon']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='FileIconClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='FileMonitor']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='FileMonitorClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='FileMonitorEvent']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='FilenameCompleter']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='FilenameCompleterClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='FilterInputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='FilterInputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='FilterOutputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='FilterOutputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='IOExtension']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='IOExtensionPoint']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='IOModule']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='IOModuleClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='IOModuleScope']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='IOModuleScopeFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='IOSchedulerJob']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='IOSchedulerJobFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='IOStreamAdapter']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='InetAddress']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='InetAddressClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='InetAddressMask']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='InetAddressMaskClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='InetSocketAddress']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='InetSocketAddressClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='InputMessage']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='InputVector']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='ListModel']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ListModelInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='ListStore']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ListStoreClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MENU_ATTRIBUTE_ACTION']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MENU_ATTRIBUTE_ACTION_NAMESPACE']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MENU_ATTRIBUTE_ICON']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MENU_ATTRIBUTE_LABEL']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MENU_ATTRIBUTE_TARGET']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MENU_LINK_SECTION']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MENU_LINK_SUBMENU']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='MemoryInputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MemoryInputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:constant[starts-with(@name,'MEMORY_MONITOR_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='MemoryMonitor']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MemoryMonitorInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='MemoryMonitorWarningLevel']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='MemoryOutputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MemoryOutputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='Menu']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='MenuAttributeIter']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MenuAttributeIterClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='MenuItem']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='MenuLinkIter']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MenuLinkIterClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='MenuModel']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MenuModelClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='Mount']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MountIface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='MountMountFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='MountOperation']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MountOperationClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='MountOperationResult']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='MountUnmountFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='NATIVE_VOLUME_MONITOR_EXTENSION_POINT_NAME']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='NETWORK_MONITOR_EXTENSION_POINT_NAME']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='NativeSocketAddress']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='NativeSocketAddressClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='NativeVolumeMonitor']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='NativeVolumeMonitorClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='NetworkAddress']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='NetworkAddressClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='NetworkConnectivity']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='NetworkMonitor']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='NetworkMonitorInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='NetworkService']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='NetworkServiceClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='Notification']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='NotificationPriority']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='OsxAppInfo']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='OsxAppInfoClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='OutputMessage']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='PROXY_EXTENSION_POINT_NAME']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='PROXY_RESOLVER_EXTENSION_POINT_NAME']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='PasswordSave']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='Permission']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='PermissionClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='PollableInputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='PollableInputStreamInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='PollableOutputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='PollableOutputStreamInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='PollableReturn']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='PollableSourceFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='PropertyAction']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='Proxy']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='ProxyAddress']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ProxyAddressClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='ProxyAddressEnumerator']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ProxyAddressEnumeratorClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ProxyInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='ProxyResolver']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ProxyResolverInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ReallocFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='RemoteActionGroup']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='RemoteActionGroupInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='Resolver']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='ResolverNameLookupFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ResolverClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='ResolverError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='ResolverRecordType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Resource']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='ResourceError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='ResourceFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='ResourceLookupFlags']
 - !set-attribute
   name: introspectable
   value: 0
@@ -973,559 +228,7 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='Settings']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SettingsBackend']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SettingsBackendClass']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[contains(@name,'_settings_backend_new')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='SettingsBindFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='SettingsBindGetMapping']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='SettingsBindSetMapping']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SettingsClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='SettingsGetMapping']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SettingsSchema']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SettingsSchemaKey']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SettingsSchemaSource']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SimpleActionGroup']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SimpleActionGroupClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SimpleAsyncResult']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SimpleAsyncResultClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='SimpleAsyncThreadFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SimpleIOStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SimplePermission']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SimpleProxyResolver']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SimpleProxyResolverClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='Socket']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SocketAddress']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SocketAddressClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SocketAddressEnumerator']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SocketAddressEnumeratorClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SocketClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SocketClient']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SocketClientClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='SocketClientEvent']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='SocketConnectable']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SocketConnectableIface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SocketConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SocketConnectionClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SocketControlMessage']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SocketControlMessageClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='SocketFamily']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SocketListener']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SocketListenerClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='SocketListenerEvent']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='SocketMsgFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='SocketProtocol']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SocketService']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SocketServiceClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='SocketSourceFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='SocketType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SrvTarget']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='StaticResource']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='Subprocess']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='SubprocessFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='SubprocessLauncher']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='TLS_BACKEND_EXTENSION_POINT_NAME']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='TLS_DATABASE_PURPOSE_AUTHENTICATE_CLIENT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='TLS_DATABASE_PURPOSE_AUTHENTICATE_SERVER']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='TcpConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TcpConnectionClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='TcpWrapperConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TcpWrapperConnectionClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='TestDBus']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='TestDBusFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='ThreadedSocketService']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ThreadedSocketServiceClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TlsAuthenticationMode']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='TlsBackend']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TlsBackendInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='TlsCertificate']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TlsCertificateClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='TlsCertificateFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TlsCertificateRequestFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TlsChannelBindingError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TlsChannelBindingType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='TlsClientConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TlsClientConnectionInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='TlsConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TlsConnectionClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='TlsDatabase']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TlsDatabaseClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TlsDatabaseLookupFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='TlsDatabaseVerifyFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TlsError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='TlsFileDatabase']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TlsFileDatabaseInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='TlsInteraction']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TlsInteractionClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TlsInteractionResult']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='TlsPassword']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TlsPasswordClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='TlsPasswordFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TlsRehandshakeMode']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='TlsServerConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TlsServerConnectionInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='UnixConnection']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UnixConnectionClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='UnixCredentialsMessage']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UnixCredentialsMessageClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='UnixFDList']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UnixFDListClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='UnixFDMessage']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UnixFDMessageClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='UnixInputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UnixInputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UnixMountEntry']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='UnixMountMonitor']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UnixMountMonitorClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UnixMountPoint']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='UnixOutputStream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UnixOutputStreamClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='UnixSocketAddress']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UnixSocketAddressClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='UnixSocketAddressType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='VFS_EXTENSION_POINT_NAME']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='VOLUME_IDENTIFIER_KIND_CLASS']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='VOLUME_IDENTIFIER_KIND_HAL_UDI']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='VOLUME_IDENTIFIER_KIND_LABEL']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='VOLUME_IDENTIFIER_KIND_NFS_MOUNT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='VOLUME_IDENTIFIER_KIND_UNIX_DEVICE']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='VOLUME_IDENTIFIER_KIND_UUID']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='VOLUME_MONITOR_EXTENSION_POINT_NAME']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='Vfs']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='VfsClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='VfsFileLookupFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='Volume']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='VolumeIface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='VolumeMonitor']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='VolumeMonitorClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='ZlibCompressor']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ZlibCompressorClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='ZlibCompressorFormat']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='ZlibDecompressor']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ZlibDecompressorClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='bus_get']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='bus_get_finish']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='bus_get_sync']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='bus_own_name_on_connection_with_closures']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='bus_own_name_with_closures']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='bus_unown_name']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='bus_unwatch_name']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='bus_watch_name_on_connection_with_closures']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='bus_watch_name_with_closures']
 - !set-attribute
   name: introspectable
   value: 0
@@ -1534,150 +237,6 @@
   name: introspectable
   value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'content_types_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_address_escape_value']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_address_get_for_bus_sync']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_address_get_stream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_address_get_stream_finish']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_address_get_stream_sync']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_generate_guid']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_gvalue_to_gvariant']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_gvariant_to_gvalue']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_is_address']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_is_guid']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_is_interface_name']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_is_member_name']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_is_name']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_is_supported_address']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_is_unique_name']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='io_modules_load_all_in_directory']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='io_modules_load_all_in_directory_with_scope']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='io_modules_scan_all_in_directory']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='io_modules_scan_all_in_directory_with_scope']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='io_scheduler_cancel_all_jobs']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='io_scheduler_push_job']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='networking_init']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='pollable_source_new']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='pollable_source_new_full']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='pollable_stream_read']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='pollable_stream_write']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='pollable_stream_write_all']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='resources_enumerate_children']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='resources_get_info']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='resources_lookup_data']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='resources_open_stream']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='resources_register']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='resources_unregister']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='simple_async_report_gerror_in_idle']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='simple_async_report_take_gerror_in_idle']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='unix_is_mount_path_system_internal']
 - !set-attribute
   name: introspectable
   value: 0
@@ -1690,63 +249,3 @@
   name: introspectable
   value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'unix_mounts_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:interface[@name='PowerProfileMonitor']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='PowerProfileMonitorInterface']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TlsProtocolVersion']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='DBUS_METHOD_INVOCATION_HANDLED']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='DBUS_METHOD_INVOCATION_UNHANDLED']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='POWER_PROFILE_MONITOR_EXTENSION_POINT_NAME']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_escape_object_path']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_escape_object_path_bytestring']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_is_error_name']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dbus_unescape_object_path']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='DEBUG_CONTROLLER_EXTENSION_POINT_NAME']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MENU_EXPORTER_MAX_SECTION_SIZE']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='io_error_from_file_error']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='DebugControllerDBus']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DebugControllerDBusClass']

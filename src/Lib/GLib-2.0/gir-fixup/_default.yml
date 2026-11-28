@@ -1,158 +1,315 @@
-
-# skip things that are in Runtime
-
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='Type']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='NumberParserError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MODULE_SUFFIX']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='MainContextPusher']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='PollFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='SourceDisposeFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='UnixFDSourceFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='direct_equal']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='direct_hash']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='double_equal']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='double_hash']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='free']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='int64_equal']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='int64_hash']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='int_equal']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='int_hash']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='malloc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='malloc0']
+# Top-level GIR elements to generate. Everything else is implicitly
+# introspectable="0", so new upstream API is not generated until it is
+# added here.
+- !generate
+  names:
+    - Array
+    - array_new_take
+    - array_new_take_zero_terminated
+    - build_filenamev
+    - byte_array_append
+    - byte_array_free
+    - byte_array_free_to_bytes
+    - byte_array_new
+    - byte_array_new_take
+    - byte_array_prepend
+    - byte_array_ref
+    - byte_array_remove_index
+    - byte_array_remove_index_fast
+    - byte_array_remove_range
+    - byte_array_set_size
+    - byte_array_sized_new
+    - byte_array_sort
+    - byte_array_sort_with_data
+    - byte_array_unref
+    - ByteArray
+    - Bytes
+    - canonicalize_filename
+    - check_version
+    - CompareDataFunc
+    - CompareFunc
+    - Cond
+    - convert_error_quark
+    - ConvertError
+    - CopyFunc
+    - Data
+    - DateTime
+    - DestroyNotify
+    - DuplicateFunc
+    - EqualFunc
+    - EqualFuncFull
+    - Error
+    - filename_display_basename
+    - filename_display_name
+    - filename_from_uri
+    - filename_from_utf8
+    - filename_to_uri
+    - filename_to_utf8
+    - Func
+    - get_application_name
+    - get_filename_charsets
+    - get_prgname
+    - hash_table_add
+    - hash_table_contains
+    - hash_table_destroy
+    - hash_table_find
+    - hash_table_foreach
+    - hash_table_foreach_remove
+    - hash_table_foreach_steal
+    - hash_table_get_keys_as_ptr_array
+    - hash_table_get_values_as_ptr_array
+    - hash_table_insert
+    - hash_table_lookup
+    - hash_table_lookup_extended
+    - hash_table_new_similar
+    - hash_table_ref
+    - hash_table_remove
+    - hash_table_remove_all
+    - hash_table_replace
+    - hash_table_size
+    - hash_table_steal
+    - hash_table_steal_all
+    - hash_table_steal_all_keys
+    - hash_table_steal_all_values
+    - hash_table_steal_extended
+    - hash_table_unref
+    - HashFunc
+    - HashTable
+    - HFunc
+    - HRFunc
+    - idle_add_full
+    - idle_remove_by_data
+    - idle_source_new
+    - IOCondition
+    - KEY_FILE_DESKTOP_GROUP
+    - KEY_FILE_DESKTOP_KEY_ACTIONS
+    - KEY_FILE_DESKTOP_KEY_CATEGORIES
+    - KEY_FILE_DESKTOP_KEY_COMMENT
+    - KEY_FILE_DESKTOP_KEY_DBUS_ACTIVATABLE
+    - KEY_FILE_DESKTOP_KEY_EXEC
+    - KEY_FILE_DESKTOP_KEY_GENERIC_NAME
+    - KEY_FILE_DESKTOP_KEY_HIDDEN
+    - KEY_FILE_DESKTOP_KEY_ICON
+    - KEY_FILE_DESKTOP_KEY_MIME_TYPE
+    - KEY_FILE_DESKTOP_KEY_NAME
+    - KEY_FILE_DESKTOP_KEY_NO_DISPLAY
+    - KEY_FILE_DESKTOP_KEY_NOT_SHOW_IN
+    - KEY_FILE_DESKTOP_KEY_ONLY_SHOW_IN
+    - KEY_FILE_DESKTOP_KEY_PATH
+    - KEY_FILE_DESKTOP_KEY_STARTUP_NOTIFY
+    - KEY_FILE_DESKTOP_KEY_STARTUP_WM_CLASS
+    - KEY_FILE_DESKTOP_KEY_TERMINAL
+    - KEY_FILE_DESKTOP_KEY_TRY_EXEC
+    - KEY_FILE_DESKTOP_KEY_TYPE
+    - KEY_FILE_DESKTOP_KEY_URL
+    - KEY_FILE_DESKTOP_KEY_VERSION
+    - KEY_FILE_DESKTOP_TYPE_APPLICATION
+    - KEY_FILE_DESKTOP_TYPE_DIRECTORY
+    - KEY_FILE_DESKTOP_TYPE_LINK
+    - key_file_error_quark
+    - KeyFile
+    - KeyFileError
+    - KeyFileFlags
+    - List
+    - log_default_handler
+    - LOG_DOMAIN
+    - LOG_FATAL_MASK
+    - log_get_debug_enabled
+    - LOG_LEVEL_USER_SHIFT
+    - log_remove_handler
+    - log_set_always_fatal
+    - log_set_debug_enabled
+    - log_set_default_handler
+    - log_set_fatal_mask
+    - log_set_handler_full
+    - log_set_writer_func
+    - log_structured_array
+    - log_variant
+    - log_writer_default
+    - log_writer_default_set_use_stderr
+    - log_writer_default_would_drop
+    - log_writer_format_fields
+    - log_writer_is_journald
+    - log_writer_journald
+    - log_writer_standard_streams
+    - log_writer_supports_color
+    - LogField
+    - LogFunc
+    - LogLevelFlags
+    - LogWriterFunc
+    - LogWriterOutput
+    - main_context_default
+    - main_context_ref_thread_default
+    - main_current_source
+    - main_depth
+    - MainContext
+    - MainContextFlags
+    - MainLoop
+    - MAJOR_VERSION
+    - MICRO_VERSION
+    - MINOR_VERSION
+    - Mutex
+    - NormalizeMode
+    - option_error_quark
+    - OptionArg
+    - OptionArgFunc
+    - OptionContext
+    - OptionEntry
+    - OptionError
+    - OptionErrorFunc
+    - OptionFlags
+    - OptionGroup
+    - OptionParseFunc
+    - poll
+    - PollFD
+    - PRIORITY_DEFAULT
+    - PRIORITY_DEFAULT_IDLE
+    - PRIORITY_HIGH
+    - PRIORITY_HIGH_IDLE
+    - PRIORITY_LOW
+    - propagate_error
+    - ptr_array_find
+    - ptr_array_find_with_equal_func
+    - ptr_array_new_from_array
+    - ptr_array_new_from_null_terminated_array
+    - ptr_array_new_take
+    - ptr_array_new_take_null_terminated
+    - PtrArray
+    - Quark
+    - quark_from_string
+    - quark_to_string
+    - quark_try_string
+    - SeekType
+    - set_application_name
+    - set_prgname
+    - SList
+    - Source
+    - SOURCE_CONTINUE
+    - source_remove
+    - SOURCE_REMOVE
+    - source_remove_by_funcs_user_data
+    - source_remove_by_user_data
+    - source_set_name_by_id
+    - SourceCallbackFuncs
+    - SourceDummyMarshal
+    - SourceFunc
+    - SourceFuncs
+    - SourceFuncsCheckFunc
+    - SourceFuncsDispatchFunc
+    - SourceFuncsFinalizeFunc
+    - SourceFuncsPrepareFunc
+    - SourceOnceFunc
+    - strdupv
+    - strfreev
+    - Strv
+    - strv_contains
+    - strv_equal
+    - strv_get_type
+    - strv_length
+    - TIME_SPAN_DAY
+    - TIME_SPAN_HOUR
+    - TIME_SPAN_MILLISECOND
+    - TIME_SPAN_MINUTE
+    - TIME_SPAN_SECOND
+    - time_val_from_iso8601
+    - timeout_add_full
+    - timeout_add_seconds_full
+    - timeout_source_new
+    - timeout_source_new_seconds
+    - TimeSpan
+    - TimeType
+    - TimeVal
+    - TimeZone
+    - TranslateFunc
+    - unichar_break_type
+    - unichar_combining_class
+    - unichar_compose
+    - unichar_decompose
+    - unichar_digit_value
+    - unichar_fully_decompose
+    - unichar_get_mirror_char
+    - unichar_get_script
+    - unichar_isalnum
+    - unichar_isalpha
+    - unichar_iscntrl
+    - unichar_isdefined
+    - unichar_isdigit
+    - unichar_isgraph
+    - unichar_islower
+    - unichar_ismark
+    - unichar_isprint
+    - unichar_ispunct
+    - unichar_isspace
+    - unichar_istitle
+    - unichar_isupper
+    - unichar_iswide
+    - unichar_iswide_cjk
+    - unichar_isxdigit
+    - unichar_iszerowidth
+    - UNICHAR_MAX_DECOMPOSITION_LENGTH
+    - unichar_to_utf8
+    - unichar_tolower
+    - unichar_totitle
+    - unichar_toupper
+    - unichar_type
+    - unichar_validate
+    - unichar_xdigit_value
+    - unicode_script_from_iso15924
+    - unicode_script_to_iso15924
+    - UnicodeBreakType
+    - UnicodeScript
+    - UnicodeType
+    - utf8_casefold
+    - utf8_collate
+    - utf8_collate_key
+    - utf8_collate_key_for_filename
+    - utf8_find_next_char
+    - utf8_find_prev_char
+    - utf8_get_char
+    - utf8_get_char_validated
+    - utf8_make_valid
+    - utf8_normalize
+    - utf8_offset_to_pointer
+    - utf8_pointer_to_offset
+    - utf8_prev_char
+    - utf8_strchr
+    - utf8_strdown
+    - utf8_strlen
+    - utf8_strncpy
+    - utf8_strrchr
+    - utf8_strreverse
+    - utf8_strup
+    - utf8_substring
+    - utf8_to_ucs4
+    - utf8_to_ucs4_fast
+    - utf8_to_utf16
+    - utf8_validate
+    - utf8_validate_len
+    - Variant
+    - variant_is_object_path
+    - variant_is_signature
+    - variant_parse
+    - variant_parse_error_print_context
+    - variant_parse_error_quark
+    - variant_parser_get_error_quark
+    - variant_type_checked_
+    - variant_type_string_get_depth_
+    - variant_type_string_is_valid
+    - variant_type_string_scan
+    - VariantBuilder
+    - VariantClass
+    - VariantDict
+    - VariantIter
+    - VariantParseError
+    - VariantType
 - !set-attribute
   name: introspectable
   value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'utf16_')]
-
-
-# skip everything else
-
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='DateDay']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='DateYear']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='MutexLocker']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='Pid']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='Time']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='ANALYZER_ANALYZING']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='ASCII_DTOSTR_BUF_SIZE']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='AsciiType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='AsyncQueue']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='BIG_ENDIAN']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='BookmarkFile']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='BookmarkFileError']
 - !set-attribute
   name: introspectable
   value: 0
   xpath: gi:repository/gi:namespace/gi:constant[starts-with(@name,'CSET_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Checksum']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='ChecksumType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ChildWatchFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ClearHandleFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='DATALIST_FLAGS_MASK']
 - !set-attribute
   name: introspectable
   value: 0
@@ -164,487 +321,7 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='DataForeachFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Date']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='DateDMY']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='DateMonth']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='DateWeekday']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='DebugKey']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Dir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:union[@name='DoubleIEEE754']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='E']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='ErrorType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='FileError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='FileSetContentsFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='FileTest']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:union[@name='FloatIEEE754']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='FormatSizeFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='FreeFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GINT16_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GINT16_MODIFIER']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GINT32_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GINT32_MODIFIER']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GINT64_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GINT64_MODIFIER']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GINTPTR_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GINTPTR_MODIFIER']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GNUC_FUNCTION']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GNUC_PRETTY_FUNCTION']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GSIZE_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GSIZE_MODIFIER']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GSSIZE_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GSSIZE_MODIFIER']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GUINT16_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GUINT32_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GUINT64_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='GUINTPTR_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='HAVE_GINT64']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:constant[starts-with(@name,'HAVE_GNUC_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='HAVE_GROWING_STACK']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='HAVE_ISO_VARARGS']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='HOOK_FLAG_USER_SHIFT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='HashTableIter']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Hmac']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Hook']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='HookCheckFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='HookCheckMarshaller']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='HookCompareFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='HookFinalizeFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='HookFindFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='HookFlagMask']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='HookFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='HookList']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='HookMarshaller']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='IConv']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='IEEE754_DOUBLE_BIAS']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='IEEE754_FLOAT_BIAS']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='IOChannel']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='IOChannelError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='IOError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='IOFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='IOFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='IOFuncs']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='IOStatus']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='LITTLE_ENDIAN']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='LN10']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='LN2']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='LOG_2_BASE_10']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MAXINT16']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MAXINT32']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MAXINT64']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MAXINT8']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MAXUINT16']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MAXUINT32']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MAXUINT64']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MAXUINT8']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MININT16']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MININT32']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MININT64']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='MININT8']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MappedFile']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='MarkupCollectType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='MarkupError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MarkupParseContext']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='MarkupParseFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MarkupParser']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MatchInfo']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='MemVTable']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Node']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='NodeForeachFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='NodeTraverseFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='OPTION_REMAINING']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Once']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='OnceStatus']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='PDP_ENDIAN']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='PI']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='PI_2']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='PI_4']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='PID_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='POLLFD_FORMAT']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='PatternSpec']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='PrintFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Private']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Queue']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='RWLock']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='RWLockReaderLocker']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='RWLockWriterLocker']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Rand']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='RecMutex']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='RecMutexLocker']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='RefString']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Regex']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='RegexCompileFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='RegexError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='RegexEvalCallback']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='RegexMatchFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='SEARCHPATH_SEPARATOR']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='SEARCHPATH_SEPARATOR_S']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='SIZEOF_LONG']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='SIZEOF_SIZE_T']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='SIZEOF_SSIZE_T']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='SIZEOF_VOID_P']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='SQRT2']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='STR_DELIMITERS']
 - !set-attribute
   name: introspectable
   value: 0
@@ -652,231 +329,11 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Scanner']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ScannerConfig']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ScannerMsgFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Sequence']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='SequenceIter']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='SequenceIterCompareFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='ShellError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='SliceConfig']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='SpawnChildSetupFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='SpawnError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='SpawnFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='StatBuf']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='String']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='StringChunk']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TestCase']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TestConfig']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='TestDataFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TestFileType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='TestFixtureFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='TestFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TestLogBuffer']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='TestLogFatalFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TestLogMsg']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TestLogType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TestResult']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='TestSubprocessFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TestSuite']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='TestTrapFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Thread']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='ThreadError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ThreadFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ThreadPool']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Timer']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TokenType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:union[@name='TokenValue']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TrashStack']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='TraverseFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='TraverseFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='TraverseType']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Tree']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='Uri']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='UriError']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='UriFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='UriHideFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:bitfield[@name='UriParamsFlags']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='UriParamsIter']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='URI_RESERVED_CHARS_GENERIC_DELIMITERS']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='URI_RESERVED_CHARS_SUBCOMPONENT_DELIMITERS']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='USEC_PER_SEC']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:enumeration[@name='UserDirectory']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='VoidFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='WIN32_MSG_HANDLE']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='access']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'ascii_')]
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='assert_warning']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'assertion_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='atexit']
 - !set-attribute
   name: introspectable
   value: 0
@@ -888,19 +345,7 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='basename']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'bit_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='build_pathv']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='chdir']
 - !set-attribute
   name: introspectable
   value: 0
@@ -908,27 +353,7 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='clear_pointer']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='close']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'compute_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='convert']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='convert_with_fallback']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='convert_with_iconv']
 - !set-attribute
   name: introspectable
   value: 0
@@ -940,26 +365,6 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dcgettext']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dgettext']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dngettext']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dpgettext']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='dpgettext2']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'environ_')]
 - !set-attribute
   name: introspectable
@@ -968,215 +373,7 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='find_program_in_path']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='format_size']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='format_size_for_display']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='format_size_full']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_charset']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_codeset']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_current_dir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_current_time']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_environ']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_home_dir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_host_name']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_language_names']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_locale_variants']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_monotonic_time']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_num_processors']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_real_name']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_real_time']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_system_config_dirs']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_system_data_dirs']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_tmp_dir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_user_cache_dir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_user_config_dir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_user_data_dir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_user_name']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_user_runtime_dir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_user_special_dir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='getenv']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'hostname_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='iconv']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='intern_static_string']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='intern_string']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='io_add_watch_full']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='io_create_watch']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='listenv']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='locale_from_utf8']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='locale_to_utf8']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='malloc0_n']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='malloc_n']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='markup_error_quark']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='markup_escape_text']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='mem_is_system_malloc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='mem_profile']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='mem_set_vtable']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='memdup']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='mkdir_with_parents']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='mkdtemp']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='mkdtemp_full']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='mkstemp']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='mkstemp_full']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='nullify_pointer']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='on_error_query']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='on_error_stack_trace']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='parse_debug_string']
 - !set-attribute
   name: introspectable
   value: 0
@@ -1188,55 +385,7 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='pointer_bit_lock']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='pointer_bit_trylock']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='pointer_bit_unlock']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='qsort_with_data']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'random_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='realloc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='realloc_n']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='reload_user_special_dirs_cache']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='return_if_fail_warning']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='rmdir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='set_print_handler']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='set_printerr_handler']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='setenv']
 - !set-attribute
   name: introspectable
   value: 0
@@ -1248,127 +397,11 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='spaced_primes_closest']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'spawn_')]
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='stpcpy']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'str_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strcanon']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strcasecmp']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strchomp']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strchug']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strcmp0']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strcompress']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strdelimit']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strdown']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strdup']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strerror']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strescape']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strip_context']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strjoinv']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strlcat']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strlcpy']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strncasecmp']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strndup']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strnfill']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strreverse']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strrstr']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strrstr_len']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strsignal']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strsplit']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strsplit_set']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strstr_len']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strtod']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='strup']
 - !set-attribute
   name: introspectable
   value: 0
@@ -1384,51 +417,11 @@
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='unlink']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='unsetenv']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'uri_')]
 - !set-attribute
   name: introspectable
   value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='usleep']
-- !set-attribute
-  name: introspectable
-  value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'uuid_string_')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='warn_message']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='TEST_OPTION_ISOLATE_DIRS']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='VERSION_MIN_REQUIRED']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_console_charset']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_language_names_with_category']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_os_info']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='number_parser_error_quark']
 - !set-attribute
   name: introspectable
   value: 0
@@ -1465,71 +458,3 @@
   name: introspectable
   value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'unix_set_fd_nonblocking')]
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ErrorClearFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ErrorCopyFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ErrorInitFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='StrvBuilder']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='TraverseNodeFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TreeNode']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='macro__has_attribute___noreturn__']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='memdup2']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='prefix_error_literal']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:constant[@name='C_STD_VERSION']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='aligned_alloc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='aligned_alloc0']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='aligned_free']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='aligned_free_sized']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='free_sized']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='get_user_state_dir']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='PathBuf']

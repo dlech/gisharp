@@ -1,107 +1,226 @@
-
-# Ignore stuff that is in Runtime
-
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='BoxedCopyFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='BoxedFreeFunc']
+# Top-level GIR elements to generate. Everything else is implicitly
+# introspectable="0", so new upstream API is not generated until it is
+# added here.
+- !generate
+  names:
+    - _Value__data__union
+    - BaseFinalizeFunc
+    - BaseInitFunc
+    - Binding
+    - BindingFlags
+    - BindingGroup
+    - BindingTransformFunc
+    - Callback
+    - CClosure
+    - cclosure_new
+    - cclosure_new_object
+    - cclosure_new_object_swap
+    - cclosure_new_swap
+    - ClassFinalizeFunc
+    - ClassInitFunc
+    - Closure
+    - ClosureMarshal
+    - ClosureNotify
+    - ClosureNotifyData
+    - ConnectFlags
+    - enum_complete_type_info
+    - enum_get_value
+    - enum_get_value_by_name
+    - enum_get_value_by_nick
+    - enum_register_static
+    - enum_to_string
+    - EnumClass
+    - EnumValue
+    - flags_complete_type_info
+    - flags_get_first_value
+    - flags_get_value_by_name
+    - flags_get_value_by_nick
+    - flags_register_static
+    - flags_to_string
+    - FlagsClass
+    - FlagsValue
+    - InitiallyUnowned
+    - InitiallyUnownedClass
+    - InstanceInitFunc
+    - InterfaceFinalizeFunc
+    - InterfaceInfo
+    - InterfaceInitFunc
+    - Object
+    - ObjectClass
+    - ObjectConstructParam
+    - PARAM_MASK
+    - param_spec_boolean
+    - param_spec_boxed
+    - param_spec_char
+    - param_spec_double
+    - param_spec_enum
+    - param_spec_flags
+    - param_spec_float
+    - param_spec_gtype
+    - param_spec_int
+    - param_spec_int64
+    - param_spec_long
+    - param_spec_object
+    - param_spec_param
+    - param_spec_pointer
+    - param_spec_string
+    - param_spec_uchar
+    - param_spec_uint
+    - param_spec_uint64
+    - param_spec_ulong
+    - param_spec_unichar
+    - param_spec_variant
+    - PARAM_STATIC_STRINGS
+    - PARAM_USER_SHIFT
+    - Parameter
+    - ParamFlags
+    - ParamSpec
+    - ParamSpecBoolean
+    - ParamSpecBoxed
+    - ParamSpecChar
+    - ParamSpecClass
+    - ParamSpecDouble
+    - ParamSpecEnum
+    - ParamSpecFlags
+    - ParamSpecFloat
+    - ParamSpecGType
+    - ParamSpecInt
+    - ParamSpecInt64
+    - ParamSpecLong
+    - ParamSpecObject
+    - ParamSpecOverride
+    - ParamSpecParam
+    - ParamSpecPointer
+    - ParamSpecPool
+    - ParamSpecString
+    - ParamSpecTypeInfo
+    - ParamSpecUChar
+    - ParamSpecUInt
+    - ParamSpecUInt64
+    - ParamSpecULong
+    - ParamSpecUnichar
+    - ParamSpecValueArray
+    - ParamSpecVariant
+    - signal_accumulator_first_wins
+    - signal_accumulator_true_handled
+    - signal_add_emission_hook
+    - signal_chain_from_overridden
+    - signal_connect_closure
+    - signal_connect_closure_by_id
+    - signal_connect_data
+    - signal_emitv
+    - signal_get_invocation_hint
+    - signal_handler_block
+    - signal_handler_disconnect
+    - signal_handler_find
+    - signal_handler_is_connected
+    - signal_handler_unblock
+    - signal_handlers_block_matched
+    - signal_handlers_destroy
+    - signal_handlers_disconnect_matched
+    - signal_handlers_unblock_matched
+    - signal_has_handler_pending
+    - signal_is_valid_name
+    - signal_list_ids
+    - signal_lookup
+    - signal_name
+    - signal_newv
+    - signal_override_class_closure
+    - signal_parse_name
+    - signal_query
+    - signal_remove_emission_hook
+    - signal_stop_emission
+    - signal_stop_emission_by_name
+    - signal_type_cclosure_new
+    - SignalAccumulator
+    - SignalCMarshaller
+    - SignalEmissionHook
+    - SignalFlags
+    - SignalGroup
+    - SignalInvocationHint
+    - SignalMatchType
+    - SignalQuery
+    - strdup_value_contents
+    - ToggleNotify
+    - Type
+    - type_add_class_private
+    - type_add_instance_private
+    - type_add_interface_static
+    - type_check_class_is_a
+    - type_check_instance
+    - type_check_instance_is_a
+    - type_check_instance_is_fundamentally_a
+    - type_check_value
+    - type_check_value_holds
+    - type_class_adjust_private_offset
+    - type_class_peek
+    - type_class_peek_static
+    - type_class_ref
+    - type_default_interface_peek
+    - type_default_interface_ref
+    - type_default_interface_unref
+    - type_depth
+    - type_ensure
+    - TYPE_FLAG_RESERVED_ID_BIT
+    - type_free_instance
+    - TYPE_FUNDAMENTAL_MAX
+    - type_fundamental_next
+    - TYPE_FUNDAMENTAL_SHIFT
+    - type_get_instance_count
+    - type_get_qdata
+    - type_get_type_registration_serial
+    - type_init
+    - type_init_with_debug_flags
+    - type_interface_add_prerequisite
+    - type_interface_instantiatable_prerequisite
+    - type_interface_peek
+    - type_interface_prerequisites
+    - type_interfaces
+    - type_name_from_class
+    - type_name_from_instance
+    - type_next_base
+    - type_qname
+    - type_query
+    - type_register_fundamental
+    - type_register_static
+    - TYPE_RESERVED_BSE_FIRST
+    - TYPE_RESERVED_BSE_LAST
+    - TYPE_RESERVED_GLIB_FIRST
+    - TYPE_RESERVED_GLIB_LAST
+    - TYPE_RESERVED_USER_FIRST
+    - type_set_qdata
+    - TypeClass
+    - TypeCValue
+    - TypeDebugFlags
+    - TypeFlags
+    - TypeFundamentalFlags
+    - TypeFundamentalInfo
+    - TypeInfo
+    - TypeInstance
+    - TypeInterface
+    - TypeInterfaceCheckFunc
+    - TypePlugin
+    - TypePluginClass
+    - TypePluginCompleteInterfaceInfo
+    - TypePluginCompleteTypeInfo
+    - TypePluginUnuse
+    - TypePluginUse
+    - TypeQuery
+    - TypeValueCollectFunc
+    - TypeValueCopyFunc
+    - TypeValueFreeFunc
+    - TypeValueInitFunc
+    - TypeValueLCopyFunc
+    - TypeValuePeekPointerFunc
+    - TypeValueTable
+    - Value
+    - VALUE_INTERNED_STRING
+    - VALUE_NOCOPY_CONTENTS
+    - value_register_transform_func
+    - value_type_compatible
+    - value_type_transformable
+    - ValueTransform
 - !set-attribute
   name: introspectable
   value: 0
   xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'boxed_')]
-
-
-# Ignore everything else
-
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ObjectFinalizeFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ObjectGetPropertyFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='ObjectSetPropertyFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='TypeClassCacheFunc']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:alias[@name='SignalCVaMarshaller']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:class[@name='TypeModule']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='TypeModuleClass']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='ValueArray']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:callback[@name='WeakNotify']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:record[@name='WeakRef']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='clear_object']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='param_type_register_static']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='param_value_convert']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='param_value_defaults']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='param_value_set_default']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='param_value_validate']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='param_values_cmp']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='pointer_type_register_static']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='source_set_closure']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='source_set_dummy_callback']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='clear_signal_handler']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace/gi:function[@name='param_value_is_valid']

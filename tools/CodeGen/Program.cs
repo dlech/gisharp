@@ -253,7 +253,7 @@ namespace GISharp.CodeGen
                 {
                     Directory.CreateDirectory(fixupDirPath);
                     using var writer = new StreamWriter(defaultFixupFilePath);
-                    girXml.Generate(writer);
+                    girXml.GenerateFixupFile(writer);
                 }
                 catch (Exception ex)
                 {
