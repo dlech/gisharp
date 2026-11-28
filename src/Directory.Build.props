@@ -5,6 +5,17 @@
     The bindings pass only blittable types to native code, so no runtime
     marshalling is needed. This makes the compiler enforce that.
   -->
+  <!--
+    NativeAOT isn't required yet, but wanted later (no .NET runtime needed).
+    The AOT and trim analyzers report what would break it. The kinds of
+    warning the existing reflection causes stay warnings until it is
+    replaced; any other kind is an error, so nothing new adds to them.
+  -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'Analyzers'">
+    <IsAotCompatible>true</IsAotCompatible>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2026;IL2059;IL2067;IL2070;IL2072;IL2075;IL2080;IL3050</WarningsNotAsErrors>
+  </PropertyGroup>
+
   <ItemGroup Condition="'$(MSBuildProjectName)' != 'Analyzers'">
     <AssemblyAttribute Include="System.Runtime.CompilerServices.DisableRuntimeMarshallingAttribute" />
   </ItemGroup>
