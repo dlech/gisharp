@@ -63,7 +63,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var initable = (GISharp.Lib.Gio.IInitable)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
+                        var initable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IInitable>((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doInit = (_Init)methodInfo.CreateDelegate(typeof(_Init), initable);
                         doInit(cancellable);

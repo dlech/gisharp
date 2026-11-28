@@ -15,7 +15,7 @@ namespace GISharp.Lib.GObject
             GISharp.Runtime.GTypeRegistry.Register("GClosure", typeof(GISharp.Lib.GObject.Closure), static () => GISharp.Lib.GObject.Closure._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GInitiallyUnowned", typeof(GISharp.Lib.GObject.InitiallyUnowned), static () => GISharp.Lib.GObject.InitiallyUnowned._GType, static (handle, ownership) => new GISharp.Lib.GObject.InitiallyUnowned(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GObject", typeof(GISharp.Lib.GObject.Object), static () => GISharp.Lib.GObject.Object._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GParam", typeof(GISharp.Lib.GObject.ParamSpec), null, null);
+            GISharp.Runtime.GTypeRegistry.Register("GParam", typeof(GISharp.Lib.GObject.ParamSpec), null, static (handle, ownership) => new GISharp.Lib.GObject.ParamSpec.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GParamBoolean", typeof(GISharp.Lib.GObject.ParamSpecBoolean), null, static (handle, ownership) => new GISharp.Lib.GObject.ParamSpecBoolean(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GParamBoxed", typeof(GISharp.Lib.GObject.ParamSpecBoxed), null, static (handle, ownership) => new GISharp.Lib.GObject.ParamSpecBoxed(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GParamChar", typeof(GISharp.Lib.GObject.ParamSpecChar), null, static (handle, ownership) => new GISharp.Lib.GObject.ParamSpecChar(handle, ownership));

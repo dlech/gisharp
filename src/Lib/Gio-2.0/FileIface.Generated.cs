@@ -531,7 +531,7 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var doDup = (_Dup)methodInfo.CreateDelegate(typeof(_Dup), file);
                         var ret = doDup();
                         var ret_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)ret.Take();
@@ -578,7 +578,7 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var doHash = (_Hash)methodInfo.CreateDelegate(typeof(_Hash), file);
                         var ret = doHash();
                         var ret_ = (uint)ret;
@@ -628,8 +628,8 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file2);
                 {
                     try
                     {
-                        var file1 = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file1_, GISharp.Runtime.Transfer.None)!;
-                        var file2 = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file2_, GISharp.Runtime.Transfer.None)!;
+                        var file1 = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file1_, GISharp.Runtime.Transfer.None)!;
+                        var file2 = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file2_, GISharp.Runtime.Transfer.None)!;
                         var doEqual = (_Equal)methodInfo.CreateDelegate(typeof(_Equal), file1);
                         var ret = doEqual(file2);
                         var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
@@ -676,7 +676,7 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var doIsNative = (_IsNative)methodInfo.CreateDelegate(typeof(_IsNative), file);
                         var ret = doIsNative();
                         var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
@@ -726,7 +726,7 @@ byte* uriScheme);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var uriScheme = new GISharp.Runtime.UnownedUtf8(uriScheme_);
                         var doHasUriScheme = (_HasUriScheme)methodInfo.CreateDelegate(typeof(_HasUriScheme), file);
                         var ret = doHasUriScheme(uriScheme);
@@ -774,7 +774,7 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var doGetUriScheme = (_GetUriScheme)methodInfo.CreateDelegate(typeof(_GetUriScheme), file);
                         var ret = doGetUriScheme();
                         var ret_ = (byte*)(ret?.Take() ?? System.IntPtr.Zero);
@@ -821,7 +821,7 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var doGetBasename = (_GetBasename)methodInfo.CreateDelegate(typeof(_GetBasename), file);
                         var ret = doGetBasename();
                         var ret_ = (byte*)(ret?.Take() ?? System.IntPtr.Zero);
@@ -868,7 +868,7 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var doGetPath = (_GetPath)methodInfo.CreateDelegate(typeof(_GetPath), file);
                         var ret = doGetPath();
                         var ret_ = (byte*)(ret?.Take() ?? System.IntPtr.Zero);
@@ -915,7 +915,7 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var doGetUri = (_GetUri)methodInfo.CreateDelegate(typeof(_GetUri), file);
                         var ret = doGetUri();
                         var ret_ = (byte*)ret.Take();
@@ -962,7 +962,7 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var doGetParseName = (_GetParseName)methodInfo.CreateDelegate(typeof(_GetParseName), file);
                         var ret = doGetParseName();
                         var ret_ = (byte*)ret.Take();
@@ -1009,7 +1009,7 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var doGetParent = (_GetParent)methodInfo.CreateDelegate(typeof(_GetParent), file);
                         var ret = doGetParent();
                         var ret_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
@@ -1059,8 +1059,8 @@ GISharp.Lib.Gio.File.UnmanagedStruct* file);
                 {
                     try
                     {
-                        var prefix = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)prefix_, GISharp.Runtime.Transfer.None)!;
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var prefix = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)prefix_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var doPrefixMatches = (_PrefixMatches)methodInfo.CreateDelegate(typeof(_PrefixMatches), prefix);
                         var ret = doPrefixMatches(file);
                         var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
@@ -1110,8 +1110,8 @@ GISharp.Lib.Gio.File.UnmanagedStruct* descendant);
                 {
                     try
                     {
-                        var parent = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)parent_, GISharp.Runtime.Transfer.None)!;
-                        var descendant = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)descendant_, GISharp.Runtime.Transfer.None)!;
+                        var parent = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)parent_, GISharp.Runtime.Transfer.None)!;
+                        var descendant = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)descendant_, GISharp.Runtime.Transfer.None)!;
                         var doGetRelativePath = (_GetRelativePath)methodInfo.CreateDelegate(typeof(_GetRelativePath), parent);
                         var ret = doGetRelativePath(descendant);
                         var ret_ = (byte*)(ret?.Take() ?? System.IntPtr.Zero);
@@ -1161,7 +1161,7 @@ byte* relativePath);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var relativePath = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)relativePath_, GISharp.Runtime.Transfer.None)!;
                         var doResolveRelativePath = (_ResolveRelativePath)methodInfo.CreateDelegate(typeof(_ResolveRelativePath), file);
                         var ret = doResolveRelativePath(relativePath);
@@ -1215,7 +1215,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var displayName = new GISharp.Runtime.UnownedUtf8(displayName_);
                         var doGetChildForDisplayName = (_GetChildForDisplayName)methodInfo.CreateDelegate(typeof(_GetChildForDisplayName), file);
                         var ret = doGetChildForDisplayName(displayName);
@@ -1285,7 +1285,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var attributes = new GISharp.Runtime.UnownedUtf8(attributes_);
                         var flags = (GISharp.Lib.Gio.FileQueryInfoFlags)flags_;
                         var ioPriority = (int)ioPriority_;
@@ -1345,7 +1345,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var attributes = new GISharp.Runtime.UnownedUtf8(attributes_);
                         var flags = (GISharp.Lib.Gio.FileQueryInfoFlags)flags_;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -1417,7 +1417,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var attributes = new GISharp.Runtime.UnownedUtf8(attributes_);
                         var flags = (GISharp.Lib.Gio.FileQueryInfoFlags)flags_;
                         var ioPriority = (int)ioPriority_;
@@ -1471,8 +1471,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doQueryInfoFinish = (_QueryInfoFinish)methodInfo.CreateDelegate(typeof(_QueryInfoFinish), file);
                         var ret = doQueryInfoFinish(res);
                         var ret_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)ret.Take();
@@ -1532,7 +1532,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var attributes = new GISharp.Runtime.UnownedUtf8(attributes_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doQueryFilesystemInfo = (_QueryFilesystemInfo)methodInfo.CreateDelegate(typeof(_QueryFilesystemInfo), file);
@@ -1600,7 +1600,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var attributes = new GISharp.Runtime.UnownedUtf8(attributes_);
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
@@ -1653,8 +1653,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doQueryFilesystemInfoFinish = (_QueryFilesystemInfoFinish)methodInfo.CreateDelegate(typeof(_QueryFilesystemInfoFinish), file);
                         var ret = doQueryFilesystemInfoFinish(res);
                         var ret_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)ret.Take();
@@ -1717,7 +1717,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -1772,7 +1772,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var displayName = new GISharp.Runtime.UnownedUtf8(displayName_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doSetDisplayName = (_SetDisplayName)methodInfo.CreateDelegate(typeof(_SetDisplayName), file);
@@ -1840,7 +1840,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var displayName = new GISharp.Runtime.UnownedUtf8(displayName_);
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
@@ -1893,8 +1893,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doSetDisplayNameFinish = (_SetDisplayNameFinish)methodInfo.CreateDelegate(typeof(_SetDisplayNameFinish), file);
                         var ret = doSetDisplayNameFinish(res);
                         var ret_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)ret.Take();
@@ -1951,7 +1951,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doQuerySettableAttributes = (_QuerySettableAttributes)methodInfo.CreateDelegate(typeof(_QuerySettableAttributes), file);
                         var ret = doQuerySettableAttributes(cancellable);
@@ -2009,7 +2009,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doQueryWritableNamespaces = (_QueryWritableNamespaces)methodInfo.CreateDelegate(typeof(_QueryWritableNamespaces), file);
                         var ret = doQueryWritableNamespaces(cancellable);
@@ -2079,7 +2079,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var attribute = new GISharp.Runtime.UnownedUtf8(attribute_);
                         var type = (GISharp.Lib.Gio.FileAttributeType)type_;
                         var valueP = (System.IntPtr)valueP_;
@@ -2146,7 +2146,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var info = GISharp.Lib.Gio.FileInfo.GetInstance<GISharp.Lib.Gio.FileInfo>((System.IntPtr)info_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileQueryInfoFlags)flags_;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -2217,7 +2217,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var info = GISharp.Lib.Gio.FileInfo.GetInstance<GISharp.Lib.Gio.FileInfo>((System.IntPtr)info_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileQueryInfoFlags)flags_;
                         var ioPriority = (int)ioPriority_;
@@ -2274,8 +2274,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doSetAttributesFinish = (_SetAttributesFinish)methodInfo.CreateDelegate(typeof(_SetAttributesFinish), file);
                         doSetAttributesFinish(result,out var info);
                         *info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)info.Take();
@@ -2332,7 +2332,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doReadFn = (_ReadFn)methodInfo.CreateDelegate(typeof(_ReadFn), file);
                         var ret = doReadFn(cancellable);
@@ -2396,7 +2396,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -2448,8 +2448,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doReadFinish = (_ReadFinish)methodInfo.CreateDelegate(typeof(_ReadFinish), file);
                         var ret = doReadFinish(res);
                         var ret_ = (GISharp.Lib.Gio.FileInputStream.UnmanagedStruct*)ret.Take();
@@ -2509,7 +2509,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileCreateFlags)flags_;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doAppendTo = (_AppendTo)methodInfo.CreateDelegate(typeof(_AppendTo), file);
@@ -2577,7 +2577,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileCreateFlags)flags_;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
@@ -2630,8 +2630,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doAppendToFinish = (_AppendToFinish)methodInfo.CreateDelegate(typeof(_AppendToFinish), file);
                         var ret = doAppendToFinish(res);
                         var ret_ = (GISharp.Lib.Gio.FileOutputStream.UnmanagedStruct*)ret.Take();
@@ -2691,7 +2691,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileCreateFlags)flags_;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doCreate = (_Create)methodInfo.CreateDelegate(typeof(_Create), file);
@@ -2759,7 +2759,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileCreateFlags)flags_;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
@@ -2812,8 +2812,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doCreateFinish = (_CreateFinish)methodInfo.CreateDelegate(typeof(_CreateFinish), file);
                         var ret = doCreateFinish(res);
                         var ret_ = (GISharp.Lib.Gio.FileOutputStream.UnmanagedStruct*)ret.Take();
@@ -2879,7 +2879,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var etag = new GISharp.Runtime.NullableUnownedUtf8(etag_);
                         var makeBackup = GISharp.Runtime.BooleanExtensions.IsTrue(makeBackup_);
                         var flags = (GISharp.Lib.Gio.FileCreateFlags)flags_;
@@ -2955,7 +2955,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var etag = new GISharp.Runtime.NullableUnownedUtf8(etag_);
                         var makeBackup = GISharp.Runtime.BooleanExtensions.IsTrue(makeBackup_);
                         var flags = (GISharp.Lib.Gio.FileCreateFlags)flags_;
@@ -3010,8 +3010,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doReplaceFinish = (_ReplaceFinish)methodInfo.CreateDelegate(typeof(_ReplaceFinish), file);
                         var ret = doReplaceFinish(res);
                         var ret_ = (GISharp.Lib.Gio.FileOutputStream.UnmanagedStruct*)ret.Take();
@@ -3068,7 +3068,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doDeleteFile = (_DeleteFile)methodInfo.CreateDelegate(typeof(_DeleteFile), file);
                         doDeleteFile(cancellable);
@@ -3131,7 +3131,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -3183,8 +3183,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doDeleteFileFinish = (_DeleteFileFinish)methodInfo.CreateDelegate(typeof(_DeleteFileFinish), file);
                         doDeleteFileFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -3240,7 +3240,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doTrash = (_Trash)methodInfo.CreateDelegate(typeof(_Trash), file);
                         doTrash(cancellable);
@@ -3303,7 +3303,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -3355,8 +3355,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doTrashFinish = (_TrashFinish)methodInfo.CreateDelegate(typeof(_TrashFinish), file);
                         doTrashFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -3412,7 +3412,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doMakeDirectory = (_MakeDirectory)methodInfo.CreateDelegate(typeof(_MakeDirectory), file);
                         doMakeDirectory(cancellable);
@@ -3475,7 +3475,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -3527,8 +3527,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doMakeDirectoryFinish = (_MakeDirectoryFinish)methodInfo.CreateDelegate(typeof(_MakeDirectoryFinish), file);
                         doMakeDirectoryFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -3587,7 +3587,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var symlinkValue = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)symlinkValue_, GISharp.Runtime.Transfer.None)!;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doMakeSymbolicLink = (_MakeSymbolicLink)methodInfo.CreateDelegate(typeof(_MakeSymbolicLink), file);
@@ -3654,7 +3654,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var symlinkValue = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)symlinkValue_, GISharp.Runtime.Transfer.None)!;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
@@ -3707,8 +3707,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doMakeSymbolicLinkFinish = (_MakeSymbolicLinkFinish)methodInfo.CreateDelegate(typeof(_MakeSymbolicLinkFinish), file);
                         doMakeSymbolicLinkFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -3776,8 +3776,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var source = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)source_, GISharp.Runtime.Transfer.None)!;
-                        var destination = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)destination_, GISharp.Runtime.Transfer.None)!;
+                        var source = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)source_, GISharp.Runtime.Transfer.None)!;
+                        var destination = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)destination_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileCopyFlags)flags_;
                         var progressCallback = progressCallback_ is null ? default(GISharp.Lib.Gio.FileProgressCallback) : GISharp.Lib.Gio.FileProgressCallbackMarshal.FromPointer(progressCallback_, progressCallbackData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -3854,8 +3854,8 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var source = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)source_, GISharp.Runtime.Transfer.None)!;
-                        var destination = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)destination_, GISharp.Runtime.Transfer.None)!;
+                        var source = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)source_, GISharp.Runtime.Transfer.None)!;
+                        var destination = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)destination_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileCopyFlags)flags_;
                         var ioPriority = (int)ioPriority_;
                         var progressCallback = progressCallback_ is null ? default(GISharp.Lib.Gio.FileProgressCallback) : GISharp.Lib.Gio.FileProgressCallbackMarshal.FromPointer(progressCallback_, progressCallbackData_);
@@ -3909,8 +3909,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doCopyFinish = (_CopyFinish)methodInfo.CreateDelegate(typeof(_CopyFinish), file);
                         doCopyFinish(res);
                         return GISharp.Runtime.Boolean.True;
@@ -3978,8 +3978,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var source = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)source_, GISharp.Runtime.Transfer.None)!;
-                        var destination = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)destination_, GISharp.Runtime.Transfer.None)!;
+                        var source = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)source_, GISharp.Runtime.Transfer.None)!;
+                        var destination = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)destination_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileCopyFlags)flags_;
                         var progressCallback = progressCallback_ is null ? default(GISharp.Lib.Gio.FileProgressCallback) : GISharp.Lib.Gio.FileProgressCallbackMarshal.FromPointer(progressCallback_, progressCallbackData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -4056,8 +4056,8 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var source = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)source_, GISharp.Runtime.Transfer.None)!;
-                        var destination = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)destination_, GISharp.Runtime.Transfer.None)!;
+                        var source = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)source_, GISharp.Runtime.Transfer.None)!;
+                        var destination = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)destination_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileCopyFlags)flags_;
                         var ioPriority = (int)ioPriority_;
                         var progressCallback = progressCallback_ is null ? default(GISharp.Lib.Gio.FileProgressCallback) : GISharp.Lib.Gio.FileProgressCallbackMarshal.FromPointer(progressCallback_, progressCallbackData_);
@@ -4111,8 +4111,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doMoveFinish = (_MoveFinish)methodInfo.CreateDelegate(typeof(_MoveFinish), file);
                         doMoveFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -4168,8 +4168,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doMountMountableFinish = (_MountMountableFinish)methodInfo.CreateDelegate(typeof(_MountMountableFinish), file);
                         var ret = doMountMountableFinish(result);
                         var ret_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)ret.Take();
@@ -4226,8 +4226,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doUnmountMountableFinish = (_UnmountMountableFinish)methodInfo.CreateDelegate(typeof(_UnmountMountableFinish), file);
                         doUnmountMountableFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -4283,8 +4283,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doEjectMountableFinish = (_EjectMountableFinish)methodInfo.CreateDelegate(typeof(_EjectMountableFinish), file);
                         doEjectMountableFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -4340,8 +4340,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var location = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)location_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var location = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)location_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doMountEnclosingVolumeFinish = (_MountEnclosingVolumeFinish)methodInfo.CreateDelegate(typeof(_MountEnclosingVolumeFinish), location);
                         doMountEnclosingVolumeFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -4397,7 +4397,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doOpenReadwrite = (_OpenReadwrite)methodInfo.CreateDelegate(typeof(_OpenReadwrite), file);
                         var ret = doOpenReadwrite(cancellable);
@@ -4461,7 +4461,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -4513,8 +4513,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doOpenReadwriteFinish = (_OpenReadwriteFinish)methodInfo.CreateDelegate(typeof(_OpenReadwriteFinish), file);
                         var ret = doOpenReadwriteFinish(res);
                         var ret_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)ret.Take();
@@ -4574,7 +4574,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileCreateFlags)flags_;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doCreateReadwrite = (_CreateReadwrite)methodInfo.CreateDelegate(typeof(_CreateReadwrite), file);
@@ -4642,7 +4642,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileCreateFlags)flags_;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
@@ -4695,8 +4695,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doCreateReadwriteFinish = (_CreateReadwriteFinish)methodInfo.CreateDelegate(typeof(_CreateReadwriteFinish), file);
                         var ret = doCreateReadwriteFinish(res);
                         var ret_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)ret.Take();
@@ -4762,7 +4762,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var etag = new GISharp.Runtime.NullableUnownedUtf8(etag_);
                         var makeBackup = GISharp.Runtime.BooleanExtensions.IsTrue(makeBackup_);
                         var flags = (GISharp.Lib.Gio.FileCreateFlags)flags_;
@@ -4838,7 +4838,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var etag = new GISharp.Runtime.NullableUnownedUtf8(etag_);
                         var makeBackup = GISharp.Runtime.BooleanExtensions.IsTrue(makeBackup_);
                         var flags = (GISharp.Lib.Gio.FileCreateFlags)flags_;
@@ -4893,8 +4893,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doReplaceReadwriteFinish = (_ReplaceReadwriteFinish)methodInfo.CreateDelegate(typeof(_ReplaceReadwriteFinish), file);
                         var ret = doReplaceReadwriteFinish(res);
                         var ret_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)ret.Take();
@@ -4951,8 +4951,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doStartMountableFinish = (_StartMountableFinish)methodInfo.CreateDelegate(typeof(_StartMountableFinish), file);
                         doStartMountableFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -5008,8 +5008,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doStopMountableFinish = (_StopMountableFinish)methodInfo.CreateDelegate(typeof(_StopMountableFinish), file);
                         doStopMountableFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -5065,8 +5065,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doUnmountMountableWithOperationFinish = (_UnmountMountableWithOperationFinish)methodInfo.CreateDelegate(typeof(_UnmountMountableWithOperationFinish), file);
                         doUnmountMountableWithOperationFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -5122,8 +5122,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doEjectMountableWithOperationFinish = (_EjectMountableWithOperationFinish)methodInfo.CreateDelegate(typeof(_EjectMountableWithOperationFinish), file);
                         doEjectMountableWithOperationFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -5182,7 +5182,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doPollMountable = (_PollMountable)methodInfo.CreateDelegate(typeof(_PollMountable), file);
@@ -5233,8 +5233,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doPollMountableFinish = (_PollMountableFinish)methodInfo.CreateDelegate(typeof(_PollMountableFinish), file);
                         doPollMountableFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -5308,7 +5308,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var flags = (GISharp.Lib.Gio.FileMeasureFlags)flags_;
                         var progressCallback = progressCallback_ is null ? default(GISharp.Lib.Gio.FileMeasureProgressCallback) : GISharp.Lib.Gio.FileMeasureProgressCallbackMarshal.FromPointer(progressCallback_, progressData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -5379,8 +5379,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doMeasureDiskUsageFinish = (_MeasureDiskUsageFinish)methodInfo.CreateDelegate(typeof(_MeasureDiskUsageFinish), file);
                         doMeasureDiskUsageFinish(result,out var diskUsage,out var numDirs,out var numFiles);
                         *diskUsage_ = (ulong)diskUsage;
@@ -5436,7 +5436,7 @@ GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable);
                 {
                     try
                     {
-                        var file = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                        var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doQueryExists = (_QueryExists)methodInfo.CreateDelegate(typeof(_QueryExists), file);
                         var ret = doQueryExists(cancellable);

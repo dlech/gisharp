@@ -74,7 +74,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var initable = (GISharp.Lib.Gio.IAsyncInitable)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
+                        var initable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncInitable>((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
                         var ioPriority = (int)ioPriority_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -126,8 +126,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var initable = (GISharp.Lib.Gio.IAsyncInitable)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var initable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncInitable>((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doInitFinish = (_InitFinish)methodInfo.CreateDelegate(typeof(_InitFinish), initable);
                         doInitFinish(res);
                         return GISharp.Runtime.Boolean.True;

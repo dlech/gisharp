@@ -134,7 +134,7 @@ namespace GISharp.Lib.Gio
             var arg_ = (byte*)arg.UnsafeHandle;
             var ret_ = g_application_command_line_create_file_for_arg(cmdline_,arg_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (GISharp.Lib.Gio.IFile)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(this);
             return ret;
         }

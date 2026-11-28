@@ -1141,7 +1141,7 @@ namespace GISharp.Lib.Gio
             var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_file_info_get_icon(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (GISharp.Lib.Gio.IIcon?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon?>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1487,7 +1487,7 @@ namespace GISharp.Lib.Gio
             var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_file_info_get_symbolic_icon(info_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (GISharp.Lib.Gio.IIcon?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon?>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(this);
             return ret;
         }

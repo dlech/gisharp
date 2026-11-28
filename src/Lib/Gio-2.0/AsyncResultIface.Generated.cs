@@ -66,7 +66,7 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
                 {
                     try
                     {
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doGetUserData = (_GetUserData)methodInfo.CreateDelegate(typeof(_GetUserData), res);
                         var ret = doGetUserData();
                         var ret_ = (System.IntPtr)ret;
@@ -113,7 +113,7 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
                 {
                     try
                     {
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doGetSourceObject = (_GetSourceObject)methodInfo.CreateDelegate(typeof(_GetSourceObject), res);
                         var ret = doGetSourceObject();
                         var ret_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
@@ -163,7 +163,7 @@ System.IntPtr sourceTag);
                 {
                     try
                     {
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var sourceTag = (System.IntPtr)sourceTag_;
                         var doIsTagged = (_IsTagged)methodInfo.CreateDelegate(typeof(_IsTagged), res);
                         var ret = doIsTagged(sourceTag);

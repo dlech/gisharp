@@ -462,7 +462,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                     try
                     {
                         var stream = GISharp.Lib.Gio.OutputStream.GetInstance<GISharp.Lib.Gio.OutputStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doWriteFinish = (_WriteFinish)methodInfo.CreateDelegate(typeof(_WriteFinish), stream);
                         var ret = doWriteFinish(result);
                         var ret_ = (nint)ret;
@@ -586,7 +586,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                     try
                     {
                         var stream = GISharp.Lib.Gio.OutputStream.GetInstance<GISharp.Lib.Gio.OutputStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doSpliceFinish = (_SpliceFinish)methodInfo.CreateDelegate(typeof(_SpliceFinish), stream);
                         var ret = doSpliceFinish(result);
                         var ret_ = (nint)ret;
@@ -702,7 +702,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                     try
                     {
                         var stream = GISharp.Lib.Gio.OutputStream.GetInstance<GISharp.Lib.Gio.OutputStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doFlushFinish = (_FlushFinish)methodInfo.CreateDelegate(typeof(_FlushFinish), stream);
                         doFlushFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -817,7 +817,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                     try
                     {
                         var stream = GISharp.Lib.Gio.OutputStream.GetInstance<GISharp.Lib.Gio.OutputStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doCloseFinish = (_CloseFinish)methodInfo.CreateDelegate(typeof(_CloseFinish), stream);
                         doCloseFinish(result);
                         return GISharp.Runtime.Boolean.True;
@@ -1014,7 +1014,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                     try
                     {
                         var stream = GISharp.Lib.Gio.OutputStream.GetInstance<GISharp.Lib.Gio.OutputStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var result = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
                         var doWritevFinish = (_WritevFinish)methodInfo.CreateDelegate(typeof(_WritevFinish), stream);
                         doWritevFinish(result,out var bytesWritten);
                         *bytesWritten_ = (nuint)bytesWritten;

@@ -9,17 +9,17 @@ namespace GISharp.Lib.Gio
 #pragma warning restore CA2255
         internal static void Register()
         {
-            GISharp.Runtime.GTypeRegistry.Register("GAction", typeof(GISharp.Lib.Gio.IAction), static () => GISharp.Lib.Gio.IAction._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GActionGroup", typeof(GISharp.Lib.Gio.IActionGroup), static () => GISharp.Lib.Gio.IActionGroup._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GActionMap", typeof(GISharp.Lib.Gio.IActionMap), static () => GISharp.Lib.Gio.IActionMap._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GAction", typeof(GISharp.Lib.Gio.IAction), static () => GISharp.Lib.Gio.IAction._GType, static (handle, ownership) => new GISharp.Lib.Gio.IAction.Proxy(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GActionGroup", typeof(GISharp.Lib.Gio.IActionGroup), static () => GISharp.Lib.Gio.IActionGroup._GType, static (handle, ownership) => new GISharp.Lib.Gio.IActionGroup.Proxy(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GActionMap", typeof(GISharp.Lib.Gio.IActionMap), static () => GISharp.Lib.Gio.IActionMap._GType, static (handle, ownership) => new GISharp.Lib.Gio.IActionMap.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GApplication", typeof(GISharp.Lib.Gio.Application), static () => GISharp.Lib.Gio.Application._GType, static (handle, ownership) => new GISharp.Lib.Gio.Application(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GApplicationCommandLine", typeof(GISharp.Lib.Gio.ApplicationCommandLine), static () => GISharp.Lib.Gio.ApplicationCommandLine._GType, static (handle, ownership) => new GISharp.Lib.Gio.ApplicationCommandLine(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GApplicationFlags", typeof(GISharp.Lib.Gio.ApplicationFlags), static () => GISharp.Lib.Gio.ApplicationFlagsExtensions._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GAsyncInitable", typeof(GISharp.Lib.Gio.IAsyncInitable), static () => GISharp.Lib.Gio.IAsyncInitable._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GAsyncResult", typeof(GISharp.Lib.Gio.IAsyncResult), static () => GISharp.Lib.Gio.IAsyncResult._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GAsyncInitable", typeof(GISharp.Lib.Gio.IAsyncInitable), static () => GISharp.Lib.Gio.IAsyncInitable._GType, static (handle, ownership) => new GISharp.Lib.Gio.IAsyncInitable.Proxy(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GAsyncResult", typeof(GISharp.Lib.Gio.IAsyncResult), static () => GISharp.Lib.Gio.IAsyncResult._GType, static (handle, ownership) => new GISharp.Lib.Gio.IAsyncResult.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GCancellable", typeof(GISharp.Lib.Gio.Cancellable), static () => GISharp.Lib.Gio.Cancellable._GType, static (handle, ownership) => new GISharp.Lib.Gio.Cancellable(handle, ownership));
-            GISharp.Runtime.GTypeRegistry.Register("GDebugController", typeof(GISharp.Lib.Gio.IDebugController), static () => GISharp.Lib.Gio.IDebugController._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GFile", typeof(GISharp.Lib.Gio.IFile), static () => GISharp.Lib.Gio.IFile._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GDebugController", typeof(GISharp.Lib.Gio.IDebugController), static () => GISharp.Lib.Gio.IDebugController._GType, static (handle, ownership) => new GISharp.Lib.Gio.IDebugController.Proxy(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GFile", typeof(GISharp.Lib.Gio.IFile), static () => GISharp.Lib.Gio.IFile._GType, static (handle, ownership) => new GISharp.Lib.Gio.IFile.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GFileAttributeInfoFlags", typeof(GISharp.Lib.Gio.FileAttributeInfoFlags), static () => GISharp.Lib.Gio.FileAttributeInfoFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GFileAttributeInfoList", typeof(GISharp.Lib.Gio.FileAttributeInfoList), static () => GISharp.Lib.Gio.FileAttributeInfoList._GType, static (handle, ownership) => new GISharp.Lib.Gio.FileAttributeInfoList(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GFileAttributeMatcher", typeof(GISharp.Lib.Gio.FileAttributeMatcher), static () => GISharp.Lib.Gio.FileAttributeMatcher._GType, static (handle, ownership) => new GISharp.Lib.Gio.FileAttributeMatcher(handle, ownership));
@@ -37,15 +37,15 @@ namespace GISharp.Lib.Gio
             GISharp.Runtime.GTypeRegistry.Register("GFileType", typeof(GISharp.Lib.Gio.FileType), static () => GISharp.Lib.Gio.FileTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GFilesystemPreviewType", typeof(GISharp.Lib.Gio.FilesystemPreviewType), static () => GISharp.Lib.Gio.FilesystemPreviewTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GIOErrorEnum", typeof(GISharp.Lib.Gio.IOErrorEnum), static () => GISharp.Lib.Gio.IOErrorEnumDomain._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GIOStream", typeof(GISharp.Lib.Gio.IOStream), static () => GISharp.Lib.Gio.IOStream._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GIOStream", typeof(GISharp.Lib.Gio.IOStream), static () => GISharp.Lib.Gio.IOStream._GType, static (handle, ownership) => new GISharp.Lib.Gio.IOStream.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GIOStreamSpliceFlags", typeof(GISharp.Lib.Gio.IOStreamSpliceFlags), static () => GISharp.Lib.Gio.IOStreamSpliceFlagsExtensions._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GIcon", typeof(GISharp.Lib.Gio.IIcon), static () => GISharp.Lib.Gio.IIcon._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GInitable", typeof(GISharp.Lib.Gio.IInitable), static () => GISharp.Lib.Gio.IInitable._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GInputStream", typeof(GISharp.Lib.Gio.InputStream), static () => GISharp.Lib.Gio.InputStream._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GLoadableIcon", typeof(GISharp.Lib.Gio.ILoadableIcon), static () => GISharp.Lib.Gio.ILoadableIcon._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GOutputStream", typeof(GISharp.Lib.Gio.OutputStream), static () => GISharp.Lib.Gio.OutputStream._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GIcon", typeof(GISharp.Lib.Gio.IIcon), static () => GISharp.Lib.Gio.IIcon._GType, static (handle, ownership) => new GISharp.Lib.Gio.IIcon.Proxy(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GInitable", typeof(GISharp.Lib.Gio.IInitable), static () => GISharp.Lib.Gio.IInitable._GType, static (handle, ownership) => new GISharp.Lib.Gio.IInitable.Proxy(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GInputStream", typeof(GISharp.Lib.Gio.InputStream), static () => GISharp.Lib.Gio.InputStream._GType, static (handle, ownership) => new GISharp.Lib.Gio.InputStream.Proxy(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GLoadableIcon", typeof(GISharp.Lib.Gio.ILoadableIcon), static () => GISharp.Lib.Gio.ILoadableIcon._GType, static (handle, ownership) => new GISharp.Lib.Gio.ILoadableIcon.Proxy(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GOutputStream", typeof(GISharp.Lib.Gio.OutputStream), static () => GISharp.Lib.Gio.OutputStream._GType, static (handle, ownership) => new GISharp.Lib.Gio.OutputStream.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GOutputStreamSpliceFlags", typeof(GISharp.Lib.Gio.OutputStreamSpliceFlags), static () => GISharp.Lib.Gio.OutputStreamSpliceFlagsExtensions._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GSeekable", typeof(GISharp.Lib.Gio.ISeekable), static () => GISharp.Lib.Gio.ISeekable._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GSeekable", typeof(GISharp.Lib.Gio.ISeekable), static () => GISharp.Lib.Gio.ISeekable._GType, static (handle, ownership) => new GISharp.Lib.Gio.ISeekable.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GSimpleAction", typeof(GISharp.Lib.Gio.SimpleAction), static () => GISharp.Lib.Gio.SimpleAction._GType, static (handle, ownership) => new GISharp.Lib.Gio.SimpleAction(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GTask", typeof(GISharp.Lib.Gio.Task), static () => GISharp.Lib.Gio.Task._GType, static (handle, ownership) => new GISharp.Lib.Gio.Task(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GThemedIcon", typeof(GISharp.Lib.Gio.ThemedIcon), static () => GISharp.Lib.Gio.ThemedIcon._GType, static (handle, ownership) => new GISharp.Lib.Gio.ThemedIcon(handle, ownership));

@@ -78,7 +78,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var icon = (GISharp.Lib.Gio.ILoadableIcon)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ILoadableIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
                         var size = (int)size_;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doLoad = (_Load)methodInfo.CreateDelegate(typeof(_Load), icon);
@@ -144,7 +144,7 @@ System.IntPtr userData);
                 {
                     try
                     {
-                        var icon = (GISharp.Lib.Gio.ILoadableIcon)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ILoadableIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
                         var size = (int)size_;
                         var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -199,8 +199,8 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var icon = (GISharp.Lib.Gio.ILoadableIcon)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
-                        var res = (GISharp.Lib.Gio.IAsyncResult)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ILoadableIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
                         var doLoadFinish = (_LoadFinish)methodInfo.CreateDelegate(typeof(_LoadFinish), icon);
                         var ret = doLoadFinish(res,out var type);
                         *type_ = (byte*)type.Take();

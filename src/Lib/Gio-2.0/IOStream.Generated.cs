@@ -697,5 +697,16 @@ namespace GISharp.Lib.Gio
             System.GC.KeepAlive(this);
             return ret;
         }
+
+        /// <summary>
+        /// Wraps objects of a subclass of <see cref="IOStream"/>
+        /// that has no managed type.
+        /// </summary>
+        internal sealed class Proxy : GISharp.Lib.Gio.IOStream
+        {
+            public Proxy(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
+            {
+            }
+        }
     }
 }

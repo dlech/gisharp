@@ -64,6 +64,17 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_initable_get_type();
+
+        /// <summary>
+        /// Wraps objects that implement <see cref="IInitable"/>
+        /// but whose class has no managed type.
+        /// </summary>
+        internal sealed class Proxy : GISharp.Lib.GObject.Object, GISharp.Lib.Gio.IInitable
+        {
+            public Proxy(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
+            {
+            }
+        }
     }
 
     /// <summary>

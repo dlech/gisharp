@@ -74,7 +74,7 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
                 {
                     try
                     {
-                        var icon = (GISharp.Lib.Gio.IIcon)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
                         var doHash = (_Hash)methodInfo.CreateDelegate(typeof(_Hash), icon);
                         var ret = doHash();
                         var ret_ = (uint)ret;
@@ -124,8 +124,8 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon2);
                 {
                     try
                     {
-                        var icon1 = (GISharp.Lib.Gio.IIcon?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)icon1_, GISharp.Runtime.Transfer.None);
-                        var icon2 = (GISharp.Lib.Gio.IIcon?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)icon2_, GISharp.Runtime.Transfer.None);
+                        var icon1 = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon?>((System.IntPtr)icon1_, GISharp.Runtime.Transfer.None);
+                        var icon2 = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon?>((System.IntPtr)icon2_, GISharp.Runtime.Transfer.None);
                         var doEqual = (_Equal)methodInfo.CreateDelegate(typeof(_Equal), icon1);
                         var ret = doEqual(icon2);
                         var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
@@ -180,7 +180,7 @@ int* outVersion);
                 {
                     try
                     {
-                        var icon = (GISharp.Lib.Gio.IIcon)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
                         var tokens = GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8>.GetInstance<GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8>>((System.IntPtr)tokens_, GISharp.Runtime.Transfer.None)!;
                         var doToTokens = (_ToTokens)methodInfo.CreateDelegate(typeof(_ToTokens), icon);
                         var ret = doToTokens(tokens,out var outVersion);
@@ -229,7 +229,7 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
                 {
                     try
                     {
-                        var icon = (GISharp.Lib.Gio.IIcon)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
                         var doSerialize = (_Serialize)methodInfo.CreateDelegate(typeof(_Serialize), icon);
                         var ret = doSerialize();
                         var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);

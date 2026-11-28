@@ -38,7 +38,7 @@ namespace GISharp.Lib.Gio
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.UnsafeHandle;
             var ret_ = g_icon_deserialize(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (GISharp.Lib.Gio.IIcon?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon?>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
             System.GC.KeepAlive(value);
             return ret;
         }
@@ -92,7 +92,7 @@ namespace GISharp.Lib.Gio
                 throw new GISharp.Lib.GLib.Error.Exception(error);
             }
 
-            var ret = (GISharp.Lib.Gio.IIcon)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             return ret;
         }
 
@@ -100,6 +100,17 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_icon_get_type();
+
+        /// <summary>
+        /// Wraps objects that implement <see cref="IIcon"/>
+        /// but whose class has no managed type.
+        /// </summary>
+        internal sealed class Proxy : GISharp.Lib.GObject.Object, GISharp.Lib.Gio.IIcon
+        {
+            public Proxy(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
+            {
+            }
+        }
     }
 
     /// <summary>

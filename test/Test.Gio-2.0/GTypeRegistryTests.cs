@@ -44,10 +44,18 @@ namespace GISharp.Test.Gio
                     Assert.That(entry.GetGType().Name, Is.EqualTo(entry.Name), entry.Name);
                 }
 
-                // only instantiable proxies have a factory
+                // only instantiable classes, and interfaces and abstract
+                // classes (through a proxy class), have a factory
                 if (entry.Factory is not null)
                 {
-                    Assert.That(entry.Type.IsAbstract, Is.False, entry.Name);
+                    if (entry.Type.IsInterface || entry.Type.IsAbstract)
+                    {
+                        Assert.That(
+                            entry.Type.GetNestedType("Proxy", BindingFlags.NonPublic),
+                            Is.Not.Null,
+                            entry.Name
+                        );
+                    }
                     Assert.That(entry.Type.IsAssignableTo(typeof(IOpaque)), Is.True, entry.Name);
                 }
             }

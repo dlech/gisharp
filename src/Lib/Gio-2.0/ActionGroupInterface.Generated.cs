@@ -123,7 +123,7 @@ byte* actionName);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var doHasAction = (_HasAction)methodInfo.CreateDelegate(typeof(_HasAction), actionGroup);
                         var ret = doHasAction(actionName);
@@ -173,7 +173,7 @@ GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var doListActions = (_ListActions)methodInfo.CreateDelegate(typeof(_ListActions), actionGroup);
                         var ret = doListActions();
                         var ret_ = (byte**)ret.Take();
@@ -223,7 +223,7 @@ byte* actionName);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var doGetActionEnabled = (_GetActionEnabled)methodInfo.CreateDelegate(typeof(_GetActionEnabled), actionGroup);
                         var ret = doGetActionEnabled(actionName);
@@ -274,7 +274,7 @@ byte* actionName);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var doGetActionParameterType = (_GetActionParameterType)methodInfo.CreateDelegate(typeof(_GetActionParameterType), actionGroup);
                         var ret = doGetActionParameterType(actionName);
@@ -325,7 +325,7 @@ byte* actionName);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var doGetActionStateType = (_GetActionStateType)methodInfo.CreateDelegate(typeof(_GetActionStateType), actionGroup);
                         var ret = doGetActionStateType(actionName);
@@ -376,7 +376,7 @@ byte* actionName);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var doGetActionStateHint = (_GetActionStateHint)methodInfo.CreateDelegate(typeof(_GetActionStateHint), actionGroup);
                         var ret = doGetActionStateHint(actionName);
@@ -427,7 +427,7 @@ byte* actionName);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var doGetActionState = (_GetActionState)methodInfo.CreateDelegate(typeof(_GetActionState), actionGroup);
                         var ret = doGetActionState(actionName);
@@ -481,7 +481,7 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* value);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var value = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)value_, GISharp.Runtime.Transfer.None)!;
                         var doChangeActionState = (_ChangeActionState)methodInfo.CreateDelegate(typeof(_ChangeActionState), actionGroup);
@@ -532,7 +532,7 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* parameter);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var parameter = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)parameter_, GISharp.Runtime.Transfer.None);
                         var doActivateAction = (_ActivateAction)methodInfo.CreateDelegate(typeof(_ActivateAction), actionGroup);
@@ -580,7 +580,7 @@ byte* actionName);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var doActionAdded = (_ActionAdded)methodInfo.CreateDelegate(typeof(_ActionAdded), actionGroup);
                         doActionAdded(actionName);
@@ -627,7 +627,7 @@ byte* actionName);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var doActionRemoved = (_ActionRemoved)methodInfo.CreateDelegate(typeof(_ActionRemoved), actionGroup);
                         doActionRemoved(actionName);
@@ -677,7 +677,7 @@ GISharp.Runtime.Boolean enabled);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var enabled = GISharp.Runtime.BooleanExtensions.IsTrue(enabled_);
                         var doActionEnabledChanged = (_ActionEnabledChanged)methodInfo.CreateDelegate(typeof(_ActionEnabledChanged), actionGroup);
@@ -728,7 +728,7 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* state);
                 {
                     try
                     {
-                        var actionGroup = (GISharp.Lib.Gio.IActionGroup)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                        var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var state = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)state_, GISharp.Runtime.Transfer.None)!;
                         var doActionStateChanged = (_ActionStateChanged)methodInfo.CreateDelegate(typeof(_ActionStateChanged), actionGroup);

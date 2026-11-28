@@ -16,6 +16,17 @@ namespace GISharp.Lib.Gio
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType g_action_map_get_type();
+
+        /// <summary>
+        /// Wraps objects that implement <see cref="IActionMap"/>
+        /// but whose class has no managed type.
+        /// </summary>
+        internal sealed class Proxy : GISharp.Lib.GObject.Object, GISharp.Lib.Gio.IActionMap
+        {
+            public Proxy(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
+            {
+            }
+        }
     }
 
     /// <summary>
@@ -135,7 +146,7 @@ namespace GISharp.Lib.Gio
             var actionName_ = (byte*)actionName.UnsafeHandle;
             var ret_ = g_action_map_lookup_action(actionMap_,actionName_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (GISharp.Lib.Gio.IAction?)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction?>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(actionMap);
             return ret;
         }

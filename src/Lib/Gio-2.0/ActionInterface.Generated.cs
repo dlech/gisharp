@@ -92,7 +92,7 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
                 {
                     try
                     {
-                        var action = (GISharp.Lib.Gio.IAction)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
+                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
                         var doGetName = (_GetName)methodInfo.CreateDelegate(typeof(_GetName), action);
                         var ret = doGetName();
                         var ret_ = (byte*)ret.UnsafeHandle;
@@ -139,7 +139,7 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
                 {
                     try
                     {
-                        var action = (GISharp.Lib.Gio.IAction)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
+                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
                         var doGetParameterType = (_GetParameterType)methodInfo.CreateDelegate(typeof(_GetParameterType), action);
                         var ret = doGetParameterType();
                         var ret_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -186,7 +186,7 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
                 {
                     try
                     {
-                        var action = (GISharp.Lib.Gio.IAction)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
+                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
                         var doGetStateType = (_GetStateType)methodInfo.CreateDelegate(typeof(_GetStateType), action);
                         var ret = doGetStateType();
                         var ret_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -233,7 +233,7 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
                 {
                     try
                     {
-                        var action = (GISharp.Lib.Gio.IAction)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
+                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
                         var doGetStateHint = (_GetStateHint)methodInfo.CreateDelegate(typeof(_GetStateHint), action);
                         var ret = doGetStateHint();
                         var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
@@ -280,7 +280,7 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
                 {
                     try
                     {
-                        var action = (GISharp.Lib.Gio.IAction)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
+                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
                         var doGetEnabled = (_GetEnabled)methodInfo.CreateDelegate(typeof(_GetEnabled), action);
                         var ret = doGetEnabled();
                         var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
@@ -327,7 +327,7 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
                 {
                     try
                     {
-                        var action = (GISharp.Lib.Gio.IAction)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
+                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
                         var doGetState = (_GetState)methodInfo.CreateDelegate(typeof(_GetState), action);
                         var ret = doGetState();
                         var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
@@ -377,7 +377,7 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* value);
                 {
                     try
                     {
-                        var action = (GISharp.Lib.Gio.IAction)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
+                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
                         var value = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)value_, GISharp.Runtime.Transfer.None)!;
                         var doChangeState = (_ChangeState)methodInfo.CreateDelegate(typeof(_ChangeState), action);
                         doChangeState(value);
@@ -424,7 +424,7 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* parameter);
                 {
                     try
                     {
-                        var action = (GISharp.Lib.Gio.IAction)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
+                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
                         var parameter = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)parameter_, GISharp.Runtime.Transfer.None);
                         var doActivate = (_Activate)methodInfo.CreateDelegate(typeof(_Activate), action);
                         doActivate(parameter);

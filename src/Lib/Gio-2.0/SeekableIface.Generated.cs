@@ -76,7 +76,7 @@ GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
                 {
                     try
                     {
-                        var seekable = (GISharp.Lib.Gio.ISeekable)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
+                        var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
                         var doTell = (_Tell)methodInfo.CreateDelegate(typeof(_Tell), seekable);
                         var ret = doTell();
                         var ret_ = (long)ret;
@@ -123,7 +123,7 @@ GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
                 {
                     try
                     {
-                        var seekable = (GISharp.Lib.Gio.ISeekable)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
+                        var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
                         var doCanSeek = (_CanSeek)methodInfo.CreateDelegate(typeof(_CanSeek), seekable);
                         var ret = doCanSeek();
                         var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
@@ -182,7 +182,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var seekable = (GISharp.Lib.Gio.ISeekable)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
+                        var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
                         var offset = (long)offset_;
                         var type = (GISharp.Lib.GLib.SeekType)type_;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
@@ -235,7 +235,7 @@ GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
                 {
                     try
                     {
-                        var seekable = (GISharp.Lib.Gio.ISeekable)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
+                        var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
                         var doCanTruncate = (_CanTruncate)methodInfo.CreateDelegate(typeof(_CanTruncate), seekable);
                         var ret = doCanTruncate();
                         var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
@@ -291,7 +291,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 {
                     try
                     {
-                        var seekable = (GISharp.Lib.Gio.ISeekable)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
+                        var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
                         var offset = (long)offset_;
                         var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                         var doTruncateFn = (_TruncateFn)methodInfo.CreateDelegate(typeof(_TruncateFn), seekable);

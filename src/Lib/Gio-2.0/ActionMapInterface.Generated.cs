@@ -70,7 +70,7 @@ byte* actionName);
                 {
                     try
                     {
-                        var actionMap = (GISharp.Lib.Gio.IActionMap)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
+                        var actionMap = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionMap>((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var doLookupAction = (_LookupAction)methodInfo.CreateDelegate(typeof(_LookupAction), actionMap);
                         var ret = doLookupAction(actionName);
@@ -121,8 +121,8 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
                 {
                     try
                     {
-                        var actionMap = (GISharp.Lib.Gio.IActionMap)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
-                        var action = (GISharp.Lib.Gio.IAction)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
+                        var actionMap = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionMap>((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
+                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
                         var doAddAction = (_AddAction)methodInfo.CreateDelegate(typeof(_AddAction), actionMap);
                         doAddAction(action);
                     }
@@ -168,7 +168,7 @@ byte* actionName);
                 {
                     try
                     {
-                        var actionMap = (GISharp.Lib.Gio.IActionMap)GISharp.Lib.GObject.Object.GetInstance((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
+                        var actionMap = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionMap>((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
                         var actionName = new GISharp.Runtime.UnownedUtf8(actionName_);
                         var doRemoveAction = (_RemoveAction)methodInfo.CreateDelegate(typeof(_RemoveAction), actionMap);
                         doRemoveAction(actionName);

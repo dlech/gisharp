@@ -602,5 +602,16 @@ namespace GISharp.Lib.GObject
                 }
             }
         }
+
+        /// <summary>
+        /// Wraps objects of a subclass of <see cref="ParamSpec"/>
+        /// that has no managed type.
+        /// </summary>
+        internal sealed class Proxy : GISharp.Lib.GObject.ParamSpec
+        {
+            public Proxy(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
+            {
+            }
+        }
     }
 }

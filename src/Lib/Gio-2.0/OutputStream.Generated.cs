@@ -2421,5 +2421,16 @@ namespace GISharp.Lib.Gio
                 System.GC.KeepAlive(cancellable);
             }
         }
+
+        /// <summary>
+        /// Wraps objects of a subclass of <see cref="OutputStream"/>
+        /// that has no managed type.
+        /// </summary>
+        internal sealed class Proxy : GISharp.Lib.Gio.OutputStream
+        {
+            public Proxy(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
+            {
+            }
+        }
     }
 }
