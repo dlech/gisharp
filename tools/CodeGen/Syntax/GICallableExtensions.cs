@@ -96,6 +96,53 @@ namespace GISharp.CodeGen.Syntax
         }
 
         /// <summary>
+        /// Gets the names of managed wrapper objects (this and parameters)
+        /// that must be kept alive for the duration of an unmanaged call.
+        /// </summary>
+        static IEnumerable<string> GetKeepAliveNames(this GICallable callable)
+        {
+            // Note: elements of arrays of wrappers are passed as raw pointers and
+            // are not kept alive here (the managed array type is a ref struct);
+            // callers normally still hold the element wrappers.
+            static bool IsWrapper(GIArg arg)
+            {
+                if (arg.Type is Gir.Array || arg.Type.IsValueType())
+                {
+                    return false;
+                }
+                if (arg.Type.Interface is not (Class or Interface or Record or Gir.Boxed or Union))
+                {
+                    return false;
+                }
+                var managedType = arg.Type.GetManagedType();
+                // ref structs (spans, Unowned*) can't be boxed and don't need it
+                return !managedType.StartsWith("System.", StringComparison.Ordinal)
+                    && !managedType.Contains("Span<", StringComparison.Ordinal)
+                    && !managedType.Contains("Unowned", StringComparison.Ordinal);
+            }
+
+            if (
+                (callable is Method method && !method.IsExtensionMethod)
+                || callable is VirtualMethod
+            )
+            {
+                var instance = callable.Parameters.InstanceParameter;
+                if (instance is not null && !instance.Type.IsValueType())
+                {
+                    yield return "this";
+                }
+            }
+
+            foreach (var arg in callable.ManagedParameters.Where(x => x.Direction != "out"))
+            {
+                if (IsWrapper(arg))
+                {
+                    yield return arg.ManagedName;
+                }
+            }
+        }
+
+        /// <summary>
         /// Gets statements for invoking a callable
         /// </summary>
         /// <remarks>
@@ -375,6 +422,38 @@ namespace GISharp.CodeGen.Syntax
                 }
                 var @ref = callable.ReturnValue.IsRefReturn() ? "ref " : "";
                 block = block.AddStatements(ReturnStatement(ParseExpression($"{@ref}ret")));
+            }
+
+            // Keep managed wrappers alive until the unmanaged call has returned
+            // and the return value and out parameters (which may point into
+            // memory owned by the wrappers) have been marshalled. Otherwise,
+            // after reading UnsafeHandle, the JIT may consider the wrapper dead
+            // and the finalizer could free the unmanaged object while it is
+            // still in use.
+            var keepAlive = callable
+                .GetKeepAliveNames()
+                .Select(
+                    n =>
+                        (StatementSyntax)ExpressionStatement(
+                            ParseExpression($"System.GC.KeepAlive({n})")
+                        )
+                )
+                .ToArray();
+            if (keepAlive.Length > 0)
+            {
+                if (block.Statements.LastOrDefault() is ReturnStatementSyntax returnStatement)
+                {
+                    block = block.WithStatements(
+                        block.Statements
+                            .RemoveAt(block.Statements.Count - 1)
+                            .AddRange(keepAlive)
+                            .Add(returnStatement)
+                    );
+                }
+                else
+                {
+                    block = block.AddStatements(keepAlive);
+                }
             }
 
             foreach (var s in fixedStatements)
