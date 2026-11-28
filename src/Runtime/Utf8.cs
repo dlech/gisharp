@@ -800,6 +800,7 @@ namespace GISharp.Runtime
 
         static byte* NewFromManaged(string value)
         {
+            ArgumentNullException.ThrowIfNull(value);
             fixed (char* value_ = value)
             {
                 var len_ = new CLong(value.Length);
@@ -1242,8 +1243,16 @@ namespace GISharp.Runtime
         /// This allocates a copy that must be disposed (or is freed by the
         /// finalizer), so it is explicit.
         /// </remarks>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="str"/> is <c>null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// <paramref name="str"/> is not valid UTF-16 (e.g. it has a lone
+        /// surrogate).
+        /// </exception>
         public static explicit operator Utf8(string str)
         {
+            ArgumentNullException.ThrowIfNull(str);
             return new Utf8(str);
         }
 

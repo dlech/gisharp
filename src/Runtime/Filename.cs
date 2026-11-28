@@ -37,6 +37,8 @@ namespace GISharp.Runtime
 
         private static byte* NewFromManaged(string filename)
         {
+            // (g_filename_from_utf8() crashes for NULL)
+            ArgumentNullException.ThrowIfNull(filename);
             var utf8 = Marshal.StringToCoTaskMemUTF8(filename);
             try
             {
@@ -62,17 +64,29 @@ namespace GISharp.Runtime
         /// <summary>
         /// Creates a new file name from a managed UTF-16 string.
         /// </summary>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="filename"/> is <c>null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// <paramref name="filename"/> can't be converted to a file name.
+        /// </exception>
         public Filename(string filename)
             : this((IntPtr)NewFromManaged(filename), Transfer.Full) { }
 
         /// <summary>
-        /// Converts a managed UTF-16 string to an unmanged string with OS
+        /// Converts a managed UTF-16 string to an unmanaged string with OS
         /// filename encoding.
         /// </summary>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="str"/> is <c>null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// <paramref name="str"/> can't be converted to a file name.
+        /// </exception>
         public static implicit operator Filename(string str)
         {
-            using var utf8 = new Utf8(str);
-            return new(utf8);
+            ArgumentNullException.ThrowIfNull(str);
+            return new(str);
         }
 
         [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]

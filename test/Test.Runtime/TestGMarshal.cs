@@ -202,5 +202,25 @@ namespace GISharp.Test.Runtime
             // (not a disposed Utf8)
             Assert.That(() => new Utf8("bad\uD800"), Throws.ArgumentException);
         }
+
+        [Test]
+        public void TestNewStringsNull()
+        {
+            Assert.That(() => new Utf8((string)null!), Throws.ArgumentNullException);
+            // (not a crash)
+            Assert.That(() => new Filename((string)null!), Throws.ArgumentNullException);
+            // the conversions too
+            Assert.That(
+                () => (Utf8)(string)null!,
+                Throws.ArgumentNullException.With.Property("ParamName").EqualTo("str")
+            );
+            Assert.That(
+                () =>
+                {
+                    Filename f = (string)null!;
+                },
+                Throws.ArgumentNullException.With.Property("ParamName").EqualTo("str")
+            );
+        }
     }
 }
