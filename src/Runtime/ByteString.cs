@@ -5,6 +5,7 @@ using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace GISharp.Runtime
 {
@@ -104,12 +105,22 @@ namespace GISharp.Runtime
         [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
         static extern int g_strcmp0(byte* str1, byte* str2);
 
+        [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern uint g_str_hash(byte* v);
+
         /// <inheritdoc/>
         public bool Equals(ByteString? other)
         {
-            var str1_ = (byte*)UnsafeHandle;
-            var str2_ = (byte*)(other?.UnsafeHandle ?? IntPtr.Zero);
-            var ret_ = g_strcmp0(str1_, str2_);
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
+            // disposed strings are only equal to themselves
+            if (other is null || handle == IntPtr.Zero || other.handle == IntPtr.Zero)
+            {
+                return false;
+            }
+            var ret_ = g_strcmp0((byte*)handle, (byte*)other.handle);
             GMarshal.PopUnhandledException();
             return ret_ == 0;
         }
@@ -118,6 +129,21 @@ namespace GISharp.Runtime
         public override bool Equals(object? obj) => Equals(obj as ByteString);
 
         /// <inheritdoc/>
-        public override int GetHashCode() => base.GetHashCode();
+        public override int GetHashCode()
+        {
+            // Equal strings must have equal hash codes, so hash the contents.
+            // Computed once so that it doesn't change on Dispose(), like
+            // Opaque.GetHashCode(). The high bits mark it as computed.
+            var cached = Volatile.Read(ref hashCode);
+            if (cached == 0)
+            {
+                var hash = handle == IntPtr.Zero ? 0 : g_str_hash((byte*)handle);
+                Interlocked.CompareExchange(ref hashCode, (1L << 32) | hash, 0);
+                cached = Volatile.Read(ref hashCode);
+            }
+            return unchecked((int)cached);
+        }
+
+        long hashCode;
     }
 }

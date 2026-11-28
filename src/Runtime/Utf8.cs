@@ -1133,9 +1133,6 @@ namespace GISharp.Runtime
             return ((IConvertible)Value).ToUInt64(provider);
         }
 
-        [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
-        static extern Boolean g_str_equal(byte* v1, byte* v2);
-
         /// <summary>
         /// Compares two strings for byte-by-byte equality.
         /// </summary>
@@ -1146,12 +1143,8 @@ namespace GISharp.Runtime
                 throw new ArgumentNullException(nameof(other));
             }
 
-            var this_ = (byte*)UnsafeHandle;
-            var other_ = (byte*)other.UnsafeHandle;
-            var ret_ = g_str_equal(this_, other_);
-            GMarshal.PopUnhandledException();
-            var ret = ret_.IsTrue();
-            return ret;
+            // same as ByteString (disposed strings are only equal to themselves)
+            return base.Equals(other);
         }
 
         /// <summary>
@@ -1176,17 +1169,8 @@ namespace GISharp.Runtime
             return base.Equals(obj);
         }
 
-        [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
-        static extern uint g_str_hash(byte* v);
-
         /// <inheritdoc/>
-        public override int GetHashCode()
-        {
-            var v_ = (byte*)UnsafeHandle;
-            var ret = g_str_hash(v_);
-            GMarshal.PopUnhandledException();
-            return unchecked((int)ret);
-        }
+        public override int GetHashCode() => base.GetHashCode();
 
         static bool EqualsUtf8(Utf8? a, Utf8? b)
         {
