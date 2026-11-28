@@ -1,0 +1,26 @@
+### FileReadMoreCallback ###
+
+# file_contents is the data read so far: bytes (not a NUL-terminated
+# string), file_size of them
+- !add-element
+  xml: <array c:type="const char*" length="1" />
+  xpath: gi:repository/gi:namespace/gi:callback[@name='FileReadMoreCallback']/gi:parameters/gi:parameter[@name='file_contents']
+- !set-attribute
+  name: name
+  value: guint8
+  xpath: gi:repository/gi:namespace/gi:callback[@name='FileReadMoreCallback']/gi:parameters/gi:parameter[@name='file_contents']/gi:type
+- !set-attribute
+  name: c:type
+  value: guint8
+  xpath: gi:repository/gi:namespace/gi:callback[@name='FileReadMoreCallback']/gi:parameters/gi:parameter[@name='file_contents']/gi:type
+- !move-element
+  xpath: gi:repository/gi:namespace/gi:callback[@name='FileReadMoreCallback']/gi:parameters/gi:parameter[@name='file_contents']/gi:type
+  new-parent-xpath: gi:repository/gi:namespace/gi:callback[@name='FileReadMoreCallback']/gi:parameters/gi:parameter[@name='file_contents']/gi:array
+
+# workaround unannotated callback closure arg (GLib passes it the user_data
+# of g_file_load_partial_contents_async(), which it also passes to the
+# AsyncReadyCallback, so a binding of that must give both callbacks one GCHandle)
+- !set-attribute
+  name: closure
+  value: 2
+  xpath: gi:repository/gi:namespace/gi:callback[@name='FileReadMoreCallback']/gi:parameters/gi:parameter[@name='callback_data']

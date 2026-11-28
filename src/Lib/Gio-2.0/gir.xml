@@ -26694,13 +26694,15 @@ should be read, or %FALSE otherwise.</doc>
       <parameters>
         <parameter name="file_contents" transfer-ownership="none" gs:managed-name="fileContents" direction="in">
           <doc xml:space="preserve" filename="gio/giotypes.h" line="210">the data as currently read.</doc>
-          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          <array c:type="const char*" length="1" gs:is-pointer="1">
+            <type name="guint8" c:type="guint8" />
+          </array>
         </parameter>
         <parameter name="file_size" transfer-ownership="none" gs:managed-name="fileSize" direction="in">
           <doc xml:space="preserve" filename="gio/giotypes.h" line="211">the size of the data currently read.</doc>
           <type name="gint64" c:type="goffset" />
         </parameter>
-        <parameter name="callback_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="callbackData" direction="in">
+        <parameter name="callback_data" transfer-ownership="none" nullable="1" allow-none="1" closure="2" gs:managed-name="callbackData" direction="in">
           <doc xml:space="preserve" filename="gio/giotypes.h" line="212">data passed to the callback.</doc>
           <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
         </parameter>
@@ -26708,15 +26710,9 @@ should be read, or %FALSE otherwise.</doc>
       <gs:managed-parameters>
         <parameter name="file_contents" transfer-ownership="none" gs:managed-name="fileContents" direction="in">
           <doc xml:space="preserve" filename="gio/giotypes.h" line="210">the data as currently read.</doc>
-          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-        </parameter>
-        <parameter name="file_size" transfer-ownership="none" gs:managed-name="fileSize" direction="in">
-          <doc xml:space="preserve" filename="gio/giotypes.h" line="211">the size of the data currently read.</doc>
-          <type name="gint64" c:type="goffset" />
-        </parameter>
-        <parameter name="callback_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="callbackData" direction="in">
-          <doc xml:space="preserve" filename="gio/giotypes.h" line="212">data passed to the callback.</doc>
-          <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          <array c:type="const char*" length="1" gs:is-pointer="1">
+            <type name="guint8" c:type="guint8" />
+          </array>
         </parameter>
       </gs:managed-parameters>
     </callback>

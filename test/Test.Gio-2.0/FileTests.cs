@@ -299,5 +299,34 @@ namespace GISharp.Test.Gio
             Assert.That(new System.IO.FileInfo(Path.Combine(dir, "dest")).Length, Is.EqualTo(Size));
             Assert.That(System.IO.File.Exists(Path.Combine(dir, "src")), Is.False);
         }
+
+        [Test]
+        public unsafe void TestFileReadMoreCallbackMarshal()
+        {
+            // the data read so far: bytes, not a NUL-terminated string
+            byte[]? contents = null;
+            FileReadMoreCallback callback = x =>
+            {
+                contents = x.ToArray();
+                return true;
+            };
+            var handle = System.Runtime.InteropServices.GCHandle.Alloc(
+                (callback, CallbackScope.Call)
+            );
+            try
+            {
+                // managed -> unmanaged -> managed
+                var roundTrip = FileReadMoreCallbackMarshal.FromPointer(
+                    &FileReadMoreCallbackMarshal.Callback,
+                    (IntPtr)handle
+                );
+                Assert.That(roundTrip([1, 2, 0, 3]), Is.True);
+                Assert.That(contents, Is.EqualTo(new byte[] { 1, 2, 0, 3 }));
+            }
+            finally
+            {
+                handle.Free();
+            }
+        }
     }
 }
