@@ -594,7 +594,13 @@ namespace GISharp.Lib.GObject
                     }
 #pragma warning restore CS8909
                 }
-                var handle_ = parentClass->Constructor(type_, 0, null);
+                // with the construct properties (e.g. the name of a
+                // GThemedIcon), which the unmanaged ancestor sets
+                var handle_ = parentClass->Constructor(
+                    type_,
+                    nConstructProperties_,
+                    constructProperties_
+                );
 
                 // then create the managed component of the class - the managed
                 // constructor will attach the managed instance to the unmanaged

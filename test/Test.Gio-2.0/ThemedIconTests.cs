@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2018-2021 David Lechner <david@lechnology.com>
 
+using System;
 using GISharp.Lib.Gio;
+using GISharp.Lib.GObject;
+using GISharp.Runtime;
 using NUnit.Framework;
 
 namespace GISharp.Test.Gio
@@ -15,6 +18,25 @@ namespace GISharp.Test.Gio
             var names = icon.Names.ToUnownedCPtrArray();
             Assert.That<string>(names[0], Is.EqualTo("name"));
             Assert.That(icon.UseDefaultFallbacks, Is.False);
+        }
+
+        [Test]
+        public void TestSubclassConstructProperty()
+        {
+            // "name" is a construct-only property of GThemedIcon
+            using var icon = TestThemedIcon.New("test");
+            var names = icon.Names.ToUnownedCPtrArray();
+            Assert.That<string>(names[0], Is.EqualTo("test"));
+        }
+
+        [GType]
+        sealed class TestThemedIcon : ThemedIcon
+        {
+            public static TestThemedIcon New(string name) =>
+                CreateInstance<TestThemedIcon>("name", name);
+
+            public TestThemedIcon(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
         }
 
         [Test]
