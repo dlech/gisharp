@@ -75,19 +75,24 @@ namespace GISharp.Lib.GObject
         {
             try
             {
-                var binding = GISharp.Lib.GObject.Binding.GetInstance<GISharp.Lib.GObject.Binding>((System.IntPtr)binding_, GISharp.Runtime.Transfer.None)!;
-                ref var fromValue = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(fromValue_);
-                ref var toValue = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(toValue_);
                 var userDataHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var (userData, userDataScope) = ((BindingTransformFunc, GISharp.Runtime.CallbackScope))userDataHandle.Target!;
-                var ret = userData.Invoke(binding, fromValue, ref toValue);
-                if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    userDataHandle.Free();
+                    var binding = GISharp.Lib.GObject.Binding.GetInstance<GISharp.Lib.GObject.Binding>((System.IntPtr)binding_, GISharp.Runtime.Transfer.None)!;
+                    ref var fromValue = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(fromValue_);
+                    ref var toValue = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(toValue_);
+                    var ret = userData.Invoke(binding, fromValue, ref toValue);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
                 }
-
-                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                return ret_;
+                finally
+                {
+                    if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        userDataHandle.Free();
+                    }
+                }
             }
             catch (System.Exception ex)
             {

@@ -58,18 +58,23 @@ namespace GISharp.Lib.GLib
         {
             try
             {
-                var a = (System.IntPtr)a_;
-                var b = (System.IntPtr)b_;
                 var userDataHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var (userData, userDataScope) = ((CompareDataFunc, GISharp.Runtime.CallbackScope))userDataHandle.Target!;
-                var ret = userData.Invoke(a, b);
-                if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    userDataHandle.Free();
+                    var a = (System.IntPtr)a_;
+                    var b = (System.IntPtr)b_;
+                    var ret = userData.Invoke(a, b);
+                    var ret_ = (int)ret;
+                    return ret_;
                 }
-
-                var ret_ = (int)ret;
-                return ret_;
+                finally
+                {
+                    if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        userDataHandle.Free();
+                    }
+                }
             }
             catch (System.Exception ex)
             {

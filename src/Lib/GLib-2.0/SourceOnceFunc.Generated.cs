@@ -55,10 +55,16 @@ namespace GISharp.Lib.GLib
             {
                 var userDataHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var (userData, userDataScope) = ((SourceOnceFunc, GISharp.Runtime.CallbackScope))userDataHandle.Target!;
-                userData.Invoke();
-                if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    userDataHandle.Free();
+                    userData.Invoke();
+                }
+                finally
+                {
+                    if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        userDataHandle.Free();
+                    }
                 }
             }
             catch (System.Exception ex)

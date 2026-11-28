@@ -64,17 +64,22 @@ namespace GISharp.Lib.GLib
         {
             try
             {
-                var optionName = new GISharp.Runtime.UnownedUtf8(optionName_);
-                var value = new GISharp.Runtime.UnownedUtf8(value_);
                 var dataHandle = (System.Runtime.InteropServices.GCHandle)data_;
                 var (data, dataScope) = ((OptionArgFunc, GISharp.Runtime.CallbackScope))dataHandle.Target!;
-                data.Invoke(optionName, value);
-                if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    dataHandle.Free();
+                    var optionName = new GISharp.Runtime.UnownedUtf8(optionName_);
+                    var value = new GISharp.Runtime.UnownedUtf8(value_);
+                    data.Invoke(optionName, value);
+                    return GISharp.Runtime.Boolean.True;
                 }
-
-                return GISharp.Runtime.Boolean.True;
+                finally
+                {
+                    if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        dataHandle.Free();
+                    }
+                }
             }
             catch (System.Exception ex)
             {

@@ -58,14 +58,19 @@ namespace GISharp.Lib.GLib
             {
                 var userDataHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var (userData, userDataScope) = ((SourceFunc, GISharp.Runtime.CallbackScope))userDataHandle.Target!;
-                var ret = userData.Invoke();
-                if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    userDataHandle.Free();
+                    var ret = userData.Invoke();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
                 }
-
-                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                return ret_;
+                finally
+                {
+                    if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        userDataHandle.Free();
+                    }
+                }
             }
             catch (System.Exception ex)
             {

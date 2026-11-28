@@ -88,18 +88,23 @@ namespace GISharp.Lib.GLib
         {
             try
             {
-                var logLevel = (GISharp.Lib.GLib.LogLevelFlags)logLevel_;
-                var fields = new System.ReadOnlySpan<GISharp.Lib.GLib.LogField>(fields_, (int)nFields_);
                 var userDataHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var (userData, userDataScope) = ((LogWriterFunc, GISharp.Runtime.CallbackScope))userDataHandle.Target!;
-                var ret = userData.Invoke(logLevel, fields);
-                if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    userDataHandle.Free();
+                    var logLevel = (GISharp.Lib.GLib.LogLevelFlags)logLevel_;
+                    var fields = new System.ReadOnlySpan<GISharp.Lib.GLib.LogField>(fields_, (int)nFields_);
+                    var ret = userData.Invoke(logLevel, fields);
+                    var ret_ = (GISharp.Lib.GLib.LogWriterOutput)ret;
+                    return ret_;
                 }
-
-                var ret_ = (GISharp.Lib.GLib.LogWriterOutput)ret;
-                return ret_;
+                finally
+                {
+                    if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        userDataHandle.Free();
+                    }
+                }
             }
             catch (System.Exception ex)
             {

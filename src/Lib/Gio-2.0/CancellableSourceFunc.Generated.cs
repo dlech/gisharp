@@ -56,17 +56,22 @@ namespace GISharp.Lib.Gio
         {
             try
             {
-                var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
                 var dataHandle = (System.Runtime.InteropServices.GCHandle)data_;
                 var (data, dataScope) = ((CancellableSourceFunc, GISharp.Runtime.CallbackScope))dataHandle.Target!;
-                var ret = data.Invoke(cancellable);
-                if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    dataHandle.Free();
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    var ret = data.Invoke(cancellable);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
                 }
-
-                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                return ret_;
+                finally
+                {
+                    if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        dataHandle.Free();
+                    }
+                }
             }
             catch (System.Exception ex)
             {

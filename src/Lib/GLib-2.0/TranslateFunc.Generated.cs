@@ -53,17 +53,22 @@ namespace GISharp.Lib.GLib
         {
             try
             {
-                var str = new GISharp.Runtime.UnownedUtf8(str_);
                 var dataHandle = (System.Runtime.InteropServices.GCHandle)data_;
                 var (data, dataScope) = ((TranslateFunc, GISharp.Runtime.CallbackScope))dataHandle.Target!;
-                var ret = data.Invoke(str);
-                if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    dataHandle.Free();
+                    var str = new GISharp.Runtime.UnownedUtf8(str_);
+                    var ret = data.Invoke(str);
+                    var ret_ = (byte*)ret.UnsafeHandle;
+                    return ret_;
                 }
-
-                var ret_ = (byte*)ret.UnsafeHandle;
-                return ret_;
+                finally
+                {
+                    if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        dataHandle.Free();
+                    }
+                }
             }
             catch (System.Exception ex)
             {

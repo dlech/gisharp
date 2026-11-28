@@ -68,18 +68,23 @@ namespace GISharp.Lib.GLib
         {
             try
             {
-                var key = (System.IntPtr)key_;
-                var value = (System.IntPtr)value_;
                 var userDataHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var (userData, userDataScope) = ((HRFunc, GISharp.Runtime.CallbackScope))userDataHandle.Target!;
-                var ret = userData.Invoke(key, value);
-                if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    userDataHandle.Free();
+                    var key = (System.IntPtr)key_;
+                    var value = (System.IntPtr)value_;
+                    var ret = userData.Invoke(key, value);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
                 }
-
-                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                return ret_;
+                finally
+                {
+                    if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        userDataHandle.Free();
+                    }
+                }
             }
             catch (System.Exception ex)
             {

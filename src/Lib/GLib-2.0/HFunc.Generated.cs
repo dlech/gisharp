@@ -55,14 +55,20 @@ namespace GISharp.Lib.GLib
         {
             try
             {
-                var key = (System.IntPtr)key_;
-                var value = (System.IntPtr)value_;
                 var userDataHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var (userData, userDataScope) = ((HFunc, GISharp.Runtime.CallbackScope))userDataHandle.Target!;
-                userData.Invoke(key, value);
-                if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    userDataHandle.Free();
+                    var key = (System.IntPtr)key_;
+                    var value = (System.IntPtr)value_;
+                    userData.Invoke(key, value);
+                }
+                finally
+                {
+                    if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        userDataHandle.Free();
+                    }
                 }
             }
             catch (System.Exception ex)

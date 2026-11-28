@@ -56,14 +56,20 @@ namespace GISharp.Lib.Gio
         {
             try
             {
-                var currentNumBytes = (long)currentNumBytes_;
-                var totalNumBytes = (long)totalNumBytes_;
                 var dataHandle = (System.Runtime.InteropServices.GCHandle)data_;
                 var (data, dataScope) = ((FileProgressCallback, GISharp.Runtime.CallbackScope))dataHandle.Target!;
-                data.Invoke(currentNumBytes, totalNumBytes);
-                if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    dataHandle.Free();
+                    var currentNumBytes = (long)currentNumBytes_;
+                    var totalNumBytes = (long)totalNumBytes_;
+                    data.Invoke(currentNumBytes, totalNumBytes);
+                }
+                finally
+                {
+                    if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        dataHandle.Free();
+                    }
                 }
             }
             catch (System.Exception ex)

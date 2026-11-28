@@ -76,18 +76,23 @@ namespace GISharp.Lib.GObject
         {
             try
             {
-                ref var ihint = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.SignalInvocationHint>(ihint_);
-                var paramValues = new System.ReadOnlySpan<GISharp.Lib.GObject.Value>(paramValues_, (int)nParamValues_);
                 var dataHandle = (System.Runtime.InteropServices.GCHandle)data_;
                 var (data, dataScope) = ((SignalEmissionHook, GISharp.Runtime.CallbackScope))dataHandle.Target!;
-                var ret = data.Invoke(ref ihint, paramValues);
-                if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    dataHandle.Free();
+                    ref var ihint = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.SignalInvocationHint>(ihint_);
+                    var paramValues = new System.ReadOnlySpan<GISharp.Lib.GObject.Value>(paramValues_, (int)nParamValues_);
+                    var ret = data.Invoke(ref ihint, paramValues);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
                 }
-
-                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                return ret_;
+                finally
+                {
+                    if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        dataHandle.Free();
+                    }
+                }
             }
             catch (System.Exception ex)
             {

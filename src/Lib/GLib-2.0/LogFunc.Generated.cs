@@ -74,15 +74,21 @@ namespace GISharp.Lib.GLib
         {
             try
             {
-                var logDomain = new GISharp.Runtime.NullableUnownedUtf8(logDomain_);
-                var logLevel = (GISharp.Lib.GLib.LogLevelFlags)logLevel_;
-                var message = new GISharp.Runtime.NullableUnownedUtf8(message_);
                 var userDataHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var (userData, userDataScope) = ((LogFunc, GISharp.Runtime.CallbackScope))userDataHandle.Target!;
-                userData.Invoke(logDomain, logLevel, message);
-                if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    userDataHandle.Free();
+                    var logDomain = new GISharp.Runtime.NullableUnownedUtf8(logDomain_);
+                    var logLevel = (GISharp.Lib.GLib.LogLevelFlags)logLevel_;
+                    var message = new GISharp.Runtime.NullableUnownedUtf8(message_);
+                    userData.Invoke(logDomain, logLevel, message);
+                }
+                finally
+                {
+                    if (userDataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        userDataHandle.Free();
+                    }
                 }
             }
             catch (System.Exception ex)

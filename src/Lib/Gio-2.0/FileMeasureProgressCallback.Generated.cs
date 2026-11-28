@@ -98,16 +98,22 @@ namespace GISharp.Lib.Gio
         {
             try
             {
-                var reporting = GISharp.Runtime.BooleanExtensions.IsTrue(reporting_);
-                var currentSize = (ulong)currentSize_;
-                var numDirs = (ulong)numDirs_;
-                var numFiles = (ulong)numFiles_;
                 var dataHandle = (System.Runtime.InteropServices.GCHandle)data_;
                 var (data, dataScope) = ((FileMeasureProgressCallback, GISharp.Runtime.CallbackScope))dataHandle.Target!;
-                data.Invoke(reporting, currentSize, numDirs, numFiles);
-                if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                try
                 {
-                    dataHandle.Free();
+                    var reporting = GISharp.Runtime.BooleanExtensions.IsTrue(reporting_);
+                    var currentSize = (ulong)currentSize_;
+                    var numDirs = (ulong)numDirs_;
+                    var numFiles = (ulong)numFiles_;
+                    data.Invoke(reporting, currentSize, numDirs, numFiles);
+                }
+                finally
+                {
+                    if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        dataHandle.Free();
+                    }
                 }
             }
             catch (System.Exception ex)
