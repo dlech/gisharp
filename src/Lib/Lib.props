@@ -10,4 +10,9 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- The docs are included with <include file="Foo.xmldoc" .../>, so make them
+         inputs of the compiler: otherwise incremental builds don't check them. -->
+    <CustomAdditionalCompileInputs Include="*.xmldoc" Exclude="*.Generated.xmldoc" />
+  </ItemGroup>
 </Project>
