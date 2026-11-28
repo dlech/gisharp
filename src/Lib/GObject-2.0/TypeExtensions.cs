@@ -126,6 +126,15 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
+        /// Checks if a class gets an interface only from its parent class, as
+        /// opposed to implementing it again itself.
+        /// </summary>
+        static bool IsInherited(Type type, Type ifaceType) =>
+            type.BaseType is Type baseType
+            && ifaceType.IsAssignableFrom(baseType)
+            && !type.GetInterfaceMap(ifaceType).TargetMethods.Any(m => m.DeclaringType == type);
+
+        /// <summary>
         /// Register the specified type with the GObject type system.
         /// </summary>
         /// <param name="type">Type.</param>
@@ -249,11 +258,13 @@ namespace GISharp.Lib.GObject
                     var ifaces = type.GetInterfaces().OrderBy(i => i.GetInterfaces().Length);
                     foreach (var ifaceType in ifaces)
                     {
-                        var ifaceMap = type.GetInterfaceMap(ifaceType);
-                        if (ifaceMap.TargetType != type)
+                        if (IsInherited(type, ifaceType))
                         {
-                            // only interested in interfaces that are actually
-                            // implemented by this type and not inherited
+                            // Implemented by the parent class: GLib copies its
+                            // vtable. Adding the interface again would replace
+                            // the parent's implementation (e.g. GApplication's
+                            // of GActionMap) with whatever the managed parent
+                            // class declares, if anything.
                             continue;
                         }
                         var gtypeAttr = ifaceType.GetCustomAttribute<GTypeAttribute>();
