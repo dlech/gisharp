@@ -224,7 +224,7 @@ a <see cref="IAsyncResult"/>.
 <c>true</c> if successful. If an error has occurred, this function
 will return <c>false</c> and set <see cref="GISharp.Lib.GLib.Error.Exception"/> appropriately if present.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>

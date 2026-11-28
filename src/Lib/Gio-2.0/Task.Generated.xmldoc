@@ -180,7 +180,7 @@ Since this method transfers ownership of the return value (or
 error) to the caller, you may only call it once.
 </para>
 </remarks>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -202,7 +202,7 @@ error) to the caller, you may only call it once.
 <returns>
 the task result, or -1 on error
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -225,7 +225,7 @@ error) to the caller, you may only call it once.
 <returns>
 the task result, or <c>null</c> on error
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -250,7 +250,7 @@ error) to the caller, you may only call it once.
 <param name="value">
 return location for the #GValue
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>

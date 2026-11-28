@@ -139,7 +139,7 @@ on return, a <see cref="FileIOStream"/> for the created file
 a new <see cref="IFile"/>.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -353,7 +353,7 @@ optional <see cref="Cancellable"/> object,
 a <see cref="FileOutputStream"/>, or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -402,7 +402,7 @@ a valid <see cref="FileOutputStream"/>
   or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -479,7 +479,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 <c>true</c> on success, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -535,7 +535,7 @@ a <see cref="IAsyncResult"/>
 <returns>
 a <c>true</c> on success, <c>false</c> on error.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -579,7 +579,7 @@ a <see cref="FileOutputStream"/> for the newly created
   file, or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -628,7 +628,7 @@ a <see cref="IAsyncResult"/>
 a <see cref="FileOutputStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -677,7 +677,7 @@ a <see cref="FileIOStream"/> for the newly created
   file, or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -726,7 +726,7 @@ a <see cref="IAsyncResult"/>
 a <see cref="FileIOStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -766,7 +766,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 <c>true</c> if the file was deleted. <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -800,7 +800,7 @@ a <see cref="IAsyncResult"/>
 <returns>
 <c>true</c> if the file was deleted. <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -840,7 +840,7 @@ a <see cref="IAsyncResult"/>
 <c>true</c> if this instance was ejected successfully.
   <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -857,7 +857,7 @@ a <see cref="IAsyncResult"/>
 <c>true</c> if this instance was ejected successfully.
   <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -980,7 +980,7 @@ a <see cref="IFile"/> to the specified child, or
   <c>null</c> if the display name couldn't be converted.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1205,7 +1205,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 <c>true</c> on successful creation, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1238,7 +1238,7 @@ a <see cref="IAsyncResult"/>
 <returns>
 <c>true</c> on successful directory creation, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1266,7 +1266,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 <c>true</c> on the creation of a new symlink, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1304,7 +1304,7 @@ a <see cref="IAsyncResult"/>
 <returns>
 <c>true</c> on successful directory creation, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1358,7 +1358,7 @@ optional <see cref="Cancellable"/>
 <c>true</c> if successful, with the out parameters set.
   <c>false</c> otherwise, with <see cref="GISharp.Lib.GLib.Error.Exception"/> set.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1385,7 +1385,7 @@ the number of non-directories encountered
 <c>true</c> if successful, with the out parameters set.
   <c>false</c> otherwise, with <see cref="GISharp.Lib.GLib.Error.Exception"/> set.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1402,7 +1402,7 @@ a <see cref="IAsyncResult"/>
   this function will return <c>false</c> and set <see cref="GISharp.Lib.GLib.Error.Exception"/>
   appropriately if present.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1424,7 +1424,7 @@ a <see cref="IAsyncResult"/>
 a <see cref="IFile"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1491,7 +1491,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 <c>true</c> on successful move, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1546,7 +1546,7 @@ a <see cref="IAsyncResult"/>
 <returns>
 <c>true</c> on successful file move, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1581,7 +1581,7 @@ a <see cref="Cancellable"/>
 <see cref="FileIOStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1626,7 +1626,7 @@ a <see cref="IAsyncResult"/>
 a <see cref="FileIOStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1673,7 +1673,7 @@ a <see cref="IAsyncResult"/>
 <c>true</c> if the operation finished successfully. <c>false</c>
 otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1797,7 +1797,7 @@ optional <see cref="Cancellable"/> object,
 a <see cref="FileInfo"/> or <c>null</c> if there was an error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1849,7 +1849,7 @@ a <see cref="IAsyncResult"/>
   or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1922,7 +1922,7 @@ optional cancellable object
 <returns>
 a <see cref="FileInfo"/> for the given this instance
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1975,7 +1975,7 @@ a <see cref="IAsyncResult"/>
   or <c>null</c> on error. Free the returned object with
   g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2006,7 +2006,7 @@ a <see cref="FileAttributeInfoList"/> describing the settable attributes.
   When you are done with it, release it with
   g_file_attribute_info_list_unref()
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2033,7 +2033,7 @@ a <see cref="FileAttributeInfoList"/> describing the writable namespaces.
   When you are done with it, release it with
   g_file_attribute_info_list_unref()
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2078,7 +2078,7 @@ a <see cref="IAsyncResult"/>
 a <see cref="FileInputStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2108,7 +2108,7 @@ a <see cref="Cancellable"/>
 <see cref="FileInputStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2183,7 +2183,7 @@ optional <see cref="Cancellable"/> object,
 a <see cref="FileOutputStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2239,7 +2239,7 @@ a <see cref="IAsyncResult"/>
 a <see cref="FileOutputStream"/>, or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2279,7 +2279,7 @@ optional <see cref="Cancellable"/> object,
 a <see cref="FileIOStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2336,7 +2336,7 @@ a <see cref="IAsyncResult"/>
 a <see cref="FileIOStream"/>, or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2397,7 +2397,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 <c>true</c> if the attribute was set, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2449,7 +2449,7 @@ a <see cref="FileInfo"/>
 <returns>
 <c>true</c> if the attributes were set correctly, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2486,7 +2486,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 <c>false</c> if there was any error, <c>true</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2527,7 +2527,7 @@ a <see cref="IFile"/> specifying what this instance was renamed to,
   or <c>null</c> if there was an error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2575,7 +2575,7 @@ a <see cref="IAsyncResult"/>
 a <see cref="IFile"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2597,7 +2597,7 @@ a <see cref="IAsyncResult"/>
 <c>true</c> if the operation finished successfully. <c>false</c>
 otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2619,7 +2619,7 @@ a <see cref="IAsyncResult"/>
 <c>true</c> if the operation finished successfully.
   <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2650,7 +2650,7 @@ optional <see cref="Cancellable"/> object,
 <returns>
 <c>true</c> on successful trash, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2683,7 +2683,7 @@ a <see cref="IAsyncResult"/>
 <returns>
 <c>true</c> on successful trash, <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2705,7 +2705,7 @@ a <see cref="IAsyncResult"/>
 <c>true</c> if the operation finished successfully.
   <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2728,7 +2728,7 @@ a <see cref="IAsyncResult"/>
 <c>true</c> if the operation finished successfully.
   <c>false</c> otherwise.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2859,7 +2859,7 @@ optional <see cref="Cancellable"/> object,
 a <see cref="FileOutputStream"/>, or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -2923,7 +2923,7 @@ optional <see cref="Cancellable"/> object,
 an attribute query string for <see cref="File.QueryInfo(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/>,
   or <c>null</c> if an error occurs.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3000,7 +3000,7 @@ function to callback with
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3072,7 +3072,7 @@ a set of <see cref="FileCopyFlags"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3119,7 +3119,7 @@ a <see cref="FileOutputStream"/> for the newly created
   file, or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3202,7 +3202,7 @@ a <see cref="FileIOStream"/> for the newly created
   file, or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3273,7 +3273,7 @@ input <see cref="IFile"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3333,7 +3333,7 @@ input <see cref="IFile"/>
 <param name="result">
 a <see cref="IAsyncResult"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3349,7 +3349,7 @@ input <see cref="IFile"/>
 <param name="result">
 a <see cref="IAsyncResult"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3440,7 +3440,7 @@ a <see cref="IFile"/> to the specified child, or
   <c>null</c> if the display name couldn't be converted.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3652,7 +3652,7 @@ a <see cref="Cancellable"/> or <c>null</c>
 <returns>
 a #GBytes or <c>null</c> and <see cref="GISharp.Lib.GLib.Error.Exception"/> is set
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3710,7 +3710,7 @@ a location to place the current entity tag for the file,
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3765,7 +3765,7 @@ a location to place the contents of the file
 a location to place the current entity tag for the file,
   or <c>null</c> if the entity tag is not needed
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3804,7 +3804,7 @@ input <see cref="IFile"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3852,7 +3852,7 @@ input <see cref="IFile"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3880,7 +3880,7 @@ a string with the path for the target
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3954,7 +3954,7 @@ the number of non-directories encountered
 <param name="cancellable">
 optional <see cref="Cancellable"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3980,7 +3980,7 @@ the number of directories encountered
 <param name="numFiles">
 the number of non-directories encountered
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -3995,7 +3995,7 @@ input <see cref="IFile"/>
 <param name="result">
 a <see cref="IAsyncResult"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4020,7 +4020,7 @@ a <see cref="IAsyncResult"/>
 a <see cref="IFile"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4087,7 +4087,7 @@ set of <see cref="FileCopyFlags"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4163,7 +4163,7 @@ a <see cref="Cancellable"/>
 <see cref="FileIOStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4362,7 +4362,7 @@ optional <see cref="Cancellable"/> object,
 a <see cref="FileInfo"/> or <c>null</c> if there was an error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4471,7 +4471,7 @@ optional cancellable object
 <returns>
 a <see cref="FileInfo"/> for the given <paramref name="file"/>
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4539,7 +4539,7 @@ a <see cref="FileAttributeInfoList"/> describing the settable attributes.
   When you are done with it, release it with
   g_file_attribute_info_list_unref()
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4569,7 +4569,7 @@ a <see cref="FileAttributeInfoList"/> describing the writable namespaces.
   When you are done with it, release it with
   g_file_attribute_info_list_unref()
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4602,7 +4602,7 @@ a <see cref="Cancellable"/>
 <see cref="FileInputStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4707,7 +4707,7 @@ optional <see cref="Cancellable"/> object,
 a <see cref="FileOutputStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4799,7 +4799,7 @@ a location to a new [entity tag](#entity-tags)
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -4924,7 +4924,7 @@ optional <see cref="Cancellable"/> object,
 a <see cref="FileIOStream"/> or <c>null</c> on error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5027,7 +5027,7 @@ a set of <see cref="FileQueryInfoFlags"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5061,7 +5061,7 @@ a <see cref="FileQueryInfoFlags"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5094,7 +5094,7 @@ a <see cref="FileQueryInfoFlags"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5127,7 +5127,7 @@ a <see cref="FileQueryInfoFlags"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5160,7 +5160,7 @@ a string containing the attribute's value
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5193,7 +5193,7 @@ a <see cref="FileQueryInfoFlags"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5226,7 +5226,7 @@ a <see cref="FileQueryInfoFlags"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5296,7 +5296,7 @@ a <see cref="FileInfo"/>
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5340,7 +5340,7 @@ a <see cref="IFile"/> specifying what <paramref name="file"/> was renamed to,
   or <c>null</c> if there was an error.
   Free the returned object with g_object_unref().
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5391,7 +5391,7 @@ input <see cref="IFile"/>
 <param name="result">
 a <see cref="IAsyncResult"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5412,7 +5412,7 @@ input <see cref="IFile"/>
 <param name="result">
 a <see cref="IAsyncResult"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5458,7 +5458,7 @@ was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5495,7 +5495,7 @@ input <see cref="IFile"/>
 <param name="result">
 a <see cref="IAsyncResult"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -5517,7 +5517,7 @@ input <see cref="IFile"/>
 <param name="result">
 a <see cref="IAsyncResult"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>

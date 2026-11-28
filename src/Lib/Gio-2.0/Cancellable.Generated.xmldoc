@@ -363,7 +363,7 @@ deadlock.
 If this instance is cancelled, sets the error to notify
 that the operation was cancelled.
 </summary>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>

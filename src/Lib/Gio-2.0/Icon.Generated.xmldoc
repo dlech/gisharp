@@ -31,7 +31,7 @@ A string obtained via <see cref="Icon.ToString(GISharp.Lib.Gio.IIcon)"/>.
 An object implementing the <see cref="IIcon"/>
          interface or <c>null</c> if <see cref="GISharp.Lib.GLib.Error.Exception"/> is set.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>

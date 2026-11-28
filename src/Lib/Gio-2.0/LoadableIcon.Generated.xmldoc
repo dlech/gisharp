@@ -26,7 +26,7 @@ ignore.
 <returns>
 a <see cref="InputStream"/> to read the icon from.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -63,7 +63,7 @@ a location to store the type of the loaded
 <returns>
 a <see cref="InputStream"/> to read the icon from.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -90,7 +90,7 @@ ignore.
 <returns>
 a <see cref="InputStream"/> to read the icon from.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>

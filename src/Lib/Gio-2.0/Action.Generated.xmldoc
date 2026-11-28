@@ -116,7 +116,7 @@ the action name
 the target value,
   or `NULL` for no target
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>

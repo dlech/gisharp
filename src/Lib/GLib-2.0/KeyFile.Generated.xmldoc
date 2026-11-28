@@ -277,7 +277,7 @@ a key
 the value associated with the key as a boolean,
    or false if the key was not found or could not be parsed.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -306,7 +306,7 @@ a key
    key was not found or could not be parsed. The returned list of booleans
    should be freed with <c>GLib.free</c> when no longer needed.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -336,7 +336,7 @@ a key, or `NULL` to get a group comment
 <returns>
 a comment that should be freed with <c>GLib.free</c>
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -362,7 +362,7 @@ a key
 the value associated with the key as a double, or
     `0.0` if the key was not found or could not be parsed.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -391,7 +391,7 @@ a key
     key was not found or could not be parsed. The returned list of doubles
     should be freed with <c>GLib.free</c> when no longer needed.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -417,7 +417,7 @@ a key
 the value associated with the key as a signed 64-bit integer, or
    `0` if the key was not found or could not be parsed.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -445,7 +445,7 @@ a key
 the value associated with the key as an integer, or
     `0` if the key was not found or could not be parsed.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -475,7 +475,7 @@ a key
     the key was not found or could not be parsed. The returned list of
     integers should be freed with <c>GLib.free</c> when no longer needed.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -498,7 +498,7 @@ a group name
 a newly-allocated
    `NULL`-terminated array of strings. Use <c>GLib.strfreev</c> to free it.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -571,7 +571,7 @@ a locale identifier or `NULL` to use the current locale
 a newly allocated string or `NULL` if the specified
   key cannot be found.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -617,7 +617,7 @@ a locale identifier or `NULL` to use the current locale
    a newly allocated `NULL`-terminated string array or `NULL` if the key
    isn’t found. The string array should be freed with <c>GLib.strfreev</c>.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -647,7 +647,7 @@ a key
 a newly allocated string or `NULL` if the specified
   key cannot be found.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -674,7 +674,7 @@ a key
  a `NULL`-terminated string array or `NULL` if the specified
  key cannot be found. The array should be freed with <c>GLib.strfreev</c>.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -700,7 +700,7 @@ a key
 the value associated with the key as an unsigned 64-bit integer,
    or `0` if the key was not found or could not be parsed.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -729,7 +729,7 @@ a key
 a newly allocated string or `NULL` if the specified
  key cannot be found.
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -762,7 +762,7 @@ a <see cref="Bytes"/>
 <param name="flags">
 flags from <see cref="KeyFileFlags"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -785,7 +785,7 @@ the length of <paramref name="data"/> in bytes (or `(gsize)-1` if data is nul-te
 <param name="flags">
 flags from <see cref="KeyFileFlags"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -816,7 +816,7 @@ return location for a string
 <param name="flags">
 flags from <see cref="KeyFileFlags"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -857,7 +857,7 @@ return location for a string
 <param name="flags">
 flags from <see cref="KeyFileFlags"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -883,7 +883,7 @@ the path of a filename to load, in the GLib filename encoding
 <param name="flags">
 flags from <see cref="KeyFileFlags"/>
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -905,7 +905,7 @@ a group name, or `NULL` to get a top-level comment
 <param name="key">
 a key, or `NULL` to get a group comment
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -918,7 +918,7 @@ from the key file.
 <param name="groupName">
 a group name
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -933,7 +933,7 @@ a group name
 <param name="key">
 a key name to remove
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -958,7 +958,7 @@ This function can fail for any of the reasons that
 <param name="filename">
 the name of the file to write to
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1033,7 +1033,7 @@ a key, or `NULL` to write a group comment
 <param name="comment">
 a comment
 </param>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
@@ -1311,7 +1311,7 @@ return location for the length of the
 <returns>
 a newly allocated string holding the contents of the key file
 </returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
+<exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
 </member>
