@@ -1,0 +1,16 @@
+# Label
+
+# new() with a text and new() with a mnemonic would both be Label(string)
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:class[@name='Label']/gi:constructor[@name='new_with_mnemonic']
+
+# the property can't have the name of the class
+- !set-attribute
+  name: gs:managed-name
+  value: GetLabelText
+  xpath: gi:repository/gi:namespace/gi:class[@name='Label']/gi:method[@name='get_label']
+- !set-attribute
+  name: gs:managed-name
+  value: SetLabelText
+  xpath: gi:repository/gi:namespace/gi:class[@name='Label']/gi:method[@name='set_label']

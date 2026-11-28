@@ -1,0 +1,7 @@
+# Button
+
+# new() with a label, a mnemonic or an icon name would all be Button(string):
+# keep the label one
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:class[@name='Button']/gi:constructor[@name='new_with_mnemonic' or @name='new_from_icon_name']
