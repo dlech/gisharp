@@ -101,5 +101,34 @@ namespace GISharp.Test.Gio
             task.ReturnBoolean(true);
             return new WeakReference(target);
         }
+
+        [Test]
+        public void TestCallbackIsReleasedWhenMarshallingThrows()
+        {
+            var target = ReportErrorWithDisposedError();
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+            Assert.That(target.IsAlive, Is.False);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static WeakReference ReportErrorWithDisposedError()
+        {
+            var target = new object();
+            var error = new Error(IOErrorEnum.Failed, "test error");
+            error.Dispose();
+            Assert.That(
+                () =>
+                    Task.ReportError(
+                        null,
+                        (sourceObject, result) => GC.KeepAlive(target),
+                        IntPtr.Zero,
+                        error
+                    ),
+                Throws.TypeOf<ObjectDisposedException>()
+            );
+            return new WeakReference(target);
+        }
     }
 }
