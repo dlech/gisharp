@@ -66,11 +66,11 @@ namespace GISharp.Lib.GLib
         public static uint Add(GISharp.Lib.GLib.SourceFunc function, int priority = GISharp.Lib.GLib.Priority.DefaultIdle)
         {
             CheckAddArgs(function, priority);
+            var priority_ = (int)priority;
             var function_ = (delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.GLib.SourceFuncMarshal.Callback;
             var functionHandle = System.Runtime.InteropServices.GCHandle.Alloc((function, GISharp.Runtime.CallbackScope.Notified));
             var data_ = (System.IntPtr)functionHandle;
             var notify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
-            var priority_ = (int)priority;
             var ret_ = g_idle_add_full(priority_,function_,data_,notify_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (uint)ret_;

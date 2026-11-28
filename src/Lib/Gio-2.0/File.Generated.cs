@@ -1342,10 +1342,10 @@ namespace GISharp.Lib.Gio
             var source_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)source.UnsafeHandle;
             var destination_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)destination.UnsafeHandle;
             var flags_ = (GISharp.Lib.Gio.FileCopyFlags)flags;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var progressCallback_ = progressCallback is null ? default : (delegate* unmanaged[Cdecl]<long, long, System.IntPtr, void>)&GISharp.Lib.Gio.FileProgressCallbackMarshal.Callback;
             var progressCallbackHandle = progressCallback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((progressCallback, GISharp.Runtime.CallbackScope.Call));
             var progressCallbackData_ = (System.IntPtr)progressCallbackHandle;
-            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
             g_file_copy(source_, destination_, flags_, cancellable_, progressCallback_, progressCallbackData_, &error_);
             if (progressCallback is not null)
@@ -4181,10 +4181,10 @@ namespace GISharp.Lib.Gio
             CheckMeasureDiskUsageArgs(file, flags, progressCallback, cancellable);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
             var flags_ = (GISharp.Lib.Gio.FileMeasureFlags)flags;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var progressCallback_ = progressCallback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Runtime.Boolean, ulong, ulong, ulong, System.IntPtr, void>)&GISharp.Lib.Gio.FileMeasureProgressCallbackMarshal.Callback;
             var progressCallbackHandle = progressCallback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((progressCallback, GISharp.Runtime.CallbackScope.Call));
             var progressData_ = (System.IntPtr)progressCallbackHandle;
-            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             ulong diskUsage_;
             ulong numDirs_;
             ulong numFiles_;
@@ -4501,10 +4501,10 @@ namespace GISharp.Lib.Gio
             var source_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)source.UnsafeHandle;
             var destination_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)destination.UnsafeHandle;
             var flags_ = (GISharp.Lib.Gio.FileCopyFlags)flags;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var progressCallback_ = progressCallback is null ? default : (delegate* unmanaged[Cdecl]<long, long, System.IntPtr, void>)&GISharp.Lib.Gio.FileProgressCallbackMarshal.Callback;
             var progressCallbackHandle = progressCallback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((progressCallback, GISharp.Runtime.CallbackScope.Call));
             var progressCallbackData_ = (System.IntPtr)progressCallbackHandle;
-            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
             g_file_move(source_, destination_, flags_, cancellable_, progressCallback_, progressCallbackData_, &error_);
             if (progressCallback is not null)
@@ -4611,11 +4611,11 @@ namespace GISharp.Lib.Gio
             var source_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)source.UnsafeHandle;
             var destination_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)destination.UnsafeHandle;
             var flags_ = (GISharp.Lib.Gio.FileCopyFlags)flags;
+            var ioPriority_ = (int)ioPriority;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var progressCallback_ = progressCallback is null ? default : (delegate* unmanaged[Cdecl]<long, long, System.IntPtr, void>)&GISharp.Lib.Gio.FileProgressCallbackMarshal.Callback;
             var progressCallbackHandle = progressCallback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((progressCallback, GISharp.Runtime.CallbackScope.Call));
             var progressCallbackData_ = (System.IntPtr)progressCallbackHandle;
-            var ioPriority_ = (int)ioPriority;
-            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var completionSource = new System.Threading.Tasks.TaskCompletionSource<System.ValueTuple>();
             var callback_ = (delegate* unmanaged[Cdecl] <GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&MoveFinish;
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
@@ -4985,10 +4985,10 @@ namespace GISharp.Lib.Gio
         {
             CheckPollMountableArgs(file, callback, cancellable);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var callback_ = callback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gio.AsyncReadyCallbackMarshal.Callback;
             var callbackHandle = callback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Async));
             var userData_ = (System.IntPtr)callbackHandle;
-            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             g_file_poll_mountable(file_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(file);

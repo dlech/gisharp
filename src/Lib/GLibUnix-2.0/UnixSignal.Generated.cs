@@ -58,11 +58,11 @@ namespace GISharp.Lib.GLibUnix
         {
             CheckAddArgs(signum, handler, priority);
             var signum_ = (int)signum;
+            var priority_ = (int)priority;
             var handler_ = (delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.GLib.SourceFuncMarshal.Callback;
             var handlerHandle = System.Runtime.InteropServices.GCHandle.Alloc((handler, GISharp.Runtime.CallbackScope.Notified));
             var userData_ = (System.IntPtr)handlerHandle;
             var notify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
-            var priority_ = (int)priority;
             var ret_ = g_unix_signal_add_full(priority_,signum_,handler_,userData_,notify_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (uint)ret_;
