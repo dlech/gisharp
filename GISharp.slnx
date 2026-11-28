@@ -1,0 +1,35 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="girfixup-file-format.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Analyzers/Analyzers.csproj" />
+    <Project Path="src/Runtime/Runtime.csproj" />
+  </Folder>
+  <Folder Name="/src/Lib/">
+    <Project Path="src/Lib/GIRepository-2.0/GIRepository-2.0.csproj" />
+    <Project Path="src/Lib/GLib-2.0/GLib-2.0.csproj" />
+    <Project Path="src/Lib/GLibUnix-2.0/GLibUnix-2.0.csproj" />
+    <Project Path="src/Lib/GModule-2.0/GModule-2.0.csproj" />
+    <Project Path="src/Lib/GObject-2.0/GObject-2.0.csproj" />
+    <Project Path="src/Lib/GdkPixbuf-2.0/GdkPixbuf-2.0.csproj" />
+    <Project Path="src/Lib/Gio-2.0/Gio-2.0.csproj" />
+    <Project Path="src/Lib/Gtk-4.0/Gtk-4.0.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Test.Analyzers/Test.Analyzers.csproj" />
+    <Project Path="test/Test.CodeGen/Test.CodeGen.csproj" />
+    <Project Path="test/Test.GIRepository-2.0/Test.GIRepository-2.0.csproj" />
+    <Project Path="test/Test.GLib-2.0/Test.GLib-2.0.csproj" />
+    <Project Path="test/Test.GModule-2.0/Test.GModule-2.0.csproj" />
+    <Project Path="test/Test.GObject-2.0/Test.GObject-2.0.csproj" />
+    <Project Path="test/Test.GdkPixbuf-2.0/Test.GdkPixbuf-2.0.csproj" />
+    <Project Path="test/Test.Gio-2.0/Test.Gio-2.0.csproj" />
+    <Project Path="test/Test.Gtk-4.0/Test.Gtk-4.0.csproj" />
+    <Project Path="test/Test.Runtime/Test.Runtime.csproj" />
+    <Project Path="test/TestHelpers/TestHelpers.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/CodeGen/CodeGen.csproj" />
+  </Folder>
+</Solution>

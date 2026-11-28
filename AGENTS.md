@@ -10,7 +10,7 @@
 
 ## Commands
 
-- Build: `dotnet build GISharp.sln`
+- Build: `dotnet build GISharp.slnx`
 - Test one library: `dotnet test test/Test.GLib-2.0` (`run-tests.sh` runs them all);
   one test: `dotnet test test/Test.GObject-2.0 --filter Name=TestReferences`
 - Regenerate all bindings: `./update-generated.sh` (handles the dependency order; projects given as arguments run in the given order); one
