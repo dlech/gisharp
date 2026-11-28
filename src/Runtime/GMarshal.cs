@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -157,7 +158,36 @@ namespace GISharp.Runtime
                 BindingFlags.Static | BindingFlags.NonPublic
             ) ?? throw new ArgumentException($"missing Managed{type.Name} in {type.DeclaringType}");
 
-            return managedCallback.MethodHandle.GetFunctionPointer();
+            return GetUnmanagedFunctionPointer(managedCallback);
+        }
+
+        /// <summary>
+        /// Gets a pointer to <paramref name="method"/> that can be called from
+        /// unmanaged code (e.g. passed to GLib as a GDestroyNotify).
+        /// </summary>
+        /// <remarks>
+        /// The method must have <see cref="UnmanagedCallersOnlyAttribute"/>.
+        /// <see cref="RuntimeMethodHandle.GetFunctionPointer"/> of any other
+        /// method, including a P/Invoke, is a managed entry point that native
+        /// code must not call. To use a native function, call the P/Invoke from
+        /// an <see cref="UnmanagedCallersOnlyAttribute"/> method. Callers cast
+        /// the pointer to an <c>unmanaged[Cdecl]</c> function pointer, so the
+        /// method should use <see cref="CallConvCdecl"/>.
+        /// </remarks>
+        /// <exception cref="ArgumentException">
+        /// The method doesn't have <see cref="UnmanagedCallersOnlyAttribute"/>.
+        /// </exception>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IntPtr GetUnmanagedFunctionPointer(MethodInfo method)
+        {
+            if (!method.IsDefined(typeof(UnmanagedCallersOnlyAttribute), false))
+            {
+                throw new ArgumentException(
+                    $"{method.DeclaringType}.{method.Name} must have [UnmanagedCallersOnly]",
+                    nameof(method)
+                );
+            }
+            return method.MethodHandle.GetFunctionPointer();
         }
 
         // Exceptions that have not been raised yet. More than one if several

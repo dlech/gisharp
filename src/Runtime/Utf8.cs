@@ -886,9 +886,13 @@ namespace GISharp.Runtime
             return this_;
         }
 
-        [PtrArrayFreeFunc]
         [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
         static extern void g_free(void* ptr);
+
+        // called by GLib (e.g. g_list_free_full()) to free container elements
+        [PtrArrayFreeFunc]
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        static void FreeElement(IntPtr str) => g_free((void*)str);
 
         /// <summary>
         /// Gets an unowned reference to this string.

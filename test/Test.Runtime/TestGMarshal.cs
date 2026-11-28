@@ -2,6 +2,7 @@
 // Copyright (c) 2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using GISharp.Runtime;
@@ -95,6 +96,38 @@ namespace GISharp.Test.Runtime
             {
                 GMarshal.UnhandledFinalizerException -= handler;
             }
+        }
+
+        [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
+        private static extern void g_free(IntPtr mem);
+
+        private static void NotUnmanagedCallable(IntPtr data) { }
+
+        [Test]
+        public void TestGetUnmanagedFunctionPointer()
+        {
+            var flags = BindingFlags.Static | BindingFlags.NonPublic;
+
+            // a P/Invoke's function pointer is a managed entry point
+            var gFree = typeof(GMarshalTests).GetMethod(nameof(g_free), flags)!;
+            Assert.That(
+                () => GMarshal.GetUnmanagedFunctionPointer(gFree),
+                Throws.ArgumentException
+            );
+
+            // [UnmanagedCallersOnly]: the method itself
+            var callback = typeof(GMarshalTests).GetMethod(nameof(Callback), flags)!;
+            Assert.That(
+                GMarshal.GetUnmanagedFunctionPointer(callback),
+                Is.EqualTo(callback.MethodHandle.GetFunctionPointer())
+            );
+
+            // anything else can't be called from unmanaged code
+            var other = typeof(GMarshalTests).GetMethod(nameof(NotUnmanagedCallable), flags)!;
+            Assert.That(
+                () => GMarshal.GetUnmanagedFunctionPointer(other),
+                Throws.ArgumentException
+            );
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]

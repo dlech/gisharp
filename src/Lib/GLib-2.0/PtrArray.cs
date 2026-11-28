@@ -436,7 +436,7 @@ namespace GISharp.Lib.GLib
                 m.IsDefined(typeof(PtrArrayFreeFuncAttribute), false)
             );
             elementFreeFunc = (delegate* unmanaged[Cdecl]<IntPtr, void>)
-                freeMethodInfo.MethodHandle.GetFunctionPointer();
+                GMarshal.GetUnmanagedFunctionPointer(freeMethodInfo);
         }
 
         private ReadOnlySpan<IntPtr> Data => new(Data_, (int)Len);

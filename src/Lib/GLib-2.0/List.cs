@@ -682,7 +682,7 @@ namespace GISharp.Lib.GLib
                 m.IsDefined(typeof(PtrArrayFreeFuncAttribute), false)
             );
             freeFunc = (delegate* unmanaged[Cdecl]<IntPtr, void>)
-                freeMethodInfo.MethodHandle.GetFunctionPointer();
+                GMarshal.GetUnmanagedFunctionPointer(freeMethodInfo);
         }
 
         /// <summary>
