@@ -180,5 +180,27 @@ namespace GISharp.Test.Runtime
                 return GISharp.Runtime.Boolean.False;
             }
         }
+
+        [Test]
+        public void TestNewStringsDoNotPopUnhandledException()
+        {
+            // e.g. a callback that returns a new string after an exception
+            // that is to be thrown when the unmanaged call returns
+            var ex = new InvalidOperationException("pending");
+            GMarshal.PushUnhandledException(ex);
+            using var utf8 = new Utf8("utf8");
+            using var filename = new Filename("filename");
+            Assert.That(
+                () => GMarshal.PopUnhandledException(),
+                Throws.TypeOf<UnhandledException>().With.InnerException.SameAs(ex)
+            );
+        }
+
+        [Test]
+        public void TestNewUtf8NotUtf16()
+        {
+            // (not a disposed Utf8)
+            Assert.That(() => new Utf8("bad\uD800"), Throws.ArgumentException);
+        }
     }
 }

@@ -40,8 +40,10 @@ namespace GISharp.Runtime
             var utf8 = Marshal.StringToCoTaskMemUTF8(filename);
             try
             {
+                // (no callbacks, so no exceptions to pop: in a callback, that
+                // would throw one that is to be thrown when the unmanaged
+                // call returns)
                 var ret = g_filename_from_utf8(utf8, -1, null, null, null);
-                GMarshal.PopUnhandledException();
                 if (ret == null)
                 {
                     throw new ArgumentException(
@@ -81,7 +83,6 @@ namespace GISharp.Runtime
         {
             var filename_ = (byte*)UnsafeHandle;
             var ret_ = g_filename_display_name(filename_);
-            GMarshal.PopUnhandledException();
             using var utf8 = new Utf8((IntPtr)ret_, Transfer.Full);
             return utf8;
         }

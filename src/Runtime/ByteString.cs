@@ -72,7 +72,6 @@ namespace GISharp.Runtime
             if (ownership != Transfer.Full)
             {
                 this.handle = (IntPtr)g_strdup((byte*)handle);
-                GMarshal.PopUnhandledException();
             }
             this.length = length;
         }
@@ -121,7 +120,6 @@ namespace GISharp.Runtime
                 return false;
             }
             var ret_ = g_strcmp0((byte*)handle, (byte*)other.handle);
-            GMarshal.PopUnhandledException();
             return ret_ == 0;
         }
 

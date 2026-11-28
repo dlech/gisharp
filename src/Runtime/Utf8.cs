@@ -710,7 +710,6 @@ namespace GISharp.Runtime
                             throw new InvalidOperationException();
                         }
                         var ret_ = g_utf8_get_char(current);
-                        GMarshal.PopUnhandledException();
                         var ret = (Rune)ret_;
                         return ret;
                     }
@@ -735,7 +734,6 @@ namespace GISharp.Runtime
                         throw new ObjectDisposedException(null);
                     }
                     current = g_utf8_find_next_char(current, null);
-                    GMarshal.PopUnhandledException();
                     return *current != default;
                 }
 
@@ -805,8 +803,17 @@ namespace GISharp.Runtime
             fixed (char* value_ = value)
             {
                 var len_ = new CLong(value.Length);
+                // (no callbacks, so no exceptions to pop: in a callback, that
+                // would throw one that is to be thrown when the unmanaged
+                // call returns)
                 var ret = g_utf16_to_utf8(value_, len_, null, null, null);
-                GMarshal.PopUnhandledException();
+                if (ret == null)
+                {
+                    throw new ArgumentException(
+                        "Not valid UTF-16 (e.g. a lone surrogate)",
+                        nameof(value)
+                    );
+                }
                 return ret;
             }
         }
@@ -819,6 +826,10 @@ namespace GISharp.Runtime
         /// </param>
         /// <exception name="ArgumentNullException">
         /// <paramref name="value"/> is <c>null</c>.
+        /// </exception>
+        /// <exception name="ArgumentException">
+        /// <paramref name="value"/> is not valid UTF-16 (e.g. it has a lone
+        /// surrogate).
         /// </exception>
         /// <remarks>
         /// <paramref name="value"/> is converted from UTF-16 to UTF-8 and stored
@@ -981,7 +992,6 @@ namespace GISharp.Runtime
                 if (lengthInCharacters == -1)
                 {
                     lengthInCharacters = (int)g_utf8_strlen((byte*)UnsafeHandle, -1).Value;
-                    GMarshal.PopUnhandledException();
                 }
 
                 return lengthInCharacters;
@@ -1019,7 +1029,6 @@ namespace GISharp.Runtime
             var str1_ = (byte*)UnsafeHandle;
             var str2_ = (byte*)(other?.UnsafeHandle ?? IntPtr.Zero);
             var ret = g_strcmp0(str1_, str2_);
-            GMarshal.PopUnhandledException();
             return ret;
         }
 
