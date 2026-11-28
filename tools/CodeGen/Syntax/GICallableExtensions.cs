@@ -7,6 +7,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using GISharp.CodeGen.Gir;
 using GISharp.Runtime;
@@ -160,6 +161,7 @@ namespace GISharp.CodeGen.Syntax
             var block = Block();
             var fixedStatements = new List<FixedStatementSyntax>();
             var cleanupStatements = new List<StatementSyntax>();
+            var asyncCleanupStatements = new List<StatementSyntax>();
 
             // might need to do some extra arg checks first
 
@@ -279,7 +281,8 @@ namespace GISharp.CodeGen.Syntax
                 block = block.AddStatements(
                     arg.GetMarshalManagedToUnmanagedStatements(
                         out var fixedStatement,
-                        cleanupStatements: cleanupStatements
+                        cleanupStatements: cleanupStatements,
+                        asyncCleanupStatements: asyncCleanupStatements
                     )
                 );
                 if (fixedStatement is not null)
@@ -359,6 +362,20 @@ namespace GISharp.CodeGen.Syntax
             }
 
             block = block.AddStatements(ExpressionStatement(invocationExpression));
+
+            // memory used by an async operation is released when it completes
+            if (asyncCleanupStatements.Count > 0)
+            {
+                block = block.AddStatements(
+                    ExpressionStatement(
+                        ParseExpression(
+                            // synchronously, so that it runs when the task
+                            // completes, before an await of it continues
+                            $"completionSource.Task.ContinueWith(_ => {{ {string.Join(" ", asyncCleanupStatements)} }}, {typeof(CancellationToken)}.None, {typeof(TaskContinuationOptions)}.{nameof(TaskContinuationOptions.ExecuteSynchronously)}, {typeof(TaskScheduler)}.Default)"
+                        )
+                    )
+                );
+            }
 
             // If callback scope for any parameter was "call", then we need to
             // free the managed delegate

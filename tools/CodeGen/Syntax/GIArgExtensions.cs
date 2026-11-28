@@ -366,7 +366,8 @@ namespace GISharp.CodeGen.Syntax
             this GIArg arg,
             out FixedStatementSyntax fixedStatement,
             bool declareVariable = true,
-            List<StatementSyntax> cleanupStatements = null
+            List<StatementSyntax> cleanupStatements = null,
+            List<StatementSyntax> asyncCleanupStatements = null
         )
         {
             fixedStatement = null;
@@ -410,6 +411,13 @@ namespace GISharp.CodeGen.Syntax
                     );
                 }
 
+                if (takeData && isAsync)
+                {
+                    throw new NotSupportedException(
+                        "don't know how to transfer ownership of an array in async"
+                    );
+                }
+
                 if (takeData)
                 {
                     expressions.Add(
@@ -422,8 +430,18 @@ namespace GISharp.CodeGen.Syntax
                 var getter = $"{unmanagedCast}{arg.ManagedName}Data_";
                 if (isAsync)
                 {
-                    // TODO: add MemoryHandle to AsyncState and free later.
-                    getter = $"{unmanagedCast}{arg.ManagedName}.Pin().Pointer";
+                    // pinned until the async operation completes
+                    if (asyncCleanupStatements is null)
+                    {
+                        throw new NotSupportedException("pinned memory needs async cleanup");
+                    }
+                    expressions.Add(
+                        ParseExpression($"var {arg.ManagedName}Handle_ = {arg.ManagedName}.Pin()")
+                    );
+                    asyncCleanupStatements.Add(
+                        ExpressionStatement(ParseExpression($"{arg.ManagedName}Handle_.Dispose()"))
+                    );
+                    getter = $"{unmanagedCast}{arg.ManagedName}Handle_.Pointer";
                 }
 
                 expressions.Add(ParseExpression($"{@var}{unmanagedName} = {getter}"));
