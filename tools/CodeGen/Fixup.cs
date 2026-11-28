@@ -1127,6 +1127,22 @@ namespace GISharp.CodeGen
                 element.Name = gi + "function";
             }
 
+            // abstract classes can't be instantiated, so their constructors
+            // (which return an instance of a subclass, e.g.
+            // gdk_texture_new_from_bytes()) are static methods
+
+            foreach (
+                var element in document
+                    .Descendants(gi + "constructor")
+                    .Where(x =>
+                        x.Parent.Name == gi + "class" && x.Parent.Attribute("abstract").AsBool()
+                    )
+                    .ToList()
+            )
+            {
+                element.Name = gi + "function";
+            }
+
             // flag async methods
 
             // (async functions have a glib:finish-func attribute, and usually

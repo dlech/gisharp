@@ -191,5 +191,16 @@ namespace GISharp.Test.CodeGen
                 Is.EqualTo("System.ReadOnlySpan<int>")
             );
         }
+
+        [Test]
+        public void TestConstructorOfAbstractClass()
+        {
+            var ns = NewNamespace();
+            // a static method, since there can't be an instance of the class
+            Assert.That(
+                ns.FindNodeByCIdentifier("test_texture_new_for_point"),
+                Is.TypeOf<Function>()
+            );
+        }
     }
 }
