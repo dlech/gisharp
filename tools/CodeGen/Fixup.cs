@@ -1516,7 +1516,6 @@ namespace GISharp.CodeGen
                 .Descendants()
                 .Where(d =>
                     (d.Name == gi + "function" || d.Name == gi + "method")
-                    && !d.Attribute(gs + "extension-method").AsBool()
                     && !d.Attribute(gs + "pinvoke-only").AsBool()
                     && (
                         d.Attribute("name").Value.StartsWith("get_", StringComparison.Ordinal)
@@ -1527,16 +1526,39 @@ namespace GISharp.CodeGen
                         || !d.Element(gs + "managed-parameters").Elements(gi + "parameter").Any()
                     )
                 );
-            foreach (var element in getters)
+            foreach (var element in getters.ToList())
             {
                 var methodName = element.Attribute(gs + "managed-name").Value;
                 var propertyName = methodName;
-                if (element.Attribute("name").Value.StartsWith("get_", StringComparison.Ordinal))
+                var isGet = element
+                    .Attribute("name")
+                    .Value.StartsWith("get_", StringComparison.Ordinal);
+                if (isGet)
                 {
                     // drop the Get prefix, but not the Is
                     propertyName = propertyName[3..];
                 }
-                else
+
+                // Getters of interfaces (extension methods) become extension
+                // properties, except where the interface has a GObject
+                // property of that name (that classes implementing the
+                // interface must implement), which keeps its getter method.
+                // Other extension methods (e.g. of System.Text.Rune, which
+                // has methods of the same names) stay methods.
+                if (
+                    element.Attribute(gs + "extension-method").AsBool()
+                    && (
+                        element.Parent.Name != gi + "interface"
+                        || element
+                            .Parent.Elements(gi + "property")
+                            .Any(x => x.Attribute(gs + "managed-name")?.Value == propertyName)
+                    )
+                )
+                {
+                    continue;
+                }
+
+                if (!isGet)
                 {
                     // In this case, the name starts with "Is", so add "Get"
                     // prefix to managed name of getter so that it doesn't

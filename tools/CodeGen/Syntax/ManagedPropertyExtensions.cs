@@ -40,8 +40,14 @@ namespace GISharp.CodeGen.Syntax
                 syntax = syntax.AddModifiers(Token(StaticKeyword));
             }
 
+            // the getter and setter of an extension property are (private)
+            // extension methods, called with the receiver of the extension
+            var receiver = property.GetExtensionReceiver()?.ManagedName;
+            var receiverArg = receiver is null ? "" : receiver;
+            var receiverPrefix = receiver is null ? "" : $"{receiver}, ";
+
             var @ref = getter.ReturnValue.IsRefReturn() ? "ref " : "";
-            var getterExpression = ParseExpression($"{@ref}{getter.ManagedName}()");
+            var getterExpression = ParseExpression($"{@ref}{getter.ManagedName}({receiverArg})");
             var getAccessor = AccessorDeclaration(GetAccessorDeclaration)
                 .WithExpressionBody(ArrowExpressionClause(getterExpression))
                 .WithSemicolonToken(Token(SemicolonToken));
@@ -78,7 +84,7 @@ namespace GISharp.CodeGen.Syntax
                 }
 
                 var setterExpression = ParseExpression(
-                    $"{setter.ManagedName}(value{nullForgiving})"
+                    $"{setter.ManagedName}({receiverPrefix}value{nullForgiving})"
                 );
                 var setAccessor = AccessorDeclaration(SetAccessorDeclaration)
                     .WithExpressionBody(ArrowExpressionClause(setterExpression))
@@ -89,6 +95,7 @@ namespace GISharp.CodeGen.Syntax
             else if (
                 gobjectProperty is { IsWriteable: true, IsConstructOnly: false }
                 && property.Getter is not Function
+                && receiver is null
             )
             {
                 // no C setter, but the GObject property can be set
@@ -114,12 +121,27 @@ namespace GISharp.CodeGen.Syntax
         )
         {
             var list = List<MemberDeclarationSyntax>();
+            // extension properties, in one extension block per receiver
+            var extensionBlocks = new Dictionary<string, List<MemberDeclarationSyntax>>();
 
             foreach (var property in properties)
             {
                 try
                 {
-                    list = list.Add(property.GetDeclaration());
+                    var declaration = property.GetDeclaration();
+                    if (property.GetExtensionReceiver() is GIArg receiver)
+                    {
+                        var key = $"{receiver.GetSpecializedManagedType()} {receiver.ManagedName}";
+                        if (!extensionBlocks.TryGetValue(key, out var members))
+                        {
+                            extensionBlocks[key] = members = new();
+                        }
+                        members.Add(declaration);
+                    }
+                    else
+                    {
+                        list = list.Add(declaration);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -127,7 +149,23 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
+            foreach (var (receiver, members) in extensionBlocks)
+            {
+                var block = (TypeDeclarationSyntax)
+                    ParseMemberDeclaration($"extension({receiver})\n{{\n}}\n")!;
+                list = list.Add(block.AddMembers(members.ToArray()));
+            }
+
             return list;
         }
+
+        /// <summary>
+        /// Gets the instance parameter of the getter if the property is an
+        /// extension property.
+        /// </summary>
+        static GIArg GetExtensionReceiver(this ManagedProperty property) =>
+            property.Getter is Method { IsExtensionMethod: true } method
+                ? method.Parameters.InstanceParameter
+                : null;
     }
 }

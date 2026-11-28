@@ -14,6 +14,8 @@ namespace GISharp.CodeGen.Syntax
 {
     public static class DocExtensions
     {
+        static readonly System.Xml.Linq.XNamespace gs = Globals.GISharpNamespace;
+
         /// <summary>
         /// Gets the documentation comment trivia list for this item.
         /// </summary>
@@ -141,21 +143,25 @@ namespace GISharp.CodeGen.Syntax
                 foreach (Match p in paramRefs.OrderByDescending(x => x.Value.Length))
                 {
                     var callable = doc.Ancestors.OfType<GICallable>().SingleOrDefault();
+                    var isPropertyDoc = false;
                     if (callable is null)
                     {
                         var property = doc.Ancestors.OfType<ManagedProperty>().SingleOrDefault();
                         if (property is not null)
                         {
                             callable = property.Getter;
+                            isPropertyDoc = true;
                         }
                     }
                     if (callable is not null)
                     {
-                        // if this is an instance parameter, replace it with "this instance'
+                        // if this is an instance parameter, replace it with "this
+                        // instance" (also the receiver of an extension property, but
+                        // not of an extension method, where it is a parameter)
                         var instanceParam = callable.Parameters.InstanceParameter;
                         if (
                             instanceParam?.GirName == p.Value[1..]
-                            && !(callable is Method m && m.IsExtensionMethod)
+                            && (isPropertyDoc || !(callable is Method m && m.IsExtensionMethod))
                         )
                         {
                             builder.Replace(p.Value, $"this instance");
@@ -275,6 +281,26 @@ namespace GISharp.CodeGen.Syntax
                             // constructors are special
                             method = parent.GirName;
                         }
+                        // getters and setters of properties are private:
+                        // refer to the property
+                        var propertyName = callable
+                            .Element.Attribute(gs + "property-getter-for")
+                            ?.Value
+                            ?? callable.Element.Attribute(gs + "property-setter-for")?.Value;
+                        if (propertyName is not null)
+                        {
+                            // (extension properties are members of their
+                            // extension block)
+                            var receiver = callable
+                                is Method { IsExtensionMethod: true } extensionMethod
+                                ? $"extension({extensionMethod.Parameters.InstanceParameter.GetSpecializedManagedType()})."
+                                : "";
+                            builder.Replace(
+                                $"{f.Value}()",
+                                $"<see cref=\"{parent.GirName}.{receiver}{propertyName}\"/>"
+                            );
+                            continue;
+                        }
                         static string getManagedType(GIArg arg)
                         {
                             var type = arg.GetSpecializedManagedType();
@@ -317,10 +343,13 @@ namespace GISharp.CodeGen.Syntax
                         }
                         method +=
                             $"({string.Join(",", parameters.Select(x => getManagedType(x)))})";
-                        builder.Replace(
-                            $"{f.Value}()",
-                            $"<see cref=\"{parent.GirName}.{method}\"/>"
-                        );
+                        // static functions of interfaces are members of the
+                        // interface, its methods of its static class
+                        var owner =
+                            parent is Interface && callable is Function
+                                ? parent.ManagedName
+                                : parent.GirName;
+                        builder.Replace($"{f.Value}()", $"<see cref=\"{owner}.{method}\"/>");
                     }
                 }
             }

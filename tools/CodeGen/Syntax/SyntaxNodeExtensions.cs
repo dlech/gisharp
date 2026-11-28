@@ -13,8 +13,11 @@ namespace GISharp.CodeGen.Syntax
     {
         static string GetQualifiedName(MemberDeclarationSyntax member, SyntaxToken identifier)
         {
-            var typeDecl = (BaseTypeDeclarationSyntax)
-                member.Ancestors().First(x => x is BaseTypeDeclarationSyntax);
+            // (members of an extension block are members of its class)
+            var typeDecl = member
+                .Ancestors()
+                .OfType<BaseTypeDeclarationSyntax>()
+                .First(x => x is not ExtensionBlockDeclarationSyntax);
             return $"{typeDecl.Identifier.Text}.{identifier.Text}";
         }
 
