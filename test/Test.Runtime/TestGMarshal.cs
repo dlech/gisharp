@@ -211,6 +211,10 @@ namespace GISharp.Test.Runtime
             Assert.That(() => new Filename((string)null!), Throws.ArgumentNullException);
             // the conversions too
             Assert.That(
+                () => ((string)null!).ToUtf8(),
+                Throws.ArgumentNullException.With.Property("ParamName").EqualTo("str")
+            );
+            Assert.That(
                 () => (Utf8)(string)null!,
                 Throws.ArgumentNullException.With.Property("ParamName").EqualTo("str")
             );

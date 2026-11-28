@@ -1300,8 +1300,16 @@ namespace GISharp.Runtime
         /// <summary>
         /// Converts a managed UTF-16 string to an unmanaged UTF-8 string.
         /// </summary>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="str"/> is <c>null</c>.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// <paramref name="str"/> is not valid UTF-16 (e.g. it has a lone
+        /// surrogate).
+        /// </exception>
         public static Utf8 ToUtf8(this string str)
         {
+            ArgumentNullException.ThrowIfNull(str);
             return new Utf8(str);
         }
     }

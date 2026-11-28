@@ -52,8 +52,12 @@ namespace GISharp.Lib.GLib
         /// <exception cref="Error.Exception">
         /// On error
         /// </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="utf8string"/> is <c>null</c>.
+        /// </exception>
         public static Filename FromUtf8(Utf8 utf8string)
         {
+            ArgumentNullException.ThrowIfNull(utf8string);
             var utf8string_ = (byte*)utf8string.UnsafeHandle;
             var error_ = default(Error.UnmanagedStruct*);
             var ret_ = g_filename_from_utf8(utf8string_, -1, null, null, &error_);
