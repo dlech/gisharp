@@ -567,15 +567,7 @@ namespace GISharp.CodeGen.Syntax
                                 ns.FindNodeByCIdentifier($"{x.ToUpperInvariant()}_{parts[1]}")
                             )
                             .FirstOrDefault(x => x is not null);
-                        if (constant is not GIBase { ParentNode: GIBase parent } member)
-                        {
-                            return null;
-                        }
-                        var qualifier =
-                            member.Namespace.Name == current.Name
-                                ? ""
-                                : $"{member.Namespace.Name}.";
-                        return $"{qualifier}{parent.ManagedName}.{member.ManagedName}";
+                        return GetConstantCref(constant as GIBase, current);
                     }
                     default:
                         // e.g. signals and virtual methods
@@ -590,6 +582,21 @@ namespace GISharp.CodeGen.Syntax
             {
                 return null;
             }
+        }
+
+        /// <summary>
+        /// Gets the cref of a constant (a member of the type that it was
+        /// moved to by the fixup), or <c>null</c>.
+        /// </summary>
+        static string GetConstantCref(GIBase constant, Namespace current)
+        {
+            if (constant is not { ParentNode: GIBase parent })
+            {
+                return null;
+            }
+            var qualifier =
+                constant.Namespace.Name == current.Name ? "" : $"{constant.Namespace.Name}.";
+            return $"{qualifier}{parent.ManagedName}.{constant.ManagedName}";
         }
 
         /// <summary>
@@ -779,9 +786,54 @@ namespace GISharp.CodeGen.Syntax
             if (integerLimits.TryGetValue(typeName ?? "", out var limits))
             {
                 // the minimum of an unsigned type is 0, the C# default
-                return value == limits.Max ? constant(limits.Type, "MaxValue")
-                    : value == limits.Min && limits.Min != "0" ? constant(limits.Type, "MinValue")
+                var limit =
+                    value == limits.Max ? "MaxValue"
+                    : value == limits.Min && limits.Min != "0" ? "MinValue"
                     : null;
+                if (limit is null)
+                {
+                    return null;
+                }
+                // a limit is often a special value with a constant of its own
+                // in the API (e.g. GTK_INVALID_LIST_POSITION), which says what
+                // it means, unless that constant is the limit itself (e.g.
+                // G_MAXUINT32)
+                var ns = property.Namespace;
+                var constants = ns
+                    .Element.Descendants(gi + "constant")
+                    .Where(x =>
+                        x.Attribute("value")?.Value == value
+                        && x.Element(gi + "type")?.Attribute("name")?.Value == typeName
+                        && !Regex.IsMatch(x.Attribute("name")?.Value ?? "", "^(MAX|MIN)[A-Z0-9]*$")
+                    )
+                    .ToList();
+                if (
+                    constants.Count == 1
+                    // not a private one, in the docs of public API
+                    && !(
+                        constants[0].Attribute(gs + "access-modifiers")?.Value.Contains("private")
+                        ?? false
+                    )
+                    && constants[0].Attribute((XNamespace)Globals.CNamespace + "type")?.Value
+                        is string cType
+                )
+                {
+                    GirNode node;
+                    try
+                    {
+                        node = ns.FindNodeByCIdentifier(cType);
+                    }
+                    catch (System.InvalidOperationException)
+                    {
+                        // more than one with that C identifier
+                        node = null;
+                    }
+                    if (GetConstantCref(node as GIBase, ns) is string cref)
+                    {
+                        return $"<see cref=\"{cref}\"/>";
+                    }
+                }
+                return constant(limits.Type, limit);
             }
             if (
                 typeName is "gdouble" or "gfloat"

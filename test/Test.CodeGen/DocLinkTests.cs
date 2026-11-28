@@ -63,8 +63,16 @@ namespace GISharp.Test.CodeGen
                         <doc xml:space="preserve">The max-count.</doc>
                         <type name="gint64"/>
                       </property>
-                      <property name="max-size" writable="1" transfer-ownership="none" default-value="4294967295">
+                      <property name="max-size" writable="1" transfer-ownership="none" default-value="18446744073709551615">
                         <doc xml:space="preserve">The max-size.</doc>
+                        <type name="guint64"/>
+                      </property>
+                      <property name="max-depth" writable="1" transfer-ownership="none" default-value="2147483647">
+                        <doc xml:space="preserve">The max-depth.</doc>
+                        <type name="gint"/>
+                      </property>
+                      <property name="position" writable="1" transfer-ownership="none" default-value="4294967295">
+                        <doc xml:space="preserve">The position.</doc>
                         <type name="guint"/>
                       </property>
                       <property name="min-offset" writable="1" transfer-ownership="none" default-value="-2147483648">
@@ -91,6 +99,18 @@ namespace GISharp.Test.CodeGen
                         <doc xml:space="preserve">The shade.&#10;</doc>
                         <type name="Color"/>
                       </property>
+                      <!-- (moved to a type by a fixup, else it is not generated) -->
+                      <constant name="INVALID_POSITION" value="4294967295" c:type="TEST_INVALID_POSITION">
+                        <type name="guint" c:type="guint"/>
+                      </constant>
+                      <!-- private -->
+                      <constant name="UNSET" value="2147483647" c:type="TEST_UNSET" xmlns:gs="http://gisharp.org/introspection/gisharp/1.0" gs:access-modifiers="private">
+                        <type name="gint" c:type="gint"/>
+                      </constant>
+                      <!-- the limit itself -->
+                      <constant name="MAXINT64" value="9223372036854775807" c:type="TEST_MAXINT64">
+                        <type name="gint64" c:type="gint64"/>
+                      </constant>
                       <glib:signal name="changed" when="last">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                       </glib:signal>
@@ -162,7 +182,11 @@ namespace GISharp.Test.CodeGen
         [TestCase("count", "The default value is 9007199254740993.")]
         // the C# constants for the limits
         [TestCase("max-count", "The default value is <see cref=\"long.MaxValue\"/>.")]
-        [TestCase("max-size", "The default value is <see cref=\"uint.MaxValue\"/>.")]
+        [TestCase("max-size", "The default value is <see cref=\"ulong.MaxValue\"/>.")]
+        // the constant of the API for it
+        // not a private constant
+        [TestCase("max-depth", "The default value is <see cref=\"int.MaxValue\"/>.")]
+        [TestCase("position", "The default value is <see cref=\"Thing.InvalidPosition\"/>.")]
         [TestCase("min-offset", "The default value is <see cref=\"int.MinValue\"/>.")]
         [TestCase("max-ratio", "The default value is <see cref=\"double.MaxValue\"/>.")]
         [TestCase("min-scale", "The default value is <see cref=\"float.MinValue\"/>.")]
