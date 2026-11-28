@@ -164,7 +164,14 @@ namespace GISharp.CodeGen.Syntax
                             && (isPropertyDoc || !(callable is Method m && m.IsExtensionMethod))
                         )
                         {
-                            builder.Replace(p.Value, $"this instance");
+                            // "the @file" is "this instance" (not "the this instance")
+                            var replaced = Regex.Replace(
+                                builder.ToString(),
+                                $@"\b([Tt]he|[Aa]n?)\s+{Regex.Escape(p.Value)}\b",
+                                x => char.IsUpper(x.Value[0]) ? "This instance" : "this instance"
+                            );
+                            builder.Clear().Append(replaced);
+                            builder.Replace(p.Value, "this instance");
                             continue;
                         }
 
