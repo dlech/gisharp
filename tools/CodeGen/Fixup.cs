@@ -1616,6 +1616,13 @@ namespace GISharp.CodeGen
                     && (
                         d.Attribute("name").Value.StartsWith("get_", StringComparison.Ordinal)
                         || d.Attribute("name").Value.StartsWith("is_", StringComparison.Ordinal)
+                        // the getter of a GObject property whose method would
+                        // have the name of the property (e.g. gtk_widget_has_focus()
+                        // of "has-focus")
+                        || (
+                            d.Attribute(glib + "get-property")?.Value is string property
+                            && property.ToPascalCase() == d.Attribute(gs + "managed-name")?.Value
+                        )
                     )
                     && (
                         d.Element(gs + "managed-parameters") is null
@@ -1664,7 +1671,7 @@ namespace GISharp.CodeGen
 
                 if (!isGet)
                 {
-                    // In this case, the name starts with "Is", so add "Get"
+                    // In this case, the name starts with "Is" (or e.g. "Has"), so add "Get"
                     // prefix to managed name of getter so that it doesn't
                     // conflict with the property name.
                     methodName = "Get" + methodName;

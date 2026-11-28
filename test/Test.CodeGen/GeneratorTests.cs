@@ -319,6 +319,26 @@ namespace GISharp.Test.CodeGen
         }
 
         [Test]
+        public void TestGetterThatHasTheNameOfTheProperty()
+        {
+            var ns = NewNamespace();
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            var hasFocus = (GIBase)ns.FindNodeByCIdentifier("test_texture_has_focus");
+            Assert.That(hasFocus.ManagedName, Is.EqualTo("GetHasFocus"));
+            Assert.That(
+                texture.ManagedProperties.Select(x => x.ManagedName),
+                Does.Contain("HasFocus")
+            );
+            // (not one that has another name)
+            var refFormats = (GIBase)ns.FindNodeByCIdentifier("test_texture_ref_formats");
+            Assert.That(refFormats.ManagedName, Is.EqualTo("RefFormats"));
+            Assert.That(
+                texture.ManagedProperties.Select(x => x.ManagedName),
+                Does.Not.Contain("RefFormats")
+            );
+        }
+
+        [Test]
         public void TestSignalOfInterfaceOfParent()
         {
             var ns = NewNamespace();
