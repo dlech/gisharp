@@ -5,6 +5,9 @@ GISharp Fixup File Format
 General
 =======
 
+* Files in ``gir-fixup/`` are applied with ``_default.yml`` first, then the
+  remaining files in ordinal order of their file names.
+
 * Uses YAML markup, so normal YAML rules apply, e.g. ``#`` denotes comment, etc.
 * The file consists of a sequence of commands (so each item in the sequence
   starts with ``-``).
@@ -156,6 +159,10 @@ Commands
               An XPath to one or more existing elements
     Description
         Replaces the name of the elements that match the XPath with the new name.
+        When the first ``parameter`` of a callable is changed to
+        ``instance-parameter``, the ``closure``, ``destroy`` and array
+        ``length`` indices of the remaining parameters are adjusted
+        automatically.
 
 ``!move-element``
     Parameters

@@ -219,7 +219,7 @@ namespace GISharp.CodeGen
                             var attribute = element.Attribute(setAttrNamespace + setAttrLocalName);
                             if (setAttr.Value is null)
                             {
-                                attribute.Remove();
+                                attribute?.Remove();
                             }
                             else
                             {
@@ -274,11 +274,10 @@ namespace GISharp.CodeGen
                             elementLocalName = elementParts[1];
                             elementNamespace = Manager.LookupNamespace(elementParts[0]);
                         }
-                        var elementsToChange = document.XPathSelectElements(
-                            changeElement.Xpath,
-                            Manager
-                        );
-                        if (elementsToChange is null)
+                        var elementsToChange = document
+                            .XPathSelectElements(changeElement.Xpath, Manager)
+                            .ToList();
+                        if (elementsToChange.Count == 0)
                         {
                             logger.LogWarning(
                                 "Could not find elements matching '{XPath}'",
@@ -288,7 +287,20 @@ namespace GISharp.CodeGen
                         }
                         foreach (var element in elementsToChange)
                         {
+                            var oldName = element.Name;
                             element.Name = elementNamespace + elementLocalName;
+
+                            // Turning the first parameter into the instance
+                            // parameter shifts the indices that the remaining
+                            // parameters use to refer to each other.
+                            if (
+                                oldName == gi + "parameter"
+                                && element.Name == gi + "instance-parameter"
+                                && !element.ElementsBeforeSelf().Any()
+                            )
+                            {
+                                ShiftParameterIndices(element.Parent.Parent, -1);
+                            }
                         }
                         break;
                     case MoveElement moveElement:
@@ -388,6 +400,37 @@ namespace GISharp.CodeGen
                     .Attribute("name")
                     .AsString("")
                     .EndsWith("_autoptr", StringComparison.Ordinal);
+            }
+        }
+
+        /// <summary>
+        /// Adjusts closure/destroy/length parameter indices of a callable.
+        /// </summary>
+        static void ShiftParameterIndices(XElement callable, int delta)
+        {
+            var attrs = callable
+                .Elements(gi + "parameters")
+                .Elements(gi + "parameter")
+                .Concat(callable.Elements(gi + "return-value"))
+                .SelectMany(p =>
+                    p.Attributes("closure")
+                        .Concat(p.Attributes("destroy"))
+                        .Concat(p.Descendants(gi + "array").Attributes("length"))
+                )
+                .ToList();
+            foreach (var attr in attrs)
+            {
+                if (!int.TryParse(attr.Value, out var index))
+                {
+                    continue;
+                }
+                if (index + delta < 0)
+                {
+                    // referred to the parameter that was removed from the list
+                    attr.Remove();
+                    continue;
+                }
+                attr.Value = (index + delta).ToString();
             }
         }
 
@@ -568,7 +611,8 @@ namespace GISharp.CodeGen
             foreach (
                 var element in document
                     .Descendants(gi + "record")
-                    .Where(x => x.Attribute("name").Value.EndsWith("Private"))
+                    // anonymous records (e.g. inside unions) have no name
+                    .Where(x => x.Attribute("name")?.Value.EndsWith("Private") == true)
             )
             {
                 if (element.Attribute("introspectable") is not null)
@@ -940,6 +984,12 @@ namespace GISharp.CodeGen
                 }
 
                 name = camelCase ? name.ToCamelCase() : name.ToPascalCase();
+
+                // C# identifiers can't start with a digit (e.g. GTK_LICENSE_0BSD)
+                if (name.Length > 0 && char.IsAsciiDigit(name[0]))
+                {
+                    name = "_" + name;
+                }
 
                 element.SetAttributeValue(gs + "managed-name", name);
             }

@@ -109,6 +109,71 @@ namespace GISharp.CodeGen
             return code;
         }
 
+        /// <summary>
+        /// Finds a .gir file by repository name (e.g. "Cairo-1.0"). The lookup
+        /// is case-insensitive since some file names differ in case from the
+        /// namespace (e.g. cairo-1.0.gir).
+        /// </summary>
+        private static string FindGirFile(DirectoryInfo girDir, string repositoryName)
+        {
+            var fileName = repositoryName + ".gir";
+            var dirs = girDir is not null
+                ? new[] { girDir.FullName }
+                : new[] { Freedesktop.Xdg.BaseDirectory.DataHome }
+                    .Concat(Freedesktop.Xdg.BaseDirectory.DataDirs)
+                    .Select(d => Path.Combine(d, "gir-1.0"));
+
+            foreach (var dir in dirs.Where(Directory.Exists))
+            {
+                // prefer an exact match so the result doesn't depend on enumeration order
+                var exact = Path.Combine(dir, fileName);
+                if (File.Exists(exact))
+                {
+                    return exact;
+                }
+
+                var match = Directory
+                    .EnumerateFiles(dir, "*.gir")
+                    .FirstOrDefault(
+                        f =>
+                            string.Equals(
+                                Path.GetFileName(f),
+                                fileName,
+                                StringComparison.OrdinalIgnoreCase
+                            )
+                    );
+                if (match is not null)
+                {
+                    return match;
+                }
+            }
+
+            return Path.Combine(girDir?.FullName ?? "gir-1.0", fileName);
+        }
+
+        /// <summary>
+        /// Finds a project directory by repository name. The lookup is
+        /// case-insensitive (e.g. the cairo-1.0 include is the Cairo-1.0
+        /// project), preferring an exact match.
+        /// </summary>
+        private static string FindProjectDirectory(string parent, string repositoryName)
+        {
+            var exact = Path.Combine(parent, repositoryName);
+            if (Directory.Exists(exact) || !Directory.Exists(parent))
+            {
+                return exact;
+            }
+            return Directory
+                    .EnumerateDirectories(parent)
+                    .FirstOrDefault(d =>
+                        string.Equals(
+                            Path.GetFileName(d),
+                            repositoryName,
+                            StringComparison.OrdinalIgnoreCase
+                        )
+                    ) ?? exact;
+        }
+
         private static int Run(
             string command,
             string project,
@@ -136,12 +201,7 @@ namespace GISharp.CodeGen
 
             var projectFilePath = Path.GetFullPath(project);
             var repositoryName = Path.GetFileNameWithoutExtension(projectFilePath);
-            var girFilePath = Path.Combine(girDir?.FullName ?? "gir-1.0", repositoryName + ".gir");
-            if (!Path.IsPathRooted(girFilePath))
-            {
-                girFilePath =
-                    Freedesktop.Xdg.BaseDirectory.FindDataFile(girFilePath) ?? girFilePath;
-            }
+            var girFilePath = FindGirFile(girDir, repositoryName);
 
             // load the GIR XML file
 
@@ -206,7 +266,14 @@ namespace GISharp.CodeGen
             logger.LogInformation($"Loading fixup file(s)...");
             var commands = new Generic.List<Fixup.Command>();
 
-            foreach (var file in Directory.EnumerateFiles(fixupDirPath, "*.yml"))
+            // Order matters: _default.yml first, then the rest in a stable
+            // (ordinal) order. Directory enumeration order is filesystem-specific.
+            var fixupFiles = Directory
+                .EnumerateFiles(fixupDirPath, "*.yml")
+                .OrderBy(f => Path.GetFileName(f) == "_default.yml" ? 0 : 1)
+                .ThenBy(f => Path.GetFileName(f), StringComparer.Ordinal);
+
+            foreach (var file in fixupFiles)
             {
                 try
                 {
@@ -220,6 +287,7 @@ namespace GISharp.CodeGen
                         ex.Message,
                         file
                     );
+                    return 1;
                 }
             }
 
@@ -243,7 +311,10 @@ namespace GISharp.CodeGen
             {
                 foreach (var include in doc.GetIncludes())
                 {
-                    var includePath = Path.Combine(projectDirPath, "..", include, "gir.xml");
+                    var includePath = Path.Combine(
+                        FindProjectDirectory(Path.Combine(projectDirPath, ".."), include),
+                        "gir.xml"
+                    );
                     var includeRepository = XDocument.Load(includePath);
                     TypeResolver.AddRepository(new Repository(includeRepository));
                     resolveReferences(includeRepository);
