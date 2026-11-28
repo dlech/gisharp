@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -85,6 +86,27 @@ namespace GISharp.Runtime
     public unsafe class CPtrArray<T> : CPtrArray, IReadOnlyList<T>
         where T : IOpaque?
     {
+        // frees the elements, from [PtrArrayFreeFunc] of T or a base class
+        static readonly delegate* unmanaged[Cdecl]<IntPtr, void> elementFreeFunc =
+            GetElementFreeFunc();
+
+        static delegate* unmanaged[Cdecl]<IntPtr, void> GetElementFreeFunc()
+        {
+            const BindingFlags flags =
+                BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+            for (var type = typeof(T); type is not null; type = type.BaseType)
+            {
+                var method = type.GetMethods(flags)
+                    .SingleOrDefault(m => m.IsDefined(typeof(PtrArrayFreeFuncAttribute), false));
+                if (method is not null)
+                {
+                    return (delegate* unmanaged[Cdecl]<IntPtr, void>)
+                        GMarshal.GetUnmanagedFunctionPointer(method);
+                }
+            }
+            return null;
+        }
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>
@@ -94,16 +116,37 @@ namespace GISharp.Runtime
         {
             if (ownership != Transfer.Full)
             {
+                this.handle = IntPtr.Zero;
                 GC.SuppressFinalize(this);
                 throw new NotSupportedException("owned array must own everything");
+            }
+            if (elementFreeFunc is null)
+            {
+                this.handle = IntPtr.Zero;
+                GC.SuppressFinalize(this);
+                throw new NotSupportedException(
+                    $"Can't own elements of type {typeof(T)} (no free function)"
+                );
             }
         }
 
         /// <inheritdoc/>
         protected override void Dispose(bool disposing)
         {
-            // TODO: need to call free function on each element
+            if (handle != IntPtr.Zero)
+            {
+                var data = (IntPtr*)handle;
+                for (var i = 0; i < Length; i++)
+                {
+                    if (data[i] != IntPtr.Zero)
+                    {
+                        elementFreeFunc(data[i]);
+                    }
+                }
+            }
             base.Dispose(disposing);
+            // freeing an element (e.g. the last unref) can run callbacks
+            GMarshal.PopUnhandledException(disposing);
         }
 
         /// <summary>

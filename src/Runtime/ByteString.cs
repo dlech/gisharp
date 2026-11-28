@@ -3,6 +3,7 @@
 
 using System;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace GISharp.Runtime
@@ -77,6 +78,14 @@ namespace GISharp.Runtime
 
         [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
         static extern byte* g_strdup(byte* ptr);
+
+        [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern void g_free(IntPtr mem);
+
+        // frees elements of containers (e.g. CPtrArray<Filename>)
+        [PtrArrayFreeFunc]
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        static void FreeElement(IntPtr mem) => g_free(mem);
 
         /// <inheritdoc/>
         protected override void Dispose(bool disposing)
