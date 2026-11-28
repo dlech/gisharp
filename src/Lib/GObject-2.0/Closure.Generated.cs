@@ -647,10 +647,10 @@ namespace GISharp.Lib.GObject
             if (handle != System.IntPtr.Zero)
             {
                 g_closure_unref((UnmanagedStruct*)handle);
-                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
 
             base.Dispose(disposing);
+            GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
         }
     }
 }

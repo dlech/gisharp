@@ -38,10 +38,10 @@ GISharp.Lib.GIRepository.Typelib.UnmanagedStruct* typelib);
             if (handle != System.IntPtr.Zero)
             {
                 g_typelib_free((UnmanagedStruct*)handle);
-                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
 
             base.Dispose(disposing);
+            GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("girepository-1.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]

@@ -159,10 +159,10 @@ namespace GISharp.Lib.GLib
             if (handle != System.IntPtr.Zero)
             {
                 g_error_free((UnmanagedStruct*)handle);
-                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
 
             base.Dispose(disposing);
+            GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
         }
 
         /// <summary>

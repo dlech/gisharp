@@ -224,10 +224,10 @@ namespace GISharp.Lib.Gio
             if (handle != System.IntPtr.Zero)
             {
                 g_file_attribute_info_list_unref((UnmanagedStruct*)handle);
-                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
 
             base.Dispose(disposing);
+            GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
         }
     }
 }

@@ -686,10 +686,10 @@ byte* typeString);
             if (handle != System.IntPtr.Zero)
             {
                 g_variant_type_free((UnmanagedStruct*)handle);
-                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
 
             base.Dispose(disposing);
+            GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
         }
 
         /// <summary>
