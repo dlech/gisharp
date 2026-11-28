@@ -743,48 +743,37 @@ namespace GISharp.Lib.GLib
             : this((IntPtr)NewTuple(children), Transfer.None) { }
 
         /// <summary>
-        /// Parses a #GVariant from a text representation.
+        /// Parses a <see cref="Variant"/> from a text representation.
         /// </summary>
         /// <remarks>
-        /// A single #GVariant is parsed from the content of @text.
-        ///
-        /// The format is described [here][gvariant-text].
-        ///
-        /// The memory at @limit will never be accessed and the parser behaves as
-        /// if the character at @limit is the nul terminator.  This has the
-        /// effect of bounding @text.
-        ///
-        /// If @endptr is non-%NULL then @text is permitted to contain data
-        /// following the value that this function parses and @endptr will be
-        /// updated to point to the first character past the end of the text
-        /// parsed by this function.  If @endptr is %NULL and there is extra data
-        /// then an error is returned.
-        ///
-        /// If @type is non-%NULL then the value will be parsed to have that
-        /// type.  This may result in additional parse errors (in the case that
-        /// the parsed value doesn't fit the type) but may also result in fewer
-        /// errors (in the case that the type would have been ambiguous, such as
-        /// with empty arrays).
-        ///
-        /// In the event that the parsing is successful, the resulting #GVariant
-        /// is returned. It is never floating, and must be freed with
-        /// g_variant_unref().
-        ///
-        /// In case of any error, %NULL will be returned.  If @error is non-%NULL
-        /// then it will be set to reflect the error that occurred.
-        ///
+        /// <para>
+        /// A single <see cref="Variant"/> is parsed from the content of
+        /// <paramref name="text"/>, which must not contain anything after it.
+        /// </para>
+        /// <para>
+        /// If <paramref name="type"/> is not <c>null</c> then the value will be
+        /// parsed to have that type. This may result in additional parse errors
+        /// (in the case that the parsed value doesn't fit the type) but may also
+        /// result in fewer errors (in the case that the type would have been
+        /// ambiguous, such as with empty arrays).
+        /// </para>
+        /// <para>
         /// Officially, the language understood by the parser is "any string
-        /// produced by g_variant_print()".
+        /// produced by <see cref="Print(bool)"/>".
+        /// </para>
         /// </remarks>
         /// <param name="type">
-        /// a #GVariantType, or %NULL
+        /// a <see cref="VariantType"/>, or <c>null</c>
         /// </param>
         /// <param name="text">
-        /// a string containing a GVariant in text form
+        /// a string containing a <see cref="Variant"/> in text form
         /// </param>
         /// <returns>
-        /// a non-floating reference to a #GVariant, or %NULL
+        /// the parsed value
         /// </returns>
+        /// <exception cref="Error.Exception">
+        /// if <paramref name="text"/> can't be parsed
+        /// </exception>
         public static Variant Parse(VariantType? type, UnownedUtf8 text)
         {
             var type_ = (VariantType.UnmanagedStruct*)(type?.UnsafeHandle ?? IntPtr.Zero);

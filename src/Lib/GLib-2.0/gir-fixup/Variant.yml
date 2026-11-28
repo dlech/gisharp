@@ -25,7 +25,11 @@
 - !set-attribute
   name: gs:pinvoke-only
   value: 1
-  xpath: gi:repository/gi:namespace/gi:record[@name='Variant']/gi:method[@name='parse' or @name='store']
+  xpath: gi:repository/gi:namespace/gi:record[@name='Variant']/gi:method[@name='store']
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='Variant']/gi:function[@name='parse']
 
 # custom types
 - !set-attribute

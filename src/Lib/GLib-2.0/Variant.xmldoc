@@ -779,74 +779,6 @@ a normal C nul-terminated string
 </returns>
 </member>
 
-<member name='Variant.Parse(GISharp.Lib.GLib.VariantType?,string,string?,string?)'>
-<summary>
-Parses a <see cref="Variant"/> from a text representation.
-</summary>
-<remarks>
-<para>
-A single <see cref="Variant"/> is parsed from the content of <paramref name="text"/>.
-</para>
-<para>
-The format is described [here][gvariant-text].
-</para>
-<para>
-The memory at <paramref name="limit"/> will never be accessed and the parser behaves as
-if the character at <paramref name="limit"/> is the nul terminator.  This has the
-effect of bounding <paramref name="text"/>.
-</para>
-<para>
-If <paramref name="endptr"/> is non-<c>null</c> then <paramref name="text"/> is permitted to contain data
-following the value that this function parses and <paramref name="endptr"/> will be
-updated to point to the first character past the end of the text
-parsed by this function.  If <paramref name="endptr"/> is <c>null</c> and there is extra data
-then an error is returned.
-</para>
-<para>
-If <paramref name="type"/> is non-<c>null</c> then the value will be parsed to have that
-type.  This may result in additional parse errors (in the case that
-the parsed value doesn't fit the type) but may also result in fewer
-errors (in the case that the type would have been ambiguous, such as
-with empty arrays).
-</para>
-<para>
-In the event that the parsing is successful, the resulting <see cref="Variant"/>
-is returned.
-</para>
-<para>
-In case of any error, <c>null</c> will be returned.  If <see cref="GISharp.Lib.GLib.Error.Exception"/> is non-<c>null</c>
-then it will be set to reflect the error that occurred.
-</para>
-<para>
-Officially, the language understood by the parser is "any string
-produced by <see cref="Variant.Print(bool)"/>".
-</para>
-<para>
-There may be implementation specific restrictions on deeply nested values,
-which would result in a <see cref="VariantParseError.Recursion"/> error. <see cref="Variant"/> is
-guaranteed to handle nesting up to at least 64 levels.
-</para>
-</remarks>
-<param name="type">
-a <see cref="VariantType"/>, or <c>null</c>
-</param>
-<param name="text">
-a string containing a GVariant in text form
-</param>
-<param name="limit">
-a pointer to the end of <paramref name="text"/>, or <c>null</c>
-</param>
-<param name="endptr">
-a location to store the end pointer, or <c>null</c>
-</param>
-<returns>
-a non-floating reference to a <see cref="Variant"/>, or <c>null</c>
-</returns>
-<exception name="GISharp.Lib.GLib.Error.Exception">
-On error
-</exception>
-</member>
-
 <member name='Variant.ParserGetErrorQuark()'>
 <summary>
 Same as g_variant_error_quark().
@@ -1019,7 +951,7 @@ the value of the dictionary key, or <c>null</c>
 
 <member name='Variant.Print(bool)'>
 <summary>
-Pretty-prints this instance in the format understood by <see cref="Variant.Parse(GISharp.Lib.GLib.VariantType,string,string,string)"/>.
+Pretty-prints this instance in the format understood by <see cref="Variant.Parse(GISharp.Lib.GLib.VariantType,GISharp.Runtime.UnownedUtf8)"/>.
 </summary>
 <remarks>
 <para>
