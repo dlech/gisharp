@@ -1,0 +1,36 @@
+<declaration>
+
+<member name='MemoryTexture.MemoryTexture(int,int,GISharp.Lib.Gdk.MemoryFormat,GISharp.Lib.GLib.Bytes,int)'>
+<summary>
+Creates a new texture for a blob of image data.
+</summary>
+<remarks>
+<para>
+The `GBytes` must contain <paramref name="stride"/> × <paramref name="height"/> pixels
+in the given format.
+</para>
+</remarks>
+<param name="width">
+the width of the texture
+</param>
+<param name="height">
+the height of the texture
+</param>
+<param name="format">
+the format of the data
+</param>
+<param name="bytes">
+the `GBytes` containing the pixel data
+</param>
+<param name="stride">
+rowstride for the data
+</param>
+</member>
+
+<member name='MemoryTexture'>
+<summary>
+A `GdkTexture` representing image data in memory.
+</summary>
+</member>
+
+</declaration>

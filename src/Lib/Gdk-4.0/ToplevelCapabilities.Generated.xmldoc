@@ -1,0 +1,62 @@
+<declaration>
+
+<member name='ToplevelCapabilities.EdgeConstraints'>
+<summary>
+Whether tiled window states are supported.
+</summary>
+</member>
+
+<member name='ToplevelCapabilities.InhibitShortcuts'>
+<summary>
+Whether inhibiting system shortcuts is supported.
+See <c>Gdk.Toplevel.inhibit_system_shortcuts</c>.
+</summary>
+</member>
+
+<member name='ToplevelCapabilities.TitlebarGestures'>
+<summary>
+Whether titlebar gestures are supported.
+See <c>Gdk.Toplevel.titlebar_gesture</c>.
+</summary>
+</member>
+
+<member name='ToplevelCapabilities.WindowMenu'>
+<summary>
+Whether showing the window menu is supported.
+See <c>Gdk.Toplevel.show_window_menu</c>.
+</summary>
+</member>
+
+<member name='ToplevelCapabilities.Maximize'>
+<summary>
+Whether the toplevel can be maximized.
+</summary>
+</member>
+
+<member name='ToplevelCapabilities.Fullscreen'>
+<summary>
+Whether the toplevel can be made fullscreen.
+</summary>
+</member>
+
+<member name='ToplevelCapabilities.Minimize'>
+<summary>
+Whether the toplevel can be minimized.
+See <c>Gdk.Toplevel.minimize</c>.
+</summary>
+</member>
+
+<member name='ToplevelCapabilities.Lower'>
+<summary>
+Whether the toplevel can be lowered.
+See <c>Gdk.Toplevel.lower</c>.
+</summary>
+</member>
+
+<member name='ToplevelCapabilities'>
+<summary>
+Reflects what features a `GdkToplevel` supports.
+</summary>
+</member>
+
+</declaration>

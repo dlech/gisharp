@@ -1,0 +1,30 @@
+<declaration>
+
+<member name='PaintableFlags.StaticSize'>
+<summary>
+The size is immutable.
+  The <see cref="IPaintable.InvalidateSizeSignal"/> signal will never be
+  emitted.
+</summary>
+</member>
+
+<member name='PaintableFlags.StaticContents'>
+<summary>
+The content is immutable.
+  The <see cref="IPaintable.InvalidateContentsSignal"/> signal will never be
+  emitted.
+</summary>
+</member>
+
+<member name='PaintableFlags'>
+<summary>
+Flags about a paintable object.
+</summary>
+<remarks>
+<para>
+Implementations use these for optimizations such as caching.
+</para>
+</remarks>
+</member>
+
+</declaration>

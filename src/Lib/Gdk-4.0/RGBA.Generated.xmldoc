@@ -1,0 +1,152 @@
+<declaration>
+
+<member name='UnmanagedStruct.Red'>
+<summary>
+The intensity of the red channel from 0.0 to 1.0 inclusive
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Green'>
+<summary>
+The intensity of the green channel from 0.0 to 1.0 inclusive
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Blue'>
+<summary>
+The intensity of the blue channel from 0.0 to 1.0 inclusive
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Alpha'>
+<summary>
+The opacity of the color from 0.0 for completely translucent to
+  1.0 for opaque
+</summary>
+</member>
+
+<member name='Rgba.IsClear'>
+<summary>
+Checks if this instance value is transparent.
+</summary>
+<remarks>
+<para>
+That is, drawing with the value would not produce any change.
+</para>
+</remarks>
+</member>
+
+<member name='Rgba.IsOpaque'>
+<summary>
+Checks if this instance value is opaque.
+</summary>
+<remarks>
+<para>
+That is, drawing with the value will not retain any results
+from previous contents.
+</para>
+</remarks>
+</member>
+
+<member name='Rgba.Equals(GISharp.Lib.Gdk.Rgba?)'>
+<summary>
+Compares two `GdkRGBA` colors.
+</summary>
+<param name="p2">
+another `GdkRGBA`
+</param>
+<returns>
+<c>true</c> if the two colors compare equal
+</returns>
+</member>
+
+<member name='Rgba.GetHashCode()'>
+<summary>
+A hash function suitable for using for a hash
+table that stores `GdkRGBA`s.
+</summary>
+<returns>
+The hash value for this instance
+</returns>
+</member>
+
+<member name='Rgba.Parse(string)'>
+<summary>
+Parses a textual representation of a color.
+</summary>
+<remarks>
+<para>
+The string can be either one of:
+</para>
+<para>
+- A standard name (Taken from the CSS specification).
+- A hexadecimal value in the form “\#rgb”, “\#rrggbb”,
+  “\#rrrgggbbb” or ”\#rrrrggggbbbb”
+- A hexadecimal value in the form “\#rgba”, “\#rrggbbaa”,
+  or ”\#rrrrggggbbbbaaaa”
+- A RGB color in the form “rgb(r,g,b)” (In this case the color
+  will have full opacity)
+- A RGBA color in the form “rgba(r,g,b,a)”
+- A HSL color in the form “hsl(h,s,l)”
+- A HSLA color in the form “hsla(h,s,l,a)”
+</para>
+<para>
+Where “r”, “g”, “b” and “a” are respectively the red, green,
+blue and alpha color values. In the last two cases, “r”, “g”,
+and “b” are either integers in the range 0 to 255 or percentage
+values in the range 0% to 100%, and a is a floating point value
+in the range 0 to 1. The range for “h” is 0 to 360, and
+“s”, “l” can be either numbers in the range 0 to 100 or
+percentages.
+</para>
+</remarks>
+<param name="spec">
+the string specifying the color
+</param>
+<returns>
+<c>true</c> if the parsing succeeded
+</returns>
+</member>
+
+<member name='Rgba.ToString()'>
+<summary>
+Returns a textual specification of this instance in the form
+`rgb(r,g,b)` or `rgba(r,g,b,a)`, where “r”, “g”, “b” and
+“a” represent the red, green, blue and alpha values
+respectively. “r”, “g”, and “b” are represented as integers
+in the range 0 to 255, and “a” is represented as a floating
+point value in the range 0 to 1.
+</summary>
+<remarks>
+<para>
+These string forms are string forms that are supported by
+the CSS3 colors module, and can be parsed by <see cref="Rgba.Parse(string)"/>.
+</para>
+<para>
+Note that this string representation may lose some precision,
+since “r”, “g” and “b” are represented as 8-bit integers. If
+this is a concern, you should use a different representation.
+</para>
+</remarks>
+<returns>
+A newly allocated text string
+</returns>
+</member>
+
+<member name='Rgba'>
+<summary>
+Represents a color, in a way that is compatible with cairo’s notion of color.
+</summary>
+<remarks>
+<para>
+`GdkRGBA` is a convenient way to pass colors around. It’s based on
+cairo’s way to deal with colors and mirrors its behavior. All values
+are in the range from 0.0 to 1.0 inclusive. So the color
+(0.0, 0.0, 0.0, 0.0) represents transparent black and
+(1.0, 1.0, 1.0, 1.0) is opaque white. Other values will
+be clamped to this range when drawing.
+</para>
+</remarks>
+</member>
+
+</declaration>

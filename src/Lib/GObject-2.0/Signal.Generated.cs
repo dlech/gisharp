@@ -157,49 +157,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Calls the original class closure of a signal. This function should only
-        /// be called from an overridden class closure; see
-        /// g_signal_override_class_closure() and
-        /// g_signal_override_class_handler().
-        /// </summary>
-        /// <param name="instanceAndParams">
-        /// the argument list of the signal emission.
-        ///  The first element in the array is a #GValue for the instance the signal
-        ///  is being emitted on. The rest are any arguments to be passed to the signal.
-        /// </param>
-        /// <param name="returnValue">
-        /// Location for the return value.
-        /// </param>
-        [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="none" type="void" /> */
-        /* transfer-ownership:none direction:in */
-        private static extern void g_signal_chain_from_overridden(
-        /* <array zero-terminated="1" type="const GValue*" is-pointer="1">
-*   <type name="Value" type="GValue" />
-* </array> */
-        /* transfer-ownership:none direction:in */
-        GISharp.Lib.GObject.Value* instanceAndParams,
-        /* <type name="Value" type="GValue*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
-        GISharp.Lib.GObject.Value* returnValue);
-        static partial void CheckChainFromOverriddenArgs(GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.Value> instanceAndParams, ref GISharp.Lib.GObject.Value returnValue);
-
-        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.ChainFromOverridden(GISharp.Runtime.UnownedZeroTerminatedCArray&lt;GISharp.Lib.GObject.Value&gt;,GISharp.Lib.GObject.Value)']/*" />
-        public static void ChainFromOverridden(GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.Value> instanceAndParams, ref GISharp.Lib.GObject.Value returnValue)
-        {
-            fixed (GISharp.Lib.GObject.Value* returnValue_ = &returnValue)
-            {
-                fixed (GISharp.Lib.GObject.Value* instanceAndParamsData_ = instanceAndParams)
-                {
-                    CheckChainFromOverriddenArgs(instanceAndParams, ref returnValue);
-                    var instanceAndParams_ = (GISharp.Lib.GObject.Value*)instanceAndParamsData_;
-                    g_signal_chain_from_overridden(instanceAndParams_, returnValue_);
-                    GISharp.Runtime.GMarshal.PopUnhandledException();
-                }
-            }
-        }
-
-        /// <summary>
         /// Connects a closure to a signal for a particular object.
         /// </summary>
         /// <remarks>
@@ -447,7 +404,7 @@ namespace GISharp.Lib.GObject
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         private static extern void g_signal_emitv(
-        /* <array zero-terminated="1" type="const GValue*" is-pointer="1">
+        /* <array zero-terminated="0" type="const GValue*" is-pointer="1">
 *   <type name="Value" type="GValue" />
 * </array> */
         /* transfer-ownership:none direction:in */
@@ -461,24 +418,6 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="GValue*" /> */
         /* direction:inout caller-allocates:0 transfer-ownership:full optional:1 */
         GISharp.Lib.GObject.Value* returnValue);
-        static partial void CheckEmitvArgs(GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.Value> instanceAndParams, uint signalId, GISharp.Lib.GLib.Quark detail, ref GISharp.Lib.GObject.Value returnValue);
-
-        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.Emitv(GISharp.Runtime.UnownedZeroTerminatedCArray&lt;GISharp.Lib.GObject.Value&gt;,uint,GISharp.Lib.GLib.Quark,GISharp.Lib.GObject.Value)']/*" />
-        public static void Emitv(GISharp.Runtime.UnownedZeroTerminatedCArray<GISharp.Lib.GObject.Value> instanceAndParams, uint signalId, GISharp.Lib.GLib.Quark detail, ref GISharp.Lib.GObject.Value returnValue)
-        {
-            fixed (GISharp.Lib.GObject.Value* returnValue_ = &returnValue)
-            {
-                fixed (GISharp.Lib.GObject.Value* instanceAndParamsData_ = instanceAndParams)
-                {
-                    CheckEmitvArgs(instanceAndParams, signalId, detail, ref returnValue);
-                    var instanceAndParams_ = (GISharp.Lib.GObject.Value*)instanceAndParamsData_;
-                    var signalId_ = (uint)signalId;
-                    var detail_ = (GISharp.Lib.GLib.Quark)detail;
-                    g_signal_emitv(instanceAndParams_, signalId_, detail_, returnValue_);
-                    GISharp.Runtime.GMarshal.PopUnhandledException();
-                }
-            }
-        }
 
         /// <summary>
         /// Returns the invocation hint of the innermost signal emission of instance.

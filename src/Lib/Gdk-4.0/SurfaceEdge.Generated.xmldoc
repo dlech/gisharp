@@ -1,0 +1,57 @@
+<declaration>
+
+<member name='SurfaceEdge.NorthWest'>
+<summary>
+the top left corner.
+</summary>
+</member>
+
+<member name='SurfaceEdge.North'>
+<summary>
+the top edge.
+</summary>
+</member>
+
+<member name='SurfaceEdge.NorthEast'>
+<summary>
+the top right corner.
+</summary>
+</member>
+
+<member name='SurfaceEdge.West'>
+<summary>
+the left edge.
+</summary>
+</member>
+
+<member name='SurfaceEdge.East'>
+<summary>
+the right edge.
+</summary>
+</member>
+
+<member name='SurfaceEdge.SouthWest'>
+<summary>
+the lower left corner.
+</summary>
+</member>
+
+<member name='SurfaceEdge.South'>
+<summary>
+the lower edge.
+</summary>
+</member>
+
+<member name='SurfaceEdge.SouthEast'>
+<summary>
+the lower right corner.
+</summary>
+</member>
+
+<member name='SurfaceEdge'>
+<summary>
+Determines a surface edge or corner.
+</summary>
+</member>
+
+</declaration>

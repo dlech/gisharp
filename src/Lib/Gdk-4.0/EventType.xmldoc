@@ -1,0 +1,203 @@
+<declaration>
+
+<member name='EventType.Delete'>
+<summary>
+the window manager has requested that the toplevel surface be
+  hidden or destroyed, usually when the user clicks on a special icon in the
+  title bar.
+</summary>
+</member>
+
+<member name='EventType.MotionNotify'>
+<summary>
+the pointer (usually a mouse) has moved.
+</summary>
+</member>
+
+<member name='EventType.ButtonPress'>
+<summary>
+a mouse button has been pressed.
+</summary>
+</member>
+
+<member name='EventType.ButtonRelease'>
+<summary>
+a mouse button has been released.
+</summary>
+</member>
+
+<member name='EventType.KeyPress'>
+<summary>
+a key has been pressed.
+</summary>
+</member>
+
+<member name='EventType.KeyRelease'>
+<summary>
+a key has been released.
+</summary>
+</member>
+
+<member name='EventType.EnterNotify'>
+<summary>
+the pointer has entered the surface.
+</summary>
+</member>
+
+<member name='EventType.LeaveNotify'>
+<summary>
+the pointer has left the surface.
+</summary>
+</member>
+
+<member name='EventType.FocusChange'>
+<summary>
+the keyboard focus has entered or left the surface.
+</summary>
+</member>
+
+<member name='EventType.ProximityIn'>
+<summary>
+an input device has moved into contact with a sensing
+  surface (e.g. a touchscreen or graphics tablet).
+</summary>
+</member>
+
+<member name='EventType.ProximityOut'>
+<summary>
+an input device has moved out of contact with a sensing
+  surface.
+</summary>
+</member>
+
+<member name='EventType.DragEnter'>
+<summary>
+the mouse has entered the surface while a drag is in progress.
+</summary>
+</member>
+
+<member name='EventType.DragLeave'>
+<summary>
+the mouse has left the surface while a drag is in progress.
+</summary>
+</member>
+
+<member name='EventType.DragMotion'>
+<summary>
+the mouse has moved in the surface while a drag is in
+  progress.
+</summary>
+</member>
+
+<member name='EventType.DropStart'>
+<summary>
+a drop operation onto the surface has started.
+</summary>
+</member>
+
+<member name='EventType.Scroll'>
+<summary>
+the scroll wheel was turned
+</summary>
+</member>
+
+<member name='EventType.GrabBroken'>
+<summary>
+a pointer or keyboard grab was broken.
+</summary>
+</member>
+
+<member name='EventType.TouchBegin'>
+<summary>
+A new touch event sequence has just started.
+</summary>
+</member>
+
+<member name='EventType.TouchUpdate'>
+<summary>
+A touch event sequence has been updated.
+</summary>
+</member>
+
+<member name='EventType.TouchEnd'>
+<summary>
+A touch event sequence has finished.
+</summary>
+</member>
+
+<member name='EventType.TouchCancel'>
+<summary>
+A touch event sequence has been canceled.
+</summary>
+</member>
+
+<member name='EventType.TouchpadSwipe'>
+<summary>
+A touchpad swipe gesture event, the current state
+  is determined by its phase field.
+</summary>
+</member>
+
+<member name='EventType.TouchpadPinch'>
+<summary>
+A touchpad pinch gesture event, the current state
+  is determined by its phase field.
+</summary>
+</member>
+
+<member name='EventType.PadButtonPress'>
+<summary>
+A tablet pad button press event.
+</summary>
+</member>
+
+<member name='EventType.PadButtonRelease'>
+<summary>
+A tablet pad button release event.
+</summary>
+</member>
+
+<member name='EventType.PadRing'>
+<summary>
+A tablet pad axis event from a "ring".
+</summary>
+</member>
+
+<member name='EventType.PadStrip'>
+<summary>
+A tablet pad axis event from a "strip".
+</summary>
+</member>
+
+<member name='EventType.PadGroupMode'>
+<summary>
+A tablet pad group mode change.
+</summary>
+</member>
+
+<member name='EventType.TouchpadHold'>
+<summary>
+A touchpad hold gesture event, the current state is determined by its phase
+field.
+</summary>
+</member>
+
+<member name='EventType.PadDial'>
+<summary>
+A tablet pad axis event from a "dial".
+</summary>
+</member>
+
+<member name='EventType.EventLast'>
+<summary>
+marks the end of the GdkEventType enumeration.
+</summary>
+</member>
+
+<member name='EventType'>
+<summary>
+Specifies the type of the event.
+</summary>
+</member>
+
+</declaration>

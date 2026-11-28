@@ -1,0 +1,83 @@
+<declaration>
+
+<member name='AnchorHints.FlipX'>
+<summary>
+allow flipping anchors horizontally
+</summary>
+</member>
+
+<member name='AnchorHints.FlipY'>
+<summary>
+allow flipping anchors vertically
+</summary>
+</member>
+
+<member name='AnchorHints.SlideX'>
+<summary>
+allow sliding surface horizontally
+</summary>
+</member>
+
+<member name='AnchorHints.SlideY'>
+<summary>
+allow sliding surface vertically
+</summary>
+</member>
+
+<member name='AnchorHints.ResizeX'>
+<summary>
+allow resizing surface horizontally
+</summary>
+</member>
+
+<member name='AnchorHints.ResizeY'>
+<summary>
+allow resizing surface vertically
+</summary>
+</member>
+
+<member name='AnchorHints.Flip'>
+<summary>
+allow flipping anchors on both axes
+</summary>
+</member>
+
+<member name='AnchorHints.Slide'>
+<summary>
+allow sliding surface on both axes
+</summary>
+</member>
+
+<member name='AnchorHints.Resize'>
+<summary>
+allow resizing surface on both axes
+</summary>
+</member>
+
+<member name='AnchorHints'>
+<summary>
+Positioning hints for aligning a surface relative to a rectangle.
+</summary>
+<remarks>
+<para>
+These hints determine how the surface should be positioned in the case that
+the surface would fall off-screen if placed in its ideal position.
+</para>
+<para>
+For example, <see cref="AnchorHints.FlipX"/> will replace <see cref="Gravity.NorthWest"/> with
+<see cref="Gravity.NorthEast"/> and vice versa if the surface extends beyond the left
+or right edges of the monitor.
+</para>
+<para>
+If <see cref="AnchorHints.SlideX"/> is set, the surface can be shifted horizontally to fit
+on-screen. If <see cref="AnchorHints.ResizeX"/> is set, the surface can be shrunken
+horizontally to fit.
+</para>
+<para>
+In general, when multiple flags are set, flipping should take precedence over
+sliding, which should take precedence over resizing.
+</para>
+</remarks>
+</member>
+
+</declaration>

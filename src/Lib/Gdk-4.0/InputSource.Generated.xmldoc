@@ -1,0 +1,55 @@
+<declaration>
+
+<member name='InputSource.Mouse'>
+<summary>
+the device is a mouse. (This will be reported for the core
+  pointer, even if it is something else, such as a trackball.)
+</summary>
+</member>
+
+<member name='InputSource.Pen'>
+<summary>
+the device is a stylus of a graphics tablet or similar device.
+</summary>
+</member>
+
+<member name='InputSource.Keyboard'>
+<summary>
+the device is a keyboard.
+</summary>
+</member>
+
+<member name='InputSource.Touchscreen'>
+<summary>
+the device is a direct-input touch device, such
+  as a touchscreen or tablet
+</summary>
+</member>
+
+<member name='InputSource.Touchpad'>
+<summary>
+the device is an indirect touch device, such
+  as a touchpad
+</summary>
+</member>
+
+<member name='InputSource.Trackpoint'>
+<summary>
+the device is a trackpoint
+</summary>
+</member>
+
+<member name='InputSource.TabletPad'>
+<summary>
+the device is a "pad", a collection of buttons,
+  rings and strips found in drawing tablets
+</summary>
+</member>
+
+<member name='InputSource'>
+<summary>
+An enumeration describing the type of an input device in general terms.
+</summary>
+</member>
+
+</declaration>

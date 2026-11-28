@@ -364,7 +364,7 @@ namespace GISharp.Lib.GLib
         ///   @free_segment is false, otherwise `NULL`.
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("glib-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <array zero-terminated="1" type="gpointer*" is-pointer="1">
+        /* <array zero-terminated="0" type="gpointer*" is-pointer="1">
 *   <type name="gpointer" type="gpointer" is-pointer="1" />
 * </array> */
         /* transfer-ownership:full nullable:1 direction:in */

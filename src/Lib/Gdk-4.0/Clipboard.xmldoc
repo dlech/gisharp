@@ -1,0 +1,206 @@
+<declaration>
+
+<member name='Clipboard.Content'>
+<summary>
+Returns the `GdkContentProvider` currently set on this instance.
+</summary>
+<remarks>
+<para>
+If this instance is empty or its contents are not owned by the
+current process, <c>null</c> will be returned.
+</para>
+</remarks>
+</member>
+
+<member name='Clipboard.Display'>
+<summary>
+Gets the `GdkDisplay` that the clipboard was created for.
+</summary>
+</member>
+
+<member name='Clipboard.Formats'>
+<summary>
+Gets the formats that the clipboard can provide its current contents in.
+</summary>
+</member>
+
+<member name='Clipboard.IsLocal'>
+<summary>
+Returns if the clipboard is local.
+</summary>
+<remarks>
+<para>
+A clipboard is considered local if it was last claimed
+by the running application.
+</para>
+<para>
+Note that <see cref="Clipboard.Content"/> may return <c>null</c>
+even on a local clipboard. In this case the clipboard is empty.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ChangedSignalHandler'>
+<summary>
+Emitted when the clipboard changes ownership.
+</summary>
+<param name="clipboard">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Clipboard.ChangedSignal'>
+<seealso cref="ChangedSignalHandler"/>
+</member>
+
+<member name='Clipboard.ReadTextAsync(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Asynchronously request this instance contents converted to a string.
+</summary>
+<remarks>
+<para>
+This is a simple wrapper around <see cref="Clipboard.ReadValueAsync(GISharp.Runtime.GType,int,GISharp.Lib.Gio.Cancellable)"/>.
+Use that function or <c>Gdk.Clipboard.read_async</c> directly if you
+need more control over the operation.
+</para>
+</remarks>
+<param name="cancellable">
+optional `GCancellable` object
+</param>
+</member>
+
+<member name='Clipboard.ReadTextureAsync(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Asynchronously request this instance contents converted to a `GdkPixbuf`.
+</summary>
+<remarks>
+<para>
+This is a simple wrapper around <see cref="Clipboard.ReadValueAsync(GISharp.Runtime.GType,int,GISharp.Lib.Gio.Cancellable)"/>.
+Use that function or <c>Gdk.Clipboard.read_async</c> directly if you
+need more control over the operation.
+</para>
+</remarks>
+<param name="cancellable">
+optional `GCancellable` object, <c>null</c> to ignore.
+</param>
+</member>
+
+<member name='Clipboard.ReadValueAsync(GISharp.Runtime.GType,int,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Asynchronously request this instance contents converted to the given
+<paramref name="type"/>.
+</summary>
+<remarks>
+<para>
+For local clipboard contents that are available in the given `GType`,
+the value will be copied directly. Otherwise, GDK will try to use
+<c>content_deserialize_async</c> to convert the clipboard's data.
+</para>
+</remarks>
+<param name="type">
+a `GType` to read
+</param>
+<param name="ioPriority">
+the I/O priority of the request
+</param>
+<param name="cancellable">
+optional `GCancellable` object
+</param>
+</member>
+
+<member name='Clipboard.SetContent(GISharp.Lib.Gdk.ContentProvider?)'>
+<summary>
+Sets a new content provider on this instance.
+</summary>
+<remarks>
+<para>
+The clipboard will claim the `GdkDisplay`'s resources and advertise
+these new contents to other applications.
+</para>
+<para>
+In the rare case of a failure, this function will return <c>false</c>. The
+clipboard will then continue reporting its old contents and ignore
+<paramref name="provider"/>.
+</para>
+<para>
+If the contents are read by either an external application or the
+this instance's read functions, this instance will select the best format to
+transfer the contents and then request that format from <paramref name="provider"/>.
+</para>
+</remarks>
+<param name="provider">
+the new contents of this instance
+  or <c>null</c> to clear the clipboard
+</param>
+<returns>
+<c>true</c> if setting the clipboard succeeded
+</returns>
+</member>
+
+<member name='Clipboard.Set(GISharp.Lib.GObject.Value)'>
+<summary>
+Sets this instance to contain the given <paramref name="value"/>.
+</summary>
+<param name="value">
+a `GValue` to set
+</param>
+</member>
+
+<member name='Clipboard.StoreAsync(int,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Asynchronously instructs this instance to store its contents remotely.
+</summary>
+<remarks>
+<para>
+If the clipboard is not local, this function does nothing but report success.
+</para>
+<para>
+The purpose of this call is to preserve clipboard contents beyond the
+lifetime of an application, so this function is typically called on
+exit. Depending on the platform, the functionality may not be available
+unless a "clipboard manager" is running.
+</para>
+<para>
+This function is called automatically when a
+[GtkApplication](../gtk4/class.Application.html)
+is shut down, so you likely don't need to call it.
+</para>
+</remarks>
+<param name="ioPriority">
+the I/O priority of the request
+</param>
+<param name="cancellable">
+optional `GCancellable` object
+</param>
+</member>
+
+<member name='Clipboard'>
+<summary>
+Represents data shared between applications or inside an application.
+</summary>
+<remarks>
+<para>
+To get a `GdkClipboard` object, use <see cref="Display.Clipboard"/> or
+<see cref="Display.PrimaryClipboard"/>. You can find out about the data
+that is currently available in a clipboard using
+<see cref="Clipboard.Formats"/>.
+</para>
+<para>
+To make text or image data available in a clipboard, use
+<c>Gdk.Clipboard.set_text</c> or <c>Gdk.Clipboard.set_texture</c>.
+For other data, you can use <see cref="Clipboard.SetContent(GISharp.Lib.Gdk.ContentProvider)"/>, which
+takes a <see cref="ContentProvider"/> object.
+</para>
+<para>
+To read textual or image data from a clipboard, use
+<see cref="Clipboard.ReadTextAsync(GISharp.Lib.Gio.Cancellable)"/> or
+<see cref="Clipboard.ReadTextureAsync(GISharp.Lib.Gio.Cancellable)"/>. For other data, use
+<c>Gdk.Clipboard.read_async</c>, which provides a `GInputStream` object.
+</para>
+</remarks>
+</member>
+
+</declaration>

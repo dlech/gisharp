@@ -1,0 +1,46 @@
+<declaration>
+
+<member name='SubpixelLayout.Unknown'>
+<summary>
+The layout is not known
+</summary>
+</member>
+
+<member name='SubpixelLayout.None'>
+<summary>
+Not organized in this way
+</summary>
+</member>
+
+<member name='SubpixelLayout.HorizontalRgb'>
+<summary>
+The layout is horizontal, the order is RGB
+</summary>
+</member>
+
+<member name='SubpixelLayout.HorizontalBgr'>
+<summary>
+The layout is horizontal, the order is BGR
+</summary>
+</member>
+
+<member name='SubpixelLayout.VerticalRgb'>
+<summary>
+The layout is vertical, the order is RGB
+</summary>
+</member>
+
+<member name='SubpixelLayout.VerticalBgr'>
+<summary>
+The layout is vertical, the order is BGR
+</summary>
+</member>
+
+<member name='SubpixelLayout'>
+<summary>
+This enumeration describes how the red, green and blue components
+of physical pixels on an output device are laid out.
+</summary>
+</member>
+
+</declaration>

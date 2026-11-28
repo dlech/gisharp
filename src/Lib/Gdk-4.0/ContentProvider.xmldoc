@@ -1,0 +1,274 @@
+<declaration>
+
+<member name='UnmanagedStruct.Parent'>
+</member>
+
+<member name='ContentProvider.Formats'>
+<summary>
+The possible formats that the provider can provide its data in.
+</summary>
+</member>
+
+<member name='ContentProvider.StorableFormats'>
+<summary>
+The subset of formats that clipboard managers should store this provider's data in.
+</summary>
+</member>
+
+<member name='ContentProvider.ContentProvider(string,GISharp.Lib.GLib.Bytes)'>
+<summary>
+Create a content provider that provides the given <paramref name="bytes"/> as data for
+the given <paramref name="mimeType"/>.
+</summary>
+<param name="mimeType">
+the mime type
+</param>
+<param name="bytes">
+a `GBytes` with the data for <paramref name="mimeType"/>
+</param>
+</member>
+
+<member name='ContentProvider.ContentProvider(GISharp.Lib.GObject.Value)'>
+<summary>
+Create a content provider that provides the given <paramref name="value"/>.
+</summary>
+<param name="value">
+a `GValue`
+</param>
+</member>
+
+<member name='ContentProvider.ContentProvider(GISharp.Runtime.CPtrArray&lt;GISharp.Lib.Gdk.ContentProvider&gt;?)'>
+<summary>
+Creates a content provider that represents all the given <paramref name="providers"/>.
+</summary>
+<remarks>
+<para>
+Whenever data needs to be written, the union provider will try the given
+<paramref name="providers"/> in the given order and the first one supporting a format will
+be chosen to provide it.
+</para>
+<para>
+This allows an easy way to support providing data in different formats.
+For example, an image may be provided by its file and by the image
+contents with a call such as
+```c
+gdk_content_provider_new_union ((GdkContentProvider *[2]) {
+                                  gdk_content_provider_new_typed (G_TYPE_FILE, file),
+                                  gdk_content_provider_new_typed (GDK_TYPE_TEXTURE, texture)
+                                }, 2);
+```
+</para>
+</remarks>
+<param name="providers">
+
+  The `GdkContentProvider`s to present the union of
+</param>
+</member>
+
+<member name='ContentChangedSignalHandler'>
+<summary>
+Emitted whenever the content provided by this provider has changed.
+</summary>
+<param name="contentProvider">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ContentProvider.ContentChangedSignal'>
+<seealso cref="ContentChangedSignalHandler"/>
+</member>
+
+<member name='ContentProvider.ContentChanged()'>
+<summary>
+Emits the ::content-changed signal.
+</summary>
+</member>
+
+<member name='ContentProvider.GetValue(GISharp.Lib.GObject.Value)'>
+<summary>
+Gets the contents of this instance stored in <paramref name="value"/>.
+</summary>
+<remarks>
+<para>
+The <paramref name="value"/> will have been initialized to the `GType` the value should be
+provided in. This given `GType` does not need to be listed in the formats
+returned by <see cref="ContentProvider.RefFormats()"/>. However, if the
+given `GType` is not supported, this operation can fail and
+`G_IO_ERROR_NOT_SUPPORTED` will be reported.
+</para>
+</remarks>
+<param name="value">
+the `GValue` to fill
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='ContentProvider.RefFormats()'>
+<summary>
+Gets the formats that the provider can provide its current contents in.
+</summary>
+<returns>
+The formats of the provider
+</returns>
+</member>
+
+<member name='ContentProvider.RefStorableFormats()'>
+<summary>
+Gets the formats that the provider suggests other applications to store
+the data in.
+</summary>
+<remarks>
+<para>
+An example of such an application would be a clipboard manager.
+</para>
+<para>
+This can be assumed to be a subset of <see cref="ContentProvider.RefFormats()"/>.
+</para>
+</remarks>
+<returns>
+The storable formats of the provider
+</returns>
+</member>
+
+<member name='ContentProvider.WriteMimeTypeAsync(string,GISharp.Lib.Gio.OutputStream,int,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Asynchronously writes the contents of this instance to <paramref name="stream"/> in the given
+<paramref name="mimeType"/>.
+</summary>
+<remarks>
+<para>
+The given mime type does not need to be listed in the formats returned by
+<see cref="ContentProvider.RefFormats()"/>. However, if the given `GType` is
+not supported, `G_IO_ERROR_NOT_SUPPORTED` will be reported.
+</para>
+<para>
+The given <paramref name="stream"/> will not be closed.
+</para>
+</remarks>
+<param name="mimeType">
+the mime type to provide the data in
+</param>
+<param name="stream">
+the `GOutputStream` to write to
+</param>
+<param name="ioPriority">
+I/O priority of the request.
+</param>
+<param name="cancellable">
+optional `GCancellable` object, <c>null</c> to ignore.
+</param>
+</member>
+
+<member name='ContentProvider.DoAttachClipboard(GISharp.Lib.Gdk.Clipboard)'>
+</member>
+
+<member name='ContentProvider.DoContentChanged()'>
+<summary>
+Emits the ::content-changed signal.
+</summary>
+</member>
+
+<member name='ContentProvider.DoDetachClipboard(GISharp.Lib.Gdk.Clipboard)'>
+</member>
+
+<member name='ContentProvider.DoRefFormats()'>
+<summary>
+Gets the formats that the provider can provide its current contents in.
+</summary>
+<returns>
+The formats of the provider
+</returns>
+</member>
+
+<member name='ContentProvider.DoRefStorableFormats()'>
+<summary>
+Gets the formats that the provider suggests other applications to store
+the data in.
+</summary>
+<remarks>
+<para>
+An example of such an application would be a clipboard manager.
+</para>
+<para>
+This can be assumed to be a subset of <see cref="ContentProvider.RefFormats()"/>.
+</para>
+</remarks>
+<returns>
+The storable formats of the provider
+</returns>
+</member>
+
+<member name='ContentProvider.DoWriteMimeTypeAsync(string,GISharp.Lib.Gio.OutputStream,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Asynchronously writes the contents of this instance to <paramref name="stream"/> in the given
+<paramref name="mimeType"/>.
+</summary>
+<remarks>
+<para>
+The given mime type does not need to be listed in the formats returned by
+<see cref="ContentProvider.RefFormats()"/>. However, if the given `GType` is
+not supported, `G_IO_ERROR_NOT_SUPPORTED` will be reported.
+</para>
+<para>
+The given <paramref name="stream"/> will not be closed.
+</para>
+</remarks>
+<param name="mimeType">
+the mime type to provide the data in
+</param>
+<param name="stream">
+the `GOutputStream` to write to
+</param>
+<param name="ioPriority">
+I/O priority of the request.
+</param>
+<param name="callback">
+callback to call when the request is satisfied
+</param>
+<param name="cancellable">
+optional `GCancellable` object, <c>null</c> to ignore.
+</param>
+</member>
+
+<member name='ContentProvider.DoWriteMimeTypeFinish(GISharp.Lib.Gio.IAsyncResult)'>
+<summary>
+Finishes an asynchronous write operation.
+</summary>
+<remarks>
+<para>
+See <see cref="ContentProvider.WriteMimeTypeAsync(string,GISharp.Lib.Gio.OutputStream,int,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+</remarks>
+<param name="result">
+a `GAsyncResult`
+</param>
+<returns>
+<c>true</c> if the operation was completed successfully. Otherwise
+  <see cref="GISharp.Lib.GLib.Error.Exception"/> will be set to describe the failure.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='ContentProvider'>
+<summary>
+Provides content for the clipboard or for drag-and-drop operations
+in a number of formats.
+</summary>
+<remarks>
+<para>
+To create a `GdkContentProvider`, use <see cref="ContentProvider.ContentProvider(in GISharp.Lib.GObject.Value)"/>
+or <see cref="ContentProvider.ContentProvider(string,GISharp.Lib.GLib.Bytes)"/>.
+</para>
+<para>
+GDK knows how to handle common text and image formats out-of-the-box. See
+<c>Gdk.ContentSerializer</c> and <c>Gdk.ContentDeserializer</c> if you want
+to add support for application-specific data formats.
+</para>
+</remarks>
+</member>
+
+</declaration>

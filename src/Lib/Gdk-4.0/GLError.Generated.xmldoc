@@ -1,0 +1,45 @@
+<declaration>
+
+<member name='GLError.NotAvailable'>
+<summary>
+OpenGL support is not available
+</summary>
+</member>
+
+<member name='GLError.UnsupportedFormat'>
+<summary>
+The requested visual format is not supported
+</summary>
+</member>
+
+<member name='GLError.UnsupportedProfile'>
+<summary>
+The requested profile is not supported
+</summary>
+</member>
+
+<member name='GLError.CompilationFailed'>
+<summary>
+The shader compilation failed
+</summary>
+</member>
+
+<member name='GLError.LinkFailed'>
+<summary>
+The shader linking failed
+</summary>
+</member>
+
+<member name='GLError'>
+<summary>
+Error enumeration for `GdkGLContext`.
+</summary>
+</member>
+
+<member name='GLErrorDomain.Quark'>
+<summary>
+Registers an error quark for <c>Gdk.GLContext</c> errors.
+</summary>
+</member>
+
+</declaration>

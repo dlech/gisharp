@@ -1,0 +1,21 @@
+<declaration>
+
+<member name='Glapi.Gl'>
+<summary>
+The OpenGL API
+</summary>
+</member>
+
+<member name='Glapi.Gles'>
+<summary>
+The OpenGL ES API
+</summary>
+</member>
+
+<member name='Glapi'>
+<summary>
+The list of the different APIs that GdkGLContext can potentially support.
+</summary>
+</member>
+
+</declaration>

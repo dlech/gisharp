@@ -1,0 +1,87 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.Snapshot'>
+<summary>
+Snapshot the paintable. The given <c>width</c> and <c>height</c> are
+  guaranteed to be larger than 0.0. The resulting snapshot must modify
+  only the area in the rectangle from (0,0) to (width, height).
+  This is the only function that must be implemented for this interface.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetCurrentImage'>
+<summary>
+return a `GdkPaintable` that does not change over
+  time. This means the `GDK_PAINTABLE_STATIC_SIZE` and
+  `GDK_PAINTABLE_STATIC_CONTENTS` flag are set.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetFlags'>
+<summary>
+Get the flags for this instance. See <see cref="PaintableFlags"/>
+  for details.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetIntrinsicWidth'>
+<summary>
+The preferred width for this object to be
+  snapshot at or 0 if none. This is purely a hint. The object must still
+  be able to render at any size.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetIntrinsicHeight'>
+<summary>
+The preferred height for this object to be
+  snapshot at or 0 if none. This is purely a hint. The object must still
+  be able to render at any size.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetIntrinsicAspectRatio'>
+<summary>
+The preferred aspect ratio for this object
+  or 0 if none. If both <c>Gdk.Paintable.get_intrinsic_width</c>
+  and <c>Gdk.Paintable.get_intrinsic_height</c> return non-zero
+  values, this function should return the aspect ratio computed from those.
+</summary>
+</member>
+
+<member name='_GetCurrentImage'>
+</member>
+
+<member name='_GetFlags'>
+</member>
+
+<member name='_GetIntrinsicWidth'>
+</member>
+
+<member name='_GetIntrinsicHeight'>
+</member>
+
+<member name='_GetIntrinsicAspectRatio'>
+</member>
+
+<member name='PaintableInterface'>
+<summary>
+The list of functions that can be implemented for the `GdkPaintable`
+interface.
+</summary>
+<remarks>
+<para>
+Note that apart from the <c>Gdk.Paintable.snapshot</c> function,
+no virtual function of this interface is mandatory to implement, though it
+is a good idea to implement <c>Gdk.Paintable.get_current_image</c>
+for non-static paintables and <c>Gdk.Paintable.get_flags</c> if the
+image is not dynamic as the default implementation returns no flags and
+that will make the implementation likely quite slow.
+</para>
+</remarks>
+</member>
+
+</declaration>

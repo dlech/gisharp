@@ -1,0 +1,27 @@
+<declaration>
+
+<member name='DevicePadFeature.Button'>
+<summary>
+a button
+</summary>
+</member>
+
+<member name='DevicePadFeature.Ring'>
+<summary>
+a ring-shaped interactive area
+</summary>
+</member>
+
+<member name='DevicePadFeature.Strip'>
+<summary>
+a straight interactive area
+</summary>
+</member>
+
+<member name='DevicePadFeature'>
+<summary>
+A pad feature.
+</summary>
+</member>
+
+</declaration>

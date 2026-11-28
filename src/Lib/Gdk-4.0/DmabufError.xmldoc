@@ -1,0 +1,35 @@
+<declaration>
+
+<member name='DmabufError.NotAvailable'>
+<summary>
+Dmabuf support is not available, because the OS
+  is not Linux, or it was explicitly disabled at compile- or runtime
+</summary>
+</member>
+
+<member name='DmabufError.UnsupportedFormat'>
+<summary>
+The requested format is not supported
+</summary>
+</member>
+
+<member name='DmabufError.CreationFailed'>
+<summary>
+GTK failed to create the resource for other
+  reasons
+</summary>
+</member>
+
+<member name='DmabufError'>
+<summary>
+Error enumeration for `GdkDmabufTexture`.
+</summary>
+</member>
+
+<member name='DmabufErrorDomain.Quark'>
+<summary>
+Registers an error quark for <c>Gdk.DmabufTexture</c> errors.
+</summary>
+</member>
+
+</declaration>

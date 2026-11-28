@@ -1,0 +1,40 @@
+<declaration>
+
+<member name='ColorChannel.Red'>
+<summary>
+The red color channel, aka 0
+</summary>
+</member>
+
+<member name='ColorChannel.Green'>
+<summary>
+The green color channel, aka 1
+</summary>
+</member>
+
+<member name='ColorChannel.Blue'>
+<summary>
+The blue color channel, aka 2
+</summary>
+</member>
+
+<member name='ColorChannel.Alpha'>
+<summary>
+The alpha color channel, aka 3
+</summary>
+</member>
+
+<member name='ColorChannel'>
+<summary>
+Enumerates the color channels of RGBA values as used in
+`GdkColor` and OpenGL/Vulkan shaders.
+</summary>
+<remarks>
+<para>
+Note that this is not the order of pixel values in Cairo
+and `GdkMemoryFormat` can have many different orders.
+</para>
+</remarks>
+</member>
+
+</declaration>

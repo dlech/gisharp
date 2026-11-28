@@ -1,0 +1,62 @@
+<declaration>
+
+<member name='FrameClockPhase.None'>
+<summary>
+no phase
+</summary>
+</member>
+
+<member name='FrameClockPhase.FlushEvents'>
+<summary>
+corresponds to GdkFrameClock::flush-events. Should not be handled by applications.
+</summary>
+</member>
+
+<member name='FrameClockPhase.BeforePaint'>
+<summary>
+corresponds to GdkFrameClock::before-paint. Should not be handled by applications.
+</summary>
+</member>
+
+<member name='FrameClockPhase.Update'>
+<summary>
+corresponds to GdkFrameClock::update.
+</summary>
+</member>
+
+<member name='FrameClockPhase.Layout'>
+<summary>
+corresponds to GdkFrameClock::layout. Should not be handled by applications.
+</summary>
+</member>
+
+<member name='FrameClockPhase.Paint'>
+<summary>
+corresponds to GdkFrameClock::paint.
+</summary>
+</member>
+
+<member name='FrameClockPhase.ResumeEvents'>
+<summary>
+corresponds to GdkFrameClock::resume-events. Should not be handled by applications.
+</summary>
+</member>
+
+<member name='FrameClockPhase.AfterPaint'>
+<summary>
+corresponds to GdkFrameClock::after-paint. Should not be handled by applications.
+</summary>
+</member>
+
+<member name='FrameClockPhase'>
+<summary>
+Used to represent the different paint clock phases that can be requested.
+</summary>
+<remarks>
+<para>
+The elements of the enumeration correspond to the signals of `GdkFrameClock`.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,58 @@
+<declaration>
+
+<member name='DeviceToolType.Unknown'>
+<summary>
+Tool is of an unknown type.
+</summary>
+</member>
+
+<member name='DeviceToolType.Pen'>
+<summary>
+Tool is a standard tablet stylus.
+</summary>
+</member>
+
+<member name='DeviceToolType.Eraser'>
+<summary>
+Tool is standard tablet eraser.
+</summary>
+</member>
+
+<member name='DeviceToolType.Brush'>
+<summary>
+Tool is a brush stylus.
+</summary>
+</member>
+
+<member name='DeviceToolType.Pencil'>
+<summary>
+Tool is a pencil stylus.
+</summary>
+</member>
+
+<member name='DeviceToolType.Airbrush'>
+<summary>
+Tool is an airbrush stylus.
+</summary>
+</member>
+
+<member name='DeviceToolType.Mouse'>
+<summary>
+Tool is a mouse.
+</summary>
+</member>
+
+<member name='DeviceToolType.Lens'>
+<summary>
+Tool is a lens cursor.
+</summary>
+</member>
+
+<member name='DeviceToolType'>
+<summary>
+Indicates the specific type of tool being used being a tablet. Such as an
+airbrush, pencil, etc.
+</summary>
+</member>
+
+</declaration>

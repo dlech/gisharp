@@ -1,0 +1,120 @@
+<declaration>
+
+<member name='ToplevelState.Minimized'>
+<summary>
+the surface is minimized
+</summary>
+</member>
+
+<member name='ToplevelState.Maximized'>
+<summary>
+the surface is maximized
+</summary>
+</member>
+
+<member name='ToplevelState.Sticky'>
+<summary>
+the surface is sticky
+</summary>
+</member>
+
+<member name='ToplevelState.Fullscreen'>
+<summary>
+the surface is maximized without decorations
+</summary>
+</member>
+
+<member name='ToplevelState.Above'>
+<summary>
+the surface is kept above other surfaces
+</summary>
+</member>
+
+<member name='ToplevelState.Below'>
+<summary>
+the surface is kept below other surfaces
+</summary>
+</member>
+
+<member name='ToplevelState.Focused'>
+<summary>
+the surface is presented as focused (with active decorations)
+</summary>
+</member>
+
+<member name='ToplevelState.Tiled'>
+<summary>
+the surface is in a tiled state
+</summary>
+</member>
+
+<member name='ToplevelState.TopTiled'>
+<summary>
+whether the top edge is tiled
+</summary>
+</member>
+
+<member name='ToplevelState.TopResizable'>
+<summary>
+whether the top edge is resizable
+</summary>
+</member>
+
+<member name='ToplevelState.RightTiled'>
+<summary>
+whether the right edge is tiled
+</summary>
+</member>
+
+<member name='ToplevelState.RightResizable'>
+<summary>
+whether the right edge is resizable
+</summary>
+</member>
+
+<member name='ToplevelState.BottomTiled'>
+<summary>
+whether the bottom edge is tiled
+</summary>
+</member>
+
+<member name='ToplevelState.BottomResizable'>
+<summary>
+whether the bottom edge is resizable
+</summary>
+</member>
+
+<member name='ToplevelState.LeftTiled'>
+<summary>
+whether the left edge is tiled
+</summary>
+</member>
+
+<member name='ToplevelState.LeftResizable'>
+<summary>
+whether the left edge is resizable
+</summary>
+</member>
+
+<member name='ToplevelState.Suspended'>
+<summary>
+The surface is not visible to the user.
+</summary>
+</member>
+
+<member name='ToplevelState'>
+<summary>
+Specifies the state of a toplevel surface.
+</summary>
+<remarks>
+<para>
+On platforms that support information about individual edges, the
+<see cref="ToplevelState.Tiled"/> state will be set whenever any of the individual
+tiled states is set. On platforms that lack that support, the tiled state
+will give an indication of tiledness without any of the per-edge states
+being set.
+</para>
+</remarks>
+</member>
+
+</declaration>

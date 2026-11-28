@@ -1,0 +1,94 @@
+<declaration>
+
+<member name='AxisUse.Ignore'>
+<summary>
+the axis is ignored.
+</summary>
+</member>
+
+<member name='AxisUse.X'>
+<summary>
+the axis is used as the x axis.
+</summary>
+</member>
+
+<member name='AxisUse.Y'>
+<summary>
+the axis is used as the y axis.
+</summary>
+</member>
+
+<member name='AxisUse.DeltaX'>
+<summary>
+the axis is used as the scroll x delta
+</summary>
+</member>
+
+<member name='AxisUse.DeltaY'>
+<summary>
+the axis is used as the scroll y delta
+</summary>
+</member>
+
+<member name='AxisUse.Pressure'>
+<summary>
+the axis is used for pressure information.
+</summary>
+</member>
+
+<member name='AxisUse.Xtilt'>
+<summary>
+the axis is used for x tilt information.
+</summary>
+</member>
+
+<member name='AxisUse.Ytilt'>
+<summary>
+the axis is used for y tilt information.
+</summary>
+</member>
+
+<member name='AxisUse.Wheel'>
+<summary>
+the axis is used for wheel information.
+</summary>
+</member>
+
+<member name='AxisUse.Distance'>
+<summary>
+the axis is used for pen/tablet distance information
+</summary>
+</member>
+
+<member name='AxisUse.Rotation'>
+<summary>
+the axis is used for pen rotation information
+</summary>
+</member>
+
+<member name='AxisUse.Slider'>
+<summary>
+the axis is used for pen slider information
+</summary>
+</member>
+
+<member name='AxisUse.Last'>
+<summary>
+a constant equal to the numerically highest axis value.
+</summary>
+</member>
+
+<member name='AxisUse'>
+<summary>
+Defines how device axes are interpreted by GTK.
+</summary>
+<remarks>
+<para>
+Note that the X and Y axes are not really needed; pointer devices
+report their location via the x/y members of events regardless. Whether
+X and Y are present as axes depends on the GDK backend.
+</para>
+</remarks>
+</member>
+
+</declaration>

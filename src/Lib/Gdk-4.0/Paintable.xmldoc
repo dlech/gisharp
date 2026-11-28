@@ -1,0 +1,436 @@
+<declaration>
+
+<member name='InvalidateContentsSignalHandler'>
+<summary>
+Emitted when the contents of this instance change.
+</summary>
+<remarks>
+<para>
+Examples for such an event would be videos changing to the next frame or
+the icon theme for an icon changing.
+</para>
+</remarks>
+<param name="paintable">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='IPaintable.InvalidateContentsSignal'>
+<seealso cref="InvalidateContentsSignalHandler"/>
+</member>
+
+<member name='InvalidateSizeSignalHandler'>
+<summary>
+Emitted when the intrinsic size of this instance changes.
+</summary>
+<remarks>
+<para>
+This means the values reported by at least one of
+<see cref="Paintable.extension(GISharp.Lib.Gdk.IPaintable).IntrinsicWidth"/>,
+<see cref="Paintable.extension(GISharp.Lib.Gdk.IPaintable).IntrinsicHeight"/> or
+<see cref="Paintable.extension(GISharp.Lib.Gdk.IPaintable).IntrinsicAspectRatio"/>
+has changed.
+</para>
+<para>
+Examples for such an event would be a paintable displaying
+the contents of a toplevel surface being resized.
+</para>
+</remarks>
+<param name="paintable">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='IPaintable.InvalidateSizeSignal'>
+<seealso cref="InvalidateSizeSignalHandler"/>
+</member>
+
+<member name='IPaintable.NewEmpty(int,int)'>
+<summary>
+Returns a paintable that has the given intrinsic size and draws nothing.
+</summary>
+<remarks>
+<para>
+This is often useful for implementing the
+<c>Gdk.Paintable.get_current_image</c> virtual function
+when the paintable is in an incomplete state (like a
+[GtkMediaStream](../gtk4/class.MediaStream.html) before receiving
+the first frame).
+</para>
+</remarks>
+<param name="intrinsicWidth">
+The intrinsic width to report. Can be 0 for no width.
+</param>
+<param name="intrinsicHeight">
+The intrinsic height to report. Can be 0 for no height.
+</param>
+<returns>
+a `GdkPaintable`
+</returns>
+</member>
+
+<member name='IPaintable'>
+<summary>
+An interface for content that can be painted.
+</summary>
+<remarks>
+<para>
+The content of a `GdkPaintable` can be painted anywhere at any size
+without requiring any sort of layout. The interface is inspired by
+similar concepts elsewhere, such as
+[ClutterContent](https://developer.gnome.org/clutter/stable/ClutterContent.html),
+[HTML/CSS Paint Sources](https://www.w3.org/TR/css-images-4/#paint-source),
+or [SVG Paint Servers](https://www.w3.org/TR/SVG2/pservers.html).
+</para>
+<para>
+A `GdkPaintable` can be snapshot at any time and size using
+<c>Gdk.Paintable.snapshot</c>. How the paintable interprets that size and
+if it scales or centers itself into the given rectangle is implementation
+defined, though if you are implementing a `GdkPaintable` and don't know what
+to do, it is suggested that you scale your paintable ignoring any potential
+aspect ratio.
+</para>
+<para>
+The contents that a `GdkPaintable` produces may depend on the <c>Gdk.Snapshot</c>
+passed to it. For example, paintables may decide to use more detailed images
+on higher resolution screens or when OpenGL is available. A `GdkPaintable`
+will however always produce the same output for the same snapshot.
+</para>
+<para>
+A `GdkPaintable` may change its contents, meaning that it will now produce
+a different output with the same snapshot. Once that happens, it will call
+<see cref="Paintable.InvalidateContents(GISharp.Lib.Gdk.IPaintable)"/> which will emit the
+<see cref="IPaintable.InvalidateContentsSignal"/> signal. If a paintable is known
+to never change its contents, it will set the <see cref="PaintableFlags.StaticContents"/>
+flag. If a consumer cannot deal with changing contents, it may call
+<see cref="Paintable.GetCurrentImage(GISharp.Lib.Gdk.IPaintable)"/> which will return a static
+paintable and use that.
+</para>
+<para>
+A paintable can report an intrinsic (or preferred) size or aspect ratio it
+wishes to be rendered at, though it doesn't have to. Consumers of the interface
+can use this information to layout thepaintable appropriately. Just like the
+contents, the size of a paintable can change. A paintable will indicate this
+by calling <see cref="Paintable.InvalidateSize(GISharp.Lib.Gdk.IPaintable)"/> which will emit the
+<see cref="IPaintable.InvalidateSizeSignal"/> signal. And just like for contents,
+if a paintable is known to never change its size, it will set the
+<see cref="PaintableFlags.StaticSize"/> flag.
+</para>
+<para>
+Besides API for applications, there are some functions that are only
+useful for implementing subclasses and should not be used by applications:
+<see cref="Paintable.InvalidateContents(GISharp.Lib.Gdk.IPaintable)"/>,
+<see cref="Paintable.InvalidateSize(GISharp.Lib.Gdk.IPaintable)"/>,
+<see cref="IPaintable.NewEmpty(int,int)"/>.
+</para>
+</remarks>
+</member>
+
+<member name='IPaintableImplementation.DoGetCurrentImage()'>
+<summary>
+Gets an immutable paintable for the current contents displayed by this instance.
+</summary>
+<remarks>
+<para>
+This is useful when you want to retain the current state of an animation,
+for example to take a screenshot of a running animation.
+</para>
+<para>
+If this instance is already immutable, it will return itself.
+</para>
+</remarks>
+<returns>
+An immutable paintable for the current
+  contents of this instance
+</returns>
+</member>
+
+<member name='IPaintableImplementation.DoGetFlags()'>
+<summary>
+Get flags for the paintable.
+</summary>
+<remarks>
+<para>
+This is oftentimes useful for optimizations.
+</para>
+<para>
+See <see cref="PaintableFlags"/> for the flags and what they mean.
+</para>
+</remarks>
+<returns>
+The `GdkPaintableFlags` for this paintable
+</returns>
+</member>
+
+<member name='IPaintableImplementation.DoGetIntrinsicAspectRatio()'>
+<summary>
+Gets the preferred aspect ratio this instance would like to be displayed at.
+</summary>
+<remarks>
+<para>
+The aspect ratio is the width divided by the height, so a value of 0.5
+means that this instance prefers to be displayed twice as high as it
+is wide. Consumers of this interface can use this to preserve aspect
+ratio when displaying the paintable.
+</para>
+<para>
+This is a purely informational value and does not in any way limit the
+values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+</para>
+<para>
+Usually when this instance returns nonzero values from
+<see cref="Paintable.extension(GISharp.Lib.Gdk.IPaintable).IntrinsicWidth"/> and
+<see cref="Paintable.extension(GISharp.Lib.Gdk.IPaintable).IntrinsicHeight"/> the aspect ratio
+should conform to those values, though that is not required.
+</para>
+<para>
+If this instance does not have a preferred aspect ratio,
+it returns 0. Negative values are never returned.
+</para>
+</remarks>
+<returns>
+the intrinsic aspect ratio of this instance or 0 if none.
+</returns>
+</member>
+
+<member name='IPaintableImplementation.DoGetIntrinsicHeight()'>
+<summary>
+Gets the preferred height this instance would like to be displayed at.
+</summary>
+<remarks>
+<para>
+Consumers of this interface can use this to reserve enough space to draw
+the paintable.
+</para>
+<para>
+This is a purely informational value and does not in any way limit the
+values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+</para>
+<para>
+If this instance does not have a preferred height, it returns 0.
+Negative values are never returned.
+</para>
+</remarks>
+<returns>
+the intrinsic height of this instance or 0 if none.
+</returns>
+</member>
+
+<member name='IPaintableImplementation.DoGetIntrinsicWidth()'>
+<summary>
+Gets the preferred width this instance would like to be displayed at.
+</summary>
+<remarks>
+<para>
+Consumers of this interface can use this to reserve enough space to draw
+the paintable.
+</para>
+<para>
+This is a purely informational value and does not in any way limit the
+values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+</para>
+<para>
+If this instance does not have a preferred width, it returns 0.
+Negative values are never returned.
+</para>
+</remarks>
+<returns>
+the intrinsic width of this instance or 0 if none.
+</returns>
+</member>
+
+<member name='Paintable.Flags'>
+<summary>
+Get flags for the paintable.
+</summary>
+<remarks>
+<para>
+This is oftentimes useful for optimizations.
+</para>
+<para>
+See <see cref="PaintableFlags"/> for the flags and what they mean.
+</para>
+</remarks>
+</member>
+
+<member name='Paintable.IntrinsicAspectRatio'>
+<summary>
+Gets the preferred aspect ratio this instance would like to be displayed at.
+</summary>
+<remarks>
+<para>
+The aspect ratio is the width divided by the height, so a value of 0.5
+means that this instance prefers to be displayed twice as high as it
+is wide. Consumers of this interface can use this to preserve aspect
+ratio when displaying the paintable.
+</para>
+<para>
+This is a purely informational value and does not in any way limit the
+values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+</para>
+<para>
+Usually when this instance returns nonzero values from
+<see cref="Paintable.extension(GISharp.Lib.Gdk.IPaintable).IntrinsicWidth"/> and
+<see cref="Paintable.extension(GISharp.Lib.Gdk.IPaintable).IntrinsicHeight"/> the aspect ratio
+should conform to those values, though that is not required.
+</para>
+<para>
+If this instance does not have a preferred aspect ratio,
+it returns 0. Negative values are never returned.
+</para>
+</remarks>
+</member>
+
+<member name='Paintable.IntrinsicHeight'>
+<summary>
+Gets the preferred height this instance would like to be displayed at.
+</summary>
+<remarks>
+<para>
+Consumers of this interface can use this to reserve enough space to draw
+the paintable.
+</para>
+<para>
+This is a purely informational value and does not in any way limit the
+values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+</para>
+<para>
+If this instance does not have a preferred height, it returns 0.
+Negative values are never returned.
+</para>
+</remarks>
+</member>
+
+<member name='Paintable.IntrinsicWidth'>
+<summary>
+Gets the preferred width this instance would like to be displayed at.
+</summary>
+<remarks>
+<para>
+Consumers of this interface can use this to reserve enough space to draw
+the paintable.
+</para>
+<para>
+This is a purely informational value and does not in any way limit the
+values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+</para>
+<para>
+If this instance does not have a preferred width, it returns 0.
+Negative values are never returned.
+</para>
+</remarks>
+</member>
+
+<member name='Paintable.ComputeConcreteSize(GISharp.Lib.Gdk.IPaintable,double,double,double,double,double,double)'>
+<summary>
+Compute a concrete size for the `GdkPaintable`.
+</summary>
+<remarks>
+<para>
+Applies the sizing algorithm outlined in the
+[CSS Image spec](https://drafts.csswg.org/css-images-3/#default-sizing)
+to the given <paramref name="paintable"/>. See that link for more details.
+</para>
+<para>
+It is not necessary to call this function when both <paramref name="specifiedWidth"/>
+and <paramref name="specifiedHeight"/> are known, but it is useful to call this
+function in GtkWidget:measure implementations to compute the
+other dimension when only one dimension is given.
+</para>
+</remarks>
+<param name="paintable">
+a `GdkPaintable`
+</param>
+<param name="specifiedWidth">
+the width <paramref name="paintable"/> could be drawn into or
+  0.0 if unknown
+</param>
+<param name="specifiedHeight">
+the height <paramref name="paintable"/> could be drawn into or
+  0.0 if unknown
+</param>
+<param name="defaultWidth">
+the width <paramref name="paintable"/> would be drawn into if
+  no other constraints were given
+</param>
+<param name="defaultHeight">
+the height <paramref name="paintable"/> would be drawn into if
+  no other constraints were given
+</param>
+<param name="concreteWidth">
+will be set to the concrete width computed
+</param>
+<param name="concreteHeight">
+will be set to the concrete height computed
+</param>
+</member>
+
+<member name='Paintable.GetCurrentImage(GISharp.Lib.Gdk.IPaintable)'>
+<summary>
+Gets an immutable paintable for the current contents displayed by <paramref name="paintable"/>.
+</summary>
+<remarks>
+<para>
+This is useful when you want to retain the current state of an animation,
+for example to take a screenshot of a running animation.
+</para>
+<para>
+If the <paramref name="paintable"/> is already immutable, it will return itself.
+</para>
+</remarks>
+<param name="paintable">
+a `GdkPaintable`
+</param>
+<returns>
+An immutable paintable for the current
+  contents of <paramref name="paintable"/>
+</returns>
+</member>
+
+<member name='Paintable.InvalidateContents(GISharp.Lib.Gdk.IPaintable)'>
+<summary>
+Called by implementations of `GdkPaintable` to invalidate their contents.
+</summary>
+<remarks>
+<para>
+Unless the contents are invalidated, implementations must guarantee that
+multiple calls of <c>Gdk.Paintable.snapshot</c> produce the same output.
+</para>
+<para>
+This function will emit the <see cref="IPaintable.InvalidateContentsSignal"/>
+signal.
+</para>
+<para>
+If a <paramref name="paintable"/> reports the <see cref="PaintableFlags.StaticContents"/> flag,
+it must not call this function.
+</para>
+</remarks>
+<param name="paintable">
+a `GdkPaintable`
+</param>
+</member>
+
+<member name='Paintable.InvalidateSize(GISharp.Lib.Gdk.IPaintable)'>
+<summary>
+Called by implementations of `GdkPaintable` to invalidate their size.
+</summary>
+<remarks>
+<para>
+As long as the size is not invalidated, <paramref name="paintable"/> must return the same
+values for its intrinsic width, height and aspect ratio.
+</para>
+<para>
+This function will emit the <see cref="IPaintable.InvalidateSizeSignal"/>
+signal.
+</para>
+<para>
+If a <paramref name="paintable"/> reports the <see cref="PaintableFlags.StaticSize"/> flag,
+it must not call this function.
+</para>
+</remarks>
+<param name="paintable">
+a `GdkPaintable`
+</param>
+</member>
+
+</declaration>

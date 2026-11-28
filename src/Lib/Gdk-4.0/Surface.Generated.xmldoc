@@ -1,0 +1,283 @@
+<declaration>
+
+<member name='Surface.Cursor'>
+<summary>
+Retrieves a `GdkCursor` pointer for the cursor currently set on the
+`GdkSurface`.
+</summary>
+<remarks>
+<para>
+If the return value is <c>null</c> then there is no custom cursor set on
+the surface, and it is using the cursor for its parent surface.
+</para>
+<para>
+Use <see cref="Surface.Cursor"/> to unset the cursor of the surface.
+</para>
+</remarks>
+</member>
+
+<member name='Surface.Display'>
+<summary>
+Gets the `GdkDisplay` associated with a `GdkSurface`.
+</summary>
+</member>
+
+<member name='Surface.Height'>
+<summary>
+Returns the height of the given this instance.
+</summary>
+<remarks>
+<para>
+Surface size is reported in ”application pixels”, not
+”device pixels” (see <see cref="Surface.ScaleFactor"/>).
+</para>
+</remarks>
+</member>
+
+<member name='Surface.Mapped'>
+<summary>
+Checks whether the surface has been mapped.
+</summary>
+<remarks>
+<para>
+A surface is mapped with <c>Gdk.Toplevel.present</c>
+or <c>Gdk.Popup.present</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Surface.Scale'>
+<summary>
+Returns the internal scale that maps from surface coordinates
+to the actual device pixels.
+</summary>
+<remarks>
+<para>
+When the scale is bigger than 1, the windowing system prefers to get
+buffers with a resolution that is bigger than the surface size (e.g.
+to show the surface on a high-resolution display, or in a magnifier).
+</para>
+<para>
+Compare with <see cref="Surface.ScaleFactor"/>, which returns the
+next larger integer.
+</para>
+<para>
+The scale may change during the lifetime of the surface.
+</para>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='Surface.ScaleFactor'>
+<summary>
+Returns the internal scale factor that maps from surface coordinates
+to the actual device pixels.
+</summary>
+<remarks>
+<para>
+On traditional systems this is 1, but on very high density outputs
+this can be a higher value (often 2). A higher value means that drawing
+is automatically scaled up to a higher resolution, so any code doing
+drawing will automatically look nicer. However, if you are supplying
+pixel-based data the scale value can be used to determine whether to
+use a pixel resource with higher resolution data.
+</para>
+<para>
+The scale factor may change during the lifetime of the surface.
+</para>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='Surface.Width'>
+<summary>
+Returns the width of the given this instance.
+</summary>
+<remarks>
+<para>
+Surface size is reported in ”application pixels”, not
+”device pixels” (see <see cref="Surface.ScaleFactor"/>).
+</para>
+</remarks>
+</member>
+
+<member name='Surface.IsDestroyed'>
+<summary>
+Check to see if a surface is destroyed.
+</summary>
+</member>
+
+<member name='LayoutSignalHandler'>
+<summary>
+Emitted when the size of this instance is changed, or when relayout should
+be performed.
+</summary>
+<remarks>
+<para>
+Surface size is reported in ”application pixels”, not
+”device pixels” (see <see cref="Surface.ScaleFactor"/>).
+</para>
+</remarks>
+<param name="surface">
+the instance on which the signal was invoked
+</param>
+<param name="width">
+the current width
+</param>
+<param name="height">
+the current height
+</param>
+</member>
+
+<member name='Surface.LayoutSignal'>
+<seealso cref="LayoutSignalHandler"/>
+</member>
+
+<member name='Surface.NewPopup(GISharp.Lib.Gdk.Surface,bool)'>
+<summary>
+Create a new popup surface.
+</summary>
+<remarks>
+<para>
+The surface will be attached to <paramref name="parent"/> and can be positioned
+relative to it using <c>Gdk.Popup.present</c>.
+</para>
+</remarks>
+<param name="parent">
+the parent surface to attach the surface to
+</param>
+<param name="autohide">
+whether to hide the surface on outside clicks
+</param>
+<returns>
+a new `GdkSurface`
+</returns>
+</member>
+
+<member name='Surface.NewToplevel(GISharp.Lib.Gdk.Display)'>
+<summary>
+Creates a new toplevel surface.
+</summary>
+<param name="display">
+the display to create the surface on
+</param>
+<returns>
+the new `GdkSurface`
+</returns>
+</member>
+
+<member name='Surface.Beep()'>
+<summary>
+Emits a short beep associated to this instance.
+</summary>
+<remarks>
+<para>
+If the display of this instance does not support per-surface beeps,
+emits a short beep on the display just as <see cref="Display.Beep()"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Surface.Destroy()'>
+<summary>
+Destroys the window system resources associated with this instance and
+decrements this instance's reference count.
+</summary>
+<remarks>
+<para>
+The window system resources for all children of this instance are also
+destroyed, but the children’s reference counts are not decremented.
+</para>
+<para>
+Note that a surface will not be destroyed automatically when its
+reference count reaches zero. You must call this function yourself
+before that happens.
+</para>
+</remarks>
+</member>
+
+<member name='Surface.Hide()'>
+<summary>
+Hide the surface.
+</summary>
+<remarks>
+<para>
+For toplevel surfaces, withdraws them, so they will no longer be
+known to the window manager; for all surfaces, unmaps them, so
+they won’t be displayed. Normally done automatically as
+part of [gtk_widget_hide()](../gtk4/method.Widget.hide.html).
+</para>
+</remarks>
+</member>
+
+<member name='Surface.QueueRender()'>
+<summary>
+Forces a <c>Gdk.Surface::render</c> signal emission for this instance
+to be scheduled.
+</summary>
+<remarks>
+<para>
+This function is useful for implementations that track invalid
+regions on their own.
+</para>
+</remarks>
+</member>
+
+<member name='Surface.RequestLayout()'>
+<summary>
+Request a layout phase from the surface's frame clock.
+</summary>
+<remarks>
+<para>
+See <c>Gdk.FrameClock.request_phase</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Surface.TranslateCoordinates(GISharp.Lib.Gdk.Surface,double,double)'>
+<summary>
+Translates coordinates between two surfaces.
+</summary>
+<remarks>
+<para>
+Note that this only works if <paramref name="to"/> and this instance are popups or
+transient-for to the same toplevel (directly or indirectly).
+</para>
+</remarks>
+<param name="to">
+the target surface
+</param>
+<param name="x">
+coordinates to translate
+</param>
+<param name="y">
+coordinates to translate
+</param>
+<returns>
+<c>true</c> if the coordinates were successfully translated
+</returns>
+</member>
+
+<member name='Surface'>
+<summary>
+Represents a rectangular region on the screen.
+</summary>
+<remarks>
+<para>
+It’s a low-level object, used to implement high-level objects
+such as [GtkWindow](../gtk4/class.Window.html).
+</para>
+<para>
+The surfaces you see in practice are either <c>Gdk.Toplevel</c> or
+<c>Gdk.Popup</c>, and those interfaces provide much of the required
+API to interact with these surfaces. Other, more specialized surface
+types exist, but you will rarely interact with them directly.
+</para>
+</remarks>
+</member>
+
+</declaration>

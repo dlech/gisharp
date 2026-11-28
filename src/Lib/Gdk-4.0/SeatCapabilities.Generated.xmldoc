@@ -1,0 +1,57 @@
+<declaration>
+
+<member name='SeatCapabilities.None'>
+<summary>
+No input capabilities
+</summary>
+</member>
+
+<member name='SeatCapabilities.Pointer'>
+<summary>
+The seat has a pointer (e.g. mouse)
+</summary>
+</member>
+
+<member name='SeatCapabilities.Touch'>
+<summary>
+The seat has touchscreen(s) attached
+</summary>
+</member>
+
+<member name='SeatCapabilities.TabletStylus'>
+<summary>
+The seat has drawing tablet(s) attached
+</summary>
+</member>
+
+<member name='SeatCapabilities.Keyboard'>
+<summary>
+The seat has keyboard(s) attached
+</summary>
+</member>
+
+<member name='SeatCapabilities.TabletPad'>
+<summary>
+The seat has drawing tablet pad(s) attached
+</summary>
+</member>
+
+<member name='SeatCapabilities.AllPointing'>
+<summary>
+The union of all pointing capabilities
+</summary>
+</member>
+
+<member name='SeatCapabilities.All'>
+<summary>
+The union of all capabilities
+</summary>
+</member>
+
+<member name='SeatCapabilities'>
+<summary>
+Flags describing the seat capabilities.
+</summary>
+</member>
+
+</declaration>

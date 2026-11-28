@@ -1,0 +1,27 @@
+<declaration>
+
+<member name='DragCancelReason.NoTarget'>
+<summary>
+There is no suitable drop target.
+</summary>
+</member>
+
+<member name='DragCancelReason.UserCancelled'>
+<summary>
+Drag cancelled by the user
+</summary>
+</member>
+
+<member name='DragCancelReason.Error'>
+<summary>
+Unspecified error.
+</summary>
+</member>
+
+<member name='DragCancelReason'>
+<summary>
+Used in `GdkDrag` to the reason of a cancelled DND operation.
+</summary>
+</member>
+
+</declaration>

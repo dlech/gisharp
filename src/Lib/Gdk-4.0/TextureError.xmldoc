@@ -1,0 +1,40 @@
+<declaration>
+
+<member name='TextureError.TooLarge'>
+<summary>
+Not enough memory to handle this image
+</summary>
+</member>
+
+<member name='TextureError.CorruptImage'>
+<summary>
+The image data appears corrupted
+</summary>
+</member>
+
+<member name='TextureError.UnsupportedContent'>
+<summary>
+The image contains features
+  that cannot be loaded
+</summary>
+</member>
+
+<member name='TextureError.UnsupportedFormat'>
+<summary>
+The image format is not supported
+</summary>
+</member>
+
+<member name='TextureError'>
+<summary>
+Possible errors that can be returned by `GdkTexture` constructors.
+</summary>
+</member>
+
+<member name='TextureErrorDomain.Quark'>
+<summary>
+Registers an error quark for <see cref="Texture"/> errors.
+</summary>
+</member>
+
+</declaration>

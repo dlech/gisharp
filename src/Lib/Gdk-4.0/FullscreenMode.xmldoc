@@ -1,0 +1,21 @@
+<declaration>
+
+<member name='FullscreenMode.CurrentMonitor'>
+<summary>
+Fullscreen on current monitor only.
+</summary>
+</member>
+
+<member name='FullscreenMode.AllMonitors'>
+<summary>
+Span across all monitors when fullscreen.
+</summary>
+</member>
+
+<member name='FullscreenMode'>
+<summary>
+Indicates which monitor a surface should span over when in fullscreen mode.
+</summary>
+</member>
+
+</declaration>

@@ -1,0 +1,102 @@
+<declaration>
+
+<member name='ModifierType.NoModifierMask'>
+<summary>
+No modifier.
+</summary>
+</member>
+
+<member name='ModifierType.ShiftMask'>
+<summary>
+the Shift key.
+</summary>
+</member>
+
+<member name='ModifierType.LockMask'>
+<summary>
+a Lock key (depending on the Windowing System configuration,
+   this may either be &lt;kbd&gt;CapsLock&lt;/kbd&gt; or &lt;kbd&gt;ShiftLock&lt;/kbd&gt;).
+</summary>
+</member>
+
+<member name='ModifierType.ControlMask'>
+<summary>
+the Control key.
+</summary>
+</member>
+
+<member name='ModifierType.AltMask'>
+<summary>
+the fourth modifier key (it depends on the Windowing System
+   configuration which key is interpreted as this modifier, but normally it
+   is the &lt;kbd&gt;Alt&lt;/kbd&gt; key).
+</summary>
+</member>
+
+<member name='ModifierType.Button1Mask'>
+<summary>
+the first mouse button.
+</summary>
+</member>
+
+<member name='ModifierType.Button2Mask'>
+<summary>
+the second mouse button.
+</summary>
+</member>
+
+<member name='ModifierType.Button3Mask'>
+<summary>
+the third mouse button.
+</summary>
+</member>
+
+<member name='ModifierType.Button4Mask'>
+<summary>
+the fourth mouse button.
+</summary>
+</member>
+
+<member name='ModifierType.Button5Mask'>
+<summary>
+the fifth mouse button.
+</summary>
+</member>
+
+<member name='ModifierType.SuperMask'>
+<summary>
+the Super modifier.
+</summary>
+</member>
+
+<member name='ModifierType.HyperMask'>
+<summary>
+the Hyper modifier.
+</summary>
+</member>
+
+<member name='ModifierType.MetaMask'>
+<summary>
+the Meta modifier. Maps to Command on macOS.
+</summary>
+</member>
+
+<member name='ModifierType'>
+<summary>
+Flags to indicate the state of modifier keys and mouse buttons
+in events.
+</summary>
+<remarks>
+<para>
+Typical modifier keys are Shift, Control, Meta, Super, Hyper, Alt, Compose,
+Apple, CapsLock or ShiftLock.
+</para>
+<para>
+Note that GDK may add internal values to events which include values outside
+of this enumeration. Your code should preserve and ignore them. You can use
+%GDK_MODIFIER_MASK to remove all private values.
+</para>
+</remarks>
+</member>
+
+</declaration>

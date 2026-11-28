@@ -1,0 +1,268 @@
+<declaration>
+
+<member name='ContentFormats.Gtypes'>
+<summary>
+Gets the `GType`s included in this instance.
+</summary>
+<remarks>
+<para>
+Note that this instance may not contain any `GType`s, in particular when
+they are empty. In that case <c>null</c> will be returned.
+</para>
+</remarks>
+</member>
+
+<member name='ContentFormats.MimeTypes'>
+<summary>
+Gets the mime types included in this instance.
+</summary>
+<remarks>
+<para>
+Note that this instance may not contain any mime types, in particular
+when they are empty. In that case <c>null</c> will be returned.
+</para>
+</remarks>
+</member>
+
+<member name='ContentFormats.IsEmpty'>
+<summary>
+Returns whether the content formats contain any formats.
+</summary>
+</member>
+
+<member name='ContentFormats.ContentFormats(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Creates a new `GdkContentFormats` from an array of mime types.
+</summary>
+<remarks>
+<para>
+The mime types must be valid and different from each other or the
+behavior of the return value is undefined. If you cannot guarantee
+this, use <c>Gdk.ContentFormatsBuilder</c> instead.
+</para>
+</remarks>
+<param name="mimeTypes">
+Pointer to an
+  array of mime types
+</param>
+</member>
+
+<member name='ContentFormats.ContentFormats(GISharp.Runtime.GType)'>
+<summary>
+Creates a new `GdkContentFormats` for a given `GType`.
+</summary>
+<param name="type">
+a `GType`
+</param>
+</member>
+
+<member name='ContentFormats.Parse(string)'>
+<summary>
+Parses the given <paramref name="string"/> into `GdkContentFormats` and
+returns the formats.
+</summary>
+<remarks>
+<para>
+Strings printed via <see cref="ContentFormats.ToString()"/>
+can be read in again successfully using this function.
+</para>
+<para>
+If <paramref name="string"/> does not describe valid content formats, <c>null</c>
+is returned.
+</para>
+</remarks>
+<param name="string">
+the string to parse
+</param>
+<returns>
+the content formats if <paramref name="string"/> is valid
+</returns>
+</member>
+
+<member name='ContentFormats.ContainGtype(GISharp.Runtime.GType)'>
+<summary>
+Checks if a given `GType` is part of the given this instance.
+</summary>
+<param name="type">
+the `GType` to search for
+</param>
+<returns>
+<c>true</c> if the `GType` was found
+</returns>
+</member>
+
+<member name='ContentFormats.ContainMimeType(string)'>
+<summary>
+Checks if a given mime type is part of the given this instance.
+</summary>
+<param name="mimeType">
+the mime type to search for
+</param>
+<returns>
+<c>true</c> if the mime_type was found
+</returns>
+</member>
+
+<member name='ContentFormats.Match(GISharp.Lib.Gdk.ContentFormats)'>
+<summary>
+Checks if this instance and <paramref name="second"/> have any matching formats.
+</summary>
+<param name="second">
+the `GdkContentFormats` to intersect with
+</param>
+<returns>
+<c>true</c> if a matching format was found.
+</returns>
+</member>
+
+<member name='ContentFormats.MatchGtype(GISharp.Lib.Gdk.ContentFormats)'>
+<summary>
+Finds the first `GType` from this instance that is also contained
+in <paramref name="second"/>.
+</summary>
+<remarks>
+<para>
+If no matching `GType` is found, %G_TYPE_INVALID is returned.
+</para>
+</remarks>
+<param name="second">
+the `GdkContentFormats` to intersect with
+</param>
+<returns>
+The first common `GType` or %G_TYPE_INVALID if none.
+</returns>
+</member>
+
+<member name='ContentFormats.MatchMimeType(GISharp.Lib.Gdk.ContentFormats)'>
+<summary>
+Finds the first mime type from this instance that is also contained
+in <paramref name="second"/>.
+</summary>
+<remarks>
+<para>
+If no matching mime type is found, <c>null</c> is returned.
+</para>
+</remarks>
+<param name="second">
+the `GdkContentFormats` to intersect with
+</param>
+<returns>
+The first common mime type or <c>null</c> if none
+</returns>
+</member>
+
+<member name='ContentFormats.ToString()'>
+<summary>
+Prints the given this instance into a human-readable string.
+</summary>
+<remarks>
+<para>
+The resulting string can be parsed with <see cref="ContentFormats.Parse(string)"/>.
+</para>
+<para>
+This is a small wrapper around <c>Gdk.ContentFormats.print</c>
+to help when debugging.
+</para>
+</remarks>
+<returns>
+a new string
+</returns>
+</member>
+
+<member name='ContentFormats.Union(GISharp.Lib.Gdk.ContentFormats)'>
+<summary>
+Append all missing types from <paramref name="second"/> to this instance, in the order
+they had in <paramref name="second"/>.
+</summary>
+<param name="second">
+the `GdkContentFormats` to merge from
+</param>
+<returns>
+a new `GdkContentFormats`
+</returns>
+</member>
+
+<member name='ContentFormats.UnionDeserializeGtypes()'>
+<summary>
+Add GTypes for mime types in this instance for which deserializers are
+registered.
+</summary>
+<returns>
+a new `GdkContentFormats`
+</returns>
+</member>
+
+<member name='ContentFormats.UnionDeserializeMimeTypes()'>
+<summary>
+Add mime types for GTypes in this instance for which deserializers are
+registered.
+</summary>
+<returns>
+a new `GdkContentFormats`
+</returns>
+</member>
+
+<member name='ContentFormats.UnionSerializeGtypes()'>
+<summary>
+Add GTypes for the mime types in this instance for which serializers are
+registered.
+</summary>
+<returns>
+a new `GdkContentFormats`
+</returns>
+</member>
+
+<member name='ContentFormats.UnionSerializeMimeTypes()'>
+<summary>
+Add mime types for GTypes in this instance for which serializers are
+registered.
+</summary>
+<returns>
+a new `GdkContentFormats`
+</returns>
+</member>
+
+<member name='ContentFormats'>
+<summary>
+Used to advertise and negotiate the format of content.
+</summary>
+<remarks>
+<para>
+You will encounter `GdkContentFormats` when interacting with objects
+controlling operations that pass data between different widgets, window
+or application, like <c>Gdk.Drag</c>, <c>Gdk.Drop</c>,
+<see cref="Clipboard"/> or <see cref="ContentProvider"/>.
+</para>
+<para>
+GDK supports content in 2 forms: `GType` and mime type.
+Using `GTypes` is meant only for in-process content transfers. Mime types
+are meant to be used for data passing both in-process and out-of-process.
+The details of how data is passed is described in the documentation of
+the actual implementations. To transform between the two forms,
+<c>Gdk.ContentSerializer</c> and <c>Gdk.ContentDeserializer</c> are used.
+</para>
+<para>
+A `GdkContentFormats` describes a set of possible formats content can be
+exchanged in. It is assumed that this set is ordered. `GTypes` are more
+important than mime types. Order between different `GTypes` or mime types
+is the order they were added in, most important first. Functions that
+care about order, such as <see cref="ContentFormats.Union(GISharp.Lib.Gdk.ContentFormats)"/>, will describe
+in their documentation how they interpret that order, though in general the
+order of the first argument is considered the primary order of the result,
+followed by the order of further arguments.
+</para>
+<para>
+For debugging purposes, the function <see cref="ContentFormats.ToString()"/>
+exists. It will print a comma-separated list of formats from most important
+to least important.
+</para>
+<para>
+`GdkContentFormats` is an immutable struct. After creation, you cannot change
+the types it represents. Instead, new `GdkContentFormats` have to be created.
+The <c>Gdk.ContentFormatsBuilder</c> structure is meant to help in this
+endeavor.
+</para>
+</remarks>
+</member>
+
+</declaration>

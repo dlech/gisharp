@@ -1,0 +1,70 @@
+<declaration>
+
+<member name='Gravity.NorthWest'>
+<summary>
+the reference point is at the top left corner.
+</summary>
+</member>
+
+<member name='Gravity.North'>
+<summary>
+the reference point is in the middle of the top edge.
+</summary>
+</member>
+
+<member name='Gravity.NorthEast'>
+<summary>
+the reference point is at the top right corner.
+</summary>
+</member>
+
+<member name='Gravity.West'>
+<summary>
+the reference point is at the middle of the left edge.
+</summary>
+</member>
+
+<member name='Gravity.Center'>
+<summary>
+the reference point is at the center of the surface.
+</summary>
+</member>
+
+<member name='Gravity.East'>
+<summary>
+the reference point is at the middle of the right edge.
+</summary>
+</member>
+
+<member name='Gravity.SouthWest'>
+<summary>
+the reference point is at the lower left corner.
+</summary>
+</member>
+
+<member name='Gravity.South'>
+<summary>
+the reference point is at the middle of the lower edge.
+</summary>
+</member>
+
+<member name='Gravity.SouthEast'>
+<summary>
+the reference point is at the lower right corner.
+</summary>
+</member>
+
+<member name='Gravity.Static'>
+<summary>
+the reference point is at the top left corner of the
+ surface itself, ignoring window manager decorations.
+</summary>
+</member>
+
+<member name='Gravity'>
+<summary>
+Defines the reference point of a surface and is used in `GdkPopupLayout`.
+</summary>
+</member>
+
+</declaration>

@@ -1,0 +1,28 @@
+<declaration>
+
+<member name='TitlebarGesture.DoubleClick'>
+<summary>
+double click gesture
+</summary>
+</member>
+
+<member name='TitlebarGesture.RightClick'>
+<summary>
+right click gesture
+</summary>
+</member>
+
+<member name='TitlebarGesture.MiddleClick'>
+<summary>
+middle click gesture
+</summary>
+</member>
+
+<member name='TitlebarGesture'>
+<summary>
+The kind of title bar gesture to emit with
+<c>Gdk.Toplevel.titlebar_gesture</c>.
+</summary>
+</member>
+
+</declaration>

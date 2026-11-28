@@ -1,0 +1,40 @@
+<declaration>
+
+<member name='ScrollDirection.Up'>
+<summary>
+the surface is scrolled up.
+</summary>
+</member>
+
+<member name='ScrollDirection.Down'>
+<summary>
+the surface is scrolled down.
+</summary>
+</member>
+
+<member name='ScrollDirection.Left'>
+<summary>
+the surface is scrolled to the left.
+</summary>
+</member>
+
+<member name='ScrollDirection.Right'>
+<summary>
+the surface is scrolled to the right.
+</summary>
+</member>
+
+<member name='ScrollDirection.Smooth'>
+<summary>
+the scrolling is determined by the delta values
+  in scroll events. See gdk_scroll_event_get_deltas()
+</summary>
+</member>
+
+<member name='ScrollDirection'>
+<summary>
+Specifies the direction for scroll events.
+</summary>
+</member>
+
+</declaration>

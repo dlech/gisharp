@@ -11292,7 +11292,7 @@ for signals which don't have %G_SIGNAL_NO_HOOKS flag set.</doc>
           </parameter>
         </gs:managed-parameters>
       </function>
-      <function name="chain_from_overridden" c:identifier="g_signal_chain_from_overridden" gs:dll-name="gobject-2.0" gs:managed-name="ChainFromOverridden">
+      <function name="chain_from_overridden" c:identifier="g_signal_chain_from_overridden" gs:dll-name="gobject-2.0" gs:managed-name="ChainFromOverridden" gs:failed-to-generate="1">
         <doc xml:space="preserve" filename="gobject/gsignal.c" line="2058">Calls the original class closure of a signal. This function should only
 be called from an overridden class closure; see
 g_signal_override_class_closure() and
@@ -11306,7 +11306,7 @@ g_signal_override_class_handler().</doc>
             <doc xml:space="preserve" filename="gobject/gsignal.c" line="2060">the argument list of the signal emission.
  The first element in the array is a #GValue for the instance the signal
  is being emitted on. The rest are any arguments to be passed to the signal.</doc>
-            <array zero-terminated="1" c:type="const GValue*" gs:is-pointer="1">
+            <array zero-terminated="0" c:type="const GValue*" gs:is-pointer="1">
               <type name="Value" c:type="GValue" />
             </array>
           </parameter>
@@ -11320,7 +11320,7 @@ g_signal_override_class_handler().</doc>
             <doc xml:space="preserve" filename="gobject/gsignal.c" line="2060">the argument list of the signal emission.
  The first element in the array is a #GValue for the instance the signal
  is being emitted on. The rest are any arguments to be passed to the signal.</doc>
-            <array zero-terminated="1" c:type="const GValue*" gs:is-pointer="1">
+            <array zero-terminated="0" c:type="const GValue*" gs:is-pointer="1">
               <type name="Value" c:type="GValue" />
             </array>
           </parameter>
@@ -11520,7 +11520,7 @@ details.</doc>
           </parameter>
         </gs:managed-parameters>
       </function>
-      <function name="emitv" c:identifier="g_signal_emitv" gs:dll-name="gobject-2.0" gs:managed-name="Emitv">
+      <function name="emitv" c:identifier="g_signal_emitv" gs:pinvoke-only="1" gs:dll-name="gobject-2.0" gs:managed-name="Emitv">
         <doc xml:space="preserve" filename="gobject/gsignal.c" line="3129">Emits a signal. Signal emission is done synchronously.
 The method will only return control after all handlers are called or signal emission was stopped.
 
@@ -11535,7 +11535,7 @@ connected, in contrast to g_signal_emit() and g_signal_emit_valist().</doc>
             <doc xml:space="preserve" filename="gobject/gsignal.c" line="3131">argument list for the signal emission.
  The first element in the array is a #GValue for the instance the signal
  is being emitted on. The rest are any arguments to be passed to the signal.</doc>
-            <array zero-terminated="1" c:type="const GValue*" gs:is-pointer="1">
+            <array zero-terminated="0" c:type="const GValue*" gs:is-pointer="1">
               <type name="Value" c:type="GValue" />
             </array>
           </parameter>
@@ -11559,7 +11559,7 @@ specified signal returns a value, but may be ignored otherwise.</doc>
             <doc xml:space="preserve" filename="gobject/gsignal.c" line="3131">argument list for the signal emission.
  The first element in the array is a #GValue for the instance the signal
  is being emitted on. The rest are any arguments to be passed to the signal.</doc>
-            <array zero-terminated="1" c:type="const GValue*" gs:is-pointer="1">
+            <array zero-terminated="0" c:type="const GValue*" gs:is-pointer="1">
               <type name="Value" c:type="GValue" />
             </array>
           </parameter>

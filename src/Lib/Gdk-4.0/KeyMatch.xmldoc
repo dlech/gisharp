@@ -1,0 +1,33 @@
+<declaration>
+
+<member name='KeyMatch.None'>
+<summary>
+The key event does not match
+</summary>
+</member>
+
+<member name='KeyMatch.Partial'>
+<summary>
+The key event matches if keyboard state
+  (specifically, the currently active group) is ignored
+</summary>
+</member>
+
+<member name='KeyMatch.Exact'>
+<summary>
+The key event matches
+</summary>
+</member>
+
+<member name='KeyMatch'>
+<summary>
+Describes how well an event matches a given keyval and modifiers.
+</summary>
+<remarks>
+<para>
+`GdkKeyMatch` values are returned by <c>Gdk.KeyEvent.matches</c>.
+</para>
+</remarks>
+</member>
+
+</declaration>

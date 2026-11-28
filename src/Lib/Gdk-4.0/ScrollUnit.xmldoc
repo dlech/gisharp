@@ -1,0 +1,42 @@
+<declaration>
+
+<member name='ScrollUnit.Wheel'>
+<summary>
+The delta is in number of wheel clicks.
+</summary>
+</member>
+
+<member name='ScrollUnit.Surface'>
+<summary>
+The delta is in surface pixels to scroll directly
+  on screen.
+</summary>
+</member>
+
+<member name='ScrollUnit'>
+<summary>
+Specifies the unit of scroll deltas.
+</summary>
+<remarks>
+<para>
+When you get <see cref="ScrollUnit.Wheel"/>, a delta of 1.0 means 1 wheel detent
+click in the south direction, 2.0 means 2 wheel detent clicks in the south
+direction... This is the same logic for negative values but in the north
+direction.
+</para>
+<para>
+If you get <see cref="ScrollUnit.Surface"/>, are managing a scrollable view and get a
+value of 123, you have to scroll 123 surface logical pixels right if it's
+<c>deltaX</c> or down if it's <c>deltaY</c>. This is the same logic for negative values
+but you have to scroll left instead of right if it's <c>deltaX</c> and up instead
+of down if it's <c>deltaY</c>.
+</para>
+<para>
+1 surface logical pixel is equal to 1 real screen pixel multiplied by the
+final scale factor of your graphical interface (the product of the desktop
+scale factor and eventually a custom scale factor in your app).
+</para>
+</remarks>
+</member>
+
+</declaration>

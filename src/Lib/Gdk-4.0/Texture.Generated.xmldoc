@@ -1,0 +1,306 @@
+<declaration>
+
+<member name='Texture.Format'>
+<summary>
+Gets the memory format most closely associated with the data of
+the texture.
+</summary>
+<remarks>
+<para>
+Note that it may not be an exact match for texture data
+stored on the GPU or with compression.
+</para>
+<para>
+The format can give an indication about the bit depth and opacity
+of the texture and is useful to determine the best format for
+downloading the texture.
+</para>
+</remarks>
+</member>
+
+<member name='Texture.Height'>
+<summary>
+Returns the height of this instance, in pixels.
+</summary>
+<remarks>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='Texture.Width'>
+<summary>
+Returns the width of this instance, in pixels.
+</summary>
+<remarks>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='Texture.NewFromBytes(GISharp.Lib.GLib.Bytes)'>
+<summary>
+Creates a new texture by loading an image from memory,
+</summary>
+<remarks>
+<para>
+The file format is detected automatically. The supported formats
+are PNG, JPEG and TIFF, though more formats might be available.
+</para>
+<para>
+If `NULL` is returned, then <see cref="GISharp.Lib.GLib.Error.Exception"/> will be set.
+</para>
+<para>
+This function is threadsafe, so that you can e.g. use GTask
+and <c>Gio.Task.run_in_thread</c> to avoid blocking the main thread
+while loading a big image.
+</para>
+<para>
+::: warning
+    Note that this function should not be used with untrusted data.
+    Use a proper image loading framework such as libglycin, which can
+    load many image formats into a `GdkTexture`.
+</para>
+</remarks>
+<param name="bytes">
+a `GBytes` containing the data to load
+</param>
+<returns>
+A newly-created `GdkTexture`
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Texture.NewFromFile(GISharp.Lib.Gio.IFile)'>
+<summary>
+Creates a new texture by loading an image from a file.
+</summary>
+<remarks>
+<para>
+The file format is detected automatically. The supported formats
+are PNG, JPEG and TIFF, though more formats might be available.
+</para>
+<para>
+If `NULL` is returned, then <see cref="GISharp.Lib.GLib.Error.Exception"/> will be set.
+</para>
+<para>
+This function is threadsafe, so that you can e.g. use GTask
+and <c>Gio.Task.run_in_thread</c> to avoid blocking the main thread
+while loading a big image.
+</para>
+<para>
+::: warning
+    Note that this function should not be used with untrusted data.
+    Use a proper image loading framework such as libglycin, which can
+    load many image formats into a `GdkTexture`.
+</para>
+</remarks>
+<param name="file">
+`GFile` to load
+</param>
+<returns>
+A newly-created `GdkTexture`
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Texture.NewFromFilename(GISharp.Runtime.Filename)'>
+<summary>
+Creates a new texture by loading an image from a file.
+</summary>
+<remarks>
+<para>
+The file format is detected automatically. The supported formats
+are PNG, JPEG and TIFF, though more formats might be available.
+</para>
+<para>
+If `NULL` is returned, then <see cref="GISharp.Lib.GLib.Error.Exception"/> will be set.
+</para>
+<para>
+This function is threadsafe, so that you can e.g. use GTask
+and <c>Gio.Task.run_in_thread</c> to avoid blocking the main thread
+while loading a big image.
+</para>
+<para>
+::: warning
+    Note that this function should not be used with untrusted data.
+    Use a proper image loading framework such as libglycin, which can
+    load many image formats into a `GdkTexture`.
+</para>
+</remarks>
+<param name="path">
+the filename to load
+</param>
+<returns>
+A newly-created `GdkTexture`
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Texture.NewFromResource(string)'>
+<summary>
+Creates a new texture by loading an image from a resource.
+</summary>
+<remarks>
+<para>
+The file format is detected automatically. The supported formats
+are PNG, JPEG and TIFF, though more formats might be available.
+</para>
+<para>
+It is a fatal error if <paramref name="resourcePath"/> does not specify a valid
+image resource and the program will abort if that happens.
+If you are unsure about the validity of a resource, use
+<see cref="Texture.NewFromFile(GISharp.Lib.Gio.IFile)"/> to load it.
+</para>
+<para>
+This function is threadsafe, so that you can e.g. use GTask
+and <c>Gio.Task.run_in_thread</c> to avoid blocking the main thread
+while loading a big image.
+</para>
+</remarks>
+<param name="resourcePath">
+the path of the resource file
+</param>
+<returns>
+A newly-created `GdkTexture`
+</returns>
+</member>
+
+<member name='Texture.SaveToPng(GISharp.Runtime.Filename)'>
+<summary>
+Store the given this instance to the <paramref name="filename"/> as a PNG file.
+</summary>
+<remarks>
+<para>
+This is a utility function intended for debugging and testing.
+If you want more control over formats, proper error handling or
+want to store to a <see cref="Gio.IFile"/> or other location, you might
+want to use <see cref="Texture.SaveToPngBytes()"/> or look into
+the libglycin library.
+</para>
+</remarks>
+<param name="filename">
+the filename to store to
+</param>
+<returns>
+<c>true</c> if saving succeeded, <c>false</c> on failure.
+</returns>
+</member>
+
+<member name='Texture.SaveToPngBytes()'>
+<summary>
+Store the given this instance in memory as a PNG file.
+</summary>
+<remarks>
+<para>
+Use <see cref="Texture.NewFromBytes(GISharp.Lib.GLib.Bytes)"/> to read it back.
+</para>
+<para>
+If you want to serialize a texture, this is a convenient and
+portable way to do that.
+</para>
+<para>
+If you need more control over the generated image, such as
+attaching metadata, you should look into an image handling
+library such as the libglycin library.
+</para>
+<para>
+If you are dealing with high dynamic range float data, you
+might also want to consider <see cref="Texture.SaveToTiffBytes()"/>
+instead.
+</para>
+</remarks>
+<returns>
+a newly allocated `GBytes` containing PNG data
+</returns>
+</member>
+
+<member name='Texture.SaveToTiff(GISharp.Runtime.Filename)'>
+<summary>
+Store the given this instance to the <paramref name="filename"/> as a TIFF file.
+</summary>
+<remarks>
+<para>
+GTK will attempt to store data without loss.
+</para>
+</remarks>
+<param name="filename">
+the filename to store to
+</param>
+<returns>
+<c>true</c> if saving succeeded, <c>false</c> on failure.
+</returns>
+</member>
+
+<member name='Texture.SaveToTiffBytes()'>
+<summary>
+Store the given this instance in memory as a TIFF file.
+</summary>
+<remarks>
+<para>
+Use <see cref="Texture.NewFromBytes(GISharp.Lib.GLib.Bytes)"/> to read it back.
+</para>
+<para>
+This function is intended to store a representation of the
+texture's data that is as accurate as possible. This is
+particularly relevant when working with high dynamic range
+images and floating-point texture data.
+</para>
+<para>
+If that is not your concern and you are interested in a
+smaller size and a more portable format, you might want to
+use <see cref="Texture.SaveToPngBytes()"/>.
+</para>
+</remarks>
+<returns>
+a newly allocated `GBytes` containing TIFF data
+</returns>
+</member>
+
+<member name='Texture'>
+<summary>
+Refers to pixel data in various forms.
+</summary>
+<remarks>
+<para>
+It is primarily meant for pixel data that will not change over
+multiple frames, and will be used for a long time.
+</para>
+<para>
+There are various ways to create `GdkTexture` objects from a
+<c>GdkPixbuf.Pixbuf</c>, or from bytes stored in memory, a file, or a
+<c>Gio.Resource</c>.
+</para>
+<para>
+The ownership of the pixel data is transferred to the `GdkTexture`
+instance; you can only make a copy of it, via <c>Gdk.Texture.download</c>.
+</para>
+<para>
+`GdkTexture` is an immutable object: That means you cannot change
+anything about it other than increasing the reference count via
+<c>GObject.Object.ref</c>, and consequently, it is a threadsafe object.
+</para>
+<para>
+GDK provides a number of threadsafe texture loading functions:
+<see cref="Texture.NewFromResource(string)"/>,
+<see cref="Texture.NewFromBytes(GISharp.Lib.GLib.Bytes)"/>,
+<see cref="Texture.NewFromFile(GISharp.Lib.Gio.IFile)"/>,
+<see cref="Texture.NewFromFilename(GISharp.Runtime.Filename)"/>,
+<c>Gdk.Texture.new_for_pixbuf</c>. Note that these are meant for loading
+icons and resources that are shipped with the toolkit or application. It
+is recommended that you use a dedicated image loading framework such as
+[glycin](https://lib.rs/crates/glycin), if you need to load untrusted image
+data.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,75 @@
+<declaration>
+
+<member name='AxisFlags.X'>
+<summary>
+X axis is present
+</summary>
+</member>
+
+<member name='AxisFlags.Y'>
+<summary>
+Y axis is present
+</summary>
+</member>
+
+<member name='AxisFlags.DeltaX'>
+<summary>
+Scroll X delta axis is present
+</summary>
+</member>
+
+<member name='AxisFlags.DeltaY'>
+<summary>
+Scroll Y delta axis is present
+</summary>
+</member>
+
+<member name='AxisFlags.Pressure'>
+<summary>
+Pressure axis is present
+</summary>
+</member>
+
+<member name='AxisFlags.Xtilt'>
+<summary>
+X tilt axis is present
+</summary>
+</member>
+
+<member name='AxisFlags.Ytilt'>
+<summary>
+Y tilt axis is present
+</summary>
+</member>
+
+<member name='AxisFlags.Wheel'>
+<summary>
+Wheel axis is present
+</summary>
+</member>
+
+<member name='AxisFlags.Distance'>
+<summary>
+Distance axis is present
+</summary>
+</member>
+
+<member name='AxisFlags.Rotation'>
+<summary>
+Z-axis rotation is present
+</summary>
+</member>
+
+<member name='AxisFlags.Slider'>
+<summary>
+Slider axis is present
+</summary>
+</member>
+
+<member name='AxisFlags'>
+<summary>
+Flags describing the current capabilities of a device/tool.
+</summary>
+</member>
+
+</declaration>

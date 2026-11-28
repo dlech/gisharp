@@ -38,7 +38,7 @@ in your GUI applications.
 </para>
 <para>
 It will initialize everything needed to operate the toolkit. In particular,
-it will open the default display (see <c>Gdk.Display.get_default</c>).
+it will open the default display (see <see cref="Gdk.Display.Default"/>).
 </para>
 <para>
 If you are using <c>Gtk.Application</c>, you usually don't have to call this

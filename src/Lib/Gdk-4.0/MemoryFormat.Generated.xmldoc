@@ -1,0 +1,1011 @@
+<declaration>
+
+<member name='MemoryFormat.B8g8r8a8Premultiplied'>
+<summary>
+4 bytes; for blue, green, red, alpha.
+  The color values are premultiplied with the alpha value.
+</summary>
+</member>
+
+<member name='MemoryFormat.A8r8g8b8Premultiplied'>
+<summary>
+4 bytes; for alpha, red, green, blue.
+  The color values are premultiplied with the alpha value.
+</summary>
+</member>
+
+<member name='MemoryFormat.R8g8b8a8Premultiplied'>
+<summary>
+4 bytes; for red, green, blue, alpha
+  The color values are premultiplied with the alpha value.
+</summary>
+</member>
+
+<member name='MemoryFormat.B8g8r8a8'>
+<summary>
+4 bytes; for blue, green, red, alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.A8r8g8b8'>
+<summary>
+4 bytes; for alpha, red, green, blue.
+</summary>
+</member>
+
+<member name='MemoryFormat.R8g8b8a8'>
+<summary>
+4 bytes; for red, green, blue, alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.A8b8g8r8'>
+<summary>
+4 bytes; for alpha, blue, green, red.
+</summary>
+</member>
+
+<member name='MemoryFormat.R8g8b8'>
+<summary>
+3 bytes; for red, green, blue. The data is opaque.
+</summary>
+</member>
+
+<member name='MemoryFormat.B8g8r8'>
+<summary>
+3 bytes; for blue, green, red. The data is opaque.
+</summary>
+</member>
+
+<member name='MemoryFormat.R16g16b16'>
+<summary>
+3 guint16 values; for red, green, blue.
+</summary>
+</member>
+
+<member name='MemoryFormat.R16g16b16a16Premultiplied'>
+<summary>
+4 guint16 values; for red, green, blue, alpha. The color values are
+premultiplied with the alpha value.
+</summary>
+</member>
+
+<member name='MemoryFormat.R16g16b16a16'>
+<summary>
+4 guint16 values; for red, green, blue, alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.R16g16b16Float'>
+<summary>
+3 half-float values; for red, green, blue. The data is opaque.
+</summary>
+</member>
+
+<member name='MemoryFormat.R16g16b16a16FloatPremultiplied'>
+<summary>
+4 half-float values; for red, green, blue and alpha. The color values are
+premultiplied with the alpha value.
+</summary>
+</member>
+
+<member name='MemoryFormat.R16g16b16a16Float'>
+<summary>
+4 half-float values; for red, green, blue and alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.R32g32b32Float'>
+<summary>
+3 float values; for red, green, blue.
+</summary>
+</member>
+
+<member name='MemoryFormat.R32g32b32a32FloatPremultiplied'>
+<summary>
+4 float values; for red, green, blue and alpha. The color values are
+premultiplied with the alpha value.
+</summary>
+</member>
+
+<member name='MemoryFormat.R32g32b32a32Float'>
+<summary>
+4 float values; for red, green, blue and alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.G8a8Premultiplied'>
+<summary>
+2 bytes; for grayscale, alpha. The color values are premultiplied with the
+alpha value.
+</summary>
+</member>
+
+<member name='MemoryFormat.G8a8'>
+<summary>
+2 bytes; for grayscale, alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.G8'>
+<summary>
+One byte; for grayscale. The data is opaque.
+</summary>
+</member>
+
+<member name='MemoryFormat.G16a16Premultiplied'>
+<summary>
+2 guint16 values; for grayscale, alpha. The color values are premultiplied
+with the alpha value.
+</summary>
+</member>
+
+<member name='MemoryFormat.G16a16'>
+<summary>
+2 guint16 values; for grayscale, alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.G16'>
+<summary>
+One guint16 value; for grayscale. The data is opaque.
+</summary>
+</member>
+
+<member name='MemoryFormat.A8'>
+<summary>
+One byte; for alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.A16'>
+<summary>
+One guint16 value; for alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.A16Float'>
+<summary>
+One half-float value; for alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.A32Float'>
+<summary>
+One float value; for alpha.
+</summary>
+</member>
+
+<member name='MemoryFormat.A8b8g8r8Premultiplied'>
+<summary>
+4 bytes; for alpha, blue, green, red, The color values are premultiplied with
+the alpha value.
+</summary>
+</member>
+
+<member name='MemoryFormat.B8g8r8x8'>
+<summary>
+4 bytes; for blue, green, red, unused.
+</summary>
+</member>
+
+<member name='MemoryFormat.X8r8g8b8'>
+<summary>
+4 bytes; for unused, red, green, blue.
+</summary>
+</member>
+
+<member name='MemoryFormat.R8g8b8x8'>
+<summary>
+4 bytes; for red, green, blue, unused.
+</summary>
+</member>
+
+<member name='MemoryFormat.X8b8g8r8'>
+<summary>
+4 bytes; for unused, blue, green, red.
+</summary>
+</member>
+
+<member name='MemoryFormat.G8B8r8420'>
+<summary>
+Multiplane format with 2 planes.
+</summary>
+<remarks>
+<para>
+The first plane contains the first channel, usually containing
+luma values.
+The second plane with interleaved chroma values, Cb followed by Cr.
+Subsampled in both the X and Y direction.
+</para>
+<para>
+Commonly known by the fourcc "NV12".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8R8b8420'>
+<summary>
+Multiplane format with 2 planes.
+</summary>
+<remarks>
+<para>
+The first plane contains the first channel, usually containing
+luma values.
+The second plane with interleaved chroma values, Cr followed by Cb.
+Subsampled in both the X and Y direction.
+</para>
+<para>
+Commonly known by the fourcc "NV21".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8B8r8422'>
+<summary>
+Multiplane format with 2 planes.
+</summary>
+<remarks>
+<para>
+The first plane contains the first channel, usually containing
+luma values.
+The second plane with interleaved chroma values, Cb followed by Cr.
+Subsampled in the X direction.
+</para>
+<para>
+Commonly known by the fourcc "NV16".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8R8b8422'>
+<summary>
+Multiplane format with 2 planes.
+</summary>
+<remarks>
+<para>
+The first plane contains the first channel, usually containing
+luma values.
+The second plane with interleaved chroma values, Cr followed by Cb.
+Subsampled in the X direction.
+</para>
+<para>
+Commonly known by the fourcc "NV61".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8B8r8444'>
+<summary>
+Multiplane format with 2 planes.
+</summary>
+<remarks>
+<para>
+The first plane contains the first channel, usually containing
+luma values.
+The second plane with interleaved chroma values, Cb followed by Cr.
+This format is not subsampled.
+</para>
+<para>
+Commonly known by the fourcc "NV24".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8R8b8444'>
+<summary>
+Multiplane format with 2 planes.
+</summary>
+<remarks>
+<para>
+The first plane contains the first channel, usually containing
+luma values.
+The second plane with interleaved chroma values, Cr followed by Cb.
+This format is not subsampled.
+</para>
+<para>
+Commonly known by the fourcc "NV42".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G10x6B10x6r10x6420'>
+<summary>
+Multiplane format with 2 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer, but only the highest 10 bits are used.
+</para>
+<para>
+The first plane contains the first channel, usually containing
+luma values.
+The second plane with interleaved chroma values, Cr followed by Cb.
+This format is not subsampled.
+</para>
+<para>
+Commonly known by the fourcc "P010".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G12x4B12x4r12x4420'>
+<summary>
+Multiplane format with 2 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer, but only the highest 10 bits are used.
+</para>
+<para>
+The first plane contains the first channel, usually containing
+luma values.
+The second plane with interleaved chroma values, Cr followed by Cb.
+This format is not subsampled.
+</para>
+<para>
+Commonly known by the fourcc "P012".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G16B16r16420'>
+<summary>
+Multiplane format with 2 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer.
+</para>
+<para>
+The first plane contains the first channel, usually containing
+luma values.
+The second plane with interleaved chroma values, Cr followed by Cb.
+This format is not subsampled.
+</para>
+<para>
+Commonly known by the fourcc "P016".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8B8R8410'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel.
+Subsampled in both the X and Y direction with 4:1 ratio. It is
+mapped into the 3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel.
+Subsampled in both the X and Y direction with 4:1 ratio. It is
+mapped into the 1st channel.
+</para>
+<para>
+Commonly known by the fourcc "YUV410".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8R8B8410'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the second chroma chanel.
+Subsampled in both the X and Y direction with 4:1 ratio. It is
+mapped into the 1st channel.
+</para>
+<para>
+The third plane usually contains the first chroma channel.
+Subsampled in both the X and Y direction with 4:1 ratio. It is
+mapped into the 3rd channel.
+</para>
+<para>
+Commonly known by the fourcc "YVU410".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8B8R8411'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel.
+Subsampled in the X direction with 4:1 ratio. It is
+mapped into the 3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel.
+Subsampled in the X direction with 4:1 ratio. It is
+mapped into the 1st channel.
+</para>
+<para>
+Commonly known by the fourcc "YUV411".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8R8B8411'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the second chroma chanel.
+Subsampled in the X direction with 4:1 ratio. It is
+mapped into the 1st channel.
+</para>
+<para>
+The third plane usually contains the first chroma channel.
+Subsampled in the X direction with 4:1 ratio. It is
+mapped into the 3rd channel.
+</para>
+<para>
+Commonly known by the fourcc "YVU411".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8B8R8420'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel.
+Subsampled in both the X and Y direction. It is mapped into the
+3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel.
+Subsampled in both the X and Y direction. It is mapped into the
+1st channel.
+</para>
+<para>
+Commonly known by the fourcc "YUV420".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8R8B8420'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the second chroma chanel.
+Subsampled in both the X and Y direction. It is mapped into the
+1st channel.
+</para>
+<para>
+The third plane usually contains the first chroma channel.
+Subsampled in both the X and Y direction. It is mapped into the
+3rd channel.
+</para>
+<para>
+Commonly known by the fourcc "YVU420".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8B8R8422'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel.
+Subsampled in the X direction. It is mapped into the 3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel.
+Subsampled in the X direction. It is mapped into the 1st channel.
+</para>
+<para>
+Commonly known by the fourcc "YUV422".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8R8B8422'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the second chroma chanel.
+Subsampled in the X direction. It is mapped into the 1st channel.
+</para>
+<para>
+The third plane usually contains the first chroma channel.
+Subsampled in the X direction. It is mapped into the 3rd channel.
+</para>
+<para>
+Commonly known by the fourcc "YVU422".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8B8R8444'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel. It is
+mapped into the 3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel. It is
+mapped into the 1st channel.
+</para>
+<para>
+Commonly known by the fourcc "YUV444".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8R8B8444'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the second chroma chanel.
+Subsampled in the X direction. It is mapped into the 1st channel.
+</para>
+<para>
+The third plane usually contains the first chroma channel.
+Subsampled in the X direction. It is mapped into the 3rd channel.
+</para>
+<para>
+Commonly known by the fourcc "YVU444".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8b8g8r8422'>
+<summary>
+Packed format with subsampled channels.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer. The red and blue/chroma channels
+are subsampled and interleaved with the green/luma channel.
+</para>
+<para>
+Each block contains 2 pixels, so the width must be a multiple of
+2.
+</para>
+<para>
+Commonly known by the fourcc "YUYV".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G8r8g8b8422'>
+<summary>
+Packed format with subsampled channels.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer. The red and blue/chroma channels
+are subsampled and interleaved with the green/luma channel.
+</para>
+<para>
+Each block contains 2 pixels, so the width must be a multiple of
+2.
+</para>
+<para>
+Commonly known by the fourcc "YVYU".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.R8g8b8g8422'>
+<summary>
+Packed format with subsampled channels.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer. The red and blue/chroma channels
+are subsampled and interleaved with the green/luma channel.
+</para>
+<para>
+Each block contains 2 pixels, so the width must be a multiple of
+2.
+</para>
+<para>
+Commonly known by the fourcc "VYUY".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.B8g8r8g8422'>
+<summary>
+Packed format with subsampled channels.
+</summary>
+<remarks>
+<para>
+Each channel is a 8 bit integer. The red and blue/chroma channels
+are subsampled and interleaved with the green/luma channel.
+</para>
+<para>
+Each block contains 2 pixels, so the width must be a multiple of
+2.
+</para>
+<para>
+Commonly known by the fourcc "UYVY".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.X6g10X6b10X6r10420'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer.
+</para>
+<para>
+Only the 10 lower bits are used. The remaining ones must be set to 0 by the
+producer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel.
+Subsampled in both the X and Y direction. It is mapped into the
+3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel.
+Subsampled in both the X and Y direction. It is mapped into the
+1st channel.
+</para>
+<para>
+Commonly known by the fourcc "S010".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.X6g10X6b10X6r10422'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer.
+</para>
+<para>
+Only the 10 lower bits are used. The remaining ones must be set to 0 by the
+producer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel.
+Subsampled in the X direction. It is mapped into the 3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel.
+Subsampled in the X direction. It is mapped into the 1st channel.
+</para>
+<para>
+Commonly known by the fourcc "S210".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.X6g10X6b10X6r10444'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer.
+</para>
+<para>
+Only the 10 lower bits are used. The remaining ones must be set to 0 by the
+producer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel. It is
+mapped into the 3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel. It is
+mapped into the 1st channel.
+</para>
+<para>
+Commonly known by the fourcc "S410".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.X4g12X4b12X4r12420'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer.
+</para>
+<para>
+Only the 12 lower bits are used. The remaining ones must be set to 0 by the
+producer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel.
+Subsampled in both the X and Y direction. It is mapped into the
+3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel.
+Subsampled in both the X and Y direction. It is mapped into the
+1st channel.
+</para>
+<para>
+Commonly known by the fourcc "S012".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.X4g12X4b12X4r12422'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer.
+</para>
+<para>
+Only the 12 lower bits are used. The remaining ones must be set to 0 by the
+producer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel.
+Subsampled in the X direction. It is mapped into the 3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel.
+Subsampled in the X direction. It is mapped into the 1st channel.
+</para>
+<para>
+Commonly known by the fourcc "S212".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.X4g12X4b12X4r12444'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer.
+</para>
+<para>
+Only the 12 lower bits are used. The remaining ones must be set to 0 by the
+producer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel. It is
+mapped into the 3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel. It is
+mapped into the 1st channel.
+</para>
+<para>
+Commonly known by the fourcc "S412".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G16B16R16420'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel.
+Subsampled in both the X and Y direction. It is mapped into the
+3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel.
+Subsampled in both the X and Y direction. It is mapped into the
+1st channel.
+</para>
+<para>
+Commonly known by the fourcc "S016".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G16B16R16422'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel.
+Subsampled in the X direction. It is mapped into the 3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel.
+Subsampled in the X direction. It is mapped into the 1st channel.
+</para>
+<para>
+Commonly known by the fourcc "S216".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.G16B16R16444'>
+<summary>
+Multiplane format with 3 planes.
+</summary>
+<remarks>
+<para>
+Each channel is a 16 bit integer.
+</para>
+<para>
+The first plane usually contains the luma channel. It is mapped
+into the 2nd channel.
+</para>
+<para>
+The second plane usually contains the first chroma chanel. It is
+mapped into the 3rd channel.
+</para>
+<para>
+The third plane usually contains the second chroma channel. It is
+mapped into the 1st channel.
+</para>
+<para>
+Commonly known by the fourcc "S416".
+</para>
+</remarks>
+</member>
+
+<member name='MemoryFormat.NFormats'>
+<summary>
+The number of formats. This value will change as
+  more formats get added, so do not rely on its concrete integer.
+</summary>
+</member>
+
+<member name='MemoryFormat'>
+<summary>
+Describes formats that image data can have in memory.
+</summary>
+<remarks>
+<para>
+It describes formats by listing the contents of the memory passed to it.
+So `GDK_MEMORY_A8R8G8B8` will be 1 byte (8 bits) of alpha, followed by a
+byte each of red, green and blue. It is not endian-dependent, so
+`CAIRO_FORMAT_ARGB32` is represented by different `GdkMemoryFormats`
+on architectures with different endiannesses.
+</para>
+<para>
+Its naming is modelled after
+[VkFormat](https://www.khronos.org/registry/vulkan/specs/1.0/html/vkspec.html#VkFormat)
+for details).
+</para>
+</remarks>
+</member>
+
+</declaration>

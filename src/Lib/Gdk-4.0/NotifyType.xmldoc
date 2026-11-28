@@ -1,0 +1,58 @@
+<declaration>
+
+<member name='NotifyType.Ancestor'>
+<summary>
+the surface is entered from an ancestor or
+  left towards an ancestor.
+</summary>
+</member>
+
+<member name='NotifyType.Virtual'>
+<summary>
+the pointer moves between an ancestor and an
+  inferior of the surface.
+</summary>
+</member>
+
+<member name='NotifyType.Inferior'>
+<summary>
+the surface is entered from an inferior or
+  left towards an inferior.
+</summary>
+</member>
+
+<member name='NotifyType.Nonlinear'>
+<summary>
+the surface is entered from or left towards
+  a surface which is neither an ancestor nor an inferior.
+</summary>
+</member>
+
+<member name='NotifyType.NonlinearVirtual'>
+<summary>
+the pointer moves between two surfaces
+  which are not ancestors of each other and the surface is part of
+  the ancestor chain between one of these surfaces and their least
+  common ancestor.
+</summary>
+</member>
+
+<member name='NotifyType.Unknown'>
+<summary>
+an unknown type of enter/leave event occurred.
+</summary>
+</member>
+
+<member name='NotifyType'>
+<summary>
+Specifies the kind of crossing for enter and leave events.
+</summary>
+<remarks>
+<para>
+See the X11 protocol specification of LeaveNotify for
+full details of crossing event generation.
+</para>
+</remarks>
+</member>
+
+</declaration>

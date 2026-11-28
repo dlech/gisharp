@@ -1,0 +1,28 @@
+<declaration>
+
+<member name='VulkanError.Unsupported'>
+<summary>
+Vulkan is not supported on this backend or has not been
+  compiled in.
+</summary>
+</member>
+
+<member name='VulkanError.NotAvailable'>
+<summary>
+Vulkan support is not available on this Surface
+</summary>
+</member>
+
+<member name='VulkanError'>
+<summary>
+Error enumeration for `GdkVulkanContext`.
+</summary>
+</member>
+
+<member name='VulkanErrorDomain.Quark'>
+<summary>
+Registers an error quark for <c>Gdk.VulkanContext</c> errors.
+</summary>
+</member>
+
+</declaration>

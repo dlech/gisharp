@@ -1279,7 +1279,7 @@ the size of @array will be set to zero.</doc>
         <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/garray.c" line="2804">The allocated element data if
   @free_segment is false, otherwise `NULL`.</doc>
-          <array zero-terminated="1" c:type="guint8*" gs:is-pointer="1">
+          <array zero-terminated="0" c:type="guint8*" gs:is-pointer="1">
             <type name="guint8" c:type="guint8" />
           </array>
         </return-value>
@@ -13352,7 +13352,7 @@ threads, use only the atomic [func@GLib.PtrArray.ref] and
         <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/garray.c" line="1815">The allocated pointer array if
   @free_segment is false, otherwise `NULL`.</doc>
-          <array zero-terminated="1" c:type="gpointer*" gs:is-pointer="1">
+          <array zero-terminated="0" c:type="gpointer*" gs:is-pointer="1">
             <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
           </array>
         </return-value>

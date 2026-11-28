@@ -1,0 +1,29 @@
+<declaration>
+
+<member name='CicpRange.Narrow'>
+<summary>
+The values use the range of 16-235 (for Y) and 16-240 for u and v.
+</summary>
+</member>
+
+<member name='CicpRange.Full'>
+<summary>
+The values use the full range.
+</summary>
+</member>
+
+<member name='CicpRange'>
+<summary>
+The values of this enumeration describe whether image data uses
+the full range of 8-bit values.
+</summary>
+<remarks>
+<para>
+In digital broadcasting, it is common to reserve the lowest and
+highest values. Typically the allowed values for the narrow range
+are 16-235 for Y and 16-240 for u,v (when dealing with YUV data).
+</para>
+</remarks>
+</member>
+
+</declaration>
