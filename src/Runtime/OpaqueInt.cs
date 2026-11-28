@@ -3,6 +3,7 @@
 
 using System;
 using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -70,7 +71,7 @@ namespace GISharp.Runtime
         /// <inheritdoc />
         public override string ToString()
         {
-            return string.Format("[OpaqueInt: Value={0}]", Value);
+            return string.Format(CultureInfo.InvariantCulture, "[OpaqueInt: Value={0}]", Value);
         }
 
         /// <inheritdoc />

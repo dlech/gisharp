@@ -1026,7 +1026,16 @@ namespace GISharp.Runtime
             {
                 return ((IComparable<Utf8>)this).CompareTo(other);
             }
-            return Value.CompareTo(obj);
+            if (obj is string str)
+            {
+                // ordinal, like comparing two Utf8 strings (strcmp())
+                return string.CompareOrdinal(Value, str);
+            }
+            if (obj is null)
+            {
+                return 1;
+            }
+            throw new ArgumentException("must be a Utf8 or a string", nameof(obj));
         }
 
         /// <summary>
@@ -1046,7 +1055,7 @@ namespace GISharp.Runtime
             return ret;
         }
 
-        int IComparable<string>.CompareTo(string? other) => Value.CompareTo(other);
+        int IComparable<string>.CompareTo(string? other) => string.CompareOrdinal(Value, other);
 
         TypeCode IConvertible.GetTypeCode()
         {
@@ -1149,7 +1158,7 @@ namespace GISharp.Runtime
         /// </summary>
         public bool Equals(string? other)
         {
-            return Value.Equals(other);
+            return string.Equals(Value, other, StringComparison.Ordinal);
         }
 
         /// <inheritdoc/>

@@ -2,6 +2,7 @@
 // Copyright (c) 2016-2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Globalization;
 using GISharp.Runtime;
 
 namespace GISharp.Lib.GLib
@@ -63,7 +64,8 @@ namespace GISharp.Lib.GLib
         /// future to provide a more specific error code for a certain case, your
         /// code will still work.
         /// </remarks>
-        public bool Matches(Enum code) => Matches(code.GetGErrorDomain(), Convert.ToInt32(code));
+        public bool Matches(Enum code) =>
+            Matches(code.GetGErrorDomain(), Convert.ToInt32(code, CultureInfo.InvariantCulture));
 
         /// <summary>
         /// If dest is NULL, free src; otherwise, moves src into *dest. The error
@@ -113,7 +115,13 @@ namespace GISharp.Lib.GLib
             /// A helpful error message.
             /// </param>
             public Exception(Enum code, string message)
-                : this(new Error(code.GetGErrorDomain(), Convert.ToInt32(code), message)) { }
+                : this(
+                    new Error(
+                        code.GetGErrorDomain(),
+                        Convert.ToInt32(code, CultureInfo.InvariantCulture),
+                        message
+                    )
+                ) { }
 
             /// <summary>
             /// Test if the exception matches a GError type
@@ -131,7 +139,10 @@ namespace GISharp.Lib.GLib
             /// </exception>
             public bool Matches(Enum value)
             {
-                return Error.Matches(value.GetGErrorDomain(), Convert.ToInt32(value));
+                return Error.Matches(
+                    value.GetGErrorDomain(),
+                    Convert.ToInt32(value, CultureInfo.InvariantCulture)
+                );
             }
         }
     }

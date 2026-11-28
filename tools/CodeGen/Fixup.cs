@@ -1926,7 +1926,7 @@ namespace GISharp.CodeGen
             }
             else
             {
-                if (str == str.ToUpper())
+                if (string.Equals(str, str.ToUpperInvariant(), StringComparison.Ordinal))
                 {
                     str = str.ToLower();
                 }

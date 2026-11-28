@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -206,6 +207,7 @@ namespace GISharp.Lib.GObject
                     if (!type.IsSubclassOf(typeof(Object)))
                     {
                         var message = string.Format(
+                            CultureInfo.InvariantCulture,
                             "Class does not inherit from {0}",
                             typeof(Object).FullName
                         );

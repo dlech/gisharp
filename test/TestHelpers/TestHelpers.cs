@@ -3,6 +3,7 @@
 
 using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Threading.Tasks;
 using GISharp.Lib.GLib;
 using GISharp.Runtime;
@@ -49,7 +50,7 @@ namespace GISharp
         public static Constraint ThrowsGErrorException(Enum code)
         {
             var domain = code.GetGErrorDomain();
-            var value = Convert.ToInt32(code);
+            var value = Convert.ToInt32(code, CultureInfo.InvariantCulture);
             return Throws
                 .TypeOf<Error.Exception>()
                 .With.Property("Error")
