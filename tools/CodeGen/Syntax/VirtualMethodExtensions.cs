@@ -82,6 +82,13 @@ namespace GISharp.CodeGen.Syntax
             var delcaringType = (GIRegisteredType)method.ParentNode;
             var gtypeStruct = delcaringType.GTypeStructNode;
             var field = gtypeStruct.Fields.Single(x => x.GirName == method.GirName);
+            if (field.IsNotGenerated())
+            {
+                // (e.g. a parameter of the callback is not supported)
+                throw new NotSupportedException(
+                    $"the {gtypeStruct.GirName}.{field.GirName} virtual method is not generated"
+                );
+            }
             var type = ParseTypeName(
                 $"{gtypeStruct.ManagedName}.Unmanaged{field.Callback.ManagedName}"
             );

@@ -24,7 +24,7 @@ namespace GISharp.CodeGen.Syntax
         )
         {
             var type = field.Type?.GetUnmanagedType()
-                ?? field.Callback?.GetUnmanagedType()
+                ?? field.GetCallbackUnmanagedType()
                 ?? throw new ArgumentException(
                     $"field '{field.GirName}' is missing type or callback",
                     nameof(field)
@@ -76,6 +76,28 @@ namespace GISharp.CodeGen.Syntax
                 .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"));
 
             return syntax;
+        }
+
+        // the function pointer type of a callback field, or System.IntPtr if
+        // the type of a parameter is not available (a function pointer has
+        // the same size, so the struct still has the right layout, but the
+        // field is not generated as a virtual method)
+        static string GetCallbackUnmanagedType(this Field field)
+        {
+            if (field.Callback is null)
+            {
+                return null;
+            }
+
+            try
+            {
+                return field.Callback.GetUnmanagedType();
+            }
+            catch (Exception ex)
+            {
+                field.LogException(ex);
+                return "System.IntPtr";
+            }
         }
 
         private static SyntaxTokenList GetModifiers(this Field field, bool forUnmanagedStruct)

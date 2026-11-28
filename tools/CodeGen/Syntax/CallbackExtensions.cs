@@ -125,6 +125,19 @@ namespace GISharp.CodeGen.Syntax
 
         static IEnumerable<StatementSyntax> GetVirtualMethodStatements(this Callback callback)
         {
+            // e.g. the GValue of GdkContentProviderClass.get_value(), which the
+            // caller has initialized and the virtual method fills in
+            if (
+                callback.ManagedParameters.Any(x =>
+                    x.Direction == "out" && x.IsCallerAllocates && x.Type is not Gir.Array
+                )
+            )
+            {
+                throw new NotSupportedException(
+                    "caller-allocated out parameter of a virtual method"
+                );
+            }
+
             var tryStatement = TryStatement();
             var fixedStatements = new List<FixedStatementSyntax>();
 

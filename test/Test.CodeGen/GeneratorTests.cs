@@ -202,5 +202,21 @@ namespace GISharp.Test.CodeGen
                 Is.TypeOf<Function>()
             );
         }
+
+        [Test]
+        public void TestVirtualMethodWithUnresolvableType()
+        {
+            var ns = NewNamespace();
+            var iface = (Record)ns.AllTypes.Single(x => x.GirName == "PaintableInterface");
+            var field = iface.Fields.Single();
+            // a pointer of the same size, so that the layout of the struct
+            // is right
+            var declaration = field
+                .GetDeclaration(forUnmanagedStruct: true)
+                .NormalizeWhitespace()
+                .ToFullString();
+            Assert.That(declaration, Does.Contain("System.IntPtr Snapshot;"));
+            Assert.That(field.IsNotGenerated(), Is.True);
+        }
     }
 }

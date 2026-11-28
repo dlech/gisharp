@@ -459,6 +459,15 @@ namespace GISharp.CodeGen.Syntax
                     {
                         throw new NotSupportedException("pinned memory needs async cleanup");
                     }
+                    // only managed memory can be pinned, an unowned array of
+                    // pointers is unmanaged memory that the caller would have
+                    // to keep alive
+                    if (!type.StartsWith("System.", StringComparison.Ordinal))
+                    {
+                        throw new NotSupportedException(
+                            $"don't know how to keep {type} alive in async"
+                        );
+                    }
                     expressions.Add(
                         ParseExpression($"var {arg.ManagedName}Handle_ = {arg.ManagedName}.Pin()")
                     );

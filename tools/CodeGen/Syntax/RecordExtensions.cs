@@ -161,15 +161,17 @@ namespace GISharp.CodeGen.Syntax
 
             list = list.Add(structDeclaration);
 
-            list = list.Add(record.GetGTypeStructStaticConstructor());
-
             // emit the unmanaged delegate types for callback fields
 
-            foreach (var f in record.Fields.Where(x => x.Callback is not null))
+            var delegates = List<MemberDeclarationSyntax>();
+            foreach (
+                var f in record.Fields.Where(x => x.Callback is not null && !x.IsNotGenerated())
+            )
             {
                 try
                 {
-                    list = list.Add(f.Callback.GetManagedDeclaration($"_{f.Callback.ManagedName}"))
+                    delegates = delegates
+                        .Add(f.Callback.GetManagedDeclaration($"_{f.Callback.ManagedName}"))
                         .Add(f.Callback.GetUnmanagedDeclaration())
                         .Add(
                             f.Callback.GetDelegateMarshalDeclaration()
@@ -181,6 +183,10 @@ namespace GISharp.CodeGen.Syntax
                     f.LogException(ex);
                 }
             }
+
+            // (after the delegates, so that it registers only the virtual
+            // methods that have one)
+            list = list.Add(record.GetGTypeStructStaticConstructor()).AddRange(delegates);
 
             // add the default constructor
 
@@ -201,7 +207,9 @@ namespace GISharp.CodeGen.Syntax
             var constructor = ConstructorDeclaration(record.GirName)
                 .AddModifiers(Token(StaticKeyword));
 
-            var virtualMethods = record.Fields.Where(x => x.Callback is not null).ToList();
+            var virtualMethods = record
+                .Fields.Where(x => x.Callback is not null && !x.IsNotGenerated())
+                .ToList();
             if (virtualMethods.Count > 0)
             {
                 // the field offsets are computed from the address of this local
