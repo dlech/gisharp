@@ -5092,22 +5092,23 @@ namespace GISharp.Lib.Gio
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr userData);
-        static partial void CheckPollMountableArgs(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
+        static partial void CheckPollMountableAsyncArgs(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='File.PollMountable(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
+        /// <include file="File.xmldoc" path="declaration/member[@name='File.PollMountableAsync(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        public static void PollMountable(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        public static System.Threading.Tasks.Task PollMountableAsync(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
-            CheckPollMountableArgs(file, callback, cancellable);
+            CheckPollMountableAsyncArgs(file, cancellable);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
-            var callback_ = callback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gio.AsyncReadyCallbackMarshal.Callback;
-            var callbackHandle = callback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Async));
-            var userData_ = (System.IntPtr)callbackHandle;
+            var completionSource = new System.Threading.Tasks.TaskCompletionSource<System.ValueTuple>();
+            var callback_ = (delegate* unmanaged[Cdecl] <GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&PollMountableFinish;
+            var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_poll_mountable(file_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(file);
             System.GC.KeepAlive(cancellable);
+            return completionSource.Task;
         }
 
         /// <summary>
@@ -5146,26 +5147,33 @@ namespace GISharp.Lib.Gio
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        static partial void CheckPollMountableFinishArgs(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.IAsyncResult result);
 
-        /// <include file="File.xmldoc" path="declaration/member[@name='File.PollMountableFinish(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IAsyncResult)']/*" />
-        [GISharp.Runtime.SinceAttribute("2.22")]
-        public static void PollMountableFinish(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.IAsyncResult result)
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void PollMountableFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
-            CheckPollMountableFinishArgs(file, result);
-            var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
-            var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
-            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            g_file_poll_mountable_finish(file_, result_, &error_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            if (error_ is not null)
+            var userData = (System.Runtime.InteropServices.GCHandle)userData_;
+            var completionSource = (System.Threading.Tasks.TaskCompletionSource<System.ValueTuple>)userData.Target!;
+            userData.Free();
+            try
             {
-                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                throw new GISharp.Lib.GLib.Error.Exception(error);
+                var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)sourceObject_;
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                g_file_poll_mountable_finish(file_, result_, &error_);
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    completionSource.SetException(new GISharp.Lib.GLib.Error.Exception(error));
+                    return;
+                }
+                completionSource.SetResult(default(System.ValueTuple));
             }
-
-            System.GC.KeepAlive(file);
-            System.GC.KeepAlive(result);
+            catch (System.Exception ex)
+            {
+                if (!completionSource.TrySetException(ex))
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
         }
 
         /// <summary>

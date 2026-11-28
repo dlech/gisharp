@@ -29,6 +29,27 @@ namespace GISharp.Test.Gio
         }
 
         [Test]
+        public void TestPollMountableAsync()
+        {
+            // g_file_poll_mountable() has no "_async" suffix, but a finish function
+            RunAsyncTest(async () =>
+            {
+                using var file = IFile.NewForPath("/");
+                // (awaited here: a blocking assertion would block the main loop)
+                GISharp.Lib.GLib.Error.Exception? error = null;
+                try
+                {
+                    await file.PollMountableAsync();
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    error = ex;
+                }
+                Assert.That(error?.Matches(IOErrorEnum.NotSupported), Is.True);
+            });
+        }
+
+        [Test]
         public void TestProperties()
         {
             using var file = IFile.NewForPath("/tmp/gisharp-test.txt");

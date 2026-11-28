@@ -15277,7 +15277,7 @@ This call does no blocking I/O.</doc>
           </instance-parameter>
         </gs:managed-parameters>
       </method>
-      <method name="poll_mountable" c:identifier="g_file_poll_mountable" version="2.22" glib:finish-func="poll_mountable_finish" gs:dll-name="gio-2.0" gs:managed-name="PollMountable" gs:extension-method="1">
+      <method name="poll_mountable" c:identifier="g_file_poll_mountable" version="2.22" glib:finish-func="poll_mountable_finish" gs:dll-name="gio-2.0" gs:managed-name="PollMountableAsync" gs:async="1" gs:async-finish="PollMountableFinish" gs:extension-method="1">
         <doc xml:space="preserve" filename="gio/gfile.c" line="9351">Polls a file of type %G_FILE_TYPE_MOUNTABLE.
 
 If @cancellable is not %NULL, then the operation can be cancelled by
@@ -15315,18 +15315,13 @@ the result of the operation.</doc>
             <doc xml:space="preserve" filename="gio/gfile.c" line="9353">input #GFile</doc>
             <type name="File" c:type="GFile*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="2" gs:managed-name="callback" direction="in">
-            <doc xml:space="preserve" filename="gio/gfile.c" line="9355">a #GAsyncReadyCallback to call
-  when the request is satisfied, or %NULL</doc>
-            <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
-          </parameter>
           <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
             <doc xml:space="preserve" filename="gio/gfile.c" line="9354">optional #GCancellable object, %NULL to ignore</doc>
             <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="poll_mountable_finish" c:identifier="g_file_poll_mountable_finish" version="2.22" throws="1" gs:dll-name="gio-2.0" gs:managed-name="PollMountableFinish" gs:extension-method="1">
+      <method name="poll_mountable_finish" c:identifier="g_file_poll_mountable_finish" version="2.22" throws="1" gs:dll-name="gio-2.0" gs:managed-name="PollMountableFinish" gs:pinvoke-only="1" gs:finish="1" gs:extension-method="1">
         <doc xml:space="preserve" filename="gio/gfile.c" line="9398">Finishes a poll operation. See g_file_poll_mountable() for details.
 
 Finish an asynchronous poll operation that was polled
