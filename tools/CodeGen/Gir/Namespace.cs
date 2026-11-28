@@ -133,6 +133,7 @@ namespace GISharp.CodeGen.Gir
             _StaticClasses = new(() => LazyGetStaticClasses().ToList(), false);
             _Unions = new(() => LazyGetUnions().ToList(), false);
             _AllTypes = new(() => LazyGetAllTypes().ToList(), false);
+            _ElementsByCIdentifier = new(LazyGetElementsByCIdentifier, false);
         }
 
         /// <summary>
@@ -144,17 +145,24 @@ namespace GISharp.CodeGen.Gir
         /// </returns>
         public GirNode FindNodeByCIdentifier(string identifier)
         {
-            var match = Element
+            // indexed once: doc comments look up every identifier they mention
+            var match = _ElementsByCIdentifier.Value[identifier].SingleOrDefault();
+            return GetNode(match);
+        }
+
+        readonly Lazy<ILookup<string, XElement>> _ElementsByCIdentifier;
+
+        ILookup<string, XElement> LazyGetElementsByCIdentifier() =>
+            Element
                 .Descendants()
-                .Where(x => x.Attribute(c + "identifier").AsString() == identifier)
+                .Select(x => (Key: x.Attribute(c + "identifier").AsString(), Element: x))
                 .Concat(
                     Element
                         .Descendants(gi + "constant")
-                        .Where(x => x.Attribute(c + "type").AsString() == identifier)
+                        .Select(x => (Key: x.Attribute(c + "type").AsString(), Element: x))
                 )
-                .SingleOrDefault();
-            return GetNode(match);
-        }
+                .Where(x => x.Key is not null)
+                .ToLookup(x => x.Key, x => x.Element, StringComparer.Ordinal);
 
         IEnumerable<Alias> LazyGetAliases() =>
             Element.Elements(gi + "alias").Select(x => (Alias)GetNode(x));
