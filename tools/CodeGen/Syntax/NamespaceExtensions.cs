@@ -149,7 +149,10 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         public static SyntaxList<MemberDeclarationSyntax> GetAllMembers(this Namespace @namespace)
         {
-            var declarations = @namespace.AllTypes.SelectMany(x => @namespace.GetMembersFor(x));
+            // (not the types that are only for resolving references)
+            var declarations = @namespace
+                .AllTypes.Where(x => !x.IsResolveOnly())
+                .SelectMany(x => @namespace.GetMembersFor(x));
             return List(declarations);
         }
 

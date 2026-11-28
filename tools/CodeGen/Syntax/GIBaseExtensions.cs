@@ -132,15 +132,30 @@ namespace GISharp.CodeGen.Syntax
             logger.LogDebug("{StackTrace}", ex.StackTrace);
         }
 
-        /// <summary>
-        /// Gets whether an element has failed to generate (so far, or in the
-        /// project of another namespace), or one that contains it (e.g. its
-        /// type), so that docs do not refer to it.
-        /// </summary>
-        internal static bool FailedToGenerate(this System.Xml.Linq.XElement element) =>
-            element.AncestorsAndSelf().Any(x => x.Attribute(failedToGenerate) is not null);
+        static readonly System.Xml.Linq.XName resolveOnly =
+            (System.Xml.Linq.XNamespace)Globals.GISharpNamespace + "resolve-only";
 
-        /// <inheritdoc cref="FailedToGenerate(System.Xml.Linq.XElement)"/>
-        internal static bool FailedToGenerate(this GIBase node) => node.Element.FailedToGenerate();
+        /// <summary>
+        /// Gets whether an element is not generated, or one that contains it
+        /// (e.g. its type), so that docs do not refer to it: it has failed to
+        /// generate (so far, or in the project of another namespace), or it
+        /// is only for resolving references (gs:resolve-only).
+        /// </summary>
+        internal static bool IsNotGenerated(this System.Xml.Linq.XElement element) =>
+            element
+                .AncestorsAndSelf()
+                .Any(x =>
+                    x.Attribute(failedToGenerate) is not null || x.Attribute(resolveOnly).AsBool()
+                );
+
+        /// <summary>
+        /// Gets whether a type is only for resolving references to it
+        /// (gs:resolve-only), so it is not declared.
+        /// </summary>
+        internal static bool IsResolveOnly(this GIBase node) =>
+            node.Element.Attribute(resolveOnly).AsBool();
+
+        /// <inheritdoc cref="IsNotGenerated(System.Xml.Linq.XElement)"/>
+        internal static bool IsNotGenerated(this GIBase node) => node.Element.IsNotGenerated();
     }
 }

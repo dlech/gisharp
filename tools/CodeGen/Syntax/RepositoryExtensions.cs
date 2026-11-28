@@ -2,6 +2,7 @@
 // Copyright (c) 2018-2020 David Lechner <david@lechnology.com>
 
 using System.Collections.Generic;
+using System.Linq;
 using GISharp.CodeGen.Gir;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -31,7 +32,8 @@ namespace GISharp.CodeGen.Syntax
         )
         {
             var @namespace = repository.Namespace.GetDeclaration();
-            foreach (var type in repository.Namespace.AllTypes)
+            // (not the types that are only for resolving references)
+            foreach (var type in repository.Namespace.AllTypes.Where(x => !x.IsResolveOnly()))
             {
                 var unit = CompilationUnit()
                     .AddMembers(@namespace.WithMembers(repository.Namespace.GetMembersFor(type)))

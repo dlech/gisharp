@@ -132,6 +132,15 @@ Attributes
     Values
         ``1`` (true), ``0`` (false)
 
+``gs:resolve-only``
+    Description
+        Keeps a type only for resolving references to it (e.g. the types of
+        parameters): it is not declared, and docs do not refer to it. So it
+        must not be the type of anything in a managed signature (e.g. a
+        callback is only ever a function pointer).
+    Values
+        ``1`` (true), ``0`` (false)
+
 ``gs:special-func``
     Description
         Indicates that a method performs a special function. These attributes

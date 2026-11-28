@@ -303,5 +303,23 @@ namespace GISharp.Test.CodeGen
             var docs = label.Doc.GetDocCommentTrivia().ToFullString();
             Assert.That(docs, Does.Contain("see test_thing_bad()."));
         }
+
+        [Test]
+        public void TestNoCrefToResolveOnly()
+        {
+            var ns = NewNamespace();
+            var color = ns.AllTypes.Single(x => x.GirName == "Color");
+            color.Element.SetAttributeValue(
+                (System.Xml.Linq.XNamespace)GISharp.CodeGen.Globals.GISharpNamespace
+                    + "resolve-only",
+                "1"
+            );
+            var builder = new StringBuilder("[enum@Test.Color] [class@Test.Thing]");
+            DocExtensions.ConvertGiDocgenLinks(builder, ns);
+            Assert.That(builder.ToString(), Is.EqualTo("<c>Test.Color</c> <see cref=\"Thing\"/>"));
+            // and it is not declared
+            var units = new Repository(ns.Element.Document!).GetCompilationUnits();
+            Assert.That(units.Select(x => x.name), Does.Not.Contain("Color"));
+        }
     }
 }

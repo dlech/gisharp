@@ -125,7 +125,7 @@ namespace GISharp.CodeGen.Syntax
                         var member = TryResolve(() =>
                             (GIBase)ns.FindNodeByCIdentifier(c.Value[1..])
                         );
-                        if (member is null || member.FailedToGenerate())
+                        if (member is null || member.IsNotGenerated())
                         {
                             continue;
                         }
@@ -143,7 +143,7 @@ namespace GISharp.CodeGen.Syntax
                             ((x as GIRegisteredType)?.CType ?? (x as Callback)?.CType)
                             == t.Value[1..]
                         );
-                        if (type is null || type.FailedToGenerate())
+                        if (type is null || type.IsNotGenerated())
                         {
                             continue;
                         }
@@ -239,7 +239,7 @@ namespace GISharp.CodeGen.Syntax
                         if (
                             declaringType.Fields.SingleOrDefault(x => x.GirName == p.Value[1..])
                                 is Field field
-                            && !field.FailedToGenerate()
+                            && !field.IsNotGenerated()
                         )
                         {
                             builder.Replace(p.Value, $"<see cref=\"{field.ManagedName}\"/>");
@@ -260,13 +260,13 @@ namespace GISharp.CodeGen.Syntax
                             if (
                                 gtype.Fields.SingleOrDefault(x => x.GirName == p.Value[1..])
                                     is Field gtypeField
-                                && !gtypeField.FailedToGenerate()
+                                && !gtypeField.IsNotGenerated()
                                 // (the cref is to the virtual method)
                                 && !declaringType
                                     .Element.Elements(gi + "virtual-method")
                                     .Any(x =>
                                         x.Attribute("name")?.Value == p.Value[1..]
-                                        && x.FailedToGenerate()
+                                        && x.IsNotGenerated()
                                     )
                             )
                             {
@@ -353,7 +353,7 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         static string GetCallableCref(GICallable callable, Namespace current)
         {
-            if (callable.ParentNode is not GIBase parent || callable.FailedToGenerate())
+            if (callable.ParentNode is not GIBase parent || callable.IsNotGenerated())
             {
                 return null;
             }
@@ -392,7 +392,7 @@ namespace GISharp.CodeGen.Syntax
                         .Element.Elements(gs + "managed-property")
                         .Any(x =>
                             x.Attribute(gs + "managed-name")?.Value == propertyName
-                            && x.FailedToGenerate()
+                            && x.IsNotGenerated()
                         )
                 )
                 {
@@ -518,7 +518,7 @@ namespace GISharp.CodeGen.Syntax
                                 )
                             );
                         var memberName = member?.Attribute(gs + "managed-name")?.Value;
-                        return memberName is null || member.FailedToGenerate()
+                        return memberName is null || member.IsNotGenerated()
                             ? null
                             : $"{GetTypeCref(type, current)}.{memberName}";
                     }
@@ -531,7 +531,7 @@ namespace GISharp.CodeGen.Syntax
                             ?.Element.Elements(glib + "signal")
                             .FirstOrDefault(x => x.Attribute("name")?.Value == parts[^1]);
                         var eventName = signal?.Attribute(gs + "managed-name")?.Value;
-                        return parts.Length != 2 || eventName is null || signal.FailedToGenerate()
+                        return parts.Length != 2 || eventName is null || signal.IsNotGenerated()
                             ? null
                             : $"{GetTypeCref(type, current)}.{eventName}";
                     }
@@ -593,7 +593,7 @@ namespace GISharp.CodeGen.Syntax
                             ?? type.Element.Elements(gi + "property")
                                 .SingleOrDefault(x => x.Attribute("name")?.Value == parts[1]);
                         var managedName = property?.Attribute(gs + "managed-name")?.Value;
-                        return managedName is null || property.FailedToGenerate()
+                        return managedName is null || property.IsNotGenerated()
                             ? null
                             : $"{GetTypeCref(type, current)}.{managedName}";
                     }
@@ -634,7 +634,7 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         static string GetConstantCref(GIBase constant, Namespace current)
         {
-            if (constant is not { ParentNode: GIBase parent } || constant.FailedToGenerate())
+            if (constant is not { ParentNode: GIBase parent } || constant.IsNotGenerated())
             {
                 return null;
             }
@@ -661,7 +661,7 @@ namespace GISharp.CodeGen.Syntax
 
         static string GetTypeCref(GIBase type, Namespace current)
         {
-            if (type is null || type.FailedToGenerate())
+            if (type is null || type.IsNotGenerated())
             {
                 return null;
             }
