@@ -123,5 +123,75 @@ namespace GISharp.Test.CodeGen
             // Parent: a new reference
             Assert.That(properties, Is.EqualTo(new[] { "Path" }));
         }
+
+        [Test]
+        public void TestAsyncFinishFunc()
+        {
+            var gir = XDocument.Parse(
+                """
+                <repository xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0">
+                  <namespace name="Test" shared-library="libtest.so.0">
+                    <class name="Thing" glib:type-name="TestThing" glib:get-type="test_thing_get_type">
+                      <method name="open" c:identifier="test_thing_open" glib:finish-func="open_finish">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="thing" transfer-ownership="none"><type name="Thing"/></instance-parameter>
+                          <parameter name="callback" transfer-ownership="none" scope="async" closure="1">
+                            <type name="Gio.AsyncReadyCallback" c:type="GAsyncReadyCallback"/>
+                          </parameter>
+                          <parameter name="user_data" transfer-ownership="none"><type name="gpointer"/></parameter>
+                        </parameters>
+                      </method>
+                      <method name="open_finish" c:identifier="test_thing_open_finish">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="thing" transfer-ownership="none"><type name="Thing"/></instance-parameter>
+                          <parameter name="result" transfer-ownership="none"><type name="Gio.AsyncResult" c:type="GAsyncResult*"/></parameter>
+                        </parameters>
+                      </method>
+                      <method name="load_at_scale_async" c:identifier="test_thing_load_at_scale_async" glib:finish-func="test_thing_load_finish">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="thing" transfer-ownership="none"><type name="Thing"/></instance-parameter>
+                          <parameter name="callback" transfer-ownership="none" scope="async" closure="1">
+                            <type name="Gio.AsyncReadyCallback" c:type="GAsyncReadyCallback"/>
+                          </parameter>
+                          <parameter name="user_data" transfer-ownership="none"><type name="gpointer"/></parameter>
+                        </parameters>
+                      </method>
+                      <method name="load_finish" c:identifier="test_thing_load_finish">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="thing" transfer-ownership="none"><type name="Thing"/></instance-parameter>
+                          <parameter name="result" transfer-ownership="none"><type name="Gio.AsyncResult" c:type="GAsyncResult*"/></parameter>
+                        </parameters>
+                      </method>
+                    </class>
+                  </namespace>
+                </repository>
+                """
+            );
+            gir.ApplyBuiltinFixup();
+
+            XNamespace gs = "http://gisharp.org/introspection/gisharp/1.0";
+            XElement Method(string name) =>
+                gir.Descendants(gi + "method").Single(x => x.Attribute("name")!.Value == name);
+
+            // paired by glib:finish-func, also without the "_async" suffix
+            Assert.That(Method("open").Attribute(gs + "async")?.Value, Is.EqualTo("1"));
+            Assert.That(
+                Method("open").Attribute(gs + "managed-name")!.Value,
+                Is.EqualTo("OpenAsync")
+            );
+            Assert.That(Method("open_finish").Attribute(gs + "finish")?.Value, Is.EqualTo("1"));
+            // and by C identifier, also when the names don't match
+            Assert.That(
+                Method("load_at_scale_async").Attribute(gs + "async-finish")!.Value,
+                Is.EqualTo("LoadFinish")
+            );
+            Assert.That(Method("load_finish").Attribute(gs + "finish")?.Value, Is.EqualTo("1"));
+        }
     }
 }

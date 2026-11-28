@@ -1112,7 +1112,11 @@ namespace GISharp.CodeGen
                     .Descendants(gi + "constructor")
                     .Where(x =>
                         x.Attribute("name")?.Value is string name
-                        && (name.EndsWith("_async") || name.EndsWith("_finish"))
+                        && (
+                            name.EndsWith("_async")
+                            || name.EndsWith("_finish")
+                            || x.Attribute(glib + "finish-func") is not null
+                        )
                     )
                     .ToList()
             )
@@ -1122,11 +1126,16 @@ namespace GISharp.CodeGen
 
             // flag async methods
 
+            // (async functions have a glib:finish-func attribute, and usually
+            // an "_async" suffix)
             foreach (
                 var element in document
                     .Descendants(gi + "method")
                     .Concat(document.Descendants(gi + "function"))
-                    .Where(x => x.Attribute("name").AsString("").EndsWith("_async"))
+                    .Where(x =>
+                        x.Attribute("name").AsString("").EndsWith("_async")
+                        || x.Attribute(glib + "finish-func") is not null
+                    )
             )
             {
                 if (!element.Attribute(gs + "async").AsBool(true))
@@ -1154,28 +1163,42 @@ namespace GISharp.CodeGen
                     continue;
                 }
 
-                element.SetAttributeValue(gs + "async", "1");
-
-                // see if the fixup file specified a finish-for method
+                // The finish function: as specified in the fixup file, or by
+                // the GIR (by name or C identifier), or else by its name.
                 var asyncMethodName = element.Attribute("name").Value;
-                // try to find a matching method heuristically if it was not specified in the fixup
-                var finishMethodName = element
-                    .Attribute(gs + "async-finish")
-                    .AsString(asyncMethodName.Replace("_async", "_finish"));
-                var finishMethodElement = element
-                    .Parent.Elements(gi + "function")
-                    .Concat(element.Parent.Elements(gi + "method"))
-                    .SingleOrDefault(x => x.Attribute("name").AsString() == finishMethodName);
+                XElement FindFinish(string name) =>
+                    name is null
+                        ? null
+                        : element
+                            .Parent.Elements(gi + "function")
+                            .Concat(element.Parent.Elements(gi + "method"))
+                            .SingleOrDefault(x =>
+                                x.Attribute("name").AsString() == name
+                                || x.Attribute(c + "identifier").AsString() == name
+                            );
+                var finishMethodElement = FindFinish(element.Attribute(gs + "async-finish")?.Value)
+                    ?? FindFinish(element.Attribute(glib + "finish-func")?.Value)
+                    ?? FindFinish(asyncMethodName.Replace("_async", "_finish"));
 
                 if (finishMethodElement is null)
                 {
+                    // (not async then: the generator needs the finish function)
                     logger.LogWarning("missing finish function for {XPath}", element.GetXPath());
                     continue;
                 }
 
+                element.SetAttributeValue(gs + "async", "1");
+
                 finishMethodElement.Name = element.Name;
                 finishMethodElement.SetAttributeValue(gs + "pinvoke-only", "1");
                 finishMethodElement.SetAttributeValue(gs + "finish", "1");
+
+                // e.g. gtk_file_dialog_open() is OpenAsync()
+                var managedName = element.Attribute(gs + "managed-name").Value;
+                if (!managedName.EndsWith("Async", StringComparison.Ordinal))
+                {
+                    element.SetAttributeValue(gs + "managed-name", managedName + "Async");
+                }
 
                 // set/replace "async-finish" with managed name
                 element.SetAttributeValue(
