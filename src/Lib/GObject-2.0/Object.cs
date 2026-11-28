@@ -404,7 +404,11 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Connects event handler as signal.
         /// </summary>
-        protected void AddEventSignalHandler(string signal, Delegate? handler)
+        /// <remarks>
+        /// For generated code (interface signals).
+        /// </remarks>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public void AddEventSignalHandler(string signal, Delegate? handler)
         {
             if (handler is null)
             {
@@ -440,7 +444,11 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Disconnects a signal handler that was connected with <see cref="AddEventSignalHandler"/>.
         /// </summary>
-        protected void RemoveEventSignalHandler(string signal, Delegate? handler)
+        /// <remarks>
+        /// For generated code (interface signals).
+        /// </remarks>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public void RemoveEventSignalHandler(string signal, Delegate? handler)
         {
             if (handler is null)
             {
@@ -491,7 +499,7 @@ namespace GISharp.Lib.GObject
                 var propInfo = ObjectClass.GetPropertyInfo(obj.GetType(), pspec.Name);
                 obj.propertyChangedHandler?.Invoke(
                     obj,
-                    new PropertyChangedEventArgs(propInfo.Name)
+                    new PropertyChangedEventArgs(ObjectClass.GetPropertyName(propInfo))
                 );
             }
             catch (Exception ex)
@@ -527,7 +535,9 @@ namespace GISharp.Lib.GObject
                                     );
                                     obj.propertyChangedHandler?.Invoke(
                                         obj,
-                                        new PropertyChangedEventArgs(propInfo.Name)
+                                        new PropertyChangedEventArgs(
+                                            ObjectClass.GetPropertyName(propInfo)
+                                        )
                                     );
                                 }
                             ),

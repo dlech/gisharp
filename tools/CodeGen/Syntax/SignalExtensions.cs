@@ -31,17 +31,39 @@ namespace GISharp.CodeGen.Syntax
         }
 
         /// <summary>
-        /// Gets the C# interface event declaration for a GIR signal
+        /// Gets the C# interface event declaration for a GIR signal, with a
+        /// default implementation, so that any GObject can implement the
+        /// interface without code of its own
         /// </summary>
-        private static EventFieldDeclarationSyntax GetInterfaceEventDeclaration(this Signal signal)
+        private static EventDeclarationSyntax GetInterfaceEventDeclaration(this Signal signal)
         {
-            var type = $"{signal.ManagedName}Handler";
-            var variable = VariableDeclaration(ParseTypeName(type))
-                .AddVariables(VariableDeclarator(signal.ManagedName));
-            return EventFieldDeclaration(variable)
+            var type = ParseTypeName($"{signal.ManagedName}Handler");
+            var name = signal.GirName;
+
+            var addAccessor = AccessorDeclaration(AddAccessorDeclaration)
+                .WithExpressionBody(
+                    ArrowExpressionClause(
+                        ParseExpression(
+                            $"((GISharp.Lib.GObject.Object)this).AddEventSignalHandler(\"{name}\", value)"
+                        )
+                    )
+                )
+                .WithSemicolonToken(Token(SemicolonToken));
+
+            var removeAccessor = AccessorDeclaration(RemoveAccessorDeclaration)
+                .WithExpressionBody(
+                    ArrowExpressionClause(
+                        ParseExpression(
+                            $"((GISharp.Lib.GObject.Object)this).RemoveEventSignalHandler(\"{name}\", value)"
+                        )
+                    )
+                )
+                .WithSemicolonToken(Token(SemicolonToken));
+
+            return EventDeclaration(type, signal.ManagedName)
                 .WithAttributeLists(signal.GetCommonAttributeLists())
                 .AddAttributeLists(signal.GetGSignalAttributeList())
-                .WithSemicolonToken(Token(SemicolonToken))
+                .AddAccessorListAccessors(addAccessor, removeAccessor)
                 .WithLeadingTrivia(signal.GetSignalDocComments())
                 .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"));
         }

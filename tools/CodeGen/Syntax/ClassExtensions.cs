@@ -82,8 +82,7 @@ namespace GISharp.CodeGen.Syntax
                 .AddRange(@class.Implements.GetSignalMemberDeclarations())
                 .AddRange(@class.Functions.GetMemberDeclarations())
                 .AddRange(@class.Methods.GetMemberDeclarations())
-                .AddRange(@class.VirtualMethods.GetMemberDeclarations())
-                .AddRange(@class.Implements.GetVirtualMethodMemberDeclarations());
+                .AddRange(@class.VirtualMethods.GetMemberDeclarations());
 
             if (@class.GTypeName is not null && @class.GTypeGetter != "intern")
             {

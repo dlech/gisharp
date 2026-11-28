@@ -23,7 +23,8 @@ namespace GISharp.Runtime
         /// <param name="info">The PropertyInfo to check.</param>
         public static PropertyInfo? TryGetMatchingInterfacePropertyInfo(this PropertyInfo info)
         {
-            var accessor = info.GetGetMethod() ?? info.GetSetMethod();
+            // non-public for explicit implementations
+            var accessor = info.GetGetMethod(true) ?? info.GetSetMethod(true);
             var interfaceMapping = info.DeclaringType!.GetInterfaces()
                 .Select(t => info.DeclaringType.GetInterfaceMap(t))
                 .SingleOrDefault(m => m.TargetMethods.Contains(accessor));
@@ -62,7 +63,7 @@ namespace GISharp.Runtime
                 propAttr = info.TryGetMatchingInterfacePropertyInfo()
                     ?.GetCustomAttribute<GPropertyAttribute>();
             }
-            return propAttr?.Name ?? info.Name;
+            return propAttr?.Name ?? info.TryGetMatchingInterfacePropertyInfo()?.Name ?? info.Name;
         }
     }
 }

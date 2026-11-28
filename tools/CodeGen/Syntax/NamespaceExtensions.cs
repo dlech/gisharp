@@ -105,6 +105,9 @@ namespace GISharp.CodeGen.Syntax
                         .GetInterfaceDeclaration()
                         .WithMembers(@interface.GetInterfaceMembers());
                     yield return @interface
+                        .GetImplementationInterfaceDeclaration()
+                        .WithMembers(@interface.GetImplementationInterfaceMembers());
+                    yield return @interface
                         .GetExtClassDeclaration()
                         .WithMembers(@interface.GetExtClassMembers());
                     break;

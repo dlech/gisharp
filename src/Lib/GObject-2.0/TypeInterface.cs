@@ -2,6 +2,7 @@
 // Copyright (c) 2016-2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -40,24 +41,37 @@ namespace GISharp.Lib.GObject
                 var types = (Tuple<Type, Type>)gcHandle.Target!;
                 var interfaceType = types.Item1;
                 var instanceType = types.Item2;
-                var map = instanceType.GetInterfaceMap(interfaceType);
+                // The virtual methods are declared by the interface itself
+                // (hand-written interfaces) or by its implementation interface
+                // (e.g. IFileImplementation for IFile).
+                var implementationType = interfaceType
+                    .GetCustomAttribute<GInterfaceImplementationAttribute>()
+                    ?.ImplementationInterface;
+                var declaringInterfaces = instanceType
+                    .GetInterfaces()
+                    .Where(x => x == interfaceType || x == implementationType);
 
-                for (var i = 0; i < map.InterfaceMethods.Length; i++)
+                foreach (var declaringInterface in declaringInterfaces)
                 {
-                    var ifaceMethod = map.InterfaceMethods[i];
-                    var instanceMethod = map.TargetMethods[i];
+                    var map = instanceType.GetInterfaceMap(declaringInterface);
 
-                    var attr = ifaceMethod.GetCustomAttribute<GVirtualMethodAttribute>();
-                    if (attr is null)
+                    for (var i = 0; i < map.InterfaceMethods.Length; i++)
                     {
-                        continue;
-                    }
+                        var ifaceMethod = map.InterfaceMethods[i];
+                        var instanceMethod = map.TargetMethods[i];
 
-                    TypeClass.InstallVirtualMethodOverload(
-                        (IntPtr)gIface,
-                        attr.DelegateType,
-                        instanceMethod
-                    );
+                        var attr = ifaceMethod.GetCustomAttribute<GVirtualMethodAttribute>();
+                        if (attr is null)
+                        {
+                            continue;
+                        }
+
+                        TypeClass.InstallVirtualMethodOverload(
+                            (IntPtr)gIface,
+                            attr.DelegateType,
+                            instanceMethod
+                        );
+                    }
                 }
             }
             catch (Exception ex)

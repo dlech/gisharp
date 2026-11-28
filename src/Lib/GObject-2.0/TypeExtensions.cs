@@ -122,10 +122,28 @@ namespace GISharp.Lib.GObject
         /// Checks if a class gets an interface only from its parent class, as
         /// opposed to implementing it again itself.
         /// </summary>
-        static bool IsInherited(Type type, Type ifaceType) =>
-            type.BaseType is Type baseType
-            && ifaceType.IsAssignableFrom(baseType)
-            && !type.GetInterfaceMap(ifaceType).TargetMethods.Any(m => m.DeclaringType == type);
+        static bool IsInherited(Type type, Type ifaceType)
+        {
+            if (type.BaseType is not Type baseType || !ifaceType.IsAssignableFrom(baseType))
+            {
+                return false;
+            }
+            // the virtual methods are in the implementation interface
+            var implementationType = ifaceType
+                .GetCustomAttribute<GInterfaceImplementationAttribute>()
+                ?.ImplementationInterface;
+            return !ImplementsItself(ifaceType)
+                && !(
+                    implementationType is not null
+                    && implementationType.IsAssignableFrom(type)
+                    && ImplementsItself(implementationType)
+                );
+
+            // (re-abstracted properties have no target method)
+            bool ImplementsItself(Type iface) =>
+                type.GetInterfaceMap(iface)
+                    .TargetMethods.Any(m => m is not null && m.DeclaringType == type);
+        }
 
         /// <summary>
         /// Register the specified type with the GObject type system.
@@ -223,6 +241,8 @@ namespace GISharp.Lib.GObject
                         );
                         throw new ArgumentException(message, nameof(type));
                     }
+                    CheckImplementationInterfaces(type);
+
                     var parentGType = type.BaseType?.ToGType()
                         ?? throw new ArgumentException("class without base type", nameof(type));
                     var parentTypeclass = TypeClass.Get(parentGType);
@@ -371,6 +391,35 @@ namespace GISharp.Lib.GObject
                 }
             }
             throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Checks that a class implementing a generated GType interface (e.g.
+        /// IFile) also implements its implementation interface (e.g.
+        /// IFileImplementation). The GType interface has default
+        /// implementations for everything, so the compiler doesn't catch this,
+        /// but GLib needs the properties and virtual methods.
+        /// </summary>
+        static void CheckImplementationInterfaces(Type type)
+        {
+            foreach (var ifaceType in type.GetInterfaces())
+            {
+                if (IsInherited(type, ifaceType))
+                {
+                    // implemented by the parent class, which isn't added again
+                    continue;
+                }
+                var implementationType = ifaceType
+                    .GetCustomAttribute<GInterfaceImplementationAttribute>()
+                    ?.ImplementationInterface;
+                if (implementationType is null || implementationType.IsAssignableFrom(type))
+                {
+                    continue;
+                }
+                var message =
+                    $"Type {type.FullName} implements {ifaceType.FullName} but not {implementationType.FullName}";
+                throw new ArgumentException(message, nameof(type));
+            }
         }
 
         internal static GType FromType(Type type)

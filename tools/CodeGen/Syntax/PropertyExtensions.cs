@@ -103,6 +103,63 @@ namespace GISharp.CodeGen.Syntax
                 .WithLeadingTrivia(property.Doc.GetDocCommentTrivia())
                 .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"));
 
+            // default implementation, so that any GObject can implement the
+            // interface without code of its own
+            if (property.IsReadable)
+            {
+                var getAccessor = AccessorDeclaration(GetAccessorDeclaration)
+                    .WithExpressionBody(
+                        ArrowExpressionClause(
+                            ParseExpression(
+                                $"({type})((GISharp.Lib.GObject.Object)this).GetProperty(\"{property.GirName}\"){(property.Type.IsValueType() ? "!" : "")}"
+                            )
+                        )
+                    )
+                    .WithSemicolonToken(Token(SemicolonToken));
+                syntax = syntax.AddAccessorListAccessors(getAccessor);
+            }
+
+            if (property.IsWriteable)
+            {
+                var setAccessor = AccessorDeclaration(SetAccessorDeclaration)
+                    .WithExpressionBody(
+                        ArrowExpressionClause(
+                            ParseExpression(
+                                $"((GISharp.Lib.GObject.Object)this).SetProperty(\"{property.GirName}\", value)"
+                            )
+                        )
+                    )
+                    .WithSemicolonToken(Token(SemicolonToken));
+                syntax = syntax.AddAccessorListAccessors(setAccessor);
+            }
+
+            return syntax;
+        }
+
+        /// <summary>
+        /// Gets the property declaration for an interface's implementation
+        /// interface: classes that implement the interface in managed code
+        /// must implement its properties (GLib requires it)
+        /// </summary>
+        public static PropertyDeclarationSyntax GetImplementationDeclaration(
+            this Property property,
+            string interfaceType
+        )
+        {
+            var type = ParseTypeName(property.Type.GetManagedType());
+
+            if (!property.Type.IsValueType())
+            {
+                type = NullableType(type);
+            }
+
+            // re-abstracts the default implementation of the interface
+            var syntax = PropertyDeclaration(type, property.ManagedName)
+                .AddModifiers(Token(AbstractKeyword))
+                .WithExplicitInterfaceSpecifier(
+                    ExplicitInterfaceSpecifier(ParseName(interfaceType))
+                );
+
             if (property.IsReadable)
             {
                 var getAccessor = AccessorDeclaration(GetAccessorDeclaration)

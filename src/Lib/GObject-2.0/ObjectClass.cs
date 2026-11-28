@@ -39,6 +39,18 @@ namespace GISharp.Lib.GObject
                 ?.GetCustomAttribute<GPropertyAttribute>(true)
                 is not null;
 
+        static readonly ConcurrentDictionary<PropertyInfo, string> propertyNames = new();
+
+        /// <summary>
+        /// Gets the name of a managed property for PropertyChanged: the name
+        /// of the interface property for an explicit implementation (e.g.
+        /// "Enabled", not "GISharp.Lib.Gio.IAction.Enabled").
+        /// </summary>
+        internal static string GetPropertyName(PropertyInfo info) =>
+            propertyNames.GetOrAdd(info, static info =>
+                info.TryGetMatchingInterfacePropertyInfo()?.Name ?? info.Name
+            );
+
         static PropertyInfo FindPropertyInfo(Type type, string name)
         {
             // the most derived one
@@ -148,7 +160,17 @@ namespace GISharp.Lib.GObject
                 // Install Properties
 
                 uint propId = 1; // propId 0 is used internally, so we start with 1
-                foreach (var propInfo in type.GetProperties())
+                // public properties, and explicit implementations of the
+                // properties of interfaces (e.g. IAction.Enabled)
+                var propInfos = type.GetProperties()
+                    .Concat(
+                        type.GetProperties(
+                                System.Reflection.BindingFlags.NonPublic
+                                    | System.Reflection.BindingFlags.Instance
+                            )
+                            .Where(p => p.TryGetMatchingInterfacePropertyInfo() is not null)
+                    );
+                foreach (var propInfo in propInfos)
                 {
                     GPropertyAttribute? gPropertyAttr =
                         propInfo.GetCustomAttribute<GPropertyAttribute>(true);
@@ -420,7 +442,7 @@ namespace GISharp.Lib.GObject
                         throw new GTypeException($"unhandled GType: {propertyGType}");
                     }
 
-                    var methodInfo = propInfo.GetAccessors().First();
+                    var methodInfo = propInfo.GetAccessors(true).First();
                     if (
                         methodInfo.GetBaseDefinition() != methodInfo
                         || propInfo.TryGetMatchingInterfacePropertyInfo() is not null

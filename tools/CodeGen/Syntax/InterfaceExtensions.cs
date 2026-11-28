@@ -30,10 +30,84 @@ namespace GISharp.CodeGen.Syntax
                 .AddModifiers(Token(PublicKeyword), Token(UnsafeKeyword), Token(PartialKeyword))
                 .WithBaseList(BaseList(baseTypes))
                 .WithAttributeLists(@interface.GetGTypeAttributeLists())
+                .AddAttributeLists(
+                    AttributeList()
+                        .AddAttributes(
+                            Attribute(
+                                    ParseName("GISharp.Runtime.GInterfaceImplementationAttribute")
+                                )
+                                .AddArgumentListArguments(
+                                    AttributeArgument(
+                                        ParseExpression(
+                                            $"typeof({@interface.GetManagedType()}Implementation)"
+                                        )
+                                    )
+                                )
+                        )
+                )
                 .WithLeadingTrivia(@interface.Doc.GetDocCommentTrivia())
                 .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"));
 
             return syntax;
+        }
+
+        /// <summary>
+        /// Gets the declaration of the interface that classes implementing the
+        /// GIR interface in managed code implement (e.g. IFileImplementation
+        /// for IFile)
+        /// </summary>
+        public static InterfaceDeclarationSyntax GetImplementationInterfaceDeclaration(
+            this Interface @interface
+        )
+        {
+            var doc = ParseLeadingTrivia(
+                $"""
+                /// <summary>
+                /// Implemented by classes that implement <see cref="{@interface.ManagedName}"/>
+                /// in managed code: its virtual methods and properties.
+                /// </summary>
+
+                """
+            );
+            // Not the implementation interfaces of the prerequisites: a
+            // subclass may get those from its parent class (e.g. GIcon from
+            // GThemedIcon for ILoadableIcon). Registration checks that each
+            // GType interface that isn't inherited is implemented.
+            return InterfaceDeclaration(@interface.ManagedName + "Implementation")
+                .AddModifiers(Token(PublicKeyword), Token(UnsafeKeyword), Token(PartialKeyword))
+                .WithBaseList(
+                    BaseList(
+                        SingletonSeparatedList<BaseTypeSyntax>(
+                            SimpleBaseType(ParseTypeName(@interface.GetManagedType()))
+                        )
+                    )
+                )
+                .WithLeadingTrivia(doc);
+        }
+
+        /// <summary>
+        /// Gets the member declarations of the implementation interface
+        /// </summary>
+        public static SyntaxList<MemberDeclarationSyntax> GetImplementationInterfaceMembers(
+            this Interface @interface
+        )
+        {
+            var interfaceType = @interface.GetManagedType();
+            var members = List<MemberDeclarationSyntax>();
+            foreach (var property in @interface.Properties)
+            {
+                try
+                {
+                    // only if I<Name> declares it (that can fail too)
+                    property.GetInterfaceDeclaration();
+                    members = members.Add(property.GetImplementationDeclaration(interfaceType));
+                }
+                catch (System.Exception ex)
+                {
+                    property.LogException(ex);
+                }
+            }
+            return members.AddRange(@interface.VirtualMethods.GetMemberDeclarations(true));
         }
 
         /// <summary>
@@ -47,8 +121,7 @@ namespace GISharp.CodeGen.Syntax
                 .AddRange(@interface.Constants.GetMemberDeclarations())
                 .AddRange(@interface.Properties.GetMemberDeclarations(true))
                 .AddRange(@interface.Signals.GetMemberDeclarations(true))
-                .AddRange(@interface.Functions.GetMemberDeclarations())
-                .AddRange(@interface.VirtualMethods.GetMemberDeclarations(true));
+                .AddRange(@interface.Functions.GetMemberDeclarations());
 
             if (@interface.GTypeName is not null)
             {
