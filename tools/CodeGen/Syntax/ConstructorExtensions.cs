@@ -82,8 +82,8 @@ namespace GISharp.CodeGen.Syntax
             var trivia = TriviaList()
                 .AddRange(constructor.Doc.GetDocCommentTrivia())
                 .AddRange(
-                    constructor.ManagedParameters.RegularParameters.SelectMany(
-                        x => x.Doc.GetDocCommentTrivia()
+                    constructor.ManagedParameters.RegularParameters.SelectMany(x =>
+                        x.Doc.GetDocCommentTrivia()
                     )
                 )
                 .AddRange(constructor.GetGErrorExceptionDocCommentTrivia());

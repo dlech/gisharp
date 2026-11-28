@@ -32,8 +32,8 @@ namespace GISharp.CodeGen.Syntax
                 )
                 .AddModifiers(Token(PartialKeyword))
                 .AddParameterListParameters(
-                    callable.ManagedParameters
-                        .Where(x => x.Direction != "out")
+                    callable
+                        .ManagedParameters.Where(x => x.Direction != "out")
                         .Select(x => x.GetParameter())
                         .ToArray()
                 )
@@ -246,8 +246,8 @@ namespace GISharp.CodeGen.Syntax
             }
 
             foreach (
-                var arg in callable.ManagedParameters.Where(
-                    x => x.Direction != "out" || x.IsCallerAllocates
+                var arg in callable.ManagedParameters.Where(x =>
+                    x.Direction != "out" || x.IsCallerAllocates
                 )
             )
             {
@@ -261,8 +261,8 @@ namespace GISharp.CodeGen.Syntax
             }
 
             foreach (
-                var arg in callable.Parameters.RegularParameters.Where(
-                    x => x.Direction == "out" && !x.IsCallerAllocates
+                var arg in callable.Parameters.RegularParameters.Where(x =>
+                    x.Direction == "out" && !x.IsCallerAllocates
                 )
             )
             {
@@ -274,10 +274,10 @@ namespace GISharp.CodeGen.Syntax
                 var returnTypes = callable.ReturnValue.GetAsyncReturnTypes();
                 var completionType = returnTypes switch
                 {
-                    var x when x.Skip(1).Any()
-                        => $"{typeof(TaskCompletionSource)}<{typeof(ValueTuple)}<{string.Join(", ", returnTypes)}>>",
-                    var x when x.Any()
-                        => $"{typeof(TaskCompletionSource)}<{string.Join(", ", returnTypes)}>",
+                    var x when x.Skip(1).Any() =>
+                        $"{typeof(TaskCompletionSource)}<{typeof(ValueTuple)}<{string.Join(", ", returnTypes)}>>",
+                    var x when x.Any() =>
+                        $"{typeof(TaskCompletionSource)}<{string.Join(", ", returnTypes)}>",
                     _ => $"{typeof(TaskCompletionSource)}<{typeof(ValueTuple)}>",
                 };
 
@@ -286,8 +286,8 @@ namespace GISharp.CodeGen.Syntax
                     ExpressionStatement(ParseExpression(completionVarExpression))
                 );
 
-                var callbackArg = callable.Parameters.Single(
-                    x => x.Type.CType == "GAsyncReadyCallback"
+                var callbackArg = callable.Parameters.Single(x =>
+                    x.Type.CType == "GAsyncReadyCallback"
                 );
                 var callbackExpression =
                     $"var {callbackArg.ManagedName}_ = (delegate* unmanaged[Cdecl] <GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&{callable.AsyncFinish}";
@@ -379,11 +379,10 @@ namespace GISharp.CodeGen.Syntax
             // marshal out args back to managed args
 
             foreach (
-                var p in callable.ManagedParameters.RegularParameters.Where(
-                    x =>
-                        x.Direction != "in"
-                        && !x.IsCallerAllocates
-                        && !(x.Direction == "inout" && x.Type.IsValueType())
+                var p in callable.ManagedParameters.RegularParameters.Where(x =>
+                    x.Direction != "in"
+                    && !x.IsCallerAllocates
+                    && !(x.Direction == "inout" && x.Type.IsValueType())
                 )
             )
             {
@@ -432,11 +431,10 @@ namespace GISharp.CodeGen.Syntax
             // still in use.
             var keepAlive = callable
                 .GetKeepAliveNames()
-                .Select(
-                    n =>
-                        (StatementSyntax)ExpressionStatement(
-                            ParseExpression($"System.GC.KeepAlive({n})")
-                        )
+                .Select(n =>
+                    (StatementSyntax)ExpressionStatement(
+                        ParseExpression($"System.GC.KeepAlive({n})")
+                    )
                 )
                 .ToArray();
             if (keepAlive.Length > 0)
@@ -444,8 +442,8 @@ namespace GISharp.CodeGen.Syntax
                 if (block.Statements.LastOrDefault() is ReturnStatementSyntax returnStatement)
                 {
                     block = block.WithStatements(
-                        block.Statements
-                            .RemoveAt(block.Statements.Count - 1)
+                        block
+                            .Statements.RemoveAt(block.Statements.Count - 1)
                             .AddRange(keepAlive)
                             .Add(returnStatement)
                     );
@@ -488,8 +486,8 @@ namespace GISharp.CodeGen.Syntax
         public static MethodDeclarationSyntax GetFinishMethodDeclaration(this GICallable callable)
         {
             var instanceParameter = callable.Parameters.InstanceParameter;
-            var resultParameter = callable.Parameters.RegularParameters.Single(
-                x => x.Type.CType == "GAsyncResult*"
+            var resultParameter = callable.Parameters.RegularParameters.Single(x =>
+                x.Type.CType == "GAsyncResult*"
             );
             var parameterList = string.Format(
                 "({0} sourceObject_, {1} {2}_, System.IntPtr userData_)",
@@ -545,10 +543,10 @@ namespace GISharp.CodeGen.Syntax
             var returnTypes = callable.ReturnValue.GetAsyncReturnTypes();
             var completionType = returnTypes switch
             {
-                var x when x.Skip(1).Any()
-                    => $"{typeof(TaskCompletionSource)}<{typeof(ValueTuple)}<{string.Join(", ", returnTypes)}>>",
-                var x when x.Any()
-                    => $"{typeof(TaskCompletionSource)}<{string.Join(", ", returnTypes)}>",
+                var x when x.Skip(1).Any() =>
+                    $"{typeof(TaskCompletionSource)}<{typeof(ValueTuple)}<{string.Join(", ", returnTypes)}>>",
+                var x when x.Any() =>
+                    $"{typeof(TaskCompletionSource)}<{string.Join(", ", returnTypes)}>",
                 _ => $"{typeof(TaskCompletionSource)}<{typeof(ValueTuple)}>",
             };
             var targetExpression = $"var completionSource = ({completionType})userData.Target!";
@@ -562,8 +560,8 @@ namespace GISharp.CodeGen.Syntax
             );
 
             foreach (
-                var arg in callable.Parameters.RegularParameters.Where(
-                    x => x.Direction == "out" && !x.IsCallerAllocates
+                var arg in callable.Parameters.RegularParameters.Where(x =>
+                    x.Direction == "out" && !x.IsCallerAllocates
                 )
             )
             {
@@ -616,8 +614,8 @@ namespace GISharp.CodeGen.Syntax
             var returnValues = new List<string>();
 
             foreach (
-                var arg in callable.ManagedParameters.RegularParameters.Where(
-                    x => x.Direction != "in"
+                var arg in callable.ManagedParameters.RegularParameters.Where(x =>
+                    x.Direction != "in"
                 )
             )
             {

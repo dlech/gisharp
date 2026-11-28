@@ -2,11 +2,8 @@
 // Copyright (c) 2018-2021 David Lechner <david@lechnology.com>
 
 using System;
-
-using NUnit.Framework;
-
 using GISharp.Lib.GLib;
-
+using NUnit.Framework;
 using DateTime = GISharp.Lib.GLib.DateTime;
 using TimeZone = GISharp.Lib.GLib.TimeZone;
 

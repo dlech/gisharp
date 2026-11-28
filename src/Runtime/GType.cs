@@ -4,9 +4,9 @@
 using System;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
-using System.Reflection;
 
 namespace GISharp.Runtime
 {
@@ -696,8 +696,7 @@ namespace GISharp.Runtime
         {
             var gtypeAttr = type.GetCustomAttributes().OfType<GTypeAttribute>().SingleOrDefault();
 
-            var ret =
-                gtypeAttr?.Name
+            var ret = gtypeAttr?.Name
                 ?? type.ToString()
                     .Replace('.', '-')
                     .Replace("[]", "--Array--")

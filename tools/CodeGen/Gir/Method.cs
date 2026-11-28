@@ -70,8 +70,8 @@ namespace GISharp.CodeGen.Gir
 
         GIFunction LazyGetFinishForFunction =>
             (GIFunction)GetNode(
-                Element.Parent
-                    .Elements(gi + "function")
+                Element
+                    .Parent.Elements(gi + "function")
                     .Concat(Element.Parent.Elements(gi + "method"))
                     .FirstOrDefault(x => x.Attribute("async-finish")?.Value == ManagedName)
             );

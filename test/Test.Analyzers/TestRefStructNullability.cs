@@ -98,7 +98,7 @@ public static class Test
             {
                 TestCode = testCode,
                 ExpectedDiagnostics = { expected1, expected2, expected3 },
-                ReferenceAssemblies = refAsm
+                ReferenceAssemblies = refAsm,
             }.RunAsync();
         }
     }

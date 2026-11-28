@@ -2,8 +2,8 @@
 // Copyright (c) 2015-2021 David Lechner <david@lechnology.com>
 
 using System.Threading.Tasks;
-using NUnit.Framework;
 using GISharp.Lib.GLib;
+using NUnit.Framework;
 
 namespace GISharp.Test.GLib
 {

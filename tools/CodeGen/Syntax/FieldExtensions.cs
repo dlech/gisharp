@@ -23,8 +23,7 @@ namespace GISharp.CodeGen.Syntax
             bool forUnmanagedStruct
         )
         {
-            var type =
-                field.Type?.GetUnmanagedType()
+            var type = field.Type?.GetUnmanagedType()
                 ?? field.Callback?.GetUnmanagedType()
                 ?? throw new ArgumentException(
                     $"field '{field.GirName}' is missing type or callback",

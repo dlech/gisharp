@@ -62,11 +62,10 @@ namespace GISharp.CodeGen.Syntax
             this GIEnum @enum
         )
         {
-            var members = @enum.Members.Select(
-                x =>
-                    x.GetDeclaration()
-                        .WithLeadingTrivia(x.Doc.GetDocCommentTrivia())
-                        .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"))
+            var members = @enum.Members.Select(x =>
+                x.GetDeclaration()
+                    .WithLeadingTrivia(x.Doc.GetDocCommentTrivia())
+                    .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"))
             );
             return SeparatedList(members);
         }

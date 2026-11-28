@@ -17,19 +17,19 @@ namespace GISharp.Lib.GLib
         /// The type of a value that can be either <c>true</c> or <c>false</c>.
         /// </summary>
         public static VariantType Boolean => new(boolean);
-        readonly static Utf8 boolean = "b";
+        static readonly Utf8 boolean = "b";
 
         /// <summary>
         /// The type of an integer value that can range from 0 to 255.
         /// </summary>
         public static VariantType Byte => new(@byte);
-        readonly static Utf8 @byte = "y";
+        static readonly Utf8 @byte = "y";
 
         /// <summary>
         /// The type of an integer value that can range from -32768 to 32767.
         /// </summary>
         public static VariantType Int16 => new(int16);
-        readonly static Utf8 int16 = "n";
+        static readonly Utf8 int16 = "n";
 
         /// <summary>
         /// The type of an integer value that can range from 0 to 65535.
@@ -38,13 +38,13 @@ namespace GISharp.Lib.GLib
         /// There were about this many people living in Toronto in the 1870s.
         /// </remarks>
         public static VariantType UInt16 => new(uint16);
-        readonly static Utf8 uint16 = "q";
+        static readonly Utf8 uint16 = "q";
 
         /// <summary>
         /// The type of an integer value that can range from -2147483648 to 2147483647.
         /// </summary>
         public static VariantType Int32 => new(int32);
-        readonly static Utf8 int32 = "i";
+        static readonly Utf8 int32 = "i";
 
         /// <summary>
         /// The type of an integer value that can range from 0 to 4294967295.
@@ -53,13 +53,13 @@ namespace GISharp.Lib.GLib
         /// That's one number for everyone who was around in the late 1970s.
         /// </remarks>
         public static VariantType UInt32 => new(uint32);
-        readonly static Utf8 uint32 = "u";
+        static readonly Utf8 uint32 = "u";
 
         /// <summary>
         /// The type of an integer value that can range from -9223372036854775808 to 9223372036854775807.
         /// </summary>
         public static VariantType Int64 => new(int64);
-        readonly static Utf8 int64 = "x";
+        static readonly Utf8 int64 = "x";
 
         /// <summary>
         /// The type of an integer value that can range from 0 to 18446744073709551615 (inclusive).
@@ -69,7 +69,7 @@ namespace GISharp.Lib.GLib
         /// than twice as many possible positions.
         /// </remarks>
         public static VariantType UInt64 => new(uint64);
-        readonly static Utf8 uint64 = "t";
+        static readonly Utf8 uint64 = "t";
 
         /// <summary>
         /// The type of a 32-bit signed integer value, that by convention, is
@@ -81,7 +81,7 @@ namespace GISharp.Lib.GLib
         /// make use of this type.
         /// </remarks>
         public static VariantType DBusHandle => new(handle_);
-        readonly static Utf8 handle_ = "h";
+        static readonly Utf8 handle_ = "h";
 
         /// <summary>
         /// The type of a double precision IEEE754 floating point number.
@@ -92,7 +92,7 @@ namespace GISharp.Lib.GLib
         /// estimated number of fundamental particles in the observable universe.
         /// </remarks>
         public static VariantType Double => new(@double);
-        readonly static Utf8 @double = "d";
+        static readonly Utf8 @double = "d";
 
         /// <summary>
         /// The type of a string.
@@ -101,7 +101,7 @@ namespace GISharp.Lib.GLib
         /// <c>""</c> is a string. <c>null</c> is not a string.
         /// </remarks>
         public static VariantType String => new(@string);
-        readonly static Utf8 @string = "s";
+        static readonly Utf8 @string = "s";
 
         /// <summary>
         /// The type of a D-Bus object reference.
@@ -115,7 +115,7 @@ namespace GISharp.Lib.GLib
         /// contains a precise description of valid object paths.
         /// </remarks>
         public static VariantType DBusObjectPath => new(objectPath);
-        readonly static Utf8 objectPath = "o";
+        static readonly Utf8 objectPath = "o";
 
         /// <summary>
         /// The type of a D-Bus type signature.
@@ -129,55 +129,55 @@ namespace GISharp.Lib.GLib
         /// contains a precise description of valid signature strings.
         /// </remarks>
         public static VariantType DBusSignature => new(signature);
-        readonly static Utf8 signature = "g";
+        static readonly Utf8 signature = "g";
 
         /// <summary>
         /// The type of a box that contains any other value (including another variant).
         /// </summary>
         public static VariantType Variant => new(variant);
-        readonly static Utf8 variant = "v";
+        static readonly Utf8 variant = "v";
 
         /// <summary>
         /// An indefinite type that is a supertype of every type (including itself).
         /// </summary>
         public static VariantType Any => new(any);
-        readonly static Utf8 any = "*";
+        static readonly Utf8 any = "*";
 
         /// <summary>
         /// An indefinite type that is a supertype of every basic (ie: non-container) type.
         /// </summary>
         public static VariantType Basic => new(basic);
-        readonly static Utf8 basic = "?";
+        static readonly Utf8 basic = "?";
 
         /// <summary>
         /// An indefinite type that is a supertype of every maybe type.
         /// </summary>
         public static VariantType Maybe => new(maybe);
-        readonly static Utf8 maybe = "m*";
+        static readonly Utf8 maybe = "m*";
 
         /// <summary>
         /// An indefinite type that is a supertype of every array type.
         /// </summary>
         public static VariantType Array => new(array);
-        readonly static Utf8 array = "a*";
+        static readonly Utf8 array = "a*";
 
         /// <summary>
         /// An indefinite type that is a supertype of every tuple type, regardless of the number of items in the tuple.
         /// </summary>
         public static VariantType Tuple => new(tuple);
-        readonly static Utf8 tuple = "r";
+        static readonly Utf8 tuple = "r";
 
         /// <summary>
         /// The empty tuple type. Has only one instance. Known also as "triv" or "void".
         /// </summary>
         public static VariantType Unit => new(unit);
-        readonly static Utf8 unit = "()";
+        static readonly Utf8 unit = "()";
 
         /// <summary>
         /// An indefinite type that is a supertype of every dictionary entry type.
         /// </summary>
         public static VariantType DictionaryEntry => new(dictEntry);
-        readonly static Utf8 dictEntry = "{?*}";
+        static readonly Utf8 dictEntry = "{?*}";
 
         /// <summary>
         /// An indefinite type that is a supertype of every dictionary type.
@@ -187,19 +187,19 @@ namespace GISharp.Lib.GLib
         /// dictionary entry type.
         /// </remarks>
         public static VariantType Dictionary => new(dictionary);
-        readonly static Utf8 dictionary = "a{?*}";
+        static readonly Utf8 dictionary = "a{?*}";
 
         /// <summary>
         /// The type of an array of strings.
         /// </summary>
         public static VariantType StringArray => new(stringArray);
-        readonly static Utf8 stringArray = "as";
+        static readonly Utf8 stringArray = "as";
 
         /// <summary>
         /// The type of an array of object paths.
         /// </summary>
         public static VariantType DBusObjectPathArray => new(objectPathArray);
-        readonly static Utf8 objectPathArray = "ao";
+        static readonly Utf8 objectPathArray = "ao";
 
         /// <summary>
         /// The type of an array of bytes.
@@ -210,20 +210,20 @@ namespace GISharp.Lib.GLib
         /// character should be included as the last character in the array.
         /// </remarks>
         public static VariantType ByteString => new(bytestring);
-        readonly static Utf8 bytestring = "ay";
+        static readonly Utf8 bytestring = "ay";
 
         /// <summary>
         /// The type of an array of byte strings (an array of arrays of bytes).
         /// </summary>
         public static VariantType ByteStringArray => new(bytestringArray);
-        readonly static Utf8 bytestringArray = "aay";
+        static readonly Utf8 bytestringArray = "aay";
 
         /// <summary>
         /// The type of a dictionary mapping strings to variants (the ubiquitous "a{sv}" type).
         /// </summary>
         [Since("2.30")]
         public static VariantType VariantDictionary => new(vardict);
-        readonly static Utf8 vardict = "a{sv}";
+        static readonly Utf8 vardict = "a{sv}";
 
         static partial void CheckNewArgs(UnownedUtf8 typeString)
         {

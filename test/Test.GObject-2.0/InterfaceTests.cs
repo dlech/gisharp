@@ -4,13 +4,12 @@
 using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
-using NUnit.Framework;
-using GISharp.Runtime;
-using GISharp.Lib.GObject;
 using GISharp.Lib.GLib;
-
-using Object = GISharp.Lib.GObject.Object;
+using GISharp.Lib.GObject;
+using GISharp.Runtime;
+using NUnit.Framework;
 using static GISharp.TestHelpers;
+using Object = GISharp.Lib.GObject.Object;
 
 namespace GISharp.Test.GObject
 {

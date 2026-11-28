@@ -239,7 +239,6 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Coverts <see cref="Variant"/> to <see cref="DBusHandle"/>.
         /// </summary>
-
         public static explicit operator DBusHandle(Variant v)
         {
             if (v.Type != VariantType.DBusHandle)

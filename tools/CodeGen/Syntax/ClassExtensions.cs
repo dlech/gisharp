@@ -52,13 +52,13 @@ namespace GISharp.CodeGen.Syntax
 
         static BaseListSyntax GetBaseList(this Class @class)
         {
-            var parentType =
-                @class.ParentType?.GetManagedType() ?? "GISharp.Lib.GObject.TypeInstance";
+            var parentType = @class.ParentType?.GetManagedType()
+                ?? "GISharp.Lib.GObject.TypeInstance";
             var list = SeparatedList<BaseTypeSyntax>()
                 .Add(SimpleBaseType(ParseTypeName(parentType)))
                 .AddRange(
-                    @class.Implements.Select(
-                        x => SimpleBaseType(ParseTypeName(x.Interface.GetManagedType()))
+                    @class.Implements.Select(x =>
+                        SimpleBaseType(ParseTypeName(x.Interface.GetManagedType()))
                     )
                 )
                 .AddRange(@class.Functions.GetBaseListTypes())

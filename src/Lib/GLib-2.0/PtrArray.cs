@@ -8,7 +8,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.InteropServices;
 using GISharp.Runtime;
-
 using static System.Reflection.BindingFlags;
 
 namespace GISharp.Lib.GLib
@@ -427,14 +426,14 @@ namespace GISharp.Lib.GLib
         {
             var methods = typeof(T).GetMethods(Static | NonPublic);
 
-            var copyMethodInfo = methods.Single(
-                m => m.IsDefined(typeof(PtrArrayCopyFuncAttribute), false)
+            var copyMethodInfo = methods.Single(m =>
+                m.IsDefined(typeof(PtrArrayCopyFuncAttribute), false)
             );
             elementCopyFunc =
                 (Func<IntPtr, IntPtr>)copyMethodInfo.CreateDelegate(typeof(Func<IntPtr, IntPtr>));
 
-            var freeMethodInfo = methods.Single(
-                m => m.IsDefined(typeof(PtrArrayFreeFuncAttribute), false)
+            var freeMethodInfo = methods.Single(m =>
+                m.IsDefined(typeof(PtrArrayFreeFuncAttribute), false)
             );
             elementFreeFunc = (delegate* unmanaged[Cdecl]<IntPtr, void>)
                 freeMethodInfo.MethodHandle.GetFunctionPointer();

@@ -29,8 +29,8 @@ namespace GISharp.Test.GLib
                 Throws.ArgumentException
             );
 
-            var exception = Assert.Throws<Error.Exception>(
-                () => Variant.Parse(null, badSourceStr)
+            var exception = Assert.Throws<Error.Exception>(() =>
+                Variant.Parse(null, badSourceStr)
             )!;
             Assert.That(exception.Matches(VariantParseError.UnterminatedStringConstant));
             Assert.That(

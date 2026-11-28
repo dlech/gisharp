@@ -95,13 +95,21 @@ namespace GISharp.Runtime
             return handle;
         }
 
-        private static IntPtr Resolve(string name, Assembly assembly, DllImportSearchPath? searchPath)
+        private static IntPtr Resolve(
+            string name,
+            Assembly assembly,
+            DllImportSearchPath? searchPath
+        )
         {
             // returning zero falls back to the default runtime probing
             return TryLoad(name, assembly, searchPath);
         }
 
-        private static IntPtr TryLoad(string name, Assembly assembly, DllImportSearchPath? searchPath)
+        private static IntPtr TryLoad(
+            string name,
+            Assembly assembly,
+            DllImportSearchPath? searchPath
+        )
         {
             // Successful loads are cached per logical name, so names registered
             // after the first successful load have no effect. Failures are not

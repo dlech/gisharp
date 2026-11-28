@@ -25,15 +25,12 @@ namespace GISharp.Test.GLib
 
                 using (var mainLoop = new MainLoop())
                 {
-                    var id = UnixSignal.Add(
-                        Posix.SIGINT,
-                        () =>
-                        {
-                            mainLoop.Quit();
-                            callbackInvoked = true;
-                            return Source.Remove;
-                        }
-                    );
+                    var id = UnixSignal.Add(Posix.SIGINT, () =>
+                    {
+                        mainLoop.Quit();
+                        callbackInvoked = true;
+                        return Source.Remove;
+                    });
 
                     Assert.That(id, Is.Not.Zero);
                     Posix.RaiseSigInt();

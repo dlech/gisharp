@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2018-2020 David Lechner <david@lechnology.com>
 
-using GISharp.Lib.GLib;
 using GISharp.Lib.Gio;
+using GISharp.Lib.GLib;
 using NUnit.Framework;
 
 namespace GISharp.Test.Gio

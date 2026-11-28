@@ -39,8 +39,8 @@ namespace GISharp.CodeGen
 
         public static string GetUnmanagedType(this Callback callback)
         {
-            var typeParameters = callback.Parameters
-                .Append(callback.ReturnValue)
+            var typeParameters = callback
+                .Parameters.Append(callback.ReturnValue)
                 .Select(x => $"{x.Type.GetUnmanagedType()}{(x.Direction != "in" ? "*" : "")}");
             return $"delegate* unmanaged[Cdecl]<{string.Join(", ", typeParameters)}>";
         }
@@ -80,39 +80,36 @@ namespace GISharp.CodeGen
                 "GType" => $"GISharp.Runtime.GType{pointer}",
                 "filename" or "utf8" or "bytestring" => "byte*",
                 "GLib.DestroyNotify" => "delegate* unmanaged[Cdecl]<System.IntPtr, void>",
-                "va_list"
-                    =>
-                    // va_list should be filtered out, but just in case...
-                    throw new NotSupportedException("va_list is not supported"),
+                "va_list" =>
+                // va_list should be filtered out, but just in case...
+                throw new NotSupportedException("va_list is not supported"),
                 var n when n is not null && n.EndsWith("Private") => "System.IntPtr",
-                var n when n is not null && n.Contains('.')
-                    => type switch
-                    {
-                        var t
-                            when t.Interface is Alias alias
-                                && alias.Type.Interface is Callback callback
-                            => callback.GetUnmanagedType(),
-                        var t when t.Interface is Callback callback => callback.GetUnmanagedType(),
-                        var t when t.IsValueType() => $"GISharp.Lib.{type.GirName}{pointer}",
-                        _ => $"GISharp.Lib.{type.GirName}.UnmanagedStruct{pointer}",
-                    },
-                var n when n is null && type is Gir.Array array
-                    => $"{array.TypeParameters.Single().GetUnmanagedType()}*",
-                _
-                    => type switch
-                    {
-                        var t
-                            when t.Interface is Alias alias
-                                && alias.Type.Interface is Callback callback
-                            => callback.GetUnmanagedType(),
-                        var t when t.Interface is Alias alias && alias.Type.GirName == "utf8"
-                            => "byte*",
-                        var t when t.Interface is Callback callback => callback.GetUnmanagedType(),
-                        var t when t.IsValueType()
-                            => $"GISharp.Lib.{type.Namespace.Name}.{type.GirName}{pointer}",
-                        _
-                            => $"GISharp.Lib.{type.Namespace.Name}.{type.GirName}.UnmanagedStruct{pointer}",
-                    }
+                var n when n is not null && n.Contains('.') => type switch
+                {
+                    var t
+                        when t.Interface is Alias alias
+                            && alias.Type.Interface is Callback callback =>
+                        callback.GetUnmanagedType(),
+                    var t when t.Interface is Callback callback => callback.GetUnmanagedType(),
+                    var t when t.IsValueType() => $"GISharp.Lib.{type.GirName}{pointer}",
+                    _ => $"GISharp.Lib.{type.GirName}.UnmanagedStruct{pointer}",
+                },
+                var n when n is null && type is Gir.Array array =>
+                    $"{array.TypeParameters.Single().GetUnmanagedType()}*",
+                _ => type switch
+                {
+                    var t
+                        when t.Interface is Alias alias
+                            && alias.Type.Interface is Callback callback =>
+                        callback.GetUnmanagedType(),
+                    var t when t.Interface is Alias alias && alias.Type.GirName == "utf8" =>
+                        "byte*",
+                    var t when t.Interface is Callback callback => callback.GetUnmanagedType(),
+                    var t when t.IsValueType() =>
+                        $"GISharp.Lib.{type.Namespace.Name}.{type.GirName}{pointer}",
+                    _ =>
+                        $"GISharp.Lib.{type.Namespace.Name}.{type.GirName}.UnmanagedStruct{pointer}",
+                },
             };
 
             type.Element.AddAnnotation(new UnmanagedType(name));
@@ -157,14 +154,14 @@ namespace GISharp.CodeGen
                 "utf8" => "GISharp.Runtime.Utf8",
                 "filename" => "GISharp.Runtime.Filename",
                 "bytestring" => "GISharp.Runtime.ByteString",
-                "va_list"
-                    =>
-                    // va_list should be filtered out, but just in case...
-                    throw new NotSupportedException("va_list is not supported"),
-                var n when n is null && type is Gir.Array
-                    => type.TypeParameters.Single().IsValueType()
-                        ? "GISharp.Runtime.CArray"
-                        : "GISharp.Runtime.CPtrArray",
+                "va_list" =>
+                // va_list should be filtered out, but just in case...
+                throw new NotSupportedException("va_list is not supported"),
+                var n when n is null && type is Gir.Array => type
+                    .TypeParameters.Single()
+                    .IsValueType()
+                    ? "GISharp.Runtime.CArray"
+                    : "GISharp.Runtime.CPtrArray",
                 var n when n is not null && n.EndsWith("Private") => "System.IntPtr",
                 var n when n is not null && n.Contains('.') => $"GISharp.Lib.{type.GirName}",
                 _ => $"GISharp.Lib.{type.Namespace.Name}.{type.GirName}",
@@ -198,7 +195,9 @@ namespace GISharp.CodeGen
             }
 
             if (
-                type.GirName == "utf8" || type.GirName == "filename" || type.GirName == "bytestring"
+                type.GirName == "utf8"
+                || type.GirName == "filename"
+                || type.GirName == "bytestring"
             )
             {
                 return false;

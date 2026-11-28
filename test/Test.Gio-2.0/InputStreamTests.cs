@@ -7,7 +7,6 @@ using System.Runtime.InteropServices;
 using GISharp.Lib.Gio;
 using GISharp.Runtime;
 using NUnit.Framework;
-
 using static GISharp.TestHelpers;
 
 namespace GISharp.Test.Gio

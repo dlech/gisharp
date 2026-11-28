@@ -63,17 +63,16 @@ namespace GISharp.CodeGen.Syntax
             // get parameters, injecting some comments along the way
             var parameterList = ParameterList(
                 SeparatedList(
-                    callback.Parameters.Select(
-                        x =>
-                            x.GetParameter()
-                                .WithLeadingTrivia(
-                                    TriviaList(
-                                        x.GetGirXmlTrivia(),
-                                        EndOfLine("\n"),
-                                        x.GetAnnotationTrivia(),
-                                        EndOfLine("\n")
-                                    )
+                    callback.Parameters.Select(x =>
+                        x.GetParameter()
+                            .WithLeadingTrivia(
+                                TriviaList(
+                                    x.GetGirXmlTrivia(),
+                                    EndOfLine("\n"),
+                                    x.GetAnnotationTrivia(),
+                                    EndOfLine("\n")
                                 )
+                            )
                     )
                 )
             );
@@ -130,8 +129,8 @@ namespace GISharp.CodeGen.Syntax
             var fixedStatements = new List<FixedStatementSyntax>();
 
             foreach (
-                var arg in callback.ManagedParameters.Where(
-                    x => x.Direction != "out" || x.IsCallerAllocates
+                var arg in callback.ManagedParameters.Where(x =>
+                    x.Direction != "out" || x.IsCallerAllocates
                 )
             )
             {
@@ -156,8 +155,8 @@ namespace GISharp.CodeGen.Syntax
             tryStatement = tryStatement.AddBlockStatements(invokeStatement);
 
             foreach (
-                var arg in callback.ManagedParameters.Where(
-                    x => x.Direction != "in" && !x.IsCallerAllocates
+                var arg in callback.ManagedParameters.Where(x =>
+                    x.Direction != "in" && !x.IsCallerAllocates
                 )
             )
             {
@@ -326,8 +325,8 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
-            var dataParam = callback.Parameters.RegularParameters.SingleOrDefault(
-                x => x.ClosureIndex >= 0
+            var dataParam = callback.Parameters.RegularParameters.SingleOrDefault(x =>
+                x.ClosureIndex >= 0
             );
             var dataParamName = dataParam.ManagedName;
 
@@ -399,8 +398,8 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
-            var dataParam = callback.Parameters.RegularParameters.SingleOrDefault(
-                x => x.ClosureIndex >= 0
+            var dataParam = callback.Parameters.RegularParameters.SingleOrDefault(x =>
+                x.ClosureIndex >= 0
             );
             var dataParamName = dataParam.ManagedName;
 

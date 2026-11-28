@@ -24,8 +24,7 @@ namespace GISharp.Runtime
         public static PropertyInfo? TryGetMatchingInterfacePropertyInfo(this PropertyInfo info)
         {
             var accessor = info.GetGetMethod() ?? info.GetSetMethod();
-            var interfaceMapping = info.DeclaringType!
-                .GetInterfaces()
+            var interfaceMapping = info.DeclaringType!.GetInterfaces()
                 .Select(t => info.DeclaringType.GetInterfaceMap(t))
                 .SingleOrDefault(m => m.TargetMethods.Contains(accessor));
             if (interfaceMapping.Equals(default(InterfaceMapping)))
@@ -33,15 +32,15 @@ namespace GISharp.Runtime
                 return null;
             }
 
-            MethodInfo match = interfaceMapping.InterfaceMethods
-                .Select(
+            MethodInfo match = interfaceMapping
+                .InterfaceMethods.Select(
                     (m, i) =>
                         new Tuple<MethodInfo, MethodInfo>(m, interfaceMapping.TargetMethods[i])
                 )
                 .Single(t => t.Item2 == accessor)
                 .Item1;
-            var propInfo = interfaceMapping.InterfaceType
-                .GetProperties()
+            var propInfo = interfaceMapping
+                .InterfaceType.GetProperties()
                 .Single(p => p.GetAccessors().Contains(match));
 
             return propInfo;

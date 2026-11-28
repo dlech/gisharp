@@ -125,8 +125,8 @@ namespace GISharp.Runtime
             }
 
             if (
-                typeResolvers.Keys
-                    .Where(x => x.IsAssignableFrom(type))
+                typeResolvers
+                    .Keys.Where(x => x.IsAssignableFrom(type))
                     .Select(x => typeResolvers[x])
                     .SingleOrDefault()
                 is Func<IntPtr, Transfer, IOpaque?> getInstance

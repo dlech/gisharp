@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2015-2021 David Lechner <david@lechnology.com>
 
-using NUnit.Framework;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
+using NUnit.Framework;
 
 namespace GISharp.Test.GObject
 {

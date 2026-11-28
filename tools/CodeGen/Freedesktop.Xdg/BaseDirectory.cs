@@ -96,7 +96,7 @@ namespace GISharp.CodeGen.Freedesktop.Xdg
                             "local",
                             "share"
                         ),
-                        Path.Combine(Path.DirectorySeparatorChar.ToString(), "usr", "share")
+                        Path.Combine(Path.DirectorySeparatorChar.ToString(), "usr", "share"),
                     }
                 );
             }

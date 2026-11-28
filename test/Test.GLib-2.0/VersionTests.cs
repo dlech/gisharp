@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2015-2020 David Lechner <david@lechnology.com>
 
-using NUnit.Framework;
 using System.Reflection;
-
+using NUnit.Framework;
 using Version = GISharp.Lib.GLib.Version;
 
 namespace GISharp.Test.GLib

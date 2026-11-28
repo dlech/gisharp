@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="$(MSBuildThisFileDirectory)../test.props"/>
+  <Import Project="$(MSBuildThisFileDirectory)../test.props" />
   <ItemGroup>
     <ProjectReference Include="..\..\src\Lib\GLib-2.0\GLib-2.0.csproj" />
     <ProjectReference Include="..\..\src\Lib\GLibUnix-2.0\GLibUnix-2.0.csproj" />

@@ -37,7 +37,7 @@ namespace GISharp.Test.Gio
         {
             using var list = new FileAttributeInfoList
             {
-                { "test", FileAttributeType.Boolean, FileAttributeInfoFlags.None }
+                { "test", FileAttributeType.Boolean, FileAttributeInfoFlags.None },
             };
             Assert.That(list.Count, Is.EqualTo(1));
         }

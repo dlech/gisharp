@@ -39,9 +39,8 @@ namespace GISharp.CodeGen.Syntax
         public static SyntaxList<MemberDeclarationSyntax> GetClassMembers(this Alias alias)
         {
             var members = List<MemberDeclarationSyntax>()
-                .AddIf(
-                    !alias.Type.IsString(),
-                    () => alias.Fields.GetStructDeclaration().AddModifiers(Token(NewKeyword))
+                .AddIf(!alias.Type.IsString(), () =>
+                    alias.Fields.GetStructDeclaration().AddModifiers(Token(NewKeyword))
                 )
                 .AddRange(alias.Constants.GetMemberDeclarations())
                 .AddRange(alias.ManagedProperties.GetMemberDeclarations())

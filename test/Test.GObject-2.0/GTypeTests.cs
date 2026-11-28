@@ -249,7 +249,7 @@ namespace GISharp.Test.GObject
                 new CustomAttributeBuilder(
                     gtypeAttribute.GetConstructors().Single(),
                     new object[] { dummyTypeName },
-                    new PropertyInfo[] { gtypeAttribute.GetProperty("IsProxyForUnmanagedType")!, },
+                    new PropertyInfo[] { gtypeAttribute.GetProperty("IsProxyForUnmanagedType")! },
                     new object[]
                     {
                         true, // IsProxyForUnmanagedType

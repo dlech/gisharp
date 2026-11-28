@@ -124,10 +124,9 @@ namespace GISharp.CodeGen.Syntax
                     var typeRefs = Regex.Matches(text, "#" + prefix + @"\w+");
                     foreach (Match t in typeRefs.OrderByDescending(x => x.Value.Length))
                     {
-                        var type = ns.AllTypes.SingleOrDefault(
-                            x =>
-                                ((x as GIRegisteredType)?.CType ?? (x as Callback)?.CType)
-                                == t.Value[1..]
+                        var type = ns.AllTypes.SingleOrDefault(x =>
+                            ((x as GIRegisteredType)?.CType ?? (x as Callback)?.CType)
+                            == t.Value[1..]
                         );
                         if (type is null)
                         {
@@ -176,14 +175,14 @@ namespace GISharp.CodeGen.Syntax
 
                         // if this is an array length parameter
                         foreach (
-                            var (arrayArg, type) in callable.Parameters
-                                .Select(x => (x, x.Type as Array))
+                            var (arrayArg, type) in callable
+                                .Parameters.Select(x => (x, x.Type as Array))
                                 .Where(x => x.Item2?.LengthIndex >= 0)
                         )
                         {
                             if (
-                                callable.Parameters.RegularParameters
-                                    .ElementAt(type.LengthIndex)
+                                callable
+                                    .Parameters.RegularParameters.ElementAt(type.LengthIndex)
                                     .GirName == p.Value[1..]
                             )
                             {
@@ -227,10 +226,9 @@ namespace GISharp.CodeGen.Syntax
                         )
                         {
                             var gtype =
-                                @namespace.Records.Single(
-                                    x =>
-                                        x is GIRegisteredType t
-                                        && t.GirName == declaringType.GTypeStruct
+                                @namespace.Records.Single(x =>
+                                    x is GIRegisteredType t
+                                    && t.GirName == declaringType.GTypeStruct
                                 ) as GIRegisteredType;
                             if (
                                 gtype.Fields.SingleOrDefault(x => x.GirName == p.Value[1..])

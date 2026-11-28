@@ -3,11 +3,10 @@
 
 using System;
 using System.Runtime.InteropServices;
-
-using NUnit.Framework;
 using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
+using NUnit.Framework;
 
 namespace GISharp.Test.GLib
 {
@@ -320,7 +319,7 @@ namespace GISharp.Test.GLib
         /// <summary>
         /// Gets the item at a given index without range checking.
         /// </summary>
-        public unsafe static T UnsafeItemAt<T>(this Array<T> array, int index)
+        public static unsafe T UnsafeItemAt<T>(this Array<T> array, int index)
             where T : unmanaged
         {
             var dataPtr = Marshal.ReadIntPtr(array.UnsafeHandle);

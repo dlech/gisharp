@@ -39,7 +39,7 @@ namespace GISharp.Test.GLib
     [GErrorDomain("gisharp-core-test-error-domain-quark")]
     enum TestError
     {
-        Failed
+        Failed,
     }
 
     static class TestErrorDomain

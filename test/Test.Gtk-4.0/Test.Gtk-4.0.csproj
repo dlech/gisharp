@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="$(MSBuildThisFileDirectory)../test.props"/>
+  <Import Project="$(MSBuildThisFileDirectory)../test.props" />
   <PropertyGroup>
     <!-- tests intentionally cover API that is deprecated in GTK 4.10+ -->
     <NoWarn>$(NoWarn);CS0618</NoWarn>

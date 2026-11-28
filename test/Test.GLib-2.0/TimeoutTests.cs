@@ -19,15 +19,12 @@ namespace GISharp.Test.GLib
                 var timeoutInvoked = false;
                 using var mainLoop = new MainLoop();
 
-                var id = Timeout.Add(
-                    0,
-                    () =>
-                    {
-                        mainLoop.Quit();
-                        timeoutInvoked = true;
-                        return Source.Remove;
-                    }
-                );
+                var id = Timeout.Add(0, () =>
+                {
+                    mainLoop.Quit();
+                    timeoutInvoked = true;
+                    return Source.Remove;
+                });
 
                 Assert.That(id, Is.Not.Zero);
 
@@ -53,15 +50,12 @@ namespace GISharp.Test.GLib
                 var timeoutInvoked = false;
                 using var mainLoop = new MainLoop();
 
-                var id = Timeout.AddSeconds(
-                    0,
-                    () =>
-                    {
-                        mainLoop.Quit();
-                        timeoutInvoked = true;
-                        return Source.Remove;
-                    }
-                );
+                var id = Timeout.AddSeconds(0, () =>
+                {
+                    mainLoop.Quit();
+                    timeoutInvoked = true;
+                    return Source.Remove;
+                });
 
                 Assert.That(id, Is.Not.EqualTo(0));
 

@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using GISharp.CodeGen.Gir;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxKind;
 
@@ -95,12 +94,12 @@ namespace GISharp.CodeGen.Syntax
             var finishFunction = callable.IsFinish
                 ? callable
                 : (GICallable)
-                    callable.ParentNode.Element
-                        .Elements()
+                    callable
+                        .ParentNode.Element.Elements()
                         .Select(x => GirNode.GetNode(x))
                         .Single(x => x is GICallable c && c.ManagedName == callable.AsyncFinish);
-            var returnTypes = finishFunction.ManagedParameters
-                .Where(x => x.Direction != "in")
+            var returnTypes = finishFunction
+                .ManagedParameters.Where(x => x.Direction != "in")
                 .Select(x => x.Type.GetManagedType());
             if (!finishFunction.ReturnValue.IsSkip && finishFunction.ReturnValue.GirName != "none")
             {

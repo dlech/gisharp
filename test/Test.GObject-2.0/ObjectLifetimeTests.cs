@@ -136,9 +136,11 @@ namespace GISharp.Test.GObject
         [DllImport("gobject-2.0")]
         static extern void g_object_unref(IntPtr @object);
 
-
         [DllImport("gobject-2.0")]
-        static extern IntPtr g_object_new(GISharp.Runtime.GType objectType, IntPtr firstPropertyName);
+        static extern IntPtr g_object_new(
+            GISharp.Runtime.GType objectType,
+            IntPtr firstPropertyName
+        );
 
         [Test]
         public void TestConcurrentGetInstance()
@@ -188,7 +190,10 @@ namespace GISharp.Test.GObject
             using var obj = new Object();
             var handle = obj.UnsafeHandle;
 
-            Assert.That(() => new Object(handle, Transfer.None), Throws.InstanceOf<ArgumentException>());
+            Assert.That(
+                () => new Object(handle, Transfer.None),
+                Throws.InstanceOf<ArgumentException>()
+            );
 
             // finalizer of the half-constructed object used to free the
             // existing proxy's GC handle and remove a toggle ref it never added

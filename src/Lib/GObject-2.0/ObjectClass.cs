@@ -7,10 +7,8 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-
 using GISharp.Lib.GLib;
 using GISharp.Runtime;
-
 using static System.Reflection.BindingFlags;
 
 namespace GISharp.Lib.GObject
@@ -29,8 +27,7 @@ namespace GISharp.Lib.GObject
         /// <param name="type">The managed type to register.</param>
         internal static TypeInfo GetTypeInfo(Type type)
         {
-            var parentGType =
-                type.BaseType?.ToGType()
+            var parentGType = type.BaseType?.ToGType()
                 ?? throw new ArgumentException("class without base type", nameof(type));
             parentGType.Query(out var parentTypeQuery);
             var ret = new TypeInfo(
@@ -133,11 +130,9 @@ namespace GISharp.Lib.GObject
                         continue;
                     }
                     // TODO: localize strings for nick and blurb
-                    var nick =
-                        propInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName
+                    var nick = propInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName
                         ?? name;
-                    var blurb =
-                        propInfo.GetCustomAttribute<DescriptionAttribute>(true)?.Description
+                    var blurb = propInfo.GetCustomAttribute<DescriptionAttribute>(true)?.Description
                         ?? nick;
                     var defaultValue = propInfo
                         .GetCustomAttribute<DefaultValueAttribute>(true)

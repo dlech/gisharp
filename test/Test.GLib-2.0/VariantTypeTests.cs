@@ -2,10 +2,8 @@
 // Copyright (c) 2019-2021 David Lechner <david@lechnology.com>
 
 using System.Linq;
-
-using NUnit.Framework;
-
 using GISharp.Lib.GLib;
+using NUnit.Framework;
 
 namespace GISharp.Test.GLib
 {

@@ -2,11 +2,10 @@
 // Copyright (c) 2015-2021 David Lechner <david@lechnology.com>
 
 using System;
-
-using NUnit.Framework;
 using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
+using NUnit.Framework;
 
 namespace GISharp.Test.GLib
 {

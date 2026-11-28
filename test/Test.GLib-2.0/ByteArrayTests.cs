@@ -3,11 +3,10 @@
 
 using System;
 using System.Runtime.InteropServices;
-
-using NUnit.Framework;
 using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
+using NUnit.Framework;
 
 namespace GISharp.Test.GLib
 {

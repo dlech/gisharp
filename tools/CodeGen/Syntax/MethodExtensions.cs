@@ -199,10 +199,9 @@ namespace GISharp.CodeGen.Syntax
 
             // only set "extern doc" if method is public
             if (
-                syntax.Modifiers.Any(
-                    x =>
-                        x.IsEquivalentTo(Token(PublicKeyword))
-                        || x.IsEquivalentTo(Token(ProtectedKeyword))
+                syntax.Modifiers.Any(x =>
+                    x.IsEquivalentTo(Token(PublicKeyword))
+                    || x.IsEquivalentTo(Token(ProtectedKeyword))
                 )
             )
             {
@@ -220,8 +219,8 @@ namespace GISharp.CodeGen.Syntax
         static MethodDeclarationSyntax GetOverrideEqualsMethodDeclaration(this Method method)
         {
             var type = method.Parameters.InstanceParameter.Type.GetManagedType();
-            var identifier = method.Parameters.InstanceParameter.Type
-                .GetManagedType()
+            var identifier = method
+                .Parameters.InstanceParameter.Type.GetManagedType()
                 .Split('.')
                 .Last()
                 .ToCamelCase();

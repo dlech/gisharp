@@ -2,7 +2,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Runtime\Runtime.csproj" />
   </ItemGroup>
-  <Import Project="$(MSBuildThisFileDirectory)../Lib.props"/>
+  <Import Project="$(MSBuildThisFileDirectory)../Lib.props" />
   <ItemGroup>
     <!-- Ignore generated files for types that are maintained in Runtime. -->
     <Compile Remove="Cond.Generated.cs" />

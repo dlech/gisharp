@@ -159,18 +159,17 @@ namespace GISharp.Lib.GObject
                     if (type.IsEnum)
                     {
                         // Error domain enums have "Domain" suffix for extensions class.
-                        var suffix = type.CustomAttributes.Any(
-                            x => x.AttributeType == typeof(GErrorDomainAttribute)
+                        var suffix = type.CustomAttributes.Any(x =>
+                            x.AttributeType == typeof(GErrorDomainAttribute)
                         )
                             ? "Domain"
                             : "Extensions";
-                        implementationType =
-                            type.Assembly.GetType(type.FullName + suffix) ?? implementationType;
+                        implementationType = type.Assembly.GetType(type.FullName + suffix)
+                            ?? implementationType;
                     }
                     else if (type.IsGenericType && type.BaseType != typeof(Boxed))
                     {
-                        implementationType =
-                            type.BaseType
+                        implementationType = type.BaseType
                             ?? throw new ArgumentException(
                                 "generic type without base type",
                                 nameof(type)
@@ -212,8 +211,7 @@ namespace GISharp.Lib.GObject
                         );
                         throw new ArgumentException(message, nameof(type));
                     }
-                    var parentGType =
-                        type.BaseType?.ToGType()
+                    var parentGType = type.BaseType?.ToGType()
                         ?? throw new ArgumentException("class without base type", nameof(type));
                     var parentTypeclass = TypeClass.Get(parentGType);
                     var parentTypeInfo = ObjectClass.GetTypeInfo(type);
@@ -400,11 +398,10 @@ namespace GISharp.Lib.GObject
                         var name = gtype.Name;
                         type = (
                             asm.IsDynamic ? asm.DefinedTypes : asm.ExportedTypes
-                        ).FirstOrDefault(
-                            t =>
-                                t.GetCustomAttributes()
-                                    .OfType<GTypeAttribute>()
-                                    .Any(a => a.Name == name)
+                        ).FirstOrDefault(t =>
+                            t.GetCustomAttributes()
+                                .OfType<GTypeAttribute>()
+                                .Any(a => a.Name == name)
                         );
                         if (type is not null)
                         {

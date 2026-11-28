@@ -10,7 +10,6 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-
 using GISharp.CodeGen.Gir;
 using GISharp.CodeGen.Syntax;
 using Microsoft.CodeAnalysis;
@@ -18,10 +17,8 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Formatting;
 using Microsoft.Extensions.Logging;
-
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxKind;
-
 using Generic = System.Collections.Generic;
 
 namespace GISharp.CodeGen
@@ -64,15 +61,14 @@ namespace GISharp.CodeGen
                 girDirOption,
                 forceOption,
             };
-            createFixupCommand.SetAction(
-                r =>
-                    Run(
-                        createFixupCommandName,
-                        r.GetValue(projectOption)!,
-                        r.GetValue(girDirOption),
-                        r.GetValue(forceOption),
-                        r.GetValue(debugOption)
-                    )
+            createFixupCommand.SetAction(r =>
+                Run(
+                    createFixupCommandName,
+                    r.GetValue(projectOption)!,
+                    r.GetValue(girDirOption),
+                    r.GetValue(forceOption),
+                    r.GetValue(debugOption)
+                )
             );
 
             var generateCommand = new Command(
@@ -83,15 +79,14 @@ namespace GISharp.CodeGen
                 projectOption,
                 girDirOption,
             };
-            generateCommand.SetAction(
-                r =>
-                    Run(
-                        generateCommandName,
-                        r.GetValue(projectOption)!,
-                        r.GetValue(girDirOption),
-                        false,
-                        r.GetValue(debugOption)
-                    )
+            generateCommand.SetAction(r =>
+                Run(
+                    generateCommandName,
+                    r.GetValue(projectOption)!,
+                    r.GetValue(girDirOption),
+                    false,
+                    r.GetValue(debugOption)
+                )
             );
 
             var rootCommand = new RootCommand("GISharp code generator")
@@ -136,13 +131,12 @@ namespace GISharp.CodeGen
 
                 var match = Directory
                     .EnumerateFiles(dir, "*.gir")
-                    .FirstOrDefault(
-                        f =>
-                            string.Equals(
-                                Path.GetFileName(f),
-                                fileName,
-                                StringComparison.OrdinalIgnoreCase
-                            )
+                    .FirstOrDefault(f =>
+                        string.Equals(
+                            Path.GetFileName(f),
+                            fileName,
+                            StringComparison.OrdinalIgnoreCase
+                        )
                     );
                 if (match is not null)
                 {
@@ -166,14 +160,15 @@ namespace GISharp.CodeGen
                 return exact;
             }
             return Directory
-                    .EnumerateDirectories(parent)
-                    .FirstOrDefault(d =>
-                        string.Equals(
-                            Path.GetFileName(d),
-                            repositoryName,
-                            StringComparison.OrdinalIgnoreCase
-                        )
-                    ) ?? exact;
+                .EnumerateDirectories(parent)
+                .FirstOrDefault(d =>
+                    string.Equals(
+                        Path.GetFileName(d),
+                        repositoryName,
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                )
+                ?? exact;
         }
 
         private static int Run(

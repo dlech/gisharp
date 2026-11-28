@@ -2,12 +2,12 @@
 // Copyright (c) 2016-2021 David Lechner <david@lechnology.com>
 
 using System;
-using GISharp.Runtime;
-using System.Runtime.InteropServices;
-using System.Reflection;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.ComponentModel;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using GISharp.Runtime;
 
 namespace GISharp.Lib.GObject
 {
@@ -30,7 +30,7 @@ namespace GISharp.Lib.GObject
         /// A dictionary mapping virtual method delegate types to their offsets
         /// in Struct.
         /// </summary>
-        readonly static Dictionary<Type, VirtualMethodInfo> virtualMethods = new();
+        static readonly Dictionary<Type, VirtualMethodInfo> virtualMethods = new();
 
         /// <summary>
         /// Gets the GType of this type.

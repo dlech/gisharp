@@ -6,7 +6,6 @@ using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
 using NUnit.Framework;
-
 using Object = GISharp.Lib.GObject.Object;
 
 namespace GISharp.Test.GObject

@@ -18,14 +18,13 @@ namespace GISharp.Lib.GLib
             get { return new System.Version(major, minor, micro, 0); }
         }
 
-        static readonly Lazy<System.Version> _RunTime =
-            new(() =>
-            {
-                var major = Marshal.ReadInt32(CLibrary.GetSymbol("glib-2.0", "glib_major_version"));
-                var minor = Marshal.ReadInt32(CLibrary.GetSymbol("glib-2.0", "glib_minor_version"));
-                var micro = Marshal.ReadInt32(CLibrary.GetSymbol("glib-2.0", "glib_micro_version"));
-                return new System.Version(major, minor, micro, 0);
-            });
+        static readonly Lazy<System.Version> _RunTime = new(() =>
+        {
+            var major = Marshal.ReadInt32(CLibrary.GetSymbol("glib-2.0", "glib_major_version"));
+            var minor = Marshal.ReadInt32(CLibrary.GetSymbol("glib-2.0", "glib_minor_version"));
+            var micro = Marshal.ReadInt32(CLibrary.GetSymbol("glib-2.0", "glib_micro_version"));
+            return new System.Version(major, minor, micro, 0);
+        });
 
         /// <summary>
         /// The version of the GLib library linked against at run time.
@@ -33,11 +32,10 @@ namespace GISharp.Lib.GLib
         /// <value>The run time.</value>
         public static System.Version RunTime => _RunTime.Value;
 
-        static readonly Lazy<int> _BinaryAge =
-            new(() =>
-            {
-                return Marshal.ReadInt32(CLibrary.GetSymbol("glib-2.0", "glib_binary_age"));
-            });
+        static readonly Lazy<int> _BinaryAge = new(() =>
+        {
+            return Marshal.ReadInt32(CLibrary.GetSymbol("glib-2.0", "glib_binary_age"));
+        });
 
         /// <summary>
         /// Defines how far back backwards compatibility reaches.
@@ -52,11 +50,10 @@ namespace GISharp.Lib.GLib
             get { return _BinaryAge.Value; }
         }
 
-        static readonly Lazy<int> _InterfaceAge =
-            new(() =>
-            {
-                return Marshal.ReadInt32(CLibrary.GetSymbol("glib-2.0", "glib_interface_age"));
-            });
+        static readonly Lazy<int> _InterfaceAge = new(() =>
+        {
+            return Marshal.ReadInt32(CLibrary.GetSymbol("glib-2.0", "glib_interface_age"));
+        });
 
         /// <summary>
         /// Defines how far back the API has last been extended.

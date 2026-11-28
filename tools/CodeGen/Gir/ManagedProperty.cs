@@ -51,17 +51,17 @@ namespace GISharp.CodeGen.Gir
 
         GIFunction LazyGetGetter() =>
             (GIFunction)GetNode(
-                Element.Parent
-                    .Elements()
+                Element
+                    .Parent.Elements()
                     .Single(x => x.Attribute(gs + "property-getter-for")?.Value == ManagedName)
             );
 
         GIFunction LazyGetSetter() =>
             (GIFunction)GetNode(
-                Element.Parent
-                    .Elements()
-                    .SingleOrDefault(
-                        x => x.Attribute(gs + "property-setter-for")?.Value == ManagedName
+                Element
+                    .Parent.Elements()
+                    .SingleOrDefault(x =>
+                        x.Attribute(gs + "property-setter-for")?.Value == ManagedName
                     )
             );
     }

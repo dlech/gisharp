@@ -138,8 +138,8 @@ namespace GISharp.CodeGen.Gir
                 return null;
             }
             return (Record)GetNode(
-                Element.Parent
-                    .Elements(gi + "record")
+                Element
+                    .Parent.Elements(gi + "record")
                     .Single(x => x.Attribute("name")?.Value == GTypeStruct)
             );
         }

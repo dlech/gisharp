@@ -8,7 +8,6 @@ namespace GISharp.Runtime
     /// <summary>
     /// Attribute for adding GType information to enum members.
     /// </summary>
-
     [AttributeUsage(AttributeTargets.Field)]
     public sealed class GEnumMemberAttribute : Attribute
     {

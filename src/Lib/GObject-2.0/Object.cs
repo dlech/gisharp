@@ -365,17 +365,13 @@ namespace GISharp.Lib.GObject
             // thread can't run the destroy notify before the entry is added.
             lock (list)
             {
-                var (ret, data, _) = this.ConnectData(
-                    signal,
-                    handler,
-                    free: d =>
+                var (ret, data, _) = this.ConnectData(signal, handler, free: d =>
+                {
+                    lock (list)
                     {
-                        lock (list)
-                        {
-                            list.RemoveAll(x => ReferenceEquals(x.Data, d));
-                        }
+                        list.RemoveAll(x => ReferenceEquals(x.Data, d));
                     }
-                );
+                });
 
                 if (ret.Value == 0)
                 {
@@ -962,7 +958,8 @@ namespace GISharp.Lib.GObject
                 {
                     return (T)Activator.CreateInstance(type, handle, ownership)!;
                 }
-                catch (TargetInvocationException ex) when (ex.InnerException is ProxyExistsException)
+                catch (TargetInvocationException ex)
+                    when (ex.InnerException is ProxyExistsException)
                 {
                     // another thread attached a proxy first, use that one
                 }

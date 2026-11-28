@@ -46,7 +46,7 @@ namespace GISharp.CodeGen
             }
         }
 
-        private readonly static ILogger logger = Globals.LoggerFactory.CreateLogger("Fixup");
+        private static readonly ILogger logger = Globals.LoggerFactory.CreateLogger("Fixup");
 
         /// <summary>
         /// Creates a new gir-fixup/_default.yml file with an empty
@@ -77,7 +77,9 @@ namespace GISharp.CodeGen
                 .Order(StringComparer.OrdinalIgnoreCase);
 
             writer.WriteLine("# Top-level GIR elements to generate. Everything else is implicitly");
-            writer.WriteLine("# introspectable=\"0\", so new upstream API is not generated until it is");
+            writer.WriteLine(
+                "# introspectable=\"0\", so new upstream API is not generated until it is"
+            );
             writer.WriteLine("# added here. Uncomment names to generate them (and remove the []).");
             writer.WriteLine("- !generate");
             writer.WriteLine("  names: []");
@@ -172,7 +174,6 @@ namespace GISharp.CodeGen
                 {
                     logger.LogWarning("!generate: '{Name}' not found in GIR", name);
                 }
-
             }
 
             foreach (var command in commands)
@@ -560,8 +561,10 @@ namespace GISharp.CodeGen
             // the main library and the first one contains the *_get_type()
             // functions. Some GIR files (e.g. freetype2) have no library at all.
             var sharedLibraries = GetSharedLibraries(document);
-            var dllName = sharedLibraries.Length > 0 ? LogicalLibraryName(sharedLibraries[^1]) : null;
-            var typeDllName = sharedLibraries.Length > 0 ? LogicalLibraryName(sharedLibraries[0]) : null;
+            var dllName =
+                sharedLibraries.Length > 0 ? LogicalLibraryName(sharedLibraries[^1]) : null;
+            var typeDllName =
+                sharedLibraries.Length > 0 ? LogicalLibraryName(sharedLibraries[0]) : null;
 
             // add the gs namespace prefix
 
@@ -679,14 +682,13 @@ namespace GISharp.CodeGen
             foreach (
                 var element in document
                     .Descendants(gi + "field")
-                    .Where(
-                        x =>
-                            x.Element(gi + "array") is XElement a
-                            && a.Attribute("fixed-size").AsInt() > 0
-                            && !a.Element(gi + "type")
-                                .Attribute(c + "type")
-                                .AsString()
-                                .IsAllowedInFixedSizeBuffers()
+                    .Where(x =>
+                        x.Element(gi + "array") is XElement a
+                        && a.Attribute("fixed-size").AsInt() > 0
+                        && !a.Element(gi + "type")
+                            .Attribute(c + "type")
+                            .AsString()
+                            .IsAllowedInFixedSizeBuffers()
                     )
                     .ToList()
             )
@@ -975,10 +977,9 @@ namespace GISharp.CodeGen
             foreach (
                 var element in document
                     .Descendants()
-                    .Where(
-                        x =>
-                            x.Element(gi + "parameters") is not null
-                            || x.Element(gi + "return-value") is not null
+                    .Where(x =>
+                        x.Element(gi + "parameters") is not null
+                        || x.Element(gi + "return-value") is not null
                     )
             )
             {
@@ -1107,10 +1108,9 @@ namespace GISharp.CodeGen
             foreach (
                 var element in document
                     .Descendants(gi + "constructor")
-                    .Where(
-                        x =>
-                            x.Attribute("name")?.Value is string name
-                            && (name.EndsWith("_async") || name.EndsWith("_finish"))
+                    .Where(x =>
+                        x.Attribute("name")?.Value is string name
+                        && (name.EndsWith("_async") || name.EndsWith("_finish"))
                     )
                     .ToList()
             )
@@ -1142,10 +1142,9 @@ namespace GISharp.CodeGen
                 var callbackElement = element
                     .Element(gi + "parameters")
                     .Elements(gi + "parameter")
-                    .SingleOrDefault(
-                        x =>
-                            x.Element(gi + "type")?.Attribute(c + "type").AsString()
-                            == "GAsyncReadyCallback"
+                    .SingleOrDefault(x =>
+                        x.Element(gi + "type")?.Attribute(c + "type").AsString()
+                        == "GAsyncReadyCallback"
                     );
                 if (callbackElement is null)
                 {
@@ -1161,8 +1160,8 @@ namespace GISharp.CodeGen
                 var finishMethodName = element
                     .Attribute(gs + "async-finish")
                     .AsString(asyncMethodName.Replace("_async", "_finish"));
-                var finishMethodElement = element.Parent
-                    .Elements(gi + "function")
+                var finishMethodElement = element
+                    .Parent.Elements(gi + "function")
                     .Concat(element.Parent.Elements(gi + "method"))
                     .SingleOrDefault(x => x.Attribute("name").AsString() == finishMethodName);
 
@@ -1187,10 +1186,9 @@ namespace GISharp.CodeGen
 
             var elementsWithRefMethod = document
                 .Descendants(gi + "method")
-                .Where(
-                    d =>
-                        d.Attribute("name").Value == "ref"
-                        && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
+                .Where(d =>
+                    d.Attribute("name").Value == "ref"
+                    && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
                 );
             foreach (var element in elementsWithRefMethod)
             {
@@ -1213,10 +1211,9 @@ namespace GISharp.CodeGen
 
             var elementsWithUnrefMethod = document
                 .Descendants(gi + "method")
-                .Where(
-                    d =>
-                        d.Attribute("name").Value == "unref"
-                        && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
+                .Where(d =>
+                    d.Attribute("name").Value == "unref"
+                    && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
                 );
             foreach (var element in elementsWithUnrefMethod)
             {
@@ -1228,11 +1225,10 @@ namespace GISharp.CodeGen
 
             var elementsWithCopyMethod = document
                 .Descendants(gi + "method")
-                .Where(
-                    d =>
-                        d.Attribute("name").Value == "copy"
-                        && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
-                        && !d.Ancestors(gi + "class").Any()
+                .Where(d =>
+                    d.Attribute("name").Value == "copy"
+                    && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
+                    && !d.Ancestors(gi + "class").Any()
                 );
             foreach (var element in elementsWithCopyMethod)
             {
@@ -1255,11 +1251,10 @@ namespace GISharp.CodeGen
 
             var elementsWithFreeMethod = document
                 .Descendants(gi + "method")
-                .Where(
-                    d =>
-                        d.Attribute("name").Value == "free"
-                        && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
-                        && !d.Ancestors(gi + "class").Any()
+                .Where(d =>
+                    d.Attribute("name").Value == "free"
+                    && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
+                    && !d.Ancestors(gi + "class").Any()
                 );
             foreach (var element in elementsWithFreeMethod)
             {
@@ -1271,10 +1266,9 @@ namespace GISharp.CodeGen
 
             var elementsWithCompareFunction = document
                 .Descendants(gi + "method")
-                .Where(
-                    d =>
-                        d.Attribute("name").Value == "compare"
-                        && d.Element(gi + "parameters").Elements(gi + "parameter").Count() == 1
+                .Where(d =>
+                    d.Attribute("name").Value == "compare"
+                    && d.Element(gi + "parameters").Elements(gi + "parameter").Count() == 1
                 );
             foreach (var element in elementsWithCompareFunction)
             {
@@ -1290,14 +1284,13 @@ namespace GISharp.CodeGen
             foreach (
                 var element in document
                     .Descendants(gi + "method")
-                    .Where(
-                        d =>
-                            d.Attribute("name").Value == "hash"
-                            && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
-                            && d.Element(gi + "return-value")
-                                ?.Element(gi + "type")
-                                ?.Attribute("name")
-                                ?.Value == "guint"
+                    .Where(d =>
+                        d.Attribute("name").Value == "hash"
+                        && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
+                        && d.Element(gi + "return-value")
+                            ?.Element(gi + "type")
+                            ?.Attribute("name")
+                            ?.Value == "guint"
                     )
             )
             {
@@ -1321,14 +1314,13 @@ namespace GISharp.CodeGen
             foreach (
                 var element in document
                     .Descendants(gi + "method")
-                    .Where(
-                        d =>
-                            d.Attribute("name").Value == "equal"
-                            && d.Element(gi + "parameters").Elements(gi + "parameter").Count() == 1
-                            && d.Element(gi + "return-value")
-                                ?.Element(gi + "type")
-                                ?.Attribute("name")
-                                ?.Value == "gboolean"
+                    .Where(d =>
+                        d.Attribute("name").Value == "equal"
+                        && d.Element(gi + "parameters").Elements(gi + "parameter").Count() == 1
+                        && d.Element(gi + "return-value")
+                            ?.Element(gi + "type")
+                            ?.Attribute("name")
+                            ?.Value == "gboolean"
                     )
             )
             {
@@ -1347,10 +1339,9 @@ namespace GISharp.CodeGen
 
             var elementsWithToStringFunction = document
                 .Descendants(gi + "method")
-                .Where(
-                    d =>
-                        d.Attribute("name").Value == "to_string"
-                        && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
+                .Where(d =>
+                    d.Attribute("name").Value == "to_string"
+                    && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
                 );
             foreach (var element in elementsWithToStringFunction)
             {
@@ -1447,10 +1438,9 @@ namespace GISharp.CodeGen
             foreach (
                 var element in document
                     .Descendants(gi + "return-value")
-                    .Where(
-                        x =>
-                            x.Element(gi + "type")?.Attribute("name").AsString() == "gboolean"
-                            && x.Parent.Attribute("throws").AsBool()
+                    .Where(x =>
+                        x.Element(gi + "type")?.Attribute("name").AsString() == "gboolean"
+                        && x.Parent.Attribute("throws").AsBool()
                     )
             )
             {
@@ -1479,10 +1469,9 @@ namespace GISharp.CodeGen
             foreach (
                 var element in document
                     .Descendants(gi + "parameter")
-                    .Where(
-                        x =>
-                            x.Element(gi + "type")?.Attribute(c + "type")?.Value == "GCancellable*"
-                            && x.Attribute("nullable").AsBool()
+                    .Where(x =>
+                        x.Element(gi + "type")?.Attribute(c + "type")?.Value == "GCancellable*"
+                        && x.Attribute("nullable").AsBool()
                     )
             )
             {
@@ -1494,14 +1483,13 @@ namespace GISharp.CodeGen
             foreach (
                 var element in document
                     .Descendants(gi + "parameter")
-                    .Where(
-                        x =>
-                            (
-                                x.Parent.Parent.Name == gi + "method"
-                                || x.Parent.Parent.Name == gi + "function"
-                            )
-                            && x.Attribute("closure") is not null
-                            && x.Element(gi + "type")?.Attribute("name")?.AsString() == "gpointer"
+                    .Where(x =>
+                        (
+                            x.Parent.Parent.Name == gi + "method"
+                            || x.Parent.Parent.Name == gi + "function"
+                        )
+                        && x.Attribute("closure") is not null
+                        && x.Element(gi + "type")?.Attribute("name")?.AsString() == "gpointer"
                     )
             )
             {
@@ -1524,21 +1512,18 @@ namespace GISharp.CodeGen
 
             var getters = document
                 .Descendants()
-                .Where(
-                    d =>
-                        (d.Name == gi + "function" || d.Name == gi + "method")
-                        && !d.Attribute(gs + "extension-method").AsBool()
-                        && !d.Attribute(gs + "pinvoke-only").AsBool()
-                        && (
-                            d.Attribute("name").Value.StartsWith("get_", StringComparison.Ordinal)
-                            || d.Attribute("name").Value.StartsWith("is_", StringComparison.Ordinal)
-                        )
-                        && (
-                            d.Element(gs + "managed-parameters") is null
-                            || !d.Element(gs + "managed-parameters")
-                                .Elements(gi + "parameter")
-                                .Any()
-                        )
+                .Where(d =>
+                    (d.Name == gi + "function" || d.Name == gi + "method")
+                    && !d.Attribute(gs + "extension-method").AsBool()
+                    && !d.Attribute(gs + "pinvoke-only").AsBool()
+                    && (
+                        d.Attribute("name").Value.StartsWith("get_", StringComparison.Ordinal)
+                        || d.Attribute("name").Value.StartsWith("is_", StringComparison.Ordinal)
+                    )
+                    && (
+                        d.Element(gs + "managed-parameters") is null
+                        || !d.Element(gs + "managed-parameters").Elements(gi + "parameter").Any()
+                    )
                 );
             foreach (var element in getters)
             {
@@ -1578,38 +1563,36 @@ namespace GISharp.CodeGen
 
             var setters = document
                 .Descendants()
-                .Where(
-                    d =>
-                        (d.Name == gi + "function" || d.Name == gi + "method")
-                        && !d.Attribute(gs + "pinvoke-only").AsBool()
-                        && d.Attribute("name").Value.StartsWith("set_", StringComparison.Ordinal)
-                        && d.Element(gi + "return-value")
-                            ?.Element(gi + "type")
-                            ?.Attribute("name")
-                            .AsString("none") == "none"
-                        && d.Element(gs + "managed-parameters") is not null
-                        && d.Element(gs + "managed-parameters").Elements(gi + "parameter").Count()
-                            == 1
+                .Where(d =>
+                    (d.Name == gi + "function" || d.Name == gi + "method")
+                    && !d.Attribute(gs + "pinvoke-only").AsBool()
+                    && d.Attribute("name").Value.StartsWith("set_", StringComparison.Ordinal)
+                    && d.Element(gi + "return-value")
+                        ?.Element(gi + "type")
+                        ?.Attribute("name")
+                        .AsString("none") == "none"
+                    && d.Element(gs + "managed-parameters") is not null
+                    && d.Element(gs + "managed-parameters").Elements(gi + "parameter").Count() == 1
                 );
             foreach (var element in setters)
             {
                 var name = element.Attribute(gs + "managed-name").Value;
                 // drop the Set prefix
                 name = name[3..];
-                var matchingGetter = element.Parent
-                    .Elements(element.Name)
-                    .SingleOrDefault(
-                        e => e.Attribute(gs + "property-getter-for").AsString() == name
+                var matchingGetter = element
+                    .Parent.Elements(element.Name)
+                    .SingleOrDefault(e =>
+                        e.Attribute(gs + "property-getter-for").AsString() == name
                     );
 
                 if (matchingGetter is null)
                 {
                     // try property with "Is" prefix
                     name = $"Is{name}";
-                    matchingGetter = element.Parent
-                        .Elements(element.Name)
-                        .SingleOrDefault(
-                            e => e.Attribute(gs + "property-getter-for").AsString() == name
+                    matchingGetter = element
+                        .Parent.Elements(element.Name)
+                        .SingleOrDefault(e =>
+                            e.Attribute(gs + "property-getter-for").AsString() == name
                         );
                 }
 
@@ -1619,14 +1602,14 @@ namespace GISharp.CodeGen
                     continue;
                 }
                 var returnValue = matchingGetter.Element(gi + "return-value");
-                var getterReturnType =
-                    returnValue.Element(gi + "type") ?? returnValue.Element(gi + "array");
+                var getterReturnType = returnValue.Element(gi + "type")
+                    ?? returnValue.Element(gi + "array");
                 var getterReturnTypeName = getterReturnType.Attribute("name")?.Value;
                 var setterParameter = element
                     .Element(gs + "managed-parameters")
                     .Element(gi + "parameter");
-                var setterParameterType =
-                    setterParameter.Element(gi + "type") ?? setterParameter.Element(gi + "array");
+                var setterParameterType = setterParameter.Element(gi + "type")
+                    ?? setterParameter.Element(gi + "array");
                 var setterParameterTypeName = setterParameterType.Attribute("name")?.Value;
                 if (getterReturnTypeName != setterParameterTypeName)
                 {
@@ -1644,8 +1627,8 @@ namespace GISharp.CodeGen
             foreach (var element in document.Descendants(gi + "property"))
             {
                 var managedName = element.Attribute(gs + "managed-name").Value;
-                var managedPropertyElement = element.Parent
-                    .Elements(gs + "managed-property")
+                var managedPropertyElement = element
+                    .Parent.Elements(gs + "managed-property")
                     .SingleOrDefault(x => x.Attribute(gs + "managed-name").Value == managedName);
                 if (managedPropertyElement is null)
                 {
@@ -1751,10 +1734,9 @@ namespace GISharp.CodeGen
                     .Select(p => p.GetClosureIndex())
             );
             indexesToRemove.AddRange(
-                list.Where(
-                        p =>
-                            p.GetDestroyIndex() >= 0
-                            && p.Element(gi + "type").Attribute("name")?.Value != "DestroyNotify"
+                list.Where(p =>
+                        p.GetDestroyIndex() >= 0
+                        && p.Element(gi + "type").Attribute("name")?.Value != "DestroyNotify"
                     )
                     .Select(p => p.GetDestroyIndex())
             );
@@ -1762,10 +1744,9 @@ namespace GISharp.CodeGen
                 list.Where(p => p.GetLengthIndex() >= 0).Select(p => p.GetLengthIndex())
             );
             indexesToRemove.AddRange(
-                list.Where(
-                        p =>
-                            p.Element(gi + "type")?.Attribute(c + "type")?.Value
-                            == "GAsyncReadyCallback"
+                list.Where(p =>
+                        p.Element(gi + "type")?.Attribute(c + "type")?.Value
+                        == "GAsyncReadyCallback"
                     )
                     .Where(p => p.Parent.Parent.Attribute(gs + "async").AsBool())
                     .Select(p => list.IndexOf(p))
@@ -1788,14 +1769,13 @@ namespace GISharp.CodeGen
             // reorder the parameters to that those with default values are at
             // the end and params are at the very end
 
-            list = list.Where(
-                    p => p.Attribute(gs + "default") is null && p.Attribute(gs + "params") is null
+            list = list.Where(p =>
+                    p.Attribute(gs + "default") is null && p.Attribute(gs + "params") is null
                 )
                 .Union(
-                    list.Where(
-                        p =>
-                            p.Attribute(gs + "default") is not null
-                            && p.Attribute(gs + "params") is null
+                    list.Where(p =>
+                        p.Attribute(gs + "default") is not null
+                        && p.Attribute(gs + "params") is null
                     )
                 )
                 .Union(list.Where(p => p.Attribute(gs + "params") is not null))

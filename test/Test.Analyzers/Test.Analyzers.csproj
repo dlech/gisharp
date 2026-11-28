@@ -1,5 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <TargetFramework>$(GISharpTargetFramework)</TargetFramework>
     <IsPackable>false</IsPackable>
@@ -26,5 +25,4 @@
       <Targets>Pack</Targets>
     </ProjectReference>
   </ItemGroup>
-
 </Project>

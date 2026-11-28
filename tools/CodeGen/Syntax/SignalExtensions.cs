@@ -143,8 +143,8 @@ namespace GISharp.CodeGen.Syntax
                 .AddModifiers(Token(PublicKeyword))
                 .WithParameterList(signal.ManagedParameters.GetParameterList())
                 .WithLeadingTrivia(
-                    signal.Doc
-                        .GetDocCommentTrivia()
+                    signal
+                        .Doc.GetDocCommentTrivia()
                         .AddRange(
                             signal.ManagedParameters.SelectMany(x => x.Doc.GetDocCommentTrivia())
                         )

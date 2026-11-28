@@ -203,8 +203,8 @@ namespace GISharp.CodeGen.Syntax
                 }
 
                 // append the type parameters to the type
-                var typeParameters = arg.Type.TypeParameters.Select(
-                    x => useUnmanagedElementType ? x.GetUnmanagedType() : x.GetManagedType()
+                var typeParameters = arg.Type.TypeParameters.Select(x =>
+                    useUnmanagedElementType ? x.GetUnmanagedType() : x.GetManagedType()
                 );
                 type += $"<{string.Join(", ", typeParameters)}>";
             }
@@ -438,8 +438,8 @@ namespace GISharp.CodeGen.Syntax
                     // same length arg, then verify that the length of this arg
                     // matches the first
                     if (
-                        arg.Callable.ManagedParameters
-                            .TakeWhile(x => x != arg)
+                        arg
+                            .Callable.ManagedParameters.TakeWhile(x => x != arg)
                             .Where(x => x.Type is Gir.Array a && a.LengthIndex == array.LengthIndex)
                             .FirstOrDefault()
                         is GIArg first
@@ -768,8 +768,8 @@ namespace GISharp.CodeGen.Syntax
         public static SyntaxTrivia GetAnnotationTrivia(this GIArg arg)
         {
             var builder = new StringBuilder("/* ");
-            var attrs = arg.Element
-                .Attributes()
+            var attrs = arg
+                .Element.Attributes()
                 .Where(x => x.Name.Namespace != gs && x.Name != "name");
             foreach (var attr in attrs)
             {

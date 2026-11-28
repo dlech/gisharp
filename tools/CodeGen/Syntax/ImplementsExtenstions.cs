@@ -72,8 +72,7 @@ namespace GISharp.CodeGen.Syntax
                 var name = $"{implements.Interface.GetManagedType()}.{m.ManagedName}";
                 var paramList = ParameterList()
                     .AddParameters(
-                        m.ManagedParameters.RegularParameters
-                            .Select(x => x.GetParameter())
+                        m.ManagedParameters.RegularParameters.Select(x => x.GetParameter())
                             .ToArray()
                     );
                 // remove default value initializers

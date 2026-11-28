@@ -4,5 +4,5 @@
     <ProjectReference Include="..\..\Lib\GLib-2.0\GLib-2.0.csproj" />
     <ProjectReference Include="..\..\Lib\GObject-2.0\GObject-2.0.csproj" />
   </ItemGroup>
-  <Import Project="$(MSBuildThisFileDirectory)../Lib.props"/>
+  <Import Project="$(MSBuildThisFileDirectory)../Lib.props" />
 </Project>

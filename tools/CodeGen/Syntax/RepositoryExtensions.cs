@@ -16,8 +16,8 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         public static CompilationUnitSyntax GetCompilationUnit(this Repository repository)
         {
-            var @namespace = repository.Namespace
-                .GetDeclaration()
+            var @namespace = repository
+                .Namespace.GetDeclaration()
                 .WithMembers(repository.Namespace.GetAllMembers());
             return CompilationUnit().AddMembers(@namespace);
         }

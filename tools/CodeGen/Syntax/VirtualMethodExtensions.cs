@@ -39,8 +39,8 @@ namespace GISharp.CodeGen.Syntax
                     TriviaList()
                         .AddRange(method.Doc.GetDocCommentTrivia())
                         .AddRange(
-                            method.ManagedParameters.RegularParameters.SelectMany(
-                                x => x.Doc.GetDocCommentTrivia()
+                            method.ManagedParameters.RegularParameters.SelectMany(x =>
+                                x.Doc.GetDocCommentTrivia()
                             )
                         )
                         .AddRange(method.ReturnValue.Doc.GetDocCommentTrivia())
@@ -65,8 +65,8 @@ namespace GISharp.CodeGen.Syntax
                     TriviaList()
                         .AddRange(method.Doc.GetDocCommentTrivia())
                         .AddRange(
-                            method.ManagedParameters.RegularParameters.SelectMany(
-                                x => x.Doc.GetDocCommentTrivia()
+                            method.ManagedParameters.RegularParameters.SelectMany(x =>
+                                x.Doc.GetDocCommentTrivia()
                             )
                         )
                         .AddRange(method.ReturnValue.Doc.GetDocCommentTrivia())

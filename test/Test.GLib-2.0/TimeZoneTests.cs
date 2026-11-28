@@ -5,7 +5,6 @@ using System;
 using GISharp.Lib.GLib;
 using GISharp.Runtime;
 using NUnit.Framework;
-
 using TimeZone = GISharp.Lib.GLib.TimeZone;
 
 namespace GISharp.Test.GLib

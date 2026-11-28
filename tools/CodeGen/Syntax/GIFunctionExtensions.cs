@@ -27,17 +27,16 @@ namespace GISharp.CodeGen.Syntax
             // get parameters, injecting some comments along the way
             var parameterList = ParameterList(
                 SeparatedList(
-                    function.Parameters.Select(
-                        x =>
-                            x.GetParameter()
-                                .WithLeadingTrivia(
-                                    TriviaList(
-                                        x.GetGirXmlTrivia(),
-                                        EndOfLine("\n"),
-                                        x.GetAnnotationTrivia(),
-                                        EndOfLine("\n")
-                                    )
+                    function.Parameters.Select(x =>
+                        x.GetParameter()
+                            .WithLeadingTrivia(
+                                TriviaList(
+                                    x.GetGirXmlTrivia(),
+                                    EndOfLine("\n"),
+                                    x.GetAnnotationTrivia(),
+                                    EndOfLine("\n")
                                 )
+                            )
                     )
                 )
             );
@@ -115,10 +114,9 @@ namespace GISharp.CodeGen.Syntax
 
             // only set "extern doc" if method is public
             if (
-                syntax.Modifiers.Any(
-                    x =>
-                        x.IsEquivalentTo(Token(PublicKeyword))
-                        || x.IsEquivalentTo(Token(ProtectedKeyword))
+                syntax.Modifiers.Any(x =>
+                    x.IsEquivalentTo(Token(PublicKeyword))
+                    || x.IsEquivalentTo(Token(ProtectedKeyword))
                 )
             )
             {

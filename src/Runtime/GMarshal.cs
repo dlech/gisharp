@@ -15,7 +15,7 @@ namespace GISharp.Runtime
     public static unsafe class GMarshal
     {
         [DllImport("glib-2.0")]
-        extern static IntPtr g_malloc(UIntPtr nBytes);
+        static extern IntPtr g_malloc(UIntPtr nBytes);
 
         /// <summary>
         /// Allocates <paramref name="size"/> bytes of memory.
@@ -33,7 +33,7 @@ namespace GISharp.Runtime
         }
 
         [DllImport("glib-2.0")]
-        extern static IntPtr g_malloc0(UIntPtr nBytes);
+        static extern IntPtr g_malloc0(UIntPtr nBytes);
 
         /// <summary>
         /// Allocates <paramref name="size"/> bytes of memory, initialized to 0's.
@@ -51,7 +51,7 @@ namespace GISharp.Runtime
         }
 
         [DllImport("glib-2.0")]
-        extern static void g_free(IntPtr ptr);
+        static extern void g_free(IntPtr ptr);
 
         /// <summary>
         /// Free the specified pointer with g_free.
@@ -145,20 +145,15 @@ namespace GISharp.Runtime
             }
 
             var type = handler.GetType();
-            var declaringType =
-                type.DeclaringType
+            var declaringType = type.DeclaringType
                 ?? throw new ArgumentException(
                     $"expecting signal handler delegate '{type}' to be a nested type"
                 );
 
-            var managedCallback =
-                declaringType.GetMethod(
-                    $"Managed{type.Name}",
-                    BindingFlags.Static | BindingFlags.NonPublic
-                )
-                ?? throw new ArgumentException(
-                    $"missing Managed{type.Name} in {type.DeclaringType}"
-                );
+            var managedCallback = declaringType.GetMethod(
+                $"Managed{type.Name}",
+                BindingFlags.Static | BindingFlags.NonPublic
+            ) ?? throw new ArgumentException($"missing Managed{type.Name} in {type.DeclaringType}");
 
             return managedCallback.MethodHandle.GetFunctionPointer();
         }

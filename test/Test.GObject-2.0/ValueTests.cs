@@ -326,7 +326,7 @@ namespace GISharp.Test.GObject
         [GType]
         enum ValueTestEnum
         {
-            Value = 1
+            Value = 1,
         }
 
         [Test]
@@ -358,7 +358,7 @@ namespace GISharp.Test.GObject
         [Flags, GType]
         enum ValueTestFlags
         {
-            Value = 2
+            Value = 2,
         }
 
         [Test]

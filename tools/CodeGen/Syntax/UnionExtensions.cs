@@ -57,13 +57,12 @@ namespace GISharp.CodeGen.Syntax
                 .AddRange(union.Constants.GetMemberDeclarations())
                 .AddRange(
                     List(
-                        union.Fields
-                            .GetStructDeclaration(forUnmanagedStruct: false)
-                            .Members.Select(
-                                x =>
-                                    x.WithoutLeadingTrivia()
-                                        .AddAttributeLists(layoutKindAttrList)
-                                        .WithLeadingTrivia(x.GetLeadingTrivia())
+                        union
+                            .Fields.GetStructDeclaration(forUnmanagedStruct: false)
+                            .Members.Select(x =>
+                                x.WithoutLeadingTrivia()
+                                    .AddAttributeLists(layoutKindAttrList)
+                                    .WithLeadingTrivia(x.GetLeadingTrivia())
                             )
                     )
                 )

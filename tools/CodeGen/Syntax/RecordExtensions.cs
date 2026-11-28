@@ -34,9 +34,8 @@ namespace GISharp.CodeGen.Syntax
         public static SyntaxList<MemberDeclarationSyntax> GetStructMembers(this Record record)
         {
             var members = List<MemberDeclarationSyntax>()
-                .AddIf(
-                    record.GTypeName is not null && record.GTypeGetter != "intern",
-                    () => record.GetGTypeFieldDeclaration()
+                .AddIf(record.GTypeName is not null && record.GTypeGetter != "intern", () =>
+                    record.GetGTypeFieldDeclaration()
                 )
                 .AddRange(record.Constants.GetMemberDeclarations())
                 .AddRange(record.Fields.GetStructDeclaration(forUnmanagedStruct: false).Members)
@@ -93,13 +92,12 @@ namespace GISharp.CodeGen.Syntax
             }
 
             var members = List<MemberDeclarationSyntax>()
-                .AddIf(
-                    record.GTypeName is not null && record.GTypeGetter != "intern",
-                    () => record.GetGTypeFieldDeclaration()
+                .AddIf(record.GTypeName is not null && record.GTypeGetter != "intern", () =>
+                    record.GetGTypeFieldDeclaration()
                 )
                 .Add(
-                    record.Fields
-                        .GetStructDeclaration()
+                    record
+                        .Fields.GetStructDeclaration()
                         .AddModifiers(fieldStructModifiers.ToArray())
                 )
                 .AddRange(record.Constants.GetMemberDeclarations())
@@ -157,8 +155,8 @@ namespace GISharp.CodeGen.Syntax
 
             // create a struct that contains the unmanaged fields
 
-            var structDeclaration = record.Fields
-                .GetStructDeclaration()
+            var structDeclaration = record
+                .Fields.GetStructDeclaration()
                 .AddModifiers(Token(NewKeyword));
 
             list = list.Add(structDeclaration);
@@ -174,8 +172,7 @@ namespace GISharp.CodeGen.Syntax
                     list = list.Add(f.Callback.GetManagedDeclaration($"_{f.Callback.ManagedName}"))
                         .Add(f.Callback.GetUnmanagedDeclaration())
                         .Add(
-                            f.Callback
-                                .GetDelegateMarshalDeclaration()
+                            f.Callback.GetDelegateMarshalDeclaration()
                                 .WithMembers(f.Callback.GetVirtualMethodDelegateMarshalMembers())
                         );
                 }
@@ -205,8 +202,8 @@ namespace GISharp.CodeGen.Syntax
                 .AddModifiers(Token(StaticKeyword));
 
             constructor = constructor.AddBodyStatements(
-                record.Fields
-                    .Where(x => x.Callback is not null)
+                record
+                    .Fields.Where(x => x.Callback is not null)
                     .SelectMany(x => x.GetVirtualMethodRegisterStatements())
                     .ToArray()
             );

@@ -49,24 +49,26 @@ namespace GISharp.CodeGen.Syntax
                 EnumDeclarationSyntax @enum => @enum.Identifier.Text,
                 EnumMemberDeclarationSyntax member => GetQualifiedName(member, member.Identifier),
                 EventDeclarationSyntax @event => GetQualifiedName(@event, @event.Identifier),
-                EventFieldDeclarationSyntax eventField
-                    => GetQualifiedName(
-                        eventField,
-                        eventField.Declaration.Variables.First().Identifier
-                    ),
-                FieldDeclarationSyntax field
-                    => GetQualifiedName(field, field.Declaration.Variables.First().Identifier),
+                EventFieldDeclarationSyntax eventField => GetQualifiedName(
+                    eventField,
+                    eventField.Declaration.Variables.First().Identifier
+                ),
+                FieldDeclarationSyntax field => GetQualifiedName(
+                    field,
+                    field.Declaration.Variables.First().Identifier
+                ),
                 InterfaceDeclarationSyntax @interface => @interface.Identifier.Text,
-                PropertyDeclarationSyntax property
-                    => GetQualifiedName(property, property.Identifier),
+                PropertyDeclarationSyntax property => GetQualifiedName(
+                    property,
+                    property.Identifier
+                ),
                 MethodDeclarationSyntax method => GetMethodName(method),
                 StructDeclarationSyntax @struct => @struct.Identifier.Text,
 
-                _
-                    => throw new ArgumentException(
-                        $"Unknown syntax type {node.GetType()}",
-                        nameof(node)
-                    ),
+                _ => throw new ArgumentException(
+                    $"Unknown syntax type {node.GetType()}",
+                    nameof(node)
+                ),
             };
         }
 

@@ -226,7 +226,6 @@ namespace GISharp.Lib.GLib
         public sealed class LoggerProvider : ILoggerProvider
         {
             /// <inheritdoc/>
-
             public ILogger CreateLogger(string categoryName)
             {
                 return new Logger(categoryName);
@@ -286,7 +285,7 @@ namespace GISharp.Lib.GLib
                     LogLevel.Error => LogLevelFlags.Critical,
                     LogLevel.Critical => LogLevelFlags.Error,
                     LogLevel.None => default,
-                    _ => throw new ArgumentException("Unknown log level", nameof(logLevel))
+                    _ => throw new ArgumentException("Unknown log level", nameof(logLevel)),
                 };
             }
         }
@@ -391,7 +390,7 @@ namespace GISharp.Lib.GLib
                 { "MESSAGE", message },
                 { "CODE_FILE", codeFile },
                 { "CODE_LINE", codeLine.ToString() },
-                { "CODE_FUNC", codeFunc }
+                { "CODE_FUNC", codeFunc },
             };
 
             Structured(logLevel, fields);

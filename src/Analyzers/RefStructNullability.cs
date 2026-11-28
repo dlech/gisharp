@@ -11,15 +11,14 @@ namespace GISharp.Analyzers
     [DiagnosticAnalyzer(CSharp)]
     public sealed class RefStructNullability : DiagnosticAnalyzer
     {
-        static readonly DiagnosticDescriptor descriptor =
-            new(
-                "GI0001",
-                "ref struct nullability",
-                "message",
-                "Nullability",
-                DiagnosticSeverity.Warning,
-                isEnabledByDefault: true
-            );
+        static readonly DiagnosticDescriptor descriptor = new(
+            "GI0001",
+            "ref struct nullability",
+            "message",
+            "Nullability",
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
 
         static readonly ImmutableArray<DiagnosticDescriptor> supported = ImmutableArray.Create(
             descriptor

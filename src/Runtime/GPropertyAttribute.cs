@@ -55,6 +55,6 @@ namespace GISharp.Runtime
         /// <summary>
         /// Indicates that a property <b>only</b> can be set via the GType constructor
         /// </summary>
-        Only
+        Only,
     }
 }

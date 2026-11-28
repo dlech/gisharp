@@ -43,29 +43,31 @@ namespace GISharp.CodeGen.Syntax
         {
             return type switch
             {
-                "bool"
-                    => value switch
-                    {
-                        "true" => LiteralExpression(TrueLiteralExpression),
-                        "false" => LiteralExpression(FalseLiteralExpression),
-                        _
-                            => throw new ArgumentException(
-                                $"Unknown bool constant value '{value}'",
-                                value
-                            ),
-                    },
+                "bool" => value switch
+                {
+                    "true" => LiteralExpression(TrueLiteralExpression),
+                    "false" => LiteralExpression(FalseLiteralExpression),
+                    _ => throw new ArgumentException(
+                        $"Unknown bool constant value '{value}'",
+                        value
+                    ),
+                },
                 "byte" => LiteralExpression(NumericLiteralExpression, Literal(byte.Parse(value))),
                 "sbyte" => LiteralExpression(NumericLiteralExpression, Literal(sbyte.Parse(value))),
                 "short" => LiteralExpression(NumericLiteralExpression, Literal(short.Parse(value))),
-                "ushort"
-                    => LiteralExpression(NumericLiteralExpression, Literal(ushort.Parse(value))),
+                "ushort" => LiteralExpression(
+                    NumericLiteralExpression,
+                    Literal(ushort.Parse(value))
+                ),
                 "int" => LiteralExpression(NumericLiteralExpression, Literal(int.Parse(value))),
                 "uint" => LiteralExpression(NumericLiteralExpression, Literal(uint.Parse(value))),
                 "long" => LiteralExpression(NumericLiteralExpression, Literal(long.Parse(value))),
                 "ulong" => LiteralExpression(NumericLiteralExpression, Literal(ulong.Parse(value))),
                 "float" => LiteralExpression(NumericLiteralExpression, Literal(float.Parse(value))),
-                "double"
-                    => LiteralExpression(NumericLiteralExpression, Literal(double.Parse(value))),
+                "double" => LiteralExpression(
+                    NumericLiteralExpression,
+                    Literal(double.Parse(value))
+                ),
                 "string" => LiteralExpression(StringLiteralExpression, Literal(value)),
                 _ => throw new ArgumentException($"Bad constant type: {type}", nameof(type)),
             };

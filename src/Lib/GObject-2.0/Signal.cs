@@ -13,8 +13,10 @@ namespace GISharp.Lib.GObject
 {
     unsafe partial class Signal
     {
-        static readonly Regex signalNameRegex =
-            new("^[a-zA-Z](?:[a-zA-Z0-9_]*|[a-zA-Z0-9-]*)$", RegexOptions.CultureInvariant);
+        static readonly Regex signalNameRegex = new(
+            "^[a-zA-Z](?:[a-zA-Z0-9_]*|[a-zA-Z0-9-]*)$",
+            RegexOptions.CultureInvariant
+        );
 
         ///<summary>
         /// Tests if a signal name is valid.

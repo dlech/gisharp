@@ -24,7 +24,7 @@ namespace GISharp.Test.GLib
                 { "MESSAGE_ID", "47bfe69d2c27ef0b4e06d4df59e6c246" },
                 { "CODE_FILE", "LogWriterTest.cs" },
                 { "CODE_LINE", "20" },
-                { "CODE_FUNC", "TestFormatFields" }
+                { "CODE_FUNC", "TestFormatFields" },
             };
 
             const string expected =

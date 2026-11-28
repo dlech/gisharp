@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="$(MSBuildThisFileDirectory)../test.props"/>
+  <Import Project="$(MSBuildThisFileDirectory)../test.props" />
   <ItemGroup>
     <ProjectReference Include="..\..\src\Lib\GModule-2.0\GModule-2.0.csproj" />
   </ItemGroup>
