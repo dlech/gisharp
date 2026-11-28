@@ -1216,4 +1216,10 @@ For an example of using extra D-Bus hooks with GApplication, see
 </remarks>
 </member>
 
+<member name='Application.Version'>
+<summary>
+Gets the version of this instance.
+</summary>
+</member>
+
 </declaration>
