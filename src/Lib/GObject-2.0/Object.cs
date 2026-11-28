@@ -184,6 +184,16 @@ namespace GISharp.Lib.GObject
         /// <inheritdoc/>
         protected override void Dispose(bool disposing)
         {
+            if (handle == IntPtr.Zero)
+            {
+                // Already disposed, or a constructor threw before this one ran
+                // (e.g. while evaluating the arguments of this(...)), so the
+                // finalizer runs without the field initializers having run:
+                // toggleLock is null and there is nothing to free.
+                base.Dispose(disposing);
+                return;
+            }
+
             UnmanagedStruct* object_ = null;
             lock (toggleLock)
             {

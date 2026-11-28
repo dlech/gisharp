@@ -297,6 +297,27 @@ namespace GISharp.Test.GObject
             Assert.That(eventCount, Is.EqualTo(1));
         }
 
+        [Test]
+        public void TestFinalizeAfterConstructorThrows()
+        {
+            static void Construct() => _ = new TestThrowingObject();
+            Assert.That(Construct, Throws.InvalidOperationException);
+            // the finalizer of the half-constructed object must not crash
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+        }
+
+        sealed class TestThrowingObject : Object
+        {
+            public TestThrowingObject()
+                : this(Throw()) { }
+
+            TestThrowingObject(IntPtr handle)
+                : base(handle, Transfer.Full) { }
+
+            static IntPtr Throw() => throw new InvalidOperationException();
+        }
+
         // This will fail because it lacks the GTypeAttribute
         sealed class TestObject1 : Object { }
 
