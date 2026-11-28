@@ -3,6 +3,9 @@
     <ProjectReference Include="..\..\Runtime\Runtime.csproj" />
     <ProjectReference Include="..\GLib-2.0\GLib-2.0.csproj" />
     <ProjectReference Include="..\GObject-2.0\GObject-2.0.csproj" />
+    <ProjectReference Include="..\Gio-2.0\Gio-2.0.csproj" />
+    <ProjectReference Include="..\GdkPixbuf-2.0\GdkPixbuf-2.0.csproj" />
+    <ProjectReference Include="..\Gdk-4.0\Gdk-4.0.csproj" />
   </ItemGroup>
   <Import Project="$(MSBuildThisFileDirectory)../Lib.props" />
 </Project>
