@@ -990,12 +990,6 @@ namespace GISharp.Lib.Gio
             /// <include file="File.xmldoc" path="declaration/member[@name='File.Basename']/*" />
             public GISharp.Runtime.Filename? Basename { get => GetBasename(file); }
 
-            /// <include file="File.xmldoc" path="declaration/member[@name='File.Parent']/*" />
-            public GISharp.Lib.Gio.IFile? Parent { get => GetParent(file); }
-
-            /// <include file="File.xmldoc" path="declaration/member[@name='File.ParseName']/*" />
-            public string ParseName { get => GetParseName(file); }
-
             /// <include file="File.xmldoc" path="declaration/member[@name='File.Path']/*" />
             public GISharp.Runtime.Filename? Path { get => GetPath(file); }
 
@@ -2728,7 +2722,8 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.File.UnmanagedStruct* file);
         static partial void CheckGetParentArgs(this GISharp.Lib.Gio.IFile file);
 
-        private static GISharp.Lib.Gio.IFile? GetParent(this GISharp.Lib.Gio.IFile file)
+        /// <include file="File.xmldoc" path="declaration/member[@name='File.GetParent(GISharp.Lib.Gio.IFile)']/*" />
+        public static GISharp.Lib.Gio.IFile? GetParent(this GISharp.Lib.Gio.IFile file)
         {
             CheckGetParentArgs(file);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
@@ -2777,7 +2772,8 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.File.UnmanagedStruct* file);
         static partial void CheckGetParseNameArgs(this GISharp.Lib.Gio.IFile file);
 
-        private static string GetParseName(this GISharp.Lib.Gio.IFile file)
+        /// <include file="File.xmldoc" path="declaration/member[@name='File.GetParseName(GISharp.Lib.Gio.IFile)']/*" />
+        public static string GetParseName(this GISharp.Lib.Gio.IFile file)
         {
             CheckGetParseNameArgs(file);
             var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;

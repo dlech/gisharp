@@ -29,6 +29,22 @@ namespace GISharp.Test.Gio
         }
 
         [Test]
+        public void TestProperties()
+        {
+            using var file = IFile.NewForPath("/tmp/gisharp-test.txt");
+            Assert.That(file.Path?.ToString(), Is.EqualTo("/tmp/gisharp-test.txt"));
+            Assert.That(file.Basename?.ToString(), Is.EqualTo("gisharp-test.txt"));
+            Assert.That(file.Uri, Is.EqualTo("file:///tmp/gisharp-test.txt"));
+            Assert.That(file.UriScheme, Is.EqualTo("file"));
+            Assert.That(file.IsNative, Is.True);
+            // these return a new reference or have the name of another
+            // member of IFile, so they are methods
+            using var parent = file.GetParent();
+            Assert.That(parent?.Path?.ToString(), Is.EqualTo("/tmp"));
+            Assert.That(file.GetParseName(), Is.EqualTo("/tmp/gisharp-test.txt"));
+        }
+
+        [Test]
         public void TestNewForPath()
         {
             // a GLocalFile, whose class is private to GIO

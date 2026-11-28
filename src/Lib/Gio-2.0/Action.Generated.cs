@@ -338,12 +338,6 @@ namespace GISharp.Lib.Gio
         {
         }
 
-        extension(GISharp.Lib.Gio.IAction action)
-        {
-            /// <include file="Action.xmldoc" path="declaration/member[@name='Action.StateHint']/*" />
-            [GISharp.Runtime.SinceAttribute("2.28")]
-            public GISharp.Lib.GLib.Variant? StateHint { get => GetStateHint(action); }
-        }
         /// <summary>
         /// Activates the action.
         /// </summary>
@@ -637,8 +631,9 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.Action.UnmanagedStruct* action);
         static partial void CheckGetStateHintArgs(this GISharp.Lib.Gio.IAction action);
 
+        /// <include file="Action.xmldoc" path="declaration/member[@name='Action.GetStateHint(GISharp.Lib.Gio.IAction)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        private static GISharp.Lib.GLib.Variant? GetStateHint(this GISharp.Lib.Gio.IAction action)
+        public static GISharp.Lib.GLib.Variant? GetStateHint(this GISharp.Lib.Gio.IAction action)
         {
             CheckGetStateHintArgs(action);
             var action_ = (GISharp.Lib.Gio.Action.UnmanagedStruct*)action.UnsafeHandle;

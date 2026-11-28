@@ -539,44 +539,7 @@ The return value (if non-`NULL`) should be freed with
           </instance-parameter>
         </gs:managed-parameters>
       </method>
-      <gs:managed-property name="get_state_hint" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="StateHint" gs:extension-method="1">
-        <doc xml:space="preserve" filename="gio/gaction.c" line="298">Requests a hint about the valid range of values for the state of
-@action.
-
-If `NULL` is returned it either means that the action is not stateful
-or that there is no hint about the valid range of values for the
-state of the action.
-
-If a [type@GLib.Variant] array is returned then each item in the array is a
-possible value for the state.  If a [type@GLib.Variant] pair (ie: two-tuple) is
-returned then the tuple specifies the inclusive lower and upper bound
-of valid values for the state.
-
-In any case, the information is merely a hint.  It may be possible to
-have a state value outside of the hinted range and setting a value
-within the range may fail.
-
-The return value (if non-`NULL`) should be freed with
-[method@GLib.Variant.unref] when it is no longer required.</doc>
-        <source-position filename="gio/gaction.h" line="71" />
-        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gio/gaction.c" line="321">the state range hint</doc>
-          <type name="GLib.Variant" c:type="GVariant*" gs:is-pointer="1" />
-        </return-value>
-        <parameters>
-          <instance-parameter name="action" transfer-ownership="none" gs:managed-name="action" direction="in">
-            <doc xml:space="preserve" filename="gio/gaction.c" line="300">a [type@Gio.Action]</doc>
-            <type name="Action" c:type="GAction*" gs:is-pointer="1" />
-          </instance-parameter>
-        </parameters>
-        <gs:managed-parameters>
-          <instance-parameter name="action" transfer-ownership="none" gs:managed-name="action" direction="in">
-            <doc xml:space="preserve" filename="gio/gaction.c" line="300">a [type@Gio.Action]</doc>
-            <type name="Action" c:type="GAction*" gs:is-pointer="1" />
-          </instance-parameter>
-        </gs:managed-parameters>
-      </gs:managed-property>
-      <method name="get_state_hint" c:identifier="g_action_get_state_hint" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="GetStateHint" gs:extension-method="1" gs:property-getter-for="StateHint" gs:access-modifiers="private">
+      <method name="get_state_hint" c:identifier="g_action_get_state_hint" version="2.28" gs:dll-name="gio-2.0" gs:managed-name="GetStateHint" gs:extension-method="1">
         <doc xml:space="preserve" filename="gio/gaction.c" line="298">Requests a hint about the valid range of values for the state of
 @action.
 
@@ -7190,28 +7153,7 @@ pointer indicating the function @res was created by).</doc>
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
-      <gs:managed-property name="get_source_object" gs:dll-name="gio-2.0" gs:managed-name="SourceObject" gs:extension-method="1">
-        <doc xml:space="preserve" filename="gio/gasyncresult.c" line="147">Gets the source object from a [iface@Gio.AsyncResult].</doc>
-        <source-position filename="gio/gasyncresult.h" line="70" />
-        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gio/gasyncresult.c" line="153">a new reference to the source
-   object for the @res, or `NULL` if there is none.</doc>
-          <type name="GObject.Object" c:type="GObject*" gs:is-pointer="1" />
-        </return-value>
-        <parameters>
-          <instance-parameter name="res" transfer-ownership="none" gs:managed-name="res" direction="in">
-            <doc xml:space="preserve" filename="gio/gasyncresult.c" line="149">a [iface@Gio.AsyncResult]</doc>
-            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
-          </instance-parameter>
-        </parameters>
-        <gs:managed-parameters>
-          <instance-parameter name="res" transfer-ownership="none" gs:managed-name="res" direction="in">
-            <doc xml:space="preserve" filename="gio/gasyncresult.c" line="149">a [iface@Gio.AsyncResult]</doc>
-            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
-          </instance-parameter>
-        </gs:managed-parameters>
-      </gs:managed-property>
-      <method name="get_source_object" c:identifier="g_async_result_get_source_object" gs:dll-name="gio-2.0" gs:managed-name="GetSourceObject" gs:extension-method="1" gs:property-getter-for="SourceObject" gs:access-modifiers="private">
+      <method name="get_source_object" c:identifier="g_async_result_get_source_object" gs:dll-name="gio-2.0" gs:managed-name="GetSourceObject" gs:extension-method="1">
         <doc xml:space="preserve" filename="gio/gasyncresult.c" line="147">Gets the source object from a [iface@Gio.AsyncResult].</doc>
         <source-position filename="gio/gasyncresult.h" line="70" />
         <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
@@ -7232,27 +7174,7 @@ pointer indicating the function @res was created by).</doc>
           </instance-parameter>
         </gs:managed-parameters>
       </method>
-      <gs:managed-property name="get_user_data" gs:dll-name="gio-2.0" gs:managed-name="UserData" gs:extension-method="1">
-        <doc xml:space="preserve" filename="gio/gasyncresult.c" line="127">Gets the user data from a [iface@Gio.AsyncResult].</doc>
-        <source-position filename="gio/gasyncresult.h" line="68" />
-        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gio/gasyncresult.c" line="133">the user data for @res.</doc>
-          <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
-        </return-value>
-        <parameters>
-          <instance-parameter name="res" transfer-ownership="none" gs:managed-name="res" direction="in">
-            <doc xml:space="preserve" filename="gio/gasyncresult.c" line="129">a [iface@Gio.AsyncResult].</doc>
-            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
-          </instance-parameter>
-        </parameters>
-        <gs:managed-parameters>
-          <instance-parameter name="res" transfer-ownership="none" gs:managed-name="res" direction="in">
-            <doc xml:space="preserve" filename="gio/gasyncresult.c" line="129">a [iface@Gio.AsyncResult].</doc>
-            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
-          </instance-parameter>
-        </gs:managed-parameters>
-      </gs:managed-property>
-      <method name="get_user_data" c:identifier="g_async_result_get_user_data" gs:dll-name="gio-2.0" gs:managed-name="GetUserData" gs:extension-method="1" gs:property-getter-for="UserData" gs:access-modifiers="private">
+      <method name="get_user_data" c:identifier="g_async_result_get_user_data" gs:dll-name="gio-2.0" gs:managed-name="GetUserData" gs:extension-method="1">
         <doc xml:space="preserve" filename="gio/gasyncresult.c" line="127">Gets the user data from a [iface@Gio.AsyncResult].</doc>
         <source-position filename="gio/gasyncresult.h" line="68" />
         <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
@@ -13601,33 +13523,7 @@ This call does no blocking I/O.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <gs:managed-property name="get_parent" gs:dll-name="gio-2.0" gs:managed-name="Parent" gs:extension-method="1">
-        <doc xml:space="preserve" filename="gio/gfile.c" line="822">Gets the parent directory for the @file.
-If the @file represents the root directory of the
-file system, then %NULL will be returned.
-
-This call does no blocking I/O.</doc>
-        <source-position filename="gio/gfile.h" line="667" />
-        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gio/gfile.c" line="832">a #GFile structure to the
-  parent of the given #GFile or %NULL if there is no parent. Free
-  the returned object with g_object_unref().</doc>
-          <type name="File" c:type="GFile*" gs:is-pointer="1" />
-        </return-value>
-        <parameters>
-          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
-            <doc xml:space="preserve" filename="gio/gfile.c" line="824">input #GFile</doc>
-            <type name="File" c:type="GFile*" gs:is-pointer="1" />
-          </instance-parameter>
-        </parameters>
-        <gs:managed-parameters>
-          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
-            <doc xml:space="preserve" filename="gio/gfile.c" line="824">input #GFile</doc>
-            <type name="File" c:type="GFile*" gs:is-pointer="1" />
-          </instance-parameter>
-        </gs:managed-parameters>
-      </gs:managed-property>
-      <method name="get_parent" c:identifier="g_file_get_parent" gs:dll-name="gio-2.0" gs:managed-name="GetParent" gs:extension-method="1" gs:property-getter-for="Parent" gs:access-modifiers="private">
+      <method name="get_parent" c:identifier="g_file_get_parent" gs:dll-name="gio-2.0" gs:managed-name="GetParent" gs:extension-method="1">
         <doc xml:space="preserve" filename="gio/gfile.c" line="822">Gets the parent directory for the @file.
 If the @file represents the root directory of the
 file system, then %NULL will be returned.
@@ -13653,42 +13549,7 @@ This call does no blocking I/O.</doc>
           </instance-parameter>
         </gs:managed-parameters>
       </method>
-      <gs:managed-property name="get_parse_name" gs:dll-name="gio-2.0" gs:managed-name="ParseName" gs:extension-method="1">
-        <doc xml:space="preserve" filename="gio/gfile.c" line="688">Gets the parse name of the @file.
-A parse name is a UTF-8 string that describes the
-file such that one can get the #GFile back using
-g_file_parse_name().
-
-This is generally used to show the #GFile as a nice
-full-pathname kind of string in a user interface,
-like in a location entry.
-
-For local files with names that can safely be converted
-to UTF-8 the pathname is used, otherwise the IRI is used
-(a form of URI that allows UTF-8 characters unescaped).
-
-This call does no blocking I/O.</doc>
-        <source-position filename="gio/gfile.h" line="665" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gio/gfile.c" line="707">a string containing the #GFile's parse name.
-  The returned string should be freed with g_free()
-  when no longer needed.</doc>
-          <type name="utf8" c:type="char*" gs:is-pointer="1" />
-        </return-value>
-        <parameters>
-          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
-            <doc xml:space="preserve" filename="gio/gfile.c" line="690">input #GFile</doc>
-            <type name="File" c:type="GFile*" gs:is-pointer="1" />
-          </instance-parameter>
-        </parameters>
-        <gs:managed-parameters>
-          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
-            <doc xml:space="preserve" filename="gio/gfile.c" line="690">input #GFile</doc>
-            <type name="File" c:type="GFile*" gs:is-pointer="1" />
-          </instance-parameter>
-        </gs:managed-parameters>
-      </gs:managed-property>
-      <method name="get_parse_name" c:identifier="g_file_get_parse_name" gs:dll-name="gio-2.0" gs:managed-name="GetParseName" gs:extension-method="1" gs:property-getter-for="ParseName" gs:access-modifiers="private">
+      <method name="get_parse_name" c:identifier="g_file_get_parse_name" gs:dll-name="gio-2.0" gs:managed-name="GetParseName" gs:extension-method="1">
         <doc xml:space="preserve" filename="gio/gfile.c" line="688">Gets the parse name of the @file.
 A parse name is a UTF-8 string that describes the
 file such that one can get the #GFile back using

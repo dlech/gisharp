@@ -195,7 +195,7 @@ optional <see cref="Cancellable"/> object, <c>null</c> to ignore
 <member name='IFile.ParseName(string)'>
 <summary>
 Constructs a <see cref="IFile"/> with the given <paramref name="parseName"/> (i.e. something
-given by <see cref="File.extension(GISharp.Lib.Gio.IFile).ParseName"/>). This operation never fails,
+given by <see cref="File.GetParseName(GISharp.Lib.Gio.IFile)"/>). This operation never fails,
 but the returned object might not support any I/O operation if
 the <paramref name="parseName"/> cannot be parsed.
 </summary>
@@ -2756,43 +2756,6 @@ This call does no blocking I/O.
 </remarks>
 </member>
 
-<member name='File.Parent'>
-<summary>
-Gets the parent directory for this instance.
-If this instance represents the root directory of the
-file system, then <c>null</c> will be returned.
-</summary>
-<remarks>
-<para>
-This call does no blocking I/O.
-</para>
-</remarks>
-</member>
-
-<member name='File.ParseName'>
-<summary>
-Gets the parse name of this instance.
-A parse name is a UTF-8 string that describes the
-file such that one can get the <see cref="IFile"/> back using
-<see cref="IFile.ParseName(string)"/>.
-</summary>
-<remarks>
-<para>
-This is generally used to show the <see cref="IFile"/> as a nice
-full-pathname kind of string in a user interface,
-like in a location entry.
-</para>
-<para>
-For local files with names that can safely be converted
-to UTF-8 the pathname is used, otherwise the IRI is used
-(a form of URI that allows UTF-8 characters unescaped).
-</para>
-<para>
-This call does no blocking I/O.
-</para>
-</remarks>
-</member>
-
 <member name='File.Path'>
 <summary>
 Gets the local pathname for <see cref="IFile"/>, if one exists. If non-<c>null</c>, this is
@@ -3480,6 +3443,59 @@ a <see cref="IFile"/> to the specified child, or
 <exception name="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
+</member>
+
+<member name='File.GetParent(GISharp.Lib.Gio.IFile)'>
+<summary>
+Gets the parent directory for the <paramref name="file"/>.
+If the <paramref name="file"/> represents the root directory of the
+file system, then <c>null</c> will be returned.
+</summary>
+<remarks>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+<param name="file">
+input <see cref="IFile"/>
+</param>
+<returns>
+a <see cref="IFile"/> structure to the
+  parent of the given <see cref="IFile"/> or <c>null</c> if there is no parent. Free
+  the returned object with g_object_unref().
+</returns>
+</member>
+
+<member name='File.GetParseName(GISharp.Lib.Gio.IFile)'>
+<summary>
+Gets the parse name of the <paramref name="file"/>.
+A parse name is a UTF-8 string that describes the
+file such that one can get the <see cref="IFile"/> back using
+<see cref="IFile.ParseName(string)"/>.
+</summary>
+<remarks>
+<para>
+This is generally used to show the <see cref="IFile"/> as a nice
+full-pathname kind of string in a user interface,
+like in a location entry.
+</para>
+<para>
+For local files with names that can safely be converted
+to UTF-8 the pathname is used, otherwise the IRI is used
+(a form of URI that allows UTF-8 characters unescaped).
+</para>
+<para>
+This call does no blocking I/O.
+</para>
+</remarks>
+<param name="file">
+input <see cref="IFile"/>
+</param>
+<returns>
+a string containing the <see cref="IFile"/>'s parse name.
+  The returned string should be freed with g_free()
+  when no longer needed.
+</returns>
 </member>
 
 <member name='File.GetRelativePath(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile)'>

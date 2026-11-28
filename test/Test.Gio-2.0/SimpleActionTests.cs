@@ -71,9 +71,9 @@ namespace GISharp.Test.Gio
         public void TestSetStateHint()
         {
             using var sa = new SimpleAction("test-action", VariantType.Boolean, (Variant)false);
-            Assume.That(sa.StateHint, Is.Null);
+            Assume.That(sa.GetStateHint(), Is.Null);
             sa.SetStateHint((Variant)true);
-            Assert.That((bool)sa.StateHint!, Is.True);
+            Assert.That((bool)sa.GetStateHint()!, Is.True);
         }
 
         [Test]

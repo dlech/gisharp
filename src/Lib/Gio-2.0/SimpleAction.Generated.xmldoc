@@ -220,7 +220,7 @@ Sets the state hint for the action.
 </summary>
 <remarks>
 <para>
-See <see cref="Action.extension(GISharp.Lib.Gio.IAction).StateHint"/> for more information about
+See <see cref="Action.GetStateHint(GISharp.Lib.Gio.IAction)"/> for more information about
 action state hints.
 </para>
 </remarks>

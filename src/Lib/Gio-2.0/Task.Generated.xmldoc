@@ -58,7 +58,7 @@ Gets this instance's return-on-cancel flag. See
 <member name='Task.SourceObject'>
 <summary>
 Gets the source object from this instance. Like
-<see cref="AsyncResult.extension(GISharp.Lib.Gio.IAsyncResult).SourceObject"/>, but does not ref the object.
+<see cref="AsyncResult.GetSourceObject(GISharp.Lib.Gio.IAsyncResult)"/>, but does not ref the object.
 </summary>
 </member>
 

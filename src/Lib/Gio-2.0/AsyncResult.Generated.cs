@@ -60,14 +60,6 @@ namespace GISharp.Lib.Gio
         {
         }
 
-        extension(GISharp.Lib.Gio.IAsyncResult res)
-        {
-            /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='AsyncResult.SourceObject']/*" />
-            public GISharp.Lib.GObject.Object? SourceObject { get => GetSourceObject(res); }
-
-            /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='AsyncResult.UserData']/*" />
-            public System.IntPtr UserData { get => GetUserData(res); }
-        }
         /// <summary>
         /// Gets the source object from a [iface@Gio.AsyncResult].
         /// </summary>
@@ -87,7 +79,8 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
         static partial void CheckGetSourceObjectArgs(this GISharp.Lib.Gio.IAsyncResult res);
 
-        private static GISharp.Lib.GObject.Object? GetSourceObject(this GISharp.Lib.Gio.IAsyncResult res)
+        /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='AsyncResult.GetSourceObject(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        public static GISharp.Lib.GObject.Object? GetSourceObject(this GISharp.Lib.Gio.IAsyncResult res)
         {
             CheckGetSourceObjectArgs(res);
             var res_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)res.UnsafeHandle;
@@ -116,7 +109,8 @@ namespace GISharp.Lib.Gio
         GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
         static partial void CheckGetUserDataArgs(this GISharp.Lib.Gio.IAsyncResult res);
 
-        private static System.IntPtr GetUserData(this GISharp.Lib.Gio.IAsyncResult res)
+        /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='AsyncResult.GetUserData(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        public static System.IntPtr GetUserData(this GISharp.Lib.Gio.IAsyncResult res)
         {
             CheckGetUserDataArgs(res);
             var res_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)res.UnsafeHandle;
