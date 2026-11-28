@@ -601,10 +601,10 @@ namespace GISharp.CodeGen.Syntax
                 );
             }
 
+            // outside of the try block, so that the catch block can complete
+            // the task
             var gcHandleExpression = $"var userData = ({typeof(GCHandle)})userData_";
-            tryStatement = tryStatement.AddBlockStatements(
-                ExpressionStatement(ParseExpression(gcHandleExpression))
-            );
+            yield return ExpressionStatement(ParseExpression(gcHandleExpression));
 
             var returnTypes = callable.ReturnValue.GetAsyncReturnTypes();
             var completionType = returnTypes switch
@@ -616,14 +616,10 @@ namespace GISharp.CodeGen.Syntax
                 _ => $"{typeof(TaskCompletionSource)}<{typeof(ValueTuple)}>",
             };
             var targetExpression = $"var completionSource = ({completionType})userData.Target!";
-            tryStatement = tryStatement.AddBlockStatements(
-                ExpressionStatement(ParseExpression(targetExpression))
-            );
+            yield return ExpressionStatement(ParseExpression(targetExpression));
 
             var gcHandleFreeExpression = "userData.Free()";
-            tryStatement = tryStatement.AddBlockStatements(
-                ExpressionStatement(ParseExpression(gcHandleFreeExpression))
-            );
+            yield return ExpressionStatement(ParseExpression(gcHandleFreeExpression));
 
             foreach (
                 var arg in callable.Parameters.RegularParameters.Where(x =>
@@ -716,9 +712,16 @@ namespace GISharp.CodeGen.Syntax
                     )
                     .WithBlock(
                         Block(
-                            ExpressionStatement(
-                                ParseExpression(
-                                    "GISharp.Runtime.GMarshal.PushUnhandledException(ex)"
+                            // e.g. marshalling the result failed: the task
+                            // would never complete otherwise
+                            IfStatement(
+                                ParseExpression("!completionSource.TrySetException(ex)"),
+                                Block(
+                                    ExpressionStatement(
+                                        ParseExpression(
+                                            "GISharp.Runtime.GMarshal.PushUnhandledException(ex)"
+                                        )
+                                    )
                                 )
                             )
                         )
