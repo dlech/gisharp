@@ -226,9 +226,14 @@ namespace GISharp.CodeGen.Syntax
                             is GIArg arg
                         )
                         {
+                            // (not one that the managed member has not, e.g. the
+                            // user data of a callback, but the receiver of an
+                            // extension method, which is one)
                             builder.Replace(
                                 p.Value,
-                                $"<paramref name=\"{arg.ManagedName.Replace("@", "")}\"/>"
+                                callable.ManagedParameters.Any(x => x.GirName == arg.GirName)
+                                    ? $"<paramref name=\"{arg.ManagedName.Replace("@", "")}\"/>"
+                                    : $"<c>{arg.ManagedName.Replace("@", "")}</c>"
                             );
                             continue;
                         }

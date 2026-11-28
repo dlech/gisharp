@@ -22,6 +22,15 @@ namespace GISharp.Test.CodeGen
                   <namespace name="Test" version="1.0" shared-library="libtest.so.0" c:identifier-prefixes="Test" c:symbol-prefixes="test">
                     <class name="Thing" c:symbol-prefix="thing" c:type="TestThing" glib:type-name="TestThing" glib:get-type="test_thing_get_type" glib:type-struct="ThingClass">
                       <doc xml:space="preserve">Override @activate to do it.</doc>
+                      <method name="foreach" c:identifier="test_thing_foreach">
+                        <doc xml:space="preserve">Calls @func with @user_data.</doc>
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="thing" transfer-ownership="none"><type name="Thing"/></instance-parameter>
+                          <parameter name="func" transfer-ownership="none" scope="call" closure="1"><type name="ThingFunc"/></parameter>
+                          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1"><type name="gpointer"/></parameter>
+                        </parameters>
+                      </method>
                       <!-- with a type that can't be resolved -->
                       <method name="bad" c:identifier="test_thing_bad">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
@@ -130,6 +139,12 @@ namespace GISharp.Test.CodeGen
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                       </glib:signal>
                     </class>
+                    <callback name="ThingFunc" c:type="TestThingFunc">
+                      <return-value transfer-ownership="none"><type name="none"/></return-value>
+                      <parameters>
+                        <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="0"><type name="gpointer"/></parameter>
+                      </parameters>
+                    </callback>
                     <record name="ThingClass" c:type="TestThingClass" glib:is-gtype-struct-for="Thing">
                       <field name="activate">
                         <callback name="activate">
@@ -146,6 +161,14 @@ namespace GISharp.Test.CodeGen
                       <member name="red" value="0" c:identifier="TEST_COLOR_RED"/>
                       <!-- renamed, e.g. by a fixup -->
                       <member name="green" value="1" c:identifier="TEST_COLOR_LIGHT_GREEN"/>
+                      <!-- (made a method by a fixup) -->
+                      <method name="to_string" c:identifier="test_color_to_string">
+                        <doc xml:space="preserve">Gets @color as a string.</doc>
+                        <return-value transfer-ownership="full"><type name="utf8"/></return-value>
+                        <parameters>
+                          <instance-parameter name="color" transfer-ownership="none"><type name="Color"/></instance-parameter>
+                        </parameters>
+                      </method>
                     </enumeration>
                   </namespace>
                 </repository>
@@ -320,6 +343,31 @@ namespace GISharp.Test.CodeGen
             // and it is not declared
             var units = new Repository(ns.Element.Document!).GetCompilationUnits();
             Assert.That(units.Select(x => x.name), Does.Not.Contain("Color"));
+        }
+
+        [Test]
+        public void TestNoParamrefToUnmanagedParameter()
+        {
+            var ns = NewNamespace();
+            var method = ns.Classes.Single().Methods.Single(x => x.GirName == "foreach");
+            var docs = method.Doc.GetDocCommentTrivia().ToFullString();
+            // the user data is not a parameter of the managed method
+            Assert.That(
+                docs,
+                Does.Contain("Calls <paramref name=\"func\"/> with <c>userData</c>.")
+            );
+        }
+
+        [Test]
+        public void TestParamrefToReceiver()
+        {
+            var ns = NewNamespace();
+            // a function of an enum is an extension method, whose receiver
+            // is a parameter
+            var method = (Method)ns.FindNodeByCIdentifier("test_color_to_string");
+            Assert.That(method.IsExtensionMethod, Is.True);
+            var docs = method.Doc.GetDocCommentTrivia().ToFullString();
+            Assert.That(docs, Does.Contain("Gets <paramref name=\"color\"/> as a string."));
         }
     }
 }
