@@ -364,20 +364,35 @@ namespace GISharp.CodeGen
             var gir = new Repository(girXml);
             TypeResolver.AddRepository(gir);
             var codeCompileUnits = gir.GetCompilationUnits().ToArray();
-            var workspace = new AdhocWorkspace();
 
             var slashReplacer = new Regex("^/// ", RegexOptions.Multiline);
 
-            // temporary file where output will be written
-            var tempFile = Path.GetTempFileName();
-
             // there may be existing generated files that need to be deleted
-            var filesToDelete = Directory.GetFiles(projectDirPath, "*.Generated.*").ToList();
-            filesToDelete.Add(tempFile);
+            var filesToDelete = Directory
+                .GetFiles(projectDirPath, "*.Generated.*")
+                .ToHashSet(StringComparer.Ordinal);
+            var filesLock = new object();
+
+            // writes the file only if it changed, so that builds stay incremental
+            static void WriteIfChanged(string path, string contents)
+            {
+                if (!File.Exists(path) || File.ReadAllText(path) != contents)
+                {
+                    File.WriteAllText(path, contents);
+                }
+            }
+
+            // Formatting is most of the time, and each file is independent.
+            // Each thread uses its own workspace.
+            using var workspaces = new System.Threading.ThreadLocal<AdhocWorkspace>(
+                () => new AdhocWorkspace(),
+                trackAllValues: true
+            );
 
             logger.LogInformation($"Writing '*.Generated.*'...");
-            foreach (var (name, unit) in codeCompileUnits)
+            System.Threading.Tasks.Parallel.ForEach(codeCompileUnits, item =>
             {
+                var (name, unit) = item;
                 var docFileName = name + ".xmldoc";
                 var collectedDocs = new StringBuilder();
                 collectedDocs.AppendLine("<declaration>");
@@ -428,42 +443,20 @@ namespace GISharp.CodeGen
                 var modifiedUnit = unit.ReplaceNodes(unit.ChildNodes(), replaceLeadingTrivia);
                 collectedDocs.AppendLine("</declaration>");
 
-                static string Hash(string path)
-                {
-                    try
-                    {
-                        using var md5 = MD5.Create();
-                        using var stream = File.OpenRead(path);
-                        var hash = md5.ComputeHash(stream);
-                        return BitConverter.ToString(hash);
-                    }
-                    catch (FileNotFoundException)
-                    {
-                        return null;
-                    }
-                }
-
-                using (var generatedFile = new StreamWriter(tempFile))
-                {
-                    Formatter.Format(modifiedUnit, workspace).WriteTo(generatedFile);
-                }
                 var generatedFilePath = Path.Combine(projectDirPath, $"{name}.Generated.cs");
-                if (Hash(tempFile) != Hash(generatedFilePath))
-                {
-                    File.Copy(tempFile, generatedFilePath, overwrite: true);
-                }
-                filesToDelete.Remove(generatedFilePath);
+                WriteIfChanged(
+                    generatedFilePath,
+                    Formatter.Format(modifiedUnit, workspaces.Value).ToFullString()
+                );
 
-                using (var generatedFile = new StreamWriter(tempFile))
-                {
-                    generatedFile.Write(collectedDocs.ToString());
-                }
                 var generateDocPath = Path.Combine(projectDirPath, $"{name}.Generated.xmldoc");
-                if (Hash(tempFile) != Hash(generateDocPath))
+                WriteIfChanged(generateDocPath, collectedDocs.ToString());
+
+                lock (filesLock)
                 {
-                    File.Copy(tempFile, generateDocPath, overwrite: true);
+                    filesToDelete.Remove(generatedFilePath);
+                    filesToDelete.Remove(generateDocPath);
                 }
-                filesToDelete.Remove(generateDocPath);
 
                 // create the hand-maintained file only if it doesn't already exist
                 var docPath = Path.Combine(projectDirPath, docFileName);
@@ -471,6 +464,10 @@ namespace GISharp.CodeGen
                 {
                     File.Copy(generateDocPath, docPath);
                 }
+            });
+            foreach (var w in workspaces.Values)
+            {
+                w.Dispose();
             }
 
             // Register native library names with the runtime resolver.
