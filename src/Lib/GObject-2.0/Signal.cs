@@ -99,6 +99,8 @@ namespace GISharp.Lib.GObject
                 notify_,
                 connectFlags
             );
+            // the instance must not be finalized while its handle is in use
+            GC.KeepAlive(instance);
             GMarshal.PopUnhandledException();
 
             if (ret.Value == 0)
