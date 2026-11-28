@@ -10,17 +10,17 @@ namespace GISharp.Lib.GLib
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
     [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
     /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
-    /* transfer-ownership:none direction:in */
+    /* transfer-ownership:none nullable:1 direction:in */
     public unsafe delegate byte* UnmanagedTranslateFunc(
     /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
-    /* transfer-ownership:none direction:in */
+    /* transfer-ownership:none nullable:1 direction:in */
     byte* str,
     /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
     /* transfer-ownership:none nullable:1 allow-none:1 closure:1 direction:in */
     System.IntPtr data);
 
     /// <include file="TranslateFunc.xmldoc" path="declaration/member[@name='TranslateFunc']/*" />
-    public delegate GISharp.Runtime.UnownedUtf8 TranslateFunc(string str);
+    public delegate GISharp.Runtime.NullableUnownedUtf8 TranslateFunc(string? str);
 
     /// <summary>
     /// Class for marshalling <see cref="TranslateFunc"/> methods.
@@ -33,9 +33,8 @@ namespace GISharp.Lib.GLib
         public static GISharp.Lib.GLib.TranslateFunc FromPointer(delegate* unmanaged[Cdecl]<byte*, System.IntPtr, byte*> callback_, System.IntPtr userData_)
         {
             var data_ = userData_;
-            GISharp.Runtime.UnownedUtf8 managedCallback(string str)
+            GISharp.Runtime.NullableUnownedUtf8 managedCallback(string? str)
             {
-                System.ArgumentNullException.ThrowIfNull(str, nameof(str));
                 scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn strMarshaller_ = new();
                 strMarshaller_.FromManaged(str, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 var str_ = (byte*)strMarshaller_.ToUnmanaged();
@@ -43,7 +42,7 @@ namespace GISharp.Lib.GLib
                 {
                     var ret_ = callback_(str_,data_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
-                    var ret = new GISharp.Runtime.UnownedUtf8(ret_);
+                    var ret = new GISharp.Runtime.NullableUnownedUtf8(ret_);
                     return ret;
                 }
                 finally
@@ -67,7 +66,7 @@ namespace GISharp.Lib.GLib
                 var (data, dataScope) = ((TranslateFunc, GISharp.Runtime.CallbackScope))dataHandle.Target!;
                 try
                 {
-                    var str = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)str_)!;
+                    var str = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)str_);
                     var ret = data.Invoke(str);
                     var ret_ = (byte*)ret.UnsafeHandle;
                     return ret_;

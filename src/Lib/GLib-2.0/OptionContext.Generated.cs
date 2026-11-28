@@ -756,9 +756,8 @@ namespace GISharp.Lib.GLib
         delegate* unmanaged[Cdecl]<System.IntPtr, void> destroyNotify);
         partial void CheckSetTranslateFuncArgs(GISharp.Lib.GLib.TranslateFunc? func);
 
-        /// <include file="OptionContext.xmldoc" path="declaration/member[@name='OptionContext.SetTranslateFunc(GISharp.Lib.GLib.TranslateFunc?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.12")]
-        public void SetTranslateFunc(GISharp.Lib.GLib.TranslateFunc? func)
+        private void SetTranslateFunc(GISharp.Lib.GLib.TranslateFunc? func)
         {
             CheckSetTranslateFuncArgs(func);
             var context_ = (GISharp.Lib.GLib.OptionContext.UnmanagedStruct*)UnsafeHandle;

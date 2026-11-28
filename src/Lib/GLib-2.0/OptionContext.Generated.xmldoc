@@ -75,29 +75,6 @@ A newly allocated string containing the help text
 </returns>
 </member>
 
-<member name='OptionContext.SetTranslateFunc(GISharp.Lib.GLib.TranslateFunc?)'>
-<summary>
-Sets the function which is used to translate the contexts
-user-visible strings, for `--help` output. If <paramref name="func"/> is <c>null</c>,
-strings are not translated.
-</summary>
-<remarks>
-<para>
-Note that option groups have their own translation functions,
-this function only affects the <c>parameterString</c> (see <see cref="OptionContext.OptionContext(string)"/>),
-the summary (see <see cref="OptionContext.Summary"/>) and the description
-(see <see cref="OptionContext.Description"/>).
-</para>
-<para>
-If you are using gettext(), you only need to set the translation
-domain, see <see cref="OptionContext.SetTranslationDomain(string)"/>.
-</para>
-</remarks>
-<param name="func">
-the <see cref="TranslateFunc"/>, or <c>null</c>
-</param>
-</member>
-
 <member name='OptionContext.SetTranslationDomain(string)'>
 <summary>
 A convenience function to use gettext() for translating

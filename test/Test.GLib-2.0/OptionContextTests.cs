@@ -35,15 +35,19 @@ namespace GISharp.Test.GLib
         public void TestSetTranslateFunc()
         {
             using var oc = new OptionContext();
-            // the translations must stay valid after the callback returns
-            var translations = new System.Collections.Generic.Dictionary<string, Utf8>();
-            var translate = new TranslateFunc(x =>
-                translations.TryGetValue(x, out var t)
-                    ? t
-                    : translations[x] = new Utf8(x.Normalize())
-            );
-            oc.SetTranslateFunc(translate);
+            var translated = new System.Collections.Generic.List<string>();
+            oc.SetTranslateFunc(x =>
+            {
+                translated.Add(x);
+                return x.ToUpperInvariant();
+            });
+            oc.Summary = "summary";
+            // twice, as the translation is kept
+            Assert.That(oc.GetHelp(true, null), Does.Contain("SUMMARY"));
+            Assert.That(oc.GetHelp(true, null), Does.Contain("SUMMARY"));
+            Assert.That(translated, Is.EqualTo(new[] { "summary" }));
             oc.SetTranslateFunc(null);
+            Assert.That(oc.GetHelp(true, null), Does.Contain("summary"));
         }
 
         [Test]

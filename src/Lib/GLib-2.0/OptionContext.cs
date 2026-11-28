@@ -43,5 +43,39 @@ namespace GISharp.Lib.GLib
         /// </summary>
         public OptionContext()
             : this(default) { }
+
+        /// <summary>
+        /// Sets the function which is used to translate the contexts
+        /// user-visible strings, for <c>--help</c> output. If <paramref name="func"/>
+        /// is <c>null</c>, strings are not translated.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Note that option groups have their own translation functions,
+        /// this function only affects the <c>parameterString</c> (see
+        /// <see cref="OptionContext(string)"/>), the summary (see
+        /// <see cref="Summary"/>) and the description (see
+        /// <see cref="Description"/>).
+        /// </para>
+        /// <para>
+        /// If you are using gettext(), you only need to set the translation
+        /// domain, see <see cref="SetTranslationDomain(string)"/>.
+        /// </para>
+        /// <para>
+        /// The translation of a string is kept until another function is set
+        /// or the context is freed (GLib does not copy it), so
+        /// <paramref name="func"/> is normally called once for each string
+        /// that it translates. If it returns <c>null</c> or throws, the string
+        /// is not translated this time (and the exception is thrown when GLib
+        /// returns).
+        /// </para>
+        /// </remarks>
+        /// <param name="func">
+        /// the function that translates a string, or <c>null</c>
+        /// </param>
+        public void SetTranslateFunc(Func<string, string>? func)
+        {
+            SetTranslateFunc(func is null ? null : TranslateFuncWrapper.Wrap(func));
+        }
     }
 }

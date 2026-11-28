@@ -12386,7 +12386,7 @@ g_option_context_set_translation_domain()).</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_translate_func" c:identifier="g_option_context_set_translate_func" version="2.12" gs:dll-name="glib-2.0" gs:managed-name="SetTranslateFunc">
+      <method name="set_translate_func" c:identifier="g_option_context_set_translate_func" version="2.12" gs:access-modifiers="private" gs:dll-name="glib-2.0" gs:managed-name="SetTranslateFunc">
         <doc xml:space="preserve" filename="glib/goption.c" line="2433">Sets the function which is used to translate the contexts
 user-visible strings, for `--help` output. If @func is %NULL,
 strings are not translated.
@@ -12831,7 +12831,7 @@ with g_option_group_new().</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_translate_func" c:identifier="g_option_group_set_translate_func" version="2.6" gs:dll-name="glib-2.0" gs:managed-name="SetTranslateFunc">
+      <method name="set_translate_func" c:identifier="g_option_group_set_translate_func" version="2.6" gs:access-modifiers="private" gs:dll-name="glib-2.0" gs:managed-name="SetTranslateFunc">
         <doc xml:space="preserve" filename="glib/goption.c" line="2372">Sets the function which is used to translate user-visible strings,
 for `--help` output. Different groups can use different
 #GTranslateFuncs. If @func is %NULL, strings are not translated.
@@ -18171,13 +18171,13 @@ west of GMT, positive numbers for east).</doc>
       <doc xml:space="preserve" filename="glib/gtypes.h" line="172">The type of functions which are used to translate user-visible
 strings, for &lt;option&gt;--help&lt;/option&gt; output.</doc>
       <source-position filename="glib/gtypes.h" line="184" />
-      <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+      <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
         <doc xml:space="preserve" filename="glib/gtypes.h" line="181">a translation of the string for the current locale.
  The returned string is owned by GLib and must not be freed.</doc>
         <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
       </return-value>
       <parameters>
-        <parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+        <parameter name="str" transfer-ownership="none" nullable="1" gs:managed-name="str" direction="in">
           <doc xml:space="preserve" filename="glib/gtypes.h" line="174">the untranslated string</doc>
           <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
         </parameter>
@@ -18188,7 +18188,7 @@ strings, for &lt;option&gt;--help&lt;/option&gt; output.</doc>
         </parameter>
       </parameters>
       <gs:managed-parameters>
-        <parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+        <parameter name="str" transfer-ownership="none" nullable="1" gs:managed-name="str" direction="in">
           <doc xml:space="preserve" filename="glib/gtypes.h" line="174">the untranslated string</doc>
           <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
         </parameter>

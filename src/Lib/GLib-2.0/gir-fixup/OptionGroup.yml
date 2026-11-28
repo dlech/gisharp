@@ -34,3 +34,10 @@
   name: gs:pinvoke-only
   value: 1
   xpath: gi:repository/gi:namespace/gi:record[@name='OptionGroup']/gi:method[@name='set_parse_hooks']
+
+# the TranslateFunc must return a native string that stays valid, so a
+# wrapper of a function of managed strings is public instead (see OptionGroup.cs)
+- !set-attribute
+  name: gs:access-modifiers
+  value: private
+  xpath: gi:repository/gi:namespace/gi:record[@name='OptionGroup']/gi:method[@name='set_translate_func']

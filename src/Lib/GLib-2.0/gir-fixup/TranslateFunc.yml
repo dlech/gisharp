@@ -6,3 +6,14 @@
   name: closure
   value: 1
   xpath: gi:repository/gi:namespace/gi:callback[@name='TranslateFunc']/gi:parameters/gi:parameter[@name='data']
+
+# GLib passes NULL, e.g. for the arg_description of a G_OPTION_REMAINING
+# entry without one, and the translation of NULL is NULL
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:callback[@name='TranslateFunc']/gi:parameters/gi:parameter[@name='str']
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:callback[@name='TranslateFunc']/gi:return-value

@@ -558,5 +558,33 @@ namespace GISharp.Lib.GLib
             }
             return default;
         }
+
+        /// <summary>
+        /// Sets the function which is used to translate user-visible strings,
+        /// for <c>--help</c> output. Different groups can use different
+        /// functions. If <paramref name="func"/> is <c>null</c>, strings are not
+        /// translated.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If you are using gettext(), you only need to set the translation
+        /// domain, see <see cref="SetTranslationDomain(string)"/>.
+        /// </para>
+        /// <para>
+        /// The translation of a string is kept until another function is set
+        /// or the group is freed (GLib does not copy it), so
+        /// <paramref name="func"/> is normally called once for each string
+        /// that it translates. If it returns <c>null</c> or throws, the string
+        /// is not translated this time (and the exception is thrown when GLib
+        /// returns).
+        /// </para>
+        /// </remarks>
+        /// <param name="func">
+        /// the function that translates a string, or <c>null</c>
+        /// </param>
+        public void SetTranslateFunc(Func<string, string>? func)
+        {
+            SetTranslateFunc(func is null ? null : TranslateFuncWrapper.Wrap(func));
+        }
     }
 }

@@ -1,22 +1,5 @@
 <declaration>
 
-<member name='OptionGroup.SetTranslateFunc(GISharp.Lib.GLib.TranslateFunc?)'>
-<summary>
-Sets the function which is used to translate user-visible strings,
-for `--help` output. Different groups can use different
-#GTranslateFuncs. If <paramref name="func"/> is <c>null</c>, strings are not translated.
-</summary>
-<remarks>
-<para>
-If you are using gettext(), you only need to set the translation
-domain, see <see cref="OptionGroup.SetTranslationDomain(string)"/>.
-</para>
-</remarks>
-<param name="func">
-the <see cref="TranslateFunc"/>, or <c>null</c>
-</param>
-</member>
-
 <member name='OptionGroup.SetTranslationDomain(string)'>
 <summary>
 A convenience function to use gettext() for translating

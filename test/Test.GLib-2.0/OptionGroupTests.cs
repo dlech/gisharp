@@ -54,16 +54,61 @@ namespace GISharp.Test.GLib
         [Test]
         public void TestSetTranslateFunc()
         {
-            // the translations must stay valid after the callback returns
-            var translations = new System.Collections.Generic.Dictionary<string, Utf8>();
-            var translate = new TranslateFunc(s =>
-                translations.TryGetValue(s, out var t)
-                    ? t
-                    : translations[s] = new Utf8(s.Normalize())
-            );
             using var og = new OptionGroup("test-group", "group desc", "help desc");
-            og.SetTranslateFunc(translate);
+            og.SetTranslateFunc(s => s.ToUpperInvariant());
             og.SetTranslateFunc(null);
+        }
+
+        [Test]
+        public void TestSetTranslateFuncNull()
+        {
+            using var oc = new OptionContext();
+            var og = new OptionGroup("main", "group desc", "help desc");
+            // GLib translates the NULL arg_description of a G_OPTION_REMAINING
+            // entry (not an exception)
+            og.AddFlag("", '\0', _ => { }, "remaining");
+            og.SetTranslateFunc(s => s.ToUpperInvariant());
+            oc.MainGroup = og;
+            // a string that is not translated is shown as it is
+            oc.SetTranslateFunc(s => s == "summary" ? null! : s.ToUpperInvariant());
+            oc.Summary = "summary";
+            Assert.That(oc.GetHelp(true, null), Does.Contain("summary"));
+        }
+
+        [Test]
+        public void TestSetTranslateFuncThrows()
+        {
+            using var oc = new OptionContext();
+            oc.Summary = "summary";
+            oc.Description = "description";
+            // an exception is thrown when GLib returns, and GLib gets the
+            // strings as they are (for both)
+            var fail = true;
+            oc.SetTranslateFunc(s =>
+                fail
+                    ? throw new System.InvalidOperationException("translate")
+                    : s.ToUpperInvariant()
+            );
+            var ex = Assert.Throws<UnhandledException>(() => oc.GetHelp(true, null))!;
+            // (not a GLib critical for a NULL string too)
+            var errors = ((System.AggregateException)ex.InnerException!).InnerExceptions;
+            Assert.That(errors, Has.Count.EqualTo(2));
+            Assert.That(errors, Has.All.Message.EqualTo("translate"));
+            // a translation that can't be converted is not one
+            oc.SetTranslateFunc(s => "bad\uD800");
+            ex = Assert.Throws<UnhandledException>(() => oc.GetHelp(true, null))!;
+            errors = ((System.AggregateException)ex.InnerException!).InnerExceptions;
+            Assert.That(errors, Has.All.TypeOf<System.ArgumentException>());
+            // and the function is called again the next time
+            oc.SetTranslateFunc(s =>
+                fail
+                    ? throw new System.InvalidOperationException("translate")
+                    : s.ToUpperInvariant()
+            );
+            fail = false;
+            var help = oc.GetHelp(true, null);
+            Assert.That(help, Does.Contain("SUMMARY"));
+            Assert.That(help, Does.Contain("DESCRIPTION"));
         }
 
         [Test]
