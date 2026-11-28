@@ -19,5 +19,12 @@
     <RootNamespace>GISharp</RootNamespace>
     <!-- the output must not depend on the locale of the machine running it -->
     <InvariantGlobalization>true</InvariantGlobalization>
+    <!--
+      The generator allocates a lot (Roslyn syntax trees) and runs for a few
+      seconds: the server GC and skipping tiered PGO make generating Gio about
+      a third faster (3.9 s to 2.5 s on a 12-core machine).
+    -->
+    <ServerGarbageCollector>true</ServerGarbageCollector>
+    <TieredPGO>false</TieredPGO>
   </PropertyGroup>
 </Project>
