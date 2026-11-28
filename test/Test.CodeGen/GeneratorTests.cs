@@ -74,6 +74,16 @@ namespace GISharp.Test.CodeGen
                       </glib:signal>
                     </interface>
                     <record name="PaintableInterface" c:type="TestPaintableInterface" glib:is-gtype-struct-for="Paintable">
+                      <!-- a virtual method with a bool passed by reference -->
+                      <field name="expand">
+                        <callback name="expand">
+                          <return-value transfer-ownership="none"><type name="none"/></return-value>
+                          <parameters>
+                            <parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></parameter>
+                            <parameter name="expand_p" transfer-ownership="none"><type name="gboolean" c:type="gboolean*"/></parameter>
+                          </parameters>
+                        </callback>
+                      </field>
                       <!-- a virtual method with a caller-allocated out parameter -->
                       <field name="get_point">
                         <callback name="get_point">
@@ -144,6 +154,14 @@ namespace GISharp.Test.CodeGen
                         <parameters>
                           <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
                           <parameter name="expand_p" transfer-ownership="none"><type name="gboolean" c:type="gboolean*"/></parameter>
+                        </parameters>
+                      </method>
+                      <!-- a bool passed by reference, inout -->
+                      <method name="toggle" c:identifier="test_texture_toggle">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="value" direction="inout" caller-allocates="0" transfer-ownership="full"><type name="gboolean" c:type="gboolean*"/></parameter>
                         </parameters>
                       </method>
                       <!-- has a length and is zero-terminated too -->
@@ -336,6 +354,28 @@ namespace GISharp.Test.CodeGen
                 texture.ManagedProperties.Select(x => x.ManagedName),
                 Does.Not.Contain("RefFormats")
             );
+        }
+
+        [TestCase("test_texture_get_rgba")]
+        [TestCase("test_texture_expand")]
+        [TestCase("test_texture_toggle")]
+        public void TestArgumentThatCantBeMarshalled(string identifier)
+        {
+            var ns = NewNamespace();
+            var method = (Method)ns.FindNodeByCIdentifier(identifier);
+            new[] { method }.GetMemberDeclarations();
+            Assert.That(method.IsNotGenerated(), Is.True);
+        }
+
+        [Test]
+        public void TestBoolByReferenceInVirtualMethod()
+        {
+            var ns = NewNamespace();
+            var iface = (Record)ns.AllTypes.Single(x => x.GirName == "PaintableInterface");
+            var members = iface.GetGTypeStructClassMembers().ToFullString();
+            // (an override is called with a gboolean*)
+            Assert.That(iface.Fields.Single(x => x.GirName == "expand").IsNotGenerated(), Is.True);
+            Assert.That(members, Does.Not.Contain("ExpandMarshal"));
         }
 
         [Test]

@@ -571,6 +571,15 @@ namespace GISharp.CodeGen.Syntax
             }
             else if (arg.Type.IsOpaque())
             {
+                // (e.g. the GdkRGBA of gtk_widget_get_color(): the managed
+                // object would need a copy of the struct that the callee
+                // fills in)
+                if (arg.Direction == "out" && arg.IsCallerAllocates)
+                {
+                    throw new NotSupportedException(
+                        "caller-allocated out parameter of an opaque type"
+                    );
+                }
                 if (arg.Type.GirName == "utf8" && arg.TransferOwnership == "none")
                 {
                     expressions.Add(
@@ -598,6 +607,12 @@ namespace GISharp.CodeGen.Syntax
                 // value types are used directly
                 if ((arg.Direction == "out" && arg.IsCallerAllocates) || arg.Direction == "inout")
                 {
+                    // a bool is not a gboolean (which has the size of an int),
+                    // so it can't be passed by reference
+                    if (arg.Type.GirName == "gboolean")
+                    {
+                        throw new NotSupportedException("bool passed by reference");
+                    }
                     fixedStatement = FixedStatement(
                         VariableDeclaration(ParseTypeName($"{unmanagedType}*"))
                             .AddVariables(
@@ -611,6 +626,12 @@ namespace GISharp.CodeGen.Syntax
                 }
                 else if (arg.Direction == "in" && arg.IsByRefValueType())
                 {
+                    // (as above, e.g. the gboolean* parameters of
+                    // GtkWidgetClass.compute_expand())
+                    if (arg.Type.GirName == "gboolean")
+                    {
+                        throw new NotSupportedException("bool passed by reference");
+                    }
                     // basically same as above without "*" added to unmanaged type
                     fixedStatement = FixedStatement(
                         VariableDeclaration(ParseTypeName($"{unmanagedType}"))
@@ -792,6 +813,12 @@ namespace GISharp.CodeGen.Syntax
                     || (arg.Direction == "in" && arg.IsByRefValueType())
                 )
                 {
+                    // (e.g. the gboolean* parameters of an override of
+                    // GtkWidgetClass.compute_expand(), see above)
+                    if (arg.Type.GirName == "gboolean")
+                    {
+                        throw new NotSupportedException("bool passed by reference");
+                    }
                     // TODO: consider "readonly" here if arg type is const
                     expressions.Add(
                         ParseExpression(
