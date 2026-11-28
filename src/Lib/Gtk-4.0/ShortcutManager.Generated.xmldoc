@@ -1,0 +1,24 @@
+<declaration>
+
+<member name='IShortcutManager'>
+<summary>
+An interface that is used to implement shortcut scopes.
+</summary>
+<remarks>
+<para>
+This is important for <see cref="INative"/> widgets that have their
+own surface, since the event controllers that are used to implement
+managed and global scopes are limited to the same native.
+</para>
+<para>
+Examples for widgets implementing `GtkShortcutManager` are
+<see cref="Window"/> and <c>Gtk.Popover</c>.
+</para>
+<para>
+Every widget that implements `GtkShortcutManager` will be used as a
+`GTK_SHORTCUT_SCOPE_MANAGED`.
+</para>
+</remarks>
+</member>
+
+</declaration>

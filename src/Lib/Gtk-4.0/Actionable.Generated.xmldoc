@@ -1,0 +1,177 @@
+<declaration>
+
+<member name='IActionable.ActionName'>
+<summary>
+The name of the action with which this widget should be associated.
+</summary>
+</member>
+
+<member name='IActionable.ActionTarget'>
+<summary>
+The target value of the actionable widget's action.
+</summary>
+</member>
+
+<member name='IActionable'>
+<summary>
+Provides a way to associate widgets with actions.
+</summary>
+<remarks>
+<para>
+It primarily consists of two properties: <see cref="IActionable.ActionName"/>
+and <see cref="IActionable.ActionTarget"/>. There are also some convenience
+APIs for setting these properties.
+</para>
+<para>
+The action will be looked up in action groups that are found among
+the widgets ancestors. Most commonly, these will be the actions with
+the “win.” or “app.” prefix that are associated with the
+`GtkApplicationWindow` or `GtkApplication`, but other action groups that
+are added with <see cref="Widget.InsertActionGroup(string,GISharp.Lib.Gio.IActionGroup)"/> will be consulted
+as well.
+</para>
+</remarks>
+</member>
+
+<member name='IActionableImplementation.DoGetActionName()'>
+<summary>
+Gets the action name for this instance.
+</summary>
+<returns>
+the action name
+</returns>
+</member>
+
+<member name='IActionableImplementation.DoGetActionTargetValue()'>
+<summary>
+Gets the current target value of this instance.
+</summary>
+<returns>
+the current target value
+</returns>
+</member>
+
+<member name='IActionableImplementation.DoSetActionName(string?)'>
+<summary>
+Specifies the name of the action with which this widget should be
+associated.
+</summary>
+<remarks>
+<para>
+If <paramref name="actionName"/> is <c>null</c> then the widget will be unassociated from
+any previous action.
+</para>
+<para>
+Usually this function is used when the widget is located (or will be
+located) within the hierarchy of a `GtkApplicationWindow`.
+</para>
+<para>
+Names are of the form “win.save” or “app.quit” for actions on the
+containing <see cref="ApplicationWindow"/> or its associated <see cref="Application"/>,
+respectively. This is the same form used for actions in the <c>Gio.Menu</c>
+associated with the window.
+</para>
+</remarks>
+<param name="actionName">
+an action name
+</param>
+</member>
+
+<member name='IActionableImplementation.DoSetActionTargetValue(GISharp.Lib.GLib.Variant?)'>
+<summary>
+Sets the target value of an actionable widget.
+</summary>
+<remarks>
+<para>
+If <paramref name="targetValue"/> is <c>null</c> then the target value is unset.
+</para>
+<para>
+The target value has two purposes. First, it is used as the parameter
+to activation of the action associated with the `GtkActionable` widget.
+Second, it is used to determine if the widget should be rendered as
+“active” — the widget is active if the state is equal to the given target.
+</para>
+<para>
+Consider the example of associating a set of buttons with a <see cref="Gio.IAction"/>
+with string state in a typical “radio button” situation. Each button
+will be associated with the same action, but with a different target
+value for that action. Clicking on a particular button will activate
+the action with the target of that button, which will typically cause
+the action’s state to change to that value. Since the action’s state
+is now equal to the target value of the button, the button will now
+be rendered as active (and the other buttons, with different targets,
+rendered inactive).
+</para>
+</remarks>
+<param name="targetValue">
+a <see cref="GLib.Variant"/> to set as the target value
+</param>
+</member>
+
+<member name='Actionable.ActionTargetValue'>
+<summary>
+Gets the current target value of this instance.
+</summary>
+</member>
+
+<member name='Actionable.GetActionName(GISharp.Lib.Gtk.IActionable)'>
+<summary>
+Gets the action name for <paramref name="actionable"/>.
+</summary>
+<param name="actionable">
+a `GtkActionable` widget
+</param>
+<returns>
+the action name
+</returns>
+</member>
+
+<member name='Actionable.SetActionName(GISharp.Lib.Gtk.IActionable,string?)'>
+<summary>
+Specifies the name of the action with which this widget should be
+associated.
+</summary>
+<remarks>
+<para>
+If <paramref name="actionName"/> is <c>null</c> then the widget will be unassociated from
+any previous action.
+</para>
+<para>
+Usually this function is used when the widget is located (or will be
+located) within the hierarchy of a `GtkApplicationWindow`.
+</para>
+<para>
+Names are of the form “win.save” or “app.quit” for actions on the
+containing <see cref="ApplicationWindow"/> or its associated <see cref="Application"/>,
+respectively. This is the same form used for actions in the <c>Gio.Menu</c>
+associated with the window.
+</para>
+</remarks>
+<param name="actionable">
+a `GtkActionable` widget
+</param>
+<param name="actionName">
+an action name
+</param>
+</member>
+
+<member name='Actionable.SetDetailedActionName(GISharp.Lib.Gtk.IActionable,string)'>
+<summary>
+Sets the action-name and associated string target value of an
+actionable widget.
+</summary>
+<remarks>
+<para>
+<paramref name="detailedActionName"/> is a string in the format accepted by
+<see cref="Gio.IAction.ParseDetailedName(string,out string,out GISharp.Lib.GLib.Variant)"/>.
+</para>
+</remarks>
+<param name="actionable">
+a `GtkActionable` widget
+</param>
+<param name="detailedActionName">
+the detailed action name
+</param>
+</member>
+
+</declaration>

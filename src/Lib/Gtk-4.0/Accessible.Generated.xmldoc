@@ -1,0 +1,452 @@
+<declaration>
+
+<member name='IAccessible.AccessibleRole'>
+<summary>
+The accessible role of the given `GtkAccessible` implementation.
+</summary>
+<remarks>
+<para>
+The accessible role cannot be changed once set.
+</para>
+<para>
+The default value is <see cref="AccessibleRole.None"/>.
+</para>
+</remarks>
+</member>
+
+<member name='IAccessible'>
+<summary>
+An interface for describing UI elements for Assistive Technologies.
+</summary>
+<remarks>
+<para>
+Every accessible implementation has:
+</para>
+<para>
+ - a “role”, represented by a value of the <see cref="AccessibleRole"/> enumeration
+ - “attributes”, represented by a set of <see cref="AccessibleState"/>,
+   <see cref="AccessibleProperty"/> and <see cref="AccessibleRelation"/> values
+</para>
+<para>
+The role cannot be changed after instantiating a `GtkAccessible`
+implementation.
+</para>
+<para>
+The attributes are updated every time a UI element's state changes in
+a way that should be reflected by assistive technologies. For instance,
+if a `GtkWidget` visibility changes, the <see cref="AccessibleState.Hidden"/>
+state will also change to reflect the <see cref="Widget.Visible"/> property.
+</para>
+<para>
+Every accessible implementation is part of a tree of accessible objects.
+Normally, this tree corresponds to the widget tree, but can be customized
+by reimplementing the <c>Gtk.Accessible.get_accessible_parent</c>,
+<c>Gtk.Accessible.get_first_accessible_child</c> and
+<c>Gtk.Accessible.get_next_accessible_sibling</c> virtual functions.
+</para>
+<para>
+Note that you can not create a top-level accessible object as of now,
+which means that you must always have a parent accessible object.
+</para>
+<para>
+Also note that when an accessible object does not correspond to a widget,
+and it has children, whose implementation you don't control,
+it is necessary to ensure the correct shape of the a11y tree
+by calling <see cref="Accessible.SetAccessibleParent(GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.IAccessible)"/> and
+updating the sibling by <see cref="Accessible.UpdateNextAccessibleSibling(GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.IAccessible)"/>.
+</para>
+</remarks>
+</member>
+
+<member name='IAccessibleImplementation.DoGetAccessibleId()'>
+<summary>
+Retrieves the accessible identifier for the accessible object.
+</summary>
+<remarks>
+<para>
+This functionality can be overridden by `GtkAccessible`
+implementations.
+</para>
+<para>
+It is left to the accessible implementation to define the scope
+and uniqueness of the identifier.
+</para>
+</remarks>
+<returns>
+the accessible identifier
+</returns>
+</member>
+
+<member name='IAccessibleImplementation.DoGetAccessibleParent()'>
+<summary>
+Retrieves the accessible parent for an accessible object.
+</summary>
+<remarks>
+<para>
+This function returns `NULL` for top level widgets.
+</para>
+</remarks>
+<returns>
+the accessible parent
+</returns>
+</member>
+
+<member name='IAccessibleImplementation.DoTryGetBounds(int,int,int,int)'>
+<summary>
+Queries the coordinates and dimensions of this accessible
+</summary>
+<remarks>
+<para>
+This functionality can be overridden by `GtkAccessible`
+implementations, e.g. to get the bounds from an ignored
+child widget.
+</para>
+</remarks>
+<param name="x">
+the x coordinate of the top left corner of the accessible
+</param>
+<param name="y">
+the y coordinate of the top left corner of the widget
+</param>
+<param name="width">
+the width of the accessible object
+</param>
+<param name="height">
+the height of the accessible object
+</param>
+<returns>
+true if the bounds are valid, and false otherwise
+</returns>
+</member>
+
+<member name='IAccessibleImplementation.DoGetFirstAccessibleChild()'>
+<summary>
+Retrieves the first accessible child of an accessible object.
+</summary>
+<returns>
+the first accessible child
+</returns>
+</member>
+
+<member name='IAccessibleImplementation.DoGetNextAccessibleSibling()'>
+<summary>
+Retrieves the next accessible sibling of an accessible object
+</summary>
+<returns>
+the next accessible sibling
+</returns>
+</member>
+
+<member name='IAccessibleImplementation.DoGetPlatformState(GISharp.Lib.Gtk.AccessiblePlatformState)'>
+<summary>
+Queries a platform state, such as focus.
+</summary>
+<remarks>
+<para>
+This functionality can be overridden by `GtkAccessible`
+implementations, e.g. to get platform state from an ignored
+child widget, as is the case for `GtkText` wrappers.
+</para>
+</remarks>
+<param name="state">
+platform state to query
+</param>
+<returns>
+the value of state for the accessible
+</returns>
+</member>
+
+<member name='Accessible.AccessibleId'>
+<summary>
+Retrieves the accessible identifier for the accessible object.
+</summary>
+<remarks>
+<para>
+This functionality can be overridden by `GtkAccessible`
+implementations.
+</para>
+<para>
+It is left to the accessible implementation to define the scope
+and uniqueness of the identifier.
+</para>
+</remarks>
+</member>
+
+<member name='Accessible.GetAccessibleParent(GISharp.Lib.Gtk.IAccessible)'>
+<summary>
+Retrieves the accessible parent for an accessible object.
+</summary>
+<remarks>
+<para>
+This function returns `NULL` for top level widgets.
+</para>
+</remarks>
+<param name="self">
+an accessible object
+</param>
+<returns>
+the accessible parent
+</returns>
+</member>
+
+<member name='Accessible.GetAccessibleRole(GISharp.Lib.Gtk.IAccessible)'>
+<summary>
+Retrieves the accessible role of an accessible object.
+</summary>
+<param name="self">
+an accessible object
+</param>
+<returns>
+the accessible role
+</returns>
+</member>
+
+<member name='Accessible.TryGetBounds(GISharp.Lib.Gtk.IAccessible,int,int,int,int)'>
+<summary>
+Queries the coordinates and dimensions of this accessible
+</summary>
+<remarks>
+<para>
+This functionality can be overridden by `GtkAccessible`
+implementations, e.g. to get the bounds from an ignored
+child widget.
+</para>
+</remarks>
+<param name="self">
+an accessible object
+</param>
+<param name="x">
+the x coordinate of the top left corner of the accessible
+</param>
+<param name="y">
+the y coordinate of the top left corner of the widget
+</param>
+<param name="width">
+the width of the accessible object
+</param>
+<param name="height">
+the height of the accessible object
+</param>
+<returns>
+true if the bounds are valid, and false otherwise
+</returns>
+</member>
+
+<member name='Accessible.GetFirstAccessibleChild(GISharp.Lib.Gtk.IAccessible)'>
+<summary>
+Retrieves the first accessible child of an accessible object.
+</summary>
+<param name="self">
+an accessible object
+</param>
+<returns>
+the first accessible child
+</returns>
+</member>
+
+<member name='Accessible.GetNextAccessibleSibling(GISharp.Lib.Gtk.IAccessible)'>
+<summary>
+Retrieves the next accessible sibling of an accessible object
+</summary>
+<param name="self">
+an accessible object
+</param>
+<returns>
+the next accessible sibling
+</returns>
+</member>
+
+<member name='Accessible.GetPlatformState(GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.AccessiblePlatformState)'>
+<summary>
+Queries a platform state, such as focus.
+</summary>
+<remarks>
+<para>
+This functionality can be overridden by `GtkAccessible`
+implementations, e.g. to get platform state from an ignored
+child widget, as is the case for `GtkText` wrappers.
+</para>
+</remarks>
+<param name="self">
+an accessible object
+</param>
+<param name="state">
+platform state to query
+</param>
+<returns>
+the value of state for the accessible
+</returns>
+</member>
+
+<member name='Accessible.ResetProperty(GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.AccessibleProperty)'>
+<summary>
+Resets the accessible property to its default value.
+</summary>
+<param name="self">
+an accessible object
+</param>
+<param name="property">
+the accessible property
+</param>
+</member>
+
+<member name='Accessible.ResetRelation(GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.AccessibleRelation)'>
+<summary>
+Resets the accessible relation to its default value.
+</summary>
+<param name="self">
+an accessible object
+</param>
+<param name="relation">
+the accessible relation
+</param>
+</member>
+
+<member name='Accessible.ResetState(GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.AccessibleState)'>
+<summary>
+Resets the accessible state to its default value.
+</summary>
+<param name="self">
+an accessible object
+</param>
+<param name="state">
+the accessible state
+</param>
+</member>
+
+<member name='Accessible.SetAccessibleParent(GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.IAccessible?,GISharp.Lib.Gtk.IAccessible?)'>
+<summary>
+Sets the parent and sibling of an accessible object.
+</summary>
+<remarks>
+<para>
+This function is meant to be used by accessible implementations that are
+not part of the widget hierarchy, and but act as a logical bridge between
+widgets. For instance, if a widget creates an object that holds metadata
+for each child, and you want that object to implement the `GtkAccessible`
+interface, you will use this function to ensure that the parent of each
+child widget is the metadata object, and the parent of each metadata
+object is the container widget.
+</para>
+</remarks>
+<param name="self">
+an accessible object
+</param>
+<param name="parent">
+the parent accessible object
+</param>
+<param name="nextSibling">
+the sibling accessible object
+</param>
+</member>
+
+<member name='Accessible.UpdateNextAccessibleSibling(GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.IAccessible?)'>
+<summary>
+Updates the next accessible sibling.
+</summary>
+<remarks>
+<para>
+That might be useful when a new child of a custom accessible
+is created, and it needs to be linked to a previous child.
+</para>
+</remarks>
+<param name="self">
+an accessible object
+</param>
+<param name="newSibling">
+the new next accessible sibling to set
+</param>
+</member>
+
+<member name='Accessible.UpdatePlatformState(GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.AccessiblePlatformState)'>
+<summary>
+Informs ATs that the platform state has changed.
+</summary>
+<remarks>
+<para>
+This function should be used by `GtkAccessible` implementations that
+have a platform state but are not widgets. Widgets handle platform
+states automatically.
+</para>
+</remarks>
+<param name="self">
+an accessible object
+</param>
+<param name="state">
+the platform state to update
+</param>
+</member>
+
+<member name='Accessible.UpdateProperty(GISharp.Lib.Gtk.IAccessible,System.ReadOnlySpan&lt;GISharp.Lib.Gtk.AccessibleProperty&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)'>
+<summary>
+Updates an array of accessible properties.
+</summary>
+<remarks>
+<para>
+This function should be called by `GtkWidget` types whenever an accessible
+property change must be communicated to assistive technologies.
+</para>
+<para>
+This function is meant to be used by language bindings.
+</para>
+</remarks>
+<param name="self">
+an accessible object
+</param>
+<param name="properties">
+an array of accessible properties
+</param>
+<param name="values">
+an array of `GValues`, one for each property
+</param>
+</member>
+
+<member name='Accessible.UpdateRelation(GISharp.Lib.Gtk.IAccessible,System.ReadOnlySpan&lt;GISharp.Lib.Gtk.AccessibleRelation&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)'>
+<summary>
+Updates an array of accessible relations.
+</summary>
+<remarks>
+<para>
+This function should be called by `GtkWidget` types whenever an accessible
+relation change must be communicated to assistive technologies.
+</para>
+<para>
+This function is meant to be used by language bindings.
+</para>
+</remarks>
+<param name="self">
+an accessible object
+</param>
+<param name="relations">
+an array of accessible relations
+</param>
+<param name="values">
+an array of `GValues`, one for each relation
+</param>
+</member>
+
+<member name='Accessible.UpdateState(GISharp.Lib.Gtk.IAccessible,System.ReadOnlySpan&lt;GISharp.Lib.Gtk.AccessibleState&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)'>
+<summary>
+Updates an array of accessible states.
+</summary>
+<remarks>
+<para>
+This function should be called by `GtkWidget` types whenever an accessible
+state change must be communicated to assistive technologies.
+</para>
+<para>
+This function is meant to be used by language bindings.
+</para>
+</remarks>
+<param name="self">
+an accessible objedct
+</param>
+<param name="states">
+an array of accessible states
+</param>
+<param name="values">
+an array of `GValues`, one for each state
+</param>
+</member>
+
+</declaration>

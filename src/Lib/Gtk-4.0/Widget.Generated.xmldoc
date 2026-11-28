@@ -1,0 +1,2854 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='Widget.HeightRequest'>
+<summary>
+Overrides for height request of the widget.
+</summary>
+<remarks>
+<para>
+If this is -1, the natural request will be used.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.WidthRequest'>
+<summary>
+Overrides for width request of the widget.
+</summary>
+<remarks>
+<para>
+If this is -1, the natural request will be used.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.DefaultDirection'>
+<summary>
+Obtains the default reading direction.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.DefaultDirection"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.AllocatedBaseline'>
+<summary>
+Returns the baseline that has currently been allocated to the widget.
+</summary>
+<remarks>
+<para>
+This function is intended to be used when implementing handlers
+for the `GtkWidget`Class.snapshot() function, and when allocating
+child widgets in `GtkWidget`Class.size_allocate().
+</para>
+</remarks>
+</member>
+
+<member name='Widget.AllocatedHeight'>
+<summary>
+Returns the height that has currently been allocated to the widget.
+</summary>
+<remarks>
+<para>
+To learn more about widget sizes, see the coordinate
+system [overview](coordinates.html).
+</para>
+</remarks>
+</member>
+
+<member name='Widget.AllocatedWidth'>
+<summary>
+Returns the width that has currently been allocated to the widget.
+</summary>
+<remarks>
+<para>
+To learn more about widget sizes, see the coordinate
+system [overview](coordinates.html).
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Baseline'>
+<summary>
+Returns the baseline that has currently been allocated to the widget.
+</summary>
+<remarks>
+<para>
+This function is intended to be used when implementing handlers
+for the `GtkWidgetClass.snapshot()` function, and when allocating
+child widgets in `GtkWidgetClass.size_allocate()`.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.CanFocus'>
+<summary>
+Determines whether the input focus can enter the widget or any
+of its children.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.CanFocus"/>.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.CanTarget'>
+<summary>
+Queries whether the widget can be the target of pointer events.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.ChildVisible'>
+<summary>
+Gets the value set with <see cref="Widget.ChildVisible"/>.
+</summary>
+<remarks>
+<para>
+If you feel a need to use this function, your code probably
+needs reorganization.
+</para>
+<para>
+This function is only useful for widget implementations
+and should never be called by an application.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Clipboard'>
+<summary>
+Gets the clipboard object for the widget.
+</summary>
+<remarks>
+<para>
+This is a utility function to get the clipboard object for the
+display that this instance is using.
+</para>
+<para>
+Note that this function always works, even when this instance is not
+realized yet.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.CssClasses'>
+<summary>
+Returns the list of style classes applied to the widget.
+</summary>
+</member>
+
+<member name='Widget.CssName'>
+<summary>
+Returns the CSS name of the widget.
+</summary>
+</member>
+
+<member name='Widget.Cursor'>
+<summary>
+Gets the cursor set on the widget.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.Cursor"/> for details.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Direction'>
+<summary>
+Gets the reading direction for the widget.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.Direction"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Display'>
+<summary>
+Get the display for the window that the widget belongs to.
+</summary>
+<remarks>
+<para>
+This function can only be called after the widget has been
+added to a widget hierarchy with a `GtkRoot` at the top.
+</para>
+<para>
+In general, you should only create display-specific
+resources when a widget has been realized, and you should
+free those resources when the widget is unrealized.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.FirstChild'>
+<summary>
+Returns the widget’s first child.
+</summary>
+<remarks>
+<para>
+This function is primarily meant for widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.FocusChild'>
+<summary>
+Returns the focus child of the widget.
+</summary>
+</member>
+
+<member name='Widget.FocusOnClick'>
+<summary>
+Returns whether the widget should grab focus when it is clicked
+with the mouse.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.FocusOnClick"/>.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Focusable'>
+<summary>
+Determines whether the widget can own the input focus.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.Focusable"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Halign'>
+<summary>
+Gets the horizontal alignment of the widget.
+</summary>
+<remarks>
+<para>
+For backwards compatibility reasons this method will never return
+one of the baseline alignments, but instead it will convert it to
+<see cref="Align.Fill"/> or <see cref="Align.Center"/>.
+</para>
+<para>
+Baselines are not supported for horizontal alignment.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.HasTooltip'>
+<summary>
+Returns the current value of the `has-tooltip` property.
+</summary>
+</member>
+
+<member name='Widget.Height'>
+<summary>
+Returns the content height of the widget.
+</summary>
+<remarks>
+<para>
+This function returns the height passed to its
+size-allocate implementation, which is the height you
+should be using in <c>Gtk.Widget.snapshot</c>.
+</para>
+<para>
+For pointer events, see <see cref="Widget.Contains(double,double)"/>.
+</para>
+<para>
+To learn more about widget sizes, see the coordinate
+system [overview](coordinates.html).
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Hexpand'>
+<summary>
+Gets whether the widget would like any available extra horizontal
+space.
+</summary>
+<remarks>
+<para>
+When a user resizes a window, widgets with expand set to true generally
+receive the extra space. For example, a list or scrollable area
+or document in your window would often be set to expand.
+</para>
+<para>
+Widgets with children should use <see cref="Widget.ComputeExpand(GISharp.Lib.Gtk.Orientation)"/>
+rather than this function, to see whether any of its children,
+has the expand flag set. If any child of a widget wants to
+expand, the parent may ask to expand also.
+</para>
+<para>
+This function only looks at the widget’s own hexpand flag, rather
+than computing whether the entire widget tree rooted at this widget
+wants to expand.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.HexpandSet'>
+<summary>
+Gets whether the `hexpand` flag has been explicitly set.
+</summary>
+<remarks>
+<para>
+If <see cref="Widget.Hexpand"/> property is set, then it
+overrides any computed expand value based on child widgets.
+If `hexpand` is not set, then the expand value depends on
+whether any children of the widget would like to expand.
+</para>
+<para>
+There are few reasons to use this function, but it’s here
+for completeness and consistency.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.LastChild'>
+<summary>
+Returns the widget’s last child.
+</summary>
+<remarks>
+<para>
+This function is primarily meant for widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.LimitEvents'>
+<summary>
+Gets the value of the <see cref="Widget.LimitEvents"/> property.
+</summary>
+</member>
+
+<member name='Widget.Mapped'>
+<summary>
+Returns whether the widget is mapped.
+</summary>
+</member>
+
+<member name='Widget.MarginBottom'>
+<summary>
+Gets the bottom margin of the widget.
+</summary>
+</member>
+
+<member name='Widget.MarginEnd'>
+<summary>
+Gets the end margin of the widget.
+</summary>
+</member>
+
+<member name='Widget.MarginStart'>
+<summary>
+Gets the start margin of the widget.
+</summary>
+</member>
+
+<member name='Widget.MarginTop'>
+<summary>
+Gets the top margin of the widget.
+</summary>
+</member>
+
+<member name='Widget.Name'>
+<summary>
+Retrieves the name of a widget.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.Name"/> for the significance of widget names.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Native'>
+<summary>
+Returns the nearest `GtkNative` ancestor of the widget.
+</summary>
+<remarks>
+<para>
+This function will return `NULL` if the widget is not
+contained inside a widget tree with a native ancestor.
+</para>
+<para>
+`GtkNative` widgets will return themselves here.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.NextSibling'>
+<summary>
+Returns the widget’s next sibling.
+</summary>
+<remarks>
+<para>
+This function is primarily meant for widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Opacity'>
+<summary>
+Fetches the requested opacity for the widget.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.Opacity"/>.
+</para>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Overflow'>
+<summary>
+Returns the widget’s overflow value.
+</summary>
+</member>
+
+<member name='Widget.Parent'>
+<summary>
+Returns the parent widget of the widget.
+</summary>
+</member>
+
+<member name='Widget.PrevSibling'>
+<summary>
+Returns the widget’s previous sibling.
+</summary>
+<remarks>
+<para>
+This function is primarily meant for widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.PrimaryClipboard'>
+<summary>
+Gets the primary clipboard of the widget.
+</summary>
+<remarks>
+<para>
+This is a utility function to get the primary clipboard object
+for the display that this instance is using.
+</para>
+<para>
+Note that this function always works, even when this instance is not
+realized yet.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Realized'>
+<summary>
+Determines whether the widget is realized.
+</summary>
+</member>
+
+<member name='Widget.ReceivesDefault'>
+<summary>
+Determines whether the widget is always treated as the default widget
+within its toplevel when it has the focus, even if another widget
+is the default.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.ReceivesDefault"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.RequestMode'>
+<summary>
+Gets whether the widget prefers a height-for-width layout
+or a width-for-height layout.
+</summary>
+<remarks>
+<para>
+Single-child widgets generally propagate the preference of
+their child, more complex widgets need to request something
+either in context of their children or in context of their
+allocation capabilities.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Root'>
+<summary>
+Returns the `GtkRoot` widget of the widget.
+</summary>
+<remarks>
+<para>
+This function will return `NULL` if the widget is not contained
+inside a widget tree with a root widget.
+</para>
+<para>
+`GtkRoot` widgets will return themselves here.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.ScaleFactor'>
+<summary>
+Retrieves the internal scale factor that maps from window
+coordinates to the actual device pixels.
+</summary>
+<remarks>
+<para>
+On traditional systems this is 1, on high density outputs,
+it can be a higher value (typically 2).
+</para>
+<para>
+See <see cref="Gdk.Surface.ScaleFactor"/>.
+</para>
+<para>
+Note that modern systems may support *fractional* scaling,
+where the scale factor is not an integer. On such systems,
+this function will return the next higher integer value,
+but you probably want to use <see cref="Gdk.Surface.Scale"/>
+to get the fractional scale value.
+</para>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Sensitive'>
+<summary>
+Returns the widget’s sensitivity.
+</summary>
+<remarks>
+<para>
+This function returns the value that has been set using
+<see cref="Widget.Sensitive"/>).
+</para>
+<para>
+The effective sensitivity of a widget is however determined
+by both its own and its parent widget’s sensitivity.
+See <see cref="Widget.IsSensitive"/>.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.StateFlags'>
+<summary>
+Returns the widget state as a flag set.
+</summary>
+<remarks>
+<para>
+It is worth mentioning that the effective <see cref="StateFlags.Insensitive"/>
+state will be returned, that is, also based on parent insensitivity,
+even if this instance itself is sensitive.
+</para>
+<para>
+Also note that if you are looking for a way to obtain the
+<see cref="StateFlags"/> to pass to a <c>Gtk.StyleContext</c>
+method, you should look at <c>Gtk.StyleContext.get_state</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.TooltipMarkup'>
+<summary>
+Gets the contents of the tooltip for the widget.
+</summary>
+<remarks>
+<para>
+If the tooltip has not been set using
+<see cref="Widget.TooltipMarkup"/>, this
+function returns `NULL`.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.TooltipText'>
+<summary>
+Gets the contents of the tooltip for the widget.
+</summary>
+<remarks>
+<para>
+If this instance's tooltip was set using
+<see cref="Widget.TooltipMarkup"/>,
+this function will return the escaped text.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Valign'>
+<summary>
+Gets the vertical alignment of the widget.
+</summary>
+</member>
+
+<member name='Widget.Vexpand'>
+<summary>
+Gets whether the widget would like any available extra vertical
+space.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.Hexpand"/> for more detail.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.VexpandSet'>
+<summary>
+Gets whether the `vexpand` flag has been explicitly set.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.HexpandSet"/> for more detail.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Visible'>
+<summary>
+Determines whether the widget is visible.
+</summary>
+<remarks>
+<para>
+If you want to take into account whether the widget’s
+parent is also marked as visible, use
+<see cref="Widget.IsVisible"/> instead.
+</para>
+<para>
+This function does not check if the widget is
+obscured in any way.
+</para>
+<para>
+See <see cref="Widget.Visible"/>.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Width'>
+<summary>
+Returns the content width of the widget.
+</summary>
+<remarks>
+<para>
+This function returns the width passed to its
+size-allocate implementation, which is the width you
+should be using in <c>Gtk.Widget.snapshot</c>.
+</para>
+<para>
+For pointer events, see <see cref="Widget.Contains(double,double)"/>.
+</para>
+<para>
+To learn more about widget sizes, see the coordinate
+system [overview](coordinates.html).
+</para>
+</remarks>
+</member>
+
+<member name='Widget.HasDefault'>
+<summary>
+Determines whether the widget is the current default widget
+within its toplevel.
+</summary>
+</member>
+
+<member name='Widget.HasFocus'>
+<summary>
+Determines if the widget has the global input focus.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.IsFocus"/> for the difference between
+having the global input focus, and only having the focus
+within a toplevel.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.IsDrawable'>
+<summary>
+Determines whether the widget can be drawn to.
+</summary>
+<remarks>
+<para>
+A widget can be drawn if it is mapped and visible.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.IsFocus'>
+<summary>
+Determines if the widget is the focus widget within its
+toplevel.
+</summary>
+<remarks>
+<para>
+This does not mean that the <see cref="Widget.HasFocus"/>
+property is necessarily set; <see cref="Widget.HasFocus"/>
+will only be set if the toplevel widget additionally has the
+global input focus.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.IsSensitive'>
+<summary>
+Returns the widget’s effective sensitivity.
+</summary>
+<remarks>
+<para>
+This means it is sensitive itself and also its
+parent widget is sensitive.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.IsVisible'>
+<summary>
+Determines whether the widget and all its parents are marked as
+visible.
+</summary>
+<remarks>
+<para>
+This function does not check if the widget is obscured in any way.
+</para>
+<para>
+See also <see cref="Widget.Visible"/> and
+<see cref="Widget.Visible"/>.
+</para>
+</remarks>
+</member>
+
+<member name='DestroySignalHandler'>
+<summary>
+Signals that all holders of a reference to the widget should release
+the reference that they hold.
+</summary>
+<remarks>
+<para>
+May result in finalization of the widget if all references are released.
+</para>
+<para>
+This signal is not suitable for saving widget state.
+</para>
+</remarks>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Widget.DestroySignal'>
+<seealso cref="DestroySignalHandler"/>
+</member>
+
+<member name='HideSignalHandler'>
+<summary>
+Emitted when this instance is hidden.
+</summary>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Widget.HideSignal'>
+<seealso cref="HideSignalHandler"/>
+</member>
+
+<member name='MapSignalHandler'>
+<summary>
+Emitted when this instance is going to be mapped.
+</summary>
+<remarks>
+<para>
+A widget is mapped when the widget is visible (which is controlled with
+<see cref="Widget.Visible"/>) and all its parents up to the toplevel widget
+are also visible.
+</para>
+<para>
+The `::map` signal can be used to determine whether a widget will be drawn,
+for instance it can resume an animation that was stopped during the
+emission of <see cref="Widget.UnmapSignal"/>.
+</para>
+</remarks>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Widget.MapSignal'>
+<seealso cref="MapSignalHandler"/>
+</member>
+
+<member name='MnemonicActivateSignalHandler'>
+<summary>
+Emitted when a widget is activated via a mnemonic.
+</summary>
+<remarks>
+<para>
+The default handler for this signal activates this instance if <paramref name="groupCycling"/>
+is false, or just makes this instance grab focus if <paramref name="groupCycling"/> is true.
+</para>
+</remarks>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+<param name="groupCycling">
+true if there are other widgets with the same mnemonic
+</param>
+<returns>
+true to stop other handlers from being invoked for the event,
+  false to propagate the event further
+</returns>
+</member>
+
+<member name='Widget.MnemonicActivateSignal'>
+<seealso cref="MnemonicActivateSignalHandler"/>
+</member>
+
+<member name='RealizeSignalHandler'>
+<summary>
+Emitted when this instance is associated with a `GdkSurface`.
+</summary>
+<remarks>
+<para>
+This means that <see cref="Widget.Realize()"/> has been called
+or the widget has been mapped (that is, it is going to be drawn).
+</para>
+</remarks>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Widget.RealizeSignal'>
+<seealso cref="RealizeSignalHandler"/>
+</member>
+
+<member name='ShowSignalHandler'>
+<summary>
+Emitted when this instance is shown.
+</summary>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Widget.ShowSignal'>
+<seealso cref="ShowSignalHandler"/>
+</member>
+
+<member name='UnmapSignalHandler'>
+<summary>
+Emitted when this instance is going to be unmapped.
+</summary>
+<remarks>
+<para>
+A widget is unmapped when either it or any of its parents up to the
+toplevel widget have been set as hidden.
+</para>
+<para>
+As `::unmap` indicates that a widget will not be shown any longer,
+it can be used to, for example, stop an animation on the widget.
+</para>
+</remarks>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Widget.UnmapSignal'>
+<seealso cref="UnmapSignalHandler"/>
+</member>
+
+<member name='UnrealizeSignalHandler'>
+<summary>
+Emitted when the `GdkSurface` associated with this instance is destroyed.
+</summary>
+<remarks>
+<para>
+This means that <see cref="Widget.Unrealize()"/> has been called
+or the widget has been unmapped (that is, it is going to be hidden).
+</para>
+</remarks>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Widget.UnrealizeSignal'>
+<seealso cref="UnrealizeSignalHandler"/>
+</member>
+
+<member name='Widget.ActionSetEnabled(string,bool)'>
+<summary>
+Enables or disables an action installed with
+<c>Gtk.WidgetClass.install_action</c>.
+</summary>
+<param name="actionName">
+action name, such as "clipboard.paste"
+</param>
+<param name="enabled">
+whether the action is now enabled
+</param>
+</member>
+
+<member name='Widget.Activate()'>
+<summary>
+Activates the widget.
+</summary>
+<remarks>
+<para>
+The activation will emit the signal set using
+<c>Gtk.WidgetClass.set_activate_signal</c>
+during class initialization.
+</para>
+<para>
+Activation is what happens when you press &lt;kbd&gt;Enter&lt;/kbd&gt;
+on a widget.
+</para>
+<para>
+If you wish to handle the activation keybinding yourself,
+it is recommended to use <c>Gtk.WidgetClass.add_shortcut</c>
+with an action created with <c>Gtk.SignalAction.new</c>.
+</para>
+<para>
+If this instance is not activatable, the function returns false.
+</para>
+</remarks>
+<returns>
+true if the widget was activated
+</returns>
+</member>
+
+<member name='Widget.ActivateAction(string,GISharp.Lib.GLib.Variant?)'>
+<summary>
+Activates an action for the widget.
+</summary>
+<remarks>
+<para>
+The action is looked up in the action groups associated with
+this instance and its ancestors.
+</para>
+<para>
+If the action is in an action group added with
+<see cref="Widget.InsertActionGroup(string,GISharp.Lib.Gio.IActionGroup)"/>, the <paramref name="name"/> is expected
+to be prefixed with the prefix that was used when the group was
+inserted.
+</para>
+<para>
+The arguments must match the actions expected parameter type,
+as returned by <see cref="Gio.Action.GetParameterType(GISharp.Lib.Gio.IAction)"/>.
+</para>
+</remarks>
+<param name="name">
+the name of the action to activate
+</param>
+<param name="args">
+parameters to use
+</param>
+<returns>
+true if the action was activated
+</returns>
+</member>
+
+<member name='Widget.ActivateDefault()'>
+<summary>
+Activates the `default.activate` action for the widget.
+</summary>
+<remarks>
+<para>
+The action is looked up in the same was as for
+<c>Gtk.Widget.activate_action</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.AddCssClass(string)'>
+<summary>
+Adds a style class to the widget.
+</summary>
+<remarks>
+<para>
+After calling this function, the widget’s style will match
+for <paramref name="cssClass"/>, according to CSS matching rules.
+</para>
+<para>
+Use <see cref="Widget.RemoveCssClass(string)"/> to remove the
+style again.
+</para>
+</remarks>
+<param name="cssClass">
+style class to add to this instance, without the leading period
+</param>
+</member>
+
+<member name='Widget.AddMnemonicLabel(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a widget to the list of mnemonic labels for this widget.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.ListMnemonicLabels()"/>.
+</para>
+<para>
+Note that the list of mnemonic labels for the widget is cleared
+when the widget is destroyed, so the caller must make sure
+to update its internal state at this point as well.
+</para>
+</remarks>
+<param name="label">
+a widget that acts as a mnemonic label for this instance
+</param>
+</member>
+
+<member name='Widget.ChildFocus(GISharp.Lib.Gtk.DirectionType)'>
+<summary>
+Called by widgets as the user moves around the window using
+keyboard shortcuts.
+</summary>
+<remarks>
+<para>
+The <paramref name="direction"/> argument indicates what kind of motion is taking
+place (up, down, left, right, tab forward, tab backward).
+</para>
+<para>
+This function calls the <c>Gtk.Widget.focus</c> virtual function;
+widgets can override the virtual function in order to implement
+appropriate focus behavior.
+</para>
+<para>
+The default `focus()` virtual function for a widget should return
+true if moving in <paramref name="direction"/> left the focus on a focusable location
+inside that widget, and false if moving in <paramref name="direction"/> moved the focus
+outside the widget. When returning true, widgets normally call
+<see cref="Widget.GrabFocus()"/> to place the focus accordingly;
+when returning false, they don’t modify the current focus location.
+</para>
+<para>
+This function is used by custom widget implementations; if you're
+writing an app, you’d use <see cref="Widget.GrabFocus()"/> to move
+the focus to a particular widget.
+</para>
+</remarks>
+<param name="direction">
+direction of focus movement
+</param>
+<returns>
+true if focus ended up inside this instance
+</returns>
+</member>
+
+<member name='Widget.ComputeExpand(GISharp.Lib.Gtk.Orientation)'>
+<summary>
+Computes whether a parent widget should give this widget
+extra space when possible.
+</summary>
+<remarks>
+<para>
+Widgets with children should check this, rather than looking at
+<see cref="Widget.Hexpand"/> or <see cref="Widget.Vexpand"/>.
+</para>
+<para>
+This function already checks whether the widget is visible, so
+visibility does not need to be checked separately. Non-visible
+widgets are not expanded.
+</para>
+<para>
+The computed expand value uses either the expand setting explicitly
+set on the widget itself, or, if none has been explicitly set,
+the widget may expand if some of its children do.
+</para>
+</remarks>
+<param name="orientation">
+expand direction
+</param>
+<returns>
+whether widget tree rooted here should be expanded
+</returns>
+</member>
+
+<member name='Widget.Contains(double,double)'>
+<summary>
+Tests if a given point is contained in the widget.
+</summary>
+<remarks>
+<para>
+The coordinates for (x, y) must be in widget coordinates, so
+(0, 0) is assumed to be the top left of this instance's content area.
+</para>
+</remarks>
+<param name="x">
+X coordinate to test, relative to this instance's origin
+</param>
+<param name="y">
+Y coordinate to test, relative to this instance's origin
+</param>
+<returns>
+true if this instance contains the point (x, y)
+</returns>
+</member>
+
+<member name='Widget.DisposeTemplate(GISharp.Runtime.GType)'>
+<summary>
+Clears the template children for the widget.
+</summary>
+<remarks>
+<para>
+This function is the opposite of <see cref="Widget.InitTemplate()"/>,
+and it is used to clear all the template children from a widget
+instance. If you bound a template child to a field in the instance
+structure, or in the instance private data structure, the field will
+be set to `NULL` after this function returns.
+</para>
+<para>
+You should call this function inside the `GObjectClass.dispose()`
+implementation of any widget that called <see cref="Widget.InitTemplate()"/>.
+Typically, you will want to call this function last, right before
+chaining up to the parent type's dispose implementation, e.g.
+</para>
+<para>
+```c
+static void
+some_widget_dispose (GObject *gobject)
+{
+  SomeWidget *self = SOME_WIDGET (gobject);
+</para>
+<para>
+  // Clear the template data for SomeWidget
+  gtk_widget_dispose_template (GTK_WIDGET (self), SOME_TYPE_WIDGET);
+</para>
+<para>
+  G_OBJECT_CLASS (some_widget_parent_class)-&gt;dispose (gobject);
+}
+```
+</para>
+</remarks>
+<param name="widgetType">
+the type of the widget to finalize the template for
+</param>
+</member>
+
+<member name='Widget.DragCheckThreshold(int,int,int,int)'>
+<summary>
+Checks to see if a drag movement has passed the GTK drag threshold.
+</summary>
+<param name="startX">
+X coordinate of start of drag
+</param>
+<param name="startY">
+Y coordinate of start of drag
+</param>
+<param name="currentX">
+current X coordinate
+</param>
+<param name="currentY">
+current Y coordinate
+</param>
+<returns>
+true if the drag threshold has been passed
+</returns>
+</member>
+
+<member name='Widget.ErrorBell()'>
+<summary>
+Notifies the user about an input-related error on the widget.
+</summary>
+<remarks>
+<para>
+If the <c>Gtk.Settings:gtk-error-bell</c> setting is true,
+it calls <see cref="Gdk.Surface.Beep()"/>, otherwise it does nothing.
+</para>
+<para>
+Note that the effect of <see cref="Gdk.Surface.Beep()"/> can be configured
+in many ways, depending on the windowing backend and the desktop
+environment or window manager that is used.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.GetAncestor(GISharp.Runtime.GType)'>
+<summary>
+Gets the first ancestor of the widget with type <paramref name="widgetType"/>.
+</summary>
+<remarks>
+<para>
+For example, `gtk_widget_get_ancestor (widget, GTK_TYPE_BOX)`
+gets the first `GtkBox` that’s an ancestor of this instance. No
+reference will be added to the returned widget; it should
+not be unreferenced.
+</para>
+<para>
+Note that unlike <see cref="Widget.IsAncestor(GISharp.Lib.Gtk.Widget)"/>, this function
+considers this instance to be an ancestor of itself.
+</para>
+</remarks>
+<param name="widgetType">
+ancestor type
+</param>
+<returns>
+the ancestor widget
+</returns>
+</member>
+
+<member name='Widget.GetSize(GISharp.Lib.Gtk.Orientation)'>
+<summary>
+Returns the content width or height of the widget.
+</summary>
+<remarks>
+<para>
+Which dimension is returned depends on <paramref name="orientation"/>.
+</para>
+<para>
+This is equivalent to calling <see cref="Widget.Width"/>
+for <see cref="Orientation.Horizontal"/> or <see cref="Widget.Height"/>
+for <see cref="Orientation.Vertical"/>, but can be used when
+writing orientation-independent code, such as when
+implementing <see cref="IOrientable"/> widgets.
+</para>
+<para>
+To learn more about widget sizes, see the coordinate
+system [overview](coordinates.html).
+</para>
+</remarks>
+<param name="orientation">
+the orientation to query
+</param>
+<returns>
+the size of this instance in <paramref name="orientation"/>
+</returns>
+</member>
+
+<member name='Widget.GetSizeRequest(int,int)'>
+<summary>
+Gets the size request that was explicitly set for the widget.
+</summary>
+<remarks>
+<para>
+A value of -1 stored in <paramref name="width"/> or <paramref name="height"/> indicates that that
+dimension has not been set explicitly and the natural requisition
+of the widget will be used instead.
+</para>
+<para>
+See <see cref="Widget.SetSizeRequest(int,int)"/>.
+</para>
+<para>
+To get the size a widget will actually request, call
+<see cref="Widget.Measure(GISharp.Lib.Gtk.Orientation,int,out int,out int,out int,out int)"/> instead of this function.
+</para>
+</remarks>
+<param name="width">
+return location for width
+</param>
+<param name="height">
+return location for height
+</param>
+</member>
+
+<member name='Widget.GetTemplateChild(GISharp.Runtime.GType,string)'>
+<summary>
+Fetches an object build from the template XML for <paramref name="widgetType"/> in
+the widget.
+</summary>
+<remarks>
+<para>
+This will only report children which were previously declared
+with <c>Gtk.WidgetClass.bind_template_child_full</c> or one of its
+variants.
+</para>
+<para>
+This function is only meant to be called for code which is private
+to the <paramref name="widgetType"/> which declared the child and is meant for language
+bindings which cannot easily make use of the GObject structure offsets.
+</para>
+</remarks>
+<param name="widgetType">
+The type of the widget class that defines the child in the template
+</param>
+<param name="name">
+ID of the child defined in the template XML
+</param>
+<returns>
+the object built in the template XML with
+  the id <paramref name="name"/>
+</returns>
+</member>
+
+<member name='Widget.GrabFocus()'>
+<summary>
+Causes this instance to have the keyboard focus for the window
+that it belongs to.
+</summary>
+<remarks>
+<para>
+If this instance is not focusable, or its <c>Gtk.Widget.grab_focus</c>
+implementation cannot transfer the focus to a descendant of this instance
+that is focusable, it will not take focus and false will be returned.
+</para>
+<para>
+Calling <see cref="Widget.GrabFocus()"/> on an already focused widget
+is allowed, should not have an effect, and return true.
+</para>
+</remarks>
+<returns>
+true if focus is now inside this instance
+</returns>
+</member>
+
+<member name='Widget.HasCssClass(string)'>
+<summary>
+Returns whether a style class is currently applied to the widget.
+</summary>
+<param name="cssClass">
+style class, without the leading period
+</param>
+<returns>
+true if <paramref name="cssClass"/> is currently applied to this instance
+</returns>
+</member>
+
+<member name='Widget.HasVisibleFocus()'>
+<summary>
+Determines if the widget should show a visible indication that
+it has the global input focus.
+</summary>
+<remarks>
+<para>
+This is a convenience function that takes into account whether
+focus indication should currently be shown in the toplevel window
+of this instance. See <see cref="Window.FocusVisible"/> for more
+information about focus indication.
+</para>
+<para>
+To find out if the widget has the global input focus, use
+<see cref="Widget.HasFocus"/>.
+</para>
+</remarks>
+<returns>
+true if the widget should display a “focus rectangle”
+</returns>
+</member>
+
+<member name='Widget.Hide()'>
+<summary>
+Reverses the effects of [method.Gtk.Widget.show].
+</summary>
+<remarks>
+<para>
+This is causing the widget to be hidden (invisible to the user).
+</para>
+</remarks>
+</member>
+
+<member name='Widget.InDestruction()'>
+<summary>
+Returns whether the widget is currently being destroyed.
+</summary>
+<remarks>
+<para>
+This information can sometimes be used to avoid doing
+unnecessary work.
+</para>
+</remarks>
+<returns>
+true if this instance is being destroyed
+</returns>
+</member>
+
+<member name='Widget.InitTemplate()'>
+<summary>
+Creates and initializes child widgets defined in templates.
+</summary>
+<remarks>
+<para>
+This function must be called in the instance initializer
+for any class which assigned itself a template using
+<c>Gtk.WidgetClass.set_template</c>.
+</para>
+<para>
+It is important to call this function in the instance initializer
+of a widget subclass and not in `GObject.constructed()` or
+`GObject.constructor()` for two reasons:
+</para>
+<para>
+ - derived widgets will assume that the composite widgets
+   defined by its parent classes have been created in their
+   relative instance initializers
+ - when calling `g_object_new()` on a widget with composite templates,
+   it’s important to build the composite widgets before the construct
+   properties are set. Properties passed to `g_object_new()` should
+   take precedence over properties set in the private template XML
+</para>
+<para>
+A good rule of thumb is to call this function as the first thing in
+an instance initialization function.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.InsertActionGroup(string,GISharp.Lib.Gio.IActionGroup?)'>
+<summary>
+Inserts an action group into the widget's actions.
+</summary>
+<remarks>
+<para>
+Children of this instance that implement <see cref="IActionable"/> can
+then be associated with actions in <paramref name="group"/> by setting their
+“action-name” to <c>prefix</c>.`action-name`.
+</para>
+<para>
+Note that inheritance is defined for individual actions. I.e.
+even if you insert a group with prefix <c>prefix</c>, actions with
+the same prefix will still be inherited from the parent, unless
+the group contains an action with the same name.
+</para>
+<para>
+If <paramref name="group"/> is `NULL`, a previously inserted group for <paramref name="name"/> is
+removed from this instance.
+</para>
+</remarks>
+<param name="name">
+the prefix for actions in <paramref name="group"/>
+</param>
+<param name="group">
+an action group
+</param>
+</member>
+
+<member name='Widget.InsertAfter(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Sets the parent widget of the widget.
+</summary>
+<remarks>
+<para>
+In contrast to <see cref="Widget.Parent"/>, this function
+inserts this instance at a specific position into the list of children
+of the <paramref name="parent"/> widget.
+</para>
+<para>
+It will be placed after <paramref name="previousSibling"/>, or at the beginning if
+<paramref name="previousSibling"/> is `NULL`.
+</para>
+<para>
+After calling this function, `gtk_widget_get_prev_sibling (widget)`
+will return <paramref name="previousSibling"/>.
+</para>
+<para>
+If <paramref name="parent"/> is already set as the parent widget of this instance, this
+function can also be used to reorder this instance in the child widget
+list of <paramref name="parent"/>.
+</para>
+<para>
+This function is primarily meant for widget implementations; if you are
+just using a widget, you *must* use its own API for adding children.
+</para>
+</remarks>
+<param name="parent">
+the parent widget to insert this instance into
+</param>
+<param name="previousSibling">
+the new previous sibling of this instance
+</param>
+</member>
+
+<member name='Widget.InsertBefore(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Sets the parent widget of the widget.
+</summary>
+<remarks>
+<para>
+In contrast to <see cref="Widget.Parent"/>, this function
+inserts this instance at a specific position into the list of children
+of the <paramref name="parent"/> widget.
+</para>
+<para>
+It will be placed before <paramref name="nextSibling"/>, or at the end if
+<paramref name="nextSibling"/> is `NULL`.
+</para>
+<para>
+After calling this function, `gtk_widget_get_next_sibling (widget)`
+will return <paramref name="nextSibling"/>.
+</para>
+<para>
+If <paramref name="parent"/> is already set as the parent widget of this instance, this function
+can also be used to reorder this instance in the child widget list of <paramref name="parent"/>.
+</para>
+<para>
+This function is primarily meant for widget implementations; if you are
+just using a widget, you *must* use its own API for adding children.
+</para>
+</remarks>
+<param name="parent">
+the parent widget to insert this instance into
+</param>
+<param name="nextSibling">
+the new next sibling of this instance
+</param>
+</member>
+
+<member name='Widget.IsAncestor(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Determines whether the widget is a descendent of <paramref name="ancestor"/>.
+</summary>
+<param name="ancestor">
+another `GtkWidget`
+</param>
+<returns>
+true if <paramref name="ancestor"/> contains this instance as a child,
+  grandchild, great grandchild, etc
+</returns>
+</member>
+
+<member name='Widget.KeynavFailed(GISharp.Lib.Gtk.DirectionType)'>
+<summary>
+Emits the <c>Gtk.Widget::keynav-failed</c> signal on the widget.
+</summary>
+<remarks>
+<para>
+This function should be called whenever keyboard navigation
+within a single widget hits a boundary.
+</para>
+<para>
+The return value of this function should be interpreted
+in a way similar to the return value of
+<see cref="Widget.ChildFocus(GISharp.Lib.Gtk.DirectionType)"/>. When true is returned,
+stay in the widget, the failed keyboard navigation is ok
+and/or there is nowhere we can/should move the focus to.
+When false is returned, the caller should continue with
+keyboard navigation outside the widget, e.g. by calling
+<see cref="Widget.ChildFocus(GISharp.Lib.Gtk.DirectionType)"/> on the widget’s toplevel.
+</para>
+<para>
+The default <c>Gtk.Widget::keynav-failed</c> handler returns
+false for <c>Gtk.DirectionType.tab-forward</c> and
+<c>Gtk.DirectionType.tab-backward</c>. For the other values
+of <see cref="DirectionType"/> it returns true.
+</para>
+<para>
+Whenever the default handler returns true, it also calls
+<see cref="Widget.ErrorBell()"/> to notify the user of the
+failed keyboard navigation.
+</para>
+<para>
+A use case for providing an own implementation of `::keynav-failed`
+(either by connecting to it or by overriding it) would be a row of
+<c>Gtk.Entry</c> widgets where the user should be able to navigate
+the entire row with the cursor keys, as e.g. known from user
+interfaces that require entering license keys.
+</para>
+</remarks>
+<param name="direction">
+direction of focus movement
+</param>
+<returns>
+true if stopping keyboard navigation is fine, false
+  if the emitting widget should try to handle the keyboard
+  navigation attempt in its parent widget
+</returns>
+</member>
+
+<member name='Widget.ListMnemonicLabels()'>
+<summary>
+Returns the widgets for which this widget is the target of a
+mnemonic.
+</summary>
+<remarks>
+<para>
+Typically, these widgets will be labels. See, for example,
+<see cref="Label.MnemonicWidget"/>.
+</para>
+<para>
+The widgets in the list are not individually referenced.
+If you want to iterate through the list and perform actions
+involving callbacks that might destroy the widgets, you
+must call `g_list_foreach (result, (GFunc)g_object_ref, NULL)`
+first, and then unref all the widgets afterwards.
+</para>
+</remarks>
+<returns>
+the list
+  of mnemonic labels
+</returns>
+</member>
+
+<member name='Widget.Map()'>
+<summary>
+Causes a widget to be mapped if it isn’t already.
+</summary>
+<remarks>
+<para>
+This function is only for use in widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Measure(GISharp.Lib.Gtk.Orientation,int,int,int,int,int)'>
+<summary>
+Measures this instance in the orientation <paramref name="orientation"/> and for the given <paramref name="forSize"/>.
+</summary>
+<remarks>
+<para>
+As an example, if <paramref name="orientation"/> is <see cref="Orientation.Horizontal"/> and <paramref name="forSize"/>
+is 300, this functions will compute the minimum and natural width of this instance
+if it is allocated at a height of 300 pixels.
+</para>
+<para>
+See [GtkWidget’s geometry management section](class.Widget.html#height-for-width-geometry-management) for
+a more details on implementing `GtkWidgetClass.measure()`.
+</para>
+</remarks>
+<param name="orientation">
+the orientation to measure
+</param>
+<param name="forSize">
+Size for the opposite of <paramref name="orientation"/>, i.e.
+  if <paramref name="orientation"/> is <see cref="Orientation.Horizontal"/>, this is
+  the height the widget should be measured with. The <see cref="Orientation.Vertical"/>
+  case is analogous. This way, both height-for-width and width-for-height
+  requests can be implemented. If no size is known, -1 can be passed.
+</param>
+<param name="minimum">
+location to store the minimum size
+</param>
+<param name="natural">
+location to store the natural size
+</param>
+<param name="minimumBaseline">
+location to store the baseline
+  position for the minimum size, or -1 to report no baseline
+</param>
+<param name="naturalBaseline">
+location to store the baseline
+  position for the natural size, or -1 to report no baseline
+</param>
+</member>
+
+<member name='Widget.MnemonicActivate(bool)'>
+<summary>
+Emits the <see cref="Widget.MnemonicActivateSignal"/> signal.
+</summary>
+<param name="groupCycling">
+true if there are other widgets with the same mnemonic
+</param>
+<returns>
+true if the signal has been handled
+</returns>
+</member>
+
+<member name='Widget.Pick(double,double,GISharp.Lib.Gtk.PickFlags)'>
+<summary>
+Finds the descendant of the widget closest to a point.
+</summary>
+<remarks>
+<para>
+The point (x, y) must be given in widget coordinates, so (0, 0)
+is assumed to be the top left of this instance's content area.
+</para>
+<para>
+Usually widgets will return `NULL` if the given coordinate is not
+contained in this instance checked via <see cref="Widget.Contains(double,double)"/>.
+Otherwise they will recursively try to find a child that does
+not return `NULL`. Widgets are however free to customize their
+picking algorithm.
+</para>
+<para>
+This function is used on the toplevel to determine the widget
+below the mouse cursor for purposes of hover highlighting and
+delivering events.
+</para>
+</remarks>
+<param name="x">
+x coordinate to test, relative to this instance's origin
+</param>
+<param name="y">
+y coordinate to test, relative to this instance's origin
+</param>
+<param name="flags">
+flags to influence what is picked
+</param>
+<returns>
+the widget's descendant at (x, y)
+</returns>
+</member>
+
+<member name='Widget.QueueAllocate()'>
+<summary>
+Flags the widget for a rerun of the <c>Gtk.Widget.size_allocate</c>
+function.
+</summary>
+<remarks>
+<para>
+Use this function instead of <see cref="Widget.QueueResize()"/>
+when this instance's size request didn't change but it wants to
+reposition its contents.
+</para>
+<para>
+An example user of this function is <see cref="Widget.Halign"/>.
+</para>
+<para>
+This function is only for use in widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.QueueDraw()'>
+<summary>
+Schedules this widget to be redrawn.
+</summary>
+<remarks>
+<para>
+The redraw will happen in the paint phase
+of the current or the next frame.
+</para>
+<para>
+This means this instance's <c>Gtk.Widget.snapshot</c>
+implementation will be called.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.QueueResize()'>
+<summary>
+Flags a widget to have its size renegotiated.
+</summary>
+<remarks>
+<para>
+This should be called when a widget for some reason has a new
+size request. For example, when you change the text in a
+<see cref="Label"/>, the label queues a resize to ensure there’s
+enough space for the new text.
+</para>
+<para>
+Note that you cannot call <see cref="Widget.QueueResize()"/> on a widget
+from inside its implementation of the <c>Gtk.Widget.size_allocate</c>
+virtual method. Calls to <see cref="Widget.QueueResize()"/> from inside
+<c>Gtk.Widget.size_allocate</c> will be silently ignored.
+</para>
+<para>
+This function is only for use in widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Realize()'>
+<summary>
+Creates the GDK resources associated with a widget.
+</summary>
+<remarks>
+<para>
+Normally realization happens implicitly; if you show a widget
+and all its parent containers, then the widget will be realized
+and mapped automatically.
+</para>
+<para>
+Realizing a widget requires all the widget’s parent widgets to be
+realized; calling this function realizes the widget’s parents
+in addition to this instance itself. If a widget is not yet inside a
+toplevel window when you realize it, bad things will happen.
+</para>
+<para>
+This function is primarily used in widget implementations, and
+isn’t very useful otherwise. Many times when you think you might
+need it, a better approach is to connect to a signal that will be
+called after the widget is realized automatically, such as
+<see cref="Widget.RealizeSignal"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.RemoveCssClass(string)'>
+<summary>
+Removes a style from the widget.
+</summary>
+<remarks>
+<para>
+After this, the style of this instance will stop matching for <paramref name="cssClass"/>.
+</para>
+</remarks>
+<param name="cssClass">
+style class to remove from this instance, without the leading period
+</param>
+</member>
+
+<member name='Widget.RemoveMnemonicLabel(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a widget from the list of mnemonic labels for this widget.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.ListMnemonicLabels()"/>.
+</para>
+<para>
+The widget must have previously been added to the list with
+<see cref="Widget.AddMnemonicLabel(GISharp.Lib.Gtk.Widget)"/>.
+</para>
+</remarks>
+<param name="label">
+a widget that is a mnemonic label for this instance
+</param>
+</member>
+
+<member name='Widget.RemoveTickCallback(uint)'>
+<summary>
+Removes a tick callback previously registered with
+<c>Gtk.Widget.add_tick_callback</c>.
+</summary>
+<param name="id">
+an ID returned by <c>Gtk.Widget.add_tick_callback</c>
+</param>
+</member>
+
+<member name='Widget.SetCursorFromName(string?)'>
+<summary>
+Sets the cursor to be shown when the pointer hovers over
+the widget.
+</summary>
+<remarks>
+<para>
+This is a utility function that creates a cursor via
+<see cref="Gdk.Cursor.Cursor(string,GISharp.Lib.Gdk.Cursor)"/> and then sets it on this instance
+with <see cref="Widget.Cursor"/>. See those functions for
+details.
+</para>
+<para>
+On top of that, this function allows <paramref name="name"/> to be `NULL`, which
+will do the same as calling <see cref="Widget.Cursor"/>
+with a `NULL` cursor.
+</para>
+</remarks>
+<param name="name">
+the name of the cursor
+</param>
+</member>
+
+<member name='Widget.SetSizeRequest(int,int)'>
+<summary>
+Sets the minimum size of the widget.
+</summary>
+<remarks>
+<para>
+That is, the widget’s size request will be at least <paramref name="width"/>
+by <paramref name="height"/>. You can use this function to force a widget to
+be larger than it normally would be.
+</para>
+<para>
+In most cases, <see cref="Window.SetDefaultSize(int,int)"/> is a better
+choice for toplevel windows than this function; setting the default
+size will still allow users to shrink the window. Setting the size
+request will force them to leave the window at least as large as
+the size request.
+</para>
+<para>
+Note the inherent danger of setting any fixed size - themes,
+translations into other languages, different fonts, and user action
+can all change the appropriate size for a given widget. So, it is
+basically impossible to hardcode a size that will always work.
+</para>
+<para>
+The size request of a widget is the smallest size a widget can
+accept while still functioning well and drawing itself correctly.
+However in some strange cases a widget may be allocated less than
+its requested size, and in many cases a widget may be allocated more
+space than it requested.
+</para>
+<para>
+If the size request in a given direction is -1 (unset), then
+the “natural” size request of the widget will be used instead.
+</para>
+<para>
+The size request set here does not include any margin from the
+properties
+<see cref="Widget.MarginStart"/>,
+<see cref="Widget.MarginEnd"/>,
+<see cref="Widget.MarginTop"/>, and
+<see cref="Widget.MarginBottom"/>, but it does include pretty
+much all other padding or border properties set by any subclass
+of `GtkWidget`.
+</para>
+</remarks>
+<param name="width">
+width this instance should request, or -1 to unset
+</param>
+<param name="height">
+height this instance should request, or -1 to unset
+</param>
+</member>
+
+<member name='Widget.SetStateFlags(GISharp.Lib.Gtk.StateFlags,bool)'>
+<summary>
+Turns on flag values in the current widget state.
+</summary>
+<remarks>
+<para>
+Typical widget states are insensitive, prelighted, etc.
+</para>
+<para>
+This function accepts the values <c>Gtk.StateFlags.dir-ltr</c> and
+<c>Gtk.StateFlags.dir-rtl</c> but ignores them. If you want to set
+the widget's direction, use <see cref="Widget.Direction"/>.
+</para>
+<para>
+This function is for use in widget implementations.
+</para>
+</remarks>
+<param name="flags">
+state flags to turn on
+</param>
+<param name="clear">
+whether to clear state before turning on <paramref name="flags"/>
+</param>
+</member>
+
+<member name='Widget.ShouldLayout()'>
+<summary>
+Returns whether the widget should contribute to
+the measuring and allocation of its parent.
+</summary>
+<remarks>
+<para>
+This is false for invisible children, but also
+for children that have their own surface, such
+as <c>Gtk.Popover</c> instances.
+</para>
+</remarks>
+<returns>
+true if child should be included in
+  measuring and allocating
+</returns>
+</member>
+
+<member name='Widget.Show()'>
+<summary>
+Flags a widget to be displayed.
+</summary>
+<remarks>
+<para>
+Any widget that isn’t shown will not appear on the screen.
+</para>
+<para>
+Remember that you have to show the containers containing a widget,
+in addition to the widget itself, before it will appear onscreen.
+</para>
+<para>
+When a toplevel widget is shown, it is immediately realized and
+mapped; other shown widgets are realized and mapped when their
+toplevel widget is realized and mapped.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.TryTranslateCoordinates(GISharp.Lib.Gtk.Widget,double,double,double,double)'>
+<summary>
+Translates coordinates relative to this instance’s allocation
+to coordinates relative to <paramref name="destWidget"/>’s allocations.
+</summary>
+<remarks>
+<para>
+In order to perform this operation, both widget must share
+a common ancestor. If that is not the case, <paramref name="destX"/> and <paramref name="destY"/>
+are set to 0 and false is returned.
+</para>
+</remarks>
+<param name="destWidget">
+another widget
+</param>
+<param name="srcX">
+X position in widget coordinates of this instance
+</param>
+<param name="srcY">
+Y position in widget coordinates of this instance
+</param>
+<param name="destX">
+location to store X position in widget coordinates of <paramref name="destWidget"/>
+</param>
+<param name="destY">
+location to store Y position in widget coordinates of <paramref name="destWidget"/>
+</param>
+<returns>
+true if this instance and <paramref name="destWidget"/> have a common
+  ancestor, false otherwise
+</returns>
+</member>
+
+<member name='Widget.TriggerTooltipQuery()'>
+<summary>
+Triggers a tooltip query on the display of the widget.
+</summary>
+</member>
+
+<member name='Widget.Unmap()'>
+<summary>
+Causes a widget to be unmapped if it’s currently mapped.
+</summary>
+<remarks>
+<para>
+This function is only for use in widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Unparent()'>
+<summary>
+Removes this instance from its parent.
+</summary>
+<remarks>
+<para>
+This function is only for use in widget implementations,
+typically in dispose.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.Unrealize()'>
+<summary>
+Causes a widget to be unrealized.
+</summary>
+<remarks>
+<para>
+This frees all GDK resources associated with the widget.
+</para>
+<para>
+This function is only useful in widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.UnsetStateFlags(GISharp.Lib.Gtk.StateFlags)'>
+<summary>
+Turns off flag values for the current widget state.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.SetStateFlags(GISharp.Lib.Gtk.StateFlags,bool)"/>.
+</para>
+<para>
+This function is for use in widget implementations.
+</para>
+</remarks>
+<param name="flags">
+state flags to turn off
+</param>
+</member>
+
+<member name='Widget.DoContains(double,double)'>
+<summary>
+Tests if a given point is contained in the widget.
+</summary>
+<remarks>
+<para>
+The coordinates for (x, y) must be in widget coordinates, so
+(0, 0) is assumed to be the top left of this instance's content area.
+</para>
+</remarks>
+<param name="x">
+X coordinate to test, relative to this instance's origin
+</param>
+<param name="y">
+Y coordinate to test, relative to this instance's origin
+</param>
+<returns>
+true if this instance contains the point (x, y)
+</returns>
+</member>
+
+<member name='Widget.DoDirectionChanged(GISharp.Lib.Gtk.TextDirection)'>
+<summary>
+Signal emitted when the text direction of a
+  widget changes.
+</summary>
+</member>
+
+<member name='Widget.DoFocus(GISharp.Lib.Gtk.DirectionType)'>
+<summary>
+Vfunc for <see cref="Widget.ChildFocus(GISharp.Lib.Gtk.DirectionType)"/>
+</summary>
+</member>
+
+<member name='Widget.DoGetRequestMode()'>
+<summary>
+Gets whether the widget prefers a height-for-width layout
+or a width-for-height layout.
+</summary>
+<remarks>
+<para>
+Single-child widgets generally propagate the preference of
+their child, more complex widgets need to request something
+either in context of their children or in context of their
+allocation capabilities.
+</para>
+</remarks>
+<returns>
+The `GtkSizeRequestMode` preferred by this instance.
+</returns>
+</member>
+
+<member name='Widget.DoGrabFocus()'>
+<summary>
+Causes this instance to have the keyboard focus for the window
+that it belongs to.
+</summary>
+<remarks>
+<para>
+If this instance is not focusable, or its <c>Gtk.Widget.grab_focus</c>
+implementation cannot transfer the focus to a descendant of this instance
+that is focusable, it will not take focus and false will be returned.
+</para>
+<para>
+Calling <see cref="Widget.GrabFocus()"/> on an already focused widget
+is allowed, should not have an effect, and return true.
+</para>
+</remarks>
+<returns>
+true if focus is now inside this instance
+</returns>
+</member>
+
+<member name='Widget.DoHide()'>
+<summary>
+Reverses the effects of [method.Gtk.Widget.show].
+</summary>
+<remarks>
+<para>
+This is causing the widget to be hidden (invisible to the user).
+</para>
+</remarks>
+</member>
+
+<member name='Widget.DoKeynavFailed(GISharp.Lib.Gtk.DirectionType)'>
+<summary>
+Emits the <c>Gtk.Widget::keynav-failed</c> signal on the widget.
+</summary>
+<remarks>
+<para>
+This function should be called whenever keyboard navigation
+within a single widget hits a boundary.
+</para>
+<para>
+The return value of this function should be interpreted
+in a way similar to the return value of
+<see cref="Widget.ChildFocus(GISharp.Lib.Gtk.DirectionType)"/>. When true is returned,
+stay in the widget, the failed keyboard navigation is ok
+and/or there is nowhere we can/should move the focus to.
+When false is returned, the caller should continue with
+keyboard navigation outside the widget, e.g. by calling
+<see cref="Widget.ChildFocus(GISharp.Lib.Gtk.DirectionType)"/> on the widget’s toplevel.
+</para>
+<para>
+The default <c>Gtk.Widget::keynav-failed</c> handler returns
+false for <c>Gtk.DirectionType.tab-forward</c> and
+<c>Gtk.DirectionType.tab-backward</c>. For the other values
+of <see cref="DirectionType"/> it returns true.
+</para>
+<para>
+Whenever the default handler returns true, it also calls
+<see cref="Widget.ErrorBell()"/> to notify the user of the
+failed keyboard navigation.
+</para>
+<para>
+A use case for providing an own implementation of `::keynav-failed`
+(either by connecting to it or by overriding it) would be a row of
+<c>Gtk.Entry</c> widgets where the user should be able to navigate
+the entire row with the cursor keys, as e.g. known from user
+interfaces that require entering license keys.
+</para>
+</remarks>
+<param name="direction">
+direction of focus movement
+</param>
+<returns>
+true if stopping keyboard navigation is fine, false
+  if the emitting widget should try to handle the keyboard
+  navigation attempt in its parent widget
+</returns>
+</member>
+
+<member name='Widget.DoMap()'>
+<summary>
+Causes a widget to be mapped if it isn’t already.
+</summary>
+<remarks>
+<para>
+This function is only for use in widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.DoMeasure(GISharp.Lib.Gtk.Orientation,int,int,int,int,int)'>
+<summary>
+Measures this instance in the orientation <paramref name="orientation"/> and for the given <paramref name="forSize"/>.
+</summary>
+<remarks>
+<para>
+As an example, if <paramref name="orientation"/> is <see cref="Orientation.Horizontal"/> and <paramref name="forSize"/>
+is 300, this functions will compute the minimum and natural width of this instance
+if it is allocated at a height of 300 pixels.
+</para>
+<para>
+See [GtkWidget’s geometry management section](class.Widget.html#height-for-width-geometry-management) for
+a more details on implementing `GtkWidgetClass.measure()`.
+</para>
+</remarks>
+<param name="orientation">
+the orientation to measure
+</param>
+<param name="forSize">
+Size for the opposite of <paramref name="orientation"/>, i.e.
+  if <paramref name="orientation"/> is <see cref="Orientation.Horizontal"/>, this is
+  the height the widget should be measured with. The <see cref="Orientation.Vertical"/>
+  case is analogous. This way, both height-for-width and width-for-height
+  requests can be implemented. If no size is known, -1 can be passed.
+</param>
+<param name="minimum">
+location to store the minimum size
+</param>
+<param name="natural">
+location to store the natural size
+</param>
+<param name="minimumBaseline">
+location to store the baseline
+  position for the minimum size, or -1 to report no baseline
+</param>
+<param name="naturalBaseline">
+location to store the baseline
+  position for the natural size, or -1 to report no baseline
+</param>
+</member>
+
+<member name='Widget.DoMnemonicActivate(bool)'>
+<summary>
+Emits the <see cref="Widget.MnemonicActivateSignal"/> signal.
+</summary>
+<param name="groupCycling">
+true if there are other widgets with the same mnemonic
+</param>
+<returns>
+true if the signal has been handled
+</returns>
+</member>
+
+<member name='Widget.DoMoveFocus(GISharp.Lib.Gtk.DirectionType)'>
+<summary>
+Signal emitted when a change of focus is requested
+</summary>
+</member>
+
+<member name='Widget.DoRealize()'>
+<summary>
+Creates the GDK resources associated with a widget.
+</summary>
+<remarks>
+<para>
+Normally realization happens implicitly; if you show a widget
+and all its parent containers, then the widget will be realized
+and mapped automatically.
+</para>
+<para>
+Realizing a widget requires all the widget’s parent widgets to be
+realized; calling this function realizes the widget’s parents
+in addition to this instance itself. If a widget is not yet inside a
+toplevel window when you realize it, bad things will happen.
+</para>
+<para>
+This function is primarily used in widget implementations, and
+isn’t very useful otherwise. Many times when you think you might
+need it, a better approach is to connect to a signal that will be
+called after the widget is realized automatically, such as
+<see cref="Widget.RealizeSignal"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.DoRoot()'>
+<summary>
+Called when the widget gets added to a `GtkRoot` widget. Must
+  chain up
+</summary>
+</member>
+
+<member name='Widget.DoSetFocusChild(GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Set the focus child of the widget.
+</summary>
+<remarks>
+<para>
+This function is only suitable for widget implementations.
+If you want a certain widget to get the input focus, call
+<see cref="Widget.GrabFocus()"/> on it.
+</para>
+</remarks>
+<param name="child">
+a direct child widget of this instance
+  or `NULL` to unset the focus child
+</param>
+</member>
+
+<member name='Widget.DoShow()'>
+<summary>
+Flags a widget to be displayed.
+</summary>
+<remarks>
+<para>
+Any widget that isn’t shown will not appear on the screen.
+</para>
+<para>
+Remember that you have to show the containers containing a widget,
+in addition to the widget itself, before it will appear onscreen.
+</para>
+<para>
+When a toplevel widget is shown, it is immediately realized and
+mapped; other shown widgets are realized and mapped when their
+toplevel widget is realized and mapped.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.DoSizeAllocate(int,int,int)'>
+<summary>
+Called to set the allocation, if the widget does
+  not have a layout manager.
+</summary>
+</member>
+
+<member name='Widget.DoStateFlagsChanged(GISharp.Lib.Gtk.StateFlags)'>
+<summary>
+Signal emitted when the widget state changes,
+  see <see cref="Widget.StateFlags"/>.
+</summary>
+</member>
+
+<member name='Widget.DoSystemSettingChanged(GISharp.Lib.Gtk.SystemSetting)'>
+<summary>
+Emitted when a system setting was changed. Must chain up.
+</summary>
+</member>
+
+<member name='Widget.DoUnmap()'>
+<summary>
+Causes a widget to be unmapped if it’s currently mapped.
+</summary>
+<remarks>
+<para>
+This function is only for use in widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.DoUnrealize()'>
+<summary>
+Causes a widget to be unrealized.
+</summary>
+<remarks>
+<para>
+This frees all GDK resources associated with the widget.
+</para>
+<para>
+This function is only useful in widget implementations.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.DoUnroot()'>
+<summary>
+Called when the widget is about to be removed from its
+  `GtkRoot` widget. Must chain up
+</summary>
+</member>
+
+<member name='Widget'>
+<summary>
+The base class for all widgets.
+</summary>
+<remarks>
+<para>
+It manages the widget lifecycle, layout, states and style.
+</para>
+<para>
+### Height-for-width Geometry Management
+</para>
+<para>
+GTK uses a height-for-width (and width-for-height) geometry management
+system. Height-for-width means that a widget can change how much
+vertical space it needs, depending on the amount of horizontal space
+that it is given (and similar for width-for-height). The most common
+example is a label that reflows to fill up the available width, wraps
+to fewer lines, and therefore needs less height.
+</para>
+<para>
+Height-for-width geometry management is implemented in GTK by way
+of two virtual methods:
+</para>
+<para>
+- <c>Gtk.Widget.get_request_mode</c>
+- <c>Gtk.Widget.measure</c>
+</para>
+<para>
+There are some important things to keep in mind when implementing
+height-for-width and when using it in widget implementations.
+</para>
+<para>
+If you implement a direct `GtkWidget` subclass that supports
+height-for-width or width-for-height geometry management for itself
+or its child widgets, the <c>Gtk.Widget.get_request_mode</c> virtual
+function must be implemented as well and return the widget's preferred
+request mode. The default implementation of this virtual function
+returns <see cref="SizeRequestMode.ConstantSize"/>, which means that the widget will
+only ever get -1 passed as the for_size value to its
+<c>Gtk.Widget.measure</c> implementation.
+</para>
+<para>
+The geometry management system will query a widget hierarchy in
+only one orientation at a time. When widgets are initially queried
+for their minimum sizes it is generally done in two initial passes
+in the <see cref="SizeRequestMode"/> chosen by the toplevel.
+</para>
+<para>
+For example, when queried in the normal <see cref="SizeRequestMode.HeightForWidth"/> mode:
+</para>
+<para>
+First, the default minimum and natural width for each widget
+in the interface will be computed using <see cref="Widget.Measure(GISharp.Lib.Gtk.Orientation,int,out int,out int,out int,out int)"/> with an
+orientation of <see cref="Orientation.Horizontal"/> and a for_size of -1.
+Because the preferred widths for each widget depend on the preferred
+widths of their children, this information propagates up the hierarchy,
+and finally a minimum and natural width is determined for the entire
+toplevel. Next, the toplevel will use the minimum width to query for the
+minimum height contextual to that width using <see cref="Widget.Measure(GISharp.Lib.Gtk.Orientation,int,out int,out int,out int,out int)"/> with an
+orientation of <see cref="Orientation.Vertical"/> and a for_size of the just computed
+width. This will also be a highly recursive operation. The minimum height
+for the minimum width is normally used to set the minimum size constraint
+on the toplevel.
+</para>
+<para>
+After the toplevel window has initially requested its size in both
+dimensions it can go on to allocate itself a reasonable size (or a size
+previously specified with <see cref="Window.SetDefaultSize(int,int)"/>). During the
+recursive allocation process it’s important to note that request cycles
+will be recursively executed while widgets allocate their children.
+Each widget, once allocated a size, will go on to first share the
+space in one orientation among its children and then request each child's
+height for its target allocated width or its width for allocated height,
+depending. In this way a widget will typically be requested its size
+a number of times before actually being allocated a size. The size a
+widget is finally allocated can of course differ from the size it has
+requested. For this reason, `GtkWidget` caches a  small number of results
+to avoid re-querying for the same sizes in one allocation cycle.
+</para>
+<para>
+If a widget does move content around to intelligently use up the
+allocated size then it must support the request in both
+`GtkSizeRequestMode`s even if the widget in question only
+trades sizes in a single orientation.
+</para>
+<para>
+For instance, a <see cref="Label"/> that does height-for-width word wrapping
+will not expect to have <c>Gtk.Widget.measure</c> with an orientation of
+<see cref="Orientation.Vertical"/> called because that call is specific to a
+width-for-height request. In this case the label must return the height
+required for its own minimum possible width. By following this rule any
+widget that handles height-for-width or width-for-height requests will
+always be allocated at least enough space to fit its own content.
+</para>
+<para>
+Here are some examples of how a <see cref="SizeRequestMode.HeightForWidth"/> widget
+generally deals with width-for-height requests:
+</para>
+<para>
+```c
+static void
+foo_widget_measure (GtkWidget      *widget,
+                    GtkOrientation  orientation,
+                    int             for_size,
+                    int            *minimum_size,
+                    int            *natural_size,
+                    int            *minimum_baseline,
+                    int            *natural_baseline)
+{
+  if (orientation == GTK_ORIENTATION_HORIZONTAL)
+    {
+      // Calculate minimum and natural width
+    }
+  else // VERTICAL
+    {
+      if (i_am_in_height_for_width_mode)
+        {
+          int min_width, dummy;
+</para>
+<para>
+          // First, get the minimum width of our widget
+          GTK_WIDGET_GET_CLASS (widget)-&gt;measure (widget, GTK_ORIENTATION_HORIZONTAL, -1,
+                                                  &amp;min_width, &amp;dummy, &amp;dummy, &amp;dummy);
+</para>
+<para>
+          // Now use the minimum width to retrieve the minimum and natural height to display
+          // that width.
+          GTK_WIDGET_GET_CLASS (widget)-&gt;measure (widget, GTK_ORIENTATION_VERTICAL, min_width,
+                                                  minimum_size, natural_size, &amp;dummy, &amp;dummy);
+        }
+      else
+        {
+          // ... some widgets do both.
+        }
+    }
+}
+```
+</para>
+<para>
+Often a widget needs to get its own request during size request or
+allocation. For example, when computing height it may need to also
+compute width. Or when deciding how to use an allocation, the widget
+may need to know its natural size. In these cases, the widget should
+be careful to call its virtual methods directly, like in the code
+example above.
+</para>
+<para>
+It will not work to use the wrapper function <see cref="Widget.Measure(GISharp.Lib.Gtk.Orientation,int,out int,out int,out int,out int)"/>
+inside your own <c>Gtk.Widget.size_allocate</c> implementation.
+These return a request adjusted by <c>Gtk.SizeGroup</c>, the widget's
+align and expand flags, as well as its CSS style.
+</para>
+<para>
+If a widget used the wrappers inside its virtual method implementations,
+then the adjustments (such as widget margins) would be applied
+twice. GTK therefore does not allow this and will warn if you try
+to do it.
+</para>
+<para>
+Of course if you are getting the size request for another widget, such
+as a child widget, you must use <see cref="Widget.Measure(GISharp.Lib.Gtk.Orientation,int,out int,out int,out int,out int)"/>; otherwise, you
+would not properly consider widget margins, <c>Gtk.SizeGroup</c>, and
+so forth.
+</para>
+<para>
+GTK also supports baseline vertical alignment of widgets. This
+means that widgets are positioned such that the typographical baseline of
+widgets in the same row are aligned. This happens if a widget supports
+baselines, has a vertical alignment using baselines, and is inside
+a widget that supports baselines and has a natural “row” that it aligns to
+the baseline, or a baseline assigned to it by the grandparent.
+</para>
+<para>
+Baseline alignment support for a widget is also done by the
+<c>Gtk.Widget.measure</c> virtual function. It allows you to report
+both a minimum and natural size.
+</para>
+<para>
+If a widget ends up baseline aligned it will be allocated all the space in
+the parent as if it was <see cref="Align.Fill"/>, but the selected baseline can be
+found via <see cref="Widget.Baseline"/>. If the baseline has a
+value other than -1 you need to align the widget such that the baseline
+appears at the position.
+</para>
+<para>
+### GtkWidget as GtkBuildable
+</para>
+<para>
+The `GtkWidget` implementation of the `GtkBuildable` interface
+supports various custom elements to specify additional aspects of widgets
+that are not directly expressed as properties.
+</para>
+<para>
+If the widget uses a <c>Gtk.LayoutManager</c>, `GtkWidget` supports
+a custom `&lt;layout&gt;` element, used to define layout properties:
+</para>
+<para>
+```xml
+&lt;object class="GtkGrid" id="my_grid"&gt;
+  &lt;child&gt;
+    &lt;object class="GtkLabel" id="label1"&gt;
+      &lt;property name="label"&gt;Description&lt;/property&gt;
+      &lt;layout&gt;
+        &lt;property name="column"&gt;0&lt;/property&gt;
+        &lt;property name="row"&gt;0&lt;/property&gt;
+        &lt;property name="row-span"&gt;1&lt;/property&gt;
+        &lt;property name="column-span"&gt;1&lt;/property&gt;
+      &lt;/layout&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+  &lt;child&gt;
+    &lt;object class="GtkEntry" id="description_entry"&gt;
+      &lt;layout&gt;
+        &lt;property name="column"&gt;1&lt;/property&gt;
+        &lt;property name="row"&gt;0&lt;/property&gt;
+        &lt;property name="row-span"&gt;1&lt;/property&gt;
+        &lt;property name="column-span"&gt;1&lt;/property&gt;
+      &lt;/layout&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+`GtkWidget` allows style information such as style classes to
+be associated with widgets, using the custom `&lt;style&gt;` element:
+</para>
+<para>
+```xml
+&lt;object class="GtkButton" id="button1"&gt;
+  &lt;style&gt;
+    &lt;class name="my-special-button-class"/&gt;
+    &lt;class name="dark-button"/&gt;
+  &lt;/style&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+`GtkWidget` allows defining accessibility information, such as properties,
+relations, and states, using the custom `&lt;accessibility&gt;` element:
+</para>
+<para>
+```xml
+&lt;object class="GtkButton" id="button1"&gt;
+  &lt;accessibility&gt;
+    &lt;property name="label"&gt;Download&lt;/property&gt;
+    &lt;relation name="labelled-by"&gt;label1&lt;/relation&gt;
+  &lt;/accessibility&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+### Building composite widgets from template XML
+</para>
+<para>
+`GtkWidget `exposes some facilities to automate the procedure
+of creating composite widgets using "templates".
+</para>
+<para>
+To create composite widgets with `GtkBuilder` XML, one must associate
+the interface description with the widget class at class initialization
+time using <c>Gtk.WidgetClass.set_template</c>.
+</para>
+<para>
+The interface description semantics expected in composite template descriptions
+is slightly different from regular <c>Gtk.Builder</c> XML.
+</para>
+<para>
+Unlike regular interface descriptions, <c>Gtk.WidgetClass.set_template</c>
+will expect a `&lt;template&gt;` tag as a direct child of the toplevel
+`&lt;interface&gt;` tag. The `&lt;template&gt;` tag must specify the “class” attribute
+which must be the type name of the widget. Optionally, the “parent”
+attribute may be specified to specify the direct parent type of the widget
+type; this is ignored by `GtkBuilder` but can be used by UI design tools to
+introspect what kind of properties and internal children exist for a given
+type when the actual type does not exist.
+</para>
+<para>
+The XML which is contained inside the `&lt;template&gt;` tag behaves as if it were
+added to the `&lt;object&gt;` tag defining the widget itself. You may set properties
+on a widget by inserting `&lt;property&gt;` tags into the `&lt;template&gt;` tag, and also
+add `&lt;child&gt;` tags to add children and extend a widget in the normal way you
+would with `&lt;object&gt;` tags.
+</para>
+<para>
+Additionally, `&lt;object&gt;` tags can also be added before and after the initial
+`&lt;template&gt;` tag in the normal way, allowing one to define auxiliary objects
+which might be referenced by other widgets declared as children of the
+`&lt;template&gt;` tag.
+</para>
+<para>
+Since, unlike the `&lt;object&gt;` tag, the `&lt;template&gt;` tag does not contain an
+“id” attribute, if you need to refer to the instance of the object itself that
+the template will create, simply refer to the template class name in an
+applicable element content.
+</para>
+<para>
+Here is an example of a template definition, which includes an example of
+this in the `&lt;signal&gt;` tag:
+</para>
+<para>
+```xml
+&lt;interface&gt;
+  &lt;template class="FooWidget" parent="GtkBox"&gt;
+    &lt;property name="orientation"&gt;horizontal&lt;/property&gt;
+    &lt;property name="spacing"&gt;4&lt;/property&gt;
+    &lt;child&gt;
+      &lt;object class="GtkButton" id="hello_button"&gt;
+        &lt;property name="label"&gt;Hello World&lt;/property&gt;
+        &lt;signal name="clicked" handler="hello_button_clicked" object="FooWidget" swapped="yes"/&gt;
+      &lt;/object&gt;
+    &lt;/child&gt;
+    &lt;child&gt;
+      &lt;object class="GtkButton" id="goodbye_button"&gt;
+        &lt;property name="label"&gt;Goodbye World&lt;/property&gt;
+      &lt;/object&gt;
+    &lt;/child&gt;
+  &lt;/template&gt;
+&lt;/interface&gt;
+```
+</para>
+<para>
+Typically, you'll place the template fragment into a file that is
+bundled with your project, using `GResource`. In order to load the
+template, you need to call <c>Gtk.WidgetClass.set_template_from_resource</c>
+from the class initialization of your `GtkWidget` type:
+</para>
+<para>
+```c
+static void
+foo_widget_class_init (FooWidgetClass *klass)
+{
+  // ...
+</para>
+<para>
+  gtk_widget_class_set_template_from_resource (GTK_WIDGET_CLASS (klass),
+                                               "/com/example/ui/foowidget.ui");
+}
+```
+</para>
+<para>
+You will also need to call <see cref="Widget.InitTemplate()"/> from the
+instance initialization function:
+</para>
+<para>
+```c
+static void
+foo_widget_init (FooWidget *self)
+{
+  gtk_widget_init_template (GTK_WIDGET (self));
+</para>
+<para>
+  // Initialize the rest of the widget...
+}
+```
+</para>
+<para>
+as well as calling <see cref="Widget.DisposeTemplate(GISharp.Runtime.GType)"/> from the dispose
+function:
+</para>
+<para>
+```c
+static void
+foo_widget_dispose (GObject *gobject)
+{
+  FooWidget *self = FOO_WIDGET (gobject);
+</para>
+<para>
+  // Dispose objects for which you have a reference...
+</para>
+<para>
+  // Clear the template children for this widget type
+  gtk_widget_dispose_template (GTK_WIDGET (self), FOO_TYPE_WIDGET);
+</para>
+<para>
+  G_OBJECT_CLASS (foo_widget_parent_class)-&gt;dispose (gobject);
+}
+```
+</para>
+<para>
+You can access widgets defined in the template using the
+<see cref="Widget.GetTemplateChild(GISharp.Runtime.GType,string)"/> function, but you will typically declare
+a pointer in the instance private data structure of your type using the same
+name as the widget in the template definition, and call
+<c>Gtk.WidgetClass.bind_template_child_full</c> (or one of its wrapper macros
+<c>Gtk.widget_class_bind_template_child</c> and <c>Gtk.widget_class_bind_template_child_private</c>)
+with that name, e.g.
+</para>
+<para>
+```c
+typedef struct {
+  GtkWidget *hello_button;
+  GtkWidget *goodbye_button;
+} FooWidgetPrivate;
+</para>
+<para>
+G_DEFINE_TYPE_WITH_PRIVATE (FooWidget, foo_widget, GTK_TYPE_BOX)
+</para>
+<para>
+static void
+foo_widget_dispose (GObject *gobject)
+{
+  gtk_widget_dispose_template (GTK_WIDGET (gobject), FOO_TYPE_WIDGET);
+</para>
+<para>
+  G_OBJECT_CLASS (foo_widget_parent_class)-&gt;dispose (gobject);
+}
+</para>
+<para>
+static void
+foo_widget_class_init (FooWidgetClass *klass)
+{
+  // ...
+  G_OBJECT_CLASS (klass)-&gt;dispose = foo_widget_dispose;
+</para>
+<para>
+  gtk_widget_class_set_template_from_resource (GTK_WIDGET_CLASS (klass),
+                                               "/com/example/ui/foowidget.ui");
+  gtk_widget_class_bind_template_child_private (GTK_WIDGET_CLASS (klass),
+                                                FooWidget, hello_button);
+  gtk_widget_class_bind_template_child_private (GTK_WIDGET_CLASS (klass),
+                                                FooWidget, goodbye_button);
+}
+</para>
+<para>
+static void
+foo_widget_init (FooWidget *widget)
+{
+  gtk_widget_init_template (GTK_WIDGET (widget));
+}
+```
+</para>
+<para>
+You can also use <c>Gtk.WidgetClass.bind_template_callback_full</c> (or
+is wrapper macro <c>Gtk.widget_class_bind_template_callback</c>) to connect
+a signal callback defined in the template with a function visible in the
+scope of the class, e.g.
+</para>
+<para>
+```c
+// the signal handler has the instance and user data swapped
+// because of the swapped="yes" attribute in the template XML
+static void
+hello_button_clicked (FooWidget *self,
+                      GtkButton *button)
+{
+  g_print ("Hello, world!\n");
+}
+</para>
+<para>
+static void
+foo_widget_class_init (FooWidgetClass *klass)
+{
+  // ...
+  gtk_widget_class_set_template_from_resource (GTK_WIDGET_CLASS (klass),
+                                               "/com/example/ui/foowidget.ui");
+  gtk_widget_class_bind_template_callback (GTK_WIDGET_CLASS (klass), hello_button_clicked);
+}
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,32 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.AddController'>
+<summary>
+Add a `GtkShortcutController` to be managed.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.RemoveController'>
+<summary>
+Remove a `GtkShortcutController` that had previously
+  been added
+</summary>
+</member>
+
+<member name='ShortcutManagerInterface'>
+<summary>
+The list of functions that can be implemented for the `GtkShortcutManager`
+interface.
+</summary>
+<remarks>
+<para>
+Note that no function is mandatory to implement, the default implementation
+will work fine.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -543,7 +543,7 @@ A virtual terminal.
 
 <member name='AccessibleRole'>
 <summary>
-The accessible role for a <c>Accessible</c> implementation.
+The accessible role for a <see cref="IAccessible"/> implementation.
 </summary>
 <remarks>
 <para>

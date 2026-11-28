@@ -1,0 +1,187 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Box.BaselineChild'>
+<summary>
+Gets the value set by <see cref="Box.BaselineChild"/>.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Box.BaselinePosition'>
+<summary>
+Gets the value set by <see cref="Box.BaselinePosition"/>.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="BaselinePosition.Center"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Box.Homogeneous'>
+<summary>
+Returns whether the box is homogeneous.
+</summary>
+<remarks>
+<para>
+In a homogeneous box all children are the same size.
+</para>
+</remarks>
+</member>
+
+<member name='Box.Spacing'>
+<summary>
+Gets the value set by <see cref="Box.Spacing"/>.
+</summary>
+</member>
+
+<member name='Box.Box(GISharp.Lib.Gtk.Orientation,int)'>
+<summary>
+Creates a new box.
+</summary>
+<param name="orientation">
+the box’s orientation
+</param>
+<param name="spacing">
+the number of pixels to place between children
+</param>
+</member>
+
+<member name='Box.Append(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a child at the end.
+</summary>
+<param name="child">
+the widget to append
+</param>
+</member>
+
+<member name='Box.InsertChildAfter(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Inserts a child at a specific position.
+</summary>
+<remarks>
+<para>
+The child is added after <paramref name="sibling"/> in the list of this instance children.
+</para>
+<para>
+If <paramref name="sibling"/> is `NULL`, the <paramref name="child"/> is placed at the beginning.
+</para>
+</remarks>
+<param name="child">
+the widget to insert
+</param>
+<param name="sibling">
+the sibling after which to insert <paramref name="child"/>
+</param>
+</member>
+
+<member name='Box.Prepend(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a child at the beginning.
+</summary>
+<param name="child">
+the widget to prepend
+</param>
+</member>
+
+<member name='Box.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child widget from the box.
+</summary>
+<remarks>
+<para>
+The child must have been added before with
+<see cref="Box.Append(GISharp.Lib.Gtk.Widget)"/>, <see cref="Box.Prepend(GISharp.Lib.Gtk.Widget)"/>, or
+<see cref="Box.InsertChildAfter(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget)"/>.
+</para>
+</remarks>
+<param name="child">
+the child to remove
+</param>
+</member>
+
+<member name='Box.ReorderChildAfter(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Moves a child to a different position.
+</summary>
+<remarks>
+<para>
+The child is moved to the position after <paramref name="sibling"/> in the list
+of this instance children.
+</para>
+<para>
+If <paramref name="sibling"/> is `NULL`, the child is placed at the beginning.
+</para>
+</remarks>
+<param name="child">
+the widget to move, must be a child of this instance
+</param>
+<param name="sibling">
+the sibling to move <paramref name="child"/> after
+</param>
+</member>
+
+<member name='Box'>
+<summary>
+Arranges child widgets into a single row or column.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="box-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkBox" src="box.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Whether it is a row or column depends on the value of its
+<see cref="IOrientable.Orientation"/> property. Within the other
+dimension, all children are allocated the same size. The
+<see cref="Widget.Halign"/> and <see cref="Widget.Valign"/>
+properties can be used on the children to influence their allocation.
+</para>
+<para>
+Use repeated calls to <see cref="Box.Append(GISharp.Lib.Gtk.Widget)"/> to pack widgets into a
+`GtkBox` from start to end. Use <see cref="Box.Remove(GISharp.Lib.Gtk.Widget)"/> to remove widgets
+from the `GtkBox`. <see cref="Box.InsertChildAfter(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget)"/> can be used to add
+a child at a particular position.
+</para>
+<para>
+Use <see cref="Box.Homogeneous"/> to specify whether or not all children
+of the `GtkBox` are forced to get the same amount of space.
+</para>
+<para>
+Use <see cref="Box.Spacing"/> to determine how much space will be minimally
+placed between all children in the `GtkBox`. Note that spacing is added
+*between* the children.
+</para>
+<para>
+Use <see cref="Box.ReorderChildAfter(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget)"/> to move a child to a different
+place in the box.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkBox` uses a single CSS node with name box.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+Until GTK 4.10, `GtkBox` used the <see cref="AccessibleRole.Group"/> role.
+</para>
+<para>
+Starting from GTK 4.12, `GtkBox` uses the <see cref="AccessibleRole.Generic"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

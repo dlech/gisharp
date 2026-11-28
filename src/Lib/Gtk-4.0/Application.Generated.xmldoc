@@ -1,0 +1,529 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Application.RegisterSession'>
+<summary>
+Set this property to true to register with the session manager.
+</summary>
+<remarks>
+<para>
+This will make GTK track the session state (such as the
+<see cref="Application.ScreensaverActive"/> property).
+</para>
+</remarks>
+</member>
+
+<member name='Application.ScreensaverActive'>
+<summary>
+This property is true if GTK believes that the screensaver
+is currently active.
+</summary>
+<remarks>
+<para>
+Tracking the screensaver state is currently only supported on
+Linux.
+</para>
+</remarks>
+</member>
+
+<member name='Application.ActiveWindow'>
+<summary>
+Gets the “active” window for the application.
+</summary>
+<remarks>
+<para>
+The active window is the one that was most recently focused
+(within the application). This window may not have the focus
+at the moment if another application has it — this is just
+the most recently-focused window within this application.
+</para>
+</remarks>
+</member>
+
+<member name='Application.Windows'>
+<summary>
+Gets a list of the window associated with the application.
+</summary>
+<remarks>
+<para>
+The list is sorted by most recently focused window, such that the first
+element is the currently focused window. (Useful for choosing a parent
+for a transient window.)
+</para>
+<para>
+The list that is returned should not be modified in any way. It will
+only remain valid until the next focus change or window creation or
+deletion.
+</para>
+</remarks>
+</member>
+
+<member name='Application.Application(string?,GISharp.Lib.Gio.ApplicationFlags)'>
+<summary>
+Creates a new application instance.
+</summary>
+<remarks>
+<para>
+When using `GtkApplication`, it is not necessary to call <see cref="Initialize.Init()"/>
+manually. It is called as soon as the application gets registered as
+the primary instance.
+</para>
+<para>
+Concretely, <see cref="Initialize.Init()"/> is called in the default handler for the
+`GApplication::startup` signal. Therefore, `GtkApplication` subclasses
+should always chain up in their <c>GIO.Application.startup</c> handler
+before using any GTK API.
+</para>
+<para>
+Note that commandline arguments are not passed to <see cref="Initialize.Init()"/>.
+</para>
+<para>
+If `application_id` is not `NULL`, then it must be valid. See
+<see cref="Gio.Application.IdIsValid(string)"/>.
+</para>
+<para>
+If no application ID is given then some features (most notably application
+uniqueness) will be disabled.
+</para>
+</remarks>
+<param name="applicationId">
+The application ID
+</param>
+<param name="flags">
+the application flags
+</param>
+</member>
+
+<member name='QueryEndSignalHandler'>
+<summary>
+Emitted when the session manager is about to end the session.
+</summary>
+<remarks>
+<para>
+Applications can connect to this signal and call
+<see cref="Application.Inhibit(GISharp.Lib.Gtk.Window,GISharp.Lib.Gtk.ApplicationInhibitFlags,string)"/> with <see cref="ApplicationInhibitFlags.Logout"/>
+to delay the end of the session until state has been saved.
+</para>
+</remarks>
+<param name="application">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Application.QueryEndSignal'>
+<seealso cref="QueryEndSignalHandler"/>
+</member>
+
+<member name='WindowAddedSignalHandler'>
+<summary>
+Emitted when a window is added to an application.
+</summary>
+<remarks>
+<para>
+See <see cref="Application.AddWindow(GISharp.Lib.Gtk.Window)"/>.
+</para>
+</remarks>
+<param name="application">
+the instance on which the signal was invoked
+</param>
+<param name="window">
+the newly-added window
+</param>
+</member>
+
+<member name='Application.WindowAddedSignal'>
+<seealso cref="WindowAddedSignalHandler"/>
+</member>
+
+<member name='WindowRemovedSignalHandler'>
+<summary>
+Emitted when a window is removed from an application.
+</summary>
+<remarks>
+<para>
+This can happen as a side-effect of the window being destroyed
+or explicitly through <see cref="Application.RemoveWindow(GISharp.Lib.Gtk.Window)"/>.
+</para>
+</remarks>
+<param name="application">
+the instance on which the signal was invoked
+</param>
+<param name="window">
+the window that is being removed
+</param>
+</member>
+
+<member name='Application.WindowRemovedSignal'>
+<seealso cref="WindowRemovedSignalHandler"/>
+</member>
+
+<member name='Application.AddWindow(GISharp.Lib.Gtk.Window)'>
+<summary>
+Adds a window to the application.
+</summary>
+<remarks>
+<para>
+This call can only happen after the application has started;
+typically, you should add new application windows in response
+to the emission of the <c>GIO.Application::activate</c> signal.
+</para>
+<para>
+This call is equivalent to setting the <see cref="Window.Application"/>
+property of the window to this instance.
+</para>
+<para>
+Normally, the connection between the application and the window
+will remain until the window is destroyed, but you can explicitly
+remove it with <see cref="Application.RemoveWindow(GISharp.Lib.Gtk.Window)"/>.
+</para>
+<para>
+GTK will keep the application running as long as it has any windows.
+</para>
+</remarks>
+<param name="window">
+a window
+</param>
+</member>
+
+<member name='Application.GetAccelsForAction(string)'>
+<summary>
+Gets the accelerators that are currently associated with
+the given action.
+</summary>
+<param name="detailedActionName">
+a detailed action name, specifying an action
+  and target to obtain accelerators for
+</param>
+<returns>
+
+  accelerators for <paramref name="detailedActionName"/>
+</returns>
+</member>
+
+<member name='Application.GetActionsForAccel(string)'>
+<summary>
+Returns the list of actions (possibly empty) that the accelerator maps to.
+</summary>
+<remarks>
+<para>
+Each item in the list is a detailed action name in the usual form.
+</para>
+<para>
+This might be useful to discover if an accel already exists in
+order to prevent installation of a conflicting accelerator (from
+an accelerator editor or a plugin system, for example). Note that
+having more than one action per accelerator may not be a bad thing
+and might make sense in cases where the actions never appear in the
+same context.
+</para>
+<para>
+In case there are no actions for a given accelerator, an empty array
+is returned. `NULL` is never returned.
+</para>
+<para>
+It is a programmer error to pass an invalid accelerator string.
+</para>
+<para>
+If you are unsure, check it with <c>Gtk.accelerator_parse</c> first.
+</para>
+</remarks>
+<param name="accel">
+an accelerator that can be parsed by <c>Gtk.accelerator_parse</c>
+</param>
+<returns>
+actions for <paramref name="accel"/>
+</returns>
+</member>
+
+<member name='Application.GetWindowById(uint)'>
+<summary>
+Returns the window with the given ID.
+</summary>
+<remarks>
+<para>
+The ID of a `GtkApplicationWindow` can be retrieved with
+<see cref="ApplicationWindow.Id"/>.
+</para>
+</remarks>
+<param name="id">
+an identifier number
+</param>
+<returns>
+the window for the given ID
+</returns>
+</member>
+
+<member name='Application.Inhibit(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gtk.ApplicationInhibitFlags,string?)'>
+<summary>
+Informs the session manager that certain types of actions should be
+inhibited.
+</summary>
+<remarks>
+<para>
+This is not guaranteed to work on all platforms and for all types of
+actions.
+</para>
+<para>
+Applications should invoke this method when they begin an operation
+that should not be interrupted, such as creating a CD or DVD. The
+types of actions that may be blocked are specified by the <paramref name="flags"/>
+parameter. When the application completes the operation it should
+call <see cref="Application.Uninhibit(uint)"/> to remove the inhibitor. Note
+that an application can have multiple inhibitors, and all of them must
+be individually removed. Inhibitors are also cleared when the
+application exits.
+</para>
+<para>
+Applications should not expect that they will always be able to block
+the action. In most cases, users will be given the option to force
+the action to take place.
+</para>
+<para>
+The <paramref name="reason"/> message should be short and to the point.
+</para>
+<para>
+If a window is given, the session manager may point the user to
+this window to find out more about why the action is inhibited.
+</para>
+<para>
+The cookie that is returned by this function  should be used as an
+argument to <see cref="Application.Uninhibit(uint)"/> in order to remove
+the request.
+</para>
+</remarks>
+<param name="window">
+a window
+</param>
+<param name="flags">
+what types of actions should be inhibited
+</param>
+<param name="reason">
+a short, human-readable string that explains
+  why these operations are inhibited
+</param>
+<returns>
+A non-zero cookie that is used to uniquely identify this, or
+  0 if the platform does not support inhibiting or the request failed
+  for some reason
+</returns>
+</member>
+
+<member name='Application.ListActionDescriptions()'>
+<summary>
+Lists the detailed action names which have associated accelerators.
+</summary>
+<remarks>
+<para>
+See <see cref="Application.SetAccelsForAction(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Utf8})"/>.
+</para>
+</remarks>
+<returns>
+the detailed action names
+</returns>
+</member>
+
+<member name='Application.RemoveWindow(GISharp.Lib.Gtk.Window)'>
+<summary>
+Remove a window from the application.
+</summary>
+<remarks>
+<para>
+If the window belongs to the application then this call is
+equivalent to setting the <see cref="Window.Application"/>
+property of the window to `NULL`.
+</para>
+<para>
+The application may stop running as a result of a call to this
+function, if the window was the last window of the application.
+</para>
+</remarks>
+<param name="window">
+a window
+</param>
+</member>
+
+<member name='Application.SetAccelsForAction(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Sets zero or more keyboard accelerators that will trigger the
+given action.
+</summary>
+<remarks>
+<para>
+The first item in <paramref name="accels"/> will be the primary accelerator,
+which may be displayed in the UI.
+</para>
+<para>
+To remove all accelerators for an action, use an empty,
+zero-terminated array for <paramref name="accels"/>.
+</para>
+<para>
+For the <paramref name="detailedActionName"/>, see <see cref="Gio.IAction.ParseDetailedName(string,out string,out GISharp.Lib.GLib.Variant)"/>
+and [Gio.Action.print_detailed_name].
+</para>
+</remarks>
+<param name="detailedActionName">
+a detailed action name, specifying an action
+  and target to associate accelerators with
+</param>
+<param name="accels">
+a list of accelerators in the format
+  understood by <c>Gtk.accelerator_parse</c>
+</param>
+</member>
+
+<member name='Application.Uninhibit(uint)'>
+<summary>
+Removes an inhibitor that has been previously established.
+</summary>
+<remarks>
+<para>
+See <see cref="Application.Inhibit(GISharp.Lib.Gtk.Window,GISharp.Lib.Gtk.ApplicationInhibitFlags,string)"/>.
+</para>
+<para>
+Inhibitors are also cleared when the application exits.
+</para>
+</remarks>
+<param name="cookie">
+a cookie that was returned by <see cref="Application.Inhibit(GISharp.Lib.Gtk.Window,GISharp.Lib.Gtk.ApplicationInhibitFlags,string)"/>
+</param>
+</member>
+
+<member name='Application.DoWindowAdded(GISharp.Lib.Gtk.Window)'>
+<summary>
+Signal emitted when a `GtkWindow` is added to
+   application through <see cref="Application.AddWindow(GISharp.Lib.Gtk.Window)"/>.
+</summary>
+</member>
+
+<member name='Application.DoWindowRemoved(GISharp.Lib.Gtk.Window)'>
+<summary>
+Signal emitted when a `GtkWindow` is removed from
+   application, either as a side-effect of being destroyed or
+   explicitly through <see cref="Application.RemoveWindow(GISharp.Lib.Gtk.Window)"/>.
+</summary>
+</member>
+
+<member name='Application'>
+<summary>
+A high-level API for writing applications.
+</summary>
+<remarks>
+<para>
+`GtkApplication` supports many aspects of writing a GTK application
+in a convenient fashion, without enforcing a one-size-fits-all model.
+</para>
+<para>
+Currently, it handles GTK initialization, application uniqueness, session
+management, provides some basic scriptability and desktop shell integration
+by exporting actions and menus and manages a list of toplevel windows whose
+life-cycle is automatically tied to the life-cycle of your application.
+</para>
+<para>
+While `GtkApplication` works fine with plain <see cref="Window"/>s,
+it is recommended to use it together with <see cref="ApplicationWindow"/>.
+</para>
+<para>
+## Initialization
+</para>
+<para>
+A typical `GtkApplication` will create a window in its
+<c>GIO.Application::activate</c>, <c>GIO.Application::open</c>
+or <c>GIO.Application::command-line</c> handlers. Note that all
+of these signals may be emitted multiple times, so handlers must
+be careful to take existing windows into account.
+</para>
+<para>
+A typical ::activate handler should look like this:
+</para>
+<para>
+```
+static void
+activate (GApplication *gapp)
+{
+  GtkApplication *app = GTK_APPLICATION (gapp);
+  GtkWindow *window;
+</para>
+<para>
+  window = gtk_application_get_active_window (app);
+  if (!window)
+    window = create_window (app);
+</para>
+<para>
+  gtk_window_present (window);
+}
+```
+</para>
+<para>
+## Automatic resources
+</para>
+<para>
+`GtkApplication` will automatically load menus from the `GtkBuilder`
+resource located at "gtk/menus.ui", relative to the application's
+resource base path (see <see cref="Gio.Application.ResourceBasePath"/>).
+The menu with the ID "menubar" is taken as the application's
+menubar. Additional menus (most interesting submenus) can be named
+and accessed via <c>Gtk.Application.get_menu_by_id</c> which allows for
+dynamic population of a part of the menu structure.
+</para>
+<para>
+Note that automatic resource loading uses the resource base path
+that is set at construction time and will not work if the resource
+base path is changed at a later time.
+</para>
+<para>
+It is also possible to provide the menubar manually using
+<c>Gtk.Application.set_menubar</c>.
+</para>
+<para>
+`GtkApplication` will also automatically setup an icon search path for
+the default icon theme by appending "icons" to the resource base
+path. This allows your application to easily store its icons as
+resources. See <c>Gtk.IconTheme.add_resource_path</c> for more
+information.
+</para>
+<para>
+If there is a resource located at `gtk/help-overlay.ui` which
+defines a <c>Gtk.ShortcutsWindow</c> with ID `help_overlay` then
+`GtkApplication` associates an instance of this shortcuts window with
+each <see cref="ApplicationWindow"/> and sets up the keyboard accelerator
+&lt;kbd&gt;Control&lt;/kbd&gt;+&lt;kbd&gt;?&lt;/kbd&gt; to open it. To create a menu item that
+displays the shortcuts window, associate the item with the action
+`win.show-help-overlay`.
+</para>
+<para>
+`GtkApplication` will also automatically set the application id as the
+default window icon. Use <see cref="Window.DefaultIconName"/> or
+<see cref="Window.IconName"/> to override that behavior.
+</para>
+<para>
+# Inhibiting
+</para>
+<para>
+An application can block various ways to end the session with
+the <see cref="Application.Inhibit(GISharp.Lib.Gtk.Window,GISharp.Lib.Gtk.ApplicationInhibitFlags,string)"/> function. Typical use cases for
+this kind of inhibiting are long-running, uninterruptible operations,
+such as burning a CD or performing a disk backup. The session
+manager may not honor the inhibitor, but it can be expected to
+inform the user about the negative consequences of ending the
+session while inhibitors are present.
+</para>
+<para>
+## A simple application
+</para>
+<para>
+[A simple example](https://gitlab.gnome.org/GNOME/gtk/tree/main/examples/bp/bloatpad.c)
+is available in the GTK source code repository
+</para>
+<para>
+## See Also
+</para>
+<para>
+- [Using GtkApplication](https://developer.gnome.org/documentation/tutorials/application.html)
+- [Getting Started with GTK: Basics](getting_started.html#basics)
+</para>
+</remarks>
+</member>
+
+</declaration>

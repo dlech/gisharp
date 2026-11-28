@@ -1,0 +1,28 @@
+<declaration>
+
+<member name='IAccessibleHypertext'>
+<summary>
+An interface for accessible objects containing links.
+</summary>
+<remarks>
+<para>
+The `GtkAccessibleHypertext` interfaces is meant to be implemented by accessible
+objects that contain links. Those links don't necessarily have to be part
+of text, they can be associated with images and other things.
+</para>
+</remarks>
+</member>
+
+<member name='IAccessibleHypertextImplementation.DoGetLinkAt(uint)'>
+</member>
+
+<member name='IAccessibleHypertextImplementation.DoGetNLinks()'>
+<summary>
+Retrieve the number of links in the accessible object.
+</summary>
+<returns>
+the number of links
+</returns>
+</member>
+
+</declaration>

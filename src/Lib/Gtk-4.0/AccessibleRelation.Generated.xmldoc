@@ -209,7 +209,7 @@ This relation is managed by GTK and should not be set from application code.
 
 <member name='AccessibleRelation'>
 <summary>
-The possible accessible relations of a <c>Accessible</c>.
+The possible accessible relations of a <see cref="IAccessible"/>.
 </summary>
 <remarks>
 <para>
@@ -226,7 +226,7 @@ Initializes <paramref name="value"/> with the appropriate type for the <paramref
 <remarks>
 <para>
 This function is mostly meant for language bindings, in conjunction
-with gtk_accessible_update_relation_value().
+with <see cref="Accessible.UpdateRelation(GISharp.Lib.Gtk.IAccessible,System.ReadOnlySpan{GISharp.Lib.Gtk.AccessibleRelation},System.ReadOnlySpan{GISharp.Lib.GObject.Value})"/>.
 </para>
 </remarks>
 <param name="relation">

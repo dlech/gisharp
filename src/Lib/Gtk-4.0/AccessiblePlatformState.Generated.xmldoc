@@ -21,7 +21,7 @@ whether the accessible is active
 <member name='AccessiblePlatformState'>
 <summary>
 The various platform states which can be queried
-using <c>Gtk.Accessible.get_platform_state</c>.
+using <see cref="Accessible.GetPlatformState(GISharp.Lib.Gtk.IAccessible,GISharp.Lib.Gtk.AccessiblePlatformState)"/>.
 </summary>
 </member>
 

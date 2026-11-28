@@ -1,0 +1,48 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.GetActionName'>
+<summary>
+virtual function for <see cref="Actionable.GetActionName(GISharp.Lib.Gtk.IActionable)"/>
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetActionName'>
+<summary>
+virtual function for <see cref="Actionable.SetActionName(GISharp.Lib.Gtk.IActionable,string)"/>
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetActionTargetValue'>
+<summary>
+virtual function for <see cref="Actionable.extension(GISharp.Lib.Gtk.IActionable).ActionTargetValue"/>
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetActionTargetValue'>
+<summary>
+virtual function for <see cref="Actionable.extension(GISharp.Lib.Gtk.IActionable).ActionTargetValue"/>
+</summary>
+</member>
+
+<member name='_GetActionName'>
+</member>
+
+<member name='_SetActionName'>
+</member>
+
+<member name='_GetActionTargetValue'>
+</member>
+
+<member name='_SetActionTargetValue'>
+</member>
+
+<member name='ActionableInterface'>
+<summary>
+The interface vtable for `GtkActionable`.
+</summary>
+</member>
+
+</declaration>

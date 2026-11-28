@@ -1,0 +1,54 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.GetContents'>
+</member>
+
+<member name='UnmanagedStruct.GetContentsAt'>
+</member>
+
+<member name='UnmanagedStruct.GetCaretPosition'>
+</member>
+
+<member name='UnmanagedStruct.GetSelection'>
+</member>
+
+<member name='UnmanagedStruct.GetAttributes'>
+</member>
+
+<member name='UnmanagedStruct.GetDefaultAttributes'>
+</member>
+
+<member name='UnmanagedStruct.GetExtents'>
+</member>
+
+<member name='UnmanagedStruct.GetOffset'>
+</member>
+
+<member name='UnmanagedStruct.SetCaretPosition'>
+</member>
+
+<member name='UnmanagedStruct.SetSelection'>
+</member>
+
+<member name='_GetContents'>
+</member>
+
+<member name='_GetCaretPosition'>
+</member>
+
+<member name='_GetDefaultAttributes'>
+</member>
+
+<member name='_SetCaretPosition'>
+</member>
+
+<member name='AccessibleTextInterface'>
+<summary>
+The interface vtable for accessible objects containing text.
+</summary>
+</member>
+
+</declaration>

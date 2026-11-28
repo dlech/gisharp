@@ -1,0 +1,112 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+<summary>
+the parent class
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetId'>
+<summary>
+Stores the id attribute given in the `GtkBuilder` UI definition.
+  `GtkWidget` stores the name as object data. Implement this method if your
+  object has some notion of “ID” and it makes sense to map the XML id
+  attribute to it.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetId'>
+<summary>
+The getter corresponding to <c>setId</c>. Implement this
+  if you implement <c>setId</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.AddChild'>
+<summary>
+Adds a child. The <c>type</c> parameter can be used to
+  differentiate the kind of child. `GtkWidget` implements this
+  to add event controllers to the widget, `GtkNotebook` uses
+  the <c>type</c> to distinguish between page labels (of type "page-label")
+  and normal children.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetBuildableProperty'>
+<summary>
+Sets a property of a buildable object.
+ It is normally not necessary to implement this, g_object_set_property()
+ is used by default. `GtkWindow` implements this to delay showing itself
+ (i.e. setting the <see cref="Widget.Visible"/> property) until the whole
+ interface is created.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ConstructChild'>
+<summary>
+Constructs a child of a buildable that has been
+ specified as “constructor” in the UI definition. This can be used to
+ reference a widget created in a `&lt;ui&gt;` tag which is outside
+ of the normal GtkBuilder UI definition hierarchy.  A reference to the
+ constructed object is returned and becomes owned by the caller.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CustomTagStart'>
+<summary>
+Implement this if the buildable needs to parse
+ content below `&lt;child&gt;`. To handle an element, the implementation
+ must fill in the <c>parser</c> and <c>userData</c> and return <c>true</c>.
+ `GtkWidget` implements this to parse accessible attributes specified
+ in `&lt;accessibility&gt;` elements.
+ Note that <c>userData</c> must be freed in <c>customTagEnd</c> or <c>customFinished</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CustomTagEnd'>
+<summary>
+Called for the end tag of each custom element that is
+ handled by the buildable (see <c>customTagStart</c>).
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CustomFinished'>
+<summary>
+Called for each custom tag handled by the buildable
+ when the builder finishes parsing (see <c>customTagStart</c>)
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ParserFinished'>
+<summary>
+Called when a builder finishes the parsing
+ of a UI definition. It is normally not necessary to implement this,
+ unless you need to perform special cleanup actions. `GtkWindow` sets
+ the `GtkWidget:visible` property here.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetInternalChild'>
+<summary>
+Returns an internal child of a buildable.
+ `GtkDialog` implements this to give access to its <c>vbox</c>, making
+ it possible to add children to the vbox in a UI definition.
+ Implement this if the buildable has internal children that may
+ need to be accessed from a UI definition.
+</summary>
+</member>
+
+<member name='_SetId'>
+</member>
+
+<member name='_GetId'>
+</member>
+
+<member name='BuildableIface'>
+<summary>
+Contains methods to let `GtkBuilder` construct an object from
+a `GtkBuilder` UI definition.
+</summary>
+</member>
+
+</declaration>

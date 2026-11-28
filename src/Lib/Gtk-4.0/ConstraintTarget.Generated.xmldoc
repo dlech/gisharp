@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='IConstraintTarget'>
+<summary>
+Makes it possible to use an object as source or target in a
+<c>Gtk.Constraint</c>.
+</summary>
+<remarks>
+<para>
+Besides `GtkWidget`, it is also implemented by `GtkConstraintGuide`.
+</para>
+</remarks>
+</member>
+
+</declaration>

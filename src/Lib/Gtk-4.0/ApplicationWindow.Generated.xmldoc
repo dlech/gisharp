@@ -1,0 +1,123 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='ApplicationWindow.Id'>
+<summary>
+Returns the unique ID of the window.
+</summary>
+<remarks>
+<para>
+ If the window has not yet been added to a `GtkApplication`, returns `0`.
+</para>
+</remarks>
+</member>
+
+<member name='ApplicationWindow.ShowMenubar'>
+<summary>
+Returns whether the window will display a menubar for the app menu
+and menubar as needed.
+</summary>
+</member>
+
+<member name='ApplicationWindow.ApplicationWindow(GISharp.Lib.Gtk.Application)'>
+<summary>
+Creates a new `GtkApplicationWindow`.
+</summary>
+<param name="application">
+an application
+</param>
+</member>
+
+<member name='ApplicationWindow'>
+<summary>
+A `GtkWindow` subclass that integrates with `GtkApplication`.
+</summary>
+<remarks>
+<para>
+Notably, `GtkApplicationWindow` can handle an application menubar.
+</para>
+<para>
+This class implements the <see cref="Gio.IActionGroup"/> and <see cref="Gio.IActionMap"/>
+interfaces, to let you add window-specific actions that will be exported
+by the associated <see cref="Application"/>, together with its application-wide
+actions. Window-specific actions are prefixed with the “win.”
+prefix and application-wide actions are prefixed with the “app.”
+prefix. Actions must be addressed with the prefixed name when
+referring to them from a menu model.
+</para>
+<para>
+Note that widgets that are placed inside a `GtkApplicationWindow`
+can also activate these actions, if they implement the
+<see cref="IActionable"/> interface.
+</para>
+<para>
+The settings <c>Gtk.Settings:gtk-shell-shows-app-menu</c> and
+<c>Gtk.Settings:gtk-shell-shows-menubar</c> tell GTK whether the
+desktop environment is showing the application menu and menubar
+models outside the application as part of the desktop shell.
+For instance, on OS X, both menus will be displayed remotely;
+on Windows neither will be.
+</para>
+<para>
+If the desktop environment does not display the menubar, it can be shown in
+the `GtkApplicationWindow` by setting the
+<see cref="ApplicationWindow.ShowMenubar"/> property to true. If the
+desktop environment does not display the application menu, then it will
+automatically be included in the menubar or in the window’s client-side
+decorations.
+</para>
+<para>
+See <c>Gtk.PopoverMenu</c> for information about the XML language
+used by `GtkBuilder` for menu models.
+</para>
+<para>
+See also: <c>Gtk.Application.set_menubar</c>.
+</para>
+<para>
+## A GtkApplicationWindow with a menubar
+</para>
+<para>
+The code sample below shows how to set up a `GtkApplicationWindow`
+with a menu bar defined on the <see cref="Application"/>:
+</para>
+<para>
+```c
+GtkApplication *app = gtk_application_new ("org.gtk.test", 0);
+</para>
+<para>
+GtkBuilder *builder = gtk_builder_new_from_string (
+    "&lt;interface&gt;"
+    "  &lt;menu id='menubar'&gt;"
+    "    &lt;submenu&gt;"
+    "      &lt;attribute name='label' translatable='yes'&gt;_Edit&lt;/attribute&gt;"
+    "      &lt;item&gt;"
+    "        &lt;attribute name='label' translatable='yes'&gt;_Copy&lt;/attribute&gt;"
+    "        &lt;attribute name='action'&gt;win.copy&lt;/attribute&gt;"
+    "      &lt;/item&gt;"
+    "      &lt;item&gt;"
+    "        &lt;attribute name='label' translatable='yes'&gt;_Paste&lt;/attribute&gt;"
+    "        &lt;attribute name='action'&gt;win.paste&lt;/attribute&gt;"
+    "      &lt;/item&gt;"
+    "    &lt;/submenu&gt;"
+    "  &lt;/menu&gt;"
+    "&lt;/interface&gt;",
+    -1);
+</para>
+<para>
+GMenuModel *menubar = G_MENU_MODEL (gtk_builder_get_object (builder, "menubar"));
+gtk_application_set_menubar (GTK_APPLICATION (app), menubar);
+g_object_unref (builder);
+</para>
+<para>
+// ...
+</para>
+<para>
+GtkWidget *window = gtk_application_window_new (app);
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

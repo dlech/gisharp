@@ -10,7 +10,7 @@ Events are handled regardless of what their
 <member name='PropagationLimit.SameNative'>
 <summary>
 Events are only handled if their target is in
-  the same <c>Native</c> (or widget with <c>Gtk.Widget:limit-events</c>
+  the same <see cref="INative"/> (or widget with <see cref="Widget.LimitEvents"/>
   set) as the event controllers widget.
   Note that some event types have two targets (origin and destination).
 </summary>

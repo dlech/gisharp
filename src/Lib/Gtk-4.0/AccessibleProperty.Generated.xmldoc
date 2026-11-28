@@ -161,7 +161,7 @@ interactions of the current element. Value type: string
 
 <member name='AccessibleProperty'>
 <summary>
-The possible accessible properties of a <c>Accessible</c>.
+The possible accessible properties of a <see cref="IAccessible"/>.
 </summary>
 </member>
 
@@ -172,7 +172,7 @@ Initializes <paramref name="value"/> with the appropriate type for the <paramref
 <remarks>
 <para>
 This function is mostly meant for language bindings, in conjunction
-with gtk_accessible_update_property_value().
+with <see cref="Accessible.UpdateProperty(GISharp.Lib.Gtk.IAccessible,System.ReadOnlySpan{GISharp.Lib.Gtk.AccessibleProperty},System.ReadOnlySpan{GISharp.Lib.GObject.Value})"/>.
 </para>
 </remarks>
 <param name="property">

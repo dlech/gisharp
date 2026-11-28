@@ -1,0 +1,128 @@
+<declaration>
+
+<member name='IAccessibleText'>
+<summary>
+An interface for accessible objects containing formatted text.
+</summary>
+<remarks>
+<para>
+The `GtkAccessibleText` interfaces is meant to be implemented by accessible
+objects that have text formatted with attributes, or non-trivial text contents.
+</para>
+<para>
+You should use the <see cref="AccessibleProperty.Label"/> or the
+<see cref="AccessibleProperty.Description"/> properties for accessible
+objects containing simple, unformatted text.
+</para>
+</remarks>
+</member>
+
+<member name='IAccessibleTextImplementation.DoGetCaretPosition()'>
+<summary>
+Retrieves the position of the caret inside the accessible object.
+</summary>
+<returns>
+the position of the caret, in characters
+</returns>
+</member>
+
+<member name='IAccessibleTextImplementation.DoGetContents(uint,uint)'>
+<summary>
+Retrieve the current contents of the accessible object within
+the given range.
+</summary>
+<remarks>
+<para>
+If <paramref name="end"/> is `G_MAXUINT`, the end of the range is the full content
+of the accessible object.
+</para>
+</remarks>
+<param name="start">
+the beginning of the range, in characters
+</param>
+<param name="end">
+the end of the range, in characters
+</param>
+<returns>
+the requested slice of the contents of the
+  accessible object, as UTF-8. Note that the slice does not have to
+  be NUL-terminated
+</returns>
+</member>
+
+<member name='IAccessibleTextImplementation.DoGetDefaultAttributes(GISharp.Lib.GLib.Strv&lt;GISharp.Runtime.Utf8&gt;,GISharp.Lib.GLib.Strv&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Retrieves the default text attributes inside the accessible object.
+</summary>
+<remarks>
+<para>
+Each attribute is composed by:
+</para>
+<para>
+- a name
+- a value
+</para>
+<para>
+It is left to the implementation to determine the serialization format
+of the value to a string.
+</para>
+<para>
+GTK provides support for various text attribute names and values, but
+implementations of this interface are free to add their own attributes.
+</para>
+</remarks>
+<param name="attributeNames">
+the
+  names of the default attributes inside the accessible object
+</param>
+<param name="attributeValues">
+the
+  values of the default attributes inside the accessible object
+</param>
+</member>
+
+<member name='IAccessibleTextImplementation.DoSetCaretPosition(uint)'>
+<summary>
+Sets the caret position.
+</summary>
+<param name="offset">
+the text offset in characters
+</param>
+<returns>
+true if the caret position was updated
+</returns>
+</member>
+
+<member name='AccessibleText.UpdateCaretPosition(GISharp.Lib.Gtk.IAccessibleText)'>
+<summary>
+Updates the position of the caret.
+</summary>
+<remarks>
+<para>
+Implementations of the `GtkAccessibleText` interface should call this
+function every time the caret has moved, in order to notify assistive
+technologies.
+</para>
+</remarks>
+<param name="self">
+the accessible object
+</param>
+</member>
+
+<member name='AccessibleText.UpdateSelectionBound(GISharp.Lib.Gtk.IAccessibleText)'>
+<summary>
+Updates the boundary of the selection.
+</summary>
+<remarks>
+<para>
+Implementations of the `GtkAccessibleText` interface should call this
+function every time the selection has moved, in order to notify assistive
+technologies.
+</para>
+</remarks>
+<param name="self">
+the accessible object
+</param>
+</member>
+
+</declaration>

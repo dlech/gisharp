@@ -41,7 +41,7 @@ It will initialize everything needed to operate the toolkit. In particular,
 it will open the default display (see <see cref="Gdk.Display.Default"/>).
 </para>
 <para>
-If you are using <c>Gtk.Application</c>, you usually don't have to call this
+If you are using <see cref="Application"/>, you usually don't have to call this
 function; the <c>Gio.Application.startup</c> handler does it for you. Though,
 if you are using `GApplication` methods that will be invoked before `startup`,
 such as `local_command_line`, you may need to initialize GTK explicitly.

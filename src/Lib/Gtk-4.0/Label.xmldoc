@@ -1,0 +1,723 @@
+<declaration>
+
+<member name='Label.CurrentUri'>
+<summary>
+Returns the URI for the active link in the label.
+</summary>
+<remarks>
+<para>
+The active link is the one under the mouse pointer or, in a
+selectable label, the link in which the text cursor is currently
+positioned.
+</para>
+<para>
+This function is intended for use in a <see cref="Label.ActivateLinkSignal"/>
+handler or for use in a <c>Gtk.Widget::query-tooltip</c> handler.
+</para>
+</remarks>
+</member>
+
+<member name='Label.Justify'>
+<summary>
+Returns the justification of the label.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.Justify"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Label.LabelText'>
+<summary>
+Fetches the text from a label.
+</summary>
+<remarks>
+<para>
+The returned text includes any embedded underlines indicating
+mnemonics and Pango markup. (See <see cref="Label.Text"/>).
+</para>
+</remarks>
+</member>
+
+<member name='Label.Lines'>
+<summary>
+Gets the number of lines to which an ellipsized, wrapping
+label should be limited.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.Lines"/>.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Label.MaxWidthChars'>
+<summary>
+Retrieves the maximum width of the label in characters.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.WidthChars"/>.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Label.MnemonicKeyval'>
+<summary>
+Return the mnemonic accelerator.
+</summary>
+<remarks>
+<para>
+If the label has been set so that it has a mnemonic key this function
+returns the keyval used for the mnemonic accelerator. If there is no
+mnemonic set up it returns `GDK_KEY_VoidSymbol`.
+</para>
+<para>
+The default value is 16777215.
+</para>
+</remarks>
+</member>
+
+<member name='Label.MnemonicWidget'>
+<summary>
+Retrieves the mnemonic target of this label.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.MnemonicWidget"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Label.Selectable'>
+<summary>
+Returns whether the label is selectable.
+</summary>
+</member>
+
+<member name='Label.SingleLineMode'>
+<summary>
+Returns whether the label is in single line mode.
+</summary>
+</member>
+
+<member name='Label.Text'>
+<summary>
+Gets the text of the label.
+</summary>
+<remarks>
+<para>
+The returned text is as it appears on screen. This does not include
+any embedded underlines indicating mnemonics or Pango markup. (See
+<see cref="Label.LabelText"/>)
+</para>
+</remarks>
+</member>
+
+<member name='Label.UseMarkup'>
+<summary>
+Returns whether the label’s text is interpreted as Pango markup.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.UseMarkup"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Label.UseUnderline'>
+<summary>
+Returns whether underlines in the label indicate mnemonics.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.UseUnderline"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Label.WidthChars'>
+<summary>
+Retrieves the desired width of the label in characters.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.WidthChars"/>.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Label.Wrap'>
+<summary>
+Returns whether lines in the label are automatically wrapped.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.Wrap"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Label.Xalign'>
+<summary>
+Gets the `xalign` of the label.
+</summary>
+<remarks>
+<para>
+See the <see cref="Label.Xalign"/> property.
+</para>
+<para>
+The default value is 0.5.
+</para>
+</remarks>
+</member>
+
+<member name='Label.Yalign'>
+<summary>
+Gets the `yalign` of the label.
+</summary>
+<remarks>
+<para>
+See the <see cref="Label.Yalign"/> property.
+</para>
+<para>
+The default value is 0.5.
+</para>
+</remarks>
+</member>
+
+<member name='Label.Label(string?)'>
+<summary>
+Creates a new label with the given text inside it.
+</summary>
+<remarks>
+<para>
+You can pass `NULL` to get an empty label widget.
+</para>
+</remarks>
+<param name="str">
+the text of the label
+</param>
+</member>
+
+<member name='ActivateCurrentLinkSignalHandler'>
+<summary>
+Gets emitted when the user activates a link in the label.
+</summary>
+<remarks>
+<para>
+The `::activate-current-link` is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+Applications may also emit the signal with g_signal_emit_by_name()
+if they need to control activation of URIs programmatically.
+</para>
+<para>
+The default bindings for this signal are all forms of the &lt;kbd&gt;Enter&lt;/kbd&gt; key.
+</para>
+</remarks>
+<param name="label">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Label.ActivateCurrentLinkSignal'>
+<seealso cref="ActivateCurrentLinkSignalHandler"/>
+</member>
+
+<member name='ActivateLinkSignalHandler'>
+<summary>
+Gets emitted to activate a URI.
+</summary>
+<remarks>
+<para>
+Applications may connect to it to override the default behaviour,
+which is to call <c>Gtk.FileLauncher.launch</c>.
+</para>
+</remarks>
+<param name="label">
+the instance on which the signal was invoked
+</param>
+<param name="uri">
+the URI that is activated
+</param>
+<returns>
+true if the link has been activated
+</returns>
+</member>
+
+<member name='Label.ActivateLinkSignal'>
+<seealso cref="ActivateLinkSignalHandler"/>
+</member>
+
+<member name='CopyClipboardSignalHandler'>
+<summary>
+Gets emitted to copy the selection to the clipboard.
+</summary>
+<remarks>
+<para>
+The `::copy-clipboard` signal is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;c&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="label">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Label.CopyClipboardSignal'>
+<seealso cref="CopyClipboardSignalHandler"/>
+</member>
+
+<member name='Label.NewWithMnemonic(string?)'>
+<summary>
+Creates a new label with the given text inside it, and a mnemonic.
+</summary>
+<remarks>
+<para>
+If characters in <paramref name="str"/> are preceded by an underscore, they are
+underlined. If you need a literal underscore character in a label, use
+'__' (two underscores). The first underlined character represents a
+keyboard accelerator called a mnemonic. The mnemonic key can be used
+to activate another widget, chosen automatically, or explicitly using
+<see cref="Label.MnemonicWidget"/>.
+</para>
+<para>
+If <see cref="Label.MnemonicWidget"/> is not called, then the first
+activatable ancestor of the label will be chosen as the mnemonic
+widget. For instance, if the label is inside a button or menu item,
+the button or menu item will automatically become the mnemonic widget
+and be activated by the mnemonic.
+</para>
+</remarks>
+<param name="str">
+the text of the label, with an underscore in front of the
+  mnemonic character
+</param>
+<returns>
+the new label
+</returns>
+</member>
+
+<member name='Label.GetLayoutOffsets(int,int)'>
+<summary>
+Obtains the coordinates where the label will draw its Pango layout.
+</summary>
+<remarks>
+<para>
+The coordinates are useful to convert mouse events into coordinates
+inside the <c>Pango.Layout</c>, e.g. to take some action if some part
+of the label is clicked. Remember when using the <c>Pango.Layout</c>
+functions you need to convert to and from pixels using `PANGO_PIXELS()`
+or <c>Pango.SCALE</c>.
+</para>
+</remarks>
+<param name="x">
+location to store X offset of layout
+</param>
+<param name="y">
+location to store Y offset of layout
+</param>
+</member>
+
+<member name='Label.TryGetSelectionBounds(int,int)'>
+<summary>
+Gets the selected range of characters in the label.
+</summary>
+<remarks>
+<para>
+The returned <paramref name="start"/> and <paramref name="end"/> positions are in characters.
+</para>
+</remarks>
+<param name="start">
+return location for start of selection
+</param>
+<param name="end">
+return location for end of selection
+</param>
+<returns>
+true if selection is non-empty
+</returns>
+</member>
+
+<member name='Label.SelectRegion(int,int)'>
+<summary>
+Selects a range of characters in the label, if the label is selectable.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.Selectable"/>. If the label is not selectable,
+this function has no effect. If <paramref name="startOffset"/> or
+<paramref name="endOffset"/> are -1, then the end of the label will be substituted.
+</para>
+</remarks>
+<param name="startOffset">
+start offset, in characters
+</param>
+<param name="endOffset">
+end offset, in characters
+</param>
+</member>
+
+<member name='Label.SetMarkup(string)'>
+<summary>
+Sets the labels text and attributes from markup.
+</summary>
+<remarks>
+<para>
+The string must be marked up with Pango markup
+(see <c>Pango.parse_markup</c>).
+</para>
+<para>
+If <paramref name="str"/> is external data, you may need to escape it
+with <c>GLib.markup_escape_text</c> or <c>GLib.markup_printf_escaped</c>:
+</para>
+<para>
+```c
+GtkWidget *self = gtk_label_new (NULL);
+const char *str = "...";
+const char *format = "&lt;span style=\"italic\"&gt;\%s&lt;/span&gt;";
+char *markup;
+</para>
+<para>
+markup = g_markup_printf_escaped (format, str);
+gtk_label_set_markup (GTK_LABEL (self), markup);
+g_free (markup);
+```
+</para>
+<para>
+This function sets the <see cref="Label.UseMarkup"/> property
+to true.
+</para>
+<para>
+Also see <see cref="Label.Text"/>.
+</para>
+</remarks>
+<param name="str">
+the markup string
+</param>
+</member>
+
+<member name='Label.SetMarkupWithMnemonic(string)'>
+<summary>
+Sets the labels text, attributes and mnemonic from markup.
+</summary>
+<remarks>
+<para>
+Parses <paramref name="str"/> which is marked up with Pango markup (see <c>Pango.parse_markup</c>),
+setting the label’s text and attribute list based on the parse results.
+If characters in <paramref name="str"/> are preceded by an underscore, they are underlined
+indicating that they represent a keyboard accelerator called a mnemonic.
+</para>
+<para>
+The mnemonic key can be used to activate another widget, chosen
+automatically, or explicitly using <see cref="Label.MnemonicWidget"/>.
+</para>
+</remarks>
+<param name="str">
+the markup string
+</param>
+</member>
+
+<member name='Label.SetTextWithMnemonic(string)'>
+<summary>
+Sets the text for the label, with mnemonics.
+</summary>
+<remarks>
+<para>
+If characters in <paramref name="str"/> are preceded by an underscore, they are underlined
+indicating that they represent a keyboard accelerator called a mnemonic.
+The mnemonic key can be used to activate another widget, chosen
+automatically, or explicitly using <see cref="Label.MnemonicWidget"/>.
+</para>
+</remarks>
+<param name="str">
+the text
+</param>
+</member>
+
+<member name='Label'>
+<summary>
+Displays a small amount of text.
+</summary>
+<remarks>
+<para>
+Most labels are used to label another widget (such as an <c>Entry</c>).
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="label-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkLabel" src="label.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+## Shortcuts and Gestures
+</para>
+<para>
+`GtkLabel` supports the following keyboard shortcuts, when the cursor is
+visible:
+</para>
+<para>
+- &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;F10&lt;/kbd&gt; or &lt;kbd&gt;Menu&lt;/kbd&gt; opens the context menu.
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;A&lt;/kbd&gt; or &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;&amp;sol;&lt;/kbd&gt;
+  selects all.
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;A&lt;/kbd&gt; or
+  &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;&amp;bsol;&lt;/kbd&gt; unselects all.
+</para>
+<para>
+Additionally, the following signals have default keybindings:
+</para>
+<para>
+- <see cref="Label.ActivateCurrentLinkSignal"/>
+- <see cref="Label.CopyClipboardSignal"/>
+- <c>Gtk.Label::move-cursor</c>
+</para>
+<para>
+## Actions
+</para>
+<para>
+`GtkLabel` defines a set of built-in actions:
+</para>
+<para>
+- `clipboard.copy` copies the text to the clipboard.
+- `clipboard.cut` doesn't do anything, since text in labels can't be deleted.
+- `clipboard.paste` doesn't do anything, since text in labels can't be
+  edited.
+- `link.open` opens the link, when activated on a link inside the label.
+- `link.copy` copies the link to the clipboard, when activated on a link
+  inside the label.
+- `menu.popup` opens the context menu.
+- `selection.delete` doesn't do anything, since text in labels can't be
+  deleted.
+- `selection.select-all` selects all of the text, if the label allows
+  selection.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+```
+label
+├── [selection]
+├── [link]
+┊
+╰── [link]
+```
+</para>
+<para>
+`GtkLabel` has a single CSS node with the name label. A wide variety
+of style classes may be applied to labels, such as .title, .subtitle,
+.dim-label, etc. In the `GtkShortcutsWindow`, labels are used with the
+.keycap style class.
+</para>
+<para>
+If the label has a selection, it gets a subnode with name selection.
+</para>
+<para>
+If the label has links, there is one subnode per link. These subnodes
+carry the link or visited state depending on whether they have been
+visited. In this case, label node also gets a .link style class.
+</para>
+<para>
+## GtkLabel as GtkBuildable
+</para>
+<para>
+The GtkLabel implementation of the GtkBuildable interface supports a
+custom `&lt;attributes&gt;` element, which supports any number of `&lt;attribute&gt;`
+elements. The `&lt;attribute&gt;` element has attributes named “name“, “value“,
+“start“ and “end“ and allows you to specify <c>Pango.Attribute</c>
+values for this label.
+</para>
+<para>
+An example of a UI definition fragment specifying Pango attributes:
+</para>
+<para>
+```xml
+&lt;object class="GtkLabel"&gt;
+  &lt;attributes&gt;
+    &lt;attribute name="weight" value="PANGO_WEIGHT_BOLD"/&gt;
+    &lt;attribute name="background" value="red" start="5" end="10"/&gt;
+  &lt;/attributes&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+The start and end attributes specify the range of characters to which the
+Pango attribute applies. If start and end are not specified, the attribute is
+applied to the whole text. Note that specifying ranges does not make much
+sense with translatable attributes. Use markup embedded in the translatable
+content instead.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`GtkLabel` uses the <see cref="AccessibleRole.Label"/> role.
+</para>
+<para>
+## Mnemonics
+</para>
+<para>
+Labels may contain “mnemonics”. Mnemonics are underlined characters in the
+label, used for keyboard navigation. Mnemonics are created by providing a
+string with an underscore before the mnemonic character, such as `"_File"`,
+to the functions <see cref="Label.NewWithMnemonic(string)"/> or
+<see cref="Label.SetTextWithMnemonic(string)"/>.
+</para>
+<para>
+Mnemonics automatically activate any activatable widget the label is
+inside, such as a <see cref="Button"/>; if the label is not inside the
+mnemonic’s target widget, you have to tell the label about the target
+using <see cref="Label.MnemonicWidget"/>.
+</para>
+<para>
+Here’s a simple example where the label is inside a button:
+</para>
+<para>
+```c
+// Pressing Alt+H will activate this button
+GtkWidget *button = gtk_button_new ();
+GtkWidget *label = gtk_label_new_with_mnemonic ("_Hello");
+gtk_button_set_child (GTK_BUTTON (button), label);
+```
+</para>
+<para>
+There’s a convenience function to create buttons with a mnemonic label
+already inside:
+</para>
+<para>
+```c
+// Pressing Alt+H will activate this button
+GtkWidget *button = gtk_button_new_with_mnemonic ("_Hello");
+```
+</para>
+<para>
+To create a mnemonic for a widget alongside the label, such as a
+<c>Gtk.Entry</c>, you have to point the label at the entry with
+<see cref="Label.MnemonicWidget"/>:
+</para>
+<para>
+```c
+// Pressing Alt+H will focus the entry
+GtkWidget *entry = gtk_entry_new ();
+GtkWidget *label = gtk_label_new_with_mnemonic ("_Hello");
+gtk_label_set_mnemonic_widget (GTK_LABEL (label), entry);
+```
+</para>
+<para>
+## Markup (styled text)
+</para>
+<para>
+To make it easy to format text in a label (changing colors, fonts, etc.),
+label text can be provided in a simple markup format:
+</para>
+<para>
+Here’s how to create a label with a small font:
+```c
+GtkWidget *label = gtk_label_new (NULL);
+gtk_label_set_markup (GTK_LABEL (label), "&lt;small&gt;Small text&lt;/small&gt;");
+```
+</para>
+<para>
+(See the Pango manual for complete documentation] of available
+tags, <c>Pango.parse_markup</c>)
+</para>
+<para>
+The markup passed to <see cref="Label.SetMarkup(string)"/> must be valid XML; for example,
+literal `&lt;`, `&gt;` and `&amp;` characters must be escaped as `&amp;lt;`, `&amp;gt;`, and `&amp;amp;`.
+If you pass text obtained from the user, file, or a network to
+<see cref="Label.SetMarkup(string)"/>, you’ll want to escape it with
+<c>GLib.markup_escape_text</c> or <c>GLib.markup_printf_escaped</c>.
+</para>
+<para>
+Markup strings are just a convenient way to set the <c>Pango.AttrList</c>
+on a label; <c>Gtk.Label.set_attributes</c> may be a simpler way to set
+attributes in some cases. Be careful though; <c>Pango.AttrList</c> tends
+to cause internationalization problems, unless you’re applying attributes
+to the entire string (i.e. unless you set the range of each attribute
+to [0, `G_MAXINT`)). The reason is that specifying the `start_index` and
+`end_index` for a <c>Pango.Attribute</c> requires knowledge of the exact
+string being displayed, so translations will cause problems.
+</para>
+<para>
+## Selectable labels
+</para>
+<para>
+Labels can be made selectable with <see cref="Label.Selectable"/>.
+Selectable labels allow the user to copy the label contents to the
+clipboard. Only labels that contain useful-to-copy information — such
+as error messages — should be made selectable.
+</para>
+<para>
+## Text layout
+</para>
+<para>
+A label can contain any number of paragraphs, but will have
+performance problems if it contains more than a small number.
+Paragraphs are separated by newlines or other paragraph separators
+understood by Pango.
+</para>
+<para>
+Labels can automatically wrap text if you call <see cref="Label.Wrap"/>.
+</para>
+<para>
+<see cref="Label.Justify"/> sets how the lines in a label align
+with one another. If you want to set how the label as a whole aligns
+in its available space, see the <see cref="Widget.Halign"/> and
+<see cref="Widget.Valign"/> properties.
+</para>
+<para>
+The <see cref="Label.WidthChars"/> and <see cref="Label.MaxWidthChars"/>
+properties can be used to control the size allocation of ellipsized or
+wrapped labels. For ellipsizing labels, if either is specified (and less
+than the actual text size), it is used as the minimum width, and the actual
+text size is used as the natural width of the label. For wrapping labels,
+width-chars is used as the minimum width, if specified, and max-width-chars
+is used as the natural width. Even if max-width-chars specified, wrapping
+labels will be rewrapped to use all of the available width.
+</para>
+<para>
+## Links
+</para>
+<para>
+GTK supports markup for clickable hyperlinks in addition to regular Pango
+markup. The markup for links is borrowed from HTML, using the `&lt;a&gt;` tag
+with “href“, “title“ and “class“ attributes. GTK renders links similar to
+the way they appear in web browsers, with colored, underlined text. The
+“title“ attribute is displayed as a tooltip on the link. The “class“
+attribute is used as style class on the CSS node for the link.
+</para>
+<para>
+An example of inline links looks like this:
+</para>
+<para>
+```c
+const char *text =
+"Go to the "
+"&lt;a href=\"https://www.gtk.org\" title=\"&amp;lt;i&amp;gt;Our&amp;lt;/i&amp;gt; website\"&gt;"
+"GTK website&lt;/a&gt; for more...";
+GtkWidget *label = gtk_label_new (NULL);
+gtk_label_set_markup (GTK_LABEL (label), text);
+```
+</para>
+<para>
+It is possible to implement custom handling for links and their tooltips
+with the <see cref="Label.ActivateLinkSignal"/> signal and the
+<see cref="Label.CurrentUri"/> function.
+</para>
+</remarks>
+</member>
+
+</declaration>

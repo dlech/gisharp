@@ -1,0 +1,53 @@
+<declaration>
+
+<member name='IOrientable.Orientation'>
+<summary>
+The orientation of the orientable.
+</summary>
+</member>
+
+<member name='IOrientable'>
+<summary>
+An interface for widgets that can be oriented horizontally or vertically.
+</summary>
+<remarks>
+<para>
+`GtkOrientable` is more flexible in that it allows the orientation to be
+changed at runtime, allowing the widgets to “flip”.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`GtkWidget` types implementing the `GtkOrientable` interface will
+automatically acquire the `horizontal` or `vertical` CSS class depending on
+the value of the <see cref="IOrientable.Orientation"/> property.
+</para>
+</remarks>
+</member>
+
+<member name='Orientable.GetOrientation(GISharp.Lib.Gtk.IOrientable)'>
+<summary>
+Retrieves the orientation of the <paramref name="orientable"/>.
+</summary>
+<param name="orientable">
+a `GtkOrientable`
+</param>
+<returns>
+the orientation of the <paramref name="orientable"/>
+</returns>
+</member>
+
+<member name='Orientable.SetOrientation(GISharp.Lib.Gtk.IOrientable,GISharp.Lib.Gtk.Orientation)'>
+<summary>
+Sets the orientation of the <paramref name="orientable"/>.
+</summary>
+<param name="orientable">
+a `GtkOrientable`
+</param>
+<param name="orientation">
+the orientable’s new orientation
+</param>
+</member>
+
+</declaration>

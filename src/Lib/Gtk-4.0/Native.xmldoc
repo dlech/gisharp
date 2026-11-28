@@ -1,0 +1,95 @@
+<declaration>
+
+<member name='INative.GetForSurface(GISharp.Lib.Gdk.Surface)'>
+<summary>
+Finds the `GtkNative` associated with the surface.
+</summary>
+<param name="surface">
+a `GdkSurface`
+</param>
+<returns>
+the `GtkNative` that is associated with <paramref name="surface"/>
+</returns>
+</member>
+
+<member name='INative'>
+<summary>
+An interface for widgets that have their own <see cref="Gdk.Surface"/>.
+</summary>
+<remarks>
+<para>
+The obvious example of a `GtkNative` is `GtkWindow`.
+</para>
+<para>
+Every widget that is not itself a `GtkNative` is contained in one,
+and you can get it with <see cref="Widget.Native"/>.
+</para>
+<para>
+To get the surface of a `GtkNative`, use <see cref="Native.extension(GISharp.Lib.Gtk.INative).Surface"/>.
+It is also possible to find the `GtkNative` to which a surface
+belongs, with <see cref="INative.GetForSurface(GISharp.Lib.Gdk.Surface)"/>.
+</para>
+<para>
+In addition to a <see cref="Gdk.Surface"/>, a `GtkNative` also provides
+a <c>Gsk.Renderer</c> for rendering on that surface. To get the
+renderer, use <c>Gtk.Native.get_renderer</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Native.Surface'>
+<summary>
+Returns the surface of this `GtkNative`.
+</summary>
+</member>
+
+<member name='Native.GetSurfaceTransform(GISharp.Lib.Gtk.INative,double,double)'>
+<summary>
+Retrieves the surface transform of <paramref name="self"/>.
+</summary>
+<remarks>
+<para>
+This is the translation from <paramref name="self"/>'s surface coordinates into
+<paramref name="self"/>'s widget coordinates.
+</para>
+</remarks>
+<param name="self">
+a `GtkNative`
+</param>
+<param name="x">
+return location for the x coordinate
+</param>
+<param name="y">
+return location for the y coordinate
+</param>
+</member>
+
+<member name='Native.Realize(GISharp.Lib.Gtk.INative)'>
+<summary>
+Realizes a `GtkNative`.
+</summary>
+<remarks>
+<para>
+This should only be used by subclasses.
+</para>
+</remarks>
+<param name="self">
+a `GtkNative`
+</param>
+</member>
+
+<member name='Native.Unrealize(GISharp.Lib.Gtk.INative)'>
+<summary>
+Unrealizes a `GtkNative`.
+</summary>
+<remarks>
+<para>
+This should only be used by subclasses.
+</para>
+</remarks>
+<param name="self">
+a `GtkNative`
+</param>
+</member>
+
+</declaration>

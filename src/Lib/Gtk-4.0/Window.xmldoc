@@ -1,0 +1,908 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Window.DefaultHeight'>
+<summary>
+The default height of the window.
+</summary>
+</member>
+
+<member name='Window.DefaultWidth'>
+<summary>
+The default width of the window.
+</summary>
+</member>
+
+<member name='Window.StartupId'>
+<summary>
+A write-only property for setting window's startup notification identifier.
+</summary>
+</member>
+
+<member name='Window.DefaultIconName'>
+<summary>
+Returns the fallback icon name for windows.
+</summary>
+<remarks>
+<para>
+The returned string is owned by GTK and should not
+be modified. It is only valid until the next call to
+<see cref="Window.DefaultIconName"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Window.Application'>
+<summary>
+Gets the application object associated with the window.
+</summary>
+</member>
+
+<member name='Window.Child'>
+<summary>
+Gets the child widget of the window.
+</summary>
+</member>
+
+<member name='Window.Decorated'>
+<summary>
+Returns whether the window has been set to have decorations.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Window.DefaultWidget'>
+<summary>
+Returns the default widget for this instance.
+</summary>
+</member>
+
+<member name='Window.Deletable'>
+<summary>
+Returns whether the window has been set to have a close button.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Window.DestroyWithParent'>
+<summary>
+Returns whether the window will be destroyed with its transient parent.
+</summary>
+</member>
+
+<member name='Window.Focus'>
+<summary>
+Retrieves the current focused widget within the window.
+</summary>
+<remarks>
+<para>
+Note that this is the widget that would have the focus
+if the toplevel window focused; if the toplevel window
+is not focused then `gtk_widget_has_focus (widget)` will
+not be false for the widget.
+</para>
+</remarks>
+</member>
+
+<member name='Window.FocusVisible'>
+<summary>
+Gets whether “focus rectangles” are supposed to be visible.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Window.HandleMenubarAccel'>
+<summary>
+Returns whether this window reacts to &lt;kbd&gt;F10&lt;/kbd&gt;
+presses by activating a menubar it contains.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Window.HideOnClose'>
+<summary>
+Returns whether the window will be hidden instead of destroyed when the close
+button is clicked.
+</summary>
+</member>
+
+<member name='Window.IconName'>
+<summary>
+Returns the name of the themed icon for the window.
+</summary>
+</member>
+
+<member name='Window.MnemonicsVisible'>
+<summary>
+Gets whether mnemonics are supposed to be visible.
+</summary>
+</member>
+
+<member name='Window.Modal'>
+<summary>
+Returns whether the window is modal.
+</summary>
+</member>
+
+<member name='Window.Resizable'>
+<summary>
+Gets whether the user can resize the window.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Window.Title'>
+<summary>
+Retrieves the title of the window.
+</summary>
+</member>
+
+<member name='Window.Titlebar'>
+<summary>
+Returns the titlebar that has been set with
+<see cref="Window.Titlebar"/>.
+</summary>
+</member>
+
+<member name='Window.TransientFor'>
+<summary>
+Fetches the transient parent for this window.
+</summary>
+</member>
+
+<member name='Window.IsActive'>
+<summary>
+Returns whether the window is part of the current active toplevel.
+</summary>
+<remarks>
+<para>
+The active toplevel is the window receiving keystrokes.
+</para>
+<para>
+The return value is <c>true</c> if the window is active toplevel itself.
+You might use this function if you wanted to draw a widget
+differently in an active window from a widget in an inactive window.
+</para>
+</remarks>
+</member>
+
+<member name='Window.IsFullscreen'>
+<summary>
+Retrieves the current fullscreen state of the window.
+</summary>
+<remarks>
+<para>
+Note that since fullscreening is ultimately handled by the window
+manager and happens asynchronously to an application request, you
+shouldn’t assume the return value of this function changing
+immediately (or at all), as an effect of calling
+<see cref="Window.Fullscreen()"/> or <see cref="Window.Unfullscreen()"/>.
+</para>
+<para>
+If the window isn't yet mapped, the value returned will whether the
+initial requested state is fullscreen.
+</para>
+</remarks>
+</member>
+
+<member name='Window.IsMaximized'>
+<summary>
+Retrieves the current maximized state of the window.
+</summary>
+<remarks>
+<para>
+Note that since maximization is ultimately handled by the window
+manager and happens asynchronously to an application request, you
+shouldn’t assume the return value of this function changing
+immediately (or at all), as an effect of calling
+<see cref="Window.Maximize()"/> or <see cref="Window.Unmaximize()"/>.
+</para>
+<para>
+If the window isn't yet mapped, the value returned will whether the
+initial requested state is maximized.
+</para>
+</remarks>
+</member>
+
+<member name='Window.IsSuspended'>
+<summary>
+Retrieves the current suspended state of the window.
+</summary>
+<remarks>
+<para>
+A window being suspended means it's currently not visible
+to the user, for example by being on a inactive workspace,
+minimized, obstructed.
+</para>
+</remarks>
+</member>
+
+<member name='Window.Window()'>
+<summary>
+Creates a new `GtkWindow`.
+</summary>
+<remarks>
+<para>
+To get an undecorated window (without window borders),
+use <see cref="Window.Decorated"/>.
+</para>
+<para>
+All top-level windows created by this function are stored
+in an internal top-level window list. This list can be obtained
+from <see cref="Window.ListToplevels()"/>. Due to GTK keeping a
+reference to the window internally, this function does not
+return a reference to the caller.
+</para>
+<para>
+To delete a `GtkWindow`, call <see cref="Window.Destroy()"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ActivateDefaultSignalHandler'>
+<summary>
+Emitted when the user activates the default widget.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The keybindings for this signal are all forms of the &lt;kbd&gt;Enter&lt;/kbd&gt; key.
+</para>
+</remarks>
+<param name="window">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Window.ActivateDefaultSignal'>
+<seealso cref="ActivateDefaultSignalHandler"/>
+</member>
+
+<member name='ActivateFocusSignalHandler'>
+<summary>
+Emitted when the user activates the currently focused
+widget of this instance.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is &lt;kbd&gt;␣&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="window">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Window.ActivateFocusSignal'>
+<seealso cref="ActivateFocusSignalHandler"/>
+</member>
+
+<member name='CloseRequestSignalHandler'>
+<summary>
+Emitted when the user clicks on the close button of the window.
+</summary>
+<param name="window">
+the instance on which the signal was invoked
+</param>
+<returns>
+true to stop other handlers from being invoked for the signal
+</returns>
+</member>
+
+<member name='Window.CloseRequestSignal'>
+<seealso cref="CloseRequestSignalHandler"/>
+</member>
+
+<member name='EnableDebuggingSignalHandler'>
+<summary>
+Emitted when the user enables or disables interactive debugging.
+</summary>
+<remarks>
+<para>
+When <paramref name="toggle"/> is true, interactive debugging is toggled on or off,
+when it is false, the debugger will be pointed at the widget
+under the pointer.
+</para>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;I&lt;/kbd&gt; and
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;D&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="window">
+the instance on which the signal was invoked
+</param>
+<param name="toggle">
+toggle the debugger
+</param>
+<returns>
+true if the key binding was handled
+</returns>
+</member>
+
+<member name='Window.EnableDebuggingSignal'>
+<seealso cref="EnableDebuggingSignalHandler"/>
+</member>
+
+<member name='KeysChangedSignalHandler'>
+<summary>
+Emitted when the set of accelerators or mnemonics that
+are associated with the window changes.
+</summary>
+<param name="window">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Window.KeysChangedSignal'>
+<seealso cref="KeysChangedSignalHandler"/>
+</member>
+
+<member name='Window.ListToplevels()'>
+<summary>
+Returns the list of all existing toplevel windows.
+</summary>
+<remarks>
+<para>
+The widgets in the list are not individually referenced.
+If you want to iterate through the list and perform actions
+involving callbacks that might destroy the widgets, you must
+call `g_list_foreach (result, (GFunc)g_object_ref, NULL)` first,
+and then unref all the widgets afterwards.
+</para>
+</remarks>
+<returns>
+list of
+  toplevel widgets
+</returns>
+</member>
+
+<member name='Window.SetAutoStartupNotification(bool)'>
+<summary>
+Sets whether the window should request startup notification.
+</summary>
+<remarks>
+<para>
+By default, after showing the first window, GTK calls
+<c>Gdk.Toplevel.set_startup_id</c>. Call this function
+to disable the automatic startup notification. You might do this
+if your first window is a splash screen, and you want to delay
+notification until after your real main window has been shown,
+for example.
+</para>
+<para>
+In that example, you would disable startup notification
+temporarily, show your splash screen, then re-enable it so that
+showing the main window would automatically result in notification.
+</para>
+</remarks>
+<param name="setting">
+true to automatically do startup notification
+</param>
+</member>
+
+<member name='Window.SetInteractiveDebugging(bool)'>
+<summary>
+Opens or closes the [interactive debugger](running.html#interactive-debugging).
+</summary>
+<remarks>
+<para>
+The debugger offers access to the widget hierarchy of the application
+and to useful debugging tools.
+</para>
+<para>
+This function allows applications that already use
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;I&lt;/kbd&gt;
+(or &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;D&lt;/kbd&gt;)
+for their own key shortcuts to add a different shortcut to open the Inspector.
+</para>
+<para>
+If you are not overriding the default key shortcuts for the Inspector,
+you should not use this function.
+</para>
+</remarks>
+<param name="enable">
+true to enable interactive debugging
+</param>
+</member>
+
+<member name='Window.Close()'>
+<summary>
+Requests that the window is closed.
+</summary>
+<remarks>
+<para>
+This is similar to what happens when a window manager
+close button is clicked.
+</para>
+<para>
+This function can be used with close buttons in custom
+titlebars.
+</para>
+</remarks>
+</member>
+
+<member name='Window.Destroy()'>
+<summary>
+Drops the internal reference GTK holds on toplevel windows.
+</summary>
+</member>
+
+<member name='Window.Fullscreen()'>
+<summary>
+Asks to place the window in the fullscreen state.
+</summary>
+<remarks>
+<para>
+Note that you shouldn’t assume the window is definitely fullscreen
+afterward, because other entities (e.g. the user or window manager)
+unfullscreen it again, and not all window managers honor requests
+to fullscreen windows.
+</para>
+<para>
+If a window is not explicitly fullscreened or unfullscreened before
+it is shown, the initial state is at the window managers discretion.
+</para>
+<para>
+You can track the result of this operation via the
+<c>Gdk.Toplevel:state</c> property, or by listening to
+notifications of the <see cref="Window.IsFullscreen"/> property.
+</para>
+</remarks>
+</member>
+
+<member name='Window.GetDefaultSize(int,int)'>
+<summary>
+Gets the default size of the window.
+</summary>
+<remarks>
+<para>
+A value of 0 for the width or height indicates that a default
+size has not been explicitly set for that dimension, so the
+“natural” size of the window will be used.
+</para>
+<para>
+This function is the recommended way for [saving window state
+across restarts of applications](https://developer.gnome.org/documentation/tutorials/save-state.html).
+</para>
+</remarks>
+<param name="width">
+location to store the default width
+</param>
+<param name="height">
+location to store the default height
+</param>
+</member>
+
+<member name='Window.HasGroup()'>
+<summary>
+Returns whether the window has an explicit window group.
+</summary>
+<returns>
+true if this instance has an explicit window group
+</returns>
+</member>
+
+<member name='Window.Maximize()'>
+<summary>
+Asks to maximize the window, so that it fills the screen.
+</summary>
+<remarks>
+<para>
+Note that you shouldn’t assume the window is definitely maximized
+afterward, because other entities (e.g. the user or window manager)
+could unmaximize it again, and not all window managers support
+maximization.
+</para>
+<para>
+It’s permitted to call this function before showing a window,
+in which case the window will be maximized when it appears onscreen
+initially.
+</para>
+<para>
+If a window is not explicitly maximized or unmaximized before it is
+shown, the initial state is at the window managers discretion. For
+example, it might decide to maximize a window that almost fills the
+screen.
+</para>
+<para>
+You can track the result of this operation via the
+<c>Gdk.Toplevel:state</c> property, or by listening to
+notifications on the <see cref="Window.IsMaximized"/>
+property.
+</para>
+</remarks>
+</member>
+
+<member name='Window.Minimize()'>
+<summary>
+Asks to minimize the window.
+</summary>
+<remarks>
+<para>
+Note that you shouldn’t assume the window is definitely minimized
+afterward, because the windowing system might not support this
+functionality; other entities (e.g. the user or the window manager)
+could unminimize it again, or there may not be a window manager in
+which case minimization isn’t possible, etc.
+</para>
+<para>
+It’s permitted to call this function before showing a window,
+in which case the window will be minimized before it ever appears
+onscreen.
+</para>
+<para>
+You can track result of this operation via the
+<c>Gdk.Toplevel:state</c> property.
+</para>
+</remarks>
+</member>
+
+<member name='Window.Present()'>
+<summary>
+Presents a window to the user.
+</summary>
+<remarks>
+<para>
+This may mean raising the window in the stacking order,
+unminimizing it, moving it to the current desktop and/or
+giving it the keyboard focus (possibly dependent on the user’s
+platform, window manager and preferences).
+</para>
+<para>
+If this instance is hidden, this function also makes it visible.
+</para>
+</remarks>
+</member>
+
+<member name='Window.PresentWithTime(uint)'>
+<summary>
+Presents a window to the user in response to an user interaction.
+</summary>
+<remarks>
+<para>
+See <see cref="Window.Present()"/> for more details.
+</para>
+<para>
+The timestamp should be gathered when the window was requested
+to be shown (when clicking a link for example), rather than once
+the window is ready to be shown.
+</para>
+</remarks>
+<param name="timestamp">
+the timestamp of the user interaction (typically a
+  button or key press event) which triggered this call
+</param>
+</member>
+
+<member name='Window.SetDefaultSize(int,int)'>
+<summary>
+Sets the default size of a window.
+</summary>
+<remarks>
+<para>
+The default size of a window is the size that will be used
+if no other constraints apply.
+</para>
+<para>
+The default size will be updated whenever the window is resized
+to reflect the new size, unless the window is forced to a size,
+like when it is maximized or fullscreened.
+</para>
+<para>
+If the window’s minimum size request is larger than
+the default, the default will be ignored.
+</para>
+<para>
+Setting the default size to a value &lt;= 0 will cause it to be
+ignored and the natural size request will be used instead. It
+is possible to do this while the window is showing to "reset"
+it to its initial size.
+</para>
+<para>
+Unlike <see cref="Widget.SetSizeRequest(int,int)"/>, which sets a size
+request for a widget and thus would keep users from shrinking
+the window, this function only sets the initial size, just as
+if the user had resized the window themselves. Users can still
+shrink the window again as they normally would. Setting a default
+size of -1 means to use the “natural” default size (the size request
+of the window).
+</para>
+<para>
+If you use this function to reestablish a previously saved window size,
+note that the appropriate size to save is the one returned by
+<see cref="Window.GetDefaultSize(out int,out int)"/>. Using the window allocation
+directly will not work in all circumstances and can lead to growing
+or shrinking windows.
+</para>
+</remarks>
+<param name="width">
+width in pixels, or -1 to unset the default width
+</param>
+<param name="height">
+height in pixels, or -1 to unset the default height
+</param>
+</member>
+
+<member name='Window.SetDisplay(GISharp.Lib.Gdk.Display)'>
+<summary>
+Sets the display where the window is displayed.
+</summary>
+<remarks>
+<para>
+If the window is already mapped, it will be unmapped,
+and then remapped on the new display.
+</para>
+</remarks>
+<param name="display">
+a display
+</param>
+</member>
+
+<member name='Window.SetStartupId(string)'>
+<summary>
+Sets the startup notification ID.
+</summary>
+<remarks>
+<para>
+Startup notification identifiers are used by desktop environment
+to track application startup, to provide user feedback and other
+features. This function changes the corresponding property on the
+underlying `GdkSurface`.
+</para>
+<para>
+Normally, startup identifier is managed automatically and you should
+only use this function in special cases like transferring focus from
+other processes. You should use this function before calling
+<see cref="Window.Present()"/> or any equivalent function generating
+a window map event.
+</para>
+<para>
+This function is only useful on Wayland or X11, not with other GDK
+backends.
+</para>
+</remarks>
+<param name="startupId">
+a string with startup-notification identifier
+</param>
+</member>
+
+<member name='Window.Unfullscreen()'>
+<summary>
+Asks to remove the fullscreen state for the window, and return to
+its previous state.
+</summary>
+<remarks>
+<para>
+Note that you shouldn’t assume the window is definitely not
+fullscreen afterward, because other entities (e.g. the user or
+window manager) could fullscreen it again, and not all window
+managers honor requests to unfullscreen windows; normally the
+window will end up restored to its normal state. Just don’t
+write code that crashes if not.
+</para>
+<para>
+If a window is not explicitly fullscreened or unfullscreened before
+it is shown, the initial state is at the window managers discretion.
+</para>
+<para>
+You can track the result of this operation via the
+<c>Gdk.Toplevel:state</c> property, or by listening to
+notifications of the <see cref="Window.IsFullscreen"/> property.
+</para>
+</remarks>
+</member>
+
+<member name='Window.Unmaximize()'>
+<summary>
+Asks to unmaximize the window.
+</summary>
+<remarks>
+<para>
+Note that you shouldn’t assume the window is definitely unmaximized
+afterward, because other entities (e.g. the user or window manager)
+maximize it again, and not all window managers honor requests to
+unmaximize.
+</para>
+<para>
+If a window is not explicitly maximized or unmaximized before it is
+shown, the initial state is at the window managers discretion. For
+example, it might decide to maximize a window that almost fills the
+screen.
+</para>
+<para>
+You can track the result of this operation via the
+<c>Gdk.Toplevel:state</c> property, or by listening to
+notifications on the <see cref="Window.IsMaximized"/> property.
+</para>
+</remarks>
+</member>
+
+<member name='Window.Unminimize()'>
+<summary>
+Asks to unminimize the window.
+</summary>
+<remarks>
+<para>
+Note that you shouldn’t assume the window is definitely unminimized
+afterward, because the windowing system might not support this
+functionality; other entities (e.g. the user or the window manager)
+could minimize it again, or there may not be a window manager in
+which case minimization isn’t possible, etc.
+</para>
+<para>
+You can track result of this operation via the
+<c>Gdk.Toplevel:state</c> property.
+</para>
+</remarks>
+</member>
+
+<member name='Window.DoActivateDefault()'>
+<summary>
+Activates the default widget for the window.
+</summary>
+</member>
+
+<member name='Window.DoActivateFocus()'>
+<summary>
+Activates the current focused widget within the window.
+</summary>
+</member>
+
+<member name='Window.DoCloseRequest()'>
+<summary>
+Class handler for the <see cref="Window.CloseRequestSignal"/> signal.
+</summary>
+<returns>
+Whether the window should be destroyed
+</returns>
+</member>
+
+<member name='Window.DoEnableDebugging(bool)'>
+<summary>
+Class handler for the `GtkWindow::enable-debugging`
+  keybinding signal.
+</summary>
+</member>
+
+<member name='Window.DoKeysChanged()'>
+<summary>
+Signal gets emitted when the set of accelerators or
+  mnemonics that are associated with window changes.
+</summary>
+</member>
+
+<member name='Window'>
+<summary>
+A toplevel window which can contain other widgets.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="window-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkWindow" src="window.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Windows normally have decorations that are under the control
+of the windowing system and allow the user to manipulate the window
+(resize it, move it, close it,...).
+</para>
+<para>
+# GtkWindow as GtkBuildable
+</para>
+<para>
+The `GtkWindow` implementation of the <see cref="IBuildable"/> interface supports
+setting a child as the titlebar by specifying “titlebar” as the “type”
+attribute of a `&lt;child&gt;` element.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkWindow` supports the following keyboard shortcuts:
+</para>
+<para>
+- &lt;kbd&gt;F10&lt;/kbd&gt; activates the menubar, if present.
+- &lt;kbd&gt;Alt&lt;/kbd&gt; makes the mnemonics visible while pressed.
+</para>
+<para>
+The following signals have default keybindings:
+</para>
+<para>
+- <see cref="Window.ActivateDefaultSignal"/>
+- <see cref="Window.ActivateFocusSignal"/>
+- <see cref="Window.EnableDebuggingSignal"/>
+</para>
+<para>
+# Actions
+</para>
+<para>
+`GtkWindow` defines a set of built-in actions:
+</para>
+<para>
+- `default.activate` activates the default widget.
+- `window.minimize` minimizes the window.
+- `window.toggle-maximized` maximizes or restores the window.
+- `window.close` closes the window.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+window.background [.csd / .solid-csd / .ssd] [.maximized / .fullscreen / .tiled]
+├── &lt;child&gt;
+╰── &lt;titlebar child&gt;.titlebar [.default-decoration]
+```
+</para>
+<para>
+`GtkWindow` has a main CSS node with name window and style class .background.
+</para>
+<para>
+Style classes that are typically used with the main CSS node are .csd (when
+client-side decorations are in use), .solid-csd (for client-side decorations
+without invisible borders), .ssd (used by mutter when rendering server-side
+decorations). GtkWindow also represents window states with the following
+style classes on the main node: .maximized, .fullscreen, .tiled (when supported,
+also .tiled-top, .tiled-left, .tiled-right, .tiled-bottom).
+</para>
+<para>
+`GtkWindow` subclasses often add their own discriminating style classes,
+such as .dialog, .popup or .tooltip.
+</para>
+<para>
+Generally, some CSS properties don't make sense on the toplevel window node,
+such as margins or padding. When client-side decorations without invisible
+borders are in use (i.e. the .solid-csd style class is added to the
+main window node), the CSS border of the toplevel window is used for
+resize drags. In the .csd case, the shadow area outside of the window
+can be used to resize it.
+</para>
+<para>
+`GtkWindow` adds the .titlebar and .default-decoration style classes to the
+widget that is added as a titlebar child.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkWindow` uses the <see cref="AccessibleRole.Window"/> role.
+</para>
+<para>
+From GTK 4.12 to 4.18, it used the <see cref="AccessibleRole.Application"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

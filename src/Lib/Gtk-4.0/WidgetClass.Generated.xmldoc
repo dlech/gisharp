@@ -1,0 +1,474 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+<summary>
+The object class structure needs to be the first
+  element in the widget class structure in order for the class mechanism
+  to work correctly. This allows a GtkWidgetClass pointer to be cast to
+  a GObjectClass pointer.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Show'>
+<summary>
+Signal emitted when widget is shown
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Hide'>
+<summary>
+Signal emitted when widget is hidden.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Map'>
+<summary>
+Signal emitted when widget is going to be mapped, that is
+  when the widget is visible (which is controlled with
+  <see cref="Widget.Visible"/>) and all its parents up to the toplevel
+  widget are also visible.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Unmap'>
+<summary>
+Signal emitted when widget is going to be unmapped, which
+  means that either it or any of its parents up to the toplevel
+  widget have been set as hidden.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Realize'>
+<summary>
+Signal emitted when widget is associated with a
+  `GdkSurface`, which means that <see cref="Widget.Realize()"/> has been called or
+  the widget has been mapped (that is, it is going to be drawn).
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Unrealize'>
+<summary>
+Signal emitted when the GdkSurface associated with
+  widget is destroyed, which means that <see cref="Widget.Unrealize()"/> has
+  been called or the widget has been unmapped (that is, it is going
+  to be hidden).
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Root'>
+<summary>
+Called when the widget gets added to a `GtkRoot` widget. Must
+  chain up
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Unroot'>
+<summary>
+Called when the widget is about to be removed from its
+  `GtkRoot` widget. Must chain up
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SizeAllocate'>
+<summary>
+Called to set the allocation, if the widget does
+  not have a layout manager.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.StateFlagsChanged'>
+<summary>
+Signal emitted when the widget state changes,
+  see <see cref="Widget.StateFlags"/>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.DirectionChanged'>
+<summary>
+Signal emitted when the text direction of a
+  widget changes.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetRequestMode'>
+<summary>
+Called to get the request mode, if the widget
+  does not have a layout manager.
+  This allows a widget to tell its parent container whether
+  it prefers to be allocated in <see cref="SizeRequestMode.HeightForWidth"/> or
+  <see cref="SizeRequestMode.WidthForHeight"/> mode.
+  <see cref="SizeRequestMode.HeightForWidth"/> means the widget prefers to have
+  `GtkWidgetClass.measure()` called first to get the default width (passing
+  a for_size of -1), then again to get the height for said default width.
+  <see cref="SizeRequestMode.ConstantSize"/> disables any height-for-width or
+  width-for-height geometry management for said widget and is the
+  default return.
+  It’s important to note that any widget
+  which trades height-for-width or width-for-height must respond properly
+  to a for_size value &gt;= -1 passed to `GtkWidgetClass.measure`, for both
+  possible orientations.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Measure'>
+<summary>
+Called to obtain the minimum and natural size of the widget,
+  if the widget does not have a layout manager.
+  Depending on the orientation parameter, the passed for_size can be
+  interpreted as width or height. A widget will never be allocated less
+  than its minimum size.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.MnemonicActivate'>
+<summary>
+Activates the <c>widget</c> if <c>groupCycling</c> is
+  <c>false</c>, and just grabs the focus if <c>groupCycling</c> is <c>true</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GrabFocus'>
+<summary>
+Causes <c>widget</c> to have the keyboard focus for the
+  `GtkWindow` it’s inside.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Focus'>
+<summary>
+Vfunc for <see cref="Widget.ChildFocus(GISharp.Lib.Gtk.DirectionType)"/>
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetFocusChild'>
+<summary>
+Sets the focused child of a widget. Must chain up
+</summary>
+</member>
+
+<member name='UnmanagedStruct.MoveFocus'>
+<summary>
+Signal emitted when a change of focus is requested
+</summary>
+</member>
+
+<member name='UnmanagedStruct.KeynavFailed'>
+<summary>
+Signal emitted if keyboard navigation fails.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.QueryTooltip'>
+<summary>
+Signal emitted when “has-tooltip” is <c>true</c> and the
+  hover timeout has expired with the cursor hovering “above”
+  widget; or emitted when widget got focus in keyboard mode.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ComputeExpand'>
+<summary>
+Computes whether a container should give this
+  widget extra space when possible.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CssChanged'>
+<summary>
+Vfunc called when the CSS used by widget was changed. Widgets
+  should then discard their caches that depend on CSS and queue resizes or
+  redraws accordingly. The default implementation will take care of this for
+  all the default CSS properties, so implementations must chain up.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SystemSettingChanged'>
+<summary>
+Emitted when a system setting was changed. Must chain up.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Snapshot'>
+<summary>
+Vfunc called when a new snapshot of the widget has to be taken.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Contains'>
+<summary>
+Vfunc for <see cref="Widget.Contains(double,double)"/>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='UnmanagedStruct.Padding0'>
+</member>
+
+<member name='UnmanagedStruct.Padding1'>
+</member>
+
+<member name='UnmanagedStruct.Padding2'>
+</member>
+
+<member name='UnmanagedStruct.Padding3'>
+</member>
+
+<member name='UnmanagedStruct.Padding4'>
+</member>
+
+<member name='UnmanagedStruct.Padding5'>
+</member>
+
+<member name='UnmanagedStruct.Padding6'>
+</member>
+
+<member name='UnmanagedStruct.Padding7'>
+</member>
+
+<member name='_Show'>
+</member>
+
+<member name='_Hide'>
+</member>
+
+<member name='_Map'>
+</member>
+
+<member name='_Unmap'>
+</member>
+
+<member name='_Realize'>
+</member>
+
+<member name='_Unrealize'>
+</member>
+
+<member name='_Root'>
+</member>
+
+<member name='_Unroot'>
+</member>
+
+<member name='_SizeAllocate'>
+</member>
+
+<member name='_StateFlagsChanged'>
+</member>
+
+<member name='_DirectionChanged'>
+</member>
+
+<member name='_GetRequestMode'>
+</member>
+
+<member name='_Measure'>
+</member>
+
+<member name='_MnemonicActivate'>
+</member>
+
+<member name='_GrabFocus'>
+</member>
+
+<member name='_Focus'>
+</member>
+
+<member name='_SetFocusChild'>
+</member>
+
+<member name='_MoveFocus'>
+</member>
+
+<member name='_KeynavFailed'>
+</member>
+
+<member name='_SystemSettingChanged'>
+</member>
+
+<member name='_Contains'>
+</member>
+
+<member name='WidgetClass.BindTemplateChildFull(string,bool,int)'>
+<summary>
+Assigns an object declared in the class template XML to be set to
+a location on a freshly built instance’s private data, or
+alternatively accessible via <see cref="Widget.GetTemplateChild(GISharp.Runtime.GType,string)"/>.
+</summary>
+<remarks>
+<para>
+The struct can point either into the public instance, then you should
+use `G_STRUCT_OFFSET(WidgetType, member)` for <paramref name="structOffset"/>, or in the
+private struct, then you should use `G_PRIVATE_OFFSET(WidgetType, member)`.
+</para>
+<para>
+An explicit strong reference will be held automatically for the duration
+of your instance’s life cycle, it will be released automatically when
+`GObjectClass.dispose()` runs on your instance and if a nonzero <paramref name="structOffset"/>
+is specified, then the automatic location in your instance public or private
+data will be set to `NULL`. You can however access an automated child pointer
+the first time your classes `GObjectClass.dispose()` runs, or alternatively
+in <see cref="Widget.DestroySignal"/>.
+</para>
+<para>
+If <paramref name="internalChild"/> is specified, <c>Gtk.Buildable.get_internal_child</c>
+will be automatically implemented by the widget class so there is no
+need to implement it manually.
+</para>
+<para>
+The wrapper macros <c>Gtk.widget_class_bind_template_child</c>,
+<c>Gtk.widget_class_bind_template_child_internal</c>,
+<c>Gtk.widget_class_bind_template_child_private</c> and
+<c>Gtk.widget_class_bind_template_child_internal_private</c>
+might be more convenient to use.
+</para>
+<para>
+Note that this must be called from a composite widget classes class
+initializer after calling <c>Gtk.WidgetClass.set_template</c>.
+</para>
+</remarks>
+<param name="name">
+ID of the child defined in the template XML
+</param>
+<param name="internalChild">
+whether the child should be accessible as an “internal-child”
+  when this class is used in GtkBuilder XML
+</param>
+<param name="structOffset">
+The offset into the composite widget’s instance
+  public or private structure where the automated child pointer should be set,
+  or 0 to not assign the pointer
+</param>
+</member>
+
+<member name='WidgetClass.InstallPropertyAction(string,string)'>
+<summary>
+Installs an action called <paramref name="actionName"/> on this instance and
+binds its state to the value of the <paramref name="propertyName"/> property.
+</summary>
+<remarks>
+<para>
+This function will perform a few sanity checks on the property selected
+via <paramref name="propertyName"/>. Namely, the property must exist, must be readable,
+writable and must not be construct-only. There are also restrictions
+on the type of the given property, it must be boolean, int, unsigned int,
+double or string. If any of these conditions are not met, a critical
+warning will be printed and no action will be added.
+</para>
+<para>
+The state type of the action matches the property type.
+</para>
+<para>
+If the property is boolean, the action will have no parameter and
+toggle the property value. Otherwise, the action will have a parameter
+of the same type as the property.
+</para>
+</remarks>
+<param name="actionName">
+name of the action
+</param>
+<param name="propertyName">
+name of a property in instances of this instance
+  or any parent class
+</param>
+</member>
+
+<member name='WidgetClass.TryQueryAction(uint,GISharp.Runtime.GType,string,GISharp.Lib.GLib.VariantType?,string?)'>
+<summary>
+Returns details about an action that has been
+installed for this instance.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.WidgetClass.install_action</c> for details on
+how to install actions.
+</para>
+<para>
+Note that this function will also return actions defined
+by parent classes. You can identify those by looking
+at <paramref name="owner"/>.
+</para>
+</remarks>
+<param name="index">
+position of the action to query
+</param>
+<param name="owner">
+return location for the type where the action was defined
+</param>
+<param name="actionName">
+return location for the action name
+</param>
+<param name="parameterType">
+return location for the parameter type
+</param>
+<param name="propertyName">
+return location for the property name
+</param>
+<returns>
+true if the action was found
+</returns>
+</member>
+
+<member name='WidgetClass.SetActivateSignalFromName(string)'>
+<summary>
+Sets the activation signal for a widget class.
+</summary>
+<remarks>
+<para>
+The signal id will by looked up by <paramref name="signalName"/>.
+</para>
+<para>
+The signal will be emitted when calling <see cref="Widget.Activate()"/>.
+</para>
+<para>
+The <paramref name="signalName"/> must have been registered with [function.GObject.signal_new]
+or <c>GObject.signal_newv</c> before calling this function.
+</para>
+</remarks>
+<param name="signalName">
+the name of the activate signal of <c>widgetType</c>
+</param>
+</member>
+
+<member name='WidgetClass.SetTemplate(GISharp.Lib.GLib.Bytes)'>
+<summary>
+This should be called at class initialization time to specify
+the `GtkBuilder` XML to be used to extend a widget.
+</summary>
+<remarks>
+<para>
+For convenience, <c>Gtk.WidgetClass.set_template_from_resource</c>
+is also provided.
+</para>
+<para>
+Note that any class that installs templates must call
+<see cref="Widget.InitTemplate()"/> in the widget’s instance initializer.
+</para>
+</remarks>
+<param name="templateBytes">
+`GBytes` holding the `GtkBuilder` XML
+</param>
+</member>
+
+<member name='WidgetClass.SetTemplateFromResource(string)'>
+<summary>
+A convenience function that calls <c>Gtk.WidgetClass.set_template</c>
+with the contents of a resource.
+</summary>
+<remarks>
+<para>
+Note that any class that installs templates must call
+<see cref="Widget.InitTemplate()"/> in the widget’s instance
+initializer.
+</para>
+</remarks>
+<param name="resourceName">
+resource path to load the template from
+</param>
+</member>
+
+<member name='WidgetClass'>
+</member>
+
+</declaration>

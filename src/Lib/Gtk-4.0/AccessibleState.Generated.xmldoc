@@ -16,7 +16,7 @@ A “checked” state; indicates the current
 <member name='AccessibleState.Disabled'>
 <summary>
 A “disabled” state; corresponds to the
-  <c>Widget:sensitive</c> property. It indicates a UI element
+  <see cref="Widget.Sensitive"/> property. It indicates a UI element
   that is perceivable, but not editable or operable. Value type: boolean
 </summary>
 </member>
@@ -32,7 +32,7 @@ An “expanded” state; corresponds to the
 <member name='AccessibleState.Hidden'>
 <summary>
 A “hidden” state; corresponds to the
-  <c>Widget:visible</c> property. You can use this state
+  <see cref="Widget.Visible"/> property. You can use this state
   explicitly on UI elements that should not be exposed to an assistive
   technology. Value type: boolean
   See also: <see cref="AccessibleState.Disabled"/>
@@ -70,7 +70,7 @@ Value type: boolean.
 
 <member name='AccessibleState'>
 <summary>
-The possible accessible states of a <c>Accessible</c>.
+The possible accessible states of a <see cref="IAccessible"/>.
 </summary>
 </member>
 

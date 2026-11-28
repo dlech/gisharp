@@ -1,0 +1,47 @@
+<declaration>
+
+<member name='IRoot'>
+<summary>
+An interface for widgets that can act as the root of a widget hierarchy.
+</summary>
+<remarks>
+<para>
+The root widget takes care of providing the connection to the windowing
+system and manages layout, drawing and event delivery for its widget
+hierarchy.
+</para>
+<para>
+The obvious example of a `GtkRoot` is `GtkWindow`.
+</para>
+<para>
+To get the display to which a `GtkRoot` belongs, use
+<see cref="Root.extension(GISharp.Lib.Gtk.IRoot).Display"/>.
+</para>
+<para>
+`GtkRoot` also maintains the location of keyboard focus inside its widget
+hierarchy, with <see cref="Root.extension(GISharp.Lib.Gtk.IRoot).Focus"/> and <see cref="Root.extension(GISharp.Lib.Gtk.IRoot).Focus"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Root.Display'>
+<summary>
+Returns the display that this `GtkRoot` is on.
+</summary>
+</member>
+
+<member name='Root.Focus'>
+<summary>
+Retrieves the current focused widget within the root.
+</summary>
+<remarks>
+<para>
+Note that this is the widget that would have the focus
+if the root is active; if the root is not focused then
+`gtk_widget_has_focus (widget)` will be <c>false</c> for the
+widget.
+</para>
+</remarks>
+</member>
+
+</declaration>

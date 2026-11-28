@@ -1,0 +1,58 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.GetAtContext'>
+<summary>
+retrieve the platform-specific accessibility context
+  for the accessible implementation
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetPlatformState'>
+<summary>
+retrieve the accessible state
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetAccessibleParent'>
+</member>
+
+<member name='UnmanagedStruct.GetFirstAccessibleChild'>
+</member>
+
+<member name='UnmanagedStruct.GetNextAccessibleSibling'>
+</member>
+
+<member name='UnmanagedStruct.GetBounds'>
+</member>
+
+<member name='UnmanagedStruct.GetAccessibleId'>
+</member>
+
+<member name='_GetPlatformState'>
+</member>
+
+<member name='_GetAccessibleParent'>
+</member>
+
+<member name='_GetFirstAccessibleChild'>
+</member>
+
+<member name='_GetNextAccessibleSibling'>
+</member>
+
+<member name='_GetBounds'>
+</member>
+
+<member name='_GetAccessibleId'>
+</member>
+
+<member name='AccessibleInterface'>
+<summary>
+The common interface for accessible objects.
+</summary>
+</member>
+
+</declaration>

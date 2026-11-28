@@ -10,7 +10,7 @@ Shortcuts are handled inside
 <member name='ShortcutScope.Managed'>
 <summary>
 Shortcuts are handled by
-  the first ancestor that is a <c>ShortcutManager</c>
+  the first ancestor that is a <see cref="IShortcutManager"/>
 </summary>
 </member>
 

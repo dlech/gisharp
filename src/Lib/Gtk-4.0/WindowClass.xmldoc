@@ -1,0 +1,80 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+<summary>
+The parent class.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ActivateFocus'>
+<summary>
+Activates the current focused widget within the window.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ActivateDefault'>
+<summary>
+Activates the default widget for the window.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.KeysChanged'>
+<summary>
+Signal gets emitted when the set of accelerators or
+  mnemonics that are associated with window changes.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.EnableDebugging'>
+<summary>
+Class handler for the `GtkWindow::enable-debugging`
+  keybinding signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CloseRequest'>
+</member>
+
+<member name='UnmanagedStruct.Padding0'>
+</member>
+
+<member name='UnmanagedStruct.Padding1'>
+</member>
+
+<member name='UnmanagedStruct.Padding2'>
+</member>
+
+<member name='UnmanagedStruct.Padding3'>
+</member>
+
+<member name='UnmanagedStruct.Padding4'>
+</member>
+
+<member name='UnmanagedStruct.Padding5'>
+</member>
+
+<member name='UnmanagedStruct.Padding6'>
+</member>
+
+<member name='UnmanagedStruct.Padding7'>
+</member>
+
+<member name='_ActivateFocus'>
+</member>
+
+<member name='_ActivateDefault'>
+</member>
+
+<member name='_KeysChanged'>
+</member>
+
+<member name='_EnableDebugging'>
+</member>
+
+<member name='_CloseRequest'>
+</member>
+
+<member name='WindowClass'>
+</member>
+
+</declaration>
