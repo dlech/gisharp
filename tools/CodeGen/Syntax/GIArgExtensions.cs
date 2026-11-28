@@ -701,12 +701,13 @@ namespace GISharp.CodeGen.Syntax
             }
             else if (arg.Type.Interface is Interface)
             {
-                var getInstance = "GISharp.Lib.GObject.Object.GetInstance";
+                // gets an additional proxy if the object's proxy doesn't
+                // implement the interface
                 var nullable = arg.IsNullable ? "?" : "";
                 var notNullable = arg.IsNullable ? "" : "!";
                 expressions.Add(
                     ParseExpression(
-                        $"{@var}{arg.ManagedName} = ({type}{nullable}){getInstance}((System.IntPtr){arg.ManagedName}_, {ownership}){notNullable}"
+                        $"{@var}{arg.ManagedName} = GISharp.Runtime.Opaque.GetInstance<{type}{nullable}>((System.IntPtr){arg.ManagedName}_, {ownership}){notNullable}"
                     )
                 );
             }

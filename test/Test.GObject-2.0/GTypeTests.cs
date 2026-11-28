@@ -248,13 +248,13 @@ namespace GISharp.Test.GObject
 
             const string testName = "TestTypeOfUnregisteredManagedType";
 
-            // first we register the type in unmanged code and make sure that
-            // it throws an exception because there is no matching type in
-            // managed code.
+            // first we register the type in unmanged code: without a matching
+            // type in managed code, it is wrapped with the type of its parent
+            // (cached until an assembly is loaded or a type is registered, so
+            // the managed type below, in a new assembly, is found)
 
             var gtype = GetDummyGType();
-            // TODO: Need more specific type of exception
-            Assert.That(() => gtype.ToType(), Throws.Exception);
+            Assert.That(gtype.ToType(), Is.EqualTo(gtype.Parent.ToType()));
 
             // then we dynamically generate a matching managed type
 
@@ -315,6 +315,45 @@ namespace GISharp.Test.GObject
 
             var actualType = gtype.ToType();
             Assert.That(actualType, Is.EqualTo(expectedType));
+        }
+
+        [Test]
+        public void TestTypeRegisteredLater()
+        {
+            // like a type of generated bindings whose assembly has loaded, but
+            // whose module initializer has not run yet
+            var gtype = g_type_register_static_simple(
+                GType.Object,
+                GMarshal.StringToUtf8Ptr(registeredLaterTypeName),
+                new UIntPtr(256),
+                IntPtr.Zero,
+                new UIntPtr(32),
+                IntPtr.Zero,
+                0
+            );
+            Assert.That(gtype.ToType(), Is.EqualTo(typeof(GISharp.Lib.GObject.Object)));
+            // again, so that it is cached with the versions after the first
+            // lookup (which may have loaded assemblies)
+            Assert.That(gtype.ToType(), Is.EqualTo(typeof(GISharp.Lib.GObject.Object)));
+
+            GTypeRegistry.Register(
+                registeredLaterTypeName,
+                typeof(TestRegisteredLater),
+                () => gtype,
+                static (handle, ownership) => new TestRegisteredLater(handle, ownership)
+            );
+            Assert.That(gtype.ToType(), Is.EqualTo(typeof(TestRegisteredLater)));
+        }
+
+        const string registeredLaterTypeName = "GTypeTestRegisteredLaterType";
+
+        // not public, so the search of the loaded assemblies doesn't find it
+        [GType(registeredLaterTypeName, IsProxyForUnmanagedType = true)]
+        [GTypeStruct(typeof(ObjectClass))]
+        sealed class TestRegisteredLater : GISharp.Lib.GObject.Object
+        {
+            public TestRegisteredLater(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
         }
 
         const string dummyTypeName = "GTypeTestDummyType";

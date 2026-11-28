@@ -23,6 +23,11 @@ namespace GISharp.Runtime
         /// <param name="info">The PropertyInfo to check.</param>
         public static PropertyInfo? TryGetMatchingInterfacePropertyInfo(this PropertyInfo info)
         {
+            if (info.DeclaringType!.IsInterface)
+            {
+                // the interface's own property
+                return null;
+            }
             // non-public for explicit implementations
             var accessor = info.GetGetMethod(true) ?? info.GetSetMethod(true);
             var interfaceMapping = info.DeclaringType!.GetInterfaces()

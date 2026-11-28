@@ -59,14 +59,29 @@ namespace GISharp.CodeGen.Syntax
                         ? "null"
                         : $"static () => {ns.Name}.{holder.Identifier.ValueText}._GType";
 
-                    var factory = HasProxyConstructor(type)
-                        ? $"static (handle, ownership) => new {typeName}(handle, ownership)"
+                    var factory =
+                        HasProxyConstructor(type)
+                            ? $"static (handle, ownership) => new {typeName}(handle, ownership)"
+                        : HasNestedProxy(type)
+                            ? $"static (handle, ownership) => new {typeName}.Proxy(handle, ownership)"
                         : "null";
 
                     yield return $"GISharp.Runtime.GTypeRegistry.Register(\"{name}\", typeof({typeName}), {getGType}, {factory});";
                 }
             }
         }
+
+        // the class of an interface or an abstract class for objects whose
+        // class has no managed type
+        static bool HasNestedProxy(BaseTypeDeclarationSyntax type) =>
+            type is TypeDeclarationSyntax declaration
+            && (
+                declaration is InterfaceDeclarationSyntax
+                || declaration.Modifiers.Any(SyntaxKind.AbstractKeyword)
+            )
+            && declaration
+                .Members.OfType<ClassDeclarationSyntax>()
+                .Any(c => c.Identifier.ValueText == "Proxy");
 
         static bool DeclaresGType(TypeDeclarationSyntax type) =>
             type

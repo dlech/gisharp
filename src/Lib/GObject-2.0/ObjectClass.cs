@@ -17,7 +17,7 @@ namespace GISharp.Lib.GObject
     unsafe partial class ObjectClass
     {
         // (managed type, GObject property name) -> property
-        static readonly ConcurrentDictionary<(Type, string), PropertyInfo> propertyInfos = new();
+        static readonly ConcurrentDictionary<(Type, string), PropertyInfo?> propertyInfos = new();
 
         /// <summary>
         /// Gets the managed property of a type for a GObject property.
@@ -27,6 +27,18 @@ namespace GISharp.Lib.GObject
         /// of an interface property is shared by every class implementing it.
         /// </remarks>
         internal static PropertyInfo GetPropertyInfo(Type type, string name) =>
+            TryGetPropertyInfo(type, name)
+            ?? throw new ArgumentException(
+                $"Could not find matching property for \"{name}\" in type {type.FullName}",
+                nameof(type)
+            );
+
+        /// <summary>
+        /// Gets the managed property of a type for a GObject property, if it
+        /// has one (e.g. a proxy for an object whose class has no managed type
+        /// doesn't have the properties of that class).
+        /// </summary>
+        internal static PropertyInfo? TryGetPropertyInfo(Type type, string name) =>
             propertyInfos.GetOrAdd((type, name), static key =>
                 FindPropertyInfo(key.Item1, key.Item2)
             );
@@ -51,7 +63,7 @@ namespace GISharp.Lib.GObject
                 info.TryGetMatchingInterfacePropertyInfo()?.Name ?? info.Name
             );
 
-        static PropertyInfo FindPropertyInfo(Type type, string name)
+        static PropertyInfo? FindPropertyInfo(Type type, string name)
         {
             // the most derived one
             for (var t = type; t is not null; t = t.BaseType)
@@ -74,9 +86,11 @@ namespace GISharp.Lib.GObject
                     return prop[0];
                 }
             }
-            var message =
-                $"Could not find matching property for \"{name}\" in type {type.FullName}";
-            throw new ArgumentException(message, nameof(type));
+            // a property of an interface with a default implementation (e.g.
+            // of a proxy; if several interfaces have one with the name, any)
+            return type.GetInterfaces()
+                .SelectMany(i => i.GetProperties())
+                .FirstOrDefault(p => IsGProperty(p) && p.TryGetGPropertyName() == name);
         }
 
         /// <summary>

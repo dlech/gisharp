@@ -6,9 +6,11 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Threading;
 using GISharp.Lib.GLib;
 using GISharp.Runtime;
 
@@ -44,6 +46,21 @@ namespace GISharp.Lib.GObject
         GCHandle strongHandle;
         bool hasToggleRef;
         readonly System.Threading.Lock toggleLock = new();
+
+        // For a view (see GetView()): the toggle-ref proxy, which owns the
+        // reference to the object and holds the managed state.
+        Object? viewOwner;
+
+        // The views of this proxy, by interface type.
+        System.Collections.Concurrent.ConcurrentDictionary<Type, Object>? views;
+
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<
+            Type,
+            Object
+        > disposedViews = new();
+
+        [ThreadStatic]
+        static (Object Owner, IntPtr Handle)? constructingView;
 
         // Protects reading a GC handle from qdata and dereferencing it against
         // another thread freeing that handle in Dispose(). Only held around
@@ -82,6 +99,15 @@ namespace GISharp.Lib.GObject
         public Object(IntPtr handle, Transfer ownership)
             : base(handle, ownership)
         {
+            // (only for the object of the owner, not e.g. another object
+            // created on the way)
+            var owner = default(Object);
+            if (constructingView is var (viewOwner_, viewHandle) && viewHandle == handle)
+            {
+                owner = viewOwner_;
+                constructingView = null;
+            }
+
             // Finish initializing before this proxy can be found by other threads.
             try
             {
@@ -100,6 +126,14 @@ namespace GISharp.Lib.GObject
                 }
                 Abandon();
                 throw;
+            }
+
+            if (owner is not null)
+            {
+                // the owner keeps the object alive
+                viewOwner = owner;
+                GC.SuppressFinalize(this);
+                return;
             }
 
             // have to keep the pointer around for later removal
@@ -184,6 +218,13 @@ namespace GISharp.Lib.GObject
         /// <inheritdoc/>
         protected override void Dispose(bool disposing)
         {
+            if (viewOwner is not null)
+            {
+                // A view shares the lifetime of its owner, which other code
+                // may get the view of again, so this does nothing.
+                return;
+            }
+
             if (handle == IntPtr.Zero)
             {
                 // Already disposed, or a constructor threw before this one ran
@@ -205,6 +246,16 @@ namespace GISharp.Lib.GObject
                     // keep the object alive while we remove the toggle reference
                     g_object_ref(object_);
                     TearDown(object_);
+                }
+            }
+
+            // before the unref below can free the object
+            // (GetView() checks for disposedViews after adding a view)
+            if (Interlocked.Exchange(ref views, disposedViews) is { } oldViews)
+            {
+                foreach (var view in oldViews.Values)
+                {
+                    view.handle = IntPtr.Zero;
                 }
             }
 
@@ -414,6 +465,11 @@ namespace GISharp.Lib.GObject
             {
                 return;
             }
+            if (StateOwner is var owner && !ReferenceEquals(owner, this))
+            {
+                owner.AddEventSignalHandler(signal, handler);
+                return;
+            }
 
             var list = eventSignalHandlers.GetOrAdd(signal, (_) => new());
 
@@ -452,6 +508,11 @@ namespace GISharp.Lib.GObject
         {
             if (handler is null)
             {
+                return;
+            }
+            if (StateOwner is var owner && !ReferenceEquals(owner, this))
+            {
+                owner.RemoveEventSignalHandler(signal, handler);
                 return;
             }
 
@@ -496,10 +557,9 @@ namespace GISharp.Lib.GObject
             {
                 var obj = GetInstance((IntPtr)gobject_, Transfer.None)!;
                 var pspec = ParamSpec.GetInstance((IntPtr)pspec_, Transfer.None)!;
-                var propInfo = ObjectClass.GetPropertyInfo(obj.GetType(), pspec.Name);
                 obj.propertyChangedHandler?.Invoke(
                     obj,
-                    new PropertyChangedEventArgs(ObjectClass.GetPropertyName(propInfo))
+                    new PropertyChangedEventArgs(GetPropertyChangedName(obj, pspec))
                 );
             }
             catch (Exception ex)
@@ -507,6 +567,47 @@ namespace GISharp.Lib.GObject
                 GMarshal.PushUnhandledException(ex);
             }
         }
+
+        // the name of the managed property, or of the GObject property if
+        // there is none (e.g. a property of a class with no managed type)
+        static string GetPropertyChangedName(Object obj, ParamSpec pspec)
+        {
+            string name = pspec.Name;
+            // a property of an interface, by that interface (it may be one the
+            // proxy doesn't implement, that a view implements, or one of
+            // several with the name)
+            var ownerType = pspec.OwnerType;
+            // (generated interfaces are in the registry, lock-free; others
+            // are left to the lookup by the object's type below)
+            if (
+                ownerType.Fundamental == GType.Interface
+                && ownerType.Name is string ownerTypeName
+                && GTypeRegistry.TryGet(ownerTypeName, out var interfaceEntry)
+                && ObjectClass.TryGetPropertyInfo(interfaceEntry.Type, name)
+                    is PropertyInfo interfaceInfo
+            )
+            {
+                return ObjectClass.GetPropertyName(interfaceInfo);
+            }
+            if (ObjectClass.TryGetPropertyInfo(obj.GetType(), name) is PropertyInfo info)
+            {
+                return ObjectClass.GetPropertyName(info);
+            }
+            return name;
+        }
+
+        // for a view: the handlers added through it, with the wrappers added
+        // to the owner (which pass the view as the sender)
+        Dictionary<
+            PropertyChangedEventHandler,
+            Stack<PropertyChangedEventHandler>
+        >? viewPropertyChangedHandlers;
+
+        /// <summary>
+        /// The proxy that holds the managed state (event handlers): for a view,
+        /// its owner.
+        /// </summary>
+        Object StateOwner => viewOwner ?? this;
 
         PropertyChangedEventHandler? propertyChangedHandler;
         readonly object propertyChangedHandlerLock = new();
@@ -520,6 +621,28 @@ namespace GISharp.Lib.GObject
         {
             add
             {
+                if (StateOwner is var owner && !ReferenceEquals(owner, this))
+                {
+                    if (value is null)
+                    {
+                        return;
+                    }
+                    PropertyChangedEventHandler wrapper = (_, e) => value(this, e);
+                    // connecting under the view's lock, so that adding and
+                    // removing the same handler concurrently stay consistent
+                    // (locks are always taken view first, then owner)
+                    lock (propertyChangedHandlerLock)
+                    {
+                        ((INotifyPropertyChanged)owner).PropertyChanged += wrapper;
+                        viewPropertyChangedHandlers ??= new();
+                        if (!viewPropertyChangedHandlers.TryGetValue(value, out var wrappers))
+                        {
+                            viewPropertyChangedHandlers[value] = wrappers = new();
+                        }
+                        wrappers.Push(wrapper);
+                    }
+                    return;
+                }
                 lock (propertyChangedHandlerLock)
                 {
                     if (propertyChangedHandler is null)
@@ -529,14 +652,10 @@ namespace GISharp.Lib.GObject
                             new NotifySignalHandler(
                                 (obj, pspec) =>
                                 {
-                                    var propInfo = ObjectClass.GetPropertyInfo(
-                                        obj.GetType(),
-                                        pspec.Name
-                                    );
                                     obj.propertyChangedHandler?.Invoke(
                                         obj,
                                         new PropertyChangedEventArgs(
-                                            ObjectClass.GetPropertyName(propInfo)
+                                            GetPropertyChangedName(obj, pspec)
                                         )
                                     );
                                 }
@@ -559,6 +678,26 @@ namespace GISharp.Lib.GObject
             }
             remove
             {
+                if (StateOwner is var owner && !ReferenceEquals(owner, this))
+                {
+                    lock (propertyChangedHandlerLock)
+                    {
+                        if (
+                            value is not null
+                            && viewPropertyChangedHandlers?.TryGetValue(value, out var wrappers)
+                                == true
+                            && wrappers.TryPop(out var wrapper)
+                        )
+                        {
+                            if (wrappers.Count == 0)
+                            {
+                                viewPropertyChangedHandlers.Remove(value);
+                            }
+                            ((INotifyPropertyChanged)owner).PropertyChanged -= wrapper;
+                        }
+                    }
+                    return;
+                }
                 lock (propertyChangedHandlerLock)
                 {
                     propertyChangedHandler -= value;
@@ -967,6 +1106,7 @@ namespace GISharp.Lib.GObject
         internal static void RegisterTypeResolver()
         {
             RegisterTypeResolver<Object>(GetInstance<Object>);
+            RegisterInterfaceResolver(GetInstanceOfInterface);
         }
 
         /// <summary>
@@ -1036,6 +1176,93 @@ namespace GISharp.Lib.GObject
                 {
                     // another thread attached a proxy first, use that one
                 }
+            }
+        }
+
+        /// <summary>
+        /// Gets a managed proxy for an unmanaged GObject that implements a
+        /// GType interface: its proxy, or a view (see GetView()) if the proxy
+        /// doesn't implement the interface.
+        /// </summary>
+        static IOpaque? GetInstanceOfInterface(
+            Type interfaceType,
+            IntPtr handle,
+            Transfer ownership
+        )
+        {
+            var obj = GetInstance(handle, ownership);
+            if (obj is null || interfaceType.IsInstanceOfType(obj))
+            {
+                return obj;
+            }
+            return obj.GetView(interfaceType);
+        }
+
+        /// <summary>
+        /// Gets an additional proxy implementing an interface of the object
+        /// that this proxy doesn't implement. An object gets one proxy, e.g. a
+        /// GSimpleActionGroup, whose class has no managed type, the proxy of
+        /// IActionGroup, which can't also implement the unrelated IActionMap.
+        /// </summary>
+        /// <remarks>
+        /// A proxy has one view per interface. A view is equal to the proxy (but
+        /// not the same instance), keeps it alive, and keeps event handlers
+        /// (signals, PropertyChanged) in it. Signal handlers can be removed
+        /// through the view or the proxy; PropertyChanged handlers, which get
+        /// the view as the sender, only through the view. Disposing a view does
+        /// nothing; disposing the proxy invalidates its views. Views are made
+        /// when marshaling (Opaque.GetInstance()), not e.g. by Value.Get().
+        /// </remarks>
+        Object GetView(Type interfaceType)
+        {
+            var map = System.Threading.LazyInitializer.EnsureInitialized(ref views);
+            ObjectDisposedException.ThrowIf(ReferenceEquals(map, disposedViews), this);
+            // (a view made by a concurrent call that loses is just dropped)
+            var view = map.GetOrAdd(
+                interfaceType,
+                static (type, owner) => owner.CreateView(type),
+                this
+            );
+            if (ReferenceEquals(Volatile.Read(ref views), disposedViews))
+            {
+                // disposed meanwhile, maybe without seeing this view
+                view.handle = IntPtr.Zero;
+                ObjectDisposedException.ThrowIf(true, this);
+            }
+            return view;
+        }
+
+        Object CreateView(Type interfaceType)
+        {
+            var gtype = GetGType();
+            if (
+                !GTypeRegistry.TryGet(interfaceType, out var entry)
+                || entry.Factory is null
+                || entry.GetGType is null
+                || !gtype.IsA(entry.GetGType())
+            )
+            {
+                var message =
+                    $"{GetType()} ({gtype.Name}) can't be used as {interfaceType}: it doesn't implement it, or the interface has no proxy";
+                throw new InvalidCastException(message);
+            }
+            // a reference of our own while constructing (against a concurrent
+            // Dispose releasing the last one)
+            IntPtr handle;
+            lock (toggleLock)
+            {
+                handle = UnsafeHandle;
+                g_object_ref((UnmanagedStruct*)handle);
+            }
+            constructingView = (this, handle);
+            try
+            {
+                return (Object)entry.Factory(handle, Transfer.None);
+            }
+            finally
+            {
+                constructingView = null;
+                g_object_unref((UnmanagedStruct*)handle);
             }
         }
 

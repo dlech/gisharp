@@ -133,9 +133,68 @@ namespace GISharp.CodeGen.Syntax
                     && prerequisite.GTypeName is not null
                 );
                 members = members.Insert(0, @interface.GetGTypeFieldDeclaration(hidesInherited));
+                // (not if the prerequisite class is sealed, i.e. has no class
+                // struct)
+                if (@interface.HasProxy())
+                {
+                    var proxyHidesInherited = @interface.Prerequisites.Any(x =>
+                        x.Type is Interface prerequisite
+                        && prerequisite.Namespace.Name == @interface.Namespace.Name
+                        && prerequisite.GTypeName is not null
+                        && prerequisite.HasProxy()
+                    );
+                    members = members.Add(@interface.GetProxyClassDeclaration(proxyHidesInherited));
+                }
             }
 
             return members;
+        }
+
+        // a nested Proxy class, unless the class it would derive from is
+        // sealed (i.e. has no class struct)
+        static bool HasProxy(this Interface @interface) =>
+            @interface.GetPrerequisiteClass() is not { GTypeStruct: null };
+
+        // the class that implementations must derive from, also when it is
+        // required through a prerequisite interface
+        static Class GetPrerequisiteClass(this Interface @interface) =>
+            @interface.Prerequisites.Select(x => x.Type).OfType<Class>().FirstOrDefault()
+            ?? @interface
+                .Prerequisites.Select(x => x.Type)
+                .OfType<Interface>()
+                .Select(x => x.GetPrerequisiteClass())
+                .FirstOrDefault(x => x is not null);
+
+        /// <summary>
+        /// Gets a class that wraps an object whose class has no managed type
+        /// (e.g. a class that is private to its library, like GLocalFile for
+        /// IFile). The interface has default implementations for everything,
+        /// so the class has no members of its own.
+        /// </summary>
+        static ClassDeclarationSyntax GetProxyClassDeclaration(
+            this Interface @interface,
+            bool hidesInherited
+        )
+        {
+            var baseClass = @interface.GetPrerequisiteClass()?.GetManagedType()
+                ?? "GISharp.Lib.GObject.Object";
+            return (ClassDeclarationSyntax)
+                ParseMemberDeclaration(
+                    $$"""
+                    /// <summary>
+                    /// Wraps objects that implement <see cref="{{@interface.ManagedName}}"/>
+                    /// but whose class has no managed type.
+                    /// </summary>
+                    internal {{(
+                        hidesInherited ? "new " : ""
+                    )}}sealed class Proxy : {{baseClass}}, {{@interface.GetManagedType()}}
+                    {
+                        public Proxy(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
+                        {
+                        }
+                    }
+                    """
+                )!;
         }
 
         /// <summary>

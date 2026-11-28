@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using System.Threading;
 
 namespace GISharp.Runtime
 {
@@ -53,12 +54,21 @@ namespace GISharp.Runtime
             var added = byName.TryAdd(name, entry);
             added &= byType.TryAdd(type, entry);
             Debug.Assert(added, $"GType '{name}' or type {type} is registered more than once");
+            // after both, so a lookup that sees the new version finds the entry
+            Interlocked.Increment(ref version);
         }
+
+        static int version;
 
         /// <summary>
         /// Gets all registered types.
         /// </summary>
         public static IEnumerable<Entry> Entries => byName.Values;
+
+        /// <summary>
+        /// Gets a number that changes whenever a type is registered.
+        /// </summary>
+        public static int Version => Volatile.Read(ref version);
 
         /// <summary>
         /// Looks up a registered type by GType name.

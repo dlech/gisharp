@@ -97,7 +97,53 @@ namespace GISharp.CodeGen.Syntax
                 members = members.Insert(0, @class.GetGTypeFieldDeclaration(hidesInherited));
             }
 
+            if (@class.IsAbstract && @class.GTypeName is not null)
+            {
+                members = members.Add(@class.GetProxyClassDeclaration());
+            }
+
             return members;
+        }
+
+        /// <summary>
+        /// Gets a class that wraps an object of an abstract class whose own
+        /// class has no managed type (e.g. a GMemoryInputStream, whose class is
+        /// private to GIO, for InputStream).
+        /// </summary>
+        static ClassDeclarationSyntax GetProxyClassDeclaration(this Class @class)
+        {
+            // Proxy is internal, so it hides the one of an abstract ancestor in
+            // the same assembly
+            var hidesInherited = false;
+            for (var parent = @class.ParentType; parent is not null; parent = parent.ParentType)
+            {
+                if (parent.Namespace.Name != @class.Namespace.Name)
+                {
+                    break;
+                }
+                if (parent.IsAbstract && parent.GTypeName is not null)
+                {
+                    hidesInherited = true;
+                    break;
+                }
+            }
+            return (ClassDeclarationSyntax)
+                ParseMemberDeclaration(
+                    $$"""
+                    /// <summary>
+                    /// Wraps objects of a subclass of <see cref="{{@class.ManagedName}}"/>
+                    /// that has no managed type.
+                    /// </summary>
+                    internal {{(
+                        hidesInherited ? "new " : ""
+                    )}}sealed class Proxy : {{@class.GetManagedType()}}
+                    {
+                        public Proxy(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
+                        {
+                        }
+                    }
+                    """
+                )!;
         }
     }
 }

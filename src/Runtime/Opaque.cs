@@ -131,6 +131,17 @@ namespace GISharp.Runtime
             }
 
             if (
+                type.IsInterface
+                && interfaceResolver is not null
+                && gtypeInterfaces.GetOrAdd(type, static t =>
+                    t.IsDefined(typeof(GTypeAttribute), inherit: false)
+                )
+            )
+            {
+                return interfaceResolver(type, handle, ownership);
+            }
+
+            if (
                 typeResolvers
                     .Keys.Where(x => x.IsAssignableFrom(type))
                     .Select(x => typeResolvers[x])
@@ -151,6 +162,25 @@ namespace GISharp.Runtime
 
         private static readonly Dictionary<Type, Func<IntPtr, Transfer, IOpaque?>> typeResolvers =
             new();
+
+        private static Func<Type, IntPtr, Transfer, IOpaque?>? interfaceResolver;
+
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<
+            Type,
+            bool
+        > gtypeInterfaces = new();
+
+        /// <summary>
+        /// Registers the resolver for GType interfaces (GInterfaces,
+        /// implemented by GObjects), which gets an instance implementing the
+        /// given interface.
+        /// </summary>
+        protected static void RegisterInterfaceResolver(
+            Func<Type, IntPtr, Transfer, IOpaque?> getInstance
+        )
+        {
+            interfaceResolver = getInstance;
+        }
 
         /// <summary>
         /// Registers a new fundamental type for getting correct subclass type.

@@ -31,7 +31,7 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// <see cref="GType"/> type that uses (introduces) this parameter
         /// </summary>
-        GType OwnerType => ((UnmanagedStruct*)UnsafeHandle)->OwnerType;
+        internal GType OwnerType => ((UnmanagedStruct*)UnsafeHandle)->OwnerType;
 
         uint RefCount => ((UnmanagedStruct*)UnsafeHandle)->RefCount;
 
@@ -210,6 +210,10 @@ namespace GISharp.Lib.GObject
             var gtype = *(GType*)ptr;
             var type = gtype.ToType();
 
+            if (GTypeRegistry.TryGet(type, out var entry) && entry.Factory is not null)
+            {
+                return (T)entry.Factory(handle, ownership);
+            }
             return (T)Activator.CreateInstance(type, handle, ownership)!;
         }
 
