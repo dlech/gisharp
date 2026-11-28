@@ -39,8 +39,37 @@ namespace GISharp.Test.CodeGen
                           <instance-parameter name="thing" transfer-ownership="full"><type name="Thing"/></instance-parameter>
                         </parameters>
                       </method>
-                      <property name="label" writable="1" transfer-ownership="none">
+                      <property name="label" writable="1" transfer-ownership="none" default-value="NULL">
+                        <doc xml:space="preserve">The label.</doc>
                         <type name="utf8"/>
+                      </property>
+                      <property name="visible" writable="1" transfer-ownership="none" default-value="TRUE">
+                        <doc xml:space="preserve">Whether it is visible.</doc>
+                        <type name="gboolean"/>
+                      </property>
+                      <property name="font" writable="1" transfer-ownership="none" default-value="Sans @p [class@Test.Thing] &lt;10&gt;">
+                        <doc xml:space="preserve">The font.&#10;</doc>
+                        <type name="utf8"/>
+                      </property>
+                      <property name="zero-text" writable="1" transfer-ownership="none" default-value="0">
+                        <doc xml:space="preserve">The zero-text.&#10;</doc>
+                        <type name="utf8"/>
+                      </property>
+                      <property name="count" writable="1" transfer-ownership="none" default-value="9223372036854775807">
+                        <doc xml:space="preserve">The count.&#10;</doc>
+                        <type name="gint64"/>
+                      </property>
+                      <property name="ratio" writable="1" transfer-ownership="none" default-value="0.500000">
+                        <doc xml:space="preserve">The ratio.&#10;</doc>
+                        <type name="gdouble"/>
+                      </property>
+                      <property name="color" writable="1" transfer-ownership="none" default-value="TEST_COLOR_RED">
+                        <doc xml:space="preserve">The color.&#10;</doc>
+                        <type name="Color"/>
+                      </property>
+                      <property name="shade" writable="1" transfer-ownership="none" default-value="TEST_COLOR_DARK_RED">
+                        <doc xml:space="preserve">The shade.&#10;</doc>
+                        <type name="Color"/>
                       </property>
                       <glib:signal name="changed" when="last">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
@@ -92,6 +121,60 @@ namespace GISharp.Test.CodeGen
         public void TestConvert(string link, string expected)
         {
             Assert.That(Convert(link), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void TestPropertyDefaultValue()
+        {
+            var ns = NewNamespace();
+            var properties = ns.Classes.Single().Properties.ToList();
+            var docs = properties[0].Doc.GetDocCommentTrivia().ToFullString();
+            // the default of the C# type goes without saying
+            Assert.That(docs, Does.Not.Contain("default value"));
+            docs = properties[1].Doc.GetDocCommentTrivia().ToFullString();
+            Assert.That(docs, Does.Contain("The default value is <c>true</c>."));
+        }
+
+        [TestCase("font", "The default value is <c>\"Sans @p [class@Test.Thing] &lt;10&gt;\"</c>.")]
+        // not the default of the C# type (null)
+        [TestCase("zero-text", "The default value is <c>\"0\"</c>.")]
+        // not rounded to a double
+        [TestCase("count", "The default value is 9223372036854775807.")]
+        [TestCase("ratio", "The default value is 0.5.")]
+        [TestCase("color", null)]
+        [TestCase("shade", "The default value is <see cref=\"Color.DarkRed\"/>.")]
+        public void TestPropertyDefaultValueByType(string name, string? expected)
+        {
+            var ns = NewNamespace();
+            var property = ns.Classes.Single().Properties.Single(x => x.GirName == name);
+            var docs = property.Doc.GetDocCommentTrivia().ToFullString();
+            if (expected is null)
+            {
+                Assert.That(docs, Does.Not.Contain("default value"));
+            }
+            else
+            {
+                Assert.That(docs, Does.Contain(expected));
+                // no empty paragraph from the trailing newline of the doc
+                Assert.That(docs, Does.Not.Contain("<para>\n/// </para>"));
+            }
+        }
+
+        // as in the GIR (g_strescape())
+        [TestCase(@"Sans 10", "\"Sans 10\"")]
+        [TestCase(@"Dialog is locked.\nClick", "\"Dialog is locked.\\nClick\"")]
+        [TestCase(@"caf\303\251", "\"café\"")]
+        [TestCase(@"\""quoted\"" \\ back", "\"\\\"quoted\\\" \\\\ back\"")]
+        [TestCase(@"bell\007", "\"bell\\u0007\"")]
+        [TestCase(@"a\342\200\250b", "\"a\\u2028b\"")]
+        [TestCase(@"emoji 😀 \t", "\"emoji 😀 \\t\"")]
+        [TestCase(@"trailing\", "\"trailing\\\\\"")]
+        public void TestDefaultStringLiteral(string escaped, string expected)
+        {
+            Assert.That(
+                DocExtensions.ToCSharpLiteral(DocExtensions.CUnescape(escaped)),
+                Is.EqualTo(expected)
+            );
         }
     }
 }

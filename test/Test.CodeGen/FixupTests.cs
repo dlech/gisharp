@@ -193,5 +193,48 @@ namespace GISharp.Test.CodeGen
             );
             Assert.That(Method("load_finish").Attribute(gs + "finish")?.Value, Is.EqualTo("1"));
         }
+
+        [Test]
+        public void TestPropertySetterAttribute()
+        {
+            var gir = XDocument.Parse(
+                """
+                <repository xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0">
+                  <namespace name="Test" shared-library="libtest.so.0">
+                    <class name="Image" glib:type-name="TestImage" glib:get-type="test_image_get_type">
+                      <property name="icon-name" writable="1" transfer-ownership="none" getter="get_icon_name" setter="set_from_icon_name">
+                        <type name="utf8"/>
+                      </property>
+                      <method name="get_icon_name" c:identifier="test_image_get_icon_name">
+                        <return-value transfer-ownership="none"><type name="utf8"/></return-value>
+                        <parameters>
+                          <instance-parameter name="image" transfer-ownership="none"><type name="Image"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <method name="set_from_icon_name" c:identifier="test_image_set_from_icon_name">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="image" transfer-ownership="none"><type name="Image"/></instance-parameter>
+                          <parameter name="icon_name" transfer-ownership="none"><type name="utf8"/></parameter>
+                        </parameters>
+                      </method>
+                    </class>
+                  </namespace>
+                </repository>
+                """
+            );
+            gir.ApplyBuiltinFixup();
+
+            XNamespace gs = "http://gisharp.org/introspection/gisharp/1.0";
+            var setter = gir.Descendants(gi + "method")
+                .Single(x => x.Attribute("name")!.Value == "set_from_icon_name");
+            // the setter of the IconName property, though not "set_icon_name"
+            Assert.That(
+                setter.Attribute(gs + "property-setter-for")?.Value,
+                Is.EqualTo("IconName")
+            );
+        }
     }
 }

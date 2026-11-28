@@ -1677,6 +1677,76 @@ namespace GISharp.CodeGen
                 element.SetAttributeValue(gs + "access-modifiers", "private");
             }
 
+            // setters that the GIR names (e.g. gtk_image_set_from_gicon() for
+            // "gicon"), if they were not found by name
+
+            foreach (var property in document.Descendants(gi + "property").ToList())
+            {
+                var getterName = property.Attribute("getter")?.Value;
+                var setterName = property.Attribute("setter")?.Value;
+                if (getterName is null || setterName is null)
+                {
+                    continue;
+                }
+                var methods = property.Parent.Elements(gi + "method").ToList();
+                var getter = methods.SingleOrDefault(x =>
+                    x.Attribute("name")?.Value == getterName
+                    && x.Attribute(gs + "property-getter-for") is not null
+                );
+                if (getter is null)
+                {
+                    continue;
+                }
+                var propertyName = getter.Attribute(gs + "property-getter-for").Value;
+                if (
+                    methods.Any(x => x.Attribute(gs + "property-setter-for")?.Value == propertyName)
+                )
+                {
+                    continue;
+                }
+                var setter = methods.SingleOrDefault(x =>
+                    x.Attribute("name")?.Value == setterName
+                    && !x.Attribute(gs + "pinvoke-only").AsBool()
+                    && x.Attribute(gs + "property-setter-for") is null
+                );
+                // like the setters found by name: no return value, and one
+                // parameter of the type of the getter
+                var parameters = setter
+                    ?.Element(gs + "managed-parameters")
+                    ?.Elements(gi + "parameter")
+                    .ToList();
+                if (
+                    setter is null
+                    || setter
+                        .Element(gi + "return-value")
+                        ?.Element(gi + "type")
+                        ?.Attribute("name")
+                        ?.Value != "none"
+                    || parameters?.Count != 1
+                )
+                {
+                    continue;
+                }
+                var getterReturnValue = getter.Element(gi + "return-value");
+                var getterType = (
+                    getterReturnValue.Element(gi + "type")
+                    ?? getterReturnValue.Element(gi + "array")
+                )
+                    ?.Attribute("name")
+                    ?.Value;
+                var setterType = (
+                    parameters[0].Element(gi + "type") ?? parameters[0].Element(gi + "array")
+                )
+                    ?.Attribute("name")
+                    ?.Value;
+                if (getterType != setterType)
+                {
+                    continue;
+                }
+                setter.SetAttributeValue(gs + "property-setter-for", propertyName);
+                setter.SetAttributeValue(gs + "access-modifiers", "private");
+            }
+
             // merge GObject properties with the managed property of their
             // getter, or fix conflicting property names
 

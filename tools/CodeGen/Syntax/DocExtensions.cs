@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2018-2021 David Lechner <david@lechnology.com>
 
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -36,7 +37,9 @@ namespace GISharp.CodeGen.Syntax
             var builder = new StringBuilder();
             string line;
 
-            using (var reader = new StringReader(doc.Text))
+            var defaultValueText = GetDefaultValueText(doc);
+            var docText = defaultValueText == "" ? doc.Text : doc.Text.TrimEnd() + defaultValueText;
+            using (var reader = new StringReader(docText))
             {
                 if (doc.ParentNode is ReturnValue)
                 {
@@ -299,6 +302,8 @@ namespace GISharp.CodeGen.Syntax
                     }
                 }
             }
+
+            ReplaceDefaultStringValue(builder, doc);
 
             var trivia = ParseLeadingTrivia(builder.ToString());
             return trivia;
@@ -621,5 +626,193 @@ namespace GISharp.CodeGen.Syntax
             ns.FindNodeByCIdentifier(identifier) is GICallable callable
                 ? GetCallableCref(callable, current)
                 : null;
+
+        /// <summary>
+        /// Gets a paragraph about the default value of a GObject property (as
+        /// GIR doc markup, converted with the rest of the text), or "".
+        /// </summary>
+        static string GetDefaultValueText(Doc doc)
+        {
+            var property = doc.ParentNode switch
+            {
+                Property p => p,
+                ManagedProperty m => m.GObjectProperty,
+                _ => null,
+            };
+            var value = property?.Element.Attribute("default-value")?.Value;
+            if (value is null)
+            {
+                return "";
+            }
+            var typeName = property.Element.Element(gi + "type")?.Attribute("name")?.Value;
+            if (typeName is "utf8" or "filename")
+            {
+                // a string, which is not GIR markup, so it is put in the docs
+                // after they are converted (see DefaultStringValuePlaceholder)
+                return value == "NULL"
+                    ? ""
+                    : $"\n\nThe default value is {DefaultStringValuePlaceholder}.";
+            }
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return "";
+            }
+            var values = value.Split('|').Select(x => x.Trim()).ToList();
+            var invariant = System.Globalization.CultureInfo.InvariantCulture;
+            bool isInteger(string x, out bool isZero)
+            {
+                isZero = false;
+                if (
+                    long.TryParse(
+                        x,
+                        System.Globalization.NumberStyles.Integer,
+                        invariant,
+                        out var l
+                    )
+                )
+                {
+                    isZero = l == 0;
+                    return true;
+                }
+                return ulong.TryParse(
+                    x,
+                    System.Globalization.NumberStyles.Integer,
+                    invariant,
+                    out _
+                );
+            }
+            bool isDouble(string x, out double number) =>
+                double.TryParse(x, System.Globalization.NumberStyles.Float, invariant, out number);
+            // not when it is the default of the C# type (null, false, 0 or an
+            // enum value of 0), which goes without saying
+            var ns = (Namespace)doc.Ancestors.Single(x => x is Namespace);
+            bool isZero(string x) =>
+                x is "NULL" or "FALSE"
+                || (isInteger(x, out var zero) ? zero : isDouble(x, out var number) && number == 0)
+                || ns.FindNodeByCIdentifier(x)?.Element.Attribute("value")?.Value == "0";
+            if (values.All(isZero))
+            {
+                return "";
+            }
+            var parts = values.Select(x =>
+                x switch
+                {
+                    // e.g. %TRUE, %G_BINDING_SYNC_CREATE
+                    _ when Regex.IsMatch(x, "^[A-Z][A-Z0-9_]*$") => $"%{x}",
+                    // as is, since a double could lose precision (e.g. G_MAXINT64)
+                    _ when isInteger(x, out _) => x,
+                    // e.g. 0.500000
+                    _ when isDouble(x, out var number) => number.ToString(invariant),
+                    _ => x,
+                }
+            );
+            return $"\n\nThe default value is {string.Join(" | ", parts)}.";
+        }
+
+        /// <summary>
+        /// Stands in for the default value of a string property in the docs
+        /// until they are converted, which it passes through unchanged.
+        /// </summary>
+        const string DefaultStringValuePlaceholder = "GISHARP_DEFAULT_STRING_VALUE";
+
+        /// <summary>
+        /// Replaces <see cref="DefaultStringValuePlaceholder"/> with the
+        /// default value of a string property, as a C# literal.
+        /// </summary>
+        static void ReplaceDefaultStringValue(StringBuilder builder, Doc doc)
+        {
+            var property = doc.ParentNode switch
+            {
+                Property p => p,
+                ManagedProperty m => m.GObjectProperty,
+                _ => null,
+            };
+            var value = property?.Element.Attribute("default-value")?.Value;
+            if (value is null)
+            {
+                return;
+            }
+            var literal = ToCSharpLiteral(CUnescape(value));
+            builder.Replace(DefaultStringValuePlaceholder, $"<c>{new XText(literal)}</c>");
+        }
+
+        /// <summary>
+        /// Undoes g_strescape(), which the GIR uses for the default values of
+        /// string properties (e.g. "\n", and octal escapes for non-ASCII bytes).
+        /// </summary>
+        internal static string CUnescape(string value)
+        {
+            var bytes = new List<byte>();
+            for (var i = 0; i < value.Length; i++)
+            {
+                if (value[i] != '\\' || i + 1 == value.Length)
+                {
+                    // up to the next escape (whole, so as not to split a
+                    // surrogate pair)
+                    var end = value.IndexOf('\\', i + 1);
+                    if (end < 0 || end + 1 == value.Length)
+                    {
+                        end = value.Length;
+                    }
+                    bytes.AddRange(Encoding.UTF8.GetBytes(value[i..end]));
+                    i = end - 1;
+                    continue;
+                }
+                var c = value[++i];
+                if (c is >= '0' and <= '7')
+                {
+                    var octal = 0;
+                    var digits = 0;
+                    while (digits < 3 && i < value.Length && value[i] is >= '0' and <= '7')
+                    {
+                        octal = octal * 8 + (value[i++] - '0');
+                        digits++;
+                    }
+                    i--;
+                    bytes.Add((byte)octal);
+                    continue;
+                }
+                bytes.Add(
+                    c switch
+                    {
+                        'b' => (byte)'\b',
+                        'f' => (byte)'\f',
+                        'n' => (byte)'\n',
+                        'r' => (byte)'\r',
+                        't' => (byte)'\t',
+                        'v' => (byte)'\v',
+                        _ => (byte)c,
+                    }
+                );
+            }
+            return Encoding.UTF8.GetString(bytes.ToArray());
+        }
+
+        /// <summary>
+        /// Gets a C# string literal for a string.
+        /// </summary>
+        internal static string ToCSharpLiteral(string value)
+        {
+            var builder = new StringBuilder("\"");
+            foreach (var c in value)
+            {
+                builder.Append(
+                    c switch
+                    {
+                        '"' => "\\\"",
+                        '\\' => "\\\\",
+                        '\n' => "\\n",
+                        '\r' => "\\r",
+                        '\t' => "\\t",
+                        // also the line and paragraph separators, which would
+                        // end a line (e.g. of a doc comment)
+                        _ when char.IsControl(c) || c is (char)0x2028 or (char)0x2029 =>
+                            $"\\u{(int)c:X4}",
+                        _ => c.ToString(),
+                    }
+                );
+            }
+            return builder.Append('"').ToString();
+        }
     }
 }
