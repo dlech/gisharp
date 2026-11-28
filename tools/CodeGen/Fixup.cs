@@ -1540,9 +1540,13 @@ namespace GISharp.CodeGen
                 }
 
                 // Getters of interfaces (extension methods) become extension
-                // properties, except where the interface has a GObject
-                // property of that name (that classes implementing the
-                // interface must implement), which keeps its getter method.
+                // properties, except:
+                // - where the interface has a member of that name (e.g. a
+                //   GObject property that classes implementing the interface
+                //   must implement, or a static function), which would hide
+                //   the property
+                // - getters that return a new reference (e.g. IFile.GetParent()),
+                //   which a property would hide
                 // Other extension methods (e.g. of System.Text.Rune, which
                 // has methods of the same names) stay methods.
                 if (
@@ -1550,8 +1554,12 @@ namespace GISharp.CodeGen
                     && (
                         element.Parent.Name != gi + "interface"
                         || element
-                            .Parent.Elements(gi + "property")
-                            .Any(x => x.Attribute(gs + "managed-name")?.Value == propertyName)
+                            .Parent.Elements()
+                            .Any(x =>
+                                x != element
+                                && x.Attribute(gs + "managed-name")?.Value == propertyName
+                            )
+                        || ReturnsNewReference(element)
                     )
                 )
                 {
@@ -1684,6 +1692,22 @@ namespace GISharp.CodeGen
                 }
                 element.SetAttributeValue(gs + "managed-name", managedName + "_");
             }
+        }
+
+        /// <summary>
+        /// Tests if a function returns a new reference to an object (or
+        /// boxed value), which the caller must release.
+        /// </summary>
+        static bool ReturnsNewReference(XElement function)
+        {
+            var returnValue = function.Element(gi + "return-value");
+            if (returnValue?.Attribute("transfer-ownership")?.Value != "full")
+            {
+                return false;
+            }
+            // strings are copied, so they are not references
+            var type = returnValue.Element(gi + "type")?.Attribute("name")?.Value;
+            return type is not null && type != "utf8" && type != "filename";
         }
 
         /// <summary>
