@@ -148,6 +148,26 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestIsFundamental()
+        {
+            Assert.That(GType.Object.IsFundamental, Is.True);
+            Assert.That(GType.Object.IsDerived, Is.False);
+            Assert.That(GType.Variant.IsFundamental, Is.True);
+
+            // fundamental type IDs go up to G_TYPE_FUNDAMENTAL_MAX (255 << 2)
+            static GType FromValue(nuint value) =>
+                System.Runtime.CompilerServices.Unsafe.BitCast<nuint, GType>(value);
+            Assert.That(FromValue(255 << 2).IsFundamental, Is.True);
+            Assert.That(FromValue((255 << 2) + 1).IsFundamental, Is.False);
+            Assert.That(FromValue(300).IsDerived, Is.False);
+
+            // derived types are pointer-sized values
+            var derived = typeof(InitiallyUnowned).ToGType();
+            Assert.That(derived.IsDerived, Is.True);
+            Assert.That(derived.IsFundamental, Is.False);
+        }
+
+        [Test]
         public void TestGetGTypeName()
         {
             Assert.That(typeof(GType).GetGTypeName(), Is.EqualTo("GType"));

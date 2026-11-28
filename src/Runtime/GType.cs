@@ -19,15 +19,15 @@ namespace GISharp.Runtime
     public unsafe struct GType
     {
         /// <summary>
-        /// An integer constant that represents the number of identifiers reserved
-        /// for types that are assigned at compile-time.
-        /// </summary>
-        const int FundamentalMax = 255;
-
-        /// <summary>
         /// Shift value used in converting numbers to type IDs.
         /// </summary>
         const int FundamentalShift = 2;
+
+        /// <summary>
+        /// The largest type ID reserved for fundamental types
+        /// (G_TYPE_FUNDAMENTAL_MAX, i.e. 255 fundamental type numbers).
+        /// </summary>
+        const nuint FundamentalMax = 255 << FundamentalShift;
 
         // typedef gsize GType;
         readonly nuint value;
@@ -288,12 +288,12 @@ namespace GISharp.Runtime
         /// Checks if this is derived (or in object-oriented terminology: inherited)
         /// from another type (this holds true for all non-fundamental types).
         /// </summary>
-        public bool IsDerived => (int)value > FundamentalMax;
+        public bool IsDerived => value > FundamentalMax;
 
         /// <summary>
         /// Checks if this is a fundamental type.
         /// </summary>
-        public bool IsFundamental => (int)value <= FundamentalMax;
+        public bool IsFundamental => value <= FundamentalMax;
 
         [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" managed-name="Gboolean" /> */
