@@ -13,7 +13,7 @@
 - Build: `dotnet build GISharp.sln`
 - Test one library: `dotnet test test/Test.GLib-2.0` (`run-tests.sh` runs them all);
   one test: `dotnet test test/Test.GObject-2.0 --filter Name=TestReferences`
-- Regenerate all bindings: `./update-generated.sh` (dependency order matters); one
+- Regenerate all bindings: `./update-generated.sh` (handles the dependency order; projects given as arguments run in the given order); one
   library: `./update-generated.sh GLib-2.0`
 - Format: `dotnet tool restore`, then `dotnet csharpier format <files>` for the files you
   changed (generated files are skipped).
