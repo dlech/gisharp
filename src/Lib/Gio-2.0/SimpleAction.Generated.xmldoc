@@ -9,6 +9,9 @@ If <c>action</c> is currently enabled.
 If the action is disabled then calls to <see cref="Action.Activate(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/> and
 <see cref="Action.ChangeState(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/> have no effect.
 </para>
+<para>
+The default value is <c>true</c>.
+</para>
 </remarks>
 </member>
 
