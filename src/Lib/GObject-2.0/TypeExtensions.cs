@@ -131,9 +131,10 @@ namespace GISharp.Lib.GObject
             {
                 foreach (var pspec in ObjectClass.ListProperties(@class))
                 {
-                    // throws if there is none (in the class or, with a default
-                    // implementation, an interface)
-                    ObjectClass.GetPropertyInfo(type, pspec.Name);
+                    // throws if there is more than one (but there may be none:
+                    // a property of a wrapped type is not generated if its
+                    // type is not, e.g. GdkTexture:color-state)
+                    ObjectClass.TryGetPropertyInfo(type, pspec.Name);
                 }
             }
             finally
