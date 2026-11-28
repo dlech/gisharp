@@ -24385,7 +24385,7 @@ see [func@GLib.VariantType.string_is_valid].</doc>
             <doc xml:space="preserve" filename="glib/gvarianttype.c" line="292">the end of @string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="endptr" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="endptr">
+          <parameter name="endptr" direction="out" caller-allocates="0" transfer-ownership="none" optional="1" allow-none="1" gs:managed-name="endptr">
             <doc xml:space="preserve" filename="glib/gvarianttype.c" line="293">location to store the end pointer</doc>
             <type name="utf8" c:type="const gchar**" gs:is-pointer="1" />
           </parameter>
@@ -24399,7 +24399,7 @@ see [func@GLib.VariantType.string_is_valid].</doc>
             <doc xml:space="preserve" filename="glib/gvarianttype.c" line="292">the end of @string</doc>
             <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="endptr" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="endptr">
+          <parameter name="endptr" direction="out" caller-allocates="0" transfer-ownership="none" optional="1" allow-none="1" gs:managed-name="endptr">
             <doc xml:space="preserve" filename="glib/gvarianttype.c" line="293">location to store the end pointer</doc>
             <type name="utf8" c:type="const gchar**" gs:is-pointer="1" />
           </parameter>

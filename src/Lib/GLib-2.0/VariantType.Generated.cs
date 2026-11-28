@@ -406,13 +406,13 @@ byte* typeString);
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte* limit,
         /* <type name="utf8" type="const gchar**" is-pointer="1" /> */
-        /* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
+        /* direction:out caller-allocates:0 transfer-ownership:none optional:1 allow-none:1 */
         byte** endptr);
         static partial void CheckTryStringScanArgs(GISharp.Runtime.UnownedUtf8 @string, GISharp.Runtime.NullableUnownedUtf8 limit);
 
-        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.TryStringScan(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.Utf8)']/*" />
+        /// <include file="VariantType.xmldoc" path="declaration/member[@name='VariantType.TryStringScan(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.UnownedUtf8)']/*" />
         [GISharp.Runtime.SinceAttribute("2.24")]
-        public static bool TryStringScan(GISharp.Runtime.UnownedUtf8 @string, GISharp.Runtime.NullableUnownedUtf8 limit, out GISharp.Runtime.Utf8 endptr)
+        public static bool TryStringScan(GISharp.Runtime.UnownedUtf8 @string, GISharp.Runtime.NullableUnownedUtf8 limit, out GISharp.Runtime.UnownedUtf8 endptr)
         {
             CheckTryStringScanArgs(@string, limit);
             var @string_ = (byte*)@string.UnsafeHandle;
@@ -420,7 +420,7 @@ byte* typeString);
             byte* endptr_;
             var ret_ = g_variant_type_string_scan(@string_,limit_,&endptr_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            endptr = GISharp.Runtime.Utf8.GetInstance<GISharp.Runtime.Utf8>((System.IntPtr)endptr_, GISharp.Runtime.Transfer.Full)!;
+            endptr = new GISharp.Runtime.UnownedUtf8(endptr_);
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             return ret;
         }

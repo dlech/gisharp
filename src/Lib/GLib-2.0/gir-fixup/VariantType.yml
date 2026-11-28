@@ -23,6 +23,12 @@
   replace: get_$1
   xpath: gi:repository/gi:namespace/gi:record[@name='VariantType']/gi:method[@name='element' or @name='first' or @name='key' or @name='value']
 
+# endptr points into string, it is not a new string
+- !set-attribute
+  name: transfer-ownership
+  value: none
+  xpath: gi:repository/gi:namespace/gi:record[@name='VariantType']/gi:function[@name='string_scan']/gi:parameters/gi:parameter[@name='endptr']
+
 # better name
 - !set-attribute
   name: name

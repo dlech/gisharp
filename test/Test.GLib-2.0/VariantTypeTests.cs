@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2019-2021 David Lechner <david@lechnology.com>
 
+using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using GISharp.Lib.GLib;
 using NUnit.Framework;
 
@@ -237,6 +239,25 @@ namespace GISharp.Test.GLib
             using (var vt = VariantType.DictionaryEntry)
             {
                 Assert.That(vt.Value, Is.EqualTo(any));
+            }
+        }
+
+        [Test]
+        public void TestTryStringScan()
+        {
+            Assert.That(Scan("(ii)rest"), Is.EqualTo((true, "rest")));
+            Assert.That(Scan("(ii"), Is.EqualTo((false, (string?)null)));
+
+            // endptr points into the scanned string, so nothing may free it
+            // (this crashed when the finalizer of endptr freed it)
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            static (bool, string?) Scan(string str)
+            {
+                var ok = VariantType.TryStringScan(str, null, out var endptr);
+                return (ok, ok ? (string?)endptr : null);
             }
         }
     }

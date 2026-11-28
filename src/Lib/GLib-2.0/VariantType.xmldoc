@@ -275,7 +275,7 @@ a new tuple <see cref="VariantType"/>
 <member name='VariantType.StringIsValid(GISharp.Runtime.UnownedUtf8)'>
 <summary>
 Checks if <paramref name="typeString"/> is a valid GVariant type string.  This call is
-equivalent to calling <see cref="VariantType.TryStringScan(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,out GISharp.Runtime.Utf8)"/> and confirming
+equivalent to calling <see cref="VariantType.TryStringScan(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,out GISharp.Runtime.UnownedUtf8)"/> and confirming
 that the following character is a nul terminator.
 </summary>
 <param name="typeString">
@@ -286,7 +286,7 @@ a pointer to any string
 </returns>
 </member>
 
-<member name='VariantType.TryStringScan(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.Utf8)'>
+<member name='VariantType.TryStringScan(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
 <summary>
 Scan for a single complete and valid GVariant type string in <paramref name="string"/>.
 The memory pointed to by <paramref name="limit"/> (or bytes beyond it) is never

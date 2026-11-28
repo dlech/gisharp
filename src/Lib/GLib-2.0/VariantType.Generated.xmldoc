@@ -331,7 +331,7 @@ Since 2.24
 </returns>
 </member>
 
-<member name='VariantType.TryStringScan(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.Utf8)'>
+<member name='VariantType.TryStringScan(GISharp.Runtime.UnownedUtf8,GISharp.Runtime.NullableUnownedUtf8,GISharp.Runtime.UnownedUtf8)'>
 <summary>
 Scan for a single complete and valid GVariant type string in <paramref name="string"/>.
 </summary>
