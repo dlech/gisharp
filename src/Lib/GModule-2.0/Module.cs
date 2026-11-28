@@ -25,11 +25,10 @@ namespace GISharp.Lib.GModule
 
         partial void CheckCloseReturn(bool ret)
         {
-            // if closing was successful, pointer is no longer valid
-            if (ret)
-            {
-                base.Dispose(true);
-            }
+            // g_module_close() always releases the reference, even when it
+            // returns false (unloading failed), so the pointer is no longer
+            // valid either way
+            base.Dispose(true);
         }
     }
 }
