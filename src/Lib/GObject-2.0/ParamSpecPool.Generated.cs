@@ -42,7 +42,7 @@ namespace GISharp.Lib.GObject
             if (handle != System.IntPtr.Zero)
             {
                 g_param_spec_pool_free((UnmanagedStruct*)handle);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
+                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
 
             base.Dispose(disposing);

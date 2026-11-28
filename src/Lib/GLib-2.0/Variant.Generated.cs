@@ -3689,7 +3689,7 @@ namespace GISharp.Lib.GLib
             if (handle != System.IntPtr.Zero)
             {
                 g_variant_unref((UnmanagedStruct*)handle);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
+                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
 
             base.Dispose(disposing);

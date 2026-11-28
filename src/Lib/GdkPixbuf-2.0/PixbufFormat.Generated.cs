@@ -135,7 +135,7 @@ namespace GISharp.Lib.GdkPixbuf
             if (handle != System.IntPtr.Zero)
             {
                 gdk_pixbuf_format_free((UnmanagedStruct*)handle);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
+                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
 
             base.Dispose(disposing);

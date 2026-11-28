@@ -498,7 +498,7 @@ namespace GISharp.Lib.GIRepository
             if (handle != System.IntPtr.Zero)
             {
                 g_base_info_unref((UnmanagedStruct*)handle);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
+                GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
             }
 
             base.Dispose(disposing);
