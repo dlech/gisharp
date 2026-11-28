@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="$(MSBuildThisFileDirectory)../test.props" />
+  <ItemGroup>
+    <ProjectReference Include="..\..\tools\CodeGen\CodeGen.csproj" />
+  </ItemGroup>
+</Project>

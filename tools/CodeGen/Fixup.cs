@@ -248,8 +248,8 @@ namespace GISharp.CodeGen
                         var changeAttrNamespace = XNamespace.None;
                         if (changeAttrNameParts.Length > 1)
                         {
-                            setAttrLocalName = changeAttrNameParts[1];
-                            setAttrNamespace = Manager.LookupNamespace(changeAttrNameParts[0]);
+                            changeAttrLocalName = changeAttrNameParts[1];
+                            changeAttrNamespace = Manager.LookupNamespace(changeAttrNameParts[0]);
                         }
                         var changeAttrElements = document
                             .XPathSelectElements(changeAttr.Xpath, Manager)

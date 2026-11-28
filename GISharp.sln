@@ -25,6 +25,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test.Runtime", "test\Test.Runtime\Test.Runtime.csproj", "{85913FB2-05F7-4995-BD23-4B5FA58E6729}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test.CodeGen", "test\Test.CodeGen\Test.CodeGen.csproj", "{0208AF24-1961-452C-8E8D-5DCBC689BA1E}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GObject-2.0", "src\Lib\GObject-2.0\GObject-2.0.csproj", "{87AB00C3-B555-41AC-BE6A-F9E1C66ACE0F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gio-2.0", "src\Lib\Gio-2.0\Gio-2.0.csproj", "{8E23D0EC-C98A-4275-8171-07688F5EDDE1}"
@@ -96,6 +98,10 @@ Global
 		{85913FB2-05F7-4995-BD23-4B5FA58E6729}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{85913FB2-05F7-4995-BD23-4B5FA58E6729}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{85913FB2-05F7-4995-BD23-4B5FA58E6729}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0208AF24-1961-452C-8E8D-5DCBC689BA1E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0208AF24-1961-452C-8E8D-5DCBC689BA1E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0208AF24-1961-452C-8E8D-5DCBC689BA1E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0208AF24-1961-452C-8E8D-5DCBC689BA1E}.Release|Any CPU.Build.0 = Release|Any CPU
 		{87AB00C3-B555-41AC-BE6A-F9E1C66ACE0F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{87AB00C3-B555-41AC-BE6A-F9E1C66ACE0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{87AB00C3-B555-41AC-BE6A-F9E1C66ACE0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
