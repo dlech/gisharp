@@ -20,7 +20,22 @@ namespace GISharp.Test.CodeGen
                             xmlns:c="http://www.gtk.org/introspection/c/1.0"
                             xmlns:glib="http://www.gtk.org/introspection/glib/1.0">
                   <namespace name="Test" version="1.0" shared-library="libtest.so.0" c:identifier-prefixes="Test" c:symbol-prefixes="test">
-                    <class name="Thing" c:symbol-prefix="thing" c:type="TestThing" glib:type-name="TestThing" glib:get-type="test_thing_get_type">
+                    <class name="Thing" c:symbol-prefix="thing" c:type="TestThing" glib:type-name="TestThing" glib:get-type="test_thing_get_type" glib:type-struct="ThingClass">
+                      <doc xml:space="preserve">Override @activate to do it.</doc>
+                      <!-- with a type that can't be resolved -->
+                      <method name="bad" c:identifier="test_thing_bad">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="thing" transfer-ownership="none"><type name="Thing"/></instance-parameter>
+                          <parameter name="missing" transfer-ownership="none"><type name="Missing" c:type="TestMissing*"/></parameter>
+                        </parameters>
+                      </method>
+                      <virtual-method name="activate">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="thing" transfer-ownership="none"><type name="Thing"/></instance-parameter>
+                        </parameters>
+                      </virtual-method>
                       <method name="do_it" c:identifier="test_thing_do_it">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
@@ -40,7 +55,7 @@ namespace GISharp.Test.CodeGen
                         </parameters>
                       </method>
                       <property name="label" writable="1" transfer-ownership="none" default-value="NULL">
-                        <doc xml:space="preserve">The label.</doc>
+                        <doc xml:space="preserve">The label, see test_thing_bad().</doc>
                         <type name="utf8"/>
                       </property>
                       <property name="visible" writable="1" transfer-ownership="none" default-value="TRUE">
@@ -115,6 +130,16 @@ namespace GISharp.Test.CodeGen
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                       </glib:signal>
                     </class>
+                    <record name="ThingClass" c:type="TestThingClass" glib:is-gtype-struct-for="Thing">
+                      <field name="activate">
+                        <callback name="activate">
+                          <return-value transfer-ownership="none"><type name="none"/></return-value>
+                          <parameters>
+                            <parameter name="thing" transfer-ownership="none"><type name="Thing"/></parameter>
+                          </parameters>
+                        </callback>
+                      </field>
+                    </record>
                     <enumeration name="Color" c:type="TestColor">
                       <!-- before "red", whose C identifier is a suffix of its -->
                       <member name="dark_red" value="2" c:identifier="TEST_COLOR_DARK_RED"/>
@@ -225,6 +250,58 @@ namespace GISharp.Test.CodeGen
                 DocExtensions.ToCSharpLiteral(DocExtensions.CUnescape(escaped)),
                 Is.EqualTo(expected)
             );
+        }
+
+        [Test]
+        public void TestNoCrefToWhatFailedToGenerate()
+        {
+            var ns = NewNamespace();
+            var thing = ns.Classes.Single();
+            // as when the generator could not generate them
+            ns.AllTypes.Single(x => x.GirName == "Color")
+                .LogException(new System.InvalidOperationException());
+            ((GIBase)ns.FindNodeByCIdentifier("test_thing_do_it")).LogException(
+                new System.InvalidOperationException()
+            );
+            thing
+                .Properties.Single(x => x.GirName == "label")
+                .LogException(new System.InvalidOperationException());
+
+            var builder = new StringBuilder(
+                "[enum@Test.Color] [enum@Test.Color.RED] [method@Test.Thing.do_it] "
+                    + "[property@Test.Thing:label] [class@Test.Thing] [property@Test.Thing:visible]"
+            );
+            DocExtensions.ConvertGiDocgenLinks(builder, ns);
+            Assert.That(
+                builder.ToString(),
+                Is.EqualTo(
+                    "<c>Test.Color</c> <c>Test.Color.RED</c> <c>Test.Thing.do_it</c> "
+                        + "<c>Test.Thing:label</c> <see cref=\"Thing\"/> <see cref=\"Thing.Visible\"/>"
+                )
+            );
+        }
+
+        [Test]
+        public void TestNoCrefToVirtualMethodThatFailedToGenerate()
+        {
+            var ns = NewNamespace();
+            var thing = ns.Classes.Single();
+            var docs = thing.Doc.GetDocCommentTrivia().ToFullString();
+            Assert.That(docs, Does.Contain("<see cref=\"DoActivate\"/>"));
+
+            thing.VirtualMethods.Single().LogException(new System.InvalidOperationException());
+            docs = thing.Doc.GetDocCommentTrivia().ToFullString();
+            Assert.That(docs, Does.Contain("<c>activate</c>"));
+        }
+
+        [Test]
+        public void TestNoCrefToUnresolvableCallable()
+        {
+            var ns = NewNamespace();
+            var label = ns.Classes.Single().Properties.Single(x => x.GirName == "label");
+            // not an exception (the member of the docs would fail to generate)
+            var docs = label.Doc.GetDocCommentTrivia().ToFullString();
+            Assert.That(docs, Does.Contain("see test_thing_bad()."));
         }
     }
 }

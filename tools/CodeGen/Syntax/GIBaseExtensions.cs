@@ -111,8 +111,19 @@ namespace GISharp.CodeGen.Syntax
 
         private static readonly ILogger logger = Globals.LoggerFactory.CreateLogger("Generator");
 
+        // marks the elements that failed to generate, also in the gir.xml of
+        // a project for the projects that include it (see Program)
+        static readonly System.Xml.Linq.XName failedToGenerate =
+            (System.Xml.Linq.XNamespace)Globals.GISharpNamespace + "failed-to-generate";
+
         internal static void LogException(this GIBase member, Exception ex)
         {
+            // (once, though the code is generated twice, see Program)
+            if (member.Element.Attribute(failedToGenerate) is not null)
+            {
+                return;
+            }
+            member.Element.SetAttributeValue(failedToGenerate, "1");
             logger.LogWarning(
                 "Problem with {XPath}: {ExceptionMessage}",
                 member.Element.GetXPath(),
@@ -120,5 +131,16 @@ namespace GISharp.CodeGen.Syntax
             );
             logger.LogDebug("{StackTrace}", ex.StackTrace);
         }
+
+        /// <summary>
+        /// Gets whether an element has failed to generate (so far, or in the
+        /// project of another namespace), or one that contains it (e.g. its
+        /// type), so that docs do not refer to it.
+        /// </summary>
+        internal static bool FailedToGenerate(this System.Xml.Linq.XElement element) =>
+            element.AncestorsAndSelf().Any(x => x.Attribute(failedToGenerate) is not null);
+
+        /// <inheritdoc cref="FailedToGenerate(System.Xml.Linq.XElement)"/>
+        internal static bool FailedToGenerate(this GIBase node) => node.Element.FailedToGenerate();
     }
 }

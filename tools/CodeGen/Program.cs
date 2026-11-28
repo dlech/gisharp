@@ -371,7 +371,15 @@ namespace GISharp.CodeGen
 
             var gir = new Repository(girXml);
             TypeResolver.AddRepository(gir);
+            // twice: the first time finds what fails to generate (see
+            // GIBaseExtensions.LogException), so that the docs do not refer
+            // to it (which would not compile)
+            _ = gir.GetCompilationUnits().ToArray();
             var codeCompileUnits = gir.GetCompilationUnits().ToArray();
+
+            // again, with what failed to generate, for the docs of the
+            // projects that include this one
+            girXml.Save(Path.Join(projectDirPath, "gir.xml"));
 
             var slashReplacer = new Regex("^/// ", RegexOptions.Multiline);
 
