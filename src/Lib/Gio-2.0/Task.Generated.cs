@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(TaskClass))]
     public unsafe partial class Task : GISharp.Lib.GObject.Object, GISharp.Lib.Gio.IAsyncResult
     {
-        private static readonly GISharp.Runtime.GType _GType = g_task_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_task_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

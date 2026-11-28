@@ -7,7 +7,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GError", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class Error : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_error_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_error_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

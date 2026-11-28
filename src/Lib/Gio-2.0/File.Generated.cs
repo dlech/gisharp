@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(FileIface))]
     public unsafe partial interface IFile : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_file_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_file_get_type();
 
         /// <summary>
         /// Constructs a #GFile from a vector of elements using the correct

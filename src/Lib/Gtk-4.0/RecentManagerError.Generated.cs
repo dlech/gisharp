@@ -29,7 +29,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class RecentManagerErrorDomain
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_recent_manager_error_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_recent_manager_error_get_type();
 
         /// <include file="RecentManagerError.xmldoc" path="declaration/member[@name='RecentManagerErrorDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }

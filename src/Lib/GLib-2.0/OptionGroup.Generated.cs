@@ -7,7 +7,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GOptionGroup", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class OptionGroup : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_option_group_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_option_group_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

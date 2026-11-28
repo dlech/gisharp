@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(FileInfoClass))]
     public unsafe partial class FileInfo : GISharp.Lib.GObject.Object
     {
-        private static readonly GISharp.Runtime.GType _GType = g_file_info_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_file_info_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

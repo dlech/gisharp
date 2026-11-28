@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(LoadableIconIface))]
     public unsafe partial interface ILoadableIcon : GISharp.Lib.Gio.IIcon, GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_loadable_icon_get_type();
+        internal static new readonly GISharp.Runtime.GType _GType = g_loadable_icon_get_type();
 
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */

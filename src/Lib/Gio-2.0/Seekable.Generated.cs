@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(SeekableIface))]
     public unsafe partial interface ISeekable : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_seekable_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_seekable_get_type();
 
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */

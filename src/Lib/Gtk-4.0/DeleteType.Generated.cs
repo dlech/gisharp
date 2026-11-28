@@ -30,7 +30,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class DeleteTypeExtensions
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_delete_type_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_delete_type_get_type();
 
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */

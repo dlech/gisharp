@@ -1,9 +1,0 @@
-<declaration>
-
-<member name='TypePluginCompleteTypeInfo'>
-<summary>
-The type of the <c>completeTypeInfo</c> function of <see cref="TypePluginClass"/>.
-</summary>
-</member>
-
-</declaration>

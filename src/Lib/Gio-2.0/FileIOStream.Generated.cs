@@ -9,7 +9,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(FileIOStreamClass))]
     public unsafe partial class FileIOStream : GISharp.Lib.Gio.IOStream, GISharp.Lib.Gio.ISeekable
     {
-        private static readonly GISharp.Runtime.GType _GType = g_file_io_stream_get_type();
+        internal static new readonly GISharp.Runtime.GType _GType = g_file_io_stream_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

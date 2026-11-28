@@ -7,7 +7,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GArray", IsProxyForUnmanagedType = true)]
     public abstract unsafe partial class Array : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_array_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_array_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

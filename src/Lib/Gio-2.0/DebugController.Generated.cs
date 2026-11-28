@@ -9,7 +9,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(DebugControllerInterface))]
     public unsafe partial interface IDebugController : GISharp.Lib.Gio.IInitable, GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_debug_controller_get_type();
+        internal static new readonly GISharp.Runtime.GType _GType = g_debug_controller_get_type();
 
         /// <include file="DebugController.xmldoc" path="declaration/member[@name='IDebugController.DebugEnabled']/*" />
         [GISharp.Runtime.SinceAttribute("2.72")]

@@ -3,7 +3,7 @@
 <member name='Flags.CompleteTypeInfo(GISharp.Runtime.GType,GISharp.Lib.GObject.TypeInfo,GISharp.Runtime.UnownedZeroTerminatedCArray&lt;GISharp.Lib.GObject.FlagsValue&gt;)'>
 <summary>
 This function is meant to be called from the complete_type_info()
-function of a <see cref="ITypePlugin"/> implementation, see the example for
+function of a #GTypePlugin implementation, see the example for
 <see cref="Enum.CompleteTypeInfo(GISharp.Runtime.GType,out GISharp.Lib.GObject.TypeInfo,GISharp.Runtime.UnownedZeroTerminatedCArray{GISharp.Lib.GObject.EnumValue})"/> above.
 </summary>
 <param name="gFlagsType">

@@ -7,7 +7,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GHashTable", IsProxyForUnmanagedType = true)]
     public abstract unsafe partial class HashTable : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_hash_table_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_hash_table_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

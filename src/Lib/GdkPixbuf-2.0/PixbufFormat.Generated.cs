@@ -8,7 +8,7 @@ namespace GISharp.Lib.GdkPixbuf
     [GISharp.Runtime.GTypeAttribute("GdkPixbufFormat", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class PixbufFormat : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = gdk_pixbuf_format_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gdk_pixbuf_format_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

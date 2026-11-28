@@ -477,7 +477,7 @@ namespace GISharp.Lib.GLib
     /// </summary>
     public static unsafe partial class UnicodeScriptExtensions
     {
-        private static readonly GISharp.Runtime.GType _GType = g_unicode_script_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_unicode_script_get_type();
 
         /// <summary>
         /// Looks up the Unicode script for @iso15924.  ISO 15924 assigns four-letter

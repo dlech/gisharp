@@ -9,7 +9,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(ApplicationClass))]
     public unsafe partial class Application : GISharp.Lib.GObject.Object, GISharp.Lib.Gio.IActionGroup, GISharp.Lib.Gio.IActionMap
     {
-        private static readonly GISharp.Runtime.GType _GType = g_application_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_application_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

@@ -7,7 +7,7 @@ namespace GISharp.Lib.GObject
     [GISharp.Runtime.GTypeAttribute("GClosure", IsProxyForUnmanagedType = true)]
     public unsafe partial class Closure : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_closure_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_closure_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

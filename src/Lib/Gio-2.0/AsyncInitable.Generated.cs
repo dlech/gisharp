@@ -9,7 +9,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(AsyncInitableIface))]
     public unsafe partial interface IAsyncInitable : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_async_initable_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_async_initable_get_type();
 
         /// <summary>
         /// Helper function for constructing #GAsyncInitable object. This is

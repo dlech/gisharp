@@ -7,7 +7,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GSource", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class Source : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_source_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_source_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

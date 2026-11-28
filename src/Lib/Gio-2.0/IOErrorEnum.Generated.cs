@@ -134,7 +134,7 @@ namespace GISharp.Lib.Gio
     /// </summary>
     public static unsafe partial class IOErrorEnumDomain
     {
-        private static readonly GISharp.Runtime.GType _GType = g_io_error_enum_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_io_error_enum_get_type();
 
         /// <include file="IOErrorEnum.xmldoc" path="declaration/member[@name='IOErrorEnumDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }

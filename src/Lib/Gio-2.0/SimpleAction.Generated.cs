@@ -7,7 +7,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeAttribute("GSimpleAction", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class SimpleAction : GISharp.Lib.GObject.Object, GISharp.Lib.Gio.IAction
     {
-        private static readonly GISharp.Runtime.GType _GType = g_simple_action_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_simple_action_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

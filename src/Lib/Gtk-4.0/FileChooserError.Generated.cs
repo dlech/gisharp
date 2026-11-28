@@ -25,7 +25,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class FileChooserErrorDomain
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_file_chooser_error_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_file_chooser_error_get_type();
 
         /// <include file="FileChooserError.xmldoc" path="declaration/member[@name='FileChooserErrorDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }

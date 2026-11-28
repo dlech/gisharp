@@ -45,7 +45,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class BuilderErrorDomain
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_builder_error_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_builder_error_get_type();
 
         /// <include file="BuilderError.xmldoc" path="declaration/member[@name='BuilderErrorDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }

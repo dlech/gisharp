@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(ApplicationCommandLineClass))]
     public unsafe partial class ApplicationCommandLine : GISharp.Lib.GObject.Object
     {
-        private static readonly GISharp.Runtime.GType _GType = g_application_command_line_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_application_command_line_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

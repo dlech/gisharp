@@ -27,7 +27,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class ConstraintVflParserErrorDomain
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_constraint_vfl_parser_error_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_constraint_vfl_parser_error_get_type();
 
         /// <include file="ConstraintVflParserError.xmldoc" path="declaration/member[@name='ConstraintVflParserErrorDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }

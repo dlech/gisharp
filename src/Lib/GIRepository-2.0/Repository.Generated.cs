@@ -8,7 +8,7 @@ namespace GISharp.Lib.GIRepository
     [GISharp.Runtime.GTypeStructAttribute(typeof(RepositoryClass))]
     public unsafe partial class Repository : GISharp.Lib.GObject.Object
     {
-        private static readonly GISharp.Runtime.GType _GType = g_irepository_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_irepository_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

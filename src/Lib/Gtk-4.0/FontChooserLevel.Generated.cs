@@ -27,7 +27,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class FontChooserLevelExtensions
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_font_chooser_level_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_font_chooser_level_get_type();
 
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */

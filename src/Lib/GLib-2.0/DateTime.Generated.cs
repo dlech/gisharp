@@ -8,7 +8,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GDateTime", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class DateTime : GISharp.Runtime.Boxed, System.IComparable<DateTime>, System.IEquatable<DateTime>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_date_time_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_date_time_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

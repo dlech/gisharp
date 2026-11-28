@@ -19,7 +19,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class IconThemeErrorDomain
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_icon_theme_error_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_icon_theme_error_get_type();
 
         /// <include file="IconThemeError.xmldoc" path="declaration/member[@name='IconThemeErrorDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }

@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(ActionInterface))]
     public unsafe partial interface IAction : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_action_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_action_get_type();
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IAction.Enabled']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]

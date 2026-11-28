@@ -7,7 +7,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GMainContext", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class MainContext : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_main_context_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_main_context_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

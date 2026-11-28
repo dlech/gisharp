@@ -8,7 +8,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GBytes", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class Bytes : GISharp.Runtime.Boxed, System.IComparable<Bytes>, System.IEquatable<Bytes>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_bytes_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_bytes_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

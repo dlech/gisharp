@@ -30,7 +30,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class NumberUpLayoutExtensions
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_number_up_layout_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_number_up_layout_get_type();
 
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */

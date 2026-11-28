@@ -7,7 +7,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeAttribute("GFileAttributeMatcher", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class FileAttributeMatcher : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_file_attribute_matcher_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_file_attribute_matcher_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

@@ -22,7 +22,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class WrapModeExtensions
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_wrap_mode_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_wrap_mode_get_type();
 
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */

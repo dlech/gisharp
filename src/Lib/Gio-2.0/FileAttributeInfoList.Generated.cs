@@ -7,7 +7,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeAttribute("GFileAttributeInfoList", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class FileAttributeInfoList : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_file_attribute_info_list_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_file_attribute_info_list_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

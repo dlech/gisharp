@@ -3,7 +3,7 @@
 <member name='Enum.CompleteTypeInfo(GISharp.Runtime.GType,GISharp.Lib.GObject.TypeInfo,GISharp.Runtime.UnownedZeroTerminatedCArray&lt;GISharp.Lib.GObject.EnumValue&gt;)'>
 <summary>
 This function is meant to be called from the `complete_type_info`
-function of a <see cref="ITypePlugin"/> implementation, as in the following
+function of a #GTypePlugin implementation, as in the following
 example:
 </summary>
 <remarks>

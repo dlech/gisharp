@@ -19,7 +19,7 @@ namespace GISharp.Lib.Gio
     /// </summary>
     public static unsafe partial class FileQueryInfoFlagsExtensions
     {
-        private static readonly GISharp.Runtime.GType _GType = g_file_query_info_flags_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_file_query_info_flags_get_type();
 
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */

@@ -8,7 +8,7 @@ namespace GISharp.Lib.GObject
     [GISharp.Runtime.GTypeStructAttribute(typeof(ObjectClass))]
     public unsafe partial class Object : GISharp.Lib.GObject.TypeInstance
     {
-        private static readonly GISharp.Runtime.GType _GType = g_object_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_object_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

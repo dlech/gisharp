@@ -8,7 +8,7 @@ namespace GISharp.Lib.GObject
     [GISharp.Runtime.GTypeAttribute("GBinding", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class Binding : GISharp.Lib.GObject.Object
     {
-        private static readonly GISharp.Runtime.GType _GType = g_binding_get_type();
+        internal static new readonly GISharp.Runtime.GType _GType = g_binding_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

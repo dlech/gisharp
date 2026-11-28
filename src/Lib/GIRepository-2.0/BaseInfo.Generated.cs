@@ -7,7 +7,7 @@ namespace GISharp.Lib.GIRepository
     [GISharp.Runtime.GTypeAttribute("GIBaseInfo", IsProxyForUnmanagedType = true)]
     public abstract unsafe partial class BaseInfo : GISharp.Runtime.Boxed, System.IEquatable<BaseInfo>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_base_info_gtype_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_base_info_gtype_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

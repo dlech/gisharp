@@ -8,7 +8,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GTimeZone", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class TimeZone : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_time_zone_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_time_zone_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

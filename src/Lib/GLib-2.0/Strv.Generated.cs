@@ -7,7 +7,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GStrv", IsProxyForUnmanagedType = true)]
     public abstract unsafe partial class Strv : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_strv_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_strv_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

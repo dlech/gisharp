@@ -67,7 +67,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class DebugFlagsExtensions
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_debug_flags_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_debug_flags_get_type();
 
         /// <include file="DebugFlags.xmldoc" path="declaration/member[@name='DebugFlagsExtensions.Current']/*" />
         public static GISharp.Lib.Gtk.DebugFlags Current { get => GetCurrent(); set => SetCurrent(value); }

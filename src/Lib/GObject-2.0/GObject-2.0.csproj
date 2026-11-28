@@ -4,13 +4,4 @@
     <ProjectReference Include="..\..\Lib\GLib-2.0\GLib-2.0.csproj" />
   </ItemGroup>
   <Import Project="$(MSBuildThisFileDirectory)../Lib.props" />
-  <ItemGroup>
-    <!-- Unused types. -->
-    <Compile Remove="TypePlugin.Generated.cs" />
-    <Compile Remove="TypePluginClass.Generated.cs" />
-    <Compile Remove="TypePluginCompleteInterfaceInfo.Generated.cs" />
-    <Compile Remove="TypePluginCompleteTypeInfo.Generated.cs" />
-    <Compile Remove="TypePluginUnuse.Generated.cs" />
-    <Compile Remove="TypePluginUse.Generated.cs" />
-  </ItemGroup>
 </Project>

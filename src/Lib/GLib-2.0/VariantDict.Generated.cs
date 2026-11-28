@@ -8,7 +8,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GVariantDict", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class VariantDict : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_variant_dict_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_variant_dict_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

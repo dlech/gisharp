@@ -22,7 +22,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class DialogErrorDomain
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_dialog_error_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_dialog_error_get_type();
 
         /// <include file="DialogError.xmldoc" path="declaration/member[@name='DialogErrorDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }

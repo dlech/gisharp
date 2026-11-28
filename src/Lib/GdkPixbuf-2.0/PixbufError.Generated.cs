@@ -29,7 +29,7 @@ namespace GISharp.Lib.GdkPixbuf
     /// </summary>
     public static unsafe partial class PixbufErrorDomain
     {
-        private static readonly GISharp.Runtime.GType _GType = gdk_pixbuf_error_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gdk_pixbuf_error_get_type();
 
         /// <include file="PixbufError.xmldoc" path="declaration/member[@name='PixbufErrorDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }

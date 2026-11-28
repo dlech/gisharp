@@ -7,7 +7,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GByteArray", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class ByteArray : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_byte_array_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_byte_array_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

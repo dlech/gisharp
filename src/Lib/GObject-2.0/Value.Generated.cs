@@ -7,7 +7,7 @@ namespace GISharp.Lib.GObject
     [GISharp.Runtime.GTypeAttribute("GValue", IsProxyForUnmanagedType = true)]
     public unsafe partial struct Value
     {
-        private static readonly GISharp.Runtime.GType _GType = g_value_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_value_get_type();
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.internedString']/*" />
         [GISharp.Runtime.SinceAttribute("2.66")]

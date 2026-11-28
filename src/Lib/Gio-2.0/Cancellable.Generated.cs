@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(CancellableClass))]
     public unsafe partial class Cancellable : GISharp.Lib.GObject.Object
     {
-        private static readonly GISharp.Runtime.GType _GType = g_cancellable_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_cancellable_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

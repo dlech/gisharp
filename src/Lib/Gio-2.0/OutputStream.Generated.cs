@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(OutputStreamClass))]
     public abstract unsafe partial class OutputStream : GISharp.Lib.GObject.Object
     {
-        private static readonly GISharp.Runtime.GType _GType = g_output_stream_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_output_stream_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

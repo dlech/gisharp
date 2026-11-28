@@ -7,7 +7,7 @@ namespace GISharp.Lib.GLib
     [GISharp.Runtime.GTypeAttribute("GKeyFile", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class KeyFile : GISharp.Runtime.Boxed
     {
-        private static readonly GISharp.Runtime.GType _GType = g_key_file_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_key_file_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

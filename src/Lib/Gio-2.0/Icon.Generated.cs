@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(IconIface))]
     public unsafe partial interface IIcon : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_icon_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_icon_get_type();
 
         /// <summary>
         /// Deserializes a #GIcon previously serialized using g_icon_serialize().

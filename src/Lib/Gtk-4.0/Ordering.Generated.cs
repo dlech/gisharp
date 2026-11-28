@@ -20,7 +20,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class OrderingExtensions
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_ordering_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_ordering_get_type();
 
         /// <summary>
         /// Converts the result of a `GCompareFunc` like strcmp() to a

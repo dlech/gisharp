@@ -8,7 +8,7 @@ namespace GISharp.Lib.GObject
     [GISharp.Runtime.GTypeAttribute("GSignalGroup", IsProxyForUnmanagedType = true)]
     public sealed unsafe partial class SignalGroup : GISharp.Lib.GObject.Object
     {
-        private static readonly GISharp.Runtime.GType _GType = g_signal_group_get_type();
+        internal static new readonly GISharp.Runtime.GType _GType = g_signal_group_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

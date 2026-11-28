@@ -9,7 +9,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(InitableIface))]
     public unsafe partial interface IInitable : GISharp.Lib.GObject.GInterface<GISharp.Lib.GObject.Object>
     {
-        private static readonly GISharp.Runtime.GType _GType = g_initable_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_initable_get_type();
 
         /// <summary>
         /// Helper function for constructing #GInitable object. This is

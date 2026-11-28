@@ -8,7 +8,7 @@ namespace GISharp.Lib.Gio
     [GISharp.Runtime.GTypeStructAttribute(typeof(ThemedIconClass))]
     public unsafe partial class ThemedIcon : GISharp.Lib.GObject.Object, GISharp.Lib.Gio.IIcon
     {
-        private static readonly GISharp.Runtime.GType _GType = g_themed_icon_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = g_themed_icon_get_type();
 
         /// <summary>
         /// The unmanaged data structure.

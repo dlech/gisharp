@@ -23,7 +23,7 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public static unsafe partial class PrintErrorDomain
     {
-        private static readonly GISharp.Runtime.GType _GType = gtk_print_error_get_type();
+        internal static readonly GISharp.Runtime.GType _GType = gtk_print_error_get_type();
 
         /// <include file="PrintError.xmldoc" path="declaration/member[@name='PrintErrorDomain.Quark']/*" />
         public static GISharp.Lib.GLib.Quark Quark { get => GetQuark(); }
