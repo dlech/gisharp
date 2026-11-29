@@ -439,6 +439,14 @@ namespace GISharp.CodeGen.Syntax
             {
                 block = block.AddStatements(p.GetMarshalUnmanagedToManagedStatements(false));
             }
+            foreach (
+                var p in callable.ManagedParameters.RegularParameters.Where(x =>
+                    x.IsCallerAllocatedBoxed()
+                )
+            )
+            {
+                block = block.AddStatements(p.GetMarshalCallerAllocatedBoxedStatement());
+            }
 
             // emit the return statement
 

@@ -57,6 +57,41 @@ namespace GISharp.Test.CodeGen
                         </parameters>
                       </method>
                     </record>
+                    <!-- a boxed type whose struct has no fields (an opaque struct) -->
+                    <record name="Region" c:type="TestRegion" opaque="1" glib:type-name="TestRegion" glib:get-type="test_region_get_type" c:symbol-prefix="region">
+                      <method name="copy" c:identifier="test_region_copy">
+                        <return-value transfer-ownership="full"><type name="Region" c:type="TestRegion*"/></return-value>
+                        <parameters>
+                          <instance-parameter name="region" transfer-ownership="none"><type name="Region" c:type="const TestRegion*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <method name="free" c:identifier="test_region_free">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="region" transfer-ownership="none"><type name="Region" c:type="TestRegion*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                    </record>
+                    <!-- a boxed type with an anonymous union, which UnmanagedStruct has not -->
+                    <record name="Event" c:type="TestEvent" glib:type-name="TestEvent" glib:get-type="test_event_get_type" c:symbol-prefix="event">
+                      <field name="type" writable="1"><type name="gint"/></field>
+                      <union name="data" c:type="data">
+                        <field name="x" writable="1"><type name="gint"/></field>
+                        <field name="d" writable="1"><type name="gdouble"/></field>
+                      </union>
+                      <method name="copy" c:identifier="test_event_copy">
+                        <return-value transfer-ownership="full"><type name="Event" c:type="TestEvent*"/></return-value>
+                        <parameters>
+                          <instance-parameter name="event" transfer-ownership="none"><type name="Event" c:type="const TestEvent*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <method name="free" c:identifier="test_event_free">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="event" transfer-ownership="none"><type name="Event" c:type="TestEvent*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                    </record>
                     <bitfield name="DragAction" c:type="TestDragAction" glib:type-name="TestDragAction" glib:get-type="test_drag_action_get_type">
                       <member name="copy" value="1" c:identifier="TEST_ACTION_COPY"/>
                     </bitfield>
@@ -197,12 +232,28 @@ namespace GISharp.Test.CodeGen
                       </method>
                       <property name="has-focus" transfer-ownership="none" getter="has_focus"><type name="gboolean"/></property>
                       <property name="formats" transfer-ownership="none" getter="ref_formats"><type name="gint"/></property>
-                      <!-- a caller-allocated out parameter of an opaque type -->
+                      <!-- a caller-allocated out parameter of a boxed type -->
                       <method name="get_rgba" c:identifier="test_texture_get_rgba">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
                           <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
                           <parameter name="rgba" direction="out" caller-allocates="1" transfer-ownership="none"><type name="RGBA" c:type="TestRGBA*"/></parameter>
+                        </parameters>
+                      </method>
+                      <!-- a caller-allocated out parameter of an opaque type -->
+                      <method name="get_region" c:identifier="test_texture_get_region">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="region" direction="out" caller-allocates="1" transfer-ownership="none"><type name="Region" c:type="TestRegion*"/></parameter>
+                        </parameters>
+                      </method>
+                      <!-- (and of a boxed type with an anonymous union) -->
+                      <method name="get_event" c:identifier="test_texture_get_event">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="event" direction="out" caller-allocates="1" transfer-ownership="none"><type name="Event" c:type="TestEvent*"/></parameter>
                         </parameters>
                       </method>
                       <!-- an array of structs (not pointers) of a boxed type -->
@@ -507,7 +558,8 @@ namespace GISharp.Test.CodeGen
             );
         }
 
-        [TestCase("test_texture_get_rgba")]
+        [TestCase("test_texture_get_region")]
+        [TestCase("test_texture_get_event")]
         [TestCase("test_texture_set_palette")]
         [TestCase("test_texture_expand")]
         [TestCase("test_texture_toggle")]
@@ -712,6 +764,44 @@ namespace GISharp.Test.CodeGen
                 builder.ToString(),
                 Is.EqualTo("<see cref=\"Paintable.extension(IPaintable).Alignment\"/>")
             );
+        }
+
+        [Test]
+        public void TestCallerAllocatedBoxed()
+        {
+            var ns = NewNamespace();
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            // (without whitespace, which parsed expressions keep)
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var members = strip(Normalize(texture.GetClassMembers()));
+            var getRgba = (Method)ns.FindNodeByCIdentifier("test_texture_get_rgba");
+            Assert.That(getRgba.IsNotGenerated(), Is.False);
+            // the callee fills in a struct on the stack, which the managed
+            // object is a copy of
+            Assert.That(
+                members,
+                Does.Contain(strip("public void GetRgba(out GISharp.Lib.Gen.Rgba rgba)"))
+            );
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip("var rgbaStruct_ = default(GISharp.Lib.Gen.Rgba.UnmanagedStruct);")
+                )
+            );
+            Assert.That(members, Does.Contain(strip("var rgba_ = &rgbaStruct_;")));
+            var call = members.IndexOf(
+                strip("test_texture_get_rgba(texture_, rgba_);"),
+                System.StringComparison.Ordinal
+            );
+            var copy = members.IndexOf(
+                strip(
+                    "rgba = GISharp.Lib.Gen.Rgba.GetInstance<GISharp.Lib.Gen.Rgba>((System.IntPtr)rgba_, GISharp.Runtime.Transfer.None)!;"
+                ),
+                System.StringComparison.Ordinal
+            );
+            // (a copy of what the callee filled in)
+            Assert.That(call, Is.GreaterThan(0));
+            Assert.That(copy, Is.GreaterThan(call));
         }
 
         [Test]

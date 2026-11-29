@@ -571,16 +571,26 @@ namespace GISharp.CodeGen.Syntax
             }
             else if (arg.Type.IsOpaque())
             {
-                // (e.g. the GdkRGBA of gtk_widget_get_color(): the managed
-                // object would need a copy of the struct that the callee
-                // fills in)
                 if (arg.Direction == "out" && arg.IsCallerAllocates)
                 {
-                    throw new NotSupportedException(
-                        "caller-allocated out parameter of an opaque type"
+                    // the callee fills in a struct on the stack, which the
+                    // managed object gets a copy of after the call (see
+                    // GetMarshalCallerAllocatedBoxedStatement())
+                    if (!declareVariable || !arg.IsCallerAllocatedBoxed())
+                    {
+                        throw new NotSupportedException(
+                            "caller-allocated out parameter of an opaque type"
+                        );
+                    }
+                    var structType = $"{type.TrimEnd('?')}.UnmanagedStruct";
+                    expressions.Add(
+                        ParseExpression($"var {arg.ManagedName}Struct_ = default({structType})")
+                    );
+                    expressions.Add(
+                        ParseExpression($"var {unmanagedName} = &{arg.ManagedName}Struct_")
                     );
                 }
-                if (arg.Type.GirName == "utf8" && arg.TransferOwnership == "none")
+                else if (arg.Type.GirName == "utf8" && arg.TransferOwnership == "none")
                 {
                     expressions.Add(
                         ParseExpression(
@@ -1043,6 +1053,40 @@ namespace GISharp.CodeGen.Syntax
                 return false;
             }
             return true;
+        }
+
+        /// <summary>
+        /// Tests if an argument is a boxed struct that the caller allocates
+        /// and the callee fills in, e.g. the GtkTreeIter of
+        /// gtk_list_store_append() or the GdkRGBA of gtk_widget_get_color().
+        /// </summary>
+        /// <remarks>
+        /// The struct is on the stack and the managed object is a copy of
+        /// it, so the boxed type needs fields (the size of the struct), and
+        /// no anonymous unions or structs, which UnmanagedStruct does not
+        /// have.
+        /// </remarks>
+        public static bool IsCallerAllocatedBoxed(this GIArg arg) =>
+            arg.Direction == "out"
+            && arg.IsCallerAllocates
+            && arg.Type is not Gir.Array
+            && arg.Type.Interface is Gir.Boxed boxed
+            && boxed.Fields.Any()
+            && !boxed.Element.Elements().Any(x => x.Name == gi + "union" || x.Name == gi + "record")
+            && !arg.Ancestors.Any(x => x is GICallable { IsAsync: true });
+
+        /// <summary>
+        /// Gets the statement that sets an out parameter to a copy of the
+        /// caller-allocated struct that the callee filled in.
+        /// </summary>
+        public static StatementSyntax GetMarshalCallerAllocatedBoxedStatement(this GIArg arg)
+        {
+            var type = arg.GetSpecializedManagedType().TrimEnd('?');
+            var ownership = $"{typeof(Transfer)}.{nameof(Transfer.None)}";
+            return ParseStatement(
+                // (with a newline, since the formatter keeps parsed trivia)
+                $"{arg.ManagedName} = {type}.GetInstance<{type}>((System.IntPtr){arg.ManagedName}_, {ownership})!;\n"
+            );
         }
 
         /// <summary>
