@@ -126,5 +126,33 @@ namespace GISharp.Test.Gtk
             Assert.That(buffer.LineCount, Is.EqualTo(2));
             Assert.That(buffer.CharCount, Is.EqualTo(7));
         }
+
+        [Test]
+        public void TestTextIter()
+        {
+            var buffer = new TextBuffer(null);
+            buffer.Text = "one\ntwo";
+            // the iters are filled in by the callee (caller-allocated)
+            buffer.GetBounds(out var start, out var end);
+            Assert.That((start.Offset, end.Offset), Is.EqualTo((0, 7)));
+            Assert.That(buffer.TryGetIterAtLine(out var line, 1), Is.True);
+            Assert.That(buffer.GetText(line, end, false), Is.EqualTo("two"));
+            // (copies, so that moving one does not move another)
+            buffer.GetStartIter(out var iter);
+            buffer.GetStartIter(out var other);
+            iter.Offset = 4;
+            Assert.That(other.Offset, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void TestColorChooser()
+        {
+            IColorChooser chooser = new ColorChooserWidget();
+            // the color is filled in by the callee (caller-allocated)
+            chooser.GetRgba(out var color);
+            Assert.That(color.Equals(chooser.Rgba), Is.True);
+            chooser.SetRgba(color);
+            Assert.That(chooser.Rgba!.Equals(color), Is.True);
+        }
     }
 }
