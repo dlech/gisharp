@@ -35,21 +35,7 @@ array of indices
 </param>
 </member>
 
-<member name='TreePath.NewFirst()'>
-<summary>
-Creates a new `GtkTreePath`.
-</summary>
-<remarks>
-<para>
-The string representation of this path is “0”.
-</para>
-</remarks>
-<returns>
-A new `GtkTreePath`
-</returns>
-</member>
-
-<member name='TreePath.NewFromString(string)'>
+<member name='TreePath.TreePath(string)'>
 <summary>
 Creates a new `GtkTreePath` initialized to <paramref name="path"/>.
 </summary>
@@ -65,8 +51,19 @@ If an invalid path string is passed in, <c>null</c> is returned.
 <param name="path">
 The string representation of a path
 </param>
+</member>
+
+<member name='TreePath.NewFirst()'>
+<summary>
+Creates a new `GtkTreePath`.
+</summary>
+<remarks>
+<para>
+The string representation of this path is “0”.
+</para>
+</remarks>
 <returns>
-A newly-created `GtkTreePath`
+A new `GtkTreePath`
 </returns>
 </member>
 

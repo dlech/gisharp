@@ -1,10 +1,13 @@
 # TreePath
 
-# new() and new_first() would both be TreePath(), and new_from_string()
-# returns NULL for a string that is not a path
+# new() and new_first() would both be TreePath()
 - !change-element
   new-name: gi:function
   xpath: gi:repository/gi:namespace/gi:record[@name='TreePath']/gi:constructor[@name='new_first']
-- !change-element
-  new-name: gi:function
+
+# new_from_string() returns NULL for a string that is not a path, which
+# TreePath.cs checks (a constructor can't return null)
+- !set-attribute
+  name: gs:check-return
+  value: 1
   xpath: gi:repository/gi:namespace/gi:record[@name='TreePath']/gi:constructor[@name='new_from_string']

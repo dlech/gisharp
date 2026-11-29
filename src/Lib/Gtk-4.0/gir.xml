@@ -91089,7 +91089,7 @@ The string representation of this path is “0”.</doc>
           </parameter>
         </gs:managed-parameters>
       </constructor>
-      <function name="new_from_string" c:identifier="gtk_tree_path_new_from_string" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="NewFromString">
+      <constructor name="new_from_string" c:identifier="gtk_tree_path_new_from_string" deprecated="1" deprecated-version="4.10" gs:check-return="1" gs:dll-name="gtk-4" gs:managed-name="NewFromString">
         <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="624">Creates a new `GtkTreePath` initialized to @path.
 
 @path is expected to be a colon separated list of numbers.
@@ -91114,7 +91114,7 @@ If an invalid path string is passed in, %NULL is returned.</doc>
             <type name="utf8" c:type="const char*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
-      </function>
+      </constructor>
       <method name="append_index" c:identifier="gtk_tree_path_append_index" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="AppendIndex">
         <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="807">Appends a new index to a path.
 

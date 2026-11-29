@@ -124,6 +124,65 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Creates a new `GtkTreePath` initialized to @path.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// @path is expected to be a colon separated list of numbers.
+        /// For example, the string “10:4:0” would create a path of depth
+        /// 3 pointing to the 11th child of the root node, the 5th
+        /// child of that 11th child, and the 1st child of that 5th child.
+        /// If an invalid path string is passed in, %NULL is returned.
+        /// </para>
+        /// </remarks>
+        /// <param name="path">
+        /// The string representation of a path
+        /// </param>
+        /// <returns>
+        /// A newly-created `GtkTreePath`
+        /// </returns>
+        [System.ObsoleteAttribute]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="TreePath" type="GtkTreePath*" is-pointer="1" /> */
+        /* transfer-ownership:full nullable:1 direction:in */
+        private static extern GISharp.Lib.Gtk.TreePath.UnmanagedStruct* gtk_tree_path_new_from_string(
+        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* path);
+        static partial void CheckNewFromStringArgs(string path);
+        static partial void CheckNewFromStringReturn(System.IntPtr ret_);
+
+        [System.ObsoleteAttribute]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        static GISharp.Lib.Gtk.TreePath.UnmanagedStruct* NewFromString(string path)
+        {
+            System.ArgumentNullException.ThrowIfNull(path, nameof(path));
+            CheckNewFromStringArgs(path);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn pathMarshaller_ = new();
+            pathMarshaller_.FromManaged(path, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var path_ = (byte*)pathMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = gtk_tree_path_new_from_string(path_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                CheckNewFromStringReturn((System.IntPtr)ret_);
+                return ret_;
+            }
+            finally
+            {
+                pathMarshaller_.Free();
+            }
+        }
+
+        /// <include file="TreePath.xmldoc" path="declaration/member[@name='TreePath.TreePath(string)']/*" />
+        [System.ObsoleteAttribute]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public TreePath(string path) : this((System.IntPtr)NewFromString(path), GISharp.Runtime.Transfer.Full)
+        {
+        }
+
+        /// <summary>
         /// Creates a new `GtkTreePath`.
         /// </summary>
         /// <remarks>
@@ -152,58 +211,6 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             return ret;
-        }
-
-        /// <summary>
-        /// Creates a new `GtkTreePath` initialized to @path.
-        /// </summary>
-        /// <remarks>
-        /// <para>
-        /// @path is expected to be a colon separated list of numbers.
-        /// For example, the string “10:4:0” would create a path of depth
-        /// 3 pointing to the 11th child of the root node, the 5th
-        /// child of that 11th child, and the 1st child of that 5th child.
-        /// If an invalid path string is passed in, %NULL is returned.
-        /// </para>
-        /// </remarks>
-        /// <param name="path">
-        /// The string representation of a path
-        /// </param>
-        /// <returns>
-        /// A newly-created `GtkTreePath`
-        /// </returns>
-        [System.ObsoleteAttribute]
-        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="TreePath" type="GtkTreePath*" is-pointer="1" /> */
-        /* transfer-ownership:full nullable:1 direction:in */
-        private static extern GISharp.Lib.Gtk.TreePath.UnmanagedStruct* gtk_tree_path_new_from_string(
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
-        byte* path);
-        static partial void CheckNewFromStringArgs(string path);
-
-        /// <include file="TreePath.xmldoc" path="declaration/member[@name='TreePath.NewFromString(string)']/*" />
-        [System.ObsoleteAttribute]
-        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static GISharp.Lib.Gtk.TreePath? NewFromString(string path)
-        {
-            System.ArgumentNullException.ThrowIfNull(path, nameof(path));
-            CheckNewFromStringArgs(path);
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn pathMarshaller_ = new();
-            pathMarshaller_.FromManaged(path, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var path_ = (byte*)pathMarshaller_.ToUnmanaged();
-            try
-            {
-                var ret_ = gtk_tree_path_new_from_string(path_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
-                return ret;
-            }
-            finally
-            {
-                pathMarshaller_.Free();
-            }
         }
 
         /// <summary>

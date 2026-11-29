@@ -76,17 +76,31 @@ namespace GISharp.Test.Gtk
         [Test]
         public void TestTreePath()
         {
-            var path = TreePath.NewFromString("1:2")!;
+            var path = new TreePath("1:2");
             Assert.That(path.Depth, Is.EqualTo(2));
             Assert.That(path.Indices.ToArray(), Is.EqualTo(new[] { 1, 2 }));
             Assert.That(path.ToString(), Is.EqualTo("1:2"));
             path.Next();
             Assert.That(path.ToString(), Is.EqualTo("1:3"));
             Assert.That(path.Up(), Is.True);
-            Assert.That(path.IsAncestor(TreePath.NewFromString("1:0")!), Is.True);
-            // (not a constructor, since it returns null for a string that is
-            // not a path)
-            Assert.That(TreePath.NewFromString("abc"), Is.Null);
+            Assert.That(path.IsAncestor(new TreePath("1:0")), Is.True);
+            // (strings that gtk_tree_path_new_from_string() rejects, with a
+            // critical or a warning, or accepts)
+            Assert.That(
+                new[] { "", "abc", "-1", "1:", ":1", " +2", "1::2", "99999999999" },
+                Has.All.Matches<string>(x =>
+                {
+                    try
+                    {
+                        _ = new TreePath(x);
+                        return false;
+                    }
+                    catch (System.FormatException)
+                    {
+                        return true;
+                    }
+                })
+            );
             // (not a constructor, which would be the same as new TreePath())
             Assert.That(TreePath.NewFirst().ToString(), Is.EqualTo("0"));
         }
@@ -121,7 +135,7 @@ namespace GISharp.Test.Gtk
             Assert.That(treeView.AppendColumn(column), Is.EqualTo(1));
             Assert.That(column.TreeView, Is.SameAs(treeView));
 
-            treeView.Selection.SelectPath(TreePath.NewFromString("1")!);
+            treeView.Selection.SelectPath(new TreePath("1"));
             Assert.That(treeView.Selection.TryGetSelected(out var model, out var iter), Is.True);
             Assert.That(model, Is.SameAs(store));
             model!.GetValue(iter, 0, out var text);
