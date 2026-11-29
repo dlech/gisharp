@@ -178,6 +178,8 @@
     - IOStream
     - IOStreamClass
     - IOStreamSpliceFlags
+    - ListModel
+    - ListModelInterface
     - LoadableIcon
     - LoadableIconIface
     - OutputStream
