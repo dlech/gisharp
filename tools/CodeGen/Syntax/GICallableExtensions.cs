@@ -454,7 +454,12 @@ namespace GISharp.CodeGen.Syntax
             {
                 if (callable.IsCheckReturn)
                 {
-                    var expression = ParseExpression($"Check{callable.ManagedName}Return(ret_)");
+                    // (see GetCheckReturnMethodDeclaration()) Nothing owns the
+                    // return value yet, so a check that throws for one that is
+                    // not NULL must free it.
+                    var expression = ParseExpression(
+                        $"Check{callable.ManagedName}Return((System.IntPtr)ret_)"
+                    );
                     block = block.AddStatements(ExpressionStatement(expression));
                 }
                 // constructor static methods return the unmanaged value directly

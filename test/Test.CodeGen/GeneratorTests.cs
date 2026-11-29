@@ -24,7 +24,8 @@ namespace GISharp.Test.CodeGen
                 """
                 <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
                             xmlns:c="http://www.gtk.org/introspection/c/1.0"
-                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0">
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0"
+                            xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
                   <namespace name="Gen" version="1.0" shared-library="libtest.so.0" c:identifier-prefixes="Test" c:symbol-prefixes="test">
                     <!-- a boxed type whose managed name is not its GIR name -->
                     <record name="RGBA" c:type="TestRGBA" glib:type-name="TestRGBA" glib:get-type="test_rgba_get_type" c:symbol-prefix="rgba">
@@ -358,6 +359,13 @@ namespace GISharp.Test.CodeGen
                     </class>
                     <!-- (only for TestStaticMethodOfParentThatIsNotGenerated) -->
                     <class name="Canvas" c:symbol-prefix="canvas" c:type="TestCanvas" glib:type-name="TestCanvas" glib:get-type="test_canvas_get_type">
+                      <!-- a constructor whose return value is checked -->
+                      <constructor name="new_from_spec" c:identifier="test_canvas_new_from_spec" gs:check-return="1">
+                        <return-value transfer-ownership="full" nullable="1"><type name="Canvas" c:type="TestCanvas*"/></return-value>
+                        <parameters>
+                          <parameter name="spec" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </constructor>
                       <function name="make" c:identifier="test_canvas_make">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
@@ -852,6 +860,27 @@ namespace GISharp.Test.CodeGen
                     Does.Contain("#pragma warning disable CS0612, CS0618")
                 );
             }
+        }
+
+        [Test]
+        public void TestCheckReturnOfConstructor()
+        {
+            var ns = NewNamespace();
+            var canvas = ns.Classes.Single(x => x.GirName == "Canvas");
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var members = strip(Normalize(canvas.GetClassMembers()));
+            // the check gets the unmanaged pointer as the handle (e.g. to throw
+            // for NULL, which a constructor can't return)
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip("static partial void CheckNewFromSpecReturn(System.IntPtr ret_);")
+                )
+            );
+            Assert.That(
+                members,
+                Does.Contain(strip("CheckNewFromSpecReturn((System.IntPtr)ret_);"))
+            );
         }
     }
 }
