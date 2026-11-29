@@ -192,6 +192,13 @@ namespace GISharp.Test.CodeGen
                           <parameter name="name" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
                         </parameters>
                       </function>
+                      <!-- a custom annotation -->
+                      <function name="get_all" c:identifier="test_texture_get_all">
+                        <return-value transfer-ownership="none">
+                          <attribute name="element-type" value="TestTexture"/>
+                          <type name="Texture" c:type="TestTexture*"/>
+                        </return-value>
+                      </function>
                       <!-- has a length and is zero-terminated too -->
                       <method name="get_points" c:identifier="test_texture_get_points">
                         <return-value transfer-ownership="none" nullable="1">
@@ -537,6 +544,20 @@ namespace GISharp.Test.CodeGen
             Assert.That(
                 getModifiers(methods.Single(x => x.Identifier.Text == "Parse")),
                 Is.EqualTo("public static")
+            );
+        }
+
+        [Test]
+        public void TestCustomAnnotation()
+        {
+            var ns = NewNamespace();
+            var getAll = (Function)ns.FindNodeByCIdentifier("test_texture_get_all");
+            new[] { getAll }.GetMemberDeclarations();
+            Assert.That(getAll.IsNotGenerated(), Is.False);
+            // (not in the comment of the GIR type)
+            Assert.That(
+                getAll.ReturnValue.GetGirXmlTrivia().ToFullString(),
+                Does.Not.Contain("attribute")
             );
         }
     }

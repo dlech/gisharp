@@ -891,6 +891,9 @@ namespace GISharp.CodeGen.Syntax
         {
             var copy = new XElement(arg.Element);
             copy.Descendants(gi + "doc").Remove();
+            // (and custom annotations, e.g. the element-type of the GListModel
+            // of gtk_window_get_toplevels())
+            copy.Descendants(gi + "attribute").Remove();
             // Thanks: http://stackoverflow.com/a/14865785/1976323
             foreach (var e in copy.DescendantsAndSelf())
             {
