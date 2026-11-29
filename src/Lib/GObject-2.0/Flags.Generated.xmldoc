@@ -19,7 +19,7 @@ An array of <see cref="FlagsValue"/>
 </param>
 </member>
 
-<member name='Flags.GetFirstValue(GISharp.Lib.GObject.FlagsClass,uint)'>
+<member name='Flags.TryGetFirstValue(GISharp.Lib.GObject.FlagsClass,uint,GISharp.Lib.GObject.FlagsValue)'>
 <summary>
 Returns the first <see cref="FlagsValue"/> which is set in <paramref name="value"/>.
 </summary>
@@ -29,13 +29,17 @@ a <see cref="FlagsClass"/>
 <param name="value">
 the value
 </param>
-<returns>
+<param name="result">
 the first <see cref="FlagsValue"/> which is set in
-         <paramref name="value"/>, or <c>null</c> if none is set
+         <paramref name="value"/>, or <c>default</c> if none is set
+</param>
+<returns>
+<c>true</c> if there is a result, or <c>false</c> (and <c>default</c>
+in <paramref name="result"/>) if there is none (<c>NULL</c>)
 </returns>
 </member>
 
-<member name='Flags.GetValueByName(GISharp.Lib.GObject.FlagsClass,string)'>
+<member name='Flags.TryGetValueByName(GISharp.Lib.GObject.FlagsClass,string,GISharp.Lib.GObject.FlagsValue)'>
 <summary>
 Looks up a <see cref="FlagsValue"/> by name.
 </summary>
@@ -45,13 +49,17 @@ a <see cref="FlagsClass"/>
 <param name="name">
 the name to look up
 </param>
-<returns>
+<param name="result">
 the <see cref="FlagsValue"/> with name <paramref name="name"/>,
-         or <c>null</c> if there is no flag with that name
+         or <c>default</c> if there is no flag with that name
+</param>
+<returns>
+<c>true</c> if there is a result, or <c>false</c> (and <c>default</c>
+in <paramref name="result"/>) if there is none (<c>NULL</c>)
 </returns>
 </member>
 
-<member name='Flags.GetValueByNick(GISharp.Lib.GObject.FlagsClass,string)'>
+<member name='Flags.TryGetValueByNick(GISharp.Lib.GObject.FlagsClass,string,GISharp.Lib.GObject.FlagsValue)'>
 <summary>
 Looks up a <see cref="FlagsValue"/> by nickname.
 </summary>
@@ -61,9 +69,13 @@ a <see cref="FlagsClass"/>
 <param name="nick">
 the nickname to look up
 </param>
-<returns>
+<param name="result">
 the <see cref="FlagsValue"/> with nickname <paramref name="nick"/>,
-         or <c>null</c> if there is no flag with that nickname
+         or <c>default</c> if there is no flag with that nickname
+</param>
+<returns>
+<c>true</c> if there is a result, or <c>false</c> (and <c>default</c>
+in <paramref name="result"/>) if there is none (<c>NULL</c>)
 </returns>
 </member>
 

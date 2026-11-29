@@ -56,7 +56,7 @@ namespace GISharp.Test.GObject
                 Is.EqualTo("GISharp-Test-GObject-EnumTests+TestEnum4")
             );
             using var enum4TypeClass = (EnumClass)TypeClass.Get(testEnum4GType);
-            var value = Enum.GetValue(enum4TypeClass, 1);
+            Assert.That(Enum.TryGetValue(enum4TypeClass, 1, out var value), Is.True);
             Assert.That(value.Value, Is.EqualTo((int)TestEnum4.One));
             Assert.That<string>(value.Name, Is.EqualTo("One"));
             Assert.That<string>(value.Nick, Is.EqualTo("One"));
@@ -69,15 +69,24 @@ namespace GISharp.Test.GObject
             var testEnum5GType = typeof(TestEnum5).ToGType();
             Assert.That(testEnum5GType.Name, Is.EqualTo("TestEnum5GTypeName"));
             using var enum5TypeClass = (EnumClass)TypeClass.Get(testEnum5GType);
-            var value1 = Enum.GetValue(enum5TypeClass, 1);
+            Assert.That(Enum.TryGetValue(enum5TypeClass, 1, out var value1), Is.True);
             Assert.That(value1.Value, Is.EqualTo((int)TestEnum5.One));
             Assert.That<string>(value1.Name, Is.EqualTo("test_enum_5_value_one"));
             Assert.That<string>(value1.Nick, Is.EqualTo("One"));
 
-            var value2 = Enum.GetValue(enum5TypeClass, 2);
+            Assert.That(Enum.TryGetValue(enum5TypeClass, 2, out var value2), Is.True);
             Assert.That(value2.Value, Is.EqualTo((int)TestEnum5.Two));
             Assert.That<string>(value2.Name, Is.EqualTo("Two"));
             Assert.That<string>(value2.Nick, Is.EqualTo("test_enum_5_value_two"));
+
+            // (false for a value that is not a member, NULL)
+            Assert.That(Enum.TryGetValue(enum5TypeClass, 99, out _), Is.False);
+            Assert.That(Enum.TryGetValueByName(enum5TypeClass, "none", out _), Is.False);
+            Assert.That(
+                Enum.TryGetValueByNick(enum5TypeClass, "test_enum_5_value_two", out var byNick),
+                Is.True
+            );
+            Assert.That(byNick.Value, Is.EqualTo((int)TestEnum5.Two));
         }
 
         // This type is registered as a boxed type with the GType system since

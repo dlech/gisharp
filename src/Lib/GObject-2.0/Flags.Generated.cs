@@ -80,17 +80,24 @@ namespace GISharp.Lib.GObject
         uint value);
         static partial void CheckGetFirstValueArgs(GISharp.Lib.GObject.FlagsClass flagsClass, uint value);
 
-        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.GetFirstValue(GISharp.Lib.GObject.FlagsClass,uint)']/*" />
-        public static ref readonly GISharp.Lib.GObject.FlagsValue GetFirstValue(GISharp.Lib.GObject.FlagsClass flagsClass, uint value)
+        private static GISharp.Lib.GObject.FlagsValue? GetFirstValue(GISharp.Lib.GObject.FlagsClass flagsClass, uint value)
         {
             CheckGetFirstValueArgs(flagsClass, value);
             var flagsClass_ = (GISharp.Lib.GObject.FlagsClass.UnmanagedStruct*)flagsClass.UnsafeHandle;
             var value_ = (uint)value;
             var ret_ = g_flags_get_first_value(flagsClass_,value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.FlagsValue>(ret_);
+            var ret = ret_ is null ? null : (GISharp.Lib.GObject.FlagsValue?)(*ret_);
             System.GC.KeepAlive(flagsClass);
-            return ref ret;
+            return ret;
+        }
+
+        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.TryGetFirstValue(GISharp.Lib.GObject.FlagsClass,uint,GISharp.Lib.GObject.FlagsValue)']/*" />
+        public static bool TryGetFirstValue(GISharp.Lib.GObject.FlagsClass flagsClass, uint value, out GISharp.Lib.GObject.FlagsValue result)
+        {
+            var ret_ = GetFirstValue(flagsClass, value);
+            result = ret_.GetValueOrDefault();
+            return ret_.HasValue;
         }
 
         /// <summary>
@@ -118,8 +125,7 @@ namespace GISharp.Lib.GObject
         byte* name);
         static partial void CheckGetValueByNameArgs(GISharp.Lib.GObject.FlagsClass flagsClass, string name);
 
-        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.GetValueByName(GISharp.Lib.GObject.FlagsClass,string)']/*" />
-        public static ref readonly GISharp.Lib.GObject.FlagsValue GetValueByName(GISharp.Lib.GObject.FlagsClass flagsClass, string name)
+        private static GISharp.Lib.GObject.FlagsValue? GetValueByName(GISharp.Lib.GObject.FlagsClass flagsClass, string name)
         {
             System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckGetValueByNameArgs(flagsClass, name);
@@ -131,14 +137,22 @@ namespace GISharp.Lib.GObject
             {
                 var ret_ = g_flags_get_value_by_name(flagsClass_,name_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.FlagsValue>(ret_);
+                var ret = ret_ is null ? null : (GISharp.Lib.GObject.FlagsValue?)(*ret_);
                 System.GC.KeepAlive(flagsClass);
-                return ref ret;
+                return ret;
             }
             finally
             {
                 nameMarshaller_.Free();
             }
+        }
+
+        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.TryGetValueByName(GISharp.Lib.GObject.FlagsClass,string,GISharp.Lib.GObject.FlagsValue)']/*" />
+        public static bool TryGetValueByName(GISharp.Lib.GObject.FlagsClass flagsClass, string name, out GISharp.Lib.GObject.FlagsValue result)
+        {
+            var ret_ = GetValueByName(flagsClass, name);
+            result = ret_.GetValueOrDefault();
+            return ret_.HasValue;
         }
 
         /// <summary>
@@ -166,8 +180,7 @@ namespace GISharp.Lib.GObject
         byte* nick);
         static partial void CheckGetValueByNickArgs(GISharp.Lib.GObject.FlagsClass flagsClass, string nick);
 
-        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.GetValueByNick(GISharp.Lib.GObject.FlagsClass,string)']/*" />
-        public static ref readonly GISharp.Lib.GObject.FlagsValue GetValueByNick(GISharp.Lib.GObject.FlagsClass flagsClass, string nick)
+        private static GISharp.Lib.GObject.FlagsValue? GetValueByNick(GISharp.Lib.GObject.FlagsClass flagsClass, string nick)
         {
             System.ArgumentNullException.ThrowIfNull(nick, nameof(nick));
             CheckGetValueByNickArgs(flagsClass, nick);
@@ -179,14 +192,22 @@ namespace GISharp.Lib.GObject
             {
                 var ret_ = g_flags_get_value_by_nick(flagsClass_,nick_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.FlagsValue>(ret_);
+                var ret = ret_ is null ? null : (GISharp.Lib.GObject.FlagsValue?)(*ret_);
                 System.GC.KeepAlive(flagsClass);
-                return ref ret;
+                return ret;
             }
             finally
             {
                 nickMarshaller_.Free();
             }
+        }
+
+        /// <include file="Flags.xmldoc" path="declaration/member[@name='Flags.TryGetValueByNick(GISharp.Lib.GObject.FlagsClass,string,GISharp.Lib.GObject.FlagsValue)']/*" />
+        public static bool TryGetValueByNick(GISharp.Lib.GObject.FlagsClass flagsClass, string nick, out GISharp.Lib.GObject.FlagsValue result)
+        {
+            var ret_ = GetValueByNick(flagsClass, nick);
+            result = ret_.GetValueOrDefault();
+            return ret_.HasValue;
         }
 
         /// <summary>

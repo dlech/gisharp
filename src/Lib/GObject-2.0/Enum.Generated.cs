@@ -101,17 +101,24 @@ namespace GISharp.Lib.GObject
         int value);
         static partial void CheckGetValueArgs(GISharp.Lib.GObject.EnumClass enumClass, int value);
 
-        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.GetValue(GISharp.Lib.GObject.EnumClass,int)']/*" />
-        public static ref readonly GISharp.Lib.GObject.EnumValue GetValue(GISharp.Lib.GObject.EnumClass enumClass, int value)
+        private static GISharp.Lib.GObject.EnumValue? GetValue(GISharp.Lib.GObject.EnumClass enumClass, int value)
         {
             CheckGetValueArgs(enumClass, value);
             var enumClass_ = (GISharp.Lib.GObject.EnumClass.UnmanagedStruct*)enumClass.UnsafeHandle;
             var value_ = (int)value;
             var ret_ = g_enum_get_value(enumClass_,value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.EnumValue>(ret_);
+            var ret = ret_ is null ? null : (GISharp.Lib.GObject.EnumValue?)(*ret_);
             System.GC.KeepAlive(enumClass);
-            return ref ret;
+            return ret;
+        }
+
+        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.TryGetValue(GISharp.Lib.GObject.EnumClass,int,GISharp.Lib.GObject.EnumValue)']/*" />
+        public static bool TryGetValue(GISharp.Lib.GObject.EnumClass enumClass, int value, out GISharp.Lib.GObject.EnumValue result)
+        {
+            var ret_ = GetValue(enumClass, value);
+            result = ret_.GetValueOrDefault();
+            return ret_.HasValue;
         }
 
         /// <summary>
@@ -140,8 +147,7 @@ namespace GISharp.Lib.GObject
         byte* name);
         static partial void CheckGetValueByNameArgs(GISharp.Lib.GObject.EnumClass enumClass, string name);
 
-        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.GetValueByName(GISharp.Lib.GObject.EnumClass,string)']/*" />
-        public static ref readonly GISharp.Lib.GObject.EnumValue GetValueByName(GISharp.Lib.GObject.EnumClass enumClass, string name)
+        private static GISharp.Lib.GObject.EnumValue? GetValueByName(GISharp.Lib.GObject.EnumClass enumClass, string name)
         {
             System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckGetValueByNameArgs(enumClass, name);
@@ -153,14 +159,22 @@ namespace GISharp.Lib.GObject
             {
                 var ret_ = g_enum_get_value_by_name(enumClass_,name_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.EnumValue>(ret_);
+                var ret = ret_ is null ? null : (GISharp.Lib.GObject.EnumValue?)(*ret_);
                 System.GC.KeepAlive(enumClass);
-                return ref ret;
+                return ret;
             }
             finally
             {
                 nameMarshaller_.Free();
             }
+        }
+
+        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.TryGetValueByName(GISharp.Lib.GObject.EnumClass,string,GISharp.Lib.GObject.EnumValue)']/*" />
+        public static bool TryGetValueByName(GISharp.Lib.GObject.EnumClass enumClass, string name, out GISharp.Lib.GObject.EnumValue result)
+        {
+            var ret_ = GetValueByName(enumClass, name);
+            result = ret_.GetValueOrDefault();
+            return ret_.HasValue;
         }
 
         /// <summary>
@@ -189,8 +203,7 @@ namespace GISharp.Lib.GObject
         byte* nick);
         static partial void CheckGetValueByNickArgs(GISharp.Lib.GObject.EnumClass enumClass, string nick);
 
-        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.GetValueByNick(GISharp.Lib.GObject.EnumClass,string)']/*" />
-        public static ref readonly GISharp.Lib.GObject.EnumValue GetValueByNick(GISharp.Lib.GObject.EnumClass enumClass, string nick)
+        private static GISharp.Lib.GObject.EnumValue? GetValueByNick(GISharp.Lib.GObject.EnumClass enumClass, string nick)
         {
             System.ArgumentNullException.ThrowIfNull(nick, nameof(nick));
             CheckGetValueByNickArgs(enumClass, nick);
@@ -202,14 +215,22 @@ namespace GISharp.Lib.GObject
             {
                 var ret_ = g_enum_get_value_by_nick(enumClass_,nick_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.EnumValue>(ret_);
+                var ret = ret_ is null ? null : (GISharp.Lib.GObject.EnumValue?)(*ret_);
                 System.GC.KeepAlive(enumClass);
-                return ref ret;
+                return ret;
             }
             finally
             {
                 nickMarshaller_.Free();
             }
+        }
+
+        /// <include file="Enum.xmldoc" path="declaration/member[@name='Enum.TryGetValueByNick(GISharp.Lib.GObject.EnumClass,string,GISharp.Lib.GObject.EnumValue)']/*" />
+        public static bool TryGetValueByNick(GISharp.Lib.GObject.EnumClass enumClass, string nick, out GISharp.Lib.GObject.EnumValue result)
+        {
+            var ret_ = GetValueByNick(enumClass, nick);
+            result = ret_.GetValueOrDefault();
+            return ret_.HasValue;
         }
 
         /// <summary>

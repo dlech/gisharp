@@ -439,16 +439,23 @@ namespace GISharp.Lib.GObject
         GISharp.Lib.GObject.Object.UnmanagedStruct* instance);
         static partial void CheckGetInvocationHintArgs(GISharp.Lib.GObject.Object instance);
 
-        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.GetInvocationHint(GISharp.Lib.GObject.Object)']/*" />
-        public static ref readonly GISharp.Lib.GObject.SignalInvocationHint GetInvocationHint(GISharp.Lib.GObject.Object instance)
+        private static GISharp.Lib.GObject.SignalInvocationHint? GetInvocationHint(GISharp.Lib.GObject.Object instance)
         {
             CheckGetInvocationHintArgs(instance);
             var instance_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)instance.UnsafeHandle;
             var ret_ = g_signal_get_invocation_hint(instance_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.SignalInvocationHint>(ret_);
+            var ret = ret_ is null ? null : (GISharp.Lib.GObject.SignalInvocationHint?)(*ret_);
             System.GC.KeepAlive(instance);
-            return ref ret;
+            return ret;
+        }
+
+        /// <include file="Signal.xmldoc" path="declaration/member[@name='Signal.TryGetInvocationHint(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.SignalInvocationHint)']/*" />
+        public static bool TryGetInvocationHint(GISharp.Lib.GObject.Object instance, out GISharp.Lib.GObject.SignalInvocationHint result)
+        {
+            var ret_ = GetInvocationHint(instance);
+            result = ret_.GetValueOrDefault();
+            return ret_.HasValue;
         }
 
         /// <summary>

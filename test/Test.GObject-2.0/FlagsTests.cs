@@ -53,7 +53,7 @@ namespace GISharp.Test.GObject
                 Is.EqualTo("GISharp-Test-GObject-FlagsTests+TestFlags4")
             );
             using var flags4TypeClass = (FlagsClass)TypeClass.Get(testFlags4GType);
-            var value = Flags.GetFirstValue(flags4TypeClass, 1);
+            Assert.That(Flags.TryGetFirstValue(flags4TypeClass, 1, out var value), Is.True);
             Assert.That(value.Value, Is.EqualTo((int)TestFlags4.One));
             Assert.That<string>(value.Name, Is.EqualTo("One"));
             Assert.That<string>(value.Nick, Is.EqualTo("One"));
@@ -66,15 +66,24 @@ namespace GISharp.Test.GObject
             var testFlags5GType = typeof(TestFlags5).ToGType();
             Assert.That(testFlags5GType.Name, Is.EqualTo("TestFlags5GTypeName"));
             using var flags5TypeClass = (FlagsClass)TypeClass.Get(testFlags5GType);
-            var value1 = Flags.GetFirstValue(flags5TypeClass, 1);
+            Assert.That(Flags.TryGetFirstValue(flags5TypeClass, 1, out var value1), Is.True);
             Assert.That(value1.Value, Is.EqualTo((int)TestFlags5.One));
             Assert.That<string>(value1.Name, Is.EqualTo("test_flags_5_value_one"));
             Assert.That<string>(value1.Nick, Is.EqualTo("One"));
 
-            var value2 = Flags.GetFirstValue(flags5TypeClass, 2);
+            Assert.That(Flags.TryGetFirstValue(flags5TypeClass, 2, out var value2), Is.True);
             Assert.That(value2.Value, Is.EqualTo((int)TestFlags5.Two));
             Assert.That<string>(value2.Name, Is.EqualTo("Two"));
             Assert.That<string>(value2.Nick, Is.EqualTo("test_flags_5_value_two"));
+
+            // (false if no flag is set, NULL)
+            Assert.That(Flags.TryGetFirstValue(flags5TypeClass, 0, out _), Is.False);
+            Assert.That(Flags.TryGetValueByName(flags5TypeClass, "none", out _), Is.False);
+            Assert.That(
+                Flags.TryGetValueByNick(flags5TypeClass, "test_flags_5_value_two", out var byNick),
+                Is.True
+            );
+            Assert.That(byNick.Value, Is.EqualTo((int)TestFlags5.Two));
         }
 
         // This type is registered as a boxed type with the GType system since

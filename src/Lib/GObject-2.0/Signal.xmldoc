@@ -79,16 +79,20 @@ the handler ID (always greater than 0 for successful connections)
 </returns>
 </member>
 
-<member name='Signal.GetInvocationHint(GISharp.Lib.GObject.Object)'>
+<member name='Signal.TryGetInvocationHint(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.SignalInvocationHint)'>
 <summary>
 Returns the invocation hint of the innermost signal emission of instance.
 </summary>
 <param name="instance">
 the instance to query
 </param>
-<returns>
+<param name="result">
 the invocation hint of the innermost
-    signal emission, or <c>null</c> if not found.
+    signal emission, or <c>default</c> if not found.
+</param>
+<returns>
+<c>true</c> if there is a result, or <c>false</c> (and <c>default</c>
+in <paramref name="result"/>) if there is none (<c>NULL</c>)
 </returns>
 </member>
 

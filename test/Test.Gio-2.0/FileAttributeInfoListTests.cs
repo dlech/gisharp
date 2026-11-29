@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2018-2021 David Lechner <david@lechnology.com>
 
-using System.Runtime.CompilerServices;
 using GISharp.Lib.Gio;
 using NUnit.Framework;
 
@@ -28,8 +27,11 @@ namespace GISharp.Test.Gio
         public void TestLookup()
         {
             using var list = new FileAttributeInfoList();
-            ref readonly var info = ref list.Lookup("test");
-            Assert.That(Unsafe.IsNullRef(in info), Is.True);
+            // (false, not a reference to NULL)
+            Assert.That(list.TryLookup("test", out _), Is.False);
+            list.Add("test", FileAttributeType.Boolean, FileAttributeInfoFlags.None);
+            Assert.That(list.TryLookup("test", out var info), Is.True);
+            Assert.That(info.Name, Is.EqualTo("test"));
         }
 
         [Test]

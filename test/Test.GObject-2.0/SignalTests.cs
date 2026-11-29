@@ -39,6 +39,14 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestGetInvocationHint()
+        {
+            using var obj = new Object();
+            // (false outside of an emission, NULL)
+            Assert.That(Signal.TryGetInvocationHint(obj, out _), Is.False);
+        }
+
+        [Test]
         public void TestParseName()
         {
             var id = Signal.Lookup("notify", GType.Object);

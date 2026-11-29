@@ -43,16 +43,20 @@ a copy of the given this instance.
 </returns>
 </member>
 
-<member name='FileAttributeInfoList.Lookup(string)'>
+<member name='FileAttributeInfoList.TryLookup(string,GISharp.Lib.Gio.FileAttributeInfo)'>
 <summary>
 Gets the file attribute with the name <paramref name="name"/> from this instance.
 </summary>
 <param name="name">
 the name of the attribute to look up.
 </param>
-<returns>
-a <see cref="FileAttributeInfo"/> for the <paramref name="name"/>, or <c>null</c> if an
+<param name="result">
+a <see cref="FileAttributeInfo"/> for the <paramref name="name"/>, or <c>default</c> if an
 attribute isn't found.
+</param>
+<returns>
+<c>true</c> if there is a result, or <c>false</c> (and <c>default</c>
+in <paramref name="result"/>) if there is none (<c>NULL</c>)
 </returns>
 </member>
 

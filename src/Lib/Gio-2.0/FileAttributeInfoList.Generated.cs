@@ -168,7 +168,7 @@ namespace GISharp.Lib.Gio
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="FileAttributeInfo" type="const GFileAttributeInfo*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern GISharp.Lib.Gio.FileAttributeInfo* g_file_attribute_info_list_lookup(
         /* <type name="FileAttributeInfoList" type="GFileAttributeInfoList*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -178,8 +178,7 @@ namespace GISharp.Lib.Gio
         byte* name);
         partial void CheckLookupArgs(string name);
 
-        /// <include file="FileAttributeInfoList.xmldoc" path="declaration/member[@name='FileAttributeInfoList.Lookup(string)']/*" />
-        public ref readonly GISharp.Lib.Gio.FileAttributeInfo Lookup(string name)
+        private GISharp.Lib.Gio.FileAttributeInfo? Lookup(string name)
         {
             System.ArgumentNullException.ThrowIfNull(name, nameof(name));
             CheckLookupArgs(name);
@@ -191,14 +190,22 @@ namespace GISharp.Lib.Gio
             {
                 var ret_ = g_file_attribute_info_list_lookup(list_,name_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gio.FileAttributeInfo>(ret_);
+                var ret = ret_ is null ? null : (GISharp.Lib.Gio.FileAttributeInfo?)(*ret_);
                 System.GC.KeepAlive(this);
-                return ref ret;
+                return ret;
             }
             finally
             {
                 nameMarshaller_.Free();
             }
+        }
+
+        /// <include file="FileAttributeInfoList.xmldoc" path="declaration/member[@name='FileAttributeInfoList.TryLookup(string,GISharp.Lib.Gio.FileAttributeInfo)']/*" />
+        public bool TryLookup(string name, out GISharp.Lib.Gio.FileAttributeInfo result)
+        {
+            var ret_ = Lookup(name);
+            result = ret_.GetValueOrDefault();
+            return ret_.HasValue;
         }
 
         /// <summary>

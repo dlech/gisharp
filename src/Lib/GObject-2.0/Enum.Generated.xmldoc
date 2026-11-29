@@ -40,7 +40,7 @@ An array of <see cref="EnumValue"/>
 </param>
 </member>
 
-<member name='Enum.GetValue(GISharp.Lib.GObject.EnumClass,int)'>
+<member name='Enum.TryGetValue(GISharp.Lib.GObject.EnumClass,int,GISharp.Lib.GObject.EnumValue)'>
 <summary>
 Returns the <see cref="EnumValue"/> for a value.
 </summary>
@@ -50,13 +50,17 @@ a <see cref="EnumClass"/>
 <param name="value">
 the value to look up
 </param>
-<returns>
-the <see cref="EnumValue"/> for <paramref name="value"/>, or <c>null</c>
+<param name="result">
+the <see cref="EnumValue"/> for <paramref name="value"/>, or <c>default</c>
          if <paramref name="value"/> is not a member of the enumeration
+</param>
+<returns>
+<c>true</c> if there is a result, or <c>false</c> (and <c>default</c>
+in <paramref name="result"/>) if there is none (<c>NULL</c>)
 </returns>
 </member>
 
-<member name='Enum.GetValueByName(GISharp.Lib.GObject.EnumClass,string)'>
+<member name='Enum.TryGetValueByName(GISharp.Lib.GObject.EnumClass,string,GISharp.Lib.GObject.EnumValue)'>
 <summary>
 Looks up a <see cref="EnumValue"/> by name.
 </summary>
@@ -66,14 +70,18 @@ a <see cref="EnumClass"/>
 <param name="name">
 the name to look up
 </param>
-<returns>
+<param name="result">
 the <see cref="EnumValue"/> with name <paramref name="name"/>,
-         or <c>null</c> if the enumeration doesn't have a member
+         or <c>default</c> if the enumeration doesn't have a member
          with that name
+</param>
+<returns>
+<c>true</c> if there is a result, or <c>false</c> (and <c>default</c>
+in <paramref name="result"/>) if there is none (<c>NULL</c>)
 </returns>
 </member>
 
-<member name='Enum.GetValueByNick(GISharp.Lib.GObject.EnumClass,string)'>
+<member name='Enum.TryGetValueByNick(GISharp.Lib.GObject.EnumClass,string,GISharp.Lib.GObject.EnumValue)'>
 <summary>
 Looks up a <see cref="EnumValue"/> by nickname.
 </summary>
@@ -83,10 +91,14 @@ a <see cref="EnumClass"/>
 <param name="nick">
 the nickname to look up
 </param>
-<returns>
+<param name="result">
 the <see cref="EnumValue"/> with nickname <paramref name="nick"/>,
-         or <c>null</c> if the enumeration doesn't have a member
+         or <c>default</c> if the enumeration doesn't have a member
          with that nickname
+</param>
+<returns>
+<c>true</c> if there is a result, or <c>false</c> (and <c>default</c>
+in <paramref name="result"/>) if there is none (<c>NULL</c>)
 </returns>
 </member>
 
