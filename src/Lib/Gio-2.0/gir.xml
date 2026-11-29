@@ -17977,7 +17977,7 @@ its @type and @flags.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="lookup" c:identifier="g_file_attribute_info_list_lookup" gs:dll-name="gio-2.0" gs:managed-name="Lookup">
+      <method name="lookup" c:identifier="g_file_attribute_info_list_lookup" gs:pinvoke-only="1" gs:dll-name="gio-2.0" gs:managed-name="Lookup">
         <doc xml:space="preserve" filename="gio/gfileattribute.c" line="825">Gets the file attribute with the name @name from @list.</doc>
         <source-position filename="gio/gfileattribute.h" line="76" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">

@@ -176,37 +176,6 @@ namespace GISharp.Lib.Gio
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* name);
-        partial void CheckLookupArgs(string name);
-
-        private GISharp.Lib.Gio.FileAttributeInfo? Lookup(string name)
-        {
-            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
-            CheckLookupArgs(name);
-            var list_ = (GISharp.Lib.Gio.FileAttributeInfoList.UnmanagedStruct*)UnsafeHandle;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
-            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
-            try
-            {
-                var ret_ = g_file_attribute_info_list_lookup(list_,name_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = ret_ is null ? null : (GISharp.Lib.Gio.FileAttributeInfo?)(*ret_);
-                System.GC.KeepAlive(this);
-                return ret;
-            }
-            finally
-            {
-                nameMarshaller_.Free();
-            }
-        }
-
-        /// <include file="FileAttributeInfoList.xmldoc" path="declaration/member[@name='FileAttributeInfoList.TryLookup(string,GISharp.Lib.Gio.FileAttributeInfo)']/*" />
-        public bool TryLookup(string name, out GISharp.Lib.Gio.FileAttributeInfo result)
-        {
-            var ret_ = Lookup(name);
-            result = ret_.GetValueOrDefault();
-            return ret_.HasValue;
-        }
 
         /// <summary>
         /// References a file attribute info list.

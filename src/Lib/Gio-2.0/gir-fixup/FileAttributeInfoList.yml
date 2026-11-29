@@ -5,3 +5,9 @@
   name: nullable
   value: 1
   xpath: gi:repository/gi:namespace/gi:record[@name='FileAttributeInfoList']/gi:method[@name='lookup']/gi:return-value
+
+# the name of the info belongs to the list, so a copy needs special handling
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='FileAttributeInfoList']/gi:method[@name='lookup']
