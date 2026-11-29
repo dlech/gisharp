@@ -185,6 +185,13 @@ namespace GISharp.Test.CodeGen
                           <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
                         </parameters>
                       </method>
+                      <!-- a static method that a subclass has too -->
+                      <function name="from_name" c:identifier="test_texture_from_name">
+                        <return-value transfer-ownership="full"><type name="Texture" c:type="TestTexture*"/></return-value>
+                        <parameters>
+                          <parameter name="name" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
                       <!-- has a length and is zero-terminated too -->
                       <method name="get_points" c:identifier="test_texture_get_points">
                         <return-value transfer-ownership="none" nullable="1">
@@ -204,6 +211,42 @@ namespace GISharp.Test.CodeGen
                     <!-- implements the interface of its parent too -->
                     <class name="MemoryTexture" c:symbol-prefix="memory_texture" c:type="TestMemoryTexture" parent="Texture" glib:type-name="TestMemoryTexture" glib:get-type="test_memory_texture_get_type">
                       <implements name="Paintable"/>
+                      <function name="from_name" c:identifier="test_memory_texture_from_name">
+                        <return-value transfer-ownership="full"><type name="Texture" c:type="TestTexture*"/></return-value>
+                        <parameters>
+                          <parameter name="name" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                    </class>
+                    <!-- (only for TestStaticMethodOfParentThatIsNotGenerated) -->
+                    <class name="Canvas" c:symbol-prefix="canvas" c:type="TestCanvas" glib:type-name="TestCanvas" glib:get-type="test_canvas_get_type">
+                      <function name="make" c:identifier="test_canvas_make">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="missing" transfer-ownership="none"><type name="Missing" c:type="TestMissing*"/></parameter>
+                        </parameters>
+                      </function>
+                      <function name="parse" c:identifier="test_canvas_parse">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="value" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </function>
+                    </class>
+                    <class name="Board" c:symbol-prefix="board" c:type="TestBoard" parent="Canvas" glib:type-name="TestBoard" glib:get-type="test_board_get_type">
+                      <function name="make" c:identifier="test_board_make">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="name" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <!-- an out parameter, which the one of the parent is not -->
+                      <function name="parse" c:identifier="test_board_parse">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="value" direction="out" caller-allocates="0" transfer-ownership="full"><type name="gint" c:type="gint*"/></parameter>
+                        </parameters>
+                      </function>
                     </class>
                   </namespace>
                 </repository>
@@ -453,6 +496,47 @@ namespace GISharp.Test.CodeGen
             Assert.That(
                 texture.ManagedProperties.Select(x => x.ManagedName),
                 Does.Not.Contain("Valid")
+            );
+        }
+
+        [Test]
+        public void TestStaticMethodThatHidesOneOfParent()
+        {
+            var ns = NewNamespace();
+            static string getModifiers(Class @class) =>
+                string.Join(
+                    " ",
+                    @class
+                        .GetClassMembers()
+                        .OfType<MethodDeclarationSyntax>()
+                        .Single(x => x.Identifier.Text == "FromName")
+                        .Modifiers.Select(x => x.Text)
+                );
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            Assert.That(getModifiers(texture), Is.EqualTo("public static"));
+            var memoryTexture = ns.Classes.Single(x => x.GirName == "MemoryTexture");
+            Assert.That(getModifiers(memoryTexture), Is.EqualTo("public static new"));
+        }
+
+        [Test]
+        public void TestStaticMethodOfParentThatIsNotGenerated()
+        {
+            var ns = NewNamespace();
+            // (before the parent, whose function is not marked yet)
+            var board = ns.Classes.Single(x => x.GirName == "Board");
+            var methods = board.GetClassMembers().OfType<MethodDeclarationSyntax>().ToList();
+            var make = (Function)ns.FindNodeByCIdentifier("test_board_make");
+            Assert.That(make.IsNotGenerated(), Is.False);
+            static string getModifiers(MethodDeclarationSyntax m) =>
+                string.Join(" ", m.Modifiers.Select(x => x.Text));
+            Assert.That(
+                getModifiers(methods.Single(x => x.Identifier.Text == "Make")),
+                Is.EqualTo("public static")
+            );
+            // another signature (out int), which hides nothing
+            Assert.That(
+                getModifiers(methods.Single(x => x.Identifier.Text == "Parse")),
+                Is.EqualTo("public static")
             );
         }
     }

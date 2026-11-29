@@ -32,9 +32,14 @@ namespace GISharp.CodeGen.Syntax
                         yield return function.GetCheckReturnMethodDeclaration();
                     }
 
-                    yield return function
+                    var declaration = function
                         .GetStaticMethodDeclaration()
                         .WithBody(function.GetInvokeBlock(function.CIdentifier));
+                    if (function.HidesInherited())
+                    {
+                        declaration = declaration.AddModifiers(Token(NewKeyword));
+                    }
+                    yield return declaration;
                 }
 
                 if (function.IsCompare)
@@ -55,6 +60,63 @@ namespace GISharp.CodeGen.Syntax
             }
 
             return List(getMembers());
+        }
+
+        /// <summary>
+        /// Tests if the static method of a function of a class hides one of
+        /// an ancestor class (e.g. ToggleButton.NewWithMnemonic() and
+        /// Button.NewWithMnemonic()).
+        /// </summary>
+        static bool HidesInherited(this Function function)
+        {
+            if (function.ParentNode is not Class @class)
+            {
+                return false;
+            }
+            var signature = function.GetManagedSignature();
+            for (var parent = @class.ParentType; parent is not null; parent = parent.ParentType)
+            {
+                if (
+                    parent.Functions.Any(x =>
+                        x.ManagedName == function.ManagedName
+                        && !x.IsPInvokeOnly
+                        && !x.IsNotGenerated()
+                        && x.TryGetManagedSignature() is { } s
+                        && s.SequenceEqual(signature)
+                    )
+                )
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // the parameter types and whether they are passed by reference
+        // (nullable annotations are not part of the signature, and nor is
+        // ref or out)
+        static List<string> GetManagedSignature(this Function function) =>
+            function
+                .ManagedParameters.RegularParameters.Select(x =>
+                    $"{(x.Direction == "in" ? "" : "ref ")}{x.Type.GetManagedType().TrimEnd('?')}"
+                )
+                .ToList();
+
+        // or null if a type can't be resolved (the parent function is not
+        // generated, but it may not be marked yet: a class may come before its
+        // parent)
+        static List<string> TryGetManagedSignature(this Function function)
+        {
+            try
+            {
+                return function.GetManagedSignature();
+            }
+#pragma warning disable CA1031 // Do not catch general exception types
+            catch (Exception)
+#pragma warning restore CA1031
+            {
+                return null;
+            }
         }
 
         /// <summary>
