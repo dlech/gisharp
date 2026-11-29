@@ -25,22 +25,10 @@ namespace GISharp.Test.Gtk
             Assert.That(typeof(IRoot).ToGType().Name, Is.EqualTo("GtkRoot"));
         }
 
-        // (once: gtk_init_check() again after it failed crashes)
-        static readonly System.Lazy<bool> isInitialized = new(Initialize.TryInit);
-
-        static void InitOrIgnore()
-        {
-            // (widgets need a display)
-            if (!isInitialized.Value)
-            {
-                Assert.Ignore("no display");
-            }
-        }
-
         [Test]
         public void TestWidgets()
         {
-            InitOrIgnore();
+            GtkDisplay.InitOrIgnore();
             var label = new Label("text");
             Assert.That(label.LabelText, Is.EqualTo("text"));
             Assert.That(label.HasFocus, Is.False);
@@ -58,7 +46,7 @@ namespace GISharp.Test.Gtk
         [Test]
         public void TestWindow()
         {
-            InitOrIgnore();
+            GtkDisplay.InitOrIgnore();
             var window = new Window();
             // the interfaces whose prerequisite is a class
             Assert.That(window, Is.InstanceOf<IRoot>());
