@@ -36,3 +36,10 @@
   name: gs:pinvoke-access-modifiers
   value: private protected
   xpath: gi:repository/gi:namespace/gi:record[@name='Closure']/gi:method[contains(@name,'set') or contains(@name,'add') or contains(@name,'remove')]
+
+# the return value is initialized to the type that the caller wants (a
+# marshaller stores nothing in a value without a type)
+- !set-attribute
+  name: direction
+  value: inout
+  xpath: gi:repository/gi:namespace/gi:record[@name='Closure']/gi:method[@name='invoke']/gi:parameters/gi:parameter[@name='return_value']

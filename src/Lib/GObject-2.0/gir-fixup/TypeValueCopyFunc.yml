@@ -1,0 +1,8 @@
+# TypeValueCopyFunc
+
+# the destination already has its type (only its data is zero-filled), so it
+# is not an out parameter that the callee fills in
+- !set-attribute
+  name: direction
+  value: inout
+  xpath: gi:repository/gi:namespace/gi:callback[@name='TypeValueCopyFunc']/gi:parameters/gi:parameter[@name='dest_value']

@@ -1,0 +1,8 @@
+# ContentProvider
+
+# the value is initialized to the type that the caller wants (the provider
+# copies its value into it)
+- !set-attribute
+  name: direction
+  value: inout
+  xpath: gi:repository/gi:namespace/gi:class[@name='ContentProvider']/gi:method[@name='get_value']/gi:parameters/gi:parameter[@name='value']
