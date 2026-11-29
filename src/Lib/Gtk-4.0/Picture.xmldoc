@@ -1,0 +1,257 @@
+<declaration>
+
+<member name='Picture.AlternativeText'>
+<summary>
+Gets the alternative textual description of the picture.
+</summary>
+<remarks>
+<para>
+The returned string will be <c>null</c> if the picture cannot be described textually.
+</para>
+</remarks>
+</member>
+
+<member name='Picture.CanShrink'>
+<summary>
+Returns whether the `GtkPicture` respects its contents size.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Picture.ContentFit'>
+<summary>
+Returns the fit mode for the content of the `GtkPicture`.
+</summary>
+<remarks>
+<para>
+See <see cref="ContentFit"/> for details.
+</para>
+<para>
+The default value is <see cref="ContentFit.Contain"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Picture.File'>
+<summary>
+Gets the `GFile` currently displayed if this instance is displaying a file.
+</summary>
+<remarks>
+<para>
+If this instance is not displaying a file, for example when
+<see cref="Picture.Paintable"/> was used, then <c>null</c> is returned.
+</para>
+</remarks>
+</member>
+
+<member name='Picture.IsolateContents'>
+<summary>
+Returns whether the contents are isolated.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Picture.KeepAspectRatio'>
+<summary>
+Returns whether the `GtkPicture` preserves its contents aspect ratio.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Picture.Paintable'>
+<summary>
+Gets the `GdkPaintable` being displayed by the `GtkPicture`.
+</summary>
+</member>
+
+<member name='Picture.Picture()'>
+<summary>
+Creates a new empty `GtkPicture` widget.
+</summary>
+</member>
+
+<member name='Picture.Picture(GISharp.Lib.Gio.IFile?)'>
+<summary>
+Creates a new `GtkPicture` displaying the given <paramref name="file"/>.
+</summary>
+<remarks>
+<para>
+If the file isn’t found or can’t be loaded, the resulting
+`GtkPicture` is empty.
+</para>
+<para>
+If you need to detect failures to load the file, use an
+image loading framework such as libglycin to load the file
+yourself, then create the `GtkPicture` from the texture.
+</para>
+</remarks>
+<param name="file">
+a `GFile`
+</param>
+</member>
+
+<member name='Picture.Picture(GISharp.Runtime.Filename?)'>
+<summary>
+Creates a new `GtkPicture` displaying the file <paramref name="filename"/>.
+</summary>
+<remarks>
+<para>
+This is a utility function that calls <see cref="Picture.Picture(GISharp.Lib.Gio.IFile)"/>.
+See that function for details.
+</para>
+</remarks>
+<param name="filename">
+a filename
+</param>
+</member>
+
+<member name='Picture.Picture(GISharp.Lib.Gdk.IPaintable?)'>
+<summary>
+Creates a new `GtkPicture` displaying <paramref name="paintable"/>.
+</summary>
+<remarks>
+<para>
+The `GtkPicture` will track changes to the <paramref name="paintable"/> and update
+its size and contents in response to it.
+</para>
+</remarks>
+<param name="paintable">
+a `GdkPaintable`
+</param>
+</member>
+
+<member name='Picture.NewForResource(string?)'>
+<summary>
+Creates a new `GtkPicture` displaying the resource at <paramref name="resourcePath"/>.
+</summary>
+<remarks>
+<para>
+This is a utility function that calls <see cref="Picture.Picture(GISharp.Lib.Gio.IFile)"/>.
+See that function for details.
+</para>
+</remarks>
+<param name="resourcePath">
+resource path to play back
+</param>
+<returns>
+a new `GtkPicture`
+</returns>
+</member>
+
+<member name='Picture.SetFilename(GISharp.Runtime.Filename?)'>
+<summary>
+Makes this instance load and display the given <paramref name="filename"/>.
+</summary>
+<remarks>
+<para>
+This is a utility function that calls <see cref="Picture.File"/>.
+</para>
+<para>
+::: warning
+    Note that this function should not be used with untrusted data.
+    Use a proper image loading framework such as libglycin, which can
+    load many image formats into a `GdkTexture`, and then use
+    <see cref="Image.Paintable"/>.
+</para>
+</remarks>
+<param name="filename">
+the filename to play
+</param>
+</member>
+
+<member name='Picture.SetResource(string?)'>
+<summary>
+Makes this instance load and display the resource at the given
+<paramref name="resourcePath"/>.
+</summary>
+<remarks>
+<para>
+This is a utility function that calls <see cref="Picture.File"/>.
+</para>
+</remarks>
+<param name="resourcePath">
+the resource to set
+</param>
+</member>
+
+<member name='Picture'>
+<summary>
+Displays a `GdkPaintable`.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="picture-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkPicture" src="picture.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Many convenience functions are provided to make pictures simple to use.
+For example, if you want to load an image from a file, and then display
+it, there’s a convenience function to do this:
+</para>
+<para>
+```c
+GtkWidget *widget = gtk_picture_new_for_filename ("myfile.png");
+```
+</para>
+<para>
+If the file isn’t loaded successfully, the picture will contain a
+“broken image” icon similar to that used in many web browsers.
+If you want to handle errors in loading the file yourself,
+for example by displaying an error message, then load the image with
+and image loading framework such as libglycin, then create the `GtkPicture`
+with <see cref="Picture.Picture(GISharp.Lib.Gdk.IPaintable)"/>.
+</para>
+<para>
+Sometimes an application will want to avoid depending on external data
+files, such as image files. See the documentation of `GResource` for details.
+In this case, <see cref="Picture.NewForResource(string)"/> and
+<see cref="Picture.SetResource(string)"/> should be used.
+</para>
+<para>
+`GtkPicture` displays an image at its natural size. See <see cref="Image"/>
+if you want to display a fixed-size image, such as an icon.
+</para>
+<para>
+## Sizing the paintable
+</para>
+<para>
+You can influence how the paintable is displayed inside the `GtkPicture`
+by changing <see cref="Picture.ContentFit"/>. See <see cref="ContentFit"/>
+for details. <see cref="Picture.CanShrink"/> can be unset to make sure
+that paintables are never made smaller than their ideal size - but
+be careful if you do not know the size of the paintable in use (like
+when displaying user-loaded images). This can easily cause the picture to
+grow larger than the screen. And <see cref="Widget.Halign"/> and
+<see cref="Widget.Valign"/> can be used to make sure the paintable doesn't
+fill all available space but is instead displayed at its original size.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`GtkPicture` has a single CSS node with the name `picture`.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`GtkPicture` uses the <see cref="AccessibleRole.Img"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

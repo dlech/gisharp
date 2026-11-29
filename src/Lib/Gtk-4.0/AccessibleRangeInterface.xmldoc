@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.SetCurrentValue'>
+</member>
+
+<member name='_SetCurrentValue'>
+</member>
+
+<member name='AccessibleRangeInterface'>
+</member>
+
+</declaration>

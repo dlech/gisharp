@@ -1,0 +1,53 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+<summary>
+The parent class.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Activate'>
+<summary>
+Class handler for the `GtkEntry::activate` signal. The default
+  implementation activates the gtk.activate-default action.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Padding0'>
+</member>
+
+<member name='UnmanagedStruct.Padding1'>
+</member>
+
+<member name='UnmanagedStruct.Padding2'>
+</member>
+
+<member name='UnmanagedStruct.Padding3'>
+</member>
+
+<member name='UnmanagedStruct.Padding4'>
+</member>
+
+<member name='UnmanagedStruct.Padding5'>
+</member>
+
+<member name='UnmanagedStruct.Padding6'>
+</member>
+
+<member name='UnmanagedStruct.Padding7'>
+</member>
+
+<member name='_Activate'>
+</member>
+
+<member name='EntryClass'>
+<summary>
+Class structure for `GtkEntry`. All virtual functions have a default
+implementation. Derived classes may set the virtual function pointers for the
+signal handlers to <c>null</c>, but must keep <c>getTextAreaSize</c> and
+<c>getFrameSize</c> non-<c>null</c>; either use the default implementation, or provide
+a custom one.
+</summary>
+</member>
+
+</declaration>

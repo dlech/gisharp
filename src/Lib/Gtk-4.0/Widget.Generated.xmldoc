@@ -564,6 +564,20 @@ The default value is <c>true</c>.
 </remarks>
 </member>
 
+<member name='Widget.Settings'>
+<summary>
+Gets the settings object holding the settings used for the widget.
+</summary>
+<remarks>
+<para>
+Note that this function can only be called when the `GtkWidget`
+is attached to a toplevel, since the settings object is specific
+to a particular display. If you want to monitor the widget for
+changes in its settings, connect to the `notify::display` signal.
+</para>
+</remarks>
+</member>
+
 <member name='Widget.StateFlags'>
 <summary>
 Returns the widget state as a flag set.
@@ -776,6 +790,22 @@ the instance on which the signal was invoked
 <seealso cref="DestroySignalHandler"/>
 </member>
 
+<member name='DirectionChangedSignalHandler'>
+<summary>
+Emitted when the text direction of a widget changes.
+</summary>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+<param name="previousDirection">
+the previous text direction
+</param>
+</member>
+
+<member name='Widget.DirectionChangedSignal'>
+<seealso cref="DirectionChangedSignalHandler"/>
+</member>
+
 <member name='HideSignalHandler'>
 <summary>
 Emitted when this instance is hidden.
@@ -787,6 +817,32 @@ the instance on which the signal was invoked
 
 <member name='Widget.HideSignal'>
 <seealso cref="HideSignalHandler"/>
+</member>
+
+<member name='KeynavFailedSignalHandler'>
+<summary>
+Emitted if keyboard navigation fails.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.KeynavFailed(GISharp.Lib.Gtk.DirectionType)"/> for details.
+</para>
+</remarks>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+<param name="direction">
+the direction of movement
+</param>
+<returns>
+true if stopping keyboard navigation is fine, false
+  if the emitting widget should try to handle the keyboard
+  navigation attempt in its parent widget
+</returns>
+</member>
+
+<member name='Widget.KeynavFailedSignal'>
+<seealso cref="KeynavFailedSignalHandler"/>
 </member>
 
 <member name='MapSignalHandler'>
@@ -840,6 +896,31 @@ true to stop other handlers from being invoked for the event,
 <seealso cref="MnemonicActivateSignalHandler"/>
 </member>
 
+<member name='MoveFocusSignalHandler'>
+<summary>
+Emitted when the focus is moved.
+</summary>
+<remarks>
+<para>
+The `::move-focus` signal is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal are &lt;kbd&gt;Tab&lt;/kbd&gt; to move forward,
+and &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Tab&lt;/kbd&gt; to move backward.
+</para>
+</remarks>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+<param name="direction">
+the direction of the focus move
+</param>
+</member>
+
+<member name='Widget.MoveFocusSignal'>
+<seealso cref="MoveFocusSignalHandler"/>
+</member>
+
 <member name='RealizeSignalHandler'>
 <summary>
 Emitted when this instance is associated with a `GdkSurface`.
@@ -870,6 +951,27 @@ the instance on which the signal was invoked
 
 <member name='Widget.ShowSignal'>
 <seealso cref="ShowSignalHandler"/>
+</member>
+
+<member name='StateFlagsChangedSignalHandler'>
+<summary>
+Emitted when the widget state changes.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.StateFlags"/>.
+</para>
+</remarks>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+<param name="flags">
+the previous state flags
+</param>
+</member>
+
+<member name='Widget.StateFlagsChangedSignal'>
+<seealso cref="StateFlagsChangedSignalHandler"/>
 </member>
 
 <member name='UnmapSignalHandler'>
@@ -996,6 +1098,26 @@ The action is looked up in the same was as for
 <c>Gtk.Widget.activate_action</c>.
 </para>
 </remarks>
+</member>
+
+<member name='Widget.AddController(GISharp.Lib.Gtk.EventController)'>
+<summary>
+Adds an event controller to the widget.
+</summary>
+<remarks>
+<para>
+The event controllers of a widget handle the events that are
+propagated to the widget.
+</para>
+<para>
+You will usually want to call this function right after
+creating any kind of <see cref="EventController"/>.
+</para>
+</remarks>
+<param name="controller">
+an event controller that hasn't been
+  added to a widget yet
+</param>
 </member>
 
 <member name='Widget.AddCssClass(string)'>
@@ -1190,7 +1312,7 @@ Notifies the user about an input-related error on the widget.
 </summary>
 <remarks>
 <para>
-If the <c>Gtk.Settings:gtk-error-bell</c> setting is true,
+If the <see cref="Settings.GtkErrorBell"/> setting is true,
 it calls <see cref="Gdk.Surface.Beep()"/>, otherwise it does nothing.
 </para>
 <para>
@@ -1535,7 +1657,7 @@ true if <paramref name="ancestor"/> contains this instance as a child,
 
 <member name='Widget.KeynavFailed(GISharp.Lib.Gtk.DirectionType)'>
 <summary>
-Emits the <c>Gtk.Widget::keynav-failed</c> signal on the widget.
+Emits the <see cref="Widget.KeynavFailedSignal"/> signal on the widget.
 </summary>
 <remarks>
 <para>
@@ -1553,7 +1675,7 @@ keyboard navigation outside the widget, e.g. by calling
 <see cref="Widget.ChildFocus(GISharp.Lib.Gtk.DirectionType)"/> on the widget’s toplevel.
 </para>
 <para>
-The default <c>Gtk.Widget::keynav-failed</c> handler returns
+The default <see cref="Widget.KeynavFailedSignal"/> handler returns
 false for <c>Gtk.DirectionType.tab-forward</c> and
 <c>Gtk.DirectionType.tab-backward</c>. For the other values
 of <see cref="DirectionType"/> it returns true.
@@ -1566,7 +1688,7 @@ failed keyboard navigation.
 <para>
 A use case for providing an own implementation of `::keynav-failed`
 (either by connecting to it or by overriding it) would be a row of
-<c>Gtk.Entry</c> widgets where the user should be able to navigate
+<see cref="Entry"/> widgets where the user should be able to navigate
 the entire row with the cursor keys, as e.g. known from user
 interfaces that require entering license keys.
 </para>
@@ -1666,6 +1788,48 @@ true if there are other widgets with the same mnemonic
 </param>
 <returns>
 true if the signal has been handled
+</returns>
+</member>
+
+<member name='Widget.ObserveChildren()'>
+<summary>
+Returns a list model to track the children of the widget.
+</summary>
+<remarks>
+<para>
+Calling this function will enable extra internal bookkeeping
+to track children and emit signals on the returned listmodel.
+It may slow down operations a lot.
+</para>
+<para>
+Applications should try hard to avoid calling this function
+because of the slowdowns.
+</para>
+</remarks>
+<returns>
+
+  a list model tracking this instance's children
+</returns>
+</member>
+
+<member name='Widget.ObserveControllers()'>
+<summary>
+Returns a list model to track the event controllers of the widget.
+</summary>
+<remarks>
+<para>
+Calling this function will enable extra internal bookkeeping
+to track controllers and emit signals on the returned listmodel.
+It may slow down operations a lot.
+</para>
+<para>
+Applications should try hard to avoid calling this function
+because of the slowdowns.
+</para>
+</remarks>
+<returns>
+
+  a list model tracking this instance's controllers
 </returns>
 </member>
 
@@ -1788,6 +1952,25 @@ called after the widget is realized automatically, such as
 <see cref="Widget.RealizeSignal"/>.
 </para>
 </remarks>
+</member>
+
+<member name='Widget.RemoveController(GISharp.Lib.Gtk.EventController)'>
+<summary>
+Removes an event controller from the widget.
+</summary>
+<remarks>
+<para>
+The removed event controller will not receive any more events,
+and should not be used again.
+</para>
+<para>
+Widgets will remove all event controllers automatically when they
+are destroyed, there is normally no need to call this function.
+</para>
+</remarks>
+<param name="controller">
+an event controller
+</param>
 </member>
 
 <member name='Widget.RemoveCssClass(string)'>
@@ -1942,7 +2125,7 @@ the measuring and allocation of its parent.
 <para>
 This is false for invisible children, but also
 for children that have their own surface, such
-as <c>Gtk.Popover</c> instances.
+as <see cref="Popover"/> instances.
 </para>
 </remarks>
 <returns>
@@ -2150,7 +2333,7 @@ This is causing the widget to be hidden (invisible to the user).
 
 <member name='Widget.DoKeynavFailed(GISharp.Lib.Gtk.DirectionType)'>
 <summary>
-Emits the <c>Gtk.Widget::keynav-failed</c> signal on the widget.
+Emits the <see cref="Widget.KeynavFailedSignal"/> signal on the widget.
 </summary>
 <remarks>
 <para>
@@ -2168,7 +2351,7 @@ keyboard navigation outside the widget, e.g. by calling
 <see cref="Widget.ChildFocus(GISharp.Lib.Gtk.DirectionType)"/> on the widget’s toplevel.
 </para>
 <para>
-The default <c>Gtk.Widget::keynav-failed</c> handler returns
+The default <see cref="Widget.KeynavFailedSignal"/> handler returns
 false for <c>Gtk.DirectionType.tab-forward</c> and
 <c>Gtk.DirectionType.tab-backward</c>. For the other values
 of <see cref="DirectionType"/> it returns true.
@@ -2181,7 +2364,7 @@ failed keyboard navigation.
 <para>
 A use case for providing an own implementation of `::keynav-failed`
 (either by connecting to it or by overriding it) would be a row of
-<c>Gtk.Entry</c> widgets where the user should be able to navigate
+<see cref="Entry"/> widgets where the user should be able to navigate
 the entire row with the cursor keys, as e.g. known from user
 interfaces that require entering license keys.
 </para>
@@ -2537,7 +2720,7 @@ example above.
 <para>
 It will not work to use the wrapper function <see cref="Widget.Measure(GISharp.Lib.Gtk.Orientation,int,out int,out int,out int,out int)"/>
 inside your own <c>Gtk.Widget.size_allocate</c> implementation.
-These return a request adjusted by <c>Gtk.SizeGroup</c>, the widget's
+These return a request adjusted by <see cref="SizeGroup"/>, the widget's
 align and expand flags, as well as its CSS style.
 </para>
 <para>
@@ -2549,7 +2732,7 @@ to do it.
 <para>
 Of course if you are getting the size request for another widget, such
 as a child widget, you must use <see cref="Widget.Measure(GISharp.Lib.Gtk.Orientation,int,out int,out int,out int,out int)"/>; otherwise, you
-would not properly consider widget margins, <c>Gtk.SizeGroup</c>, and
+would not properly consider widget margins, <see cref="SizeGroup"/>, and
 so forth.
 </para>
 <para>
@@ -2653,7 +2836,7 @@ time using <c>Gtk.WidgetClass.set_template</c>.
 </para>
 <para>
 The interface description semantics expected in composite template descriptions
-is slightly different from regular <c>Gtk.Builder</c> XML.
+is slightly different from regular <see cref="Builder"/> XML.
 </para>
 <para>
 Unlike regular interface descriptions, <c>Gtk.WidgetClass.set_template</c>

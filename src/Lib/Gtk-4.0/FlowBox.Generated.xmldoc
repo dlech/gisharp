@@ -1,0 +1,473 @@
+<declaration>
+
+<member name='FlowBox.AcceptUnpairedRelease'>
+<summary>
+Whether to accept unpaired release events.
+</summary>
+</member>
+
+<member name='FlowBox.ActivateOnSingleClick'>
+<summary>
+Returns whether children activate on single clicks.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='FlowBox.ColumnSpacing'>
+<summary>
+Gets the horizontal spacing.
+</summary>
+</member>
+
+<member name='FlowBox.Homogeneous'>
+<summary>
+Returns whether the box is homogeneous.
+</summary>
+</member>
+
+<member name='FlowBox.MaxChildrenPerLine'>
+<summary>
+Gets the maximum number of children per line.
+</summary>
+<remarks>
+<para>
+The default value is 7.
+</para>
+</remarks>
+</member>
+
+<member name='FlowBox.MinChildrenPerLine'>
+<summary>
+Gets the minimum number of children per line.
+</summary>
+</member>
+
+<member name='FlowBox.RowSpacing'>
+<summary>
+Gets the vertical spacing.
+</summary>
+</member>
+
+<member name='FlowBox.SelectionMode'>
+<summary>
+Gets the selection mode of this instance.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="SelectionMode.Single"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FlowBox.FlowBox()'>
+<summary>
+Creates a `GtkFlowBox`.
+</summary>
+</member>
+
+<member name='ActivateCursorChildSignalHandler'>
+<summary>
+Emitted when the user activates the <c>box</c>.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+</remarks>
+<param name="flowBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='FlowBox.ActivateCursorChildSignal'>
+<seealso cref="ActivateCursorChildSignalHandler"/>
+</member>
+
+<member name='MoveCursorSignalHandler'>
+<summary>
+Emitted when the user initiates a cursor movement.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+Applications should not connect to it, but may emit it with
+g_signal_emit_by_name() if they need to control the cursor
+programmatically.
+</para>
+<para>
+The default bindings for this signal come in two variants,
+the variant with the Shift modifier extends the selection,
+the variant without the Shift modifier does not.
+There are too many key combinations to list them all here.
+</para>
+<para>
+- &lt;kbd&gt;←&lt;/kbd&gt;, &lt;kbd&gt;→&lt;/kbd&gt;, &lt;kbd&gt;↑&lt;/kbd&gt;, &lt;kbd&gt;↓&lt;/kbd&gt;
+  move by individual children
+- &lt;kbd&gt;Home&lt;/kbd&gt;, &lt;kbd&gt;End&lt;/kbd&gt; move to the ends of the box
+- &lt;kbd&gt;PgUp&lt;/kbd&gt;, &lt;kbd&gt;PgDn&lt;/kbd&gt; move vertically by pages
+</para>
+</remarks>
+<param name="flowBox">
+the instance on which the signal was invoked
+</param>
+<param name="step">
+the granularity of the move, as a `GtkMovementStep`
+</param>
+<param name="count">
+the number of <paramref name="step"/> units to move
+</param>
+<param name="extend">
+whether to extend the selection
+</param>
+<param name="modify">
+whether to modify the selection
+</param>
+<returns>
+<c>true</c> to stop other handlers from being invoked for the event.
+  <c>false</c> to propagate the event further.
+</returns>
+</member>
+
+<member name='FlowBox.MoveCursorSignal'>
+<seealso cref="MoveCursorSignalHandler"/>
+</member>
+
+<member name='SelectAllSignalHandler'>
+<summary>
+Emitted to select all children of the box,
+if the selection mode permits it.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal is &lt;kbd&gt;Ctrl&lt;/kbd&gt;-&lt;kbd&gt;a&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="flowBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='FlowBox.SelectAllSignal'>
+<seealso cref="SelectAllSignalHandler"/>
+</member>
+
+<member name='SelectedChildrenChangedSignalHandler'>
+<summary>
+Emitted when the set of selected children changes.
+</summary>
+<remarks>
+<para>
+Use <c>Gtk.FlowBox.selected_foreach</c> or
+<c>Gtk.FlowBox.get_selected_children</c> to obtain the
+selected children.
+</para>
+</remarks>
+<param name="flowBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='FlowBox.SelectedChildrenChangedSignal'>
+<seealso cref="SelectedChildrenChangedSignalHandler"/>
+</member>
+
+<member name='ToggleCursorChildSignalHandler'>
+<summary>
+Emitted to toggle the selection of the child that has the focus.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is &lt;kbd&gt;Ctrl&lt;/kbd&gt;-&lt;kbd&gt;Space&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="flowBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='FlowBox.ToggleCursorChildSignal'>
+<seealso cref="ToggleCursorChildSignalHandler"/>
+</member>
+
+<member name='UnselectAllSignalHandler'>
+<summary>
+Emitted to unselect all children of the box,
+if the selection mode permits it.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal is &lt;kbd&gt;Ctrl&lt;/kbd&gt;-&lt;kbd&gt;Shift&lt;/kbd&gt;-&lt;kbd&gt;a&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="flowBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='FlowBox.UnselectAllSignal'>
+<seealso cref="UnselectAllSignalHandler"/>
+</member>
+
+<member name='FlowBox.Append(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds <paramref name="child"/> to the end of this instance.
+</summary>
+<remarks>
+<para>
+If a sort function is set, the widget will
+actually be inserted at the calculated position.
+</para>
+<para>
+See also: <see cref="FlowBox.Insert(GISharp.Lib.Gtk.Widget,int)"/>.
+</para>
+</remarks>
+<param name="child">
+the `GtkWidget` to add
+</param>
+</member>
+
+<member name='FlowBox.Insert(GISharp.Lib.Gtk.Widget,int)'>
+<summary>
+Inserts the <paramref name="widget"/> into this instance at <paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+If a sort function is set, the widget will actually be inserted
+at the calculated position.
+</para>
+<para>
+If <paramref name="position"/> is -1, or larger than the total number of children
+in this instance, then the <paramref name="widget"/> will be appended to the end.
+</para>
+</remarks>
+<param name="widget">
+the `GtkWidget` to add
+</param>
+<param name="position">
+the position to insert <c>child</c> in
+</param>
+</member>
+
+<member name='FlowBox.InvalidateFilter()'>
+<summary>
+Updates the filtering for all children.
+</summary>
+<remarks>
+<para>
+Call this function when the result of the filter
+function on this instance is changed due to an external
+factor. For instance, this would be used if the
+filter function just looked for a specific search
+term, and the entry with the string has changed.
+</para>
+</remarks>
+</member>
+
+<member name='FlowBox.InvalidateSort()'>
+<summary>
+Updates the sorting for all children.
+</summary>
+<remarks>
+<para>
+Call this when the result of the sort function on
+this instance is changed due to an external factor.
+</para>
+</remarks>
+</member>
+
+<member name='FlowBox.Prepend(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds <paramref name="child"/> to the start of this instance.
+</summary>
+<remarks>
+<para>
+If a sort function is set, the widget will
+actually be inserted at the calculated position.
+</para>
+<para>
+See also: <see cref="FlowBox.Insert(GISharp.Lib.Gtk.Widget,int)"/>.
+</para>
+</remarks>
+<param name="child">
+the `GtkWidget` to add
+</param>
+</member>
+
+<member name='FlowBox.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child from this instance.
+</summary>
+<param name="widget">
+the child widget to remove
+</param>
+</member>
+
+<member name='FlowBox.RemoveAll()'>
+<summary>
+Removes all children from this instance.
+</summary>
+<remarks>
+<para>
+This function does nothing if this instance is backed by a model.
+</para>
+</remarks>
+</member>
+
+<member name='FlowBox.SelectAll()'>
+<summary>
+Select all children of this instance, if the selection
+mode allows it.
+</summary>
+</member>
+
+<member name='FlowBox.SetHadjustment(GISharp.Lib.Gtk.Adjustment)'>
+<summary>
+Hooks up an adjustment to focus handling in this instance.
+</summary>
+<remarks>
+<para>
+The adjustment is also used for autoscrolling during
+rubberband selection. See <see cref="ScrolledWindow.Hadjustment"/>
+for a typical way of obtaining the adjustment, and
+<see cref="FlowBox.SetVadjustment(GISharp.Lib.Gtk.Adjustment)"/> for setting the vertical
+adjustment.
+</para>
+<para>
+The adjustments have to be in pixel units and in the same
+coordinate system as the allocation for immediate children
+of the box.
+</para>
+</remarks>
+<param name="adjustment">
+an adjustment which should be adjusted
+   when the focus is moved among the descendents of <c>container</c>
+</param>
+</member>
+
+<member name='FlowBox.SetVadjustment(GISharp.Lib.Gtk.Adjustment)'>
+<summary>
+Hooks up an adjustment to focus handling in this instance.
+</summary>
+<remarks>
+<para>
+The adjustment is also used for autoscrolling during
+rubberband selection. See <see cref="ScrolledWindow.Vadjustment"/>
+for a typical way of obtaining the adjustment, and
+<see cref="FlowBox.SetHadjustment(GISharp.Lib.Gtk.Adjustment)"/> for setting the horizontal
+adjustment.
+</para>
+<para>
+The adjustments have to be in pixel units and in the same
+coordinate system as the allocation for immediate children
+of the box.
+</para>
+</remarks>
+<param name="adjustment">
+an adjustment which should be adjusted
+   when the focus is moved among the descendents of <c>container</c>
+</param>
+</member>
+
+<member name='FlowBox.UnselectAll()'>
+<summary>
+Unselect all children of this instance, if the selection
+mode allows it.
+</summary>
+</member>
+
+<member name='FlowBox'>
+<summary>
+Puts child widgets in a reflowing grid.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="flow-box-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkFlowBox" src="flow-box.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+For instance, with the horizontal orientation, the widgets will be
+arranged from left to right, starting a new row under the previous
+row when necessary. Reducing the width in this case will require more
+rows, so a larger height will be requested.
+</para>
+<para>
+Likewise, with the vertical orientation, the widgets will be arranged
+from top to bottom, starting a new column to the right when necessary.
+Reducing the height will require more columns, so a larger width will
+be requested.
+</para>
+<para>
+The size request of a `GtkFlowBox` alone may not be what you expect;
+if you need to be able to shrink it along both axes and dynamically
+reflow its children, you may have to wrap it in a `GtkScrolledWindow`
+to enable that.
+</para>
+<para>
+The children of a `GtkFlowBox` can be dynamically sorted and filtered.
+</para>
+<para>
+Although a `GtkFlowBox` must have only `GtkFlowBoxChild` children, you
+can add any kind of widget to it via <see cref="FlowBox.Insert(GISharp.Lib.Gtk.Widget,int)"/>, and a
+`GtkFlowBoxChild` widget will automatically be inserted between the box
+and the widget.
+</para>
+<para>
+Also see <see cref="ListBox"/>.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+The following signals have default keybindings:
+</para>
+<para>
+- <see cref="FlowBox.MoveCursorSignal"/>
+- <see cref="FlowBox.SelectAllSignal"/>
+- <see cref="FlowBox.ToggleCursorChildSignal"/>
+- <see cref="FlowBox.UnselectAllSignal"/>
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+flowbox
+├── flowboxchild
+│   ╰── &lt;child&gt;
+├── flowboxchild
+│   ╰── &lt;child&gt;
+┊
+╰── [rubberband]
+```
+</para>
+<para>
+`GtkFlowBox` uses a single CSS node with name flowbox. `GtkFlowBoxChild`
+uses a single CSS node with name flowboxchild. For rubberband selection,
+a subnode with name rubberband is used.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkFlowBox` uses the <see cref="AccessibleRole.Grid"/> role, and `GtkFlowBoxChild`
+uses the <see cref="AccessibleRole.GridCell"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

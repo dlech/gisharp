@@ -1,0 +1,136 @@
+<declaration>
+
+<member name='LinkButton.Uri'>
+<summary>
+Retrieves the URI of the `GtkLinkButton`.
+</summary>
+</member>
+
+<member name='LinkButton.Visited'>
+<summary>
+Retrieves the “visited” state of the `GtkLinkButton`.
+</summary>
+<remarks>
+<para>
+The button becomes visited when it is clicked. If the URI
+is changed on the button, the “visited” state is unset again.
+</para>
+<para>
+The state may also be changed using <see cref="LinkButton.Visited"/>.
+</para>
+</remarks>
+</member>
+
+<member name='LinkButton.LinkButton(string)'>
+<summary>
+Creates a new `GtkLinkButton` with the URI as its text.
+</summary>
+<param name="uri">
+a valid URI
+</param>
+</member>
+
+<member name='LinkButton.LinkButton(string,string?)'>
+<summary>
+Creates a new `GtkLinkButton` containing a label.
+</summary>
+<param name="uri">
+a valid URI
+</param>
+<param name="label">
+the text of the button
+</param>
+</member>
+
+<member name='ActivateLinkSignalHandler'>
+<summary>
+Emitted each time the `GtkLinkButton` is clicked.
+</summary>
+<remarks>
+<para>
+The default handler will call <c>Gtk.FileLauncher.launch</c> with the URI
+stored inside the <see cref="LinkButton.Uri"/> property.
+</para>
+<para>
+To override the default behavior, you can connect to the
+::activate-link signal and stop the propagation of the signal
+by returning <c>true</c> from your handler.
+</para>
+</remarks>
+<param name="linkButton">
+the instance on which the signal was invoked
+</param>
+<returns>
+<c>true</c> if the signal has been handled
+</returns>
+</member>
+
+<member name='LinkButton.ActivateLinkSignal'>
+<seealso cref="ActivateLinkSignalHandler"/>
+</member>
+
+<member name='LinkButton'>
+<summary>
+A button with a hyperlink.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="link-button-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkLinkButton" src="link-button.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It is useful to show quick links to resources.
+</para>
+<para>
+A link button is created by calling either <see cref="LinkButton.LinkButton(string)"/> or
+<see cref="LinkButton.LinkButton(string,string)"/>. If using the former, the URI you
+pass to the constructor is used as a label for the widget.
+</para>
+<para>
+The URI bound to a `GtkLinkButton` can be set specifically using
+<see cref="LinkButton.Uri"/>.
+</para>
+<para>
+By default, `GtkLinkButton` calls <c>Gtk.FileLauncher.launch</c> when the button
+is clicked. This behaviour can be overridden by connecting to the
+<see cref="LinkButton.ActivateLinkSignal"/> signal and returning <c>true</c> from
+the signal handler.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkLinkButton` supports the following keyboard shortcuts:
+</para>
+<para>
+- &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;F10&lt;/kbd&gt; or &lt;kbd&gt;Menu&lt;/kbd&gt; opens the context menu.
+</para>
+<para>
+# Actions
+</para>
+<para>
+`GtkLinkButton` defines a set of built-in actions:
+</para>
+<para>
+- `clipboard.copy` copies the url to the clipboard.
+- `menu.popup` opens the context menu.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkLinkButton` has a single CSS node with name button. To differentiate
+it from a plain `GtkButton`, it gets the .link style class.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkLinkButton` uses the <see cref="AccessibleRole.Link"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

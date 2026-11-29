@@ -1,0 +1,146 @@
+<declaration>
+
+<member name='ReadySignalHandler'>
+<summary>
+The ::ready signal gets emitted once per preview operation,
+before the first page is rendered.
+</summary>
+<remarks>
+<para>
+A handler for this signal can be used for setup tasks.
+</para>
+</remarks>
+<param name="printOperationPreview">
+the instance on which the signal was invoked
+</param>
+<param name="context">
+the current `GtkPrintContext`
+</param>
+</member>
+
+<member name='IPrintOperationPreview.ReadySignal'>
+<seealso cref="ReadySignalHandler"/>
+</member>
+
+<member name='IPrintOperationPreview'>
+<summary>
+The interface that is used to implement print preview.
+</summary>
+<remarks>
+<para>
+A `GtkPrintOperationPreview` object is passed to the
+<see cref="PrintOperation.PreviewSignal"/> signal by
+<see cref="PrintOperation"/>.
+</para>
+</remarks>
+</member>
+
+<member name='IPrintOperationPreviewImplementation.DoEndPreview()'>
+<summary>
+Ends a preview.
+</summary>
+<remarks>
+<para>
+This function must be called to finish a custom print preview.
+</para>
+</remarks>
+</member>
+
+<member name='IPrintOperationPreviewImplementation.DoIsSelected(int)'>
+<summary>
+Returns whether the given page is included in the set of pages that
+have been selected for printing.
+</summary>
+<param name="pageNr">
+a page number
+</param>
+<returns>
+<c>true</c> if the page has been selected for printing
+</returns>
+</member>
+
+<member name='IPrintOperationPreviewImplementation.DoReady(GISharp.Lib.Gtk.PrintContext)'>
+</member>
+
+<member name='IPrintOperationPreviewImplementation.DoRenderPage(int)'>
+<summary>
+Renders a page to the preview.
+</summary>
+<remarks>
+<para>
+This is using the print context that was passed to the
+<see cref="PrintOperation.PreviewSignal"/> handler together
+with this instance.
+</para>
+<para>
+A custom print preview should use this function to render
+the currently selected page.
+</para>
+<para>
+Note that this function requires a suitable cairo context to
+be associated with the print context.
+</para>
+</remarks>
+<param name="pageNr">
+the page to render
+</param>
+</member>
+
+<member name='PrintOperationPreview.EndPreview(GISharp.Lib.Gtk.IPrintOperationPreview)'>
+<summary>
+Ends a preview.
+</summary>
+<remarks>
+<para>
+This function must be called to finish a custom print preview.
+</para>
+</remarks>
+<param name="preview">
+a `GtkPrintOperationPreview`
+</param>
+</member>
+
+<member name='PrintOperationPreview.IsSelected(GISharp.Lib.Gtk.IPrintOperationPreview,int)'>
+<summary>
+Returns whether the given page is included in the set of pages that
+have been selected for printing.
+</summary>
+<param name="preview">
+a `GtkPrintOperationPreview`
+</param>
+<param name="pageNr">
+a page number
+</param>
+<returns>
+<c>true</c> if the page has been selected for printing
+</returns>
+</member>
+
+<member name='PrintOperationPreview.RenderPage(GISharp.Lib.Gtk.IPrintOperationPreview,int)'>
+<summary>
+Renders a page to the preview.
+</summary>
+<remarks>
+<para>
+This is using the print context that was passed to the
+<see cref="PrintOperation.PreviewSignal"/> handler together
+with <paramref name="preview"/>.
+</para>
+<para>
+A custom print preview should use this function to render
+the currently selected page.
+</para>
+<para>
+Note that this function requires a suitable cairo context to
+be associated with the print context.
+</para>
+</remarks>
+<param name="preview">
+a `GtkPrintOperationPreview`
+</param>
+<param name="pageNr">
+the page to render
+</param>
+</member>
+
+</declaration>

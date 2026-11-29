@@ -1,0 +1,29 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.SnapshotSymbolic'>
+<summary>
+Snapshot the paintable using the given colors.
+  See `GtkSymbolicPaintable::snapshot_symbolic()` for details.
+  If this function is not implemented, <c>Gdk.Paintable.snapshot</c>
+  will be called.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SnapshotWithWeight'>
+<summary>
+Like <c>snapshotSymbolic</c>, but additionally takes
+  a font weight argument. Since: 4.22
+</summary>
+</member>
+
+<member name='SymbolicPaintableInterface'>
+<summary>
+The list of virtual functions for the `GtkSymbolicPaintable` interface.
+No function must be implemented, default implementations exist for each one.
+</summary>
+</member>
+
+</declaration>

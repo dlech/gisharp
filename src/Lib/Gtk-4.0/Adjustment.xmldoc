@@ -1,0 +1,189 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Adjustment.Lower'>
+<summary>
+Retrieves the minimum value of the adjustment.
+</summary>
+</member>
+
+<member name='Adjustment.MinimumIncrement'>
+<summary>
+Gets the smaller of step increment and page increment.
+</summary>
+</member>
+
+<member name='Adjustment.PageIncrement'>
+<summary>
+Retrieves the page increment of the adjustment.
+</summary>
+</member>
+
+<member name='Adjustment.PageSize'>
+<summary>
+Retrieves the page size of the adjustment.
+</summary>
+</member>
+
+<member name='Adjustment.StepIncrement'>
+<summary>
+Retrieves the step increment of the adjustment.
+</summary>
+</member>
+
+<member name='Adjustment.Upper'>
+<summary>
+Retrieves the maximum value of the adjustment.
+</summary>
+</member>
+
+<member name='Adjustment.Value'>
+<summary>
+Gets the current value of the adjustment.
+</summary>
+</member>
+
+<member name='Adjustment.Adjustment(double,double,double,double,double,double)'>
+<summary>
+Creates a new `GtkAdjustment`.
+</summary>
+<param name="value">
+the initial value
+</param>
+<param name="lower">
+the minimum value
+</param>
+<param name="upper">
+the maximum value
+</param>
+<param name="stepIncrement">
+the step increment
+</param>
+<param name="pageIncrement">
+the page increment
+</param>
+<param name="pageSize">
+the page size
+</param>
+</member>
+
+<member name='ChangedSignalHandler'>
+<summary>
+Emitted when one or more of the `GtkAdjustment` properties have been
+changed.
+</summary>
+<remarks>
+<para>
+Note that the <see cref="Adjustment.Value"/> property is
+covered by the <see cref="Adjustment.ValueChangedSignal"/> signal.
+</para>
+</remarks>
+<param name="adjustment">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Adjustment.ChangedSignal'>
+<seealso cref="ChangedSignalHandler"/>
+</member>
+
+<member name='ValueChangedSignalHandler'>
+<summary>
+Emitted when the value has been changed.
+</summary>
+<param name="adjustment">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Adjustment.ValueChangedSignal'>
+<seealso cref="ValueChangedSignalHandler"/>
+</member>
+
+<member name='Adjustment.ClampPage(double,double)'>
+<summary>
+Updates the value of the adjustment to ensure that the
+given range is contained in the current page.
+</summary>
+<remarks>
+<para>
+The current page goes from `value` to `value` + `page-size`.
+If the range is larger than the page size, then only the
+start of it will be in the current page.
+</para>
+<para>
+A <see cref="Adjustment.ValueChangedSignal"/> signal will be emitted
+if the value is changed.
+</para>
+</remarks>
+<param name="lower">
+the lower value
+</param>
+<param name="upper">
+the upper value
+</param>
+</member>
+
+<member name='Adjustment.Configure(double,double,double,double,double,double)'>
+<summary>
+Sets all properties of the adjustment at once.
+</summary>
+<remarks>
+<para>
+Use this function to avoid multiple emissions of the
+<see cref="Adjustment.ChangedSignal"/> signal. See
+<see cref="Adjustment.Lower"/> for an alternative
+way of compressing multiple emissions of
+<see cref="Adjustment.ChangedSignal"/> into one.
+</para>
+</remarks>
+<param name="value">
+the new value
+</param>
+<param name="lower">
+the new minimum value
+</param>
+<param name="upper">
+the new maximum value
+</param>
+<param name="stepIncrement">
+the new step increment
+</param>
+<param name="pageIncrement">
+the new page increment
+</param>
+<param name="pageSize">
+the new page size
+</param>
+</member>
+
+<member name='Adjustment.DoChanged()'>
+</member>
+
+<member name='Adjustment.DoValueChanged()'>
+</member>
+
+<member name='Adjustment'>
+<summary>
+A model for a numeric value.
+</summary>
+<remarks>
+<para>
+The `GtkAdjustment` has an associated lower and upper bound.
+It also contains step and page increments, and a page size.
+</para>
+<para>
+Adjustments are used within several GTK widgets, including
+<see cref="SpinButton"/>, <c>Gtk.Viewport</c>, <c>Gtk.Scrollbar</c>
+and <see cref="Scale"/>.
+</para>
+<para>
+The `GtkAdjustment` object does not update the value itself. Instead
+it is left up to the owner of the `GtkAdjustment` to control the value.
+</para>
+</remarks>
+</member>
+
+</declaration>

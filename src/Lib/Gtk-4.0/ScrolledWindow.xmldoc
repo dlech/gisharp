@@ -1,0 +1,457 @@
+<declaration>
+
+<member name='ScrolledWindow.HscrollbarPolicy'>
+<summary>
+When the horizontal scrollbar is displayed.
+</summary>
+<remarks>
+<para>
+Use <see cref="ScrolledWindow.SetPolicy(GISharp.Lib.Gtk.PolicyType,GISharp.Lib.Gtk.PolicyType)"/> to set
+this property.
+</para>
+<para>
+The default value is <see cref="PolicyType.Automatic"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.VscrollbarPolicy'>
+<summary>
+When the vertical scrollbar is displayed.
+</summary>
+<remarks>
+<para>
+Use <see cref="ScrolledWindow.SetPolicy(GISharp.Lib.Gtk.PolicyType,GISharp.Lib.Gtk.PolicyType)"/> to set
+this property.
+</para>
+<para>
+The default value is <see cref="PolicyType.Automatic"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+<remarks>
+<para>
+If the scrolled window automatically added a <c>Gtk.Viewport</c>, this
+function will return the viewport widget, and you can retrieve its child
+using <c>Gtk.Viewport.get_child</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.Hadjustment'>
+<summary>
+Returns the horizontal scrollbar’s adjustment.
+</summary>
+<remarks>
+<para>
+This is the adjustment used to connect the horizontal scrollbar
+to the child widget’s horizontal scroll functionality.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.HasFrame'>
+<summary>
+Gets whether the scrolled window draws a frame.
+</summary>
+</member>
+
+<member name='ScrolledWindow.Hscrollbar'>
+<summary>
+Returns the horizontal scrollbar of this instance.
+</summary>
+</member>
+
+<member name='ScrolledWindow.KineticScrolling'>
+<summary>
+Returns the specified kinetic scrolling behavior.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.MaxContentHeight'>
+<summary>
+Returns the maximum content height set.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.MaxContentWidth'>
+<summary>
+Returns the maximum content width set.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.MinContentHeight'>
+<summary>
+Gets the minimal content height of this instance.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.MinContentWidth'>
+<summary>
+Gets the minimum content width of this instance.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.OverlayScrolling'>
+<summary>
+Returns whether overlay scrolling is enabled for this scrolled window.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.Placement'>
+<summary>
+Gets the placement of the contents with respect to the scrollbars.
+</summary>
+</member>
+
+<member name='ScrolledWindow.PropagateNaturalHeight'>
+<summary>
+Reports whether the natural height of the child will be calculated
+and propagated through the scrolled window’s requested natural height.
+</summary>
+</member>
+
+<member name='ScrolledWindow.PropagateNaturalWidth'>
+<summary>
+Reports whether the natural width of the child will be calculated
+and propagated through the scrolled window’s requested natural width.
+</summary>
+</member>
+
+<member name='ScrolledWindow.Vadjustment'>
+<summary>
+Returns the vertical scrollbar’s adjustment.
+</summary>
+<remarks>
+<para>
+This is the adjustment used to connect the vertical
+scrollbar to the child widget’s vertical scroll functionality.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow.Vscrollbar'>
+<summary>
+Returns the vertical scrollbar of this instance.
+</summary>
+</member>
+
+<member name='ScrolledWindow.ScrolledWindow()'>
+<summary>
+Creates a new scrolled window.
+</summary>
+</member>
+
+<member name='EdgeOvershotSignalHandler'>
+<summary>
+Emitted whenever user initiated scrolling makes the scrolled
+window firmly surpass the limits defined by the adjustment
+in that orientation.
+</summary>
+<remarks>
+<para>
+A similar behavior without edge resistance is provided by the
+<see cref="ScrolledWindow.EdgeReachedSignal"/> signal.
+</para>
+<para>
+Note: The <paramref name="pos"/> argument is LTR/RTL aware, so callers should be
+aware too if intending to provide behavior on horizontal edges.
+</para>
+</remarks>
+<param name="scrolledWindow">
+the instance on which the signal was invoked
+</param>
+<param name="pos">
+edge side that was hit
+</param>
+</member>
+
+<member name='ScrolledWindow.EdgeOvershotSignal'>
+<seealso cref="EdgeOvershotSignalHandler"/>
+</member>
+
+<member name='EdgeReachedSignalHandler'>
+<summary>
+Emitted whenever user-initiated scrolling makes the scrolled
+window exactly reach the lower or upper limits defined by the
+adjustment in that orientation.
+</summary>
+<remarks>
+<para>
+A similar behavior with edge resistance is provided by the
+<see cref="ScrolledWindow.EdgeOvershotSignal"/> signal.
+</para>
+<para>
+Note: The <paramref name="pos"/> argument is LTR/RTL aware, so callers should be
+aware too if intending to provide behavior on horizontal edges.
+</para>
+</remarks>
+<param name="scrolledWindow">
+the instance on which the signal was invoked
+</param>
+<param name="pos">
+edge side that was reached
+</param>
+</member>
+
+<member name='ScrolledWindow.EdgeReachedSignal'>
+<seealso cref="EdgeReachedSignalHandler"/>
+</member>
+
+<member name='MoveFocusOutSignalHandler'>
+<summary>
+Emitted when focus is moved away from the scrolled window by a
+keybinding.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Tab&lt;/kbd&gt; to move forward and
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Tab&lt;/kbd&gt;` to move backward.
+</para>
+</remarks>
+<param name="scrolledWindow">
+the instance on which the signal was invoked
+</param>
+<param name="directionType">
+either <see cref="DirectionType.TabForward"/> or
+  <see cref="DirectionType.TabBackward"/>
+</param>
+</member>
+
+<member name='ScrolledWindow.MoveFocusOutSignal'>
+<seealso cref="MoveFocusOutSignalHandler"/>
+</member>
+
+<member name='ScrollChildSignalHandler'>
+<summary>
+Emitted when a keybinding that scrolls is pressed.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The horizontal or vertical adjustment is updated which triggers a
+signal that the scrolled window’s child may listen to and scroll itself.
+</para>
+</remarks>
+<param name="scrolledWindow">
+the instance on which the signal was invoked
+</param>
+<param name="scroll">
+a `GtkScrollType` describing how much to scroll
+</param>
+<param name="horizontal">
+whether the keybinding scrolls the child
+  horizontally or not
+</param>
+<returns>
+whether the scroll happened
+</returns>
+</member>
+
+<member name='ScrolledWindow.ScrollChildSignal'>
+<seealso cref="ScrollChildSignalHandler"/>
+</member>
+
+<member name='ScrolledWindow.GetPolicy(GISharp.Lib.Gtk.PolicyType,GISharp.Lib.Gtk.PolicyType)'>
+<summary>
+Retrieves the current policy values for the horizontal and vertical
+scrollbars.
+</summary>
+<remarks>
+<para>
+See <see cref="ScrolledWindow.SetPolicy(GISharp.Lib.Gtk.PolicyType,GISharp.Lib.Gtk.PolicyType)"/>.
+</para>
+</remarks>
+<param name="hscrollbarPolicy">
+location to store the policy
+  for the horizontal scrollbar
+</param>
+<param name="vscrollbarPolicy">
+location to store the policy
+  for the vertical scrollbar
+</param>
+</member>
+
+<member name='ScrolledWindow.SetPolicy(GISharp.Lib.Gtk.PolicyType,GISharp.Lib.Gtk.PolicyType)'>
+<summary>
+Sets the scrollbar policy for the horizontal and vertical scrollbars.
+</summary>
+<remarks>
+<para>
+The policy determines when the scrollbar should appear; it is a value
+from the <see cref="PolicyType"/> enumeration. If <see cref="PolicyType.Always"/>, the
+scrollbar is always present; if <see cref="PolicyType.Never"/>, the scrollbar is
+never present; if <see cref="PolicyType.Automatic"/>, the scrollbar is present only
+if needed (that is, if the slider part of the bar would be smaller
+than the trough — the display is larger than the page size).
+</para>
+</remarks>
+<param name="hscrollbarPolicy">
+policy for horizontal bar
+</param>
+<param name="vscrollbarPolicy">
+policy for vertical bar
+</param>
+</member>
+
+<member name='ScrolledWindow.UnsetPlacement()'>
+<summary>
+Unsets the placement of the contents with respect to the scrollbars.
+</summary>
+<remarks>
+<para>
+If no window placement is set for a scrolled window,
+it defaults to <see cref="CornerType.TopLeft"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ScrolledWindow'>
+<summary>
+Makes its child scrollable.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="scrolledwindow-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkScrolledWindow" src="scrolledwindow.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It does so using either internally added scrollbars or externally
+associated adjustments, and optionally draws a frame around the child.
+</para>
+<para>
+Widgets with native scrolling support, i.e. those whose classes implement
+the <see cref="IScrollable"/> interface, are added directly. For other types
+of widget, the class <c>Gtk.Viewport</c> acts as an adaptor, giving
+scrollability to other widgets. <see cref="ScrolledWindow.Child"/>
+intelligently accounts for whether or not the added child is a `GtkScrollable`.
+If it isn’t, then it wraps the child in a `GtkViewport`. Therefore, you can
+just add any child widget and not worry about the details.
+</para>
+<para>
+If <see cref="ScrolledWindow.Child"/> has added a `GtkViewport` for you,
+it will be automatically removed when you unset the child.
+Unless <see cref="ScrolledWindow.HscrollbarPolicy"/> and
+<see cref="ScrolledWindow.VscrollbarPolicy"/> are <see cref="PolicyType.Never"/> or
+<see cref="PolicyType.External"/>, `GtkScrolledWindow` adds internal `GtkScrollbar` widgets
+around its child. The scroll position of the child, and if applicable the
+scrollbars, is controlled by the <see cref="ScrolledWindow.Hadjustment"/>
+and <see cref="ScrolledWindow.Vadjustment"/> that are associated with the
+`GtkScrolledWindow`. See the docs on <c>Gtk.Scrollbar</c> for the details,
+but note that the “step_increment” and “page_increment” fields are only
+effective if the policy causes scrollbars to be present.
+</para>
+<para>
+If a `GtkScrolledWindow` doesn’t behave quite as you would like, or
+doesn’t have exactly the right layout, it’s very possible to set up
+your own scrolling with `GtkScrollbar` and for example a `GtkGrid`.
+</para>
+<para>
+# Touch support
+</para>
+<para>
+`GtkScrolledWindow` has built-in support for touch devices. When a
+touchscreen is used, swiping will move the scrolled window, and will
+expose 'kinetic' behavior. This can be turned off with the
+<see cref="ScrolledWindow.KineticScrolling"/> property if it is undesired.
+</para>
+<para>
+`GtkScrolledWindow` also displays visual 'overshoot' indication when
+the content is pulled beyond the end, and this situation can be
+captured with the <see cref="ScrolledWindow.EdgeOvershotSignal"/> signal.
+</para>
+<para>
+If no mouse device is present, the scrollbars will overlaid as
+narrow, auto-hiding indicators over the content. If traditional
+scrollbars are desired although no mouse is present, this behaviour
+can be turned off with the <see cref="ScrolledWindow.OverlayScrolling"/>
+property.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+The following signals have default keybindings:
+</para>
+<para>
+- <see cref="ScrolledWindow.ScrollChildSignal"/>
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkScrolledWindow` has a main CSS node with name scrolledwindow.
+It gets a .frame style class added when <see cref="ScrolledWindow.HasFrame"/>
+is <c>true</c>.
+</para>
+<para>
+It uses subnodes with names overshoot and undershoot to draw the overflow
+and underflow indications. These nodes get the .left, .right, .top or .bottom
+style class added depending on where the indication is drawn.
+</para>
+<para>
+`GtkScrolledWindow` also sets the positional style classes (.left, .right,
+.top, .bottom) and style classes related to overlay scrolling
+(.overlay-indicator, .dragging, .hovering) on its scrollbars.
+</para>
+<para>
+If both scrollbars are visible, the area where they meet is drawn
+with a subnode named junction.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+Until GTK 4.10, `GtkScrolledWindow` used the <see cref="AccessibleRole.Group"/> role.
+</para>
+<para>
+Starting from GTK 4.12, `GtkScrolledWindow` uses the <see cref="AccessibleRole.Generic"/>
+role.
+</para>
+</remarks>
+</member>
+
+</declaration>

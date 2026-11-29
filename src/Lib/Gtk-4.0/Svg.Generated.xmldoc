@@ -1,0 +1,407 @@
+<declaration>
+
+<member name='Svg.Playing'>
+<summary>
+Whether the paintable is currently animating its content.
+</summary>
+<remarks>
+<para>
+To set this property, use the <see cref="Svg.Play()"/> and
+<see cref="Svg.Pause()"/> functions.
+</para>
+</remarks>
+</member>
+
+<member name='Svg.Resource'>
+<summary>
+Resource to load SVG data from.
+</summary>
+<remarks>
+<para>
+This property is meant to create a paintable
+from a resource in ui files.
+</para>
+</remarks>
+</member>
+
+<member name='Svg.State'>
+<summary>
+Gets the current state of the paintable.
+</summary>
+</member>
+
+<member name='Svg.Weight'>
+<summary>
+Gets the value of the weight property.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Svg.Svg()'>
+<summary>
+Creates a new, empty SVG paintable.
+</summary>
+</member>
+
+<member name='Svg.Svg(GISharp.Lib.GLib.Bytes)'>
+<summary>
+Parses the SVG data in <paramref name="bytes"/> and creates a paintable.
+</summary>
+<param name="bytes">
+the data
+</param>
+</member>
+
+<member name='Svg.Svg(string)'>
+<summary>
+Parses the SVG data in the resource and creates a paintable.
+</summary>
+<param name="path">
+the resource path
+</param>
+</member>
+
+<member name='ErrorSignalHandler'>
+<summary>
+Signals that an error occurred.
+</summary>
+<remarks>
+<para>
+Errors can occur both during parsing and during rendering.
+</para>
+<para>
+The expected error values are in the <c>Gtk.SvgError</c> enumeration,
+context information about the location of parsing errors can
+be obtained with the various `gtk_svg_error` functions.
+</para>
+<para>
+Parsing errors are never fatal, so the parsing will resume after
+the error. Errors may however cause parts of the given data or
+even all of it to not be parsed at all. So it is a useful idea
+to check that the parsing succeeds by connecting to this signal.
+</para>
+<para>
+::: note
+    This signal is emitted in the middle of parsing or rendering,
+    and if you handle it, you must be careful. Logging the errors
+    you receive is fine, but modifying the widget hierarchy or
+    changing the paintable state definitively isn't.
+</para>
+<para>
+    If in doubt, defer to an idle.
+</para>
+</remarks>
+<param name="svg">
+the instance on which the signal was invoked
+</param>
+<param name="error">
+the error
+</param>
+</member>
+
+<member name='Svg.ErrorSignal'>
+<seealso cref="ErrorSignalHandler"/>
+</member>
+
+<member name='Svg.GetStateNames(uint)'>
+<summary>
+Returns a `NULL`-terminated array of
+state names, if available.
+</summary>
+<remarks>
+<para>
+Note that the returned array and the strings
+contained in it will only be valid until the
+`GtkSvg` is cleared or reloaded, so if you
+want to keep it around, you should make a copy.
+</para>
+</remarks>
+<param name="length">
+return location for the number
+  of strings that are returned
+</param>
+<returns>
+the state names
+</returns>
+</member>
+
+<member name='Svg.LoadFromBytes(GISharp.Lib.GLib.Bytes)'>
+<summary>
+Loads SVG content into an existing SVG paintable.
+</summary>
+<remarks>
+<para>
+To track errors while loading SVG content,
+connect to the <see cref="Svg.ErrorSignal"/> signal.
+</para>
+<para>
+This clears any previously loaded content.
+</para>
+</remarks>
+<param name="bytes">
+the data to load
+</param>
+</member>
+
+<member name='Svg.LoadFromResource(string)'>
+<summary>
+Loads SVG content into an existing SVG paintable.
+</summary>
+<remarks>
+<para>
+To track errors while loading SVG content,
+connect to the <see cref="Svg.ErrorSignal"/> signal.
+</para>
+<para>
+This clears any previously loaded content.
+</para>
+</remarks>
+<param name="path">
+the resource path
+</param>
+</member>
+
+<member name='Svg.Pause()'>
+<summary>
+Stop any playing animations and state transitions.
+</summary>
+<remarks>
+<para>
+Animations can be paused and started repeatedly.
+</para>
+</remarks>
+</member>
+
+<member name='Svg.Play()'>
+<summary>
+Start playing animations and state transitions.
+</summary>
+<remarks>
+<para>
+Animations can be paused and started repeatedly.
+</para>
+</remarks>
+</member>
+
+<member name='Svg.Serialize()'>
+<summary>
+Serializes the content of the renderer as SVG.
+</summary>
+<remarks>
+<para>
+The SVG will be similar to the orignally loaded one,
+but is not guaranteed to be 100% identical.
+</para>
+<para>
+This function serializes the DOM, i.e. the results
+of parsing the SVG. It does not reflect the effect
+of applying animations.
+</para>
+</remarks>
+<returns>
+the serialized contents
+</returns>
+</member>
+
+<member name='Svg.WriteToFile(string)'>
+<summary>
+Serializes the paintable, and saves the result to a file.
+</summary>
+<param name="filename">
+the file to save to
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Svg'>
+<summary>
+A paintable implementation that renders SVG, with animations.
+</summary>
+<remarks>
+<para>
+`GtkSvg` objects are created by parsing a subset of SVG,
+including SVG animations.
+</para>
+<para>
+`GtkSvg` fills or strokes paths with symbolic or fixed colors.
+It can have multiple states, and paths can be included in a subset
+of the states. States can have animations, and the transition
+between different states can also be animated.
+</para>
+<para>
+To show a static SVG image, it is enough to load the
+the SVG and use it like any other paintable.
+</para>
+<para>
+To play an SVG animation, use <c>Gtk.Svg.set_frame_clock</c>
+to connect the paintable to a frame clock, and call
+<see cref="Svg.Play()"/> after loading the SVG. The animation can
+be paused using <see cref="Svg.Pause()"/>.
+</para>
+<para>
+To set the current state, use <see cref="Svg.State"/>.
+</para>
+<para>
+</para>
+<para>
+## Error handling
+</para>
+<para>
+Loading an SVG into `GtkSvg` will always produce a (possibly empty)
+paintable. GTK will drop things that it can't handle and try to make
+sense of the rest.
+</para>
+<para>
+To track errors during parsing or rendering, connect to the
+<see cref="Svg.ErrorSignal"/> signal.
+</para>
+<para>
+For parsing errors in the `GTK_SVG_ERROR` domain, the functions
+<c>Gtk.SvgError.get_start</c>, <c>Gtk.SvgError.get_end</c>,
+<c>Gtk.SvgError.get_element</c> and <c>Gtk.SvgError.get_attribute</c>
+can be used to obtain information about where the error occurred.
+</para>
+<para>
+</para>
+<para>
+## The supported subset of SVG
+</para>
+<para>
+The paintable supports much of SVG 2, with some exceptions.
+</para>
+<para>
+Among the graphical elements, `&lt;textPath&gt;` and `&lt;foreignObject&gt;`
+are not supported.
+</para>
+<para>
+Among the structural elements, `&lt;a&gt;` and `&lt;view&gt;` are not supported.
+</para>
+<para>
+In the `&lt;filter&gt;` element, the following primitives are not
+supported: feConvolveMatrix, feDiffuseLighting,
+feMorphology, feSpecularLighting and feTurbulence.
+</para>
+<para>
+Support for the `mask` attribute is limited to just a url
+referring to the `&lt;mask&gt;` element by ID.
+</para>
+<para>
+In animation elements, the parsing of `begin` and `end` attributes
+is limited, and the `min` and `max` attributes are not supported.
+</para>
+<para>
+Lastly, there is only minimal CSS support (the style attribute,
+but not `&lt;style&gt;`), and no interactivity.
+</para>
+<para>
+</para>
+<para>
+## SVG Extensions
+</para>
+<para>
+The paintable supports a number of [custom attributes](icon-format.html)
+that offer a convenient way to define states, transitions and animations.
+For example,
+</para>
+<para>
+    &lt;circle cx='5' cy='5' r='5'
+            gpa:states='0 1'
+            gpa:animation-type='automatic'
+            gpa:animation-direction='segment'
+            gpa:animation-duration='600ms'/&gt;
+</para>
+<para>
+defines the circle to be shown in states 0 and 1, and animates a segment
+of the circle.
+</para>
+<para>
+&lt;image src="svg-renderer1.svg"&gt;
+</para>
+<para>
+Note that the generated animations are implemented using standard
+SVG attributes (`visibility`, `stroke-dasharray, `stroke-dashoffset`,
+`pathLength` and `filter`). Setting these attributes in your SVG
+is therefore going to interfere with generated animations.
+</para>
+<para>
+To connect general SVG animations to the states of the paintable,
+use the custom `gpa:states(...)` condition in the `begin` and `end`
+attributes of SVG animation elements. For example,
+</para>
+<para>
+    &lt;animate href='path1'
+             attributeName='fill'
+             begin='gpa:states(0).begin'
+             dur='300ms'
+             fill='freeze'
+             from='black'
+             to='magenta'/&gt;
+</para>
+<para>
+will make the fill color of path1 transition from black to
+magenta when the renderer enters state 0.
+</para>
+<para>
+&lt;image src="svg-renderer2.svg"&gt;
+</para>
+<para>
+The `gpa:states(...)` condition triggers for upcoming state changes
+as well, to support fade-out transitions. For example,
+</para>
+<para>
+    &lt;animate href='path1'
+             attributeName='opacity'
+             begin='gpa:states(0).end -300ms'
+             dur='300ms'
+             fill='freeze'
+             from='1'
+             to='0'/&gt;
+</para>
+<para>
+will start a fade-out of path1 300ms before state 0 ends.
+</para>
+<para>
+A variant of the `gpa:states(...)` condition allows specifying
+both before and after states:
+</para>
+<para>
+    &lt;animate href='path1'
+             attributeName='opacity'
+             begin='gpa:states(0, 1 2)'
+             dur='300ms'
+             fill='freeze'
+             from='1'
+             to='0'/&gt;
+</para>
+<para>
+will start the animation when the state changes from 0 to 1 or
+from 0 to 2, but not when it changes from 0 to 3.
+</para>
+<para>
+In addition to the `gpa:fill` and `gpa:stroke` attributes, symbolic
+colors can also be specified as a custom paint server reference,
+like this: `url(#gpa:warning)`. This works in `fill` and `stroke`
+attributes, but also when specifying colors in SVG animation
+attributes like `to` or `values`.
+</para>
+<para>
+Note that the SVG syntax allows for a fallback RGB color to be
+specified after the url, for compatibility with other SVG consumers:
+</para>
+<para>
+    fill='url(#gpa:warning) orange'
+</para>
+<para>
+In contrast to SVG 1.1 and 2.0, we allow the `transform` attribute
+to be animated with `&lt;animate&gt;`.
+</para>
+</remarks>
+</member>
+
+</declaration>

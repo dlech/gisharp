@@ -1,0 +1,42 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+<summary>
+parent #GTypeInterface
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetItemType'>
+<summary>
+the virtual function pointer for <see cref="ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/>
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetNItems'>
+<summary>
+the virtual function pointer for <see cref="ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetItem'>
+<summary>
+the virtual function pointer for g_list_model_get_item()
+</summary>
+</member>
+
+<member name='_GetItemType'>
+</member>
+
+<member name='_GetNItems'>
+</member>
+
+<member name='_GetItem'>
+</member>
+
+<member name='ListModelInterface'>
+<summary>
+The virtual function table for <see cref="IListModel"/>.
+</summary>
+</member>
+
+</declaration>

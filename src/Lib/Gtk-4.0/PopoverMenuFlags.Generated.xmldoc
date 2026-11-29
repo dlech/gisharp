@@ -15,7 +15,7 @@ Submenus are presented as traditional, nested
 
 <member name='PopoverMenuFlags'>
 <summary>
-Flags that affect how <c>Gtk.PopoverMenu</c> widgets built from
+Flags that affect how <see cref="PopoverMenu"/> widgets built from
 a <c>Gio.MenuModel</c> are created and displayed.
 </summary>
 </member>

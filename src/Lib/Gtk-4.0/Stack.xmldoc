@@ -1,0 +1,270 @@
+<declaration>
+
+<member name='Stack.Hhomogeneous'>
+<summary>
+Gets whether this instance is horizontally homogeneous.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Stack.InterpolateSize'>
+<summary>
+Returns whether the `GtkStack` is set up to interpolate between
+the sizes of children on page switch.
+</summary>
+</member>
+
+<member name='Stack.TransitionDuration'>
+<summary>
+Returns the amount of time (in milliseconds) that
+transitions between pages in this instance will take.
+</summary>
+<remarks>
+<para>
+The default value is 200.
+</para>
+</remarks>
+</member>
+
+<member name='Stack.TransitionRunning'>
+<summary>
+Returns whether this instance is currently in a transition from one page to
+another.
+</summary>
+</member>
+
+<member name='Stack.TransitionType'>
+<summary>
+Gets the type of animation that will be used
+for transitions between pages in this instance.
+</summary>
+</member>
+
+<member name='Stack.Vhomogeneous'>
+<summary>
+Gets whether this instance is vertically homogeneous.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Stack.VisibleChild'>
+<summary>
+Gets the currently visible child of this instance.
+</summary>
+<remarks>
+<para>
+Returns <c>null</c> if there are no visible children.
+</para>
+</remarks>
+</member>
+
+<member name='Stack.VisibleChildName'>
+<summary>
+Returns the name of the currently visible child of this instance.
+</summary>
+<remarks>
+<para>
+Returns <c>null</c> if there is no visible child.
+</para>
+</remarks>
+</member>
+
+<member name='Stack.Stack()'>
+<summary>
+Creates a new `GtkStack`.
+</summary>
+</member>
+
+<member name='Stack.AddChild(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a child to this instance.
+</summary>
+<param name="child">
+the widget to add
+</param>
+<returns>
+the `GtkStackPage` for <paramref name="child"/>
+</returns>
+</member>
+
+<member name='Stack.AddNamed(GISharp.Lib.Gtk.Widget,string?)'>
+<summary>
+Adds a child to this instance.
+</summary>
+<remarks>
+<para>
+The child is identified by the <paramref name="name"/>.
+</para>
+</remarks>
+<param name="child">
+the widget to add
+</param>
+<param name="name">
+the name for <paramref name="child"/>
+</param>
+<returns>
+the `GtkStackPage` for <paramref name="child"/>
+</returns>
+</member>
+
+<member name='Stack.AddTitled(GISharp.Lib.Gtk.Widget,string?,string)'>
+<summary>
+Adds a child to this instance.
+</summary>
+<remarks>
+<para>
+The child is identified by the <paramref name="name"/>. The <paramref name="title"/>
+will be used by `GtkStackSwitcher` to represent
+<paramref name="child"/> in a tab bar, so it should be short.
+</para>
+</remarks>
+<param name="child">
+the widget to add
+</param>
+<param name="name">
+the name for <paramref name="child"/>
+</param>
+<param name="title">
+a human-readable title for <paramref name="child"/>
+</param>
+<returns>
+the `GtkStackPage` for <paramref name="child"/>
+</returns>
+</member>
+
+<member name='Stack.GetChildByName(string)'>
+<summary>
+Finds the child with the name given as the argument.
+</summary>
+<remarks>
+<para>
+Returns <c>null</c> if there is no child with this name.
+</para>
+</remarks>
+<param name="name">
+the name of the child to find
+</param>
+<returns>
+the requested child
+  of the `GtkStack`
+</returns>
+</member>
+
+<member name='Stack.GetPage(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Returns the `GtkStackPage` object for <paramref name="child"/>.
+</summary>
+<param name="child">
+a child of this instance
+</param>
+<returns>
+the `GtkStackPage` for <paramref name="child"/>
+</returns>
+</member>
+
+<member name='Stack.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child widget from this instance.
+</summary>
+<param name="child">
+the child to remove
+</param>
+</member>
+
+<member name='Stack.SetVisibleChildFull(string,GISharp.Lib.Gtk.StackTransitionType)'>
+<summary>
+Makes the child with the given name visible.
+</summary>
+<remarks>
+<para>
+Note that the child widget has to be visible itself
+(see <see cref="Widget.Show()"/>) in order to become the visible
+child of this instance.
+</para>
+</remarks>
+<param name="name">
+the name of the child to make visible
+</param>
+<param name="transition">
+the transition type to use
+</param>
+</member>
+
+<member name='Stack'>
+<summary>
+Shows one of its children at a time.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="stack-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkStack" src="stack.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+In contrast to `GtkNotebook`, `GtkStack` does not provide a means
+for users to change the visible child. Instead, a separate widget
+such as <see cref="StackSwitcher"/> or <see cref="StackSidebar"/> can
+be used with `GtkStack` to provide this functionality.
+</para>
+<para>
+Transitions between pages can be animated as slides or fades. This
+can be controlled with <see cref="Stack.TransitionType"/>.
+These animations respect the <see cref="Settings.GtkEnableAnimations"/>
+setting.
+</para>
+<para>
+`GtkStack` maintains a <see cref="StackPage"/> object for each added
+child, which holds additional per-child properties. You
+obtain the `GtkStackPage` for a child with <see cref="Stack.GetPage(GISharp.Lib.Gtk.Widget)"/>
+and you can obtain a `GtkSelectionModel` containing all the pages
+with <c>Gtk.Stack.get_pages</c>.
+</para>
+<para>
+# GtkStack as GtkBuildable
+</para>
+<para>
+To set child-specific properties in a .ui file, create `GtkStackPage`
+objects explicitly, and set the child widget as a property on it:
+</para>
+<para>
+```xml
+  &lt;object class="GtkStack" id="stack"&gt;
+    &lt;child&gt;
+      &lt;object class="GtkStackPage"&gt;
+        &lt;property name="name"&gt;page1&lt;/property&gt;
+        &lt;property name="title"&gt;In the beginning…&lt;/property&gt;
+        &lt;property name="child"&gt;
+          &lt;object class="GtkLabel"&gt;
+            &lt;property name="label"&gt;It was dark&lt;/property&gt;
+          &lt;/object&gt;
+        &lt;/property&gt;
+      &lt;/object&gt;
+    &lt;/child&gt;
+```
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkStack` has a single CSS node named stack.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkStack` uses the <see cref="AccessibleRole.TabPanel"/> role for the stack
+pages, which are the accessible parent objects of the child widgets.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,65 @@
+<declaration>
+
+<member name='IBuilderScope'>
+<summary>
+Provides language binding support to `GtkBuilder`.
+</summary>
+<remarks>
+<para>
+The goal of `GtkBuilderScope` is to look up programming-language-specific
+values for strings that are given in a `GtkBuilder` UI file.
+</para>
+<para>
+The primary intended audience is bindings that want to provide deeper
+integration of `GtkBuilder` into the language.
+</para>
+<para>
+A `GtkBuilderScope` instance may be used with multiple `GtkBuilder` objects,
+even at once.
+</para>
+<para>
+By default, GTK will use its own implementation of `GtkBuilderScope`
+for the C language which can be created via <c>Gtk.BuilderCScope.new</c>.
+</para>
+<para>
+If you implement `GtkBuilderScope` for a language binding, you
+may want to (partially) derive from or fall back to a <c>Gtk.BuilderCScope</c>,
+as that class implements support for automatic lookups from C symbols.
+</para>
+</remarks>
+</member>
+
+<member name='IBuilderScopeImplementation.DoCreateClosure(GISharp.Lib.Gtk.Builder,string,GISharp.Lib.Gtk.BuilderClosureFlags,GISharp.Lib.GObject.Object?)'>
+<summary>
+Create a closure with the given arguments. See <see cref="Builder.CreateClosure(string,GISharp.Lib.Gtk.BuilderClosureFlags,GISharp.Lib.GObject.Object)"/>
+  for more details on those.
+  The C implementation will try to use dlsym() to locate the function name and then
+  g_cclosure_new() to create a closure for the symbol.
+  The default implementation just fails and returns <c>null</c>.
+</summary>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='IBuilderScopeImplementation.DoGetTypeFromFunction(GISharp.Lib.Gtk.Builder,string)'>
+<summary>
+Try to lookup a `GType` via the given function name, specified
+  explicitly in a GtkBuilder file, like via the "type-func" attribute in the `&lt;object&gt;` tag.
+  This function is very rarely used.
+  The C implementation will use dlsym() and call the resulting function as a `GTypeFunc`.
+  The default implementation will fail and just return %G_TYPE_INVALID.
+</summary>
+</member>
+
+<member name='IBuilderScopeImplementation.DoGetTypeFromName(GISharp.Lib.Gtk.Builder,string)'>
+<summary>
+Try to lookup a `GType` via the its name. See
+  <see cref="Builder.GetTypeFromName(string)"/> for more details.
+  The C implementation will use g_type_from_name() and if that fails try to guess the
+  correct function name for registering the type and then use dlsym() to load it.
+  The default implementation just tries g_type_from_name() and otherwise fails.
+</summary>
+</member>
+
+</declaration>

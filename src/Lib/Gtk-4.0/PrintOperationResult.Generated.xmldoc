@@ -32,7 +32,7 @@ The result of a print operation.
 </summary>
 <remarks>
 <para>
-A value of this type is returned by <c>Gtk.PrintOperation.run</c>.
+A value of this type is returned by <see cref="PrintOperation.Run(GISharp.Lib.Gtk.PrintOperationAction,GISharp.Lib.Gtk.Window)"/>.
 </para>
 </remarks>
 </member>

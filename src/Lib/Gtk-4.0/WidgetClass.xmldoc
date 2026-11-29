@@ -290,6 +290,29 @@ Vfunc for <see cref="Widget.Contains(double,double)"/>.
 <member name='_Contains'>
 </member>
 
+<member name='WidgetClass.AddShortcut(GISharp.Lib.Gtk.Shortcut)'>
+<summary>
+Installs a shortcut in this instance.
+</summary>
+<remarks>
+<para>
+Every instance created for this instance or its subclasses will
+inherit this shortcut and trigger it.
+</para>
+<para>
+Shortcuts added this way will be triggered in the <see cref="PropagationPhase.Bubble"/>
+phase, which means they may also trigger if child widgets have focus.
+</para>
+<para>
+This function must only be used in class initialization functions
+otherwise it is not guaranteed that the shortcut will be installed.
+</para>
+</remarks>
+<param name="shortcut">
+the shortcut to add
+</param>
+</member>
+
 <member name='WidgetClass.BindTemplateChildFull(string,bool,int)'>
 <summary>
 Assigns an object declared in the class template XML to be set to
@@ -465,6 +488,25 @@ initializer.
 </remarks>
 <param name="resourceName">
 resource path to load the template from
+</param>
+</member>
+
+<member name='WidgetClass.SetTemplateScope(GISharp.Lib.Gtk.IBuilderScope)'>
+<summary>
+Overrides the default scope to be used when parsing the class template.
+</summary>
+<remarks>
+<para>
+This function is intended for language bindings.
+</para>
+<para>
+Note that this must be called from a composite widget classes class
+initializer after calling <c>Gtk.WidgetClass.set_template</c>.
+</para>
+</remarks>
+<param name="scope">
+`GtkBuilderScope` to use when loading
+  the class template
 </param>
 </member>
 

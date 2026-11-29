@@ -1,0 +1,317 @@
+<declaration>
+
+<member name='UnmanagedStruct.Parent'>
+</member>
+
+<member name='Popover.DefaultWidget'>
+<summary>
+The default widget inside the popover.
+</summary>
+</member>
+
+<member name='Popover.Autohide'>
+<summary>
+Returns whether the popover is modal.
+</summary>
+<remarks>
+<para>
+See <see cref="Popover.Autohide"/> for the
+implications of this.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Popover.CascadePopdown'>
+<summary>
+Returns whether the popover will close after a modal child is closed.
+</summary>
+</member>
+
+<member name='Popover.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='Popover.HasArrow'>
+<summary>
+Gets whether this popover is showing an arrow
+pointing at the widget that it is relative to.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Popover.MnemonicsVisible'>
+<summary>
+Gets whether mnemonics are visible.
+</summary>
+</member>
+
+<member name='Popover.Position'>
+<summary>
+Returns the preferred position of this instance.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="PositionType.Bottom"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Popover.Popover()'>
+<summary>
+Creates a new `GtkPopover`.
+</summary>
+</member>
+
+<member name='ActivateDefaultSignalHandler'>
+<summary>
+Emitted whend the user activates the default widget.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is &lt;kbd&gt;Enter&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="popover">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Popover.ActivateDefaultSignal'>
+<seealso cref="ActivateDefaultSignalHandler"/>
+</member>
+
+<member name='ClosedSignalHandler'>
+<summary>
+Emitted when the popover is closed.
+</summary>
+<param name="popover">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Popover.ClosedSignal'>
+<seealso cref="ClosedSignalHandler"/>
+</member>
+
+<member name='Popover.GetOffset(int,int)'>
+<summary>
+Gets the offset previous set with <see cref="Popover.SetOffset(int,int)"/>.
+</summary>
+<param name="xOffset">
+a location for the x_offset
+</param>
+<param name="yOffset">
+a location for the y_offset
+</param>
+</member>
+
+<member name='Popover.Popdown()'>
+<summary>
+Pops this instance down.
+</summary>
+<remarks>
+<para>
+This may have the side-effect of closing a parent popover
+as well. See <see cref="Popover.CascadePopdown"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Popover.Popup()'>
+<summary>
+Pops this instance up.
+</summary>
+</member>
+
+<member name='Popover.Present()'>
+<summary>
+Allocate a size for the `GtkPopover`.
+</summary>
+<remarks>
+<para>
+This function needs to be called in size-allocate by widgets
+who have a `GtkPopover` as child. When using a layout manager,
+this is happening automatically.
+</para>
+<para>
+To make a popover appear on screen, use <see cref="Popover.Popup()"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Popover.SetDefaultWidget(GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Sets the default widget of a `GtkPopover`.
+</summary>
+<remarks>
+<para>
+The default widget is the widget that’s activated when the user
+presses Enter in a dialog (for example). This function sets or
+unsets the default widget for a `GtkPopover`.
+</para>
+</remarks>
+<param name="widget">
+a child widget of this instance to set as
+  the default, or <c>null</c> to unset the default widget for the popover
+</param>
+</member>
+
+<member name='Popover.SetOffset(int,int)'>
+<summary>
+Sets the offset to use when calculating the position
+of the popover.
+</summary>
+<remarks>
+<para>
+These values are used when preparing the <c>Gdk.PopupLayout</c>
+for positioning the popover.
+</para>
+</remarks>
+<param name="xOffset">
+the x offset to adjust the position by
+</param>
+<param name="yOffset">
+the y offset to adjust the position by
+</param>
+</member>
+
+<member name='Popover.DoActivateDefault()'>
+</member>
+
+<member name='Popover.DoClosed()'>
+</member>
+
+<member name='Popover'>
+<summary>
+Presents a bubble-like popup.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="popover-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkPopover" src="popover.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It is primarily meant to provide context-dependent information
+or options. Popovers are attached to a parent widget. The parent widget
+must support popover children, as <see cref="MenuButton"/> and
+<see cref="PopoverMenuBar"/> do. If you want to make a custom widget that
+has an attached popover, you need to call <see cref="Popover.Present()"/>
+in your <c>Gtk.Widget.size_allocate</c> vfunc, in order to update the
+positioning of the popover.
+</para>
+<para>
+The position of a popover relative to the widget it is attached to
+can also be changed with <see cref="Popover.Position"/>. By default,
+it points to the whole widget area, but it can be made to point to
+a specific area using <c>Gtk.Popover.set_pointing_to</c>.
+</para>
+<para>
+By default, `GtkPopover` performs a grab, in order to ensure input
+events get redirected to it while it is shown, and also so the popover
+is dismissed in the expected situations (clicks outside the popover,
+or the Escape key being pressed). If no such modal behavior is desired
+on a popover, <see cref="Popover.Autohide"/> may be called on it to
+tweak its behavior.
+</para>
+<para>
+## GtkPopover as menu replacement
+</para>
+<para>
+`GtkPopover` is often used to replace menus. The best way to do this
+is to use the <see cref="PopoverMenu"/> subclass which supports being
+populated from a `GMenuModel` with <c>Gtk.PopoverMenu.new_from_model</c>.
+</para>
+<para>
+```xml
+&lt;section&gt;
+  &lt;attribute name="display-hint"&gt;horizontal-buttons&lt;/attribute&gt;
+  &lt;item&gt;
+    &lt;attribute name="label"&gt;Cut&lt;/attribute&gt;
+    &lt;attribute name="action"&gt;app.cut&lt;/attribute&gt;
+    &lt;attribute name="verb-icon"&gt;edit-cut-symbolic&lt;/attribute&gt;
+  &lt;/item&gt;
+  &lt;item&gt;
+    &lt;attribute name="label"&gt;Copy&lt;/attribute&gt;
+    &lt;attribute name="action"&gt;app.copy&lt;/attribute&gt;
+    &lt;attribute name="verb-icon"&gt;edit-copy-symbolic&lt;/attribute&gt;
+  &lt;/item&gt;
+  &lt;item&gt;
+    &lt;attribute name="label"&gt;Paste&lt;/attribute&gt;
+    &lt;attribute name="action"&gt;app.paste&lt;/attribute&gt;
+    &lt;attribute name="verb-icon"&gt;edit-paste-symbolic&lt;/attribute&gt;
+  &lt;/item&gt;
+&lt;/section&gt;
+```
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkPopover` supports the following keyboard shortcuts:
+</para>
+<para>
+- &lt;kbd&gt;Escape&lt;/kbd&gt; closes the popover.
+- &lt;kbd&gt;Alt&lt;/kbd&gt; makes the mnemonics visible.
+</para>
+<para>
+The following signals have default keybindings:
+</para>
+<para>
+- <see cref="Popover.ActivateDefaultSignal"/>
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+popover.background[.menu]
+├── arrow
+╰── contents
+    ╰── &lt;child&gt;
+```
+</para>
+<para>
+`GtkPopover` has a main node with name `popover`, an arrow with name `arrow`,
+and another node for the content named `contents`. The `popover` node always
+gets the `.background` style class. It also gets the `.menu` style class
+if the popover is menu-like, e.g. is a <see cref="PopoverMenu"/>.
+</para>
+<para>
+Particular uses of `GtkPopover`, such as touch selection popups or
+magnifiers in `GtkEntry` or `GtkTextView` get style classes like
+`.touch-selection` or `.magnifier` to differentiate from plain popovers.
+</para>
+<para>
+When styling a popover directly, the `popover` node should usually
+not have any background. The visible part of the popover can have
+a shadow. To specify it in CSS, set the box-shadow of the `contents` node.
+</para>
+<para>
+Note that, in order to accomplish appropriate arrow visuals, `GtkPopover`
+uses custom drawing for the `arrow` node. This makes it possible for the
+arrow to change its shape dynamically, but it also limits the possibilities
+of styling it using CSS. In particular, the `arrow` gets drawn over the
+`content` node's border and shadow, so they look like one shape, which
+means that the border width of the `content` node and the `arrow` node should
+be the same. The arrow also does not support any border shape other than
+solid, no border-radius, only one border width (border-bottom-width is
+used) and no box-shadow.
+</para>
+</remarks>
+</member>
+
+</declaration>

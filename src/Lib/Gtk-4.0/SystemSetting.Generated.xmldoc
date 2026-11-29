@@ -2,13 +2,13 @@
 
 <member name='SystemSetting.Dpi'>
 <summary>
-the <c>Gtk.Settings:gtk-xft-dpi</c> setting has changed
+the <see cref="Settings.GtkXftDpi"/> setting has changed
 </summary>
 </member>
 
 <member name='SystemSetting.FontName'>
 <summary>
-The <c>Gtk.Settings:gtk-font-name</c> setting has changed
+The <see cref="Settings.GtkFontName"/> setting has changed
 </summary>
 </member>
 
@@ -16,11 +16,11 @@ The <c>Gtk.Settings:gtk-font-name</c> setting has changed
 <summary>
 The font configuration has changed in a way that
   requires text to be redrawn. This can be any of the
-  <c>Gtk.Settings:gtk-xft-antialias</c>,
-  <c>Gtk.Settings:gtk-xft-hinting</c>,
-  <c>Gtk.Settings:gtk-xft-hintstyle</c>,
-  <c>Gtk.Settings:gtk-xft-rgba</c> or
-  <c>Gtk.Settings:gtk-fontconfig-timestamp</c> settings
+  <see cref="Settings.GtkXftAntialias"/>,
+  <see cref="Settings.GtkXftHinting"/>,
+  <see cref="Settings.GtkXftHintstyle"/>,
+  <see cref="Settings.GtkXftRgba"/> or
+  <see cref="Settings.GtkFontconfigTimestamp"/> settings
 </summary>
 </member>
 
@@ -48,7 +48,7 @@ The values indicate which system setting has changed.
 Widgets may need to drop caches, or react otherwise.
 </para>
 <para>
-Most of the values correspond to <c>Settings</c> properties.
+Most of the values correspond to <see cref="Settings"/> properties.
 </para>
 <para>
 More values may be added over time.

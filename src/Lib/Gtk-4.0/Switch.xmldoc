@@ -1,0 +1,135 @@
+<declaration>
+
+<member name='Switch.Active'>
+<summary>
+Gets whether the `GtkSwitch` is in its “on” or “off” state.
+</summary>
+</member>
+
+<member name='Switch.State'>
+<summary>
+Gets the underlying state of the `GtkSwitch`.
+</summary>
+</member>
+
+<member name='Switch.Switch()'>
+<summary>
+Creates a new `GtkSwitch` widget.
+</summary>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted to animate the switch.
+</summary>
+<remarks>
+<para>
+Applications should never connect to this signal,
+but use the <see cref="Switch.Active"/> property.
+</para>
+</remarks>
+<param name="switch">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Switch.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='StateSetSignalHandler'>
+<summary>
+Emitted to change the underlying state.
+</summary>
+<remarks>
+<para>
+The ::state-set signal is emitted when the user changes the switch
+position. The default handler calls <see cref="Switch.State"/> with the
+value of <paramref name="state"/>.
+</para>
+<para>
+To implement delayed state change, applications can connect to this
+signal, initiate the change of the underlying state, and call
+<see cref="Switch.State"/> when the underlying state change is
+complete. The signal handler should return <c>true</c> to prevent the
+default handler from running.
+</para>
+</remarks>
+<param name="switch">
+the instance on which the signal was invoked
+</param>
+<param name="state">
+the new state of the switch
+</param>
+<returns>
+<c>true</c> to stop the signal emission
+</returns>
+</member>
+
+<member name='Switch.StateSetSignal'>
+<seealso cref="StateSetSignalHandler"/>
+</member>
+
+<member name='Switch'>
+<summary>
+Shows a "light switch" that has two states: on or off.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="switch-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkSwitch" src="switch.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The user can control which state should be active by clicking the
+empty area, or by dragging the slider.
+</para>
+<para>
+`GtkSwitch` can also express situations where the underlying state changes
+with a delay. In this case, the slider position indicates the user's recent
+change (represented by the <see cref="Switch.Active"/> property), while the
+trough color indicates the present underlying state (represented by the
+<see cref="Switch.State"/> property).
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="switch-state-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="GtkSwitch with delayed state change" src="switch-state.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+See <see cref="Switch.StateSetSignal"/> for details.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkSwitch` supports pan and drag gestures to move the slider.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+switch
+├── image
+├── image
+╰── slider
+```
+</para>
+<para>
+`GtkSwitch` has four css nodes, the main node with the name switch and
+subnodes for the slider and the on and off images. Neither of them is
+using any style classes.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkSwitch` uses the <see cref="AccessibleRole.Switch"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

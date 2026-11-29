@@ -1,0 +1,187 @@
+<declaration>
+
+<member name='IScrollable.Hadjustment'>
+<summary>
+Horizontal `GtkAdjustment` of the scrollable widget.
+</summary>
+<remarks>
+<para>
+This adjustment is shared between the scrollable widget and its parent.
+</para>
+</remarks>
+</member>
+
+<member name='IScrollable.HscrollPolicy'>
+<summary>
+Determines when horizontal scrolling should start.
+</summary>
+</member>
+
+<member name='IScrollable.Vadjustment'>
+<summary>
+Vertical `GtkAdjustment` of the scrollable widget.
+</summary>
+<remarks>
+<para>
+This adjustment is shared between the scrollable widget and its parent.
+</para>
+</remarks>
+</member>
+
+<member name='IScrollable.VscrollPolicy'>
+<summary>
+Determines when vertical scrolling should start.
+</summary>
+</member>
+
+<member name='IScrollable'>
+<summary>
+An interface for widgets with native scrolling ability.
+</summary>
+<remarks>
+<para>
+To implement this interface you should override the
+<see cref="IScrollable.Hadjustment"/> and
+<see cref="IScrollable.Vadjustment"/> properties.
+</para>
+<para>
+## Creating a scrollable widget
+</para>
+<para>
+All scrollable widgets should do the following.
+</para>
+<para>
+- When a parent widget sets the scrollable child widget’s adjustments,
+  the widget should connect to the <see cref="Adjustment.ValueChangedSignal"/>
+  signal. The child widget should then populate the adjustments’ properties
+  as soon as possible, which usually means queueing an allocation right away
+  and populating the properties in the <c>Gtk.Widget.size_allocate</c>
+  implementation.
+</para>
+<para>
+- Because its preferred size is the size for a fully expanded widget,
+  the scrollable widget must be able to cope with underallocations.
+  This means that it must accept any value passed to its
+  <c>Gtk.Widget.size_allocate</c> implementation.
+</para>
+<para>
+- When the parent allocates space to the scrollable child widget,
+  the widget must ensure the adjustments’ property values are correct and up
+  to date, for example using <see cref="Adjustment.Configure(double,double,double,double,double,double)"/>.
+</para>
+<para>
+- When any of the adjustments emits the <see cref="Adjustment.ValueChangedSignal"/>
+  signal, the scrollable widget should scroll its contents.
+</para>
+</remarks>
+</member>
+
+<member name='Scrollable.GetHadjustment(GISharp.Lib.Gtk.IScrollable)'>
+<summary>
+Retrieves the `GtkAdjustment` used for horizontal scrolling.
+</summary>
+<param name="scrollable">
+a `GtkScrollable`
+</param>
+<returns>
+horizontal `GtkAdjustment`.
+</returns>
+</member>
+
+<member name='Scrollable.GetHscrollPolicy(GISharp.Lib.Gtk.IScrollable)'>
+<summary>
+Gets the horizontal `GtkScrollablePolicy`.
+</summary>
+<param name="scrollable">
+a `GtkScrollable`
+</param>
+<returns>
+The horizontal `GtkScrollablePolicy`.
+</returns>
+</member>
+
+<member name='Scrollable.GetVadjustment(GISharp.Lib.Gtk.IScrollable)'>
+<summary>
+Retrieves the `GtkAdjustment` used for vertical scrolling.
+</summary>
+<param name="scrollable">
+a `GtkScrollable`
+</param>
+<returns>
+vertical `GtkAdjustment`.
+</returns>
+</member>
+
+<member name='Scrollable.GetVscrollPolicy(GISharp.Lib.Gtk.IScrollable)'>
+<summary>
+Gets the vertical `GtkScrollablePolicy`.
+</summary>
+<param name="scrollable">
+a `GtkScrollable`
+</param>
+<returns>
+The vertical `GtkScrollablePolicy`.
+</returns>
+</member>
+
+<member name='Scrollable.SetHadjustment(GISharp.Lib.Gtk.IScrollable,GISharp.Lib.Gtk.Adjustment?)'>
+<summary>
+Sets the horizontal adjustment of the `GtkScrollable`.
+</summary>
+<param name="scrollable">
+a `GtkScrollable`
+</param>
+<param name="hadjustment">
+a `GtkAdjustment`
+</param>
+</member>
+
+<member name='Scrollable.SetHscrollPolicy(GISharp.Lib.Gtk.IScrollable,GISharp.Lib.Gtk.ScrollablePolicy)'>
+<summary>
+Sets the `GtkScrollablePolicy`.
+</summary>
+<remarks>
+<para>
+The policy determines whether horizontal scrolling should start
+below the minimum width or below the natural width.
+</para>
+</remarks>
+<param name="scrollable">
+a `GtkScrollable`
+</param>
+<param name="policy">
+the horizontal `GtkScrollablePolicy`
+</param>
+</member>
+
+<member name='Scrollable.SetVadjustment(GISharp.Lib.Gtk.IScrollable,GISharp.Lib.Gtk.Adjustment?)'>
+<summary>
+Sets the vertical adjustment of the `GtkScrollable`.
+</summary>
+<param name="scrollable">
+a `GtkScrollable`
+</param>
+<param name="vadjustment">
+a `GtkAdjustment`
+</param>
+</member>
+
+<member name='Scrollable.SetVscrollPolicy(GISharp.Lib.Gtk.IScrollable,GISharp.Lib.Gtk.ScrollablePolicy)'>
+<summary>
+Sets the `GtkScrollablePolicy`.
+</summary>
+<remarks>
+<para>
+The policy determines whether vertical scrolling should start
+below the minimum height or below the natural height.
+</para>
+</remarks>
+<param name="scrollable">
+a `GtkScrollable`
+</param>
+<param name="policy">
+the vertical `GtkScrollablePolicy`
+</param>
+</member>
+
+</declaration>

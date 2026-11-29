@@ -1,0 +1,153 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+<summary>
+The object class structure needs to be the first.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.InsertText'>
+<summary>
+The class handler for the `GtkTextBuffer::insert-text` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.InsertPaintable'>
+<summary>
+The class handler for the `GtkTextBuffer::insert-paintable` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.InsertChildAnchor'>
+<summary>
+The class handler for the `GtkTextBuffer::insert-child-anchor` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.DeleteRange'>
+<summary>
+The class handler for the `GtkTextBuffer::delete-range` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Changed'>
+<summary>
+The class handler for the `GtkTextBuffer::changed` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ModifiedChanged'>
+<summary>
+The class handler for the `GtkTextBuffer::modified-changed` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.MarkSet'>
+<summary>
+The class handler for the `GtkTextBuffer::mark-set` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.MarkDeleted'>
+<summary>
+The class handler for the `GtkTextBuffer::mark-deleted` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ApplyTag'>
+<summary>
+The class handler for the `GtkTextBuffer::apply-tag` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.RemoveTag'>
+<summary>
+The class handler for the `GtkTextBuffer::remove-tag` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.BeginUserAction'>
+<summary>
+The class handler for the `GtkTextBuffer::begin-user-action` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.EndUserAction'>
+<summary>
+The class handler for the `GtkTextBuffer::end-user-action` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.PasteDone'>
+<summary>
+The class handler for the `GtkTextBuffer::paste-done` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Undo'>
+<summary>
+The class handler for the `GtkTextBuffer::undo` signal
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Redo'>
+<summary>
+The class handler for the `GtkTextBuffer::redo` signal
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved1'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved2'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved3'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved4'>
+</member>
+
+<member name='_InsertText'>
+</member>
+
+<member name='_InsertPaintable'>
+</member>
+
+<member name='_DeleteRange'>
+</member>
+
+<member name='_Changed'>
+</member>
+
+<member name='_ModifiedChanged'>
+</member>
+
+<member name='_ApplyTag'>
+</member>
+
+<member name='_RemoveTag'>
+</member>
+
+<member name='_BeginUserAction'>
+</member>
+
+<member name='_EndUserAction'>
+</member>
+
+<member name='_PasteDone'>
+</member>
+
+<member name='_Undo'>
+</member>
+
+<member name='_Redo'>
+</member>
+
+<member name='TextBufferClass'>
+<summary>
+The class structure for `GtkTextBuffer`.
+</summary>
+</member>
+
+</declaration>

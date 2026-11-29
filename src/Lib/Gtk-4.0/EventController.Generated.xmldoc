@@ -1,0 +1,98 @@
+<declaration>
+
+<member name='EventController.CurrentEventState'>
+<summary>
+Returns the modifier state of the event that is currently being
+handled by the controller.
+</summary>
+<remarks>
+<para>
+At other times, 0 is returned.
+</para>
+</remarks>
+</member>
+
+<member name='EventController.CurrentEventTime'>
+<summary>
+Returns the timestamp of the event that is currently being
+handled by the controller.
+</summary>
+<remarks>
+<para>
+At other times, 0 is returned.
+</para>
+</remarks>
+</member>
+
+<member name='EventController.Name'>
+<summary>
+Gets the name of this instance.
+</summary>
+</member>
+
+<member name='EventController.PropagationLimit'>
+<summary>
+Gets the propagation limit of the event controller.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="PropagationLimit.SameNative"/>.
+</para>
+</remarks>
+</member>
+
+<member name='EventController.PropagationPhase'>
+<summary>
+Gets the propagation phase at which this instance handles events.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="PropagationPhase.Bubble"/>.
+</para>
+</remarks>
+</member>
+
+<member name='EventController.Widget'>
+<summary>
+Returns the `GtkWidget` this controller relates to.
+</summary>
+</member>
+
+<member name='EventController.Reset()'>
+<summary>
+Resets this instance to a clean state.
+</summary>
+</member>
+
+<member name='EventController.SetStaticName(string?)'>
+<summary>
+Sets a name on the controller that can be used for debugging.
+</summary>
+<param name="name">
+a name for this instance, must be a static string
+</param>
+</member>
+
+<member name='EventController'>
+<summary>
+The base class for event controllers.
+</summary>
+<remarks>
+<para>
+These are ancillary objects associated to widgets, which react
+to `GdkEvents`, and possibly trigger actions as a consequence.
+</para>
+<para>
+Event controllers are added to a widget with
+<see cref="Widget.AddController(GISharp.Lib.Gtk.EventController)"/>. It is rarely necessary to
+explicitly remove a controller with <see cref="Widget.RemoveController(GISharp.Lib.Gtk.EventController)"/>.
+</para>
+<para>
+See the chapter on [input handling](input-handling.html) for
+an overview of the basic concepts, such as the capture and bubble
+phases of event propagation.
+</para>
+</remarks>
+</member>
+
+</declaration>

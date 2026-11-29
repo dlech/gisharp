@@ -1,0 +1,1002 @@
+<declaration>
+
+<member name='Notebook.EnablePopup'>
+<summary>
+If <c>true</c>, pressing the right mouse button on the notebook shows a page switching menu.
+</summary>
+</member>
+
+<member name='Notebook.CurrentPage'>
+<summary>
+Returns the page number of the current page.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Notebook.GroupName'>
+<summary>
+Gets the current group name for this instance.
+</summary>
+</member>
+
+<member name='Notebook.NPages'>
+<summary>
+Gets the number of pages in a notebook.
+</summary>
+</member>
+
+<member name='Notebook.Pages'>
+<summary>
+Returns a `GListModel` that contains the pages of the notebook.
+</summary>
+<remarks>
+<para>
+This can be used to keep an up-to-date view. The model also
+implements <c>Gtk.SelectionModel</c> and can be used to track
+and modify the visible page.
+</para>
+</remarks>
+</member>
+
+<member name='Notebook.Scrollable'>
+<summary>
+Returns whether the tab label area has arrows for scrolling.
+</summary>
+</member>
+
+<member name='Notebook.ShowBorder'>
+<summary>
+Returns whether a bevel will be drawn around the notebook pages.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Notebook.ShowTabs'>
+<summary>
+Returns whether the tabs of the notebook are shown.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Notebook.TabPos'>
+<summary>
+Gets the edge at which the tabs are drawn.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="PositionType.Top"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Notebook.Notebook()'>
+<summary>
+Creates a new `GtkNotebook` widget with no pages.
+</summary>
+</member>
+
+<member name='ChangeCurrentPageSignalHandler'>
+<summary>
+Emitted when the current page should be changed.
+</summary>
+<remarks>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Alt&lt;/kbd&gt;+&lt;kbd&gt;PgUp&lt;/kbd&gt;,
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Alt&lt;/kbd&gt;+&lt;kbd&gt;PgDn&lt;/kbd&gt;,
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;PgUp&lt;/kbd&gt; and &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;PgDn&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="notebook">
+the instance on which the signal was invoked
+</param>
+<param name="page">
+the page index
+</param>
+<returns>
+whether the page was changed
+</returns>
+</member>
+
+<member name='Notebook.ChangeCurrentPageSignal'>
+<seealso cref="ChangeCurrentPageSignalHandler"/>
+</member>
+
+<member name='CreateWindowSignalHandler'>
+<summary>
+The ::create-window signal is emitted when a detachable
+tab is dropped on the root window.
+</summary>
+<remarks>
+<para>
+A handler for this signal can create a window containing
+a notebook where the tab will be attached. It is also
+responsible for moving/resizing the window and adding the
+necessary properties to the notebook (e.g. the
+`GtkNotebook`:group-name ).
+</para>
+</remarks>
+<param name="notebook">
+the instance on which the signal was invoked
+</param>
+<param name="page">
+the tab of this instance that is being detached
+</param>
+<returns>
+a `GtkNotebook` that
+  <paramref name="page"/> should be added to
+</returns>
+</member>
+
+<member name='Notebook.CreateWindowSignal'>
+<seealso cref="CreateWindowSignalHandler"/>
+</member>
+
+<member name='FocusTabSignalHandler'>
+<summary>
+Emitted when a tab should be focused.
+</summary>
+<param name="notebook">
+the instance on which the signal was invoked
+</param>
+<param name="tab">
+the notebook tab
+</param>
+<returns>
+whether the tab has been focused
+</returns>
+</member>
+
+<member name='Notebook.FocusTabSignal'>
+<seealso cref="FocusTabSignalHandler"/>
+</member>
+
+<member name='MoveFocusOutSignalHandler'>
+<summary>
+Emitted when focus was moved out.
+</summary>
+<remarks>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Tab&lt;/kbd&gt;,
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Tab&lt;/kbd&gt;,
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;←&lt;/kbd&gt;, &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;→&lt;/kbd&gt;,
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;↑&lt;/kbd&gt; and &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;↓&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="notebook">
+the instance on which the signal was invoked
+</param>
+<param name="direction">
+the direction to move the focus
+</param>
+</member>
+
+<member name='Notebook.MoveFocusOutSignal'>
+<seealso cref="MoveFocusOutSignalHandler"/>
+</member>
+
+<member name='PageAddedSignalHandler'>
+<summary>
+the ::page-added signal is emitted in the notebook
+right after a page is added to the notebook.
+</summary>
+<param name="notebook">
+the instance on which the signal was invoked
+</param>
+<param name="child">
+the child `GtkWidget` affected
+</param>
+<param name="pageNum">
+the new page number for <paramref name="child"/>
+</param>
+</member>
+
+<member name='Notebook.PageAddedSignal'>
+<seealso cref="PageAddedSignalHandler"/>
+</member>
+
+<member name='PageRemovedSignalHandler'>
+<summary>
+the ::page-removed signal is emitted in the notebook
+right after a page is removed from the notebook.
+</summary>
+<param name="notebook">
+the instance on which the signal was invoked
+</param>
+<param name="child">
+the child `GtkWidget` affected
+</param>
+<param name="pageNum">
+the <paramref name="child"/> page number
+</param>
+</member>
+
+<member name='Notebook.PageRemovedSignal'>
+<seealso cref="PageRemovedSignalHandler"/>
+</member>
+
+<member name='PageReorderedSignalHandler'>
+<summary>
+the ::page-reordered signal is emitted in the notebook
+right after a page has been reordered.
+</summary>
+<param name="notebook">
+the instance on which the signal was invoked
+</param>
+<param name="child">
+the child `GtkWidget` affected
+</param>
+<param name="pageNum">
+the new page number for <paramref name="child"/>
+</param>
+</member>
+
+<member name='Notebook.PageReorderedSignal'>
+<seealso cref="PageReorderedSignalHandler"/>
+</member>
+
+<member name='ReorderTabSignalHandler'>
+<summary>
+Emitted when the tab should be reordered.
+</summary>
+<remarks>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Alt&lt;/kbd&gt;+&lt;kbd&gt;Home&lt;/kbd&gt;, &lt;kbd&gt;Alt&lt;/kbd&gt;+&lt;kbd&gt;End&lt;/kbd&gt;,
+&lt;kbd&gt;Alt&lt;/kbd&gt;+&lt;kbd&gt;PgUp&lt;/kbd&gt;, &lt;kbd&gt;Alt&lt;/kbd&gt;+&lt;kbd&gt;PgDn&lt;/kbd&gt;,
+&lt;kbd&gt;Alt&lt;/kbd&gt;+&lt;kbd&gt;←&lt;/kbd&gt;, &lt;kbd&gt;Alt&lt;/kbd&gt;+&lt;kbd&gt;→&lt;/kbd&gt;,
+&lt;kbd&gt;Alt&lt;/kbd&gt;+&lt;kbd&gt;↑&lt;/kbd&gt; and &lt;kbd&gt;Alt&lt;/kbd&gt;+&lt;kbd&gt;↓&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="notebook">
+the instance on which the signal was invoked
+</param>
+<param name="direction">
+the direction to move the tab
+</param>
+<param name="moveToLast">
+whether to move to the last position
+</param>
+<returns>
+whether the tab was moved.
+</returns>
+</member>
+
+<member name='Notebook.ReorderTabSignal'>
+<seealso cref="ReorderTabSignalHandler"/>
+</member>
+
+<member name='SelectPageSignalHandler'>
+<summary>
+Emitted when a page should be selected.
+</summary>
+<remarks>
+<para>
+The default binding for this signal is &lt;kbd&gt;␣&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="notebook">
+the instance on which the signal was invoked
+</param>
+<param name="moveFocus">
+whether to move focus
+</param>
+<returns>
+whether the page was selected
+</returns>
+</member>
+
+<member name='Notebook.SelectPageSignal'>
+<seealso cref="SelectPageSignalHandler"/>
+</member>
+
+<member name='SwitchPageSignalHandler'>
+<summary>
+Emitted when the user or a function changes the current page.
+</summary>
+<param name="notebook">
+the instance on which the signal was invoked
+</param>
+<param name="page">
+the new current page
+</param>
+<param name="pageNum">
+the index of the page
+</param>
+</member>
+
+<member name='Notebook.SwitchPageSignal'>
+<seealso cref="SwitchPageSignalHandler"/>
+</member>
+
+<member name='Notebook.AppendPage(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Appends a page to this instance.
+</summary>
+<param name="child">
+the `GtkWidget` to use as the contents of the page
+</param>
+<param name="tabLabel">
+the `GtkWidget` to be used as the label
+  for the page, or <c>null</c> to use the default label, “page N”
+</param>
+<returns>
+the index (starting from 0) of the appended
+  page in the notebook, or -1 if function fails
+</returns>
+</member>
+
+<member name='Notebook.AppendPageMenu(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?,GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Appends a page to this instance, specifying the widget to use as the
+label in the popup menu.
+</summary>
+<param name="child">
+the `GtkWidget` to use as the contents of the page
+</param>
+<param name="tabLabel">
+the `GtkWidget` to be used as the label
+  for the page, or <c>null</c> to use the default label, “page N”
+</param>
+<param name="menuLabel">
+the widget to use as a label for the
+  page-switch menu, if that is enabled. If <c>null</c>, and <paramref name="tabLabel"/>
+  is a `GtkLabel` or <c>null</c>, then the menu label will be a newly
+  created label with the same text as <paramref name="tabLabel"/>; if <paramref name="tabLabel"/>
+  is not a `GtkLabel`, <paramref name="menuLabel"/> must be specified if the
+  page-switch menu is to be used.
+</param>
+<returns>
+the index (starting from 0) of the appended
+  page in the notebook, or -1 if function fails
+</returns>
+</member>
+
+<member name='Notebook.DetachTab(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes the child from the notebook.
+</summary>
+<remarks>
+<para>
+This function is very similar to <see cref="Notebook.RemovePage(int)"/>,
+but additionally informs the notebook that the removal
+is happening as part of a tab DND operation, which should
+not be cancelled.
+</para>
+</remarks>
+<param name="child">
+a child
+</param>
+</member>
+
+<member name='Notebook.GetActionWidget(GISharp.Lib.Gtk.PackType)'>
+<summary>
+Gets one of the action widgets.
+</summary>
+<remarks>
+<para>
+See <see cref="Notebook.SetActionWidget(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.PackType)"/>.
+</para>
+</remarks>
+<param name="packType">
+pack type of the action widget to receive
+</param>
+<returns>
+The action widget
+  with the given <paramref name="packType"/> or <c>null</c> when this action
+  widget has not been set
+</returns>
+</member>
+
+<member name='Notebook.GetMenuLabel(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Retrieves the menu label widget of the page containing <paramref name="child"/>.
+</summary>
+<param name="child">
+a widget contained in a page of this instance
+</param>
+<returns>
+the menu label, or <c>null</c>
+  if the notebook page does not have a menu label other than
+  the default (the tab label).
+</returns>
+</member>
+
+<member name='Notebook.GetMenuLabelText(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Retrieves the text of the menu label for the page containing
+<paramref name="child"/>.
+</summary>
+<param name="child">
+the child widget of a page of the notebook.
+</param>
+<returns>
+the text of the tab label, or <c>null</c> if
+  the widget does not have a menu label other than the default
+  menu label, or the menu label widget is not a `GtkLabel`.
+  The string is owned by the widget and must not be freed.
+</returns>
+</member>
+
+<member name='Notebook.GetNthPage(int)'>
+<summary>
+Returns the child widget contained in page number <paramref name="pageNum"/>.
+</summary>
+<param name="pageNum">
+the index of a page in the notebook, or -1
+  to get the last page
+</param>
+<returns>
+the child widget, or <c>null</c> if <paramref name="pageNum"/>
+is out of bounds
+</returns>
+</member>
+
+<member name='Notebook.GetPage(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Returns the `GtkNotebookPage` for <paramref name="child"/>.
+</summary>
+<param name="child">
+a child of this instance
+</param>
+<returns>
+the `GtkNotebookPage` for <paramref name="child"/>
+</returns>
+</member>
+
+<member name='Notebook.GetTabDetachable(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Returns whether the tab contents can be detached from this instance.
+</summary>
+<param name="child">
+a child `GtkWidget`
+</param>
+<returns>
+<c>true</c> if the tab is detachable.
+</returns>
+</member>
+
+<member name='Notebook.GetTabLabel(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Returns the tab label widget for the page <paramref name="child"/>.
+</summary>
+<remarks>
+<para>
+<c>null</c> is returned if <paramref name="child"/> is not in this instance or
+if no tab label has specifically been set for <paramref name="child"/>.
+</para>
+</remarks>
+<param name="child">
+the page
+</param>
+<returns>
+the tab label
+</returns>
+</member>
+
+<member name='Notebook.GetTabLabelText(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Retrieves the text of the tab label for the page containing
+<paramref name="child"/>.
+</summary>
+<param name="child">
+a widget contained in a page of this instance
+</param>
+<returns>
+the text of the tab label, or <c>null</c> if
+  the tab label widget is not a `GtkLabel`. The string is owned
+  by the widget and must not be freed.
+</returns>
+</member>
+
+<member name='Notebook.GetTabReorderable(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Gets whether the tab can be reordered via drag and drop or not.
+</summary>
+<param name="child">
+a child `GtkWidget`
+</param>
+<returns>
+<c>true</c> if the tab is reorderable.
+</returns>
+</member>
+
+<member name='Notebook.InsertPage(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?,int)'>
+<summary>
+Insert a page into this instance at the given position.
+</summary>
+<param name="child">
+the `GtkWidget` to use as the contents of the page
+</param>
+<param name="tabLabel">
+the `GtkWidget` to be used as the label
+  for the page, or <c>null</c> to use the default label, “page N”
+</param>
+<param name="position">
+the index (starting at 0) at which to insert the page,
+  or -1 to append the page after all other pages
+</param>
+<returns>
+the index (starting from 0) of the inserted
+  page in the notebook, or -1 if function fails
+</returns>
+</member>
+
+<member name='Notebook.InsertPageMenu(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?,GISharp.Lib.Gtk.Widget?,int)'>
+<summary>
+Insert a page into this instance at the given position, specifying
+the widget to use as the label in the popup menu.
+</summary>
+<param name="child">
+the `GtkWidget` to use as the contents of the page
+</param>
+<param name="tabLabel">
+the `GtkWidget` to be used as the label
+  for the page, or <c>null</c> to use the default label, “page N”
+</param>
+<param name="menuLabel">
+the widget to use as a label for the
+  page-switch menu, if that is enabled. If <c>null</c>, and <paramref name="tabLabel"/>
+  is a `GtkLabel` or <c>null</c>, then the menu label will be a newly
+  created label with the same text as <paramref name="tabLabel"/>; if <paramref name="tabLabel"/>
+  is not a `GtkLabel`, <paramref name="menuLabel"/> must be specified if the
+  page-switch menu is to be used.
+</param>
+<param name="position">
+the index (starting at 0) at which to insert the page,
+  or -1 to append the page after all other pages.
+</param>
+<returns>
+the index (starting from 0) of the inserted
+  page in the notebook
+</returns>
+</member>
+
+<member name='Notebook.NextPage()'>
+<summary>
+Switches to the next page.
+</summary>
+<remarks>
+<para>
+Nothing happens if the current page is the last page.
+</para>
+</remarks>
+</member>
+
+<member name='Notebook.PageNum(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Finds the index of the page which contains the given child
+widget.
+</summary>
+<param name="child">
+a `GtkWidget`
+</param>
+<returns>
+the index of the page containing <paramref name="child"/>, or
+  -1 if <paramref name="child"/> is not in the notebook
+</returns>
+</member>
+
+<member name='Notebook.PopupDisable()'>
+<summary>
+Disables the popup menu.
+</summary>
+</member>
+
+<member name='Notebook.PopupEnable()'>
+<summary>
+Enables the popup menu.
+</summary>
+<remarks>
+<para>
+If the user clicks with the right mouse button on the tab labels,
+a menu with all the pages will be popped up.
+</para>
+</remarks>
+</member>
+
+<member name='Notebook.PrependPage(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Prepends a page to this instance.
+</summary>
+<param name="child">
+the `GtkWidget` to use as the contents of the page
+</param>
+<param name="tabLabel">
+the `GtkWidget` to be used as the label
+  for the page, or <c>null</c> to use the default label, “page N”
+</param>
+<returns>
+the index (starting from 0) of the prepended
+  page in the notebook, or -1 if function fails
+</returns>
+</member>
+
+<member name='Notebook.PrependPageMenu(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?,GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Prepends a page to this instance, specifying the widget to use as the
+label in the popup menu.
+</summary>
+<param name="child">
+the `GtkWidget` to use as the contents of the page
+</param>
+<param name="tabLabel">
+the `GtkWidget` to be used as the label
+  for the page, or <c>null</c> to use the default label, “page N”
+</param>
+<param name="menuLabel">
+the widget to use as a label for the
+  page-switch menu, if that is enabled. If <c>null</c>, and <paramref name="tabLabel"/>
+  is a `GtkLabel` or <c>null</c>, then the menu label will be a newly
+  created label with the same text as <paramref name="tabLabel"/>; if <paramref name="tabLabel"/>
+  is not a `GtkLabel`, <paramref name="menuLabel"/> must be specified if the
+  page-switch menu is to be used.
+</param>
+<returns>
+the index (starting from 0) of the prepended
+  page in the notebook, or -1 if function fails
+</returns>
+</member>
+
+<member name='Notebook.PrevPage()'>
+<summary>
+Switches to the previous page.
+</summary>
+<remarks>
+<para>
+Nothing happens if the current page is the first page.
+</para>
+</remarks>
+</member>
+
+<member name='Notebook.RemovePage(int)'>
+<summary>
+Removes a page from the notebook given its index
+in the notebook.
+</summary>
+<param name="pageNum">
+the index of a notebook page, starting
+  from 0. If -1, the last page will be removed.
+</param>
+</member>
+
+<member name='Notebook.ReorderChild(GISharp.Lib.Gtk.Widget,int)'>
+<summary>
+Reorders the page containing <paramref name="child"/>, so that it appears in position
+<paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="position"/> is greater than or equal to the number of children in
+the list or negative, <paramref name="child"/> will be moved to the end of the list.
+</para>
+</remarks>
+<param name="child">
+the child to move
+</param>
+<param name="position">
+the new position, or -1 to move to the end
+</param>
+</member>
+
+<member name='Notebook.SetActionWidget(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.PackType)'>
+<summary>
+Sets <paramref name="widget"/> as one of the action widgets.
+</summary>
+<remarks>
+<para>
+Depending on the pack type the widget will be placed before
+or after the tabs. You can use a `GtkBox` if you need to pack
+more than one widget on the same side.
+</para>
+</remarks>
+<param name="widget">
+a `GtkWidget`
+</param>
+<param name="packType">
+pack type of the action widget
+</param>
+</member>
+
+<member name='Notebook.SetMenuLabel(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Changes the menu label for the page containing <paramref name="child"/>.
+</summary>
+<param name="child">
+the child widget
+</param>
+<param name="menuLabel">
+the menu label, or <c>null</c> for default
+</param>
+</member>
+
+<member name='Notebook.SetMenuLabelText(GISharp.Lib.Gtk.Widget,string)'>
+<summary>
+Creates a new label and sets it as the menu label of <paramref name="child"/>.
+</summary>
+<param name="child">
+the child widget
+</param>
+<param name="menuText">
+the label text
+</param>
+</member>
+
+<member name='Notebook.SetTabDetachable(GISharp.Lib.Gtk.Widget,bool)'>
+<summary>
+Sets whether the tab can be detached from this instance to another
+notebook or widget.
+</summary>
+<remarks>
+<para>
+Note that two notebooks must share a common group identifier
+(see <see cref="Notebook.GroupName"/>) to allow automatic tabs
+interchange between them.
+</para>
+<para>
+If you want a widget to interact with a notebook through DnD
+(i.e.: accept dragged tabs from it) it must be set as a drop
+destination by adding to it a <see cref="DropTarget"/> controller that accepts
+the GType `GTK_TYPE_NOTEBOOK_PAGE`. The `:value` of said drop target will be
+preloaded with a <see cref="NotebookPage"/> object that corresponds to the
+dropped tab, so you can process the value via `::accept` or `::drop` signals.
+</para>
+<para>
+Note that you should use <see cref="Notebook.DetachTab(GISharp.Lib.Gtk.Widget)"/> instead
+of <see cref="Notebook.RemovePage(int)"/> if you want to remove the tab
+from the source notebook as part of accepting a drop. Otherwise,
+the source notebook will think that the dragged tab was removed
+from underneath the ongoing drag operation, and will initiate a
+drag cancel animation.
+</para>
+<para>
+```c
+static void
+on_drag_data_received (GtkWidget        *widget,
+                       GdkDrop          *drop,
+                       GtkSelectionData *data,
+                       guint             time,
+                       gpointer          user_data)
+{
+  GtkDrag *drag;
+  GtkWidget *notebook;
+  GtkWidget **child;
+</para>
+<para>
+  drag = gtk_drop_get_drag (drop);
+  notebook = g_object_get_data (drag, "gtk-notebook-drag-origin");
+  child = (void*) gtk_selection_data_get_data (data);
+</para>
+<para>
+  // process_widget (*child);
+</para>
+<para>
+  gtk_notebook_detach_tab (GTK_NOTEBOOK (notebook), *child);
+}
+```
+</para>
+<para>
+If you want a notebook to accept drags from other widgets,
+you will have to set your own DnD code to do it.
+</para>
+</remarks>
+<param name="child">
+a child `GtkWidget`
+</param>
+<param name="detachable">
+whether the tab is detachable or not
+</param>
+</member>
+
+<member name='Notebook.SetTabLabel(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Changes the tab label for <paramref name="child"/>.
+</summary>
+<remarks>
+<para>
+If <c>null</c> is specified for <paramref name="tabLabel"/>, then the page will
+have the label “page N”.
+</para>
+</remarks>
+<param name="child">
+the page
+</param>
+<param name="tabLabel">
+the tab label widget to use, or <c>null</c>
+  for default tab label
+</param>
+</member>
+
+<member name='Notebook.SetTabLabelText(GISharp.Lib.Gtk.Widget,string)'>
+<summary>
+Creates a new label and sets it as the tab label for the page
+containing <paramref name="child"/>.
+</summary>
+<param name="child">
+the page
+</param>
+<param name="tabText">
+the label text
+</param>
+</member>
+
+<member name='Notebook.SetTabReorderable(GISharp.Lib.Gtk.Widget,bool)'>
+<summary>
+Sets whether the notebook tab can be reordered
+via drag and drop or not.
+</summary>
+<param name="child">
+a child `GtkWidget`
+</param>
+<param name="reorderable">
+whether the tab is reorderable or not
+</param>
+</member>
+
+<member name='Notebook'>
+<summary>
+Switches between children using tabs.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="notebook-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkNotebook" src="notebook.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+There are many configuration options for `GtkNotebook`. Among
+other things, you can choose on which edge the tabs appear
+(see <see cref="Notebook.TabPos"/>), whether, if there are
+too many tabs to fit the notebook should be made bigger or scrolling
+arrows added (see <see cref="Notebook.Scrollable"/>), and whether
+there will be a popup menu allowing the users to switch pages.
+(see <see cref="Notebook.PopupEnable()"/>).
+</para>
+<para>
+# GtkNotebook as GtkBuildable
+</para>
+<para>
+The `GtkNotebook` implementation of the `GtkBuildable` interface
+supports placing children into tabs by specifying “tab” as the
+“type” attribute of a `&lt;child&gt;` element. Note that the content
+of the tab must be created before the tab can be filled.
+A tab child can be specified without specifying a `&lt;child&gt;`
+type attribute.
+</para>
+<para>
+To add a child widget in the notebooks action area, specify
+"action-start" or “action-end” as the “type” attribute of the
+`&lt;child&gt;` element.
+</para>
+<para>
+An example of a UI definition fragment with `GtkNotebook`:
+</para>
+<para>
+```xml
+&lt;object class="GtkNotebook"&gt;
+  &lt;child&gt;
+    &lt;object class="GtkLabel" id="notebook-content"&gt;
+      &lt;property name="label"&gt;Content&lt;/property&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+  &lt;child type="tab"&gt;
+    &lt;object class="GtkLabel" id="notebook-tab"&gt;
+      &lt;property name="label"&gt;Tab&lt;/property&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkNotebook` supports the following keyboard shortcuts:
+</para>
+<para>
+- &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;F10&lt;/kbd&gt; or &lt;kbd&gt;Menu&lt;/kbd&gt; opens the context menu.
+- &lt;kbd&gt;Home&lt;/kbd&gt; moves the focus to the first tab.
+- &lt;kbd&gt;End&lt;/kbd&gt; moves the focus to the last tab.
+</para>
+<para>
+Additionally, the following signals have default keybindings:
+</para>
+<para>
+- <see cref="Notebook.ChangeCurrentPageSignal"/>
+- <see cref="Notebook.FocusTabSignal"/>
+- <see cref="Notebook.MoveFocusOutSignal"/>
+- <see cref="Notebook.ReorderTabSignal"/>
+- <see cref="Notebook.SelectPageSignal"/>
+</para>
+<para>
+Tabs support drag-and-drop between notebooks sharing the same `group-name`,
+or to new windows by handling the `::create-window` signal.
+</para>
+<para>
+# Actions
+</para>
+<para>
+`GtkNotebook` defines a set of built-in actions:
+</para>
+<para>
+- `menu.popup` opens the tabs context menu.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+notebook
+├── header.top
+│   ├── [&lt;action widget&gt;]
+│   ├── tabs
+│   │   ├── [arrow]
+│   │   ├── tab
+│   │   │   ╰── &lt;tab label&gt;
+┊   ┊   ┊
+│   │   ├── tab[.reorderable-page]
+│   │   │   ╰── &lt;tab label&gt;
+│   │   ╰── [arrow]
+│   ╰── [&lt;action widget&gt;]
+│
+╰── stack
+    ├── &lt;child&gt;
+    ┊
+    ╰── &lt;child&gt;
+```
+</para>
+<para>
+`GtkNotebook` has a main CSS node with name `notebook`, a subnode
+with name `header` and below that a subnode with name `tabs` which
+contains one subnode per tab with name `tab`.
+</para>
+<para>
+If action widgets are present, their CSS nodes are placed next
+to the `tabs` node. If the notebook is scrollable, CSS nodes with
+name `arrow` are placed as first and last child of the `tabs` node.
+</para>
+<para>
+The main node gets the `.frame` style class when the notebook
+has a border (see <see cref="Notebook.ShowBorder"/>).
+</para>
+<para>
+The header node gets one of the style class `.top`, `.bottom`,
+`.left` or `.right`, depending on where the tabs are placed. For
+reorderable pages, the tab node gets the `.reorderable-page` class.
+</para>
+<para>
+A `tab` node gets the `.dnd` style class while it is moved with drag-and-drop.
+</para>
+<para>
+The nodes are always arranged from left-to-right, regardless of text direction.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkNotebook` uses the following roles:
+</para>
+<para>
+ - <see cref="AccessibleRole.Group"/> for the notebook widget
+ - <see cref="AccessibleRole.TabList"/> for the list of tabs
+ - <see cref="AccessibleRole.Tab"/> role for each tab
+ - <see cref="AccessibleRole.TabPanel"/> for each page
+</para>
+</remarks>
+</member>
+
+</declaration>

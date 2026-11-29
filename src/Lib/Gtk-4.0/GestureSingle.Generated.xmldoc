@@ -1,0 +1,63 @@
+<declaration>
+
+<member name='GestureSingle.Button'>
+<summary>
+Returns the button number this instance listens for.
+</summary>
+<remarks>
+<para>
+If this is 0, the gesture reacts to any button press.
+</para>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='GestureSingle.CurrentButton'>
+<summary>
+Returns the button number currently interacting
+with this instance, or 0 if there is none.
+</summary>
+</member>
+
+<member name='GestureSingle.Exclusive'>
+<summary>
+Gets whether a gesture is exclusive.
+</summary>
+<remarks>
+<para>
+For more information, see <see cref="GestureSingle.Exclusive"/>.
+</para>
+</remarks>
+</member>
+
+<member name='GestureSingle.TouchOnly'>
+<summary>
+Returns <c>true</c> if the gesture is only triggered by touch events.
+</summary>
+</member>
+
+<member name='GestureSingle'>
+<summary>
+A `GtkGesture` subclass optimized for singe-touch and mouse gestures.
+</summary>
+<remarks>
+<para>
+Under interaction, these gestures stick to the first interacting sequence,
+which is accessible through <c>Gtk.GestureSingle.get_current_sequence</c>
+while the gesture is being interacted with.
+</para>
+<para>
+By default gestures react to both %GDK_BUTTON_PRIMARY and touch events.
+<see cref="GestureSingle.TouchOnly"/> can be used to change the
+touch behavior. Callers may also specify a different mouse button number
+to interact with through <see cref="GestureSingle.Button"/>, or react
+to any mouse button by setting it to 0. While the gesture is active, the
+button being currently pressed can be known through
+<see cref="GestureSingle.CurrentButton"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

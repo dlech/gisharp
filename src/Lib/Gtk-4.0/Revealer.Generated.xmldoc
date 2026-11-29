@@ -1,0 +1,100 @@
+<declaration>
+
+<member name='Revealer.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='Revealer.ChildRevealed'>
+<summary>
+Returns whether the child is fully revealed.
+</summary>
+<remarks>
+<para>
+In other words, this returns whether the transition
+to the revealed state is completed.
+</para>
+</remarks>
+</member>
+
+<member name='Revealer.RevealChild'>
+<summary>
+Returns whether the child is currently revealed.
+</summary>
+<remarks>
+<para>
+This function returns <c>true</c> as soon as the transition
+is to the revealed state is started. To learn whether
+the child is fully revealed (ie the transition is completed),
+use <see cref="Revealer.ChildRevealed"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Revealer.TransitionDuration'>
+<summary>
+Returns the amount of time (in milliseconds) that
+transitions will take.
+</summary>
+<remarks>
+<para>
+The default value is 250.
+</para>
+</remarks>
+</member>
+
+<member name='Revealer.TransitionType'>
+<summary>
+Gets the type of animation that will be used
+for transitions in this instance.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="RevealerTransitionType.SlideDown"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Revealer.Revealer()'>
+<summary>
+Creates a new `GtkRevealer`.
+</summary>
+</member>
+
+<member name='Revealer'>
+<summary>
+Animates the transition of its child from invisible to visible.
+</summary>
+<remarks>
+<para>
+The style of transition can be controlled with
+<see cref="Revealer.TransitionType"/>.
+</para>
+<para>
+These animations respect the <see cref="Settings.GtkEnableAnimations"/>
+setting.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkRevealer` has a single CSS node with name revealer.
+When styling `GtkRevealer` using CSS, remember that it only hides its contents,
+not itself. That means applied margin, padding and borders will be visible even
+when the <see cref="Revealer.RevealChild"/> property is set to <c>false</c>.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkRevealer` uses the <see cref="AccessibleRole.Group"/> role.
+</para>
+<para>
+The child of `GtkRevealer`, if set, is always available in the accessibility
+tree, regardless of the state of the revealer widget.
+</para>
+</remarks>
+</member>
+
+</declaration>

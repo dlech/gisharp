@@ -53,8 +53,8 @@ can also activate these actions, if they implement the
 <see cref="IActionable"/> interface.
 </para>
 <para>
-The settings <c>Gtk.Settings:gtk-shell-shows-app-menu</c> and
-<c>Gtk.Settings:gtk-shell-shows-menubar</c> tell GTK whether the
+The settings <see cref="Settings.GtkShellShowsAppMenu"/> and
+<see cref="Settings.GtkShellShowsMenubar"/> tell GTK whether the
 desktop environment is showing the application menu and menubar
 models outside the application as part of the desktop shell.
 For instance, on OS X, both menus will be displayed remotely;
@@ -69,7 +69,7 @@ automatically be included in the menubar or in the window’s client-side
 decorations.
 </para>
 <para>
-See <c>Gtk.PopoverMenu</c> for information about the XML language
+See <see cref="PopoverMenu"/> for information about the XML language
 used by `GtkBuilder` for menu models.
 </para>
 <para>

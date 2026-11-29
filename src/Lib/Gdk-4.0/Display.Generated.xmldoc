@@ -42,6 +42,22 @@ Gets the clipboard used for copy/paste operations.
 </summary>
 </member>
 
+<member name='Display.Monitors'>
+<summary>
+Gets the list of monitors associated with this display.
+</summary>
+<remarks>
+<para>
+Subsequent calls to this function will always return the
+same list for the same display.
+</para>
+<para>
+You can listen to the GListModel::items-changed signal on
+this list to monitor changes to the monitor of this display.
+</para>
+</remarks>
+</member>
+
 <member name='Display.Name'>
 <summary>
 Gets the name of the display.

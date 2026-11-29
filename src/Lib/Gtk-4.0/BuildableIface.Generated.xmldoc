@@ -102,6 +102,24 @@ Returns an internal child of a buildable.
 <member name='_GetId'>
 </member>
 
+<member name='_AddChild'>
+</member>
+
+<member name='_SetBuildableProperty'>
+</member>
+
+<member name='_CustomTagEnd'>
+</member>
+
+<member name='_CustomFinished'>
+</member>
+
+<member name='_ParserFinished'>
+</member>
+
+<member name='_GetInternalChild'>
+</member>
+
 <member name='BuildableIface'>
 <summary>
 Contains methods to let `GtkBuilder` construct an object from

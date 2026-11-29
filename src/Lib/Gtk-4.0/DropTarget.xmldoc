@@ -1,0 +1,244 @@
+<declaration>
+
+<member name='DropTarget.Actions'>
+<summary>
+Gets the actions that this drop target supports.
+</summary>
+<remarks>
+<para>
+The default value is %GDK_ACTION_NONE.
+</para>
+</remarks>
+</member>
+
+<member name='DropTarget.Formats'>
+<summary>
+Gets the data formats that this drop target accepts.
+</summary>
+<remarks>
+<para>
+If the result is <c>null</c>, all formats are expected to be supported.
+</para>
+</remarks>
+</member>
+
+<member name='DropTarget.Gtypes'>
+<summary>
+Gets the list of supported `GType`s that can be dropped on the target.
+</summary>
+<remarks>
+<para>
+If no types have been set, `NULL` will be returned.
+</para>
+</remarks>
+</member>
+
+<member name='DropTarget.Preload'>
+<summary>
+Gets whether data should be preloaded on hover.
+</summary>
+</member>
+
+<member name='DropTarget.Value'>
+<summary>
+Gets the current drop data, as a `GValue`.
+</summary>
+</member>
+
+<member name='DropTarget.DropTarget(GISharp.Runtime.GType,GISharp.Lib.Gdk.DragAction)'>
+<summary>
+Creates a new `GtkDropTarget` object.
+</summary>
+<remarks>
+<para>
+If the drop target should support more than 1 type, pass
+%G_TYPE_INVALID for <paramref name="type"/> and then call
+<see cref="DropTarget.Gtypes"/>.
+</para>
+</remarks>
+<param name="type">
+The supported type or %G_TYPE_INVALID
+</param>
+<param name="actions">
+the supported actions
+</param>
+</member>
+
+<member name='EnterSignalHandler'>
+<summary>
+Emitted on the drop site when the pointer enters the widget.
+</summary>
+<remarks>
+<para>
+It can be used to set up custom highlighting.
+</para>
+</remarks>
+<param name="dropTarget">
+the instance on which the signal was invoked
+</param>
+<param name="x">
+the x coordinate of the current pointer position
+</param>
+<param name="y">
+the y coordinate of the current pointer position
+</param>
+<returns>
+Preferred action for this drag operation or `GDK_ACTION_NONE` if
+  dropping is not supported at the current <paramref name="x"/>,<paramref name="y"/> location.
+</returns>
+</member>
+
+<member name='DropTarget.EnterSignal'>
+<seealso cref="EnterSignalHandler"/>
+</member>
+
+<member name='LeaveSignalHandler'>
+<summary>
+Emitted on the drop site when the pointer leaves the widget.
+</summary>
+<remarks>
+<para>
+Its main purpose it to undo things done in
+<see cref="DropTarget.EnterSignal"/>.
+</para>
+</remarks>
+<param name="dropTarget">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='DropTarget.LeaveSignal'>
+<seealso cref="LeaveSignalHandler"/>
+</member>
+
+<member name='MotionSignalHandler'>
+<summary>
+Emitted while the pointer is moving over the drop target.
+</summary>
+<param name="dropTarget">
+the instance on which the signal was invoked
+</param>
+<param name="x">
+the x coordinate of the current pointer position
+</param>
+<param name="y">
+the y coordinate of the current pointer position
+</param>
+<returns>
+Preferred action for this drag operation or `GDK_ACTION_NONE` if
+  dropping is not supported at the current <paramref name="x"/>,<paramref name="y"/> location.
+</returns>
+</member>
+
+<member name='DropTarget.MotionSignal'>
+<seealso cref="MotionSignalHandler"/>
+</member>
+
+<member name='DropTarget.Reject()'>
+<summary>
+Rejects the ongoing drop operation.
+</summary>
+<remarks>
+<para>
+If no drop operation is ongoing, i.e when <c>Gtk.DropTarget:current-drop</c>
+is <c>null</c>, this function does nothing.
+</para>
+<para>
+This function should be used when delaying the decision
+on whether to accept a drag or not until after reading
+the data.
+</para>
+</remarks>
+</member>
+
+<member name='DropTarget'>
+<summary>
+An event controller to receive Drag-and-Drop operations.
+</summary>
+<remarks>
+<para>
+The most basic way to use a `GtkDropTarget` to receive drops on a
+widget is to create it via <see cref="DropTarget.DropTarget(GISharp.Runtime.GType,GISharp.Lib.Gdk.DragAction)"/>, passing in the
+`GType` of the data you want to receive and connect to the
+<c>Gtk.DropTarget::drop</c> signal to receive the data:
+</para>
+<para>
+```c
+static gboolean
+on_drop (GtkDropTarget *target,
+         const GValue  *value,
+         double         x,
+         double         y,
+         gpointer       data)
+{
+  MyWidget *self = data;
+</para>
+<para>
+  // Call the appropriate setter depending on the type of data
+  // that we received
+  if (G_VALUE_HOLDS (value, G_TYPE_FILE))
+    my_widget_set_file (self, g_value_get_object (value));
+  else if (G_VALUE_HOLDS (value, GDK_TYPE_PIXBUF))
+    my_widget_set_pixbuf (self, g_value_get_object (value));
+  else
+    return FALSE;
+</para>
+<para>
+  return TRUE;
+}
+</para>
+<para>
+static void
+my_widget_init (MyWidget *self)
+{
+  GtkDropTarget *target =
+    gtk_drop_target_new (G_TYPE_INVALID, GDK_ACTION_COPY);
+</para>
+<para>
+  // This widget accepts two types of drop types: GFile objects
+  // and GdkPixbuf objects
+  gtk_drop_target_set_gtypes (target, (GType [2]) {
+    G_TYPE_FILE,
+    GDK_TYPE_PIXBUF,
+  }, 2);
+</para>
+<para>
+  g_signal_connect (target, "drop", G_CALLBACK (on_drop), self);
+  gtk_widget_add_controller (GTK_WIDGET (self), GTK_EVENT_CONTROLLER (target));
+}
+```
+</para>
+<para>
+`GtkDropTarget` supports more options, such as:
+</para>
+<para>
+ * rejecting potential drops via the <c>Gtk.DropTarget::accept</c> signal
+   and the <see cref="DropTarget.Reject()"/> function to let other drop
+   targets handle the drop
+ * tracking an ongoing drag operation before the drop via the
+   <see cref="DropTarget.EnterSignal"/>, <see cref="DropTarget.MotionSignal"/> and
+   <see cref="DropTarget.LeaveSignal"/> signals
+ * configuring how to receive data by setting the
+   <see cref="DropTarget.Preload"/> property and listening for its
+   availability via the <see cref="DropTarget.Value"/> property
+</para>
+<para>
+However, `GtkDropTarget` is ultimately modeled in a synchronous way
+and only supports data transferred via `GType`. If you want full control
+over an ongoing drop, the <c>Gtk.DropTargetAsync</c> object gives you
+this ability.
+</para>
+<para>
+While a pointer is dragged over the drop target's widget and the drop
+has not been rejected, that widget will receive the
+<see cref="StateFlags.DropActive"/> state, which can be used to style the widget.
+</para>
+<para>
+If you are not interested in receiving the drop, but just want to update
+UI state during a Drag-and-Drop operation (e.g. switching tabs), you can
+use <c>Gtk.DropControllerMotion</c>.
+</para>
+</remarks>
+</member>
+
+</declaration>

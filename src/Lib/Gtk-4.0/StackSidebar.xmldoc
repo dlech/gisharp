@@ -1,0 +1,47 @@
+<declaration>
+
+<member name='StackSidebar.Stack'>
+<summary>
+Retrieves the stack.
+</summary>
+</member>
+
+<member name='StackSidebar.StackSidebar()'>
+<summary>
+Creates a new `GtkStackSidebar`.
+</summary>
+</member>
+
+<member name='StackSidebar'>
+<summary>
+Uses a sidebar to switch between `GtkStack` pages.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="sidebar-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkStackSidebar" src="sidebar.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+In order to use a `GtkStackSidebar`, you simply use a `GtkStack` to
+organize your UI flow, and add the sidebar to your sidebar area. You
+can use <see cref="StackSidebar.Stack"/> to connect the `GtkStackSidebar`
+to the `GtkStack`.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkStackSidebar` has a single CSS node with name stacksidebar and
+style class .sidebar.
+</para>
+<para>
+When circumstances require it, `GtkStackSidebar` adds the
+.needs-attention style class to the widgets representing the stack
+pages.
+</para>
+</remarks>
+</member>
+
+</declaration>

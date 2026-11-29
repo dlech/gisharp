@@ -1,0 +1,1380 @@
+<declaration>
+
+<member name='UnmanagedStruct.Dummy1'>
+</member>
+
+<member name='UnmanagedStruct.Dummy2'>
+</member>
+
+<member name='UnmanagedStruct.Dummy3'>
+</member>
+
+<member name='UnmanagedStruct.Dummy4'>
+</member>
+
+<member name='UnmanagedStruct.Dummy5'>
+</member>
+
+<member name='UnmanagedStruct.Dummy6'>
+</member>
+
+<member name='UnmanagedStruct.Dummy7'>
+</member>
+
+<member name='UnmanagedStruct.Dummy8'>
+</member>
+
+<member name='UnmanagedStruct.Dummy9'>
+</member>
+
+<member name='UnmanagedStruct.Dummy10'>
+</member>
+
+<member name='UnmanagedStruct.Dummy11'>
+</member>
+
+<member name='UnmanagedStruct.Dummy12'>
+</member>
+
+<member name='UnmanagedStruct.Dummy13'>
+</member>
+
+<member name='UnmanagedStruct.Dummy14'>
+</member>
+
+<member name='TextIter.Buffer'>
+<summary>
+Returns the `GtkTextBuffer` this iterator is associated with.
+</summary>
+</member>
+
+<member name='TextIter.BytesInLine'>
+<summary>
+Returns the number of bytes in the line containing this instance,
+including the paragraph delimiters.
+</summary>
+</member>
+
+<member name='TextIter.Char'>
+<summary>
+The Unicode character at this iterator is returned.
+</summary>
+<remarks>
+<para>
+Equivalent to operator* on a C++ iterator. If the element at
+this iterator is a non-character element, such as an image
+embedded in the buffer, the Unicode “unknown” character 0xFFFC
+is returned. If invoked on the end iterator, zero is returned;
+zero is not a valid Unicode character.
+</para>
+<para>
+So you can write a loop which ends when this function returns 0.
+</para>
+</remarks>
+</member>
+
+<member name='TextIter.CharsInLine'>
+<summary>
+Returns the number of characters in the line containing this instance,
+including the paragraph delimiters.
+</summary>
+</member>
+
+<member name='TextIter.Line'>
+<summary>
+Returns the line number containing the iterator.
+</summary>
+<remarks>
+<para>
+Lines in a `GtkTextBuffer` are numbered beginning
+with 0 for the first line in the buffer.
+</para>
+</remarks>
+</member>
+
+<member name='TextIter.LineIndex'>
+<summary>
+Returns the byte index of the iterator, counting
+from the start of a newline-terminated line.
+</summary>
+<remarks>
+<para>
+Remember that `GtkTextBuffer` encodes text in
+UTF-8, and that characters can require a variable
+number of bytes to represent.
+</para>
+</remarks>
+</member>
+
+<member name='TextIter.LineOffset'>
+<summary>
+Returns the character offset of the iterator,
+counting from the start of a newline-terminated line.
+</summary>
+<remarks>
+<para>
+The first character on the line has offset 0.
+</para>
+</remarks>
+</member>
+
+<member name='TextIter.Offset'>
+<summary>
+Returns the character offset of an iterator.
+</summary>
+<remarks>
+<para>
+Each character in a `GtkTextBuffer` has an offset,
+starting with 0 for the first character in the buffer.
+Use <c>Gtk.TextBuffer.get_iter_at_offset</c> to convert
+an offset back into an iterator.
+</para>
+</remarks>
+</member>
+
+<member name='TextIter.Paintable'>
+<summary>
+If the element at this instance is a paintable, the paintable is returned.
+</summary>
+<remarks>
+<para>
+Otherwise, <c>null</c> is returned.
+</para>
+</remarks>
+</member>
+
+<member name='TextIter.Tags'>
+<summary>
+Returns a list of tags that apply to this instance, in ascending order of
+priority.
+</summary>
+<remarks>
+<para>
+The highest-priority tags are last.
+</para>
+<para>
+The `GtkTextTag`s in the list don’t have a reference added,
+but you have to free the list itself.
+</para>
+</remarks>
+</member>
+
+<member name='TextIter.VisibleLineIndex'>
+<summary>
+Returns the number of bytes from the start of the
+line to the given this instance, not counting bytes that
+are invisible due to tags with the “invisible” flag
+toggled on.
+</summary>
+</member>
+
+<member name='TextIter.VisibleLineOffset'>
+<summary>
+Returns the offset in characters from the start of the
+line to the given this instance, not counting characters that
+are invisible due to tags with the “invisible” flag
+toggled on.
+</summary>
+</member>
+
+<member name='TextIter.IsCursorPosition'>
+<summary>
+Determine if this instance is at a cursor position.
+</summary>
+<remarks>
+<para>
+See <see cref="TextIter.ForwardCursorPosition()"/> or
+<c>Pango.LogAttr</c> or <c>Pango.break</c> for details
+on what a cursor position is.
+</para>
+</remarks>
+</member>
+
+<member name='TextIter.IsEnd'>
+<summary>
+Returns <c>true</c> if this instance is the end iterator.
+</summary>
+<remarks>
+<para>
+This means it is one past the last dereferenceable iterator
+in the buffer. <see cref="TextIter.IsEnd"/> is the most efficient
+way to check whether an iterator is the end iterator.
+</para>
+</remarks>
+</member>
+
+<member name='TextIter.IsStart'>
+<summary>
+Returns <c>true</c> if this instance is the first iterator in the buffer.
+</summary>
+</member>
+
+<member name='TextIter.Compare(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+A qsort()-style function that returns negative if <paramref name="lhs"/> is less than
+<paramref name="rhs"/>, positive if <paramref name="lhs"/> is greater than <paramref name="rhs"/>, and 0 if they’re equal.
+</summary>
+<remarks>
+<para>
+Ordering is in character offset order, i.e. the first character
+in the buffer is less than the second character in the buffer.
+</para>
+</remarks>
+<param name="lhs">
+a `GtkTextIter`
+</param>
+<param name="rhs">
+another `GtkTextIter`
+</param>
+<returns>
+-1 if <paramref name="lhs"/> is less than <paramref name="rhs"/>, 1 if <paramref name="lhs"/> is greater, 0 if they are equal
+</returns>
+</member>
+
+<member name='TextIter.Assign(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Assigns the value of <paramref name="other"/> to this instance.
+</summary>
+<remarks>
+<para>
+This function is not useful in applications, because
+iterators can be assigned with `GtkTextIter i = j;`.
+</para>
+<para>
+The function is used by language bindings.
+</para>
+</remarks>
+<param name="other">
+another `GtkTextIter`
+</param>
+</member>
+
+<member name='TextIter.BackwardChar()'>
+<summary>
+Moves backward by one character offset.
+</summary>
+<remarks>
+<para>
+Returns <c>true</c> if movement was possible; if this instance was the first
+in the buffer (character offset 0), this function returns <c>false</c>
+for convenience when writing loops.
+</para>
+</remarks>
+<returns>
+whether movement was possible
+</returns>
+</member>
+
+<member name='TextIter.BackwardChars(int)'>
+<summary>
+Moves <paramref name="count"/> characters backward, if possible.
+</summary>
+<remarks>
+<para>
+If <paramref name="count"/> would move past the start or end of the buffer, moves
+to the start or end of the buffer.
+</para>
+<para>
+The return value indicates whether the iterator moved
+onto a dereferenceable position; if the iterator didn’t move, or
+moved onto the end iterator, then <c>false</c> is returned. If <paramref name="count"/> is 0,
+the function does nothing and returns <c>false</c>.
+</para>
+</remarks>
+<param name="count">
+number of characters to move
+</param>
+<returns>
+whether this instance moved and is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.BackwardCursorPosition()'>
+<summary>
+Like <see cref="TextIter.ForwardCursorPosition()"/>, but moves backward.
+</summary>
+<returns>
+<c>true</c> if we moved
+</returns>
+</member>
+
+<member name='TextIter.BackwardCursorPositions(int)'>
+<summary>
+Moves up to <paramref name="count"/> cursor positions.
+</summary>
+<remarks>
+<para>
+See <see cref="TextIter.ForwardCursorPosition()"/> for details.
+</para>
+</remarks>
+<param name="count">
+number of positions to move
+</param>
+<returns>
+<c>true</c> if we moved and the new position is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.BackwardLine()'>
+<summary>
+Moves this instance to the start of the previous line.
+</summary>
+<remarks>
+<para>
+Returns <c>true</c> if this instance could be moved; i.e. if this instance was at
+character offset 0, this function returns <c>false</c>. Therefore,
+if this instance was already on line 0, but not at the start of the line,
+this instance is snapped to the start of the line and the function returns
+<c>true</c>. (Note that this implies that
+in a loop calling this function, the line number may not change on
+every iteration, if your first iteration is on line 0.)
+</para>
+</remarks>
+<returns>
+whether this instance moved
+</returns>
+</member>
+
+<member name='TextIter.BackwardLines(int)'>
+<summary>
+Moves <paramref name="count"/> lines backward, if possible.
+</summary>
+<remarks>
+<para>
+If <paramref name="count"/> would move past the start or end of the buffer, moves to
+the start or end of the buffer.
+</para>
+<para>
+The return value indicates whether the iterator moved
+onto a dereferenceable position; if the iterator didn’t move, or
+moved onto the end iterator, then <c>false</c> is returned. If <paramref name="count"/> is 0,
+the function does nothing and returns <c>false</c>. If <paramref name="count"/> is negative,
+moves forward by 0 - <paramref name="count"/> lines.
+</para>
+</remarks>
+<param name="count">
+number of lines to move backward
+</param>
+<returns>
+whether this instance moved and is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.BackwardSentenceStart()'>
+<summary>
+Moves backward to the previous sentence start.
+</summary>
+<remarks>
+<para>
+If this instance is already at the start of a sentence, moves backward
+to the next one.
+</para>
+<para>
+Sentence boundaries are determined by Pango and should
+be correct for nearly any language.
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.BackwardSentenceStarts(int)'>
+<summary>
+Calls <see cref="TextIter.BackwardSentenceStart()"/> up to <paramref name="count"/> times.
+</summary>
+<remarks>
+<para>
+If <paramref name="count"/> is negative, moves forward instead of backward.
+</para>
+</remarks>
+<param name="count">
+number of sentences to move
+</param>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.BackwardToTagToggle(GISharp.Lib.Gtk.TextTag?)'>
+<summary>
+Moves backward to the next toggle (on or off) of the
+<paramref name="tag"/>, or to the next toggle of any tag if
+<paramref name="tag"/> is <c>null</c>.
+</summary>
+<remarks>
+<para>
+If no matching tag toggles are found,
+returns <c>false</c>, otherwise <c>true</c>. Does not return toggles
+located at this instance, only toggles before this instance. Sets this instance
+to the location of the toggle, or the start of the buffer
+if no toggle is found.
+</para>
+</remarks>
+<param name="tag">
+a `GtkTextTag`
+</param>
+<returns>
+whether we found a tag toggle before this instance
+</returns>
+</member>
+
+<member name='TextIter.BackwardVisibleCursorPosition()'>
+<summary>
+Moves this instance backward to the previous visible cursor position.
+</summary>
+<remarks>
+<para>
+See <see cref="TextIter.BackwardCursorPosition()"/> for details.
+</para>
+</remarks>
+<returns>
+<c>true</c> if we moved and the new position is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.BackwardVisibleCursorPositions(int)'>
+<summary>
+Moves up to <paramref name="count"/> visible cursor positions.
+</summary>
+<remarks>
+<para>
+See <see cref="TextIter.BackwardCursorPosition()"/> for details.
+</para>
+</remarks>
+<param name="count">
+number of positions to move
+</param>
+<returns>
+<c>true</c> if we moved and the new position is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.BackwardVisibleLine()'>
+<summary>
+Moves this instance to the start of the previous visible line.
+</summary>
+<remarks>
+<para>
+Returns <c>true</c> if
+this instance could be moved; i.e. if this instance was at character offset 0, this
+function returns <c>false</c>. Therefore if this instance was already on line 0,
+but not at the start of the line, this instance is snapped to the start of
+the line and the function returns <c>true</c>. (Note that this implies that
+in a loop calling this function, the line number may not change on
+every iteration, if your first iteration is on line 0.)
+</para>
+</remarks>
+<returns>
+whether this instance moved
+</returns>
+</member>
+
+<member name='TextIter.BackwardVisibleLines(int)'>
+<summary>
+Moves <paramref name="count"/> visible lines backward, if possible.
+</summary>
+<remarks>
+<para>
+If <paramref name="count"/> would move past the start or end of the buffer, moves to
+the start or end of the buffer.
+</para>
+<para>
+The return value indicates whether the iterator moved
+onto a dereferenceable position; if the iterator didn’t move, or
+moved onto the end iterator, then <c>false</c> is returned. If <paramref name="count"/> is 0,
+the function does nothing and returns <c>false</c>. If <paramref name="count"/> is negative,
+moves forward by 0 - <paramref name="count"/> lines.
+</para>
+</remarks>
+<param name="count">
+number of lines to move backward
+</param>
+<returns>
+whether this instance moved and is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.BackwardVisibleWordStart()'>
+<summary>
+Moves backward to the previous visible word start.
+</summary>
+<remarks>
+<para>
+If this instance is currently on a word start, moves backward to the
+next one after that.
+</para>
+<para>
+Word breaks are determined by Pango and should be correct
+for nearly any language.
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.BackwardVisibleWordStarts(int)'>
+<summary>
+Calls <see cref="TextIter.BackwardVisibleWordStart()"/> up to <paramref name="count"/> times.
+</summary>
+<param name="count">
+number of times to move
+</param>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.BackwardWordStart()'>
+<summary>
+Moves backward to the previous word start.
+</summary>
+<remarks>
+<para>
+If this instance is currently on a word start, moves backward to the
+next one after that.
+</para>
+<para>
+Word breaks are determined by Pango and should be correct
+for nearly any language
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.BackwardWordStarts(int)'>
+<summary>
+Calls <see cref="TextIter.BackwardWordStart()"/> up to <paramref name="count"/> times.
+</summary>
+<param name="count">
+number of times to move
+</param>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.CanInsert(bool)'>
+<summary>
+Considering the default editability of the buffer, and tags that
+affect editability, determines whether text inserted at this instance would
+be editable.
+</summary>
+<remarks>
+<para>
+If text inserted at this instance would be editable then the
+user should be allowed to insert text at this instance.
+<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/> uses this function
+to decide whether insertions are allowed at a given position.
+</para>
+</remarks>
+<param name="defaultEditability">
+<c>true</c> if text is editable by default
+</param>
+<returns>
+whether text inserted at this instance would be editable
+</returns>
+</member>
+
+<member name='TextIter.Editable(bool)'>
+<summary>
+Returns whether the character at this instance is within an editable region
+of text.
+</summary>
+<remarks>
+<para>
+Non-editable text is “locked” and can’t be changed by the
+user via `GtkTextView`. If no tags applied to this text affect
+editability, <paramref name="defaultSetting"/> will be returned.
+</para>
+<para>
+You don’t want to use this function to decide whether text can be
+inserted at this instance, because for insertion you don’t want to know
+whether the char at this instance is inside an editable range, you want to
+know whether a new character inserted at this instance would be inside an
+editable range. Use <see cref="TextIter.CanInsert(bool)"/> to handle this
+case.
+</para>
+</remarks>
+<param name="defaultSetting">
+<c>true</c> if text is editable by default
+</param>
+<returns>
+whether this instance is inside an editable range
+</returns>
+</member>
+
+<member name='TextIter.EndsLine()'>
+<summary>
+Returns <c>true</c> if this instance points to the start of the paragraph
+delimiter characters for a line.
+</summary>
+<remarks>
+<para>
+Delimiters will be either a newline, a carriage return, a carriage
+return followed by a newline, or a Unicode paragraph separator
+character.
+</para>
+<para>
+Note that an iterator pointing to the \n of a \r\n pair will not be
+counted as the end of a line, the line ends before the \r. The end
+iterator is considered to be at the end of a line, even though there
+are no paragraph delimiter chars there.
+</para>
+</remarks>
+<returns>
+whether this instance is at the end of a line
+</returns>
+</member>
+
+<member name='TextIter.EndsSentence()'>
+<summary>
+Determines whether this instance ends a sentence.
+</summary>
+<remarks>
+<para>
+Sentence boundaries are determined by Pango and should
+be correct for nearly any language.
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance is at the end of a sentence.
+</returns>
+</member>
+
+<member name='TextIter.EndsTag(GISharp.Lib.Gtk.TextTag?)'>
+<summary>
+Returns <c>true</c> if <paramref name="tag"/> is toggled off at exactly this point.
+</summary>
+<remarks>
+<para>
+If <paramref name="tag"/> is <c>null</c>, returns <c>true</c> if any tag is toggled off at this point.
+</para>
+<para>
+Note that if this function returns <c>true</c>, it means that
+this instance is at the end of the tagged range, but that the character
+at this instance is outside the tagged range. In other words,
+unlike <see cref="TextIter.StartsTag(GISharp.Lib.Gtk.TextTag)"/>, if this function
+returns <c>true</c>, <see cref="TextIter.HasTag(GISharp.Lib.Gtk.TextTag)"/> will return
+<c>false</c> for the same parameters.
+</para>
+</remarks>
+<param name="tag">
+a `GtkTextTag`
+</param>
+<returns>
+whether this instance is the end of a range tagged with <paramref name="tag"/>
+</returns>
+</member>
+
+<member name='TextIter.EndsWord()'>
+<summary>
+Determines whether this instance ends a natural-language word.
+</summary>
+<remarks>
+<para>
+Word breaks are determined by Pango and should be correct
+for nearly any language.
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance is at the end of a word
+</returns>
+</member>
+
+<member name='TextIter.Equal(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Tests whether two iterators are equal, using the fastest possible
+mechanism.
+</summary>
+<remarks>
+<para>
+This function is very fast; you can expect it to perform
+better than e.g. getting the character offset for each
+iterator and comparing the offsets yourself. Also, it’s a
+bit faster than <see cref="TextIter.Compare(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+</para>
+</remarks>
+<param name="rhs">
+another `GtkTextIter`
+</param>
+<returns>
+<c>true</c> if the iterators point to the same place in the buffer
+</returns>
+</member>
+
+<member name='TextIter.ForwardChar()'>
+<summary>
+Moves this instance forward by one character offset.
+</summary>
+<remarks>
+<para>
+Note that images embedded in the buffer occupy 1 character slot, so
+this function may actually move onto an image instead of a character,
+if you have images in your buffer. If this instance is the end iterator or
+one character before it, this instance will now point at the end iterator,
+and this function returns <c>false</c> for convenience when writing loops.
+</para>
+</remarks>
+<returns>
+whether this instance moved and is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.ForwardChars(int)'>
+<summary>
+Moves <paramref name="count"/> characters if possible.
+</summary>
+<remarks>
+<para>
+If <paramref name="count"/> would move past the start or end of the buffer,
+moves to the start or end of the buffer.
+</para>
+<para>
+The return value indicates whether the new position of
+this instance is different from its original position, and dereferenceable
+(the last iterator in the buffer is not dereferenceable). If <paramref name="count"/>
+is 0, the function does nothing and returns <c>false</c>.
+</para>
+</remarks>
+<param name="count">
+number of characters to move, may be negative
+</param>
+<returns>
+whether this instance moved and is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.ForwardCursorPosition()'>
+<summary>
+Moves this instance forward by a single cursor position.
+</summary>
+<remarks>
+<para>
+Cursor positions are (unsurprisingly) positions where the
+cursor can appear. Perhaps surprisingly, there may not be
+a cursor position between all characters. The most common
+example for European languages would be a carriage return/newline
+sequence.
+</para>
+<para>
+For some Unicode characters, the equivalent of say the letter “a”
+with an accent mark will be represented as two characters, first
+the letter then a "combining mark" that causes the accent to be
+rendered; so the cursor can’t go between those two characters.
+</para>
+<para>
+See also the <c>Pango.LogAttr</c> struct and the <c>Pango.break</c>
+function.
+</para>
+</remarks>
+<returns>
+<c>true</c> if we moved and the new position is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.ForwardCursorPositions(int)'>
+<summary>
+Moves up to <paramref name="count"/> cursor positions.
+</summary>
+<remarks>
+<para>
+See <see cref="TextIter.ForwardCursorPosition()"/> for details.
+</para>
+</remarks>
+<param name="count">
+number of positions to move
+</param>
+<returns>
+<c>true</c> if we moved and the new position is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.ForwardLine()'>
+<summary>
+Moves this instance to the start of the next line.
+</summary>
+<remarks>
+<para>
+If the iter is already on the last line of the buffer,
+moves the iter to the end of the current line. If after
+the operation, the iter is at the end of the buffer and not
+dereferenceable, returns <c>false</c>. Otherwise, returns <c>true</c>.
+</para>
+</remarks>
+<returns>
+whether this instance can be dereferenced
+</returns>
+</member>
+
+<member name='TextIter.ForwardLines(int)'>
+<summary>
+Moves <paramref name="count"/> lines forward, if possible.
+</summary>
+<remarks>
+<para>
+If <paramref name="count"/> would move past the start or end of the buffer, moves to
+the start or end of the buffer.
+</para>
+<para>
+The return value indicates whether the iterator moved
+onto a dereferenceable position; if the iterator didn’t move, or
+moved onto the end iterator, then <c>false</c> is returned. If <paramref name="count"/> is 0,
+the function does nothing and returns <c>false</c>. If <paramref name="count"/> is negative,
+moves backward by 0 - <paramref name="count"/> lines.
+</para>
+</remarks>
+<param name="count">
+number of lines to move forward
+</param>
+<returns>
+whether this instance moved and is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.ForwardSentenceEnd()'>
+<summary>
+Moves forward to the next sentence end.
+</summary>
+<remarks>
+<para>
+If this instance is at the end of a sentence, moves to the next
+end of sentence.
+</para>
+<para>
+Sentence boundaries are determined by Pango and should
+be correct for nearly any language.
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.ForwardSentenceEnds(int)'>
+<summary>
+Calls <see cref="TextIter.ForwardSentenceEnd()"/> <paramref name="count"/> times.
+</summary>
+<remarks>
+<para>
+If <paramref name="count"/> is negative, moves backward instead of forward.
+</para>
+</remarks>
+<param name="count">
+number of sentences to move
+</param>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.ForwardToEnd()'>
+<summary>
+Moves this instance forward to the “end iterator”, which points
+one past the last valid character in the buffer.
+</summary>
+<remarks>
+<para>
+<see cref="TextIter.Char"/> called on the end iterator
+returns 0, which is convenient for writing loops.
+</para>
+</remarks>
+</member>
+
+<member name='TextIter.ForwardToLineEnd()'>
+<summary>
+Moves the iterator to point to the paragraph delimiter characters.
+</summary>
+<remarks>
+<para>
+The possible characters are either a newline, a carriage return,
+a carriage return/newline in sequence, or the Unicode paragraph
+separator character.
+</para>
+<para>
+If the iterator is already at the paragraph delimiter
+characters, moves to the paragraph delimiter characters for the
+next line. If this instance is on the last line in the buffer, which does
+not end in paragraph delimiters, moves to the end iterator (end of
+the last line), and returns <c>false</c>.
+</para>
+</remarks>
+<returns>
+<c>true</c> if we moved and the new location is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.ForwardToTagToggle(GISharp.Lib.Gtk.TextTag?)'>
+<summary>
+Moves forward to the next toggle (on or off) of the
+<paramref name="tag"/>, or to the next toggle of any tag if
+<paramref name="tag"/> is <c>null</c>.
+</summary>
+<remarks>
+<para>
+If no matching tag toggles are found,
+returns <c>false</c>, otherwise <c>true</c>. Does not return toggles
+located at this instance, only toggles after this instance. Sets this instance to
+the location of the toggle, or to the end of the buffer
+if no toggle is found.
+</para>
+</remarks>
+<param name="tag">
+a `GtkTextTag`
+</param>
+<returns>
+whether we found a tag toggle after this instance
+</returns>
+</member>
+
+<member name='TextIter.ForwardVisibleCursorPosition()'>
+<summary>
+Moves this instance forward to the next visible cursor position.
+</summary>
+<remarks>
+<para>
+See <see cref="TextIter.ForwardCursorPosition()"/> for details.
+</para>
+</remarks>
+<returns>
+<c>true</c> if we moved and the new position is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.ForwardVisibleCursorPositions(int)'>
+<summary>
+Moves up to <paramref name="count"/> visible cursor positions.
+</summary>
+<remarks>
+<para>
+See <see cref="TextIter.ForwardCursorPosition()"/> for details.
+</para>
+</remarks>
+<param name="count">
+number of positions to move
+</param>
+<returns>
+<c>true</c> if we moved and the new position is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.ForwardVisibleLine()'>
+<summary>
+Moves this instance to the start of the next visible line.
+</summary>
+<remarks>
+<para>
+Returns <c>true</c> if there
+was a next line to move to, and <c>false</c> if this instance was simply moved to
+the end of the buffer and is now not dereferenceable, or if this instance was
+already at the end of the buffer.
+</para>
+</remarks>
+<returns>
+whether this instance can be dereferenced
+</returns>
+</member>
+
+<member name='TextIter.ForwardVisibleLines(int)'>
+<summary>
+Moves <paramref name="count"/> visible lines forward, if possible.
+</summary>
+<remarks>
+<para>
+If <paramref name="count"/> would move past the start or end of the buffer, moves to
+the start or end of the buffer.
+</para>
+<para>
+The return value indicates whether the iterator moved
+onto a dereferenceable position; if the iterator didn’t move, or
+moved onto the end iterator, then <c>false</c> is returned. If <paramref name="count"/> is 0,
+the function does nothing and returns <c>false</c>. If <paramref name="count"/> is negative,
+moves backward by 0 - <paramref name="count"/> lines.
+</para>
+</remarks>
+<param name="count">
+number of lines to move forward
+</param>
+<returns>
+whether this instance moved and is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.ForwardVisibleWordEnd()'>
+<summary>
+Moves forward to the next visible word end.
+</summary>
+<remarks>
+<para>
+If this instance is currently on a word end, moves forward to the
+next one after that.
+</para>
+<para>
+Word breaks are determined by Pango and should be correct
+for nearly any language
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.ForwardVisibleWordEnds(int)'>
+<summary>
+Calls <see cref="TextIter.ForwardVisibleWordEnd()"/> up to <paramref name="count"/> times.
+</summary>
+<param name="count">
+number of times to move
+</param>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.ForwardWordEnd()'>
+<summary>
+Moves forward to the next word end.
+</summary>
+<remarks>
+<para>
+If this instance is currently on a word end, moves forward to the
+next one after that.
+</para>
+<para>
+Word breaks are determined by Pango and should be correct
+for nearly any language.
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.ForwardWordEnds(int)'>
+<summary>
+Calls <see cref="TextIter.ForwardWordEnd()"/> up to <paramref name="count"/> times.
+</summary>
+<param name="count">
+number of times to move
+</param>
+<returns>
+<c>true</c> if this instance moved and is not the end iterator
+</returns>
+</member>
+
+<member name='TextIter.GetSlice(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Returns the text in the given range.
+</summary>
+<remarks>
+<para>
+A “slice” is an array of characters encoded in UTF-8 format,
+including the Unicode “unknown” character 0xFFFC for iterable
+non-character elements in the buffer, such as images.
+Because images are encoded in the slice, byte and
+character offsets in the returned array will correspond to byte
+offsets in the text buffer. Note that 0xFFFC can occur in normal
+text as well, so it is not a reliable indicator that a paintable or
+widget is in the buffer.
+</para>
+</remarks>
+<param name="end">
+iterator at end of a range
+</param>
+<returns>
+slice of text from the buffer
+</returns>
+</member>
+
+<member name='TextIter.GetText(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Returns text in the given range.
+</summary>
+<remarks>
+<para>
+If the range
+contains non-text elements such as images, the character and byte
+offsets in the returned string will not correspond to character and
+byte offsets in the buffer. If you want offsets to correspond, see
+<see cref="TextIter.GetSlice(GISharp.Lib.Gtk.TextIter)"/>.
+</para>
+</remarks>
+<param name="end">
+iterator at end of a range
+</param>
+<returns>
+array of characters from the buffer
+</returns>
+</member>
+
+<member name='TextIter.GetToggledTags(bool)'>
+<summary>
+Returns a list of `GtkTextTag` that are toggled on or off at this
+point.
+</summary>
+<remarks>
+<para>
+If <paramref name="toggledOn"/> is <c>true</c>, the list contains tags that are
+toggled on. If a tag is toggled on at this instance, then some non-empty
+range of characters following this instance has that tag applied to it.  If
+a tag is toggled off, then some non-empty range following this instance
+does not have the tag applied to it.
+</para>
+</remarks>
+<param name="toggledOn">
+<c>true</c> to get toggled-on tags
+</param>
+<returns>
+tags
+  toggled at this point
+</returns>
+</member>
+
+<member name='TextIter.GetVisibleSlice(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Returns visible text in the given range.
+</summary>
+<remarks>
+<para>
+Like <see cref="TextIter.GetSlice(GISharp.Lib.Gtk.TextIter)"/>, but invisible text
+is not included. Invisible text is usually invisible because
+a `GtkTextTag` with the “invisible” attribute turned on has
+been applied to it.
+</para>
+</remarks>
+<param name="end">
+iterator at end of range
+</param>
+<returns>
+slice of text from the buffer
+</returns>
+</member>
+
+<member name='TextIter.GetVisibleText(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Returns visible text in the given range.
+</summary>
+<remarks>
+<para>
+Like <see cref="TextIter.GetText(GISharp.Lib.Gtk.TextIter)"/>, but invisible text
+is not included. Invisible text is usually invisible because
+a `GtkTextTag` with the “invisible” attribute turned on has
+been applied to it.
+</para>
+</remarks>
+<param name="end">
+iterator at end of range
+</param>
+<returns>
+string containing visible text in the
+range
+</returns>
+</member>
+
+<member name='TextIter.HasTag(GISharp.Lib.Gtk.TextTag)'>
+<summary>
+Returns <c>true</c> if this instance points to a character that is part
+of a range tagged with <paramref name="tag"/>.
+</summary>
+<remarks>
+<para>
+See also <see cref="TextIter.StartsTag(GISharp.Lib.Gtk.TextTag)"/> and
+<see cref="TextIter.EndsTag(GISharp.Lib.Gtk.TextTag)"/>.
+</para>
+</remarks>
+<param name="tag">
+a `GtkTextTag`
+</param>
+<returns>
+whether this instance is tagged with <paramref name="tag"/>
+</returns>
+</member>
+
+<member name='TextIter.InRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Checks whether this instance falls in the range [<paramref name="start"/>, <paramref name="end"/>).
+</summary>
+<remarks>
+<para>
+<paramref name="start"/> and <paramref name="end"/> must be in ascending order.
+</para>
+</remarks>
+<param name="start">
+start of range
+</param>
+<param name="end">
+end of range
+</param>
+<returns>
+<c>true</c> if this instance is in the range
+</returns>
+</member>
+
+<member name='TextIter.InsideSentence()'>
+<summary>
+Determines whether this instance is inside a sentence (as opposed to in
+between two sentences, e.g. after a period and before the first
+letter of the next sentence).
+</summary>
+<remarks>
+<para>
+Sentence boundaries are determined by Pango and should be correct
+for nearly any language.
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance is inside a sentence.
+</returns>
+</member>
+
+<member name='TextIter.InsideWord()'>
+<summary>
+Determines whether the character pointed by this instance is part of a
+natural-language word (as opposed to say inside some whitespace).
+</summary>
+<remarks>
+<para>
+Word breaks are determined by Pango and should be correct
+for nearly any language.
+</para>
+<para>
+Note that if <see cref="TextIter.StartsWord()"/> returns <c>true</c>,
+then this function returns <c>true</c> too, since this instance points to
+the first character of the word.
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance is inside a word
+</returns>
+</member>
+
+<member name='TextIter.Order(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Swaps the value of this instance and <paramref name="second"/> if <paramref name="second"/> comes before
+this instance in the buffer.
+</summary>
+<remarks>
+<para>
+That is, ensures that this instance and <paramref name="second"/> are in sequence.
+Most text buffer functions that take a range call this
+automatically on your behalf, so there’s no real reason to
+call it yourself in those cases. There are some exceptions,
+such as <see cref="TextIter.InRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>, that expect a
+pre-sorted range.
+</para>
+</remarks>
+<param name="second">
+another `GtkTextIter`
+</param>
+</member>
+
+<member name='TextIter.StartsLine()'>
+<summary>
+Returns <c>true</c> if this instance begins a paragraph.
+</summary>
+<remarks>
+<para>
+This is the case if <see cref="TextIter.LineOffset"/>
+would return 0. However this function is potentially more
+efficient than <see cref="TextIter.LineOffset"/>, because
+it doesn’t have to compute the offset, it just has to see
+whether it’s 0.
+</para>
+</remarks>
+<returns>
+whether this instance begins a line
+</returns>
+</member>
+
+<member name='TextIter.StartsSentence()'>
+<summary>
+Determines whether this instance begins a sentence.
+</summary>
+<remarks>
+<para>
+Sentence boundaries are determined by Pango and
+should be correct for nearly any language.
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance is at the start of a sentence.
+</returns>
+</member>
+
+<member name='TextIter.StartsTag(GISharp.Lib.Gtk.TextTag?)'>
+<summary>
+Returns <c>true</c> if <paramref name="tag"/> is toggled on at exactly this point.
+</summary>
+<remarks>
+<para>
+If <paramref name="tag"/> is <c>null</c>, returns <c>true</c> if any tag is toggled on at this point.
+</para>
+<para>
+Note that if this function returns <c>true</c>, it means that
+this instance is at the beginning of the tagged range, and that the
+character at this instance is inside the tagged range. In other
+words, unlike <see cref="TextIter.EndsTag(GISharp.Lib.Gtk.TextTag)"/>, if
+this function returns <c>true</c>, <see cref="TextIter.HasTag(GISharp.Lib.Gtk.TextTag)"/>
+will also return <c>true</c> for the same parameters.
+</para>
+</remarks>
+<param name="tag">
+a `GtkTextTag`
+</param>
+<returns>
+whether this instance is the start of a range tagged with <paramref name="tag"/>
+</returns>
+</member>
+
+<member name='TextIter.StartsWord()'>
+<summary>
+Determines whether this instance begins a natural-language word.
+</summary>
+<remarks>
+<para>
+Word breaks are determined by Pango and should be correct
+for nearly any language.
+</para>
+</remarks>
+<returns>
+<c>true</c> if this instance is at the start of a word
+</returns>
+</member>
+
+<member name='TextIter.TogglesTag(GISharp.Lib.Gtk.TextTag?)'>
+<summary>
+Gets whether a range with <paramref name="tag"/> applied to it begins
+or ends at this instance.
+</summary>
+<remarks>
+<para>
+This is equivalent to (<see cref="TextIter.StartsTag(GISharp.Lib.Gtk.TextTag)"/> ||
+<see cref="TextIter.EndsTag(GISharp.Lib.Gtk.TextTag)"/>)
+</para>
+</remarks>
+<param name="tag">
+a `GtkTextTag`
+</param>
+<returns>
+whether <paramref name="tag"/> is toggled on or off at this instance
+</returns>
+</member>
+
+<member name='TextIter'>
+<summary>
+Iterates over the contents of a `GtkTextBuffer`.
+</summary>
+<remarks>
+<para>
+You may wish to begin by reading the
+[text widget conceptual overview](section-text-widget.html),
+which gives an overview of all the objects and data types
+related to the text widget and how they work together.
+</para>
+</remarks>
+</member>
+
+</declaration>

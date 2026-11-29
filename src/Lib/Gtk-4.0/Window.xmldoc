@@ -34,6 +34,19 @@ be modified. It is only valid until the next call to
 </remarks>
 </member>
 
+<member name='Window.Toplevels'>
+<summary>
+Returns the list of all existing toplevel windows.
+</summary>
+<remarks>
+<para>
+If you want to iterate through the list and perform actions involving
+callbacks that might destroy the widgets or add new ones, be aware that
+the list of toplevels will change and emit the "items-changed" signal.
+</para>
+</remarks>
+</member>
+
 <member name='Window.Application'>
 <summary>
 Gets the application object associated with the window.

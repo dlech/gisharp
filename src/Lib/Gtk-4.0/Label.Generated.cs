@@ -206,6 +206,32 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <include file="Label.xmldoc" path="declaration/member[@name='MoveCursorSignalHandler']/*" />
+        public delegate void MoveCursorSignalHandler(GISharp.Lib.Gtk.Label label, GISharp.Lib.Gtk.MovementStep step, int count, bool extendSelection);
+
+        /// <include file="Label.xmldoc" path="declaration/member[@name='Label.MoveCursorSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("move-cursor", When = GISharp.Runtime.EmissionStage.Last, IsAction = true)]
+        public event MoveCursorSignalHandler MoveCursorSignal { add => AddEventSignalHandler("move-cursor", value); remove => RemoveEventSignalHandler("move-cursor", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedMoveCursorSignalHandler(GISharp.Lib.Gtk.Label.UnmanagedStruct* label_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extendSelection_, System.IntPtr userData_)
+        {
+            try
+            {
+                var label = GISharp.Lib.Gtk.Label.GetInstance<GISharp.Lib.Gtk.Label>((System.IntPtr)label_, GISharp.Runtime.Transfer.None)!;
+                var step = (GISharp.Lib.Gtk.MovementStep)step_;
+                var count = (int)count_;
+                var extendSelection = GISharp.Runtime.BooleanExtensions.IsTrue(extendSelection_);
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((MoveCursorSignalHandler)userData.Callback)(label, step, count, extendSelection);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
         /// <summary>
         /// Creates a new label with the given text inside it, and a mnemonic.
         /// </summary>

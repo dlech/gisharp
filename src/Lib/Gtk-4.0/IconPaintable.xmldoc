@@ -1,0 +1,82 @@
+<declaration>
+
+<member name='IconPaintable.Scale'>
+</member>
+
+<member name='IconPaintable.Size'>
+</member>
+
+<member name='IconPaintable.File'>
+<summary>
+Gets the `GFile` that was used to load the icon.
+</summary>
+<remarks>
+<para>
+Returns <c>null</c> if the icon was not loaded from a file.
+</para>
+</remarks>
+</member>
+
+<member name='IconPaintable.IconName'>
+<summary>
+Get the icon name being used for this icon.
+</summary>
+<remarks>
+<para>
+When an icon looked up in the icon theme was not available, the
+icon theme may use fallback icons - either those specified to
+gtk_icon_theme_lookup_icon() or the always-available
+"image-missing". The icon chosen is returned by this function.
+</para>
+<para>
+If the icon was created without an icon theme, this function
+returns <c>null</c>.
+</para>
+</remarks>
+</member>
+
+<member name='IconPaintable.IsSymbolic'>
+<summary>
+Checks if the icon is symbolic or not.
+</summary>
+<remarks>
+<para>
+This currently uses only the file name and not the file contents
+for determining this. This behaviour may change in the future.
+</para>
+</remarks>
+</member>
+
+<member name='IconPaintable.IconPaintable(GISharp.Lib.Gio.IFile,int,int)'>
+<summary>
+Creates a `GtkIconPaintable` for a file with a given size and scale.
+</summary>
+<remarks>
+<para>
+The icon can then be rendered by using it as a `GdkPaintable`.
+</para>
+</remarks>
+<param name="file">
+a `GFile`
+</param>
+<param name="size">
+desired icon size, in application pixels
+</param>
+<param name="scale">
+the desired scale
+</param>
+</member>
+
+<member name='IconPaintable'>
+<summary>
+Contains information found when looking up an icon in `GtkIconTheme`
+or loading it from a file.
+</summary>
+<remarks>
+<para>
+`GtkIconPaintable` implements `GdkPaintable` and `GtkSymbolicPaintable`.
+</para>
+</remarks>
+</member>
+
+</declaration>

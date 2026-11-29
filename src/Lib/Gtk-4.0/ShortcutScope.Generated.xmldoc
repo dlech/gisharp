@@ -23,8 +23,8 @@ Shortcuts are handled by
 
 <member name='ShortcutScope'>
 <summary>
-Describes where <c>Shortcut</c>s added to a
-<c>ShortcutController</c> get handled.
+Describes where <see cref="Shortcut"/>s added to a
+<see cref="ShortcutController"/> get handled.
 </summary>
 </member>
 

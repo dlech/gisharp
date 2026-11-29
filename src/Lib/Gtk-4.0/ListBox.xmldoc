@@ -1,0 +1,540 @@
+<declaration>
+
+<member name='ListBox.AcceptUnpairedRelease'>
+<summary>
+Whether to accept unpaired release events.
+</summary>
+</member>
+
+<member name='ListBox.ActivateOnSingleClick'>
+<summary>
+Returns whether rows activate on single clicks.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ListBox.Adjustment'>
+<summary>
+Gets the adjustment (if any) that the widget uses to
+for vertical scrolling.
+</summary>
+</member>
+
+<member name='ListBox.SelectedRow'>
+<summary>
+Gets the selected row, or <c>null</c> if no rows are selected.
+</summary>
+<remarks>
+<para>
+Note that the box may allow multiple selection, in which
+case you should use <c>Gtk.ListBox.selected_foreach</c> to
+find all selected rows.
+</para>
+</remarks>
+</member>
+
+<member name='ListBox.SelectedRows'>
+<summary>
+Creates a list of all selected children.
+</summary>
+</member>
+
+<member name='ListBox.SelectionMode'>
+<summary>
+Gets the selection mode of the listbox.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="SelectionMode.Single"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ListBox.ShowSeparators'>
+<summary>
+Returns whether the list box should show separators
+between rows.
+</summary>
+</member>
+
+<member name='ListBox.ListBox()'>
+<summary>
+Creates a new `GtkListBox` container.
+</summary>
+</member>
+
+<member name='ActivateCursorRowSignalHandler'>
+<summary>
+Emitted when the cursor row is activated.
+</summary>
+<param name="listBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ListBox.ActivateCursorRowSignal'>
+<seealso cref="ActivateCursorRowSignalHandler"/>
+</member>
+
+<member name='MoveCursorSignalHandler'>
+<summary>
+Emitted when the user initiates a cursor movement.
+</summary>
+<remarks>
+<para>
+The default bindings for this signal come in two variants, the variant with
+the Shift modifier extends the selection, the variant without the Shift
+modifier does not. There are too many key combinations to list them all
+here.
+</para>
+<para>
+- &lt;kbd&gt;←&lt;/kbd&gt;, &lt;kbd&gt;→&lt;/kbd&gt;, &lt;kbd&gt;↑&lt;/kbd&gt;, &lt;kbd&gt;↓&lt;/kbd&gt;
+  move by individual children
+- &lt;kbd&gt;Home&lt;/kbd&gt;, &lt;kbd&gt;End&lt;/kbd&gt; move to the ends of the box
+- &lt;kbd&gt;PgUp&lt;/kbd&gt;, &lt;kbd&gt;PgDn&lt;/kbd&gt; move vertically by pages
+</para>
+</remarks>
+<param name="listBox">
+the instance on which the signal was invoked
+</param>
+<param name="step">
+the granularity of the move, as a `GtkMovementStep`
+</param>
+<param name="count">
+the number of <paramref name="step"/> units to move
+</param>
+<param name="extend">
+whether to extend the selection
+</param>
+<param name="modify">
+whether to modify the selection
+</param>
+</member>
+
+<member name='ListBox.MoveCursorSignal'>
+<seealso cref="MoveCursorSignalHandler"/>
+</member>
+
+<member name='RowActivatedSignalHandler'>
+<summary>
+Emitted when a row has been activated by the user.
+</summary>
+<param name="listBox">
+the instance on which the signal was invoked
+</param>
+<param name="row">
+the activated row
+</param>
+</member>
+
+<member name='ListBox.RowActivatedSignal'>
+<seealso cref="RowActivatedSignalHandler"/>
+</member>
+
+<member name='RowSelectedSignalHandler'>
+<summary>
+Emitted when a new row is selected, or (with a <c>null</c> <paramref name="row"/>)
+when the selection is cleared.
+</summary>
+<remarks>
+<para>
+When the <c>box</c> is using <see cref="SelectionMode.Multiple"/>, this signal will not
+give you the full picture of selection changes, and you should use
+the <see cref="ListBox.SelectedRowsChangedSignal"/> signal instead.
+</para>
+</remarks>
+<param name="listBox">
+the instance on which the signal was invoked
+</param>
+<param name="row">
+the selected row
+</param>
+</member>
+
+<member name='ListBox.RowSelectedSignal'>
+<seealso cref="RowSelectedSignalHandler"/>
+</member>
+
+<member name='SelectAllSignalHandler'>
+<summary>
+Emitted to select all children of the box, if the selection
+mode permits it.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is &lt;kbd&gt;Ctrl&lt;/kbd&gt;-&lt;kbd&gt;a&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="listBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ListBox.SelectAllSignal'>
+<seealso cref="SelectAllSignalHandler"/>
+</member>
+
+<member name='SelectedRowsChangedSignalHandler'>
+<summary>
+Emitted when the set of selected rows changes.
+</summary>
+<param name="listBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ListBox.SelectedRowsChangedSignal'>
+<seealso cref="SelectedRowsChangedSignalHandler"/>
+</member>
+
+<member name='ToggleCursorRowSignalHandler'>
+<summary>
+Emitted when the cursor row is toggled.
+</summary>
+<remarks>
+<para>
+The default bindings for this signal is &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;␣&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="listBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ListBox.ToggleCursorRowSignal'>
+<seealso cref="ToggleCursorRowSignalHandler"/>
+</member>
+
+<member name='UnselectAllSignalHandler'>
+<summary>
+Emitted to unselect all children of the box, if the selection
+mode permits it.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;-&lt;kbd&gt;Shift&lt;/kbd&gt;-&lt;kbd&gt;a&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="listBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ListBox.UnselectAllSignal'>
+<seealso cref="UnselectAllSignalHandler"/>
+</member>
+
+<member name='ListBox.Append(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Append a widget to the list.
+</summary>
+<remarks>
+<para>
+If a sort function is set, the widget will
+actually be inserted at the calculated position.
+</para>
+</remarks>
+<param name="child">
+the `GtkWidget` to add
+</param>
+</member>
+
+<member name='ListBox.DragHighlightRow(GISharp.Lib.Gtk.ListBoxRow)'>
+<summary>
+Add a drag highlight to a row.
+</summary>
+<remarks>
+<para>
+This is a helper function for implementing DnD onto a `GtkListBox`.
+The passed in <paramref name="row"/> will be highlighted by setting the
+<see cref="StateFlags.DropActive"/> state and any previously highlighted
+row will be unhighlighted.
+</para>
+<para>
+The row will also be unhighlighted when the widget gets
+a drag leave event.
+</para>
+</remarks>
+<param name="row">
+a `GtkListBoxRow`
+</param>
+</member>
+
+<member name='ListBox.DragUnhighlightRow()'>
+<summary>
+If a row has previously been highlighted via <see cref="ListBox.DragHighlightRow(GISharp.Lib.Gtk.ListBoxRow)"/>,
+it will have the highlight removed.
+</summary>
+</member>
+
+<member name='ListBox.GetRowAtIndex(int)'>
+<summary>
+Gets the n-th child in the list (not counting headers).
+</summary>
+<remarks>
+<para>
+If <paramref name="index"/> is negative or larger than the number of items in the
+list, <c>null</c> is returned.
+</para>
+</remarks>
+<param name="index">
+the index of the row
+</param>
+<returns>
+the child `GtkWidget`
+</returns>
+</member>
+
+<member name='ListBox.GetRowAtY(int)'>
+<summary>
+Gets the row at the <paramref name="y"/> position.
+</summary>
+<param name="y">
+position
+</param>
+<returns>
+the row
+</returns>
+</member>
+
+<member name='ListBox.Insert(GISharp.Lib.Gtk.Widget,int)'>
+<summary>
+Insert the <paramref name="child"/> into this instance at <paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+If a sort function is
+set, the widget will actually be inserted at the calculated position.
+</para>
+<para>
+If <paramref name="position"/> is -1, or larger than the total number of items in the
+this instance, then the <paramref name="child"/> will be appended to the end.
+</para>
+</remarks>
+<param name="child">
+the `GtkWidget` to add
+</param>
+<param name="position">
+the position to insert <paramref name="child"/> in
+</param>
+</member>
+
+<member name='ListBox.InvalidateFilter()'>
+<summary>
+Update the filtering for all rows.
+</summary>
+<remarks>
+<para>
+Call this when result
+of the filter function on this instance is changed due
+to an external factor. For instance, this would be used
+if the filter function just looked for a specific search
+string and the entry with the search string has changed.
+</para>
+</remarks>
+</member>
+
+<member name='ListBox.InvalidateHeaders()'>
+<summary>
+Update the separators for all rows.
+</summary>
+<remarks>
+<para>
+Call this when result
+of the header function on this instance is changed due
+to an external factor.
+</para>
+</remarks>
+</member>
+
+<member name='ListBox.InvalidateSort()'>
+<summary>
+Update the sorting for all rows.
+</summary>
+<remarks>
+<para>
+Call this when result
+of the sort function on this instance is changed due
+to an external factor.
+</para>
+</remarks>
+</member>
+
+<member name='ListBox.Prepend(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Prepend a widget to the list.
+</summary>
+<remarks>
+<para>
+If a sort function is set, the widget will
+actually be inserted at the calculated position.
+</para>
+</remarks>
+<param name="child">
+the `GtkWidget` to add
+</param>
+</member>
+
+<member name='ListBox.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child from this instance.
+</summary>
+<param name="child">
+the child to remove
+</param>
+</member>
+
+<member name='ListBox.RemoveAll()'>
+<summary>
+Removes all rows from this instance.
+</summary>
+<remarks>
+<para>
+This function does nothing if this instance is backed by a model.
+</para>
+</remarks>
+</member>
+
+<member name='ListBox.SelectAll()'>
+<summary>
+Select all children of this instance, if the selection mode allows it.
+</summary>
+</member>
+
+<member name='ListBox.SelectRow(GISharp.Lib.Gtk.ListBoxRow?)'>
+<summary>
+Make <paramref name="row"/> the currently selected row.
+</summary>
+<param name="row">
+The row to select
+</param>
+</member>
+
+<member name='ListBox.SetPlaceholder(GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Sets the placeholder widget that is shown in the list when
+it doesn't display any visible children.
+</summary>
+<param name="placeholder">
+a `GtkWidget`
+</param>
+</member>
+
+<member name='ListBox.UnselectAll()'>
+<summary>
+Unselect all children of this instance, if the selection mode allows it.
+</summary>
+</member>
+
+<member name='ListBox.UnselectRow(GISharp.Lib.Gtk.ListBoxRow)'>
+<summary>
+Unselects a single row of this instance, if the selection mode allows it.
+</summary>
+<param name="row">
+the row to unselect
+</param>
+</member>
+
+<member name='ListBox'>
+<summary>
+Shows a vertical list.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="list-box-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkListBox" src="list-box.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+A `GtkListBox` only contains `GtkListBoxRow` children. These rows can
+by dynamically sorted and filtered, and headers can be added dynamically
+depending on the row content. It also allows keyboard and mouse navigation
+and selection like a typical list.
+</para>
+<para>
+Using `GtkListBox` is often an alternative to `GtkTreeView`, especially
+when the list contents has a more complicated layout than what is allowed
+by a `GtkCellRenderer`, or when the contents is interactive (i.e. has a
+button in it).
+</para>
+<para>
+Although a `GtkListBox` must have only `GtkListBoxRow` children, you can
+add any kind of widget to it via <see cref="ListBox.Prepend(GISharp.Lib.Gtk.Widget)"/>,
+<see cref="ListBox.Append(GISharp.Lib.Gtk.Widget)"/> and <see cref="ListBox.Insert(GISharp.Lib.Gtk.Widget,int)"/> and a
+`GtkListBoxRow` widget will automatically be inserted between the list
+and the widget.
+</para>
+<para>
+`GtkListBoxRows` can be marked as activatable or selectable. If a row is
+activatable, <see cref="ListBox.RowActivatedSignal"/> will be emitted for it when
+the user tries to activate it. If it is selectable, the row will be marked
+as selected when the user tries to select it.
+</para>
+<para>
+# GtkListBox as GtkBuildable
+</para>
+<para>
+The `GtkListBox` implementation of the `GtkBuildable` interface supports
+setting a child as the placeholder by specifying “placeholder” as the “type”
+attribute of a `&lt;child&gt;` element. See <see cref="ListBox.SetPlaceholder(GISharp.Lib.Gtk.Widget)"/>
+for info.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+The following signals have default keybindings:
+</para>
+<para>
+- <see cref="ListBox.MoveCursorSignal"/>
+- <see cref="ListBox.SelectAllSignal"/>
+- <see cref="ListBox.ToggleCursorRowSignal"/>
+- <see cref="ListBox.UnselectAllSignal"/>
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+list[.separators][.rich-list][.navigation-sidebar][.boxed-list]
+╰── row[.activatable]
+```
+</para>
+<para>
+`GtkListBox` uses a single CSS node named list. It may carry the .separators
+style class, when the <see cref="ListBox.ShowSeparators"/> property is set.
+Each `GtkListBoxRow` uses a single CSS node named row. The row nodes get the
+.activatable style class added when appropriate.
+</para>
+<para>
+It may also carry the .boxed-list style class. In this case, the list will be
+automatically surrounded by a frame and have separators.
+</para>
+<para>
+The main list node may also carry style classes to select
+the style of [list presentation](section-list-widget.html#list-styles):
+.rich-list, .navigation-sidebar or .data-table.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkListBox` uses the <see cref="AccessibleRole.List"/> role and `GtkListBoxRow` uses
+the <see cref="AccessibleRole.ListItem"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -31,6 +31,9 @@ namespace GISharp.Lib.Gdk
         /// <include file="Display.xmldoc" path="declaration/member[@name='Display.Clipboard']/*" />
         public GISharp.Lib.Gdk.Clipboard Clipboard { get => GetClipboard(); }
 
+        /// <include file="Display.xmldoc" path="declaration/member[@name='Display.Monitors']/*" />
+        public GISharp.Lib.Gio.IListModel Monitors { get => GetMonitors(); }
+
         /// <include file="Display.xmldoc" path="declaration/member[@name='Display.Name']/*" />
         public string Name { get => GetName(); }
 
@@ -328,6 +331,45 @@ namespace GISharp.Lib.Gdk
             var ret_ = gdk_display_get_clipboard(display_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gdk.Clipboard.GetInstance<GISharp.Lib.Gdk.Clipboard>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the list of monitors associated with this display.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Subsequent calls to this function will always return the
+        /// same list for the same display.
+        /// </para>
+        /// <para>
+        /// You can listen to the GListModel::items-changed signal on
+        /// this list to monitor changes to the monitor of this display.
+        /// </para>
+        /// </remarks>
+        /// <param name="self">
+        /// a `GdkDisplay`
+        /// </param>
+        /// <returns>
+        /// a `GListModel` of `GdkMonitor`
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.ListModel" type="GListModel*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gio.ListModel.UnmanagedStruct* gdk_display_get_monitors(
+        /* <type name="Display" type="GdkDisplay*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.Display.UnmanagedStruct* self);
+        partial void CheckGetMonitorsArgs();
+
+        private GISharp.Lib.Gio.IListModel GetMonitors()
+        {
+            CheckGetMonitorsArgs();
+            var self_ = (GISharp.Lib.Gdk.Display.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gdk_display_get_monitors(self_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
             System.GC.KeepAlive(this);
             return ret;
         }

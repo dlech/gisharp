@@ -1,0 +1,162 @@
+<declaration>
+
+<member name='ShortcutTrigger.ParseString(string)'>
+<summary>
+Tries to parse the given string into a trigger.
+</summary>
+<remarks>
+<para>
+On success, the parsed trigger is returned.
+When parsing failed, <c>null</c> is returned.
+</para>
+<para>
+The accepted strings are:
+</para>
+<para>
+  - `never`, for `GtkNeverTrigger`
+  - a string parsed by gtk_accelerator_parse(), for a `GtkKeyvalTrigger`, e.g. `&lt;Control&gt;C`
+  - underscore, followed by a single character, for `GtkMnemonicTrigger`, e.g. `_l`
+  - two valid trigger strings, separated by a `|` character, for a
+    `GtkAlternativeTrigger`: `&lt;Control&gt;q|&lt;Control&gt;w`
+</para>
+<para>
+Note that you will have to escape the `&lt;` and `&gt;` characters when specifying
+triggers in XML files, such as GtkBuilder ui files. Use `&amp;lt;` instead of
+`&lt;` and `&amp;gt;` instead of `&gt;`.
+</para>
+</remarks>
+<param name="string">
+the string to parse
+</param>
+<returns>
+a new `GtkShortcutTrigger`
+</returns>
+</member>
+
+<member name='ShortcutTrigger.Compare(GISharp.Lib.Gtk.ShortcutTrigger,GISharp.Lib.Gtk.ShortcutTrigger)'>
+<summary>
+The types of <paramref name="trigger1"/> and <paramref name="trigger2"/> are `gconstpointer` only to allow
+use of this function as a `GCompareFunc`.
+</summary>
+<remarks>
+<para>
+They must each be a `GtkShortcutTrigger`.
+</para>
+</remarks>
+<param name="trigger1">
+a `GtkShortcutTrigger`
+</param>
+<param name="trigger2">
+a `GtkShortcutTrigger`
+</param>
+<returns>
+An integer less than, equal to, or greater than zero if
+  <paramref name="trigger1"/> is found, respectively, to be less than, to match,
+  or be greater than <paramref name="trigger2"/>.
+</returns>
+</member>
+
+<member name='ShortcutTrigger.Equals(GISharp.Lib.Gtk.ShortcutTrigger?)'>
+<summary>
+Checks if this instance and <paramref name="trigger2"/> trigger under the same conditions.
+</summary>
+<remarks>
+<para>
+The types of <c>one</c> and <c>two</c> are `gconstpointer` only to allow use of this
+function with `GHashTable`. They must each be a `GtkShortcutTrigger`.
+</para>
+</remarks>
+<param name="trigger2">
+a `GtkShortcutTrigger`
+</param>
+<returns>
+<c>true</c> if this instance and <paramref name="trigger2"/> are equal
+</returns>
+</member>
+
+<member name='ShortcutTrigger.GetHashCode()'>
+<summary>
+Generates a hash value for a `GtkShortcutTrigger`.
+</summary>
+<remarks>
+<para>
+The output of this function is guaranteed to be the same for a given
+value only per-process. It may change between different processor
+architectures or even different versions of GTK. Do not use this
+function as a basis for building protocols or file formats.
+</para>
+<para>
+The types of this instance is `gconstpointer` only to allow use of this
+function with `GHashTable`. They must each be a `GtkShortcutTrigger`.
+</para>
+</remarks>
+<returns>
+a hash value corresponding to this instance
+</returns>
+</member>
+
+<member name='ShortcutTrigger.ToLabel(GISharp.Lib.Gdk.Display)'>
+<summary>
+Gets textual representation for the given trigger.
+</summary>
+<remarks>
+<para>
+This function is returning a translated string for
+presentation to end users for example in menu items
+or in help texts.
+</para>
+<para>
+The <paramref name="display"/> in use may influence the resulting string in
+various forms, such as resolving hardware keycodes or by
+causing display-specific modifier names.
+</para>
+<para>
+The form of the representation may change at any time and is
+not guaranteed to stay identical.
+</para>
+</remarks>
+<param name="display">
+`GdkDisplay` to print for
+</param>
+<returns>
+a new string
+</returns>
+</member>
+
+<member name='ShortcutTrigger.ToString()'>
+<summary>
+Prints the given trigger into a human-readable string.
+</summary>
+<remarks>
+<para>
+This is a small wrapper around <c>Gtk.ShortcutTrigger.print</c>
+to help when debugging.
+</para>
+</remarks>
+<returns>
+a new string
+</returns>
+</member>
+
+<member name='ShortcutTrigger'>
+<summary>
+Tracks how a `GtkShortcut` can be activated.
+</summary>
+<remarks>
+<para>
+To find out if a `GtkShortcutTrigger` triggers, you can call
+<c>Gtk.ShortcutTrigger.trigger</c> on a `GdkEvent`.
+</para>
+<para>
+`GtkShortcutTriggers` contain functions that allow easy presentation
+to end users as well as being printed for debugging.
+</para>
+<para>
+All `GtkShortcutTriggers` are immutable, you can only specify their
+properties during construction. If you want to change a trigger, you
+have to replace it with a new one.
+</para>
+</remarks>
+</member>
+
+</declaration>

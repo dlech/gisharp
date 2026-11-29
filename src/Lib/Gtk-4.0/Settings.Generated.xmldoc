@@ -1,0 +1,805 @@
+<declaration>
+
+<member name='Settings.GtkAlternativeButtonOrder'>
+<summary>
+Whether buttons in dialogs should use the alternative button order.
+</summary>
+</member>
+
+<member name='Settings.GtkAlternativeSortArrows'>
+<summary>
+Controls the direction of the sort indicators in sorted list and tree
+views.
+</summary>
+<remarks>
+<para>
+By default an arrow pointing down means the column is sorted
+in ascending order. When set to <c>true</c>, this order will be inverted.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkApplicationPreferDarkTheme'>
+<summary>
+Whether the application prefers to use a dark theme.
+</summary>
+<remarks>
+<para>
+If a GTK theme includes a dark variant, it will be used
+instead of the configured theme.
+</para>
+<para>
+Some applications benefit from minimizing the amount of light
+pollution that interferes with the content. Good candidates for
+dark themes are photo and video editors that make the actual
+content get all the attention and minimize the distraction of
+the chrome.
+</para>
+<para>
+Dark themes should not be used for documents, where large spaces
+are white/light and the dark chrome creates too much contrast
+(web browser, text editor...).
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkCursorAspectRatio'>
+<summary>
+The aspect ratio of the text caret.
+</summary>
+<remarks>
+<para>
+The default value is 0.04.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkCursorBlink'>
+<summary>
+Whether the cursor should blink.
+</summary>
+<remarks>
+<para>
+Also see the <see cref="Settings.GtkCursorBlinkTimeout"/> setting,
+which allows more flexible control over cursor blinking.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkCursorBlinkTime'>
+<summary>
+Length of the cursor blink cycle, in milliseconds.
+</summary>
+<remarks>
+<para>
+The default value is 1200.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkCursorBlinkTimeout'>
+<summary>
+Time after which the cursor stops blinking, in seconds.
+</summary>
+<remarks>
+<para>
+The timer is reset after each user interaction.
+</para>
+<para>
+Setting this to zero has the same effect as setting
+<see cref="Settings.GtkCursorBlink"/> to <c>false</c>.
+</para>
+<para>
+The default value is 10.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkCursorThemeName'>
+<summary>
+Name of the cursor theme to use.
+</summary>
+<remarks>
+<para>
+Use <c>null</c> to use the default theme.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkCursorThemeSize'>
+<summary>
+The size to use for cursors.
+</summary>
+<remarks>
+<para>
+0 means to use the default size.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkDecorationLayout'>
+<summary>
+Determines which buttons should be put in the
+titlebar of client-side decorated windows, and whether they
+should be placed on the left or right.
+</summary>
+<remarks>
+<para>
+The format of the string is button names, separated by commas.
+A colon separates the buttons that should appear on the left
+from those on the right. Recognized button names are minimize,
+maximize, close, icon (the window icon) and menu (a menu button
+for the fallback app menu).
+</para>
+<para>
+For example, "menu:minimize,maximize,close" specifies a menu
+on the left, and minimize, maximize and close buttons on the right.
+</para>
+<para>
+Note that buttons will only be shown when they are meaningful.
+E.g. a menu button only appears when the desktop shell does not
+show the app menu, and a close button only appears on a window
+that can be closed.
+</para>
+<para>
+Also note that the setting can be overridden with the
+<see cref="HeaderBar.DecorationLayout"/> property.
+</para>
+<para>
+The default value is <c>"menu:minimize,maximize,close"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkDialogsUseHeader'>
+<summary>
+Whether builtin GTK dialogs such as the file chooser, the
+color chooser or the font chooser will use a header bar at
+the top to show action widgets, or an action area at the bottom.
+</summary>
+<remarks>
+<para>
+This setting does not affect custom dialogs using `GtkDialog`
+directly, or message dialogs.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkDndDragThreshold'>
+<summary>
+The number of pixels the cursor can move before dragging.
+</summary>
+<remarks>
+<para>
+The default value is 8.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkDoubleClickDistance'>
+<summary>
+The maximum distance allowed between two clicks for them to be considered
+a double click, in pixels.
+</summary>
+<remarks>
+<para>
+The default value is 5.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkDoubleClickTime'>
+<summary>
+The maximum time to allow between two clicks for them to be considered
+a double click, in milliseconds.
+</summary>
+<remarks>
+<para>
+The default value is 400.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkEnableAccels'>
+<summary>
+Whether menu items should have visible accelerators which can be
+activated.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkEnableAnimations'>
+<summary>
+Whether to enable toolkit-wide animations.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkEnableEventSounds'>
+<summary>
+Whether to play any event sounds at all.
+</summary>
+<remarks>
+<para>
+See the [Sound Theme Specifications](http://www.freedesktop.org/wiki/Specifications/sound-theme-spec)
+for more information on event sounds and sound themes.
+</para>
+<para>
+GTK itself does not support event sounds, you have to use a loadable
+module like the one that comes with libcanberra.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkEnableInputFeedbackSounds'>
+<summary>
+Whether to play event sounds as feedback to user input.
+</summary>
+<remarks>
+<para>
+See the [Sound Theme Specifications](http://www.freedesktop.org/wiki/Specifications/sound-theme-spec)
+for more information on event sounds and sound themes.
+</para>
+<para>
+GTK itself does not support event sounds, you have to use a loadable
+module like the one that comes with libcanberra.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkEnablePrimaryPaste'>
+<summary>
+Whether a middle click on a mouse should paste the
+'PRIMARY' clipboard content at the cursor location.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkEntryPasswordHintTimeout'>
+<summary>
+How long to show the last input character in hidden
+entries.
+</summary>
+<remarks>
+<para>
+This value is in milliseconds. 0 disables showing the
+last char. 600 is a good value for enabling it.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkEntrySelectOnFocus'>
+<summary>
+Whether to select the contents of an entry when it is focused.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkErrorBell'>
+<summary>
+When <c>true</c>, keyboard navigation and other input-related errors
+will cause a beep.
+</summary>
+<remarks>
+<para>
+Since the error bell is implemented using gdk_surface_beep(), the
+windowing system may offer ways to configure the error bell in many
+ways, such as flashing the window or similar visual effects.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkFontName'>
+<summary>
+The default font to use.
+</summary>
+<remarks>
+<para>
+GTK uses the family name and size from this string.
+</para>
+<para>
+The default value is <c>"Sans 10"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkFontconfigTimestamp'>
+<summary>
+Timestamp of the current fontconfig configuration.
+</summary>
+</member>
+
+<member name='Settings.GtkHintFontMetrics'>
+<summary>
+Whether hinting should be applied to font metrics.
+</summary>
+<remarks>
+<para>
+Note that this also turns off subpixel positioning of glyphs,
+since it conflicts with metrics hinting.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkIconThemeName'>
+<summary>
+Name of the icon theme to use.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.IconTheme</c> for details about how
+GTK handles icon themes.
+</para>
+<para>
+The default value is <c>"Adwaita"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkImModule'>
+<summary>
+Which IM (input method) module should be used by default.
+</summary>
+<remarks>
+<para>
+This is the input method that will be used if the user has not
+explicitly chosen another input method from the IM context menu.
+This also can be a colon-separated list of input methods, which GTK
+will try in turn until it finds one available on the system.
+</para>
+<para>
+See <c>Gtk.IMContext</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkKeynavUseCaret'>
+<summary>
+Whether GTK should make sure that text can be navigated with
+a caret, even if it is not editable.
+</summary>
+<remarks>
+<para>
+This is useful when using a screen reader.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkLabelSelectOnFocus'>
+<summary>
+Whether to select the contents of a selectable
+label when it is focused.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkLongPressTime'>
+<summary>
+The time for a button or touch press to be considered a “long press”.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.GestureLongPress</c>.
+</para>
+<para>
+The default value is 500.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkOverlayScrolling'>
+<summary>
+Whether scrolled windows may use overlaid scrolling indicators.
+</summary>
+<remarks>
+<para>
+If this is set to <c>false</c>, scrolled windows will have permanent
+scrollbars.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkPrimaryButtonWarpsSlider'>
+<summary>
+If the value of this setting is <c>true</c>, clicking the primary button in a
+`GtkRange` trough will move the slider, and hence set the range’s value, to
+the point that you clicked.
+</summary>
+<remarks>
+<para>
+If it is <c>false</c>, a primary click will cause the slider/value to move
+by the range’s page-size towards the point clicked.
+</para>
+<para>
+Whichever action you choose for the primary button, the other action will
+be available by holding Shift and primary-clicking, or clicking the middle
+mouse button.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkPrintBackends'>
+<summary>
+A comma-separated list of print backends to use in the print
+dialog.
+</summary>
+<remarks>
+<para>
+Available print backends depend on the GTK installation,
+and may include "file", "cups", "lpr" or "papi".
+</para>
+<para>
+The default value is <c>"cups,file"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkPrintPreviewCommand'>
+<summary>
+A command to run for displaying the print preview.
+</summary>
+<remarks>
+<para>
+The command should contain a `%f` placeholder, which will get
+replaced by the path to the pdf file. The command may also
+contain a `%s` placeholder, which will get replaced by the
+path to a file containing the print settings in the format
+produced by <c>Gtk.PrintSettings.to_file</c>.
+</para>
+<para>
+The preview application is responsible for removing the pdf
+file and the print settings file when it is done.
+</para>
+<para>
+The default value is <c>"evince --unlink-tempfile --preview --print-settings %s %f"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkRecentFilesEnabled'>
+<summary>
+Whether GTK should keep track of items inside the recently used
+resources list.
+</summary>
+<remarks>
+<para>
+If set to <c>false</c>, the list will always be empty.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkRecentFilesMaxAge'>
+<summary>
+The maximum age, in days, of the items inside the recently used
+resources list.
+</summary>
+<remarks>
+<para>
+Items older than this setting will be excised from the list.
+If set to 0, the list will always be empty; if set to -1, no
+item will be removed.
+</para>
+<para>
+The default value is 30.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkShellShowsAppMenu'>
+<summary>
+Set to <c>true</c> if the desktop environment is displaying
+the app menu, <c>false</c> if the app should display it itself.
+</summary>
+</member>
+
+<member name='Settings.GtkShellShowsDesktop'>
+<summary>
+Set to <c>true</c> if the desktop environment is displaying
+the desktop folder, <c>false</c> if not.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkShellShowsMenubar'>
+<summary>
+Set to <c>true</c> if the desktop environment is displaying
+the menubar, <c>false</c> if the app should display it itself.
+</summary>
+</member>
+
+<member name='Settings.GtkShowStatusShapes'>
+<summary>
+When <c>true</c>, widgets like switches include shapes to indicate their on/off state.
+</summary>
+</member>
+
+<member name='Settings.GtkSoundThemeName'>
+<summary>
+The XDG sound theme to use for event sounds.
+</summary>
+<remarks>
+<para>
+See the [Sound Theme Specifications](http://www.freedesktop.org/wiki/Specifications/sound-theme-spec)
+for more information on event sounds and sound themes.
+</para>
+<para>
+GTK itself does not support event sounds, you have to use
+a loadable module like the one that comes with libcanberra.
+</para>
+<para>
+The default value is <c>"freedesktop"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkSplitCursor'>
+<summary>
+Whether two cursors should be displayed for mixed left-to-right and
+right-to-left text.
+</summary>
+</member>
+
+<member name='Settings.GtkThemeName'>
+<summary>
+Name of the theme to load.
+</summary>
+<remarks>
+<para>
+See <see cref="CssProvider"/> for details about how
+GTK finds the CSS stylesheet for a theme.
+</para>
+<para>
+The default value is <c>"Default"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkTitlebarDoubleClick'>
+<summary>
+Determines the action to take when a double-click
+occurs on the titlebar of client-side decorated windows.
+</summary>
+<remarks>
+<para>
+Recognized actions are minimize, toggle-maximize, menu, lower
+or none.
+</para>
+<para>
+The default value is <c>"toggle-maximize"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkTitlebarMiddleClick'>
+<summary>
+Determines the action to take when a middle-click
+occurs on the titlebar of client-side decorated windows.
+</summary>
+<remarks>
+<para>
+Recognized actions are minimize, toggle-maximize, menu, lower
+or none.
+</para>
+<para>
+The default value is <c>"none"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkTitlebarRightClick'>
+<summary>
+Determines the action to take when a right-click
+occurs on the titlebar of client-side decorated windows.
+</summary>
+<remarks>
+<para>
+Recognized actions are minimize, toggle-maximize, menu, lower
+or none.
+</para>
+<para>
+The default value is <c>"menu"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkXftAntialias'>
+<summary>
+Whether to antialias fonts.
+</summary>
+<remarks>
+<para>
+The values are 0 for no, 1 for yes, or -1 for the system default.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkXftDpi'>
+<summary>
+The font resolution, in 1024 * dots/inch.
+</summary>
+<remarks>
+<para>
+-1 to use the default value.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkXftHinting'>
+<summary>
+Whether to enable font hinting.
+</summary>
+<remarks>
+<para>
+The values are 0 for no, 1 for yes, or -1 for the system default.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkXftHintstyle'>
+<summary>
+What degree of font hinting to use.
+</summary>
+<remarks>
+<para>
+The possible vaues are hintnone, hintslight,
+hintmedium, hintfull.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkXftRgba'>
+<summary>
+The type of subpixel antialiasing to use.
+</summary>
+<remarks>
+<para>
+The possible values are none, rgb, bgr, vrgb, vbgr.
+</para>
+<para>
+Note that GSK does not support subpixel antialiasing, and this
+setting has no effect on font rendering in GTK.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.Default'>
+<summary>
+Gets the `GtkSettings` object for the default display, creating
+it if necessary.
+</summary>
+<remarks>
+<para>
+See <see cref="Settings.GetForDisplay(GISharp.Lib.Gdk.Display)"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GetForDisplay(GISharp.Lib.Gdk.Display)'>
+<summary>
+Gets the `GtkSettings` object for <paramref name="display"/>, creating it if necessary.
+</summary>
+<param name="display">
+a `GdkDisplay`
+</param>
+<returns>
+a `GtkSettings` object
+</returns>
+</member>
+
+<member name='Settings.ResetProperty(string)'>
+<summary>
+Undoes the effect of calling g_object_set() to install an
+application-specific value for a setting.
+</summary>
+<remarks>
+<para>
+After this call, the setting will again follow the session-wide
+value for this setting.
+</para>
+</remarks>
+<param name="name">
+the name of the setting to reset
+</param>
+</member>
+
+<member name='Settings'>
+<summary>
+Provides a mechanism to share global settings between applications.
+</summary>
+<remarks>
+<para>
+GTK relies on the platform-specific API for getting desktop-wide
+settings.
+</para>
+<para>
+On Wayland, the settings are obtained via a settings portal that
+is part of the Linux desktop APIs for application.
+</para>
+<para>
+On the X window system, this sharing is realized by an
+[XSettings](http://www.freedesktop.org/wiki/Specifications/xsettings-spec)
+manager.
+</para>
+<para>
+On macOS, the settings are obtained from `NSUserDefaults`.
+</para>
+<para>
+In the absence of these sharing mechanisms, GTK reads default values for
+settings from `settings.ini` files in `/etc/gtk-4.0`, `$XDG_CONFIG_DIRS/gtk-4.0`
+and `$XDG_CONFIG_HOME/gtk-4.0`. These files must be valid key files (see
+`GKeyFile`), and have a section called Settings. Themes can also provide
+default values for settings by installing a `settings.ini` file
+next to their `gtk.css` file.
+</para>
+<para>
+Applications can override system-wide settings by setting the property
+of the `GtkSettings` object with g_object_set(). This should be restricted
+to special cases though; `GtkSettings` are not meant as an application
+configuration facility.
+</para>
+<para>
+There is one `GtkSettings` instance per display. It can be obtained with
+<see cref="Settings.GetForDisplay(GISharp.Lib.Gdk.Display)"/>, but in many cases, it is more
+convenient to use <see cref="Widget.Settings"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

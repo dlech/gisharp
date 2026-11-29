@@ -1,0 +1,243 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='CheckButton.Group'>
+<summary>
+The check button whose group this widget belongs to.
+</summary>
+</member>
+
+<member name='CheckButton.Active'>
+<summary>
+Returns whether the check button is active.
+</summary>
+</member>
+
+<member name='CheckButton.Child'>
+<summary>
+Gets the child widget of this instance or `NULL` if <see cref="CheckButton.Label"/> is set.
+</summary>
+</member>
+
+<member name='CheckButton.Inconsistent'>
+<summary>
+Returns whether the check button is in an inconsistent state.
+</summary>
+</member>
+
+<member name='CheckButton.Label'>
+<summary>
+Returns the label of the check button or `NULL` if <see cref="CheckButton.Child"/> is set.
+</summary>
+</member>
+
+<member name='CheckButton.UseUnderline'>
+<summary>
+Returns whether underlines in the label indicate mnemonics.
+</summary>
+</member>
+
+<member name='CheckButton.CheckButton()'>
+<summary>
+Creates a new `GtkCheckButton`.
+</summary>
+</member>
+
+<member name='CheckButton.CheckButton(string?)'>
+<summary>
+Creates a new `GtkCheckButton` with the given text.
+</summary>
+<param name="label">
+the text for the check button.
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted to when the check button is activated.
+</summary>
+<remarks>
+<para>
+The `::activate` signal on `GtkCheckButton` is an action signal and
+emitting it causes the button to animate press then release.
+</para>
+<para>
+Applications should never connect to this signal, but use the
+<see cref="CheckButton.ToggledSignal"/> signal.
+</para>
+<para>
+The default bindings for this signal are all forms of the
+&lt;kbd&gt;␣&lt;/kbd&gt; and &lt;kbd&gt;Enter&lt;/kbd&gt; keys.
+</para>
+</remarks>
+<param name="checkButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='CheckButton.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='ToggledSignalHandler'>
+<summary>
+Emitted when the buttons's <see cref="CheckButton.Active"/>
+property changes.
+</summary>
+<param name="checkButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='CheckButton.ToggledSignal'>
+<seealso cref="ToggledSignalHandler"/>
+</member>
+
+<member name='CheckButton.NewWithMnemonic(string?)'>
+<summary>
+Creates a new `GtkCheckButton` with the given text and a mnemonic.
+</summary>
+<param name="label">
+The text of the button, with an underscore
+  in front of the mnemonic character
+</param>
+<returns>
+a new `GtkCheckButton`
+</returns>
+</member>
+
+<member name='CheckButton.SetGroup(GISharp.Lib.Gtk.CheckButton?)'>
+<summary>
+Adds this instance to the group of <paramref name="group"/>.
+</summary>
+<remarks>
+<para>
+In a group of multiple check buttons, only one button can be active
+at a time. The behavior of a checkbutton in a group is also commonly
+known as a *radio button*.
+</para>
+<para>
+Setting the group of a check button also changes the css name of the
+indicator widget's CSS node to 'radio'.
+</para>
+<para>
+Setting up groups in a cycle leads to undefined behavior.
+</para>
+<para>
+Note that the same effect can be achieved via the <see cref="IActionable"/>
+API, by using the same action with parameter type and state type 's'
+for all buttons in the group, and giving each button its own target
+value.
+</para>
+</remarks>
+<param name="group">
+another `GtkCheckButton` to
+  form a group with
+</param>
+</member>
+
+<member name='CheckButton.DoActivate()'>
+</member>
+
+<member name='CheckButton.DoToggled()'>
+</member>
+
+<member name='CheckButton'>
+<summary>
+Places a label next to an indicator.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="check-button-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="Example GtkCheckButtons" src="check-button.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+A `GtkCheckButton` is created by calling either <see cref="CheckButton.CheckButton()"/>
+or <see cref="CheckButton.CheckButton(string)"/>.
+</para>
+<para>
+The state of a `GtkCheckButton` can be set specifically using
+<see cref="CheckButton.Active"/>, and retrieved using
+<see cref="CheckButton.Active"/>.
+</para>
+<para>
+# Inconsistent state
+</para>
+<para>
+In addition to "on" and "off", check buttons can be an
+"in between" state that is neither on nor off. This can be used
+e.g. when the user has selected a range of elements (such as some
+text or spreadsheet cells) that are affected by a check button,
+and the current values in that range are inconsistent.
+</para>
+<para>
+To set a `GtkCheckButton` to inconsistent state, use
+<see cref="CheckButton.Inconsistent"/>.
+</para>
+<para>
+# Grouping
+</para>
+<para>
+Check buttons can be grouped together, to form mutually exclusive
+groups - only one of the buttons can be toggled at a time, and toggling
+another one will switch the currently toggled one off.
+</para>
+<para>
+Grouped check buttons use a different indicator, and are commonly referred
+to as *radio buttons*.
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="radio-button-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="Example GtkRadioButtons" src="radio-button.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+To add a `GtkCheckButton` to a group, use <see cref="CheckButton.SetGroup(GISharp.Lib.Gtk.CheckButton)"/>.
+</para>
+<para>
+When the code must keep track of the state of a group of radio buttons, it
+is recommended to keep track of such state through a stateful
+`GAction` with a target for each button. Using the `toggled` signals to keep
+track of the group changes and state is discouraged.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkCheckButton` supports the following keyboard shortcuts:
+</para>
+<para>
+- &lt;kbd&gt;␣&lt;/kbd&gt; or &lt;kbd&gt;Enter&lt;/kbd&gt; activates the button.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+checkbutton[.text-button][.grouped]
+├── check
+╰── [label]
+```
+</para>
+<para>
+A `GtkCheckButton` has a main node with name checkbutton. If the
+<see cref="CheckButton.Label"/> or <see cref="CheckButton.Child"/>
+properties are set, it contains a child widget. The indicator node
+is named check when no group is set, and radio if the checkbutton
+is grouped together with other checkbuttons.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkCheckButton` uses the <see cref="AccessibleRole.Checkbox"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,63 @@
+<declaration>
+
+<member name='Spinner.Spinning'>
+<summary>
+Returns whether the spinner is spinning.
+</summary>
+</member>
+
+<member name='Spinner.Spinner()'>
+<summary>
+Returns a new spinner widget. Not yet started.
+</summary>
+</member>
+
+<member name='Spinner.Start()'>
+<summary>
+Starts the animation of the spinner.
+</summary>
+</member>
+
+<member name='Spinner.Stop()'>
+<summary>
+Stops the animation of the spinner.
+</summary>
+</member>
+
+<member name='Spinner'>
+<summary>
+Displays an icon-size spinning animation.
+</summary>
+<remarks>
+<para>
+It is often used as an alternative to a <see cref="ProgressBar"/>
+for displaying indefinite activity, instead of actual progress.
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="spinner-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkSpinner" src="spinner.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+To start the animation, use <see cref="Spinner.Start()"/>, to stop it
+use <see cref="Spinner.Stop()"/>.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkSpinner` has a single CSS node with the name spinner.
+When the animation is active, the :checked pseudoclass is
+added to this node.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkSpinner` uses the <see cref="AccessibleRole.ProgressBar"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

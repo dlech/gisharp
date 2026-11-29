@@ -1,0 +1,198 @@
+<declaration>
+
+<member name='PopoverMenu.VisibleSubmenu'>
+<summary>
+The name of the visible submenu.
+</summary>
+</member>
+
+<member name='PopoverMenu.Flags'>
+<summary>
+Returns the flags that this instance uses to create/display a menu from its model.
+</summary>
+</member>
+
+<member name='PopoverMenu.AddChild(GISharp.Lib.Gtk.Widget,string)'>
+<summary>
+Adds a custom widget to a generated menu.
+</summary>
+<remarks>
+<para>
+For this to work, the menu model of this instance must have
+an item with a `custom` attribute that matches <paramref name="id"/>.
+</para>
+</remarks>
+<param name="child">
+the `GtkWidget` to add
+</param>
+<param name="id">
+the ID to insert <paramref name="child"/> at
+</param>
+<returns>
+<c>true</c> if <paramref name="id"/> was found and the widget added
+</returns>
+</member>
+
+<member name='PopoverMenu.RemoveChild(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a widget that has previously been added with
+<see cref="PopoverMenu.AddChild(GISharp.Lib.Gtk.Widget,string)"/>
+</summary>
+<param name="child">
+the `GtkWidget` to remove
+</param>
+<returns>
+<c>true</c> if the widget was removed
+</returns>
+</member>
+
+<member name='PopoverMenu'>
+<summary>
+A subclass of `GtkPopover` that implements menu behavior.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="menu-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkPopoverMenu" src="menu.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`GtkPopoverMenu` treats its children like menus and allows switching
+between them. It can open submenus as traditional, nested submenus,
+or in a more touch-friendly sliding fashion.
+The property <see cref="PopoverMenu.Flags"/> controls this appearance.
+</para>
+<para>
+`GtkPopoverMenu` is meant to be used primarily with menu models,
+using <c>Gtk.PopoverMenu.new_from_model</c>. If you need to put
+other widgets such as a `GtkSpinButton` or a `GtkSwitch` into a popover,
+you can use <see cref="PopoverMenu.AddChild(GISharp.Lib.Gtk.Widget,string)"/>.
+</para>
+<para>
+For more dialog-like behavior, use a plain `GtkPopover`.
+</para>
+<para>
+## Menu models
+</para>
+<para>
+The XML format understood by `GtkBuilder` for `GMenuModel` consists
+of a toplevel `&lt;menu&gt;` element, which contains one or more `&lt;item&gt;`
+elements. Each `&lt;item&gt;` element contains `&lt;attribute&gt;` and `&lt;link&gt;`
+elements with a mandatory name attribute. `&lt;link&gt;` elements have the
+same content model as `&lt;menu&gt;`. Instead of `&lt;link name="submenu"&gt;`
+or `&lt;link name="section"&gt;`, you can use `&lt;submenu&gt;` or `&lt;section&gt;`
+elements.
+</para>
+<para>
+```xml
+&lt;menu id='app-menu'&gt;
+  &lt;section&gt;
+    &lt;item&gt;
+      &lt;attribute name='label' translatable='yes'&gt;_New Window&lt;/attribute&gt;
+      &lt;attribute name='action'&gt;app.new&lt;/attribute&gt;
+    &lt;/item&gt;
+    &lt;item&gt;
+      &lt;attribute name='label' translatable='yes'&gt;_About Sunny&lt;/attribute&gt;
+      &lt;attribute name='action'&gt;app.about&lt;/attribute&gt;
+    &lt;/item&gt;
+    &lt;item&gt;
+      &lt;attribute name='label' translatable='yes'&gt;_Quit&lt;/attribute&gt;
+      &lt;attribute name='action'&gt;app.quit&lt;/attribute&gt;
+    &lt;/item&gt;
+  &lt;/section&gt;
+&lt;/menu&gt;
+```
+</para>
+<para>
+Attribute values can be translated using gettext, like other `GtkBuilder`
+content. `&lt;attribute&gt;` elements can be marked for translation with a
+`translatable="yes"` attribute. It is also possible to specify message
+context and translator comments, using the context and comments attributes.
+To make use of this, the `GtkBuilder` must have been given the gettext
+domain to use.
+</para>
+<para>
+The following attributes are used when constructing menu items:
+</para>
+<para>
+- "label": a user-visible string to display
+- "use-markup": whether the text in the menu item includes [Pango markup](https://docs.gtk.org/Pango/pango_markup.html)
+- "action": the prefixed name of the action to trigger
+- "target": the parameter to use when activating the action
+- "icon" and "verb-icon": names of icons that may be displayed
+- "submenu-action": name of an action that may be used to track
+     whether a submenu is open
+- "hidden-when": a string used to determine when the item will be hidden.
+     Possible values include "action-disabled", "action-missing", "macos-menubar".
+     This is mainly useful for exported menus, see <c>Gtk.Application.set_menubar</c>.
+- "custom": a string used to match against the ID of a custom child added with
+     <see cref="PopoverMenu.AddChild(GISharp.Lib.Gtk.Widget,string)"/>, <see cref="PopoverMenuBar.AddChild(GISharp.Lib.Gtk.Widget,string)"/>,
+     or in the ui file with `&lt;child type="ID"&gt;`.
+</para>
+<para>
+The following attributes are used when constructing sections:
+</para>
+<para>
+- "label": a user-visible string to use as section heading
+- "display-hint": a string used to determine special formatting for the section.
+    Possible values include "horizontal-buttons", "circular-buttons" and
+    "inline-buttons". They all indicate that section should be
+    displayed as a horizontal row of buttons.
+- "text-direction": a string used to determine the `GtkTextDirection` to use
+    when "display-hint" is set to "horizontal-buttons". Possible values
+    include "rtl", "ltr", and "none".
+</para>
+<para>
+The following attributes are used when constructing submenus:
+</para>
+<para>
+- "label": a user-visible string to display
+- "icon": icon name to display
+- "gtk-macos-special": (macOS only, ignored by others) Add special meaning to a menu
+    in the macOS menu bar. See [Using GTK on Apple macOS](osx.html).
+</para>
+<para>
+Menu items will also show accelerators, which are usually associated
+with actions via <see cref="Application.SetAccelsForAction(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Utf8})"/>,
+<c>WidgetClass.add_binding_action</c> or
+<see cref="ShortcutController.AddShortcut(GISharp.Lib.Gtk.Shortcut)"/>.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkPopoverMenu` supports the following keyboard shortcuts:
+</para>
+<para>
+- &lt;kbd&gt;Space&lt;/kbd&gt; activates the default widget.
+</para>
+<para>
+# CSS Nodes
+</para>
+<para>
+`GtkPopoverMenu` is just a subclass of `GtkPopover` that adds custom content
+to it, therefore it has the same CSS nodes. It is one of the cases that add
+a `.menu` style class to the main `popover` node.
+</para>
+<para>
+Menu items have nodes with name `button` and class `.model`. If a section
+display-hint is set, the section gets a node `box` with class `horizontal`
+plus a class with the same text as the display hint. Note that said box may
+not be the direct ancestor of the item `button`s. Thus, for example, to style
+items in an `inline-buttons` section, select `.inline-buttons button.model`.
+Other things that may be of interest to style in menus include `label` nodes.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkPopoverMenu` uses the <see cref="AccessibleRole.Menu"/> role, and its
+items use the <see cref="AccessibleRole.MenuItem"/>,
+<see cref="AccessibleRole.Checkbox"/> or <see cref="AccessibleRole.MenuItemRadio"/>
+roles, depending on the action they are connected to.
+</para>
+</remarks>
+</member>
+
+</declaration>

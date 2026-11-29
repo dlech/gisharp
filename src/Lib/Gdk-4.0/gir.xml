@@ -3090,7 +3090,7 @@ resides.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <gs:managed-property name="get_monitors" gs:dll-name="gtk-4" gs:managed-name="Monitors" gs:failed-to-generate="1">
+      <gs:managed-property name="get_monitors" gs:dll-name="gtk-4" gs:managed-name="Monitors">
         <doc xml:space="preserve" filename="gdk/gdkdisplay.c" line="2334">Gets the list of monitors associated with this display.
 
 Subsequent calls to this function will always return the
@@ -3111,7 +3111,7 @@ this list to monitor changes to the monitor of this display.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_monitors" c:identifier="gdk_display_get_monitors" gs:dll-name="gtk-4" gs:managed-name="GetMonitors" gs:property-getter-for="Monitors" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_monitors" c:identifier="gdk_display_get_monitors" gs:dll-name="gtk-4" gs:managed-name="GetMonitors" gs:property-getter-for="Monitors" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gdk/gdkdisplay.c" line="2334">Gets the list of monitors associated with this display.
 
 Subsequent calls to this function will always return the

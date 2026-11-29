@@ -197,6 +197,9 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("sensitive")]
         public bool Sensitive { get => GetSensitive(); set => SetSensitive(value); }
 
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.Settings']/*" />
+        public GISharp.Lib.Gtk.Settings Settings { get => GetSettings(); }
+
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.StateFlags']/*" />
         public GISharp.Lib.Gtk.StateFlags StateFlags { get => GetStateFlags(); }
 
@@ -278,6 +281,30 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='DirectionChangedSignalHandler']/*" />
+        public delegate void DirectionChangedSignalHandler(GISharp.Lib.Gtk.Widget widget, GISharp.Lib.Gtk.TextDirection previousDirection);
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DirectionChangedSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("direction-changed", When = GISharp.Runtime.EmissionStage.First)]
+        public event DirectionChangedSignalHandler DirectionChangedSignal { add => AddEventSignalHandler("direction-changed", value); remove => RemoveEventSignalHandler("direction-changed", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedDirectionChangedSignalHandler(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.TextDirection previousDirection_, System.IntPtr userData_)
+        {
+            try
+            {
+                var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                var previousDirection = (GISharp.Lib.Gtk.TextDirection)previousDirection_;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((DirectionChangedSignalHandler)userData.Callback)(widget, previousDirection);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
         /// <include file="Widget.xmldoc" path="declaration/member[@name='HideSignalHandler']/*" />
         public delegate void HideSignalHandler(GISharp.Lib.Gtk.Widget widget);
 
@@ -299,6 +326,34 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+        }
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='KeynavFailedSignalHandler']/*" />
+        public delegate bool KeynavFailedSignalHandler(GISharp.Lib.Gtk.Widget widget, GISharp.Lib.Gtk.DirectionType direction);
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.KeynavFailedSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("keynav-failed", When = GISharp.Runtime.EmissionStage.Last)]
+        public event KeynavFailedSignalHandler KeynavFailedSignal { add => AddEventSignalHandler("keynav-failed", value); remove => RemoveEventSignalHandler("keynav-failed", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static GISharp.Runtime.Boolean ManagedKeynavFailedSignalHandler(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.DirectionType direction_, System.IntPtr userData_)
+        {
+            try
+            {
+                var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                var direction = (GISharp.Lib.Gtk.DirectionType)direction_;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                var ret = ((KeynavFailedSignalHandler)userData.Callback)(widget, direction);
+                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                return ret_;
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+
+            return default(GISharp.Runtime.Boolean);
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='MapSignalHandler']/*" />
@@ -352,6 +407,30 @@ namespace GISharp.Lib.Gtk
             return default(GISharp.Runtime.Boolean);
         }
 
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='MoveFocusSignalHandler']/*" />
+        public delegate void MoveFocusSignalHandler(GISharp.Lib.Gtk.Widget widget, GISharp.Lib.Gtk.DirectionType direction);
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.MoveFocusSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("move-focus", When = GISharp.Runtime.EmissionStage.Last, IsAction = true)]
+        public event MoveFocusSignalHandler MoveFocusSignal { add => AddEventSignalHandler("move-focus", value); remove => RemoveEventSignalHandler("move-focus", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedMoveFocusSignalHandler(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.DirectionType direction_, System.IntPtr userData_)
+        {
+            try
+            {
+                var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                var direction = (GISharp.Lib.Gtk.DirectionType)direction_;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((MoveFocusSignalHandler)userData.Callback)(widget, direction);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
         /// <include file="Widget.xmldoc" path="declaration/member[@name='RealizeSignalHandler']/*" />
         public delegate void RealizeSignalHandler(GISharp.Lib.Gtk.Widget widget);
 
@@ -391,6 +470,30 @@ namespace GISharp.Lib.Gtk
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
                 ((ShowSignalHandler)userData.Callback)(widget);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='StateFlagsChangedSignalHandler']/*" />
+        public delegate void StateFlagsChangedSignalHandler(GISharp.Lib.Gtk.Widget widget, GISharp.Lib.Gtk.StateFlags flags);
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.StateFlagsChangedSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("state-flags-changed", When = GISharp.Runtime.EmissionStage.First)]
+        public event StateFlagsChangedSignalHandler StateFlagsChangedSignal { add => AddEventSignalHandler("state-flags-changed", value); remove => RemoveEventSignalHandler("state-flags-changed", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedStateFlagsChangedSignalHandler(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.StateFlags flags_, System.IntPtr userData_)
+        {
+            try
+            {
+                var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                var flags = (GISharp.Lib.Gtk.StateFlags)flags_;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((StateFlagsChangedSignalHandler)userData.Callback)(widget, flags);
             }
             catch (System.Exception ex)
             {
@@ -703,6 +806,50 @@ namespace GISharp.Lib.Gtk
             gtk_widget_activate_default(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Adds an event controller to the widget.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The event controllers of a widget handle the events that are
+        /// propagated to the widget.
+        /// </para>
+        /// <para>
+        /// You will usually want to call this function right after
+        /// creating any kind of [class@Gtk.EventController].
+        /// </para>
+        /// </remarks>
+        /// <param name="widget">
+        /// a widget
+        /// </param>
+        /// <param name="controller">
+        /// an event controller that hasn't been
+        ///   added to a widget yet
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_widget_add_controller(
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+        /* <type name="EventController" type="GtkEventController*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        GISharp.Lib.Gtk.EventController.UnmanagedStruct* controller);
+        partial void CheckAddControllerArgs(GISharp.Lib.Gtk.EventController controller);
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.AddController(GISharp.Lib.Gtk.EventController)']/*" />
+        public void AddController(GISharp.Lib.Gtk.EventController controller)
+        {
+            CheckAddControllerArgs(controller);
+            var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
+            var controller_ = (GISharp.Lib.Gtk.EventController.UnmanagedStruct*)controller.Take();
+            gtk_widget_add_controller(widget_, controller_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(controller);
         }
 
         /// <summary>
@@ -2682,6 +2829,43 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Gets the settings object holding the settings used for the widget.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Note that this function can only be called when the `GtkWidget`
+        /// is attached to a toplevel, since the settings object is specific
+        /// to a particular display. If you want to monitor the widget for
+        /// changes in its settings, connect to the `notify::display` signal.
+        /// </para>
+        /// </remarks>
+        /// <param name="widget">
+        /// a widget
+        /// </param>
+        /// <returns>
+        /// the relevant settings object
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Settings" type="GtkSettings*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.Settings.UnmanagedStruct* gtk_widget_get_settings(
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
+        partial void CheckGetSettingsArgs();
+
+        private GISharp.Lib.Gtk.Settings GetSettings()
+        {
+            CheckGetSettingsArgs();
+            var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_widget_get_settings(widget_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gtk.Settings.GetInstance<GISharp.Lib.Gtk.Settings>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Returns the content width or height of the widget.
         /// </summary>
         /// <remarks>
@@ -4130,6 +4314,90 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Returns a list model to track the children of the widget.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Calling this function will enable extra internal bookkeeping
+        /// to track children and emit signals on the returned listmodel.
+        /// It may slow down operations a lot.
+        /// </para>
+        /// <para>
+        /// Applications should try hard to avoid calling this function
+        /// because of the slowdowns.
+        /// </para>
+        /// </remarks>
+        /// <param name="widget">
+        /// a widget
+        /// </param>
+        /// <returns>
+        /// 
+        ///   a list model tracking @widget's children
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.ListModel" type="GListModel*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.Gio.ListModel.UnmanagedStruct* gtk_widget_observe_children(
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
+        partial void CheckObserveChildrenArgs();
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.ObserveChildren()']/*" />
+        public GISharp.Lib.Gio.IListModel ObserveChildren()
+        {
+            CheckObserveChildrenArgs();
+            var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_widget_observe_children(widget_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Returns a list model to track the event controllers of the widget.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Calling this function will enable extra internal bookkeeping
+        /// to track controllers and emit signals on the returned listmodel.
+        /// It may slow down operations a lot.
+        /// </para>
+        /// <para>
+        /// Applications should try hard to avoid calling this function
+        /// because of the slowdowns.
+        /// </para>
+        /// </remarks>
+        /// <param name="widget">
+        /// a widget
+        /// </param>
+        /// <returns>
+        /// 
+        ///   a list model tracking @widget's controllers
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.ListModel" type="GListModel*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.Gio.ListModel.UnmanagedStruct* gtk_widget_observe_controllers(
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
+        partial void CheckObserveControllersArgs();
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.ObserveControllers()']/*" />
+        public GISharp.Lib.Gio.IListModel ObserveControllers()
+        {
+            CheckObserveControllersArgs();
+            var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_widget_observe_controllers(widget_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Finds the descendant of the widget closest to a point.
         /// </summary>
         /// <remarks>
@@ -4357,6 +4625,49 @@ namespace GISharp.Lib.Gtk
             gtk_widget_realize(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Removes an event controller from the widget.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The removed event controller will not receive any more events,
+        /// and should not be used again.
+        /// </para>
+        /// <para>
+        /// Widgets will remove all event controllers automatically when they
+        /// are destroyed, there is normally no need to call this function.
+        /// </para>
+        /// </remarks>
+        /// <param name="widget">
+        /// a widget
+        /// </param>
+        /// <param name="controller">
+        /// an event controller
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_widget_remove_controller(
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+        /* <type name="EventController" type="GtkEventController*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.EventController.UnmanagedStruct* controller);
+        partial void CheckRemoveControllerArgs(GISharp.Lib.Gtk.EventController controller);
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.RemoveController(GISharp.Lib.Gtk.EventController)']/*" />
+        public void RemoveController(GISharp.Lib.Gtk.EventController controller)
+        {
+            CheckRemoveControllerArgs(controller);
+            var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
+            var controller_ = (GISharp.Lib.Gtk.EventController.UnmanagedStruct*)controller.UnsafeHandle;
+            gtk_widget_remove_controller(widget_, controller_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(controller);
         }
 
         /// <summary>

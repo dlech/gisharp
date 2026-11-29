@@ -1,0 +1,667 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='TextTag.AccumulativeMargin'>
+<summary>
+Whether the margins accumulate or override each other.
+</summary>
+<remarks>
+<para>
+When set to <c>true</c> the margins of this tag are added to the margins
+of any other non-accumulative margins present. When set to <c>false</c>
+the margins override one another (the default).
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.AllowBreaks'>
+<summary>
+Whether breaks are allowed.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.AllowBreaksSet'>
+<summary>
+Whether the `allow-breaks` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Background'>
+<summary>
+Background color as a string.
+</summary>
+</member>
+
+<member name='TextTag.BackgroundFullHeight'>
+<summary>
+Whether the background color fills the entire line height
+or only the height of the tagged characters.
+</summary>
+</member>
+
+<member name='TextTag.BackgroundFullHeightSet'>
+<summary>
+Whether the `background-full-height` property is set.
+</summary>
+</member>
+
+<member name='TextTag.BackgroundRgba'>
+<summary>
+Background color as a `GdkRGBA`.
+</summary>
+</member>
+
+<member name='TextTag.BackgroundSet'>
+<summary>
+Whether the `background` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Direction'>
+<summary>
+Text direction, e.g. right-to-left or left-to-right.
+</summary>
+</member>
+
+<member name='TextTag.Editable'>
+<summary>
+Whether the text can be modified by the user.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.EditableSet'>
+<summary>
+Whether the `editable` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Fallback'>
+<summary>
+Whether font fallback is enabled.
+</summary>
+<remarks>
+<para>
+When set to <c>true</c>, other fonts will be substituted
+where the current font is missing glyphs.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.FallbackSet'>
+<summary>
+Whether the `fallback` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Family'>
+<summary>
+Name of the font family, e.g. Sans, Helvetica, Times, Monospace.
+</summary>
+</member>
+
+<member name='TextTag.FamilySet'>
+<summary>
+Whether the `family` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Font'>
+<summary>
+Font description as string, e.g. \"Sans Italic 12\".
+</summary>
+<remarks>
+<para>
+Note that the initial value of this property depends on
+the internals of `PangoFontDescription`.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.FontFeatures'>
+<summary>
+OpenType font features, as a string.
+</summary>
+</member>
+
+<member name='TextTag.FontFeaturesSet'>
+<summary>
+Whether the `font-features` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Foreground'>
+<summary>
+Foreground color as a string.
+</summary>
+</member>
+
+<member name='TextTag.ForegroundRgba'>
+<summary>
+Foreground color as a `GdkRGBA`.
+</summary>
+</member>
+
+<member name='TextTag.ForegroundSet'>
+<summary>
+Whether the `foreground` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Indent'>
+<summary>
+Amount to indent the paragraph, in pixels.
+</summary>
+<remarks>
+<para>
+A negative value of indent will produce a hanging indentation.
+That is, the first line will have the full width, and subsequent
+lines will be indented by the absolute value of indent.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.IndentSet'>
+<summary>
+Whether the `indent` property is set.
+</summary>
+</member>
+
+<member name='TextTag.InsertHyphens'>
+<summary>
+Whether to insert hyphens at breaks.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.InsertHyphensSet'>
+<summary>
+Whether the `insert-hyphens` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Invisible'>
+<summary>
+Whether this text is hidden.
+</summary>
+<remarks>
+<para>
+Note that there may still be problems with the support for invisible
+text, in particular when navigating programmatically inside a buffer
+containing invisible segments.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.InvisibleSet'>
+<summary>
+Whether the `invisible` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Justification'>
+<summary>
+Left, right, or center justification.
+</summary>
+</member>
+
+<member name='TextTag.JustificationSet'>
+<summary>
+Whether the `justification` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Language'>
+<summary>
+The language this text is in, as an ISO code.
+</summary>
+<remarks>
+<para>
+Pango can use this as a hint when rendering the text.
+If not set, an appropriate default will be used.
+</para>
+<para>
+Note that the initial value of this property depends
+on the current locale, see also <c>Gtk.get_default_language</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.LanguageSet'>
+<summary>
+Whether the `language` property is set.
+</summary>
+</member>
+
+<member name='TextTag.LeftMargin'>
+<summary>
+Width of the left margin in pixels.
+</summary>
+</member>
+
+<member name='TextTag.LeftMarginSet'>
+<summary>
+Whether the `left-margin` property is set.
+</summary>
+</member>
+
+<member name='TextTag.LetterSpacing'>
+<summary>
+Extra spacing between graphemes, in Pango units.
+</summary>
+</member>
+
+<member name='TextTag.LetterSpacingSet'>
+<summary>
+Whether the `letter-spacing` property is set.
+</summary>
+</member>
+
+<member name='TextTag.LineHeight'>
+<summary>
+Factor to scale line height by.
+</summary>
+</member>
+
+<member name='TextTag.LineHeightSet'>
+<summary>
+Whether the `line-height` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Name'>
+<summary>
+The name used to refer to the tag.
+</summary>
+<remarks>
+<para>
+<c>null</c> for anonymous tags.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.OverlineRgba'>
+<summary>
+This property modifies the color of overlines.
+</summary>
+<remarks>
+<para>
+If not set, overlines will use the foreground color.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.OverlineRgbaSet'>
+<summary>
+Whether the `overline-rgba` property is set.
+</summary>
+</member>
+
+<member name='TextTag.OverlineSet'>
+<summary>
+Whether the `overline` property is set.
+</summary>
+</member>
+
+<member name='TextTag.ParagraphBackground'>
+<summary>
+The paragraph background color as a string.
+</summary>
+</member>
+
+<member name='TextTag.ParagraphBackgroundRgba'>
+<summary>
+The paragraph background color as a `GdkRGBA`.
+</summary>
+</member>
+
+<member name='TextTag.ParagraphBackgroundSet'>
+<summary>
+Whether the `paragraph-background` property is set.
+</summary>
+</member>
+
+<member name='TextTag.PixelsAboveLines'>
+<summary>
+Pixels of blank space above paragraphs.
+</summary>
+</member>
+
+<member name='TextTag.PixelsAboveLinesSet'>
+<summary>
+Whether the `pixels-above-lines` property is set.
+</summary>
+</member>
+
+<member name='TextTag.PixelsBelowLines'>
+<summary>
+Pixels of blank space below paragraphs.
+</summary>
+</member>
+
+<member name='TextTag.PixelsBelowLinesSet'>
+<summary>
+Whether the `pixels-below-lines` property is set.
+</summary>
+</member>
+
+<member name='TextTag.PixelsInsideWrap'>
+<summary>
+Pixels of blank space between wrapped lines in a paragraph.
+</summary>
+</member>
+
+<member name='TextTag.PixelsInsideWrapSet'>
+<summary>
+Whether the `pixels-inside-wrap` property is set.
+</summary>
+</member>
+
+<member name='TextTag.RightMargin'>
+<summary>
+Width of the right margin, in pixels.
+</summary>
+</member>
+
+<member name='TextTag.RightMarginSet'>
+<summary>
+Whether the `right-margin` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Rise'>
+<summary>
+Offset of text above the baseline, in Pango units.
+</summary>
+<remarks>
+<para>
+Negative values go below the baseline.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.RiseSet'>
+<summary>
+Whether the `rise` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Scale'>
+<summary>
+Font size as a scale factor relative to the default font size.
+</summary>
+<remarks>
+<para>
+This properly adapts to theme changes, etc. so is recommended.
+Pango predefines some scales such as %PANGO_SCALE_X_LARGE.
+</para>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.ScaleSet'>
+<summary>
+Whether the `scale` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Sentence'>
+<summary>
+Whether this tag represents a single sentence.
+</summary>
+<remarks>
+<para>
+This affects cursor movement.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.SentenceSet'>
+<summary>
+Whether the `sentence` property is set.
+</summary>
+</member>
+
+<member name='TextTag.ShowSpacesSet'>
+<summary>
+Whether the `show-spaces` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Size'>
+<summary>
+Font size in Pango units.
+</summary>
+</member>
+
+<member name='TextTag.SizePoints'>
+<summary>
+Font size in points.
+</summary>
+</member>
+
+<member name='TextTag.SizeSet'>
+<summary>
+Whether the `size` property is set.
+</summary>
+</member>
+
+<member name='TextTag.StretchSet'>
+<summary>
+Whether the `stretch` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Strikethrough'>
+<summary>
+Whether to strike through the text.
+</summary>
+</member>
+
+<member name='TextTag.StrikethroughRgba'>
+<summary>
+This property modifies the color of strikeouts.
+</summary>
+<remarks>
+<para>
+If not set, strikeouts will use the foreground color.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.StrikethroughRgbaSet'>
+<summary>
+If the `strikethrough-rgba` property has been set.
+</summary>
+</member>
+
+<member name='TextTag.StrikethroughSet'>
+<summary>
+Whether the `strikethrough` property is set.
+</summary>
+</member>
+
+<member name='TextTag.StyleSet'>
+<summary>
+Whether the `style` property is set.
+</summary>
+</member>
+
+<member name='TextTag.TabsSet'>
+<summary>
+Whether the `tabs` property is set.
+</summary>
+</member>
+
+<member name='TextTag.TextTransformSet'>
+<summary>
+Whether the `text-transform` property is set.
+</summary>
+</member>
+
+<member name='TextTag.UnderlineRgba'>
+<summary>
+This property modifies the color of underlines.
+</summary>
+<remarks>
+<para>
+If not set, underlines will use the foreground color.
+</para>
+<para>
+If <c>Gtk.TextTag:underline</c> is set to %PANGO_UNDERLINE_ERROR,
+an alternate color may be applied instead of the foreground. Setting
+this property will always override those defaults.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.UnderlineRgbaSet'>
+<summary>
+If the `underline-rgba` property has been set.
+</summary>
+</member>
+
+<member name='TextTag.UnderlineSet'>
+<summary>
+Whether the `underline` property is set.
+</summary>
+</member>
+
+<member name='TextTag.VariantSet'>
+<summary>
+Whether the `variant` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Weight'>
+<summary>
+Font weight as an integer.
+</summary>
+<remarks>
+<para>
+The default value is 400.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.WeightSet'>
+<summary>
+Whether the `weight` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Word'>
+<summary>
+Whether this tag represents a single word.
+</summary>
+<remarks>
+<para>
+This affects line breaks and cursor movement.
+</para>
+</remarks>
+</member>
+
+<member name='TextTag.WordSet'>
+<summary>
+Whether the `word` property is set.
+</summary>
+</member>
+
+<member name='TextTag.WrapMode'>
+<summary>
+Whether to wrap lines never, at word boundaries, or
+at character boundaries.
+</summary>
+</member>
+
+<member name='TextTag.WrapModeSet'>
+<summary>
+Whether the `wrap-mode` property is set.
+</summary>
+</member>
+
+<member name='TextTag.Priority'>
+<summary>
+Get the tag priority.
+</summary>
+</member>
+
+<member name='TextTag.TextTag(string?)'>
+<summary>
+Creates a `GtkTextTag`.
+</summary>
+<param name="name">
+tag name
+</param>
+</member>
+
+<member name='TextTag.Changed(bool)'>
+<summary>
+Emits the <see cref="TextTagTable.TagChangedSignal"/> signal on the
+`GtkTextTagTable` where the tag is included.
+</summary>
+<remarks>
+<para>
+The signal is already emitted when setting a `GtkTextTag` property.
+This function is useful for a `GtkTextTag` subclass.
+</para>
+</remarks>
+<param name="sizeChanged">
+whether the change affects the `GtkTextView` layout
+</param>
+</member>
+
+<member name='TextTag'>
+<summary>
+Can be applied to text contained in a `GtkTextBuffer`.
+</summary>
+<remarks>
+<para>
+You may wish to begin by reading the
+[text widget conceptual overview](section-text-widget.html),
+which gives an overview of all the objects and data types
+related to the text widget and how they work together.
+</para>
+<para>
+Tags should be in the <see cref="TextTagTable"/> for a given
+`GtkTextBuffer` before using them with that buffer.
+</para>
+<para>
+<c>Gtk.TextBuffer.create_tag</c> is the best way to create tags.
+See “gtk4-demo” for numerous examples.
+</para>
+<para>
+For each property of `GtkTextTag`, there is a “set” property, e.g.
+“font-set” corresponds to “font”. These “set” properties reflect
+whether a property has been set or not.
+</para>
+<para>
+They are maintained by GTK and you should not set them independently.
+</para>
+</remarks>
+</member>
+
+</declaration>

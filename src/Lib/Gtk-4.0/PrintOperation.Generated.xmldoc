@@ -1,0 +1,1018 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='PrintOperation.AllowAsync'>
+<summary>
+Determines whether the print operation may run asynchronously or not.
+</summary>
+<remarks>
+<para>
+Some systems don't support asynchronous printing, but those that do
+will return <see cref="PrintOperationResult.InProgress"/> as the status, and
+emit the <see cref="PrintOperation.DoneSignal"/> signal when the operation
+is actually done.
+</para>
+<para>
+The Windows port does not support asynchronous operation at all (this
+is unlikely to change). On other platforms, all actions except for
+<see cref="PrintOperationAction.Export"/> support asynchronous operation.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.CurrentPage'>
+<summary>
+The current page in the document.
+</summary>
+<remarks>
+<para>
+If this is set before <see cref="PrintOperation.Run(GISharp.Lib.Gtk.PrintOperationAction,GISharp.Lib.Gtk.Window)"/>,
+the user will be able to select to print only the current page.
+</para>
+<para>
+Note that this only makes sense for pre-paginated documents.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.CustomTabLabel'>
+<summary>
+Used as the label of the tab containing custom widgets.
+</summary>
+<remarks>
+<para>
+Note that this property may be ignored on some platforms.
+</para>
+<para>
+If this is <c>null</c>, GTK uses a default label.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.ExportFilename'>
+<summary>
+The name of a file to generate instead of showing the print dialog.
+</summary>
+<remarks>
+<para>
+Currently, PDF is the only supported format.
+</para>
+<para>
+The intended use of this property is for implementing
+“Export to PDF” actions.
+</para>
+<para>
+“Print to PDF” support is independent of this and is done
+by letting the user pick the “Print to PDF” item from the
+list of printers in the print dialog.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.JobName'>
+<summary>
+A string used to identify the job (e.g. in monitoring
+applications like eggcups).
+</summary>
+<remarks>
+<para>
+If you don't set a job name, GTK picks a default one
+by numbering successive print jobs.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.NPages'>
+<summary>
+The number of pages in the document.
+</summary>
+<remarks>
+<para>
+This must be set to a positive number before the rendering
+starts. It may be set in a <see cref="PrintOperation.BeginPrintSignal"/>
+signal handler.
+</para>
+<para>
+Note that the page numbers passed to the
+<c>Gtk.PrintOperation::request-page-setup</c> and
+<see cref="PrintOperation.DrawPageSignal"/> signals are 0-based, i.e.
+if the user chooses to print all pages, the last ::draw-page signal
+will be for page <c>nPages</c> - 1.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.ShowProgress'>
+<summary>
+Determines whether to show a progress dialog during the
+print operation.
+</summary>
+</member>
+
+<member name='PrintOperation.TrackPrintStatus'>
+<summary>
+If <c>true</c>, the print operation will try to continue report on
+the status of the print job in the printer queues and printer.
+</summary>
+<remarks>
+<para>
+This can allow your application to show things like “out of paper”
+issues, and when the print job actually reaches the printer.
+However, this is often implemented using polling, and should
+not be enabled unless needed.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.Unit'>
+<summary>
+The transformation for the cairo context obtained from
+`GtkPrintContext` is set up in such a way that distances
+are measured in units of <c>unit</c>.
+</summary>
+</member>
+
+<member name='PrintOperation.UseFullPage'>
+<summary>
+If <c>true</c>, the transformation for the cairo context obtained
+from `GtkPrintContext` puts the origin at the top left corner
+of the page.
+</summary>
+<remarks>
+<para>
+This may not be the top left corner of the sheet, depending on
+page orientation and the number of pages per sheet. Otherwise,
+the origin is at the top left corner of the imageable area (i.e.
+inside the margins).
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.EmbedPageSetup'>
+<summary>
+Gets whether page setup selection combos are embedded
+</summary>
+</member>
+
+<member name='PrintOperation.HasSelection'>
+<summary>
+Gets whether there is a selection.
+</summary>
+</member>
+
+<member name='PrintOperation.NPagesToPrint'>
+<summary>
+Returns the number of pages that will be printed.
+</summary>
+<remarks>
+<para>
+Note that this value is set during print preparation phase
+(<see cref="PrintStatus.Preparing"/>), so this function should never be
+called before the data generation phase (<see cref="PrintStatus.GeneratingData"/>).
+You can connect to the <see cref="PrintOperation.StatusChangedSignal"/>
+signal and call <see cref="PrintOperation.NPagesToPrint"/> when
+print status is <see cref="PrintStatus.GeneratingData"/>.
+</para>
+<para>
+This is typically used to track the progress of print operation.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.Status'>
+<summary>
+Returns the status of the print operation.
+</summary>
+<remarks>
+<para>
+Also see <see cref="PrintOperation.StatusString"/>.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.StatusString'>
+<summary>
+Returns a string representation of the status of the
+print operation.
+</summary>
+<remarks>
+<para>
+The string is translated and suitable for displaying
+the print status e.g. in a `GtkStatusbar`.
+</para>
+<para>
+Use <see cref="PrintOperation.Status"/> to obtain
+a status value that is suitable for programmatic use.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.SupportSelection'>
+<summary>
+Gets whether the application supports print of selection
+</summary>
+</member>
+
+<member name='PrintOperation.IsFinished'>
+<summary>
+A convenience function to find out if the print operation
+is finished.
+</summary>
+<remarks>
+<para>
+a print operation is finished if its status is either
+<see cref="PrintStatus.Finished"/> or <see cref="PrintStatus.FinishedAborted"/>.
+</para>
+<para>
+Note: when you enable print status tracking the print operation
+can be in a non-finished state even after done has been called, as
+the operation status then tracks the print job status on the printer.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.PrintOperation()'>
+<summary>
+Creates a new `GtkPrintOperation`.
+</summary>
+</member>
+
+<member name='BeginPrintSignalHandler'>
+<summary>
+Emitted after the user has finished changing print settings
+in the dialog, before the actual rendering starts.
+</summary>
+<remarks>
+<para>
+A typical use for ::begin-print is to use the parameters from the
+<see cref="PrintContext"/> and paginate the document accordingly,
+and then set the number of pages with
+<see cref="PrintOperation.SetNPages(int)"/>.
+</para>
+</remarks>
+<param name="printOperation">
+the instance on which the signal was invoked
+</param>
+<param name="context">
+the `GtkPrintContext` for the current operation
+</param>
+</member>
+
+<member name='PrintOperation.BeginPrintSignal'>
+<seealso cref="BeginPrintSignalHandler"/>
+</member>
+
+<member name='CreateCustomWidgetSignalHandler'>
+<summary>
+Emitted when displaying the print dialog.
+</summary>
+<remarks>
+<para>
+If you return a widget in a handler for this signal it will be
+added to a custom tab in the print dialog. You typically return a
+container widget with multiple widgets in it.
+</para>
+<para>
+The print dialog owns the returned widget, and its lifetime is not
+controlled by the application. However, the widget is guaranteed
+to stay around until the <see cref="PrintOperation.CustomWidgetApplySignal"/>
+signal is emitted on the operation. Then you can read out any
+information you need from the widgets.
+</para>
+</remarks>
+<param name="printOperation">
+the instance on which the signal was invoked
+</param>
+<returns>
+A custom widget that gets embedded in
+  the print dialog
+</returns>
+</member>
+
+<member name='PrintOperation.CreateCustomWidgetSignal'>
+<seealso cref="CreateCustomWidgetSignalHandler"/>
+</member>
+
+<member name='CustomWidgetApplySignalHandler'>
+<summary>
+Emitted right before ::begin-print if you added
+a custom widget in the ::create-custom-widget handler.
+</summary>
+<remarks>
+<para>
+When you get this signal you should read the information from the
+custom widgets, as the widgets are not guaranteed to be around at a
+later time.
+</para>
+</remarks>
+<param name="printOperation">
+the instance on which the signal was invoked
+</param>
+<param name="widget">
+the custom widget added in ::create-custom-widget
+</param>
+</member>
+
+<member name='PrintOperation.CustomWidgetApplySignal'>
+<seealso cref="CustomWidgetApplySignalHandler"/>
+</member>
+
+<member name='DoneSignalHandler'>
+<summary>
+Emitted when the print operation run has finished doing
+everything required for printing.
+</summary>
+<remarks>
+<para>
+<paramref name="result"/> gives you information about what happened during the run.
+If <paramref name="result"/> is <see cref="PrintOperationResult.Error"/> then you can call
+<see cref="PrintOperation.GetError()"/> for more information.
+</para>
+<para>
+If you enabled print status tracking then
+<see cref="PrintOperation.IsFinished"/> may still return <c>false</c>
+after the ::done signal was emitted.
+</para>
+</remarks>
+<param name="printOperation">
+the instance on which the signal was invoked
+</param>
+<param name="result">
+the result of the print operation
+</param>
+</member>
+
+<member name='PrintOperation.DoneSignal'>
+<seealso cref="DoneSignalHandler"/>
+</member>
+
+<member name='DrawPageSignalHandler'>
+<summary>
+Emitted for every page that is printed.
+</summary>
+<remarks>
+<para>
+The signal handler must render the <paramref name="pageNr"/>'s page onto the cairo
+context obtained from <paramref name="context"/> using
+<c>Gtk.PrintContext.get_cairo_context</c>.
+</para>
+<para>
+```c
+static void
+draw_page (GtkPrintOperation *operation,
+           GtkPrintContext   *context,
+           int                page_nr,
+           gpointer           user_data)
+{
+  cairo_t *cr;
+  PangoLayout *layout;
+  double width, text_height;
+  int layout_height;
+  PangoFontDescription *desc;
+  
+  cr = gtk_print_context_get_cairo_context (context);
+  width = gtk_print_context_get_width (context);
+  
+  cairo_rectangle (cr, 0, 0, width, HEADER_HEIGHT);
+  
+  cairo_set_source_rgb (cr, 0.8, 0.8, 0.8);
+  cairo_fill (cr);
+  
+  layout = gtk_print_context_create_pango_layout (context);
+  
+  desc = pango_font_description_from_string ("sans 14");
+  pango_layout_set_font_description (layout, desc);
+  pango_font_description_free (desc);
+  
+  pango_layout_set_text (layout, "some text", -1);
+  pango_layout_set_width (layout, width * PANGO_SCALE);
+  pango_layout_set_alignment (layout, PANGO_ALIGN_CENTER);
+     		      
+  pango_layout_get_size (layout, NULL, &amp;layout_height);
+  text_height = (double)layout_height / PANGO_SCALE;
+  
+  cairo_move_to (cr, width / 2,  (HEADER_HEIGHT - text_height) / 2);
+  pango_cairo_show_layout (cr, layout);
+  
+  g_object_unref (layout);
+}
+```
+</para>
+<para>
+Use <see cref="PrintOperation.SetUseFullPage(bool)"/> and
+<see cref="PrintOperation.SetUnit(GISharp.Lib.Gtk.Unit)"/> before starting the print
+operation to set up the transformation of the cairo context
+according to your needs.
+</para>
+</remarks>
+<param name="printOperation">
+the instance on which the signal was invoked
+</param>
+<param name="context">
+the `GtkPrintContext` for the current operation
+</param>
+<param name="pageNr">
+the number of the currently printed page (0-based)
+</param>
+</member>
+
+<member name='PrintOperation.DrawPageSignal'>
+<seealso cref="DrawPageSignalHandler"/>
+</member>
+
+<member name='EndPrintSignalHandler'>
+<summary>
+Emitted after all pages have been rendered.
+</summary>
+<remarks>
+<para>
+A handler for this signal can clean up any resources that have
+been allocated in the <see cref="PrintOperation.BeginPrintSignal"/> handler.
+</para>
+</remarks>
+<param name="printOperation">
+the instance on which the signal was invoked
+</param>
+<param name="context">
+the `GtkPrintContext` for the current operation
+</param>
+</member>
+
+<member name='PrintOperation.EndPrintSignal'>
+<seealso cref="EndPrintSignalHandler"/>
+</member>
+
+<member name='PaginateSignalHandler'>
+<summary>
+Emitted after the ::begin-print signal, but before the actual rendering
+starts.
+</summary>
+<remarks>
+<para>
+It keeps getting emitted until a connected signal handler returns <c>true</c>.
+</para>
+<para>
+The ::paginate signal is intended to be used for paginating a document
+in small chunks, to avoid blocking the user interface for a long
+time. The signal handler should update the number of pages using
+<see cref="PrintOperation.SetNPages(int)"/>, and return <c>true</c> if the document
+has been completely paginated.
+</para>
+<para>
+If you don't need to do pagination in chunks, you can simply do
+it all in the ::begin-print handler, and set the number of pages
+from there.
+</para>
+</remarks>
+<param name="printOperation">
+the instance on which the signal was invoked
+</param>
+<param name="context">
+the `GtkPrintContext` for the current operation
+</param>
+<returns>
+<c>true</c> if pagination is complete
+</returns>
+</member>
+
+<member name='PrintOperation.PaginateSignal'>
+<seealso cref="PaginateSignalHandler"/>
+</member>
+
+<member name='PreviewSignalHandler'>
+<summary>
+Gets emitted when a preview is requested from the native dialog.
+</summary>
+<remarks>
+<para>
+The default handler for this signal uses an external viewer
+application to preview.
+</para>
+<para>
+To implement a custom print preview, an application must return
+<c>true</c> from its handler for this signal. In order to use the
+provided <paramref name="context"/> for the preview implementation, it must be
+given a suitable cairo context with
+<c>Gtk.PrintContext.set_cairo_context</c>.
+</para>
+<para>
+The custom preview implementation can use
+<see cref="PrintOperationPreview.IsSelected(GISharp.Lib.Gtk.IPrintOperationPreview,int)"/> and
+<see cref="PrintOperationPreview.RenderPage(GISharp.Lib.Gtk.IPrintOperationPreview,int)"/> to find pages which
+are selected for print and render them. The preview must be
+finished by calling <see cref="PrintOperationPreview.EndPreview(GISharp.Lib.Gtk.IPrintOperationPreview)"/>
+(typically in response to the user clicking a close button).
+</para>
+</remarks>
+<param name="printOperation">
+the instance on which the signal was invoked
+</param>
+<param name="preview">
+the `GtkPrintOperationPreview` for the current operation
+</param>
+<param name="context">
+the `GtkPrintContext` that will be used
+</param>
+<param name="parent">
+the `GtkWindow` to use as window parent
+</param>
+<returns>
+<c>true</c> if the listener wants to take over control of the preview
+</returns>
+</member>
+
+<member name='PrintOperation.PreviewSignal'>
+<seealso cref="PreviewSignalHandler"/>
+</member>
+
+<member name='StatusChangedSignalHandler'>
+<summary>
+Emitted at between the various phases of the print operation.
+</summary>
+<remarks>
+<para>
+See <see cref="PrintStatus"/> for the phases that are being discriminated.
+Use <see cref="PrintOperation.Status"/> to find out the current
+status.
+</para>
+</remarks>
+<param name="printOperation">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='PrintOperation.StatusChangedSignal'>
+<seealso cref="StatusChangedSignalHandler"/>
+</member>
+
+<member name='PrintOperation.Cancel()'>
+<summary>
+Cancels a running print operation.
+</summary>
+<remarks>
+<para>
+This function may be called from a <see cref="PrintOperation.BeginPrintSignal"/>,
+<see cref="PrintOperation.PaginateSignal"/> or <see cref="PrintOperation.DrawPageSignal"/>
+signal handler to stop the currently running print operation.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.DrawPageFinish()'>
+<summary>
+Signal that drawing of particular page is complete.
+</summary>
+<remarks>
+<para>
+It is called after completion of page drawing (e.g. drawing
+in another thread). If <see cref="PrintOperation.SetDeferDrawing()"/>
+was called before, then this function has to be called by application.
+Otherwise it is called by GTK itself.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.GetError()'>
+<summary>
+Call this when the result of a print operation is
+<see cref="PrintOperationResult.Error"/>.
+</summary>
+<remarks>
+<para>
+It can be called either after <see cref="PrintOperation.Run(GISharp.Lib.Gtk.PrintOperationAction,GISharp.Lib.Gtk.Window)"/>
+returns, or in the <see cref="PrintOperation.DoneSignal"/> signal
+handler.
+</para>
+<para>
+The returned `GError` will contain more details on what went wrong.
+</para>
+</remarks>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='PrintOperation.Run(GISharp.Lib.Gtk.PrintOperationAction,GISharp.Lib.Gtk.Window?)'>
+<summary>
+Runs the print operation.
+</summary>
+<remarks>
+<para>
+Normally that this function does not return until the rendering
+of all pages is complete. You can connect to the
+<see cref="PrintOperation.StatusChangedSignal"/> signal on this instance to obtain
+some information about the progress of the print operation.
+</para>
+<para>
+Furthermore, it may use a recursive mainloop to show the print dialog.
+</para>
+<para>
+If you set the [Gtk.PrintOperation:allow-async] property, the operation
+will run asynchronously if this is supported on the platform. The
+<see cref="PrintOperation.DoneSignal"/> signal will be emitted with the result
+of the operation when the it is done (i.e. when the dialog is canceled,
+or when the print succeeds or fails).
+</para>
+<para>
+```c
+if (settings != NULL)
+  gtk_print_operation_set_print_settings (print, settings);
+</para>
+<para>
+if (page_setup != NULL)
+  gtk_print_operation_set_default_page_setup (print, page_setup);
+</para>
+<para>
+g_signal_connect (print, "begin-print",
+                  G_CALLBACK (begin_print), &amp;data);
+g_signal_connect (print, "draw-page",
+                  G_CALLBACK (draw_page), &amp;data);
+</para>
+<para>
+res = gtk_print_operation_run (print,
+                               GTK_PRINT_OPERATION_ACTION_PRINT_DIALOG,
+                               parent,
+                               &amp;error);
+</para>
+<para>
+if (res == GTK_PRINT_OPERATION_RESULT_ERROR)
+ {
+   error_dialog = gtk_message_dialog_new (GTK_WINDOW (parent),
+  			                     GTK_DIALOG_DESTROY_WITH_PARENT,
+					     GTK_MESSAGE_ERROR,
+					     GTK_BUTTONS_CLOSE,
+					     "Error printing file:\n%s",
+					     error-&gt;message);
+   g_signal_connect (error_dialog, "response",
+                     G_CALLBACK (gtk_window_destroy), NULL);
+   gtk_window_present (GTK_WINDOW (error_dialog));
+   g_error_free (error);
+ }
+else if (res == GTK_PRINT_OPERATION_RESULT_APPLY)
+ {
+   if (settings != NULL)
+g_object_unref (settings);
+   settings = g_object_ref (gtk_print_operation_get_print_settings (print));
+ }
+```
+</para>
+<para>
+Note that <see cref="PrintOperation.Run(GISharp.Lib.Gtk.PrintOperationAction,GISharp.Lib.Gtk.Window)"/> can only be called once on a
+given `GtkPrintOperation`.
+</para>
+</remarks>
+<param name="action">
+the action to start
+</param>
+<param name="parent">
+Transient parent of the dialog
+</param>
+<returns>
+the result of the print operation. A return value of
+  <see cref="PrintOperationResult.Apply"/> indicates that the printing was
+  completed successfully. In this case, it is a good idea to obtain
+  the used print settings with
+  <c>Gtk.PrintOperation.get_print_settings</c>
+  and store them for reuse with the next print operation. A value of
+  <see cref="PrintOperationResult.InProgress"/> means the operation is running
+  asynchronously, and will emit the <see cref="PrintOperation.DoneSignal"/>
+  signal when done.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='PrintOperation.SetAllowAsync(bool)'>
+<summary>
+Sets whether <see cref="PrintOperation.Run(GISharp.Lib.Gtk.PrintOperationAction,GISharp.Lib.Gtk.Window)"/> may return
+before the print operation is completed.
+</summary>
+<remarks>
+<para>
+Note that some platforms may not allow asynchronous
+operation.
+</para>
+</remarks>
+<param name="allowAsync">
+<c>true</c> to allow asynchronous operation
+</param>
+</member>
+
+<member name='PrintOperation.SetCurrentPage(int)'>
+<summary>
+Sets the current page.
+</summary>
+<remarks>
+<para>
+If this is called before <see cref="PrintOperation.Run(GISharp.Lib.Gtk.PrintOperationAction,GISharp.Lib.Gtk.Window)"/>,
+the user will be able to select to print only the current page.
+</para>
+<para>
+Note that this only makes sense for pre-paginated documents.
+</para>
+</remarks>
+<param name="currentPage">
+the current page, 0-based
+</param>
+</member>
+
+<member name='PrintOperation.SetCustomTabLabel(string?)'>
+<summary>
+Sets the label for the tab holding custom widgets.
+</summary>
+<param name="label">
+the label to use, or <c>null</c> to use the default label
+</param>
+</member>
+
+<member name='PrintOperation.SetDeferDrawing()'>
+<summary>
+Sets up the `GtkPrintOperation` to wait for calling of
+<see cref="PrintOperation.DrawPageFinish()"/> from application.
+</summary>
+<remarks>
+<para>
+This can be used for drawing page in another thread.
+</para>
+<para>
+This function must be called in the callback of the
+<see cref="PrintOperation.DrawPageSignal"/> signal.
+</para>
+</remarks>
+</member>
+
+<member name='PrintOperation.SetExportFilename(GISharp.Runtime.Filename)'>
+<summary>
+Sets up the `GtkPrintOperation` to generate a file instead
+of showing the print dialog.
+</summary>
+<remarks>
+<para>
+The intended use of this function is for implementing
+“Export to PDF” actions. Currently, PDF is the only supported
+format.
+</para>
+<para>
+“Print to PDF” support is independent of this and is done
+by letting the user pick the “Print to PDF” item from the list
+of printers in the print dialog.
+</para>
+</remarks>
+<param name="filename">
+the filename for the exported file
+</param>
+</member>
+
+<member name='PrintOperation.SetJobName(string)'>
+<summary>
+Sets the name of the print job.
+</summary>
+<remarks>
+<para>
+The name is used to identify the job (e.g. in monitoring
+applications like eggcups).
+</para>
+<para>
+If you don’t set a job name, GTK picks a default one by
+numbering successive print jobs.
+</para>
+</remarks>
+<param name="jobName">
+a string that identifies the print job
+</param>
+</member>
+
+<member name='PrintOperation.SetNPages(int)'>
+<summary>
+Sets the number of pages in the document.
+</summary>
+<remarks>
+<para>
+This must be set to a positive number before the rendering
+starts. It may be set in a <see cref="PrintOperation.BeginPrintSignal"/>
+signal handler.
+</para>
+<para>
+Note that the page numbers passed to the
+<c>Gtk.PrintOperation::request-page-setup</c>
+and <see cref="PrintOperation.DrawPageSignal"/> signals are 0-based, i.e.
+if the user chooses to print all pages, the last ::draw-page signal
+will be for page <paramref name="nPages"/> - 1.
+</para>
+</remarks>
+<param name="nPages">
+the number of pages
+</param>
+</member>
+
+<member name='PrintOperation.SetShowProgress(bool)'>
+<summary>
+If <paramref name="showProgress"/> is <c>true</c>, the print operation will show
+a progress dialog during the print operation.
+</summary>
+<param name="showProgress">
+<c>true</c> to show a progress dialog
+</param>
+</member>
+
+<member name='PrintOperation.SetTrackPrintStatus(bool)'>
+<summary>
+If track_status is <c>true</c>, the print operation will try to continue
+report on the status of the print job in the printer queues and printer.
+</summary>
+<remarks>
+<para>
+This can allow your application to show things like “out of paper”
+issues, and when the print job actually reaches the printer.
+</para>
+<para>
+This function is often implemented using some form of polling,
+so it should not be enabled unless needed.
+</para>
+</remarks>
+<param name="trackStatus">
+<c>true</c> to track status after printing
+</param>
+</member>
+
+<member name='PrintOperation.SetUnit(GISharp.Lib.Gtk.Unit)'>
+<summary>
+Sets up the transformation for the cairo context obtained from
+`GtkPrintContext` in such a way that distances are measured in
+units of <paramref name="unit"/>.
+</summary>
+<param name="unit">
+the unit to use
+</param>
+</member>
+
+<member name='PrintOperation.SetUseFullPage(bool)'>
+<summary>
+If <paramref name="fullPage"/> is <c>true</c>, the transformation for the cairo context
+obtained from `GtkPrintContext` puts the origin at the top left
+corner of the page.
+</summary>
+<remarks>
+<para>
+This may not be the top left corner of the sheet, depending on page
+orientation and the number of pages per sheet). Otherwise, the origin
+is at the top left corner of the imageable area (i.e. inside the margins).
+</para>
+</remarks>
+<param name="fullPage">
+<c>true</c> to set up the `GtkPrintContext` for the full page
+</param>
+</member>
+
+<member name='PrintOperation.DoBeginPrint(GISharp.Lib.Gtk.PrintContext)'>
+<summary>
+Signal emitted after the user has finished changing
+   print settings in the dialog, before the actual rendering starts.
+</summary>
+</member>
+
+<member name='PrintOperation.DoCustomWidgetApply(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Signal emitted right before “begin-print” if
+   you added a custom widget in the “create-custom-widget” handler.
+</summary>
+</member>
+
+<member name='PrintOperation.DoDone(GISharp.Lib.Gtk.PrintOperationResult)'>
+<summary>
+Signal emitted when the print operation run has finished
+   doing everything required for printing.
+</summary>
+</member>
+
+<member name='PrintOperation.DoDrawPage(GISharp.Lib.Gtk.PrintContext,int)'>
+<summary>
+Signal emitted for every page that is printed.
+</summary>
+</member>
+
+<member name='PrintOperation.DoEndPrint(GISharp.Lib.Gtk.PrintContext)'>
+<summary>
+Signal emitted after all pages have been rendered.
+</summary>
+</member>
+
+<member name='PrintOperation.DoPaginate(GISharp.Lib.Gtk.PrintContext)'>
+<summary>
+Signal emitted after the “begin-print” signal, but
+   before the actual rendering starts.
+</summary>
+</member>
+
+<member name='PrintOperation.DoPreview(GISharp.Lib.Gtk.IPrintOperationPreview,GISharp.Lib.Gtk.PrintContext,GISharp.Lib.Gtk.Window)'>
+<summary>
+Signal emitted when a preview is requested from the
+   native dialog.
+</summary>
+</member>
+
+<member name='PrintOperation.DoStatusChanged()'>
+<summary>
+Emitted at between the various phases of the print
+   operation.
+</summary>
+</member>
+
+<member name='PrintOperation'>
+<summary>
+High-level, portable printing API.
+</summary>
+<remarks>
+<para>
+It looks a bit different than other GTK dialogs such as the
+`GtkFileChooser`, since some platforms don’t expose enough
+infrastructure to implement a good print dialog. On such
+platforms, `GtkPrintOperation` uses the native print dialog.
+On platforms which do not provide a native print dialog, GTK
+uses its own, see <c>Gtk.PrintUnixDialog</c>.
+</para>
+<para>
+The typical way to use the high-level printing API is to create
+a `GtkPrintOperation` object with <see cref="PrintOperation.PrintOperation()"/>
+when the user selects to print. Then you set some properties on it,
+e.g. the page size, any <c>Gtk.PrintSettings</c> from previous print
+operations, the number of pages, the current page, etc.
+</para>
+<para>
+Then you start the print operation by calling <see cref="PrintOperation.Run(GISharp.Lib.Gtk.PrintOperationAction,GISharp.Lib.Gtk.Window)"/>.
+It will then show a dialog, let the user select a printer and options.
+When the user finished the dialog, various signals will be emitted on
+the `GtkPrintOperation`, the main one being
+<see cref="PrintOperation.DrawPageSignal"/>, which you are supposed to handle
+and render the page on the provided <see cref="PrintContext"/> using Cairo.
+</para>
+<para>
+# The high-level printing API
+</para>
+<para>
+```c
+static GtkPrintSettings *settings = NULL;
+</para>
+<para>
+static void
+do_print (void)
+{
+  GtkPrintOperation *print;
+  GtkPrintOperationResult res;
+</para>
+<para>
+  print = gtk_print_operation_new ();
+</para>
+<para>
+  if (settings != NULL)
+    gtk_print_operation_set_print_settings (print, settings);
+</para>
+<para>
+  g_signal_connect (print, "begin_print", G_CALLBACK (begin_print), NULL);
+  g_signal_connect (print, "draw_page", G_CALLBACK (draw_page), NULL);
+</para>
+<para>
+  res = gtk_print_operation_run (print, GTK_PRINT_OPERATION_ACTION_PRINT_DIALOG,
+                                 GTK_WINDOW (main_window), NULL);
+</para>
+<para>
+  if (res == GTK_PRINT_OPERATION_RESULT_APPLY)
+    {
+      if (settings != NULL)
+        g_object_unref (settings);
+      settings = g_object_ref (gtk_print_operation_get_print_settings (print));
+    }
+</para>
+<para>
+  g_object_unref (print);
+}
+```
+</para>
+<para>
+By default `GtkPrintOperation` uses an external application to do
+print preview. To implement a custom print preview, an application
+must connect to the preview signal. The functions
+<see cref="PrintOperationPreview.RenderPage(GISharp.Lib.Gtk.IPrintOperationPreview,int)"/>,
+<see cref="PrintOperationPreview.EndPreview(GISharp.Lib.Gtk.IPrintOperationPreview)"/> and
+<see cref="PrintOperationPreview.IsSelected(GISharp.Lib.Gtk.IPrintOperationPreview,int)"/>
+are useful when implementing a print preview.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,1392 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='TextBuffer.CursorPosition'>
+<summary>
+The position of the insert mark.
+</summary>
+<remarks>
+<para>
+This is an offset from the beginning of the buffer.
+It is useful for getting notified when the cursor moves.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.Text'>
+<summary>
+The text content of the buffer.
+</summary>
+<remarks>
+<para>
+Without child widgets and images,
+see <see cref="TextBuffer.GetText(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/> for more information.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.CanRedo'>
+<summary>
+Gets whether there is a redoable action in the history.
+</summary>
+</member>
+
+<member name='TextBuffer.CanUndo'>
+<summary>
+Gets whether there is an undoable action in the history.
+</summary>
+</member>
+
+<member name='TextBuffer.CharCount'>
+<summary>
+Gets the number of characters in the buffer.
+</summary>
+<remarks>
+<para>
+Note that characters and bytes are not the same, you can’t e.g.
+expect the contents of the buffer in string form to be this
+many bytes long.
+</para>
+<para>
+The character count is cached, so this function is very fast.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.EnableUndo'>
+<summary>
+Gets whether the buffer is saving modifications to the buffer
+to allow for undo and redo actions.
+</summary>
+<remarks>
+<para>
+See <see cref="TextBuffer.BeginIrreversibleAction()"/> and
+<see cref="TextBuffer.EndIrreversibleAction()"/> to create
+changes to the buffer that cannot be undone.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.HasSelection'>
+<summary>
+Indicates whether the buffer has some text currently selected.
+</summary>
+</member>
+
+<member name='TextBuffer.LineCount'>
+<summary>
+Obtains the number of lines in the buffer.
+</summary>
+<remarks>
+<para>
+This value is cached, so the function is very fast.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.MaxUndoLevels'>
+<summary>
+Gets the maximum number of undo levels to perform.
+</summary>
+<remarks>
+<para>
+If 0, unlimited undo actions may be performed. Note that this may
+have a memory usage impact as it requires storing an additional
+copy of the inserted or removed text within the text buffer.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.Modified'>
+<summary>
+Indicates whether the buffer has been modified since the last call
+to <see cref="TextBuffer.Modified"/> set the modification flag to
+<c>false</c>.
+</summary>
+<remarks>
+<para>
+Used for example to enable a “save” function in a text editor.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.SelectionContent'>
+<summary>
+Get a content provider for this buffer.
+</summary>
+<remarks>
+<para>
+It can be used to make the content of this instance available
+in a `GdkClipboard`, see <see cref="Gdk.Clipboard.SetContent(GISharp.Lib.Gdk.ContentProvider)"/>.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.TagTable'>
+<summary>
+Get the `GtkTextTagTable` associated with this buffer.
+</summary>
+</member>
+
+<member name='TextBuffer.TextBuffer(GISharp.Lib.Gtk.TextTagTable?)'>
+<summary>
+Creates a new text buffer.
+</summary>
+<param name="table">
+a tag table, or <c>null</c> to create a new one
+</param>
+</member>
+
+<member name='ApplyTagSignalHandler'>
+<summary>
+Emitted to apply a tag to a range of text in a `GtkTextBuffer`.
+</summary>
+<remarks>
+<para>
+Applying actually occurs in the default handler.
+</para>
+<para>
+Note that if your handler runs before the default handler
+it must not invalidate the <paramref name="start"/> and <paramref name="end"/> iters (or has to
+revalidate them).
+</para>
+<para>
+See also:
+<see cref="TextBuffer.ApplyTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>,
+<c>Gtk.TextBuffer.insert_with_tags</c>,
+<see cref="TextBuffer.InsertRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="tag">
+the applied tag
+</param>
+<param name="start">
+the start of the range the tag is applied to
+</param>
+<param name="end">
+the end of the range the tag is applied to
+</param>
+</member>
+
+<member name='TextBuffer.ApplyTagSignal'>
+<seealso cref="ApplyTagSignalHandler"/>
+</member>
+
+<member name='BeginUserActionSignalHandler'>
+<summary>
+Emitted at the beginning of a single user-visible
+operation on a `GtkTextBuffer`.
+</summary>
+<remarks>
+<para>
+See also:
+<see cref="TextBuffer.BeginUserAction()"/>,
+<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/>,
+<see cref="TextBuffer.InsertRangeInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
+<see cref="TextBuffer.DeleteInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
+<see cref="TextBuffer.Backspace(GISharp.Lib.Gtk.TextIter,bool,bool)"/>,
+<see cref="TextBuffer.DeleteSelection(bool,bool)"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TextBuffer.BeginUserActionSignal'>
+<seealso cref="BeginUserActionSignalHandler"/>
+</member>
+
+<member name='ChangedSignalHandler'>
+<summary>
+Emitted when the content of a `GtkTextBuffer` has changed.
+</summary>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TextBuffer.ChangedSignal'>
+<seealso cref="ChangedSignalHandler"/>
+</member>
+
+<member name='DeleteRangeSignalHandler'>
+<summary>
+Emitted to delete a range from a `GtkTextBuffer`.
+</summary>
+<remarks>
+<para>
+Note that if your handler runs before the default handler
+it must not invalidate the <paramref name="start"/> and <paramref name="end"/> iters (or has
+to revalidate them). The default signal handler revalidates
+the <paramref name="start"/> and <paramref name="end"/> iters to both point to the location
+where text was deleted. Handlers which run after the default
+handler (see g_signal_connect_after()) do not have access to
+the deleted text.
+</para>
+<para>
+See also: <see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="start">
+the start of the range to be deleted
+</param>
+<param name="end">
+the end of the range to be deleted
+</param>
+</member>
+
+<member name='TextBuffer.DeleteRangeSignal'>
+<seealso cref="DeleteRangeSignalHandler"/>
+</member>
+
+<member name='EndUserActionSignalHandler'>
+<summary>
+Emitted at the end of a single user-visible
+operation on the `GtkTextBuffer`.
+</summary>
+<remarks>
+<para>
+See also:
+<see cref="TextBuffer.EndUserAction()"/>,
+<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/>,
+<see cref="TextBuffer.InsertRangeInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
+<see cref="TextBuffer.DeleteInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
+<see cref="TextBuffer.Backspace(GISharp.Lib.Gtk.TextIter,bool,bool)"/>,
+<see cref="TextBuffer.DeleteSelection(bool,bool)"/>,
+<see cref="TextBuffer.Backspace(GISharp.Lib.Gtk.TextIter,bool,bool)"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TextBuffer.EndUserActionSignal'>
+<seealso cref="EndUserActionSignalHandler"/>
+</member>
+
+<member name='InsertPaintableSignalHandler'>
+<summary>
+Emitted to insert a `GdkPaintable` in a `GtkTextBuffer`.
+</summary>
+<remarks>
+<para>
+Insertion actually occurs in the default handler.
+</para>
+<para>
+Note that if your handler runs before the default handler
+it must not invalidate the <paramref name="location"/> iter (or has to
+revalidate it). The default signal handler revalidates
+it to be placed after the inserted <paramref name="paintable"/>.
+</para>
+<para>
+See also: <see cref="TextBuffer.InsertPaintable(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gdk.IPaintable)"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="location">
+position to insert <paramref name="paintable"/> in <c>textbuffer</c>
+</param>
+<param name="paintable">
+the `GdkPaintable` to be inserted
+</param>
+</member>
+
+<member name='TextBuffer.InsertPaintableSignal'>
+<seealso cref="InsertPaintableSignalHandler"/>
+</member>
+
+<member name='InsertTextSignalHandler'>
+<summary>
+Emitted to insert text in a `GtkTextBuffer`.
+</summary>
+<remarks>
+<para>
+Insertion actually occurs in the default handler.
+</para>
+<para>
+Note that if your handler runs before the default handler
+it must not invalidate the <paramref name="location"/> iter (or has to
+revalidate it). The default signal handler revalidates
+it to point to the end of the inserted text.
+</para>
+<para>
+See also: <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)"/>,
+<see cref="TextBuffer.InsertRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="location">
+position to insert <paramref name="text"/> in <c>textbuffer</c>
+</param>
+<param name="text">
+the UTF-8 text to be inserted
+</param>
+<param name="len">
+length of the inserted text in bytes
+</param>
+</member>
+
+<member name='TextBuffer.InsertTextSignal'>
+<seealso cref="InsertTextSignalHandler"/>
+</member>
+
+<member name='ModifiedChangedSignalHandler'>
+<summary>
+Emitted when the modified bit of a `GtkTextBuffer` flips.
+</summary>
+<remarks>
+<para>
+See also: <see cref="TextBuffer.Modified"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TextBuffer.ModifiedChangedSignal'>
+<seealso cref="ModifiedChangedSignalHandler"/>
+</member>
+
+<member name='PasteDoneSignalHandler'>
+<summary>
+Emitted after paste operation has been completed.
+</summary>
+<remarks>
+<para>
+This is useful to properly scroll the view to the end
+of the pasted text. See <see cref="TextBuffer.PasteClipboard(GISharp.Lib.Gdk.Clipboard,GISharp.Lib.Gtk.TextIter,bool)"/>
+for more details.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="clipboard">
+the `GdkClipboard` pasted from
+</param>
+</member>
+
+<member name='TextBuffer.PasteDoneSignal'>
+<seealso cref="PasteDoneSignalHandler"/>
+</member>
+
+<member name='RedoSignalHandler'>
+<summary>
+Emitted when a request has been made to redo the
+previously undone operation.
+</summary>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TextBuffer.RedoSignal'>
+<seealso cref="RedoSignalHandler"/>
+</member>
+
+<member name='RemoveTagSignalHandler'>
+<summary>
+Emitted to remove all occurrences of <paramref name="tag"/> from a range
+of text in a `GtkTextBuffer`.
+</summary>
+<remarks>
+<para>
+Removal actually occurs in the default handler.
+</para>
+<para>
+Note that if your handler runs before the default handler
+it must not invalidate the <paramref name="start"/> and <paramref name="end"/> iters (or has
+to revalidate them).
+</para>
+<para>
+See also: <see cref="TextBuffer.RemoveTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="tag">
+the tag to be removed
+</param>
+<param name="start">
+the start of the range the tag is removed from
+</param>
+<param name="end">
+the end of the range the tag is removed from
+</param>
+</member>
+
+<member name='TextBuffer.RemoveTagSignal'>
+<seealso cref="RemoveTagSignalHandler"/>
+</member>
+
+<member name='UndoSignalHandler'>
+<summary>
+Emitted when a request has been made to undo the
+previous operation or set of operations that have
+been grouped together.
+</summary>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TextBuffer.UndoSignal'>
+<seealso cref="UndoSignalHandler"/>
+</member>
+
+<member name='TextBuffer.AddSelectionClipboard(GISharp.Lib.Gdk.Clipboard)'>
+<summary>
+Adds <paramref name="clipboard"/> to the list of clipboards in which the selection
+contents of this instance are available.
+</summary>
+<remarks>
+<para>
+In most cases, <paramref name="clipboard"/> will be the `GdkClipboard` returned by
+<see cref="Widget.PrimaryClipboard"/> for a view of this instance.
+</para>
+</remarks>
+<param name="clipboard">
+a `GdkClipboard`
+</param>
+</member>
+
+<member name='TextBuffer.ApplyTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Emits the “apply-tag” signal on this instance.
+</summary>
+<remarks>
+<para>
+The default handler for the signal applies
+<paramref name="tag"/> to the given range. <paramref name="start"/> and <paramref name="end"/> do
+not have to be in order.
+</para>
+</remarks>
+<param name="tag">
+a `GtkTextTag`
+</param>
+<param name="start">
+one bound of range to be tagged
+</param>
+<param name="end">
+other bound of range to be tagged
+</param>
+</member>
+
+<member name='TextBuffer.ApplyTagByName(string,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Emits the “apply-tag” signal on this instance.
+</summary>
+<remarks>
+<para>
+Calls <see cref="TextTagTable.Lookup(string)"/> on the buffer’s
+tag table to get a `GtkTextTag`, then calls
+<see cref="TextBuffer.ApplyTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+</para>
+</remarks>
+<param name="name">
+name of a named `GtkTextTag`
+</param>
+<param name="start">
+one bound of range to be tagged
+</param>
+<param name="end">
+other bound of range to be tagged
+</param>
+</member>
+
+<member name='TextBuffer.Backspace(GISharp.Lib.Gtk.TextIter,bool,bool)'>
+<summary>
+Performs the appropriate action as if the user hit the delete
+key with the cursor at the position specified by <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+In the normal case a single character will be deleted, but when
+combining accents are involved, more than one character can
+be deleted, and when precomposed character and accent combinations
+are involved, less than one character will be deleted.
+</para>
+<para>
+Because the buffer is modified, all outstanding iterators become
+invalid after calling this function; however, the <paramref name="iter"/> will be
+re-initialized to point to the location where text was deleted.
+</para>
+</remarks>
+<param name="iter">
+a position in this instance
+</param>
+<param name="interactive">
+whether the deletion is caused by user interaction
+</param>
+<param name="defaultEditable">
+whether the buffer is editable by default
+</param>
+<returns>
+<c>true</c> if the buffer was modified
+</returns>
+</member>
+
+<member name='TextBuffer.BeginIrreversibleAction()'>
+<summary>
+Denotes the beginning of an action that may not be undone.
+</summary>
+<remarks>
+<para>
+This will cause any previous operations in the undo/redo queue
+to be cleared.
+</para>
+<para>
+This should be paired with a call to
+<see cref="TextBuffer.EndIrreversibleAction()"/> after the irreversible
+action has completed.
+</para>
+<para>
+You may nest calls to <see cref="TextBuffer.BeginIrreversibleAction()"/>
+and <see cref="TextBuffer.EndIrreversibleAction()"/> pairs.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.BeginUserAction()'>
+<summary>
+Called to indicate that the buffer operations between here and a
+call to <see cref="TextBuffer.EndUserAction()"/> are part of a single
+user-visible operation.
+</summary>
+<remarks>
+<para>
+The operations between <see cref="TextBuffer.BeginUserAction()"/> and
+<see cref="TextBuffer.EndUserAction()"/> can then be grouped when creating
+an undo stack. `GtkTextBuffer` maintains a count of calls to
+<see cref="TextBuffer.BeginUserAction()"/> that have not been closed with
+a call to <see cref="TextBuffer.EndUserAction()"/>, and emits the
+“begin-user-action” and “end-user-action” signals only for the
+outermost pair of calls. This allows you to build user actions
+from other user actions.
+</para>
+<para>
+The “interactive” buffer mutation functions, such as
+<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/>, automatically call
+begin/end user action around the buffer operations they perform,
+so there's no need to add extra calls if you user action consists
+solely of a single call to one of those functions.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.CopyClipboard(GISharp.Lib.Gdk.Clipboard)'>
+<summary>
+Copies the currently-selected text to a clipboard.
+</summary>
+<param name="clipboard">
+the `GdkClipboard` object to copy to
+</param>
+</member>
+
+<member name='TextBuffer.CutClipboard(GISharp.Lib.Gdk.Clipboard,bool)'>
+<summary>
+Copies the currently-selected text to a clipboard,
+then deletes said text if it’s editable.
+</summary>
+<param name="clipboard">
+the `GdkClipboard` object to cut to
+</param>
+<param name="defaultEditable">
+default editability of the buffer
+</param>
+</member>
+
+<member name='TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Deletes text between <paramref name="start"/> and <paramref name="end"/>.
+</summary>
+<remarks>
+<para>
+The order of <paramref name="start"/> and <paramref name="end"/> is not actually relevant;
+<see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/> will reorder them.
+</para>
+<para>
+This function actually emits the “delete-range” signal, and
+the default handler of that signal deletes the text. Because the
+buffer is modified, all outstanding iterators become invalid after
+calling this function; however, the <paramref name="start"/> and <paramref name="end"/> will be
+re-initialized to point to the location where text was deleted.
+</para>
+</remarks>
+<param name="start">
+a position in this instance
+</param>
+<param name="end">
+another position in this instance
+</param>
+</member>
+
+<member name='TextBuffer.DeleteInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)'>
+<summary>
+Deletes all editable text in the given range.
+</summary>
+<remarks>
+<para>
+Calls <see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/> for each editable
+sub-range of [<c>start</c>,<c>end</c>). <c>start</c> and <c>end</c> are revalidated
+to point to the location of the last deleted range, or left
+untouched if no text was deleted.
+</para>
+</remarks>
+<param name="startIter">
+start of range to delete
+</param>
+<param name="endIter">
+end of range
+</param>
+<param name="defaultEditable">
+whether the buffer is editable by default
+</param>
+<returns>
+whether some text was actually deleted
+</returns>
+</member>
+
+<member name='TextBuffer.DeleteMarkByName(string)'>
+<summary>
+Deletes the mark named <paramref name="name"/>; the mark must exist.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.TextBuffer.delete_mark</c> for details.
+</para>
+</remarks>
+<param name="name">
+name of a mark in this instance
+</param>
+</member>
+
+<member name='TextBuffer.DeleteSelection(bool,bool)'>
+<summary>
+Deletes the range between the “insert” and “selection_bound” marks,
+that is, the currently-selected text.
+</summary>
+<remarks>
+<para>
+If <paramref name="interactive"/> is <c>true</c>, the editability of the selection will be
+considered (users can’t delete uneditable text).
+</para>
+</remarks>
+<param name="interactive">
+whether the deletion is caused by user interaction
+</param>
+<param name="defaultEditable">
+whether the buffer is editable by default
+</param>
+<returns>
+whether there was a non-empty selection to delete
+</returns>
+</member>
+
+<member name='TextBuffer.EndIrreversibleAction()'>
+<summary>
+Denotes the end of an action that may not be undone.
+</summary>
+<remarks>
+<para>
+This will cause any previous operations in the undo/redo
+queue to be cleared.
+</para>
+<para>
+This should be called after completing modifications to the
+text buffer after <see cref="TextBuffer.BeginIrreversibleAction()"/>
+was called.
+</para>
+<para>
+You may nest calls to <see cref="TextBuffer.BeginIrreversibleAction()"/>
+and <see cref="TextBuffer.EndIrreversibleAction()"/> pairs.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.EndUserAction()'>
+<summary>
+Ends a user-visible operation.
+</summary>
+<remarks>
+<para>
+Should be paired with a call to
+<see cref="TextBuffer.BeginUserAction()"/>.
+See that function for a full explanation.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.GetSlice(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)'>
+<summary>
+Returns the text in the range [<paramref name="start"/>,<paramref name="end"/>).
+</summary>
+<remarks>
+<para>
+Excludes undisplayed text (text marked with tags that set the
+invisibility attribute) if <paramref name="includeHiddenChars"/> is <c>false</c>.
+The returned string includes a 0xFFFC character whenever the
+buffer contains embedded images, so byte and character indexes
+into the returned string do correspond to byte and character
+indexes into the buffer. Contrast with <see cref="TextBuffer.GetText(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>.
+Note that 0xFFFC can occur in normal text as well, so it is not a
+reliable indicator that a paintable or widget is in the buffer.
+</para>
+</remarks>
+<param name="start">
+start of a range
+</param>
+<param name="end">
+end of a range
+</param>
+<param name="includeHiddenChars">
+whether to include invisible text
+</param>
+<returns>
+an allocated UTF-8 string
+</returns>
+</member>
+
+<member name='TextBuffer.GetText(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)'>
+<summary>
+Returns the text in the range [<paramref name="start"/>,<paramref name="end"/>).
+</summary>
+<remarks>
+<para>
+Excludes undisplayed text (text marked with tags that set the
+invisibility attribute) if <paramref name="includeHiddenChars"/> is <c>false</c>.
+Does not include characters representing embedded images, so
+byte and character indexes into the returned string do not
+correspond to byte and character indexes into the buffer.
+Contrast with <see cref="TextBuffer.GetSlice(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>.
+</para>
+</remarks>
+<param name="start">
+start of a range
+</param>
+<param name="end">
+end of a range
+</param>
+<param name="includeHiddenChars">
+whether to include invisible text
+</param>
+<returns>
+an allocated UTF-8 string
+</returns>
+</member>
+
+<member name='TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)'>
+<summary>
+Inserts <paramref name="len"/> bytes of <paramref name="text"/> at position <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="len"/> is -1, <paramref name="text"/> must be nul-terminated and will be inserted in its
+entirety. Emits the “insert-text” signal; insertion actually occurs
+in the default handler for the signal. <paramref name="iter"/> is invalidated when
+insertion occurs (because the buffer contents change), but the
+default signal handler revalidates it to point to the end of the
+inserted text.
+</para>
+</remarks>
+<param name="iter">
+a position in the buffer
+</param>
+<param name="text">
+text in UTF-8 format
+</param>
+<param name="len">
+length of text in bytes, or -1
+</param>
+</member>
+
+<member name='TextBuffer.InsertAtCursor(string,int)'>
+<summary>
+Inserts <paramref name="text"/> in this instance.
+</summary>
+<remarks>
+<para>
+Simply calls <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)"/>,
+using the current cursor position as the insertion point.
+</para>
+</remarks>
+<param name="text">
+text in UTF-8 format
+</param>
+<param name="len">
+length of text, in bytes
+</param>
+</member>
+
+<member name='TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)'>
+<summary>
+Inserts <paramref name="text"/> in this instance.
+</summary>
+<remarks>
+<para>
+Like <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)"/>, but the insertion will not occur
+if <paramref name="iter"/> is at a non-editable location in the buffer. Usually you
+want to prevent insertions at ineditable locations if the insertion
+results from a user action (is interactive).
+</para>
+<para>
+<paramref name="defaultEditable"/> indicates the editability of text that doesn't
+have a tag affecting editability applied to it. Typically the
+result of <see cref="TextView.Editable"/> is appropriate here.
+</para>
+</remarks>
+<param name="iter">
+a position in this instance
+</param>
+<param name="text">
+some UTF-8 text
+</param>
+<param name="len">
+length of text in bytes, or -1
+</param>
+<param name="defaultEditable">
+default editability of buffer
+</param>
+<returns>
+whether text was actually inserted
+</returns>
+</member>
+
+<member name='TextBuffer.InsertInteractiveAtCursor(string,int,bool)'>
+<summary>
+Inserts <paramref name="text"/> in this instance.
+</summary>
+<remarks>
+<para>
+Calls <see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/>
+at the cursor position.
+</para>
+<para>
+<paramref name="defaultEditable"/> indicates the editability of text that doesn't
+have a tag affecting editability applied to it. Typically the
+result of <see cref="TextView.Editable"/> is appropriate here.
+</para>
+</remarks>
+<param name="text">
+text in UTF-8 format
+</param>
+<param name="len">
+length of text in bytes, or -1
+</param>
+<param name="defaultEditable">
+default editability of buffer
+</param>
+<returns>
+whether text was actually inserted
+</returns>
+</member>
+
+<member name='TextBuffer.InsertMarkup(GISharp.Lib.Gtk.TextIter,string,int)'>
+<summary>
+Inserts the text in <paramref name="markup"/> at position <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+<paramref name="markup"/> will be inserted in its entirety and must be nul-terminated
+and valid UTF-8. Emits the <see cref="TextBuffer.InsertTextSignal"/> signal,
+possibly multiple times; insertion actually occurs in the default handler
+for the signal. <paramref name="iter"/> will point to the end of the inserted text on return.
+</para>
+</remarks>
+<param name="iter">
+location to insert the markup
+</param>
+<param name="markup">
+a nul-terminated UTF-8 string containing Pango markup
+</param>
+<param name="len">
+length of <paramref name="markup"/> in bytes, or -1
+</param>
+</member>
+
+<member name='TextBuffer.InsertPaintable(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gdk.IPaintable)'>
+<summary>
+Inserts an image into the text buffer at <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+The image will be counted as one character in character counts,
+and when obtaining the buffer contents as a string, will be
+represented by the Unicode “object replacement character” 0xFFFC.
+Note that the “slice” variants for obtaining portions of the buffer
+as a string include this character for paintable, but the “text”
+variants do not. e.g. see <see cref="TextBuffer.GetSlice(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/> and
+<see cref="TextBuffer.GetText(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>.
+</para>
+</remarks>
+<param name="iter">
+location to insert the paintable
+</param>
+<param name="paintable">
+a `GdkPaintable`
+</param>
+</member>
+
+<member name='TextBuffer.InsertRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Copies text, tags, and paintables between <paramref name="start"/> and <paramref name="end"/>
+and inserts the copy at <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+The order of <paramref name="start"/> and <paramref name="end"/> doesn’t matter.
+</para>
+<para>
+Used instead of simply getting/inserting text because it preserves
+images and tags. If <paramref name="start"/> and <paramref name="end"/> are in a different buffer from
+this instance, the two buffers must share the same tag table.
+</para>
+<para>
+Implemented via emissions of the ::insert-text and ::apply-tag signals,
+so expect those.
+</para>
+</remarks>
+<param name="iter">
+a position in this instance
+</param>
+<param name="start">
+a position in a `GtkTextBuffer`
+</param>
+<param name="end">
+another position in the same buffer as <paramref name="start"/>
+</param>
+</member>
+
+<member name='TextBuffer.InsertRangeInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)'>
+<summary>
+Copies text, tags, and paintables between <paramref name="start"/> and <paramref name="end"/>
+and inserts the copy at <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+Same as <see cref="TextBuffer.InsertRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>, but does nothing
+if the insertion point isn’t editable. The <paramref name="defaultEditable"/>
+parameter indicates whether the text is editable at <paramref name="iter"/> if
+no tags enclosing <paramref name="iter"/> affect editability. Typically the result
+of <see cref="TextView.Editable"/> is appropriate here.
+</para>
+</remarks>
+<param name="iter">
+a position in this instance
+</param>
+<param name="start">
+a position in a `GtkTextBuffer`
+</param>
+<param name="end">
+another position in the same buffer as <paramref name="start"/>
+</param>
+<param name="defaultEditable">
+default editability of the buffer
+</param>
+<returns>
+whether an insertion was possible at <paramref name="iter"/>
+</returns>
+</member>
+
+<member name='TextBuffer.MoveMarkByName(string,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Moves the mark named <paramref name="name"/> (which must exist) to location <paramref name="where"/>.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.TextBuffer.move_mark</c> for details.
+</para>
+</remarks>
+<param name="name">
+name of a mark
+</param>
+<param name="where">
+new location for mark
+</param>
+</member>
+
+<member name='TextBuffer.PasteClipboard(GISharp.Lib.Gdk.Clipboard,GISharp.Lib.Gtk.TextIter?,bool)'>
+<summary>
+Pastes the contents of a clipboard.
+</summary>
+<remarks>
+<para>
+If <paramref name="overrideLocation"/> is <c>null</c>, the pasted text will be inserted
+at the cursor position, or the buffer selection will be replaced
+if the selection is non-empty.
+</para>
+<para>
+Note: pasting is asynchronous, that is, we’ll ask for the paste data
+and return, and at some point later after the main loop runs, the paste
+data will be inserted.
+</para>
+</remarks>
+<param name="clipboard">
+the `GdkClipboard` to paste from
+</param>
+<param name="overrideLocation">
+location to insert pasted text
+</param>
+<param name="defaultEditable">
+whether the buffer is editable by default
+</param>
+</member>
+
+<member name='TextBuffer.PlaceCursor(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+This function moves the “insert” and “selection_bound” marks
+simultaneously.
+</summary>
+<remarks>
+<para>
+If you move them to the same place in two steps with
+<c>Gtk.TextBuffer.move_mark</c>, you will temporarily select a
+region in between their old and new locations, which can be pretty
+inefficient since the temporarily-selected region will force stuff
+to be recalculated. This function moves them as a unit, which can
+be optimized.
+</para>
+</remarks>
+<param name="where">
+where to put the cursor
+</param>
+</member>
+
+<member name='TextBuffer.Redo()'>
+<summary>
+Redoes the next redoable action on the buffer, if there is one.
+</summary>
+</member>
+
+<member name='TextBuffer.RemoveAllTags(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Removes all tags in the range between <paramref name="start"/> and <paramref name="end"/>.
+</summary>
+<remarks>
+<para>
+Be careful with this function; it could remove tags added in code
+unrelated to the code you’re currently writing. That is, using this
+function is probably a bad idea if you have two or more unrelated
+code sections that add tags.
+</para>
+</remarks>
+<param name="start">
+one bound of range to be untagged
+</param>
+<param name="end">
+other bound of range to be untagged
+</param>
+</member>
+
+<member name='TextBuffer.RemoveCommitNotify(uint)'>
+<summary>
+Removes the `GtkTextBufferCommitNotify` handler previously registered
+with <c>Gtk.TextBuffer.add_commit_notify</c>.
+</summary>
+<remarks>
+<para>
+This may result in the `user_data_destroy` being called that was passed when registering
+the commit notify functions.
+</para>
+</remarks>
+<param name="commitNotifyHandler">
+the notify handler identifier returned from
+  <c>Gtk.TextBuffer.add_commit_notify</c>.
+</param>
+</member>
+
+<member name='TextBuffer.RemoveSelectionClipboard(GISharp.Lib.Gdk.Clipboard)'>
+<summary>
+Removes a `GdkClipboard` added with
+<see cref="TextBuffer.AddSelectionClipboard(GISharp.Lib.Gdk.Clipboard)"/>
+</summary>
+<param name="clipboard">
+a `GdkClipboard` added to this instance by
+  <see cref="TextBuffer.AddSelectionClipboard(GISharp.Lib.Gdk.Clipboard)"/>
+</param>
+</member>
+
+<member name='TextBuffer.RemoveTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Emits the “remove-tag” signal.
+</summary>
+<remarks>
+<para>
+The default handler for the signal removes all occurrences
+of <paramref name="tag"/> from the given range. <paramref name="start"/> and <paramref name="end"/> don’t have
+to be in order.
+</para>
+</remarks>
+<param name="tag">
+a `GtkTextTag`
+</param>
+<param name="start">
+one bound of range to be untagged
+</param>
+<param name="end">
+other bound of range to be untagged
+</param>
+</member>
+
+<member name='TextBuffer.RemoveTagByName(string,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Emits the “remove-tag” signal.
+</summary>
+<remarks>
+<para>
+Calls <see cref="TextTagTable.Lookup(string)"/> on the buffer’s
+tag table to get a `GtkTextTag`, then calls
+<see cref="TextBuffer.RemoveTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+</para>
+</remarks>
+<param name="name">
+name of a `GtkTextTag`
+</param>
+<param name="start">
+one bound of range to be untagged
+</param>
+<param name="end">
+other bound of range to be untagged
+</param>
+</member>
+
+<member name='TextBuffer.SelectRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+This function moves the “insert” and “selection_bound” marks
+simultaneously.
+</summary>
+<remarks>
+<para>
+If you move them in two steps with
+<c>Gtk.TextBuffer.move_mark</c>, you will temporarily select a
+region in between their old and new locations, which can be pretty
+inefficient since the temporarily-selected region will force stuff
+to be recalculated. This function moves them as a unit, which can
+be optimized.
+</para>
+</remarks>
+<param name="ins">
+where to put the “insert” mark
+</param>
+<param name="bound">
+where to put the “selection_bound” mark
+</param>
+</member>
+
+<member name='TextBuffer.SetText(string,int)'>
+<summary>
+Deletes current contents of this instance, and inserts <paramref name="text"/> instead. This is
+automatically marked as an irreversible action in the undo stack. If you
+wish to mark this action as part of a larger undo operation, call
+<see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/> and <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)"/> directly instead.
+</summary>
+<remarks>
+<para>
+If <paramref name="len"/> is -1, <paramref name="text"/> must be nul-terminated.
+<paramref name="text"/> must be valid UTF-8.
+</para>
+</remarks>
+<param name="text">
+UTF-8 text to insert
+</param>
+<param name="len">
+length of <paramref name="text"/> in bytes
+</param>
+</member>
+
+<member name='TextBuffer.Undo()'>
+<summary>
+Undoes the last undoable action on the buffer, if there is one.
+</summary>
+</member>
+
+<member name='TextBuffer.DoApplyTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Emits the “apply-tag” signal on this instance.
+</summary>
+<remarks>
+<para>
+The default handler for the signal applies
+<paramref name="tag"/> to the given range. <paramref name="start"/> and <paramref name="end"/> do
+not have to be in order.
+</para>
+</remarks>
+<param name="tag">
+a `GtkTextTag`
+</param>
+<param name="start">
+one bound of range to be tagged
+</param>
+<param name="end">
+other bound of range to be tagged
+</param>
+</member>
+
+<member name='TextBuffer.DoBeginUserAction()'>
+<summary>
+Called to indicate that the buffer operations between here and a
+call to <see cref="TextBuffer.EndUserAction()"/> are part of a single
+user-visible operation.
+</summary>
+<remarks>
+<para>
+The operations between <see cref="TextBuffer.BeginUserAction()"/> and
+<see cref="TextBuffer.EndUserAction()"/> can then be grouped when creating
+an undo stack. `GtkTextBuffer` maintains a count of calls to
+<see cref="TextBuffer.BeginUserAction()"/> that have not been closed with
+a call to <see cref="TextBuffer.EndUserAction()"/>, and emits the
+“begin-user-action” and “end-user-action” signals only for the
+outermost pair of calls. This allows you to build user actions
+from other user actions.
+</para>
+<para>
+The “interactive” buffer mutation functions, such as
+<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/>, automatically call
+begin/end user action around the buffer operations they perform,
+so there's no need to add extra calls if you user action consists
+solely of a single call to one of those functions.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.DoChanged()'>
+<summary>
+The class handler for the `GtkTextBuffer::changed` signal.
+</summary>
+</member>
+
+<member name='TextBuffer.DoDeleteRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+The class handler for the `GtkTextBuffer::delete-range` signal.
+</summary>
+</member>
+
+<member name='TextBuffer.DoEndUserAction()'>
+<summary>
+Ends a user-visible operation.
+</summary>
+<remarks>
+<para>
+Should be paired with a call to
+<see cref="TextBuffer.BeginUserAction()"/>.
+See that function for a full explanation.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.DoInsertPaintable(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gdk.IPaintable)'>
+<summary>
+Inserts an image into the text buffer at <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+The image will be counted as one character in character counts,
+and when obtaining the buffer contents as a string, will be
+represented by the Unicode “object replacement character” 0xFFFC.
+Note that the “slice” variants for obtaining portions of the buffer
+as a string include this character for paintable, but the “text”
+variants do not. e.g. see <see cref="TextBuffer.GetSlice(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/> and
+<see cref="TextBuffer.GetText(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>.
+</para>
+</remarks>
+<param name="iter">
+location to insert the paintable
+</param>
+<param name="paintable">
+a `GdkPaintable`
+</param>
+</member>
+
+<member name='TextBuffer.DoInsertText(GISharp.Lib.Gtk.TextIter,string,int)'>
+<summary>
+The class handler for the `GtkTextBuffer::insert-text` signal.
+</summary>
+</member>
+
+<member name='TextBuffer.DoModifiedChanged()'>
+<summary>
+The class handler for the `GtkTextBuffer::modified-changed` signal.
+</summary>
+</member>
+
+<member name='TextBuffer.DoPasteDone(GISharp.Lib.Gdk.Clipboard)'>
+<summary>
+The class handler for the `GtkTextBuffer::paste-done` signal.
+</summary>
+</member>
+
+<member name='TextBuffer.DoRedo()'>
+<summary>
+Redoes the next redoable action on the buffer, if there is one.
+</summary>
+</member>
+
+<member name='TextBuffer.DoRemoveTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Emits the “remove-tag” signal.
+</summary>
+<remarks>
+<para>
+The default handler for the signal removes all occurrences
+of <paramref name="tag"/> from the given range. <paramref name="start"/> and <paramref name="end"/> don’t have
+to be in order.
+</para>
+</remarks>
+<param name="tag">
+a `GtkTextTag`
+</param>
+<param name="start">
+one bound of range to be untagged
+</param>
+<param name="end">
+other bound of range to be untagged
+</param>
+</member>
+
+<member name='TextBuffer.DoUndo()'>
+<summary>
+Undoes the last undoable action on the buffer, if there is one.
+</summary>
+</member>
+
+<member name='TextBuffer'>
+<summary>
+Stores text and attributes for display in a `GtkTextView`.
+</summary>
+<remarks>
+<para>
+You may wish to begin by reading the
+[text widget conceptual overview](section-text-widget.html),
+which gives an overview of all the objects and data types
+related to the text widget and how they work together.
+</para>
+<para>
+GtkTextBuffer can support undoing changes to the buffer
+content, see <see cref="TextBuffer.EnableUndo"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,12 @@
+<declaration>
+
+<member name='UnmanagedStruct.BaseIface'>
+</member>
+
+<member name='UnmanagedStruct.GetBorder'>
+</member>
+
+<member name='ScrollableInterface'>
+</member>
+
+</declaration>

@@ -1,0 +1,218 @@
+<declaration>
+
+<member name='MenuButton.Active'>
+<summary>
+Returns whether the menu button is active.
+</summary>
+</member>
+
+<member name='MenuButton.AlwaysShowArrow'>
+<summary>
+Gets whether to show a dropdown arrow even when using an icon or a custom
+child.
+</summary>
+</member>
+
+<member name='MenuButton.CanShrink'>
+<summary>
+Retrieves whether the button can be smaller than the natural
+size of its contents.
+</summary>
+</member>
+
+<member name='MenuButton.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='MenuButton.ArrowDirection'>
+<summary>
+Returns the direction the popup will be pointing at when popped up.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="ArrowType.Down"/>.
+</para>
+</remarks>
+</member>
+
+<member name='MenuButton.HasFrame'>
+<summary>
+Returns whether the button has a frame.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='MenuButton.IconName'>
+<summary>
+Gets the name of the icon shown in the button.
+</summary>
+</member>
+
+<member name='MenuButton.Label'>
+<summary>
+Gets the label shown in the button
+</summary>
+</member>
+
+<member name='MenuButton.Popover'>
+<summary>
+Returns the `GtkPopover` that pops out of the button.
+</summary>
+<remarks>
+<para>
+If the button is not using a `GtkPopover`, this function
+returns <c>null</c>.
+</para>
+</remarks>
+</member>
+
+<member name='MenuButton.Primary'>
+<summary>
+Returns whether the menu button acts as a primary menu.
+</summary>
+</member>
+
+<member name='MenuButton.UseUnderline'>
+<summary>
+Returns whether an embedded underline in the text indicates a
+mnemonic.
+</summary>
+</member>
+
+<member name='MenuButton.MenuButton()'>
+<summary>
+Creates a new `GtkMenuButton` widget with downwards-pointing
+arrow as the only child.
+</summary>
+<remarks>
+<para>
+You can replace the child widget with another `GtkWidget`
+should you wish to.
+</para>
+</remarks>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted to when the menu button is activated.
+</summary>
+<remarks>
+<para>
+The `::activate` signal on `GtkMenuButton` is an action signal and
+emitting it causes the button to pop up its menu.
+</para>
+</remarks>
+<param name="menuButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='MenuButton.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='MenuButton.Popdown()'>
+<summary>
+Dismiss the menu.
+</summary>
+</member>
+
+<member name='MenuButton.Popup()'>
+<summary>
+Pop up the menu.
+</summary>
+</member>
+
+<member name='MenuButton'>
+<summary>
+Displays a popup when clicked.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="menu-button-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkMenuButton" src="menu-button.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+This popup can be provided either as a `GtkPopover` or as an abstract
+`GMenuModel`.
+</para>
+<para>
+The `GtkMenuButton` widget can show either an icon (set with the
+<see cref="MenuButton.IconName"/> property) or a label (set with the
+<see cref="MenuButton.Label"/> property). If neither is explicitly set,
+a <see cref="Image"/> is automatically created, using an arrow image oriented
+according to <see cref="MenuButton.ArrowDirection"/> or the generic
+“open-menu-symbolic” icon if the direction is not set.
+</para>
+<para>
+The positioning of the popup is determined by the
+<see cref="MenuButton.ArrowDirection"/> property of the menu button.
+</para>
+<para>
+For menus, the <see cref="Widget.Halign"/> and <see cref="Widget.Valign"/>
+properties of the menu are also taken into account. For example, when the
+direction is <see cref="ArrowType.Down"/> and the horizontal alignment is <see cref="Align.Start"/>,
+the menu will be positioned below the button, with the starting edge
+(depending on the text direction) of the menu aligned with the starting
+edge of the button. If there is not enough space below the button, the
+menu is popped up above the button instead. If the alignment would move
+part of the menu offscreen, it is “pushed in”.
+</para>
+<para>
+|           | start                | center                | end                |
+| -         | ---                  | ---                   | ---                |
+| **down**  | ![](down-start.png)  | ![](down-center.png)  | ![](down-end.png)  |
+| **up**    | ![](up-start.png)    | ![](up-center.png)    | ![](up-end.png)    |
+| **left**  | ![](left-start.png)  | ![](left-center.png)  | ![](left-end.png)  |
+| **right** | ![](right-start.png) | ![](right-center.png) | ![](right-end.png) |
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+menubutton
+╰── button.toggle
+    ╰── &lt;content&gt;
+         ╰── [arrow]
+```
+</para>
+<para>
+`GtkMenuButton` has a single CSS node with name `menubutton`
+which contains a `button` node with a `.toggle` style class.
+</para>
+<para>
+If the button contains an icon, it will have the `.image-button` style class,
+if it contains text, it will have `.text-button` style class. If an arrow is
+visible in addition to an icon, text or a custom child, it will also have
+`.arrow-button` style class.
+</para>
+<para>
+Inside the toggle button content, there is an `arrow` node for
+the indicator, which will carry one of the `.none`, `.up`, `.down`,
+`.left` or `.right` style classes to indicate the direction that
+the menu will appear in. The CSS is expected to provide a suitable
+image for each of these cases using the `-gtk-icon-source` property.
+</para>
+<para>
+Optionally, the `menubutton` node can carry the `.circular` style class
+to request a round appearance.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkMenuButton` uses the <see cref="AccessibleRole.Button"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

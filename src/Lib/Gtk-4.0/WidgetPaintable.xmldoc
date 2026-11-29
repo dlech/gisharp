@@ -1,0 +1,47 @@
+<declaration>
+
+<member name='WidgetPaintable.Widget'>
+<summary>
+Returns the widget that is observed or <c>null</c> if none.
+</summary>
+</member>
+
+<member name='WidgetPaintable.WidgetPaintable(GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Creates a new widget paintable observing the given widget.
+</summary>
+<param name="widget">
+a `GtkWidget`
+</param>
+</member>
+
+<member name='WidgetPaintable'>
+<summary>
+A `GdkPaintable` that displays the contents of a widget.
+</summary>
+<remarks>
+<para>
+`GtkWidgetPaintable` will also take care of the widget not being in a
+state where it can be drawn (like when it isn't shown) and just draw
+nothing or where it does not have a size (like when it is hidden) and
+report no size in that case.
+</para>
+<para>
+Of course, `GtkWidgetPaintable` allows you to monitor widgets for size
+changes by emitting the <see cref="Gdk.IPaintable.InvalidateSizeSignal"/> signal
+whenever the size of the widget changes as well as for visual changes by
+emitting the <see cref="Gdk.IPaintable.InvalidateContentsSignal"/> signal whenever
+the widget changes.
+</para>
+<para>
+You can use a `GtkWidgetPaintable` everywhere a `GdkPaintable` is allowed,
+including using it on a `GtkPicture` (or one of its parents) that it was
+set on itself via <see cref="Picture.Paintable"/>. The paintable will take care
+of recursion when this happens. If you do this however, ensure that the
+<see cref="Picture.CanShrink"/> property is set to <c>true</c> or you might
+end up with an infinitely growing widget.
+</para>
+</remarks>
+</member>
+
+</declaration>

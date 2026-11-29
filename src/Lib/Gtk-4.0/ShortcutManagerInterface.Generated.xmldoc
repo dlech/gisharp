@@ -16,6 +16,12 @@ Remove a `GtkShortcutController` that had previously
 </summary>
 </member>
 
+<member name='_AddController'>
+</member>
+
+<member name='_RemoveController'>
+</member>
+
 <member name='ShortcutManagerInterface'>
 <summary>
 The list of functions that can be implemented for the `GtkShortcutManager`

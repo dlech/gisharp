@@ -1,0 +1,149 @@
+<declaration>
+
+<member name='Overlay.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='Overlay.Overlay()'>
+<summary>
+Creates a new `GtkOverlay`.
+</summary>
+</member>
+
+<member name='Overlay.AddOverlay(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds <paramref name="widget"/> to this instance.
+</summary>
+<remarks>
+<para>
+The widget will be stacked on top of the main widget
+added with <see cref="Overlay.Child"/>.
+</para>
+<para>
+The position at which <paramref name="widget"/> is placed is determined
+from its <see cref="Widget.Halign"/> and
+<see cref="Widget.Valign"/> properties.
+</para>
+</remarks>
+<param name="widget">
+a `GtkWidget` to be added to the container
+</param>
+</member>
+
+<member name='Overlay.GetClipOverlay(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Gets whether <paramref name="widget"/> should be clipped within the parent.
+</summary>
+<param name="widget">
+an overlay child of `GtkOverlay`
+</param>
+<returns>
+whether the widget is clipped within the parent.
+</returns>
+</member>
+
+<member name='Overlay.GetMeasureOverlay(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Gets whether <paramref name="widget"/>'s size is included in the measurement of
+this instance.
+</summary>
+<param name="widget">
+an overlay child of `GtkOverlay`
+</param>
+<returns>
+whether the widget is measured
+</returns>
+</member>
+
+<member name='Overlay.RemoveOverlay(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes an overlay that was added with <see cref="Overlay.AddOverlay(GISharp.Lib.Gtk.Widget)"/>.
+</summary>
+<param name="widget">
+a `GtkWidget` to be removed
+</param>
+</member>
+
+<member name='Overlay.SetClipOverlay(GISharp.Lib.Gtk.Widget,bool)'>
+<summary>
+Sets whether <paramref name="widget"/> should be clipped within the parent.
+</summary>
+<param name="widget">
+an overlay child of `GtkOverlay`
+</param>
+<param name="clipOverlay">
+whether the child should be clipped
+</param>
+</member>
+
+<member name='Overlay.SetMeasureOverlay(GISharp.Lib.Gtk.Widget,bool)'>
+<summary>
+Sets whether <paramref name="widget"/> is included in the measured size of this instance.
+</summary>
+<remarks>
+<para>
+The overlay will request the size of the largest child that has
+this property set to <c>true</c>. Children who are not included may
+be drawn outside of this instance's allocation if they are too large.
+</para>
+</remarks>
+<param name="widget">
+an overlay child of `GtkOverlay`
+</param>
+<param name="measure">
+whether the child should be measured
+</param>
+</member>
+
+<member name='Overlay'>
+<summary>
+Places “overlay” widgets on top of a single main child.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="overlay-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkOverlay" src="overlay.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The position of each overlay widget is determined by its
+<see cref="Widget.Halign"/> and <see cref="Widget.Valign"/>
+properties. E.g. a widget with both alignments set to <see cref="Align.Start"/>
+will be placed at the top left corner of the `GtkOverlay` container,
+whereas an overlay with halign set to <see cref="Align.Center"/> and valign set
+to <see cref="Align.End"/> will be placed a the bottom edge of the `GtkOverlay`,
+horizontally centered. The position can be adjusted by setting the margin
+properties of the child to non-zero values.
+</para>
+<para>
+More complicated placement of overlays is possible by connecting
+to the <c>Gtk.Overlay::get-child-position</c> signal.
+</para>
+<para>
+An overlay’s minimum and natural sizes are those of its main child.
+The sizes of overlay children are not considered when measuring these
+preferred sizes.
+</para>
+<para>
+# GtkOverlay as GtkBuildable
+</para>
+<para>
+The `GtkOverlay` implementation of the `GtkBuildable` interface
+supports placing a child as an overlay by specifying “overlay” as
+the “type” attribute of a `&lt;child&gt;` element.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkOverlay` has a single CSS node with the name “overlay”. Overlay children
+whose alignments cause them to be positioned at an edge get the style classes
+“.left”, “.right”, “.top”, and/or “.bottom” according to their position.
+</para>
+</remarks>
+</member>
+
+</declaration>

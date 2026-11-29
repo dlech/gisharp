@@ -22,7 +22,7 @@ bounds.
 </summary>
 <remarks>
 <para>
-See <c>Gtk.SpinButton.set_update_policy</c>.
+See <see cref="SpinButton.UpdatePolicy"/>.
 </para>
 </remarks>
 </member>

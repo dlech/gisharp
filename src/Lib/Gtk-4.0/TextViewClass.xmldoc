@@ -1,0 +1,162 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+<summary>
+The object class structure needs to be the first
+</summary>
+</member>
+
+<member name='UnmanagedStruct.MoveCursor'>
+<summary>
+The class handler for the `GtkTextView::move-cursor`
+  keybinding signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetAnchor'>
+<summary>
+The class handler for the `GtkTextView::set-anchor`
+  keybinding signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.InsertAtCursor'>
+<summary>
+The class handler for the `GtkTextView::insert-at-cursor`
+  keybinding signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.DeleteFromCursor'>
+<summary>
+The class handler for the `GtkTextView::delete-from-cursor`
+  keybinding signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Backspace'>
+<summary>
+The class handler for the `GtkTextView::backspace`
+  keybinding signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CutClipboard'>
+<summary>
+The class handler for the `GtkTextView::cut-clipboard`
+  keybinding signal
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CopyClipboard'>
+<summary>
+The class handler for the `GtkTextView::copy-clipboard`
+  keybinding signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.PasteClipboard'>
+<summary>
+The class handler for the `GtkTextView::paste-clipboard`
+  keybinding signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ToggleOverwrite'>
+<summary>
+The class handler for the `GtkTextView::toggle-overwrite`
+  keybinding signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CreateBuffer'>
+<summary>
+The create_buffer vfunc is called to create a `GtkTextBuffer`
+  for the text view. The default implementation is to just call
+  <see cref="TextBuffer.TextBuffer(GISharp.Lib.Gtk.TextTagTable)"/>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SnapshotLayer'>
+<summary>
+The snapshot_layer vfunc is called before and after the text
+  view is drawing its own text. Applications can override this vfunc
+  in a subclass to draw customized content underneath or above the
+  text. In the <see cref="TextViewLayer.BelowText"/> and <see cref="TextViewLayer.AboveText"/>
+  layers the drawing is done in the buffer coordinate space.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ExtendSelection'>
+<summary>
+The class handler for the `GtkTextView::extend-selection` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.InsertEmoji'>
+<summary>
+The class handler for the `GtkTextView::insert-emoji` signal.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Padding0'>
+</member>
+
+<member name='UnmanagedStruct.Padding1'>
+</member>
+
+<member name='UnmanagedStruct.Padding2'>
+</member>
+
+<member name='UnmanagedStruct.Padding3'>
+</member>
+
+<member name='UnmanagedStruct.Padding4'>
+</member>
+
+<member name='UnmanagedStruct.Padding5'>
+</member>
+
+<member name='UnmanagedStruct.Padding6'>
+</member>
+
+<member name='UnmanagedStruct.Padding7'>
+</member>
+
+<member name='_MoveCursor'>
+</member>
+
+<member name='_SetAnchor'>
+</member>
+
+<member name='_InsertAtCursor'>
+</member>
+
+<member name='_DeleteFromCursor'>
+</member>
+
+<member name='_Backspace'>
+</member>
+
+<member name='_CutClipboard'>
+</member>
+
+<member name='_CopyClipboard'>
+</member>
+
+<member name='_PasteClipboard'>
+</member>
+
+<member name='_ToggleOverwrite'>
+</member>
+
+<member name='_ExtendSelection'>
+</member>
+
+<member name='_InsertEmoji'>
+</member>
+
+<member name='TextViewClass'>
+</member>
+
+</declaration>

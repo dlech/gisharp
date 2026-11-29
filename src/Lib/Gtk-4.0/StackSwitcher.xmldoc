@@ -1,0 +1,68 @@
+<declaration>
+
+<member name='StackSwitcher.Stack'>
+<summary>
+Retrieves the stack.
+</summary>
+</member>
+
+<member name='StackSwitcher.StackSwitcher()'>
+<summary>
+Create a new `GtkStackSwitcher`.
+</summary>
+</member>
+
+<member name='StackSwitcher'>
+<summary>
+Shows a row of buttons to switch between `GtkStack` pages.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="stackswitcher-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkStackSwitcher" src="stackswitcher.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It acts as a controller for the associated `GtkStack`.
+</para>
+<para>
+All the content for the buttons comes from the properties of the stacks
+<see cref="StackPage"/> objects; the button visibility in a `GtkStackSwitcher`
+widget is controlled by the visibility of the child in the `GtkStack`.
+</para>
+<para>
+It is possible to associate multiple `GtkStackSwitcher` widgets
+with the same `GtkStack` widget.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkStackSwitcher` has a single CSS node named stackswitcher and
+style class .stack-switcher.
+</para>
+<para>
+When circumstances require it, `GtkStackSwitcher` adds the
+.needs-attention style class to the widgets representing the
+stack pages.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkStackSwitcher` uses the <see cref="AccessibleRole.TabList"/> role
+and uses the <see cref="AccessibleRole.Tab"/> role for its buttons.
+</para>
+<para>
+# Orientable
+</para>
+<para>
+Since GTK 4.4, `GtkStackSwitcher` implements `GtkOrientable` allowing
+the stack switcher to be made vertical with
+`<see cref="Orientable.SetOrientation(GISharp.Lib.Gtk.IOrientable,GISharp.Lib.Gtk.Orientation)"/>`.
+</para>
+</remarks>
+</member>
+
+</declaration>

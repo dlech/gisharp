@@ -1,0 +1,388 @@
+<declaration>
+
+<member name='Paned.MaxPosition'>
+<summary>
+The largest possible value for the <see cref="Paned.Position"/>
+property.
+</summary>
+<remarks>
+<para>
+This property is derived from the size and shrinkability
+of the widget's children.
+</para>
+<para>
+The default value is <see cref="int.MaxValue"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Paned.MinPosition'>
+<summary>
+The smallest possible value for the <see cref="Paned.Position"/>
+property.
+</summary>
+<remarks>
+<para>
+This property is derived from the size and shrinkability
+of the widget's children.
+</para>
+</remarks>
+</member>
+
+<member name='Paned.PositionSet'>
+<summary>
+Whether the <see cref="Paned.Position"/> property has been set.
+</summary>
+</member>
+
+<member name='Paned.EndChild'>
+<summary>
+Retrieves the end child of the given `GtkPaned`.
+</summary>
+</member>
+
+<member name='Paned.Position'>
+<summary>
+Obtains the position of the divider between the two panes.
+</summary>
+</member>
+
+<member name='Paned.ResizeEndChild'>
+<summary>
+Returns whether the <see cref="Paned.EndChild"/> can be resized.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Paned.ResizeStartChild'>
+<summary>
+Returns whether the <see cref="Paned.StartChild"/> can be resized.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Paned.ShrinkEndChild'>
+<summary>
+Returns whether the <see cref="Paned.EndChild"/> can shrink.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Paned.ShrinkStartChild'>
+<summary>
+Returns whether the <see cref="Paned.StartChild"/> can shrink.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Paned.StartChild'>
+<summary>
+Retrieves the start child of the given `GtkPaned`.
+</summary>
+</member>
+
+<member name='Paned.WideHandle'>
+<summary>
+Gets whether the separator should be wide.
+</summary>
+</member>
+
+<member name='Paned.Paned(GISharp.Lib.Gtk.Orientation)'>
+<summary>
+Creates a new `GtkPaned` widget.
+</summary>
+<param name="orientation">
+the paned’s orientation.
+</param>
+</member>
+
+<member name='AcceptPositionSignalHandler'>
+<summary>
+Emitted to accept the current position of the handle when
+moving it using key bindings.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is &lt;kbd&gt;Return&lt;/kbd&gt; or
+&lt;kbd&gt;Space&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="paned">
+the instance on which the signal was invoked
+</param>
+<returns>
+whether the position was accepted
+</returns>
+</member>
+
+<member name='Paned.AcceptPositionSignal'>
+<seealso cref="AcceptPositionSignalHandler"/>
+</member>
+
+<member name='CancelPositionSignalHandler'>
+<summary>
+Emitted to cancel moving the position of the handle using key
+bindings.
+</summary>
+<remarks>
+<para>
+The position of the handle will be reset to the value prior to
+moving it.
+</para>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is &lt;kbd&gt;Escape&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="paned">
+the instance on which the signal was invoked
+</param>
+<returns>
+whether the position was canceled
+</returns>
+</member>
+
+<member name='Paned.CancelPositionSignal'>
+<seealso cref="CancelPositionSignalHandler"/>
+</member>
+
+<member name='CycleChildFocusSignalHandler'>
+<summary>
+Emitted to cycle the focus between the children of the paned.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding is &lt;kbd&gt;F6&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="paned">
+the instance on which the signal was invoked
+</param>
+<param name="reversed">
+whether cycling backward or forward
+</param>
+<returns>
+whether the behavior was cycled
+</returns>
+</member>
+
+<member name='Paned.CycleChildFocusSignal'>
+<seealso cref="CycleChildFocusSignalHandler"/>
+</member>
+
+<member name='CycleHandleFocusSignalHandler'>
+<summary>
+Emitted to cycle whether the paned should grab focus to allow
+the user to change position of the handle by using key bindings.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is &lt;kbd&gt;F8&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="paned">
+the instance on which the signal was invoked
+</param>
+<param name="reversed">
+whether cycling backward or forward
+</param>
+<returns>
+whether the behavior was cycled
+</returns>
+</member>
+
+<member name='Paned.CycleHandleFocusSignal'>
+<seealso cref="CycleHandleFocusSignalHandler"/>
+</member>
+
+<member name='MoveHandleSignalHandler'>
+<summary>
+Emitted to move the handle with key bindings.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;←&lt;/kbd&gt;, &lt;kbd&gt;←&lt;/kbd&gt;,
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;→&lt;/kbd&gt;, &lt;kbd&gt;→&lt;/kbd&gt;,
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;↑&lt;/kbd&gt;, &lt;kbd&gt;↑&lt;/kbd&gt;,
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;↓&lt;/kbd&gt;, &lt;kbd&gt;↓&lt;/kbd&gt;,
+&lt;kbd&gt;PgUp&lt;/kbd&gt;, &lt;kbd&gt;PgDn&lt;/kbd&gt;, &lt;kbd&gt;Home&lt;/kbd&gt;, &lt;kbd&gt;End&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="paned">
+the instance on which the signal was invoked
+</param>
+<param name="scrollType">
+a `GtkScrollType`
+</param>
+<returns>
+whether the handle was moved
+</returns>
+</member>
+
+<member name='Paned.MoveHandleSignal'>
+<seealso cref="MoveHandleSignalHandler"/>
+</member>
+
+<member name='ToggleHandleFocusSignalHandler'>
+<summary>
+Emitted to accept the current position of the handle and then
+move focus to the next widget in the focus chain.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding is &lt;kbd&gt;Tab&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="paned">
+the instance on which the signal was invoked
+</param>
+<returns>
+whether handle focus was toggled
+</returns>
+</member>
+
+<member name='Paned.ToggleHandleFocusSignal'>
+<seealso cref="ToggleHandleFocusSignalHandler"/>
+</member>
+
+<member name='Paned'>
+<summary>
+Arranges its children in two panes, horizontally or vertically.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="panes-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkPaned" src="panes.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The division between the two panes is adjustable by the user
+by dragging a handle.
+</para>
+<para>
+Child widgets are added to the panes of the widget with
+<see cref="Paned.StartChild"/> and <see cref="Paned.EndChild"/>.
+The division between the two children is set by default from the size
+requests of the children, but it can be adjusted by the user.
+</para>
+<para>
+A paned widget draws a separator between the two child widgets and a
+small handle that the user can drag to adjust the division. It does not
+draw any relief around the children or around the separator. (The space
+in which the separator is called the gutter.) Often, it is useful to put
+each child inside a <see cref="Frame"/> so that the gutter appears as a
+ridge. No separator is drawn if one of the children is missing.
+</para>
+<para>
+Each child has two options that can be set, "resize" and "shrink". If
+"resize" is true then, when the `GtkPaned` is resized, that child will
+expand or shrink along with the paned widget. If "shrink" is true, then
+that child can be made smaller than its requisition by the user.
+Setting "shrink" to false allows the application to set a minimum size.
+If "resize" is false for both children, then this is treated as if
+"resize" is true for both children.
+</para>
+<para>
+The application can set the position of the slider as if it were set
+by the user, by calling <see cref="Paned.Position"/>.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+The following signals have default keybindings:
+</para>
+<para>
+- <see cref="Paned.AcceptPositionSignal"/>
+- <see cref="Paned.CancelPositionSignal"/>
+- <see cref="Paned.CycleChildFocusSignal"/>
+- <see cref="Paned.CycleHandleFocusSignal"/>
+- <see cref="Paned.MoveHandleSignal"/>
+- <see cref="Paned.ToggleHandleFocusSignal"/>
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+paned
+├── &lt;child&gt;
+├── separator[.wide]
+╰── &lt;child&gt;
+```
+</para>
+<para>
+`GtkPaned` has a main CSS node with name paned, and a subnode for
+the separator with name separator. The subnode gets a .wide style
+class when the paned is supposed to be wide.
+</para>
+<para>
+In horizontal orientation, the nodes are arranged based on the text
+direction, so in left-to-right mode, :first-child will select the
+leftmost child, while it will select the rightmost child in
+RTL layouts.
+</para>
+<para>
+## Creating a paned widget with minimum sizes.
+</para>
+<para>
+```c
+GtkWidget *hpaned = gtk_paned_new (GTK_ORIENTATION_HORIZONTAL);
+GtkWidget *frame1 = gtk_frame_new (NULL);
+GtkWidget *frame2 = gtk_frame_new (NULL);
+</para>
+<para>
+gtk_widget_set_size_request (hpaned, 200, -1);
+</para>
+<para>
+gtk_paned_set_start_child (GTK_PANED (hpaned), frame1);
+gtk_paned_set_resize_start_child (GTK_PANED (hpaned), TRUE);
+gtk_paned_set_shrink_start_child (GTK_PANED (hpaned), FALSE);
+gtk_widget_set_size_request (frame1, 50, -1);
+</para>
+<para>
+gtk_paned_set_end_child (GTK_PANED (hpaned), frame2);
+gtk_paned_set_resize_end_child (GTK_PANED (hpaned), FALSE);
+gtk_paned_set_shrink_end_child (GTK_PANED (hpaned), FALSE);
+gtk_widget_set_size_request (frame2, 50, -1);
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

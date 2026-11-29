@@ -20,7 +20,7 @@ The sequence is denied.
 
 <member name='EventSequenceState'>
 <summary>
-Describes the state of a <c>Gdk.EventSequence</c> in a <c>Gesture</c>.
+Describes the state of a <c>Gdk.EventSequence</c> in a <see cref="Gesture"/>.
 </summary>
 </member>
 

@@ -1,0 +1,280 @@
+<declaration>
+
+<member name='Calendar.Date'>
+<summary>
+Returns a `GDateTime` representing the shown
+year, month and the selected day.
+</summary>
+<remarks>
+<para>
+The returned date is in the local time zone.
+</para>
+</remarks>
+</member>
+
+<member name='Calendar.Day'>
+<summary>
+Gets the day of the selected date.
+</summary>
+<remarks>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='Calendar.Month'>
+<summary>
+Gets the month of the selected date.
+</summary>
+</member>
+
+<member name='Calendar.ShowDayNames'>
+<summary>
+Returns whether this instance is currently showing the names
+of the week days.
+</summary>
+<remarks>
+<para>
+This is the value of the <see cref="Calendar.ShowDayNames"/>
+property.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Calendar.ShowHeading'>
+<summary>
+Returns whether this instance is currently showing the heading.
+</summary>
+<remarks>
+<para>
+This is the value of the <see cref="Calendar.ShowHeading"/>
+property.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Calendar.ShowWeekNumbers'>
+<summary>
+Returns whether this instance is showing week numbers right
+now.
+</summary>
+<remarks>
+<para>
+This is the value of the <see cref="Calendar.ShowWeekNumbers"/>
+property.
+</para>
+</remarks>
+</member>
+
+<member name='Calendar.Year'>
+<summary>
+Gets the year of the selected date.
+</summary>
+<remarks>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='Calendar.Calendar()'>
+<summary>
+Creates a new calendar, with the current date being selected.
+</summary>
+</member>
+
+<member name='DaySelectedSignalHandler'>
+<summary>
+Emitted when the user selects a day.
+</summary>
+<param name="calendar">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Calendar.DaySelectedSignal'>
+<seealso cref="DaySelectedSignalHandler"/>
+</member>
+
+<member name='NextMonthSignalHandler'>
+<summary>
+Emitted when the user switches to the next month.
+</summary>
+<param name="calendar">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Calendar.NextMonthSignal'>
+<seealso cref="NextMonthSignalHandler"/>
+</member>
+
+<member name='NextYearSignalHandler'>
+<summary>
+Emitted when user switches to the next year.
+</summary>
+<param name="calendar">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Calendar.NextYearSignal'>
+<seealso cref="NextYearSignalHandler"/>
+</member>
+
+<member name='PrevMonthSignalHandler'>
+<summary>
+Emitted when the user switches to the previous month.
+</summary>
+<param name="calendar">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Calendar.PrevMonthSignal'>
+<seealso cref="PrevMonthSignalHandler"/>
+</member>
+
+<member name='PrevYearSignalHandler'>
+<summary>
+Emitted when user switches to the previous year.
+</summary>
+<param name="calendar">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Calendar.PrevYearSignal'>
+<seealso cref="PrevYearSignalHandler"/>
+</member>
+
+<member name='Calendar.ClearMarks()'>
+<summary>
+Remove all visual markers.
+</summary>
+</member>
+
+<member name='Calendar.GetDayIsMarked(uint)'>
+<summary>
+Returns if the <paramref name="day"/> of this instance is already marked.
+</summary>
+<param name="day">
+the day number between 1 and 31.
+</param>
+<returns>
+whether the day is marked.
+</returns>
+</member>
+
+<member name='Calendar.MarkDay(uint)'>
+<summary>
+Places a visual marker on a particular day of the current month.
+</summary>
+<param name="day">
+the day number to mark between 1 and 31.
+</param>
+</member>
+
+<member name='Calendar.SelectDay(GISharp.Lib.GLib.DateTime)'>
+<summary>
+Switches to <paramref name="date"/>'s year and month and select its day.
+</summary>
+<param name="date">
+a `GDateTime` representing the day to select
+</param>
+</member>
+
+<member name='Calendar.UnmarkDay(uint)'>
+<summary>
+Removes the visual marker from a particular day.
+</summary>
+<param name="day">
+the day number to unmark between 1 and 31.
+</param>
+</member>
+
+<member name='Calendar'>
+<summary>
+Displays a Gregorian calendar, one month at a time.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="calendar-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkCalendar" src="calendar.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+A `GtkCalendar` can be created with <see cref="Calendar.Calendar()"/>.
+</para>
+<para>
+The selected date can be retrieved from a `GtkCalendar` using
+<see cref="Calendar.Date"/>.
+It can be altered with <see cref="Calendar.Date"/>.
+</para>
+<para>
+To place a visual marker on a particular day, use
+<see cref="Calendar.MarkDay(uint)"/> and to remove the marker,
+<see cref="Calendar.UnmarkDay(uint)"/>. Alternative, all
+marks can be cleared with <see cref="Calendar.ClearMarks()"/>.
+</para>
+<para>
+Users should be aware that, although the Gregorian calendar is the
+legal calendar in most countries, it was adopted progressively
+between 1582 and 1929. Display before these dates is likely to be
+historically incorrect.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkCalendar` supports the following gestures:
+</para>
+<para>
+- Scrolling up or down will switch to the previous or next month.
+- Date strings can be dropped for setting the current day.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+calendar.view
+├── header
+│   ├── button
+│   ├── stack.month
+│   ├── button
+│   ├── button
+│   ├── label.year
+│   ╰── button
+╰── grid
+    ╰── label[.day-name][.week-number][.day-number][.other-month][.today]
+```
+</para>
+<para>
+`GtkCalendar` has a main node with name calendar. It contains a subnode
+called header containing the widgets for switching between years and months.
+</para>
+<para>
+The grid subnode contains all day labels, including week numbers on the left
+(marked with the .week-number css class) and day names on top (marked with the
+.day-name css class).
+</para>
+<para>
+Day labels that belong to the previous or next month get the .other-month
+style class. The label of the current day get the .today style class.
+</para>
+<para>
+Marked day labels get the :selected state assigned.
+</para>
+</remarks>
+</member>
+
+</declaration>

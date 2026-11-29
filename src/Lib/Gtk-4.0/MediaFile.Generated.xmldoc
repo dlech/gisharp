@@ -1,0 +1,165 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='MediaFile.File'>
+<summary>
+Returns the file that this instance is currently playing from.
+</summary>
+<remarks>
+<para>
+When this instance is not playing or not playing from a file,
+<c>null</c> is returned.
+</para>
+</remarks>
+</member>
+
+<member name='MediaFile.InputStream'>
+<summary>
+Returns the stream that this instance is currently playing from.
+</summary>
+<remarks>
+<para>
+When this instance is not playing or not playing from a stream,
+<c>null</c> is returned.
+</para>
+</remarks>
+</member>
+
+<member name='MediaFile.New()'>
+<summary>
+Creates a new empty media file.
+</summary>
+<returns>
+a new `GtkMediaFile`
+</returns>
+</member>
+
+<member name='MediaFile.NewForFile(GISharp.Lib.Gio.IFile)'>
+<summary>
+Creates a new media file to play <paramref name="file"/>.
+</summary>
+<param name="file">
+The file to play
+</param>
+<returns>
+a new `GtkMediaFile` playing <paramref name="file"/>
+</returns>
+</member>
+
+<member name='MediaFile.NewForFilename(GISharp.Runtime.Filename)'>
+<summary>
+Creates a new media file for the given filename.
+</summary>
+<remarks>
+<para>
+This is a utility function that converts the given <paramref name="filename"/>
+to a `GFile` and calls <see cref="MediaFile.NewForFile(GISharp.Lib.Gio.IFile)"/>.
+</para>
+</remarks>
+<param name="filename">
+filename to open
+</param>
+<returns>
+a new `GtkMediaFile` playing <paramref name="filename"/>
+</returns>
+</member>
+
+<member name='MediaFile.NewForInputStream(GISharp.Lib.Gio.InputStream)'>
+<summary>
+Creates a new media file to play <paramref name="stream"/>.
+</summary>
+<remarks>
+<para>
+If you want the resulting media to be seekable,
+the stream should implement the `GSeekable` interface.
+</para>
+</remarks>
+<param name="stream">
+The stream to play
+</param>
+<returns>
+a new `GtkMediaFile`
+</returns>
+</member>
+
+<member name='MediaFile.NewForResource(string)'>
+<summary>
+Creates a new new media file for the given resource.
+</summary>
+<remarks>
+<para>
+This is a utility function that converts the given <c>resource</c>
+to a `GFile` and calls <see cref="MediaFile.NewForFile(GISharp.Lib.Gio.IFile)"/>.
+</para>
+</remarks>
+<param name="resourcePath">
+resource path to open
+</param>
+<returns>
+a new `GtkMediaFile` playing <paramref name="resourcePath"/>
+</returns>
+</member>
+
+<member name='MediaFile.Clear()'>
+<summary>
+Resets the media file to be empty.
+</summary>
+</member>
+
+<member name='MediaFile.SetFilename(GISharp.Runtime.Filename?)'>
+<summary>
+Sets the `GtkMediaFile` to play the given file.
+</summary>
+<remarks>
+<para>
+This is a utility function that converts the given <paramref name="filename"/>
+to a `GFile` and calls <see cref="MediaFile.File"/>.
+</para>
+</remarks>
+<param name="filename">
+name of file to play
+</param>
+</member>
+
+<member name='MediaFile.SetResource(string?)'>
+<summary>
+Sets the `GtkMediaFile` to play the given resource.
+</summary>
+<remarks>
+<para>
+This is a utility function that converts the given <paramref name="resourcePath"/>
+to a `GFile` and calls <see cref="MediaFile.File"/>.
+</para>
+</remarks>
+<param name="resourcePath">
+path to resource to play
+</param>
+</member>
+
+<member name='MediaFile.DoClose()'>
+</member>
+
+<member name='MediaFile.DoOpen()'>
+</member>
+
+<member name='MediaFile'>
+<summary>
+Implements the `GtkMediaStream` interface for files.
+</summary>
+<remarks>
+<para>
+This provides a simple way to play back video files with GTK.
+</para>
+<para>
+GTK provides a GIO extension point for `GtkMediaFile` implementations
+to allow for external implementations using various media frameworks.
+</para>
+<para>
+GTK itself includes an implementation using GStreamer.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,484 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='MediaStream.Duration'>
+<summary>
+Gets the duration of the stream.
+</summary>
+<remarks>
+<para>
+If the duration is not known, 0 will be returned.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.Ended'>
+<summary>
+Returns whether the streams playback is finished.
+</summary>
+</member>
+
+<member name='MediaStream.Error'>
+<summary>
+If the stream is in an error state, returns the `GError`
+explaining that state.
+</summary>
+<remarks>
+<para>
+Any type of error can be reported here depending on the
+implementation of the media stream.
+</para>
+<para>
+A media stream in an error cannot be operated on, calls
+like <see cref="MediaStream.Play()"/> or
+<see cref="MediaStream.Seek(long)"/> will not have any effect.
+</para>
+<para>
+`GtkMediaStream` itself does not provide a way to unset
+an error, but implementations may provide options. For example,
+a <see cref="MediaFile"/> will unset errors when a new source is
+set, e.g. with <see cref="MediaFile.File"/>.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.Loop'>
+<summary>
+Returns whether the stream is set to loop.
+</summary>
+<remarks>
+<para>
+See <see cref="MediaStream.Loop"/> for details.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.Muted'>
+<summary>
+Returns whether the audio for the stream is muted.
+</summary>
+<remarks>
+<para>
+See <see cref="MediaStream.Muted"/> for details.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.Playing'>
+<summary>
+Return whether the stream is currently playing.
+</summary>
+</member>
+
+<member name='MediaStream.Timestamp'>
+<summary>
+Returns the current presentation timestamp in microseconds.
+</summary>
+</member>
+
+<member name='MediaStream.Volume'>
+<summary>
+Returns the volume of the audio for the stream.
+</summary>
+<remarks>
+<para>
+See <see cref="MediaStream.Volume"/> for details.
+</para>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.HasAudio'>
+<summary>
+Returns whether the stream has audio.
+</summary>
+</member>
+
+<member name='MediaStream.HasVideo'>
+<summary>
+Returns whether the stream has video.
+</summary>
+</member>
+
+<member name='MediaStream.IsPrepared'>
+<summary>
+Returns whether the stream has finished initializing.
+</summary>
+<remarks>
+<para>
+At this point the existence of audio and video is known.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.IsSeekable'>
+<summary>
+Checks if a stream may be seekable.
+</summary>
+<remarks>
+<para>
+This is meant to be a hint. Streams may not allow seeking even if
+this function returns <c>true</c>. However, if this function returns
+<c>false</c>, streams are guaranteed to not be seekable and user interfaces
+may hide controls that allow seeking.
+</para>
+<para>
+It is allowed to call <see cref="MediaStream.Seek(long)"/> on a non-seekable
+stream, though it will not do anything.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.IsSeeking'>
+<summary>
+Checks if there is currently a seek operation going on.
+</summary>
+</member>
+
+<member name='MediaStream.Gerror(GISharp.Lib.GLib.Error)'>
+<summary>
+Sets this instance into an error state.
+</summary>
+<remarks>
+<para>
+This will pause the stream (you can check for an error
+via <see cref="MediaStream.Error"/> in your
+GtkMediaStream.pause() implementation), abort pending
+seeks and mark the stream as prepared.
+</para>
+<para>
+if the stream is already in an error state, this call
+will be ignored and the existing error will be retained.
+</para>
+<para>
+To unset an error, the stream must be reset via a call to
+<c>Gtk.MediaStream.unprepared</c>.
+</para>
+</remarks>
+<param name="error">
+the `GError` to set
+</param>
+</member>
+
+<member name='MediaStream.Pause()'>
+<summary>
+Pauses playback of the stream.
+</summary>
+<remarks>
+<para>
+If the stream is not playing, do nothing.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.Play()'>
+<summary>
+Starts playing the stream.
+</summary>
+<remarks>
+<para>
+If the stream is in error or already playing, do nothing.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.Realize(GISharp.Lib.Gdk.Surface)'>
+<summary>
+Called by users to attach the media stream to a `GdkSurface` they manage.
+</summary>
+<remarks>
+<para>
+The stream can then access the resources of <paramref name="surface"/> for its
+rendering purposes. In particular, media streams might want to
+create a `GdkGLContext` or sync to the `GdkFrameClock`.
+</para>
+<para>
+Whoever calls this function is responsible for calling
+<see cref="MediaStream.Unrealize(GISharp.Lib.Gdk.Surface)"/> before either the stream
+or <paramref name="surface"/> get destroyed.
+</para>
+<para>
+Multiple calls to this function may happen from different
+users of the video, even with the same <paramref name="surface"/>. Each of these
+calls must be followed by its own call to
+<see cref="MediaStream.Unrealize(GISharp.Lib.Gdk.Surface)"/>.
+</para>
+<para>
+It is not required to call this function to make a media stream work.
+</para>
+</remarks>
+<param name="surface">
+a `GdkSurface`
+</param>
+</member>
+
+<member name='MediaStream.Seek(long)'>
+<summary>
+Start a seek operation on this instance to <paramref name="timestamp"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="timestamp"/> is out of range, it will be clamped.
+</para>
+<para>
+Seek operations may not finish instantly. While a
+seek operation is in process, the <see cref="MediaStream.IsSeeking"/>
+property will be set.
+</para>
+<para>
+When calling <see cref="MediaStream.Seek(long)"/> during an
+ongoing seek operation, the new seek will override
+any pending seek.
+</para>
+</remarks>
+<param name="timestamp">
+timestamp to seek to.
+</param>
+</member>
+
+<member name='MediaStream.SeekFailed()'>
+<summary>
+Ends a seek operation started via GtkMediaStream.seek() as a failure.
+</summary>
+<remarks>
+<para>
+This will not cause an error on the stream and will assume that
+playback continues as if no seek had happened.
+</para>
+<para>
+See <see cref="MediaStream.SeekSuccess()"/> for the other way of
+ending a seek.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.SeekSuccess()'>
+<summary>
+Ends a seek operation started via GtkMediaStream.seek() successfully.
+</summary>
+<remarks>
+<para>
+This function will unset the GtkMediaStream:ended property
+if it was set.
+</para>
+<para>
+See <see cref="MediaStream.SeekFailed()"/> for the other way of
+ending a seek.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.StreamEnded()'>
+<summary>
+Pauses the media stream and marks it as ended.
+</summary>
+<remarks>
+<para>
+This is a hint only, calls to <see cref="MediaStream.Play()"/>
+may still happen.
+</para>
+<para>
+The media stream must be prepared when this function is called.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.StreamPrepared(bool,bool,bool,long)'>
+<summary>
+Called by `GtkMediaStream` implementations to advertise the stream
+being ready to play and providing details about the stream.
+</summary>
+<remarks>
+<para>
+Note that the arguments are hints. If the stream implementation
+cannot determine the correct values, it is better to err on the
+side of caution and return <c>true</c>. User interfaces will use those
+values to determine what controls to show.
+</para>
+<para>
+This function may not be called again until the stream has been
+reset via <see cref="MediaStream.StreamUnprepared()"/>.
+</para>
+</remarks>
+<param name="hasAudio">
+<c>true</c> if the stream should advertise audio support
+</param>
+<param name="hasVideo">
+<c>true</c> if the stream should advertise video support
+</param>
+<param name="seekable">
+<c>true</c> if the stream should advertise seekability
+</param>
+<param name="duration">
+The duration of the stream or 0 if unknown
+</param>
+</member>
+
+<member name='MediaStream.StreamUnprepared()'>
+<summary>
+Resets a given media stream implementation.
+</summary>
+<remarks>
+<para>
+<see cref="MediaStream.StreamPrepared(bool,bool,bool,long)"/> can then be called again.
+</para>
+<para>
+This function will also reset any error state the stream was in.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.Unrealize(GISharp.Lib.Gdk.Surface)'>
+<summary>
+Undoes a previous call to <see cref="MediaStream.Realize(GISharp.Lib.Gdk.Surface)"/>.
+</summary>
+<remarks>
+<para>
+This causes the stream to release all resources it had
+allocated from <paramref name="surface"/>.
+</para>
+</remarks>
+<param name="surface">
+the `GdkSurface` the stream was realized with
+</param>
+</member>
+
+<member name='MediaStream.Update(long)'>
+<summary>
+Media stream implementations should regularly call this
+function to update the timestamp reported by the stream.
+</summary>
+<remarks>
+<para>
+It is up to implementations to call this at the frequency
+they deem appropriate.
+</para>
+<para>
+The media stream must be prepared when this function is called.
+</para>
+</remarks>
+<param name="timestamp">
+the new timestamp
+</param>
+</member>
+
+<member name='MediaStream.DoPause()'>
+<summary>
+Pauses playback of the stream.
+</summary>
+<remarks>
+<para>
+If the stream is not playing, do nothing.
+</para>
+</remarks>
+</member>
+
+<member name='MediaStream.DoPlay()'>
+</member>
+
+<member name='MediaStream.DoRealize(GISharp.Lib.Gdk.Surface)'>
+<summary>
+Called by users to attach the media stream to a `GdkSurface` they manage.
+</summary>
+<remarks>
+<para>
+The stream can then access the resources of <paramref name="surface"/> for its
+rendering purposes. In particular, media streams might want to
+create a `GdkGLContext` or sync to the `GdkFrameClock`.
+</para>
+<para>
+Whoever calls this function is responsible for calling
+<see cref="MediaStream.Unrealize(GISharp.Lib.Gdk.Surface)"/> before either the stream
+or <paramref name="surface"/> get destroyed.
+</para>
+<para>
+Multiple calls to this function may happen from different
+users of the video, even with the same <paramref name="surface"/>. Each of these
+calls must be followed by its own call to
+<see cref="MediaStream.Unrealize(GISharp.Lib.Gdk.Surface)"/>.
+</para>
+<para>
+It is not required to call this function to make a media stream work.
+</para>
+</remarks>
+<param name="surface">
+a `GdkSurface`
+</param>
+</member>
+
+<member name='MediaStream.DoSeek(long)'>
+<summary>
+Start a seek operation on this instance to <paramref name="timestamp"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="timestamp"/> is out of range, it will be clamped.
+</para>
+<para>
+Seek operations may not finish instantly. While a
+seek operation is in process, the <see cref="MediaStream.IsSeeking"/>
+property will be set.
+</para>
+<para>
+When calling <see cref="MediaStream.Seek(long)"/> during an
+ongoing seek operation, the new seek will override
+any pending seek.
+</para>
+</remarks>
+<param name="timestamp">
+timestamp to seek to.
+</param>
+</member>
+
+<member name='MediaStream.DoUnrealize(GISharp.Lib.Gdk.Surface)'>
+<summary>
+Undoes a previous call to <see cref="MediaStream.Realize(GISharp.Lib.Gdk.Surface)"/>.
+</summary>
+<remarks>
+<para>
+This causes the stream to release all resources it had
+allocated from <paramref name="surface"/>.
+</para>
+</remarks>
+<param name="surface">
+the `GdkSurface` the stream was realized with
+</param>
+</member>
+
+<member name='MediaStream.DoUpdateAudio(bool,double)'>
+</member>
+
+<member name='MediaStream'>
+<summary>
+The integration point for media playback inside GTK.
+</summary>
+<remarks>
+<para>
+GTK provides an implementation of the `GtkMediaStream` interface that
+is called <see cref="MediaFile"/>.
+</para>
+<para>
+Apart from application-facing API for stream playback, `GtkMediaStream`
+has a number of APIs that are only useful for implementations and should
+not be used in applications:
+<c>Gtk.MediaStream.prepared</c>,
+<c>Gtk.MediaStream.unprepared</c>,
+<see cref="MediaStream.Update(long)"/>,
+<c>Gtk.MediaStream.ended</c>,
+<see cref="MediaStream.SeekSuccess()"/>,
+<see cref="MediaStream.SeekFailed()"/>,
+<see cref="MediaStream.Gerror(GISharp.Lib.GLib.Error)"/>,
+<c>Gtk.MediaStream.error</c>,
+<c>Gtk.MediaStream.error_valist</c>.
+</para>
+</remarks>
+</member>
+
+</declaration>

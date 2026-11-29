@@ -1,0 +1,60 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.Ready'>
+</member>
+
+<member name='UnmanagedStruct.GotPageSize'>
+</member>
+
+<member name='UnmanagedStruct.RenderPage'>
+</member>
+
+<member name='UnmanagedStruct.IsSelected'>
+</member>
+
+<member name='UnmanagedStruct.EndPreview'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved1'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved2'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved3'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved4'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved5'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved6'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved7'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved8'>
+</member>
+
+<member name='_Ready'>
+</member>
+
+<member name='_RenderPage'>
+</member>
+
+<member name='_IsSelected'>
+</member>
+
+<member name='_EndPreview'>
+</member>
+
+<member name='PrintOperationPreviewIface'>
+</member>
+
+</declaration>

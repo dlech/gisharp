@@ -1,0 +1,276 @@
+<declaration>
+
+<member name='ItemsChangedSignalHandler'>
+<summary>
+This signal is emitted whenever items were added to or removed
+from <c>list</c>. At <paramref name="position"/>, <paramref name="removed"/> items were removed and <paramref name="added"/>
+items were added in their place.
+</summary>
+<remarks>
+<para>
+Note: If `removed != added`, the positions of all later items
+in the model change.
+</para>
+</remarks>
+<param name="listModel">
+the instance on which the signal was invoked
+</param>
+<param name="position">
+the position at which <c>list</c> changed
+</param>
+<param name="removed">
+the number of items removed
+</param>
+<param name="added">
+the number of items added
+</param>
+</member>
+
+<member name='IListModel.ItemsChangedSignal'>
+<seealso cref="ItemsChangedSignalHandler"/>
+</member>
+
+<member name='IListModel'>
+<summary>
+`GListModel` is an interface that represents a mutable list of
+<see cref="GObject.Object"/>. Its main intention is as a model for various widgets
+in user interfaces, such as list views, but it can also be used as a
+convenient method of returning lists of data, with support for
+updates.
+</summary>
+<remarks>
+<para>
+Each object in the list may also report changes in itself via some
+mechanism (normally the <see cref="GObject.Object.NotifySignal"/> signal).  Taken
+together with the <see cref="IListModel.ItemsChangedSignal"/> signal, this provides
+for a list that can change its membership, and in which the members can
+change their individual properties.
+</para>
+<para>
+A good example would be the list of visible wireless network access
+points, where each access point can report dynamic properties such as
+signal strength.
+</para>
+<para>
+It is important to note that the `GListModel` itself does not report
+changes to the individual items.  It only reports changes to the list
+membership.  If you want to observe changes to the objects themselves
+then you need to connect signals to the objects that you are
+interested in.
+</para>
+<para>
+All items in a `GListModel` are of (or derived from) the same type.
+<see cref="ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/> returns that type.  The type may be an
+interface, in which case all objects in the list must implement it.
+</para>
+<para>
+The semantics are close to that of an array:
+<see cref="ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/> returns the number of items in the list
+and <c>Gio.ListModel.get_item</c> returns an item at a (0-based) position.
+In order to allow implementations to calculate the list length lazily,
+you can also iterate over items: starting from 0, repeatedly call
+<c>Gio.ListModel.get_item</c> until it returns `NULL`.
+</para>
+<para>
+An implementation may create objects lazily, but must take care to
+return the same object for a given position until all references to
+it are gone.
+</para>
+<para>
+On the other side, a consumer is expected only to hold references on
+objects that are currently ‘user visible’, in order to facilitate the
+maximum level of laziness in the implementation of the list and to
+reduce the required number of signal connections at a given time.
+</para>
+<para>
+This interface is intended only to be used from a single thread.  The
+thread in which it is appropriate to use it depends on the particular
+implementation, but typically it will be from the thread that owns
+the thread-default main context (see
+<see cref="GLib.MainContext.PushThreadDefault()"/>) in effect at the time that the
+model was created.
+</para>
+<para>
+Over time, it has established itself as good practice for list model
+implementations to provide properties `item-type` and `n-items` to
+ease working with them. While it is not required, it is recommended
+that implementations provide these two properties. They should return
+the values of <see cref="ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/> and
+<see cref="ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/> respectively and be defined as such:
+</para>
+<para>
+```c
+properties[PROP_ITEM_TYPE] =
+  g_param_spec_gtype ("item-type", NULL, NULL, G_TYPE_OBJECT,
+                      G_PARAM_CONSTRUCT_ONLY | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+properties[PROP_N_ITEMS] =
+  g_param_spec_uint ("n-items", NULL, NULL, 0, G_MAXUINT, 0,
+                     G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
+```
+</para>
+</remarks>
+</member>
+
+<member name='IListModelImplementation.DoGetItem(uint)'>
+<summary>
+Get the item at <paramref name="position"/>. If <paramref name="position"/> is greater than the number of
+items in this instance, <c>null</c> is returned.
+</summary>
+<remarks>
+<para>
+<c>null</c> is never returned for an index that is smaller than the length
+of the list.  See <see cref="ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>.
+</para>
+<para>
+The same #GObject instance may not appear more than once in a <see cref="IListModel"/>.
+</para>
+</remarks>
+<param name="position">
+the position of the item to fetch
+</param>
+<returns>
+the object at <paramref name="position"/>.
+</returns>
+</member>
+
+<member name='IListModelImplementation.DoGetItemType()'>
+<summary>
+Gets the type of the items in this instance.
+</summary>
+<remarks>
+<para>
+All items returned from g_list_model_get_item() are of the type
+returned by this function, or a subtype, or if the type is an
+interface, they are an implementation of that interface.
+</para>
+<para>
+The item type of a <see cref="IListModel"/> can not change during the life of the
+model.
+</para>
+</remarks>
+<returns>
+the #GType of the items contained in this instance.
+</returns>
+</member>
+
+<member name='IListModelImplementation.DoGetNItems()'>
+<summary>
+Gets the number of items in this instance.
+</summary>
+<remarks>
+<para>
+Depending on the model implementation, calling this function may be
+less efficient than iterating the list with increasing values for
+<c>position</c> until g_list_model_get_item() returns <c>null</c>.
+</para>
+</remarks>
+<returns>
+the number of items in this instance.
+</returns>
+</member>
+
+<member name='ListModel.ItemType'>
+<summary>
+Gets the type of the items in this instance.
+</summary>
+<remarks>
+<para>
+All items returned from g_list_model_get_item() are of the type
+returned by this function, or a subtype, or if the type is an
+interface, they are an implementation of that interface.
+</para>
+<para>
+The item type of a <see cref="IListModel"/> can not change during the life of the
+model.
+</para>
+</remarks>
+</member>
+
+<member name='ListModel.NItems'>
+<summary>
+Gets the number of items in this instance.
+</summary>
+<remarks>
+<para>
+Depending on the model implementation, calling this function may be
+less efficient than iterating the list with increasing values for
+<c>position</c> until g_list_model_get_item() returns <c>null</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ListModel.GetItem(GISharp.Lib.Gio.IListModel,uint)'>
+<summary>
+Get the item at <paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="position"/> is greater than the number of items in <paramref name="list"/>, <c>null</c> is
+returned.
+</para>
+<para>
+<c>null</c> is never returned for an index that is smaller than the length
+of the list.
+</para>
+<para>
+This function is meant to be used by language bindings in place
+of g_list_model_get_item().
+</para>
+<para>
+See also: <see cref="ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>
+</para>
+</remarks>
+<param name="list">
+a <see cref="IListModel"/>
+</param>
+<param name="position">
+the position of the item to fetch
+</param>
+<returns>
+the object at <paramref name="position"/>.
+</returns>
+</member>
+
+<member name='ListModel.ItemsChanged(GISharp.Lib.Gio.IListModel,uint,uint,uint)'>
+<summary>
+Emits the <see cref="IListModel"/>::items-changed signal on <paramref name="list"/>.
+</summary>
+<remarks>
+<para>
+This function should only be called by classes implementing
+<see cref="IListModel"/>. It has to be called after the internal representation
+of <paramref name="list"/> has been updated, because handlers connected to this signal
+might query the new state of the list.
+</para>
+<para>
+Implementations must only make changes to the model (as visible to
+its consumer) in places that will not cause problems for that
+consumer.  For models that are driven directly by a write API (such
+as #GListStore), changes can be reported in response to uses of that
+API.  For models that represent remote data, changes should only be
+made from a fresh mainloop dispatch.  It is particularly not
+permitted to make changes in response to a call to the <see cref="IListModel"/>
+consumer API.
+</para>
+<para>
+Stated another way: in general, it is assumed that code making a
+series of accesses to the model via the API, without returning to the
+mainloop, and without calling other code, will continue to view the
+same contents of the model.
+</para>
+</remarks>
+<param name="list">
+a <see cref="IListModel"/>
+</param>
+<param name="position">
+the position at which <paramref name="list"/> changed
+</param>
+<param name="removed">
+the number of items removed
+</param>
+<param name="added">
+the number of items added
+</param>
+</member>
+
+</declaration>

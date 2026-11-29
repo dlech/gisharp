@@ -1,0 +1,41 @@
+<declaration>
+
+<member name='NamedAction.ActionName'>
+<summary>
+Returns the name of the action that will be activated.
+</summary>
+</member>
+
+<member name='NamedAction.NamedAction(string)'>
+<summary>
+Creates an action that when activated, activates
+the named action on the widget.
+</summary>
+<remarks>
+<para>
+It also passes the given arguments to it.
+</para>
+<para>
+See <see cref="Widget.InsertActionGroup(string,GISharp.Lib.Gio.IActionGroup)"/> for
+how to add actions to widgets.
+</para>
+</remarks>
+<param name="name">
+the detailed name of the action
+</param>
+</member>
+
+<member name='NamedAction'>
+<summary>
+Activates a named action.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.WidgetClass.install_action</c> and
+<see cref="Widget.InsertActionGroup(string,GISharp.Lib.Gio.IActionGroup)"/> for ways
+to associate named actions with widgets.
+</para>
+</remarks>
+</member>
+
+</declaration>

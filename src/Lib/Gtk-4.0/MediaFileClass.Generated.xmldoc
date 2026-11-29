@@ -1,0 +1,33 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.Open'>
+</member>
+
+<member name='UnmanagedStruct.Close'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved1'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved2'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved3'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved4'>
+</member>
+
+<member name='_Open'>
+</member>
+
+<member name='_Close'>
+</member>
+
+<member name='MediaFileClass'>
+</member>
+
+</declaration>

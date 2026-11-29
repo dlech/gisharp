@@ -1,0 +1,83 @@
+<declaration>
+
+<member name='PopoverMenuBar.AddChild(GISharp.Lib.Gtk.Widget,string)'>
+<summary>
+Adds a custom widget to a generated menubar.
+</summary>
+<remarks>
+<para>
+For this to work, the menu model of this instance must have an
+item with a `custom` attribute that matches <paramref name="id"/>.
+</para>
+</remarks>
+<param name="child">
+the `GtkWidget` to add
+</param>
+<param name="id">
+the ID to insert <paramref name="child"/> at
+</param>
+<returns>
+<c>true</c> if <paramref name="id"/> was found and the widget added
+</returns>
+</member>
+
+<member name='PopoverMenuBar.RemoveChild(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a widget that has previously been added with
+<see cref="PopoverMenuBar.AddChild(GISharp.Lib.Gtk.Widget,string)"/>.
+</summary>
+<param name="child">
+the `GtkWidget` to remove
+</param>
+<returns>
+<c>true</c> if the widget was removed
+</returns>
+</member>
+
+<member name='PopoverMenuBar'>
+<summary>
+Presents a horizontal bar of items that pop up menus when clicked.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="menubar-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkPopoverMenuBar" src="menubar.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The only way to create instances of `GtkPopoverMenuBar` is
+from a `GMenuModel`.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+menubar
+├── item[.active]
+┊   ╰── popover
+╰── item
+    ╰── popover
+```
+</para>
+<para>
+`GtkPopoverMenuBar` has a single CSS node with name menubar, below which
+each item has its CSS node, and below that the corresponding popover.
+</para>
+<para>
+The item whose popover is currently open gets the .active
+style class.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkPopoverMenuBar` uses the <see cref="AccessibleRole.MenuBar"/> role,
+the menu items use the <see cref="AccessibleRole.MenuItem"/> role and
+the menus use the <see cref="AccessibleRole.Menu"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

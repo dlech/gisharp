@@ -12,13 +12,26 @@ managed and global scopes are limited to the same native.
 </para>
 <para>
 Examples for widgets implementing `GtkShortcutManager` are
-<see cref="Window"/> and <c>Gtk.Popover</c>.
+<see cref="Window"/> and <see cref="Popover"/>.
 </para>
 <para>
 Every widget that implements `GtkShortcutManager` will be used as a
 `GTK_SHORTCUT_SCOPE_MANAGED`.
 </para>
 </remarks>
+</member>
+
+<member name='IShortcutManagerImplementation.DoAddController(GISharp.Lib.Gtk.ShortcutController)'>
+<summary>
+Add a `GtkShortcutController` to be managed.
+</summary>
+</member>
+
+<member name='IShortcutManagerImplementation.DoRemoveController(GISharp.Lib.Gtk.ShortcutController)'>
+<summary>
+Remove a `GtkShortcutController` that had previously
+  been added
+</summary>
 </member>
 
 </declaration>

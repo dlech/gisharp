@@ -1,0 +1,69 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.Play'>
+</member>
+
+<member name='UnmanagedStruct.Pause'>
+</member>
+
+<member name='UnmanagedStruct.Seek'>
+</member>
+
+<member name='UnmanagedStruct.UpdateAudio'>
+</member>
+
+<member name='UnmanagedStruct.Realize'>
+</member>
+
+<member name='UnmanagedStruct.Unrealize'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved1'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved2'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved3'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved4'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved5'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved6'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved7'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved8'>
+</member>
+
+<member name='_Play'>
+</member>
+
+<member name='_Pause'>
+</member>
+
+<member name='_Seek'>
+</member>
+
+<member name='_UpdateAudio'>
+</member>
+
+<member name='_Realize'>
+</member>
+
+<member name='_Unrealize'>
+</member>
+
+<member name='MediaStreamClass'>
+</member>
+
+</declaration>

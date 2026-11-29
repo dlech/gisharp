@@ -1,0 +1,150 @@
+<declaration>
+
+<member name='ShortcutController.ItemType'>
+<summary>
+The type of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/>.
+</summary>
+</member>
+
+<member name='ShortcutController.Model'>
+<summary>
+A list model to take shortcuts from.
+</summary>
+</member>
+
+<member name='ShortcutController.NItems'>
+<summary>
+The number of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>.
+</summary>
+</member>
+
+<member name='ShortcutController.MnemonicsModifiers'>
+<summary>
+Gets the mnemonics modifiers for when this controller activates its shortcuts.
+</summary>
+<remarks>
+<para>
+The default value is %GDK_ALT_MASK.
+</para>
+</remarks>
+</member>
+
+<member name='ShortcutController.Scope'>
+<summary>
+Gets the scope for when this controller activates its shortcuts.
+</summary>
+<remarks>
+<para>
+See <see cref="ShortcutController.Scope"/> for details.
+</para>
+</remarks>
+</member>
+
+<member name='ShortcutController.ShortcutController()'>
+<summary>
+Creates a new shortcut controller.
+</summary>
+</member>
+
+<member name='ShortcutController.ShortcutController(GISharp.Lib.Gio.IListModel)'>
+<summary>
+Creates a new shortcut controller that takes its shortcuts from
+the given list model.
+</summary>
+<remarks>
+<para>
+A controller created by this function does not let you add or
+remove individual shortcuts using the shortcut controller api,
+but you can change the contents of the model.
+</para>
+</remarks>
+<param name="model">
+a `GListModel` containing shortcuts
+</param>
+</member>
+
+<member name='ShortcutController.AddShortcut(GISharp.Lib.Gtk.Shortcut)'>
+<summary>
+Adds <paramref name="shortcut"/> to the list of shortcuts handled by this instance.
+</summary>
+<remarks>
+<para>
+If this controller uses an external shortcut list, this
+function does nothing.
+</para>
+</remarks>
+<param name="shortcut">
+a `GtkShortcut`
+</param>
+</member>
+
+<member name='ShortcutController.RemoveShortcut(GISharp.Lib.Gtk.Shortcut)'>
+<summary>
+Removes <paramref name="shortcut"/> from the list of shortcuts handled by this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="shortcut"/> had not been added to <c>controller</c> or this controller
+uses an external shortcut list, this function does nothing.
+</para>
+</remarks>
+<param name="shortcut">
+a `GtkShortcut`
+</param>
+</member>
+
+<member name='ShortcutController'>
+<summary>
+Manages keyboard shortcuts and their activation.
+</summary>
+<remarks>
+<para>
+Most common shortcuts are using this controller implicitly, e.g. by
+adding a mnemonic underline to a <see cref="Label"/>, or by installing a key
+binding using <c>Gtk.WidgetClass.add_binding</c>, or by adding accelerators
+to global actions using <see cref="Application.SetAccelsForAction(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Utf8})"/>.
+</para>
+<para>
+But it is possible to create your own shortcut controller, and add
+shortcuts to it.
+</para>
+<para>
+`GtkShortcutController` implements <see cref="Gio.IListModel"/> for querying the
+shortcuts that have been added to it.
+</para>
+<para>
+# GtkShortcutController as GtkBuildable
+</para>
+<para>
+`GtkShortcutController`s can be created in <see cref="Builder"/> ui files, to set up
+shortcuts in the same place as the widgets.
+</para>
+<para>
+An example of a UI definition fragment with `GtkShortcutController`:
+```xml
+  &lt;object class='GtkButton'&gt;
+    &lt;child&gt;
+      &lt;object class='GtkShortcutController'&gt;
+        &lt;property name='scope'&gt;managed&lt;/property&gt;
+        &lt;child&gt;
+          &lt;object class='GtkShortcut'&gt;
+            &lt;property name='trigger'&gt;&amp;lt;Control&amp;gt;k&lt;/property&gt;
+            &lt;property name='action'&gt;activate&lt;/property&gt;
+          &lt;/object&gt;
+        &lt;/child&gt;
+      &lt;/object&gt;
+    &lt;/child&gt;
+  &lt;/object&gt;
+```
+</para>
+<para>
+This example creates a <c>Gtk.ActivateAction</c> for triggering the
+`activate` signal of the <see cref="Button"/>. See <see cref="ShortcutAction.ParseString(string)"/>
+for the syntax for other kinds of <see cref="ShortcutAction"/>. See
+<see cref="ShortcutTrigger.ParseString(string)"/> to learn more about the syntax
+for triggers.
+</para>
+</remarks>
+</member>
+
+</declaration>

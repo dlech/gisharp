@@ -1,0 +1,35 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.EditingDone'>
+<summary>
+Signal is a sign for the cell renderer to update its
+   value from the cell_editable.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.RemoveWidget'>
+<summary>
+Signal is meant to indicate that the cell is
+   finished editing, and the widget may now be destroyed.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.StartEditing'>
+<summary>
+Begins editing on a cell_editable.
+</summary>
+</member>
+
+<member name='_EditingDone'>
+</member>
+
+<member name='_RemoveWidget'>
+</member>
+
+<member name='CellEditableIface'>
+</member>
+
+</declaration>

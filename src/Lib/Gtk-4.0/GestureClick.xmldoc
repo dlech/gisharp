@@ -1,0 +1,90 @@
+<declaration>
+
+<member name='GestureClick.GestureClick()'>
+<summary>
+Returns a newly created `GtkGesture` that recognizes
+single and multiple presses.
+</summary>
+</member>
+
+<member name='PressedSignalHandler'>
+<summary>
+Emitted whenever a button or touch press happens.
+</summary>
+<param name="gestureClick">
+the instance on which the signal was invoked
+</param>
+<param name="nPress">
+how many touch/button presses happened with this one
+</param>
+<param name="x">
+The X coordinate, in widget allocation coordinates
+</param>
+<param name="y">
+The Y coordinate, in widget allocation coordinates
+</param>
+</member>
+
+<member name='GestureClick.PressedSignal'>
+<seealso cref="PressedSignalHandler"/>
+</member>
+
+<member name='ReleasedSignalHandler'>
+<summary>
+Emitted when a button or touch is released.
+</summary>
+<remarks>
+<para>
+<paramref name="nPress"/> will report the number of press that is paired to
+this event, note that <see cref="GestureClick.StoppedSignal"/> may
+have been emitted between the press and its release, <paramref name="nPress"/>
+will only start over at the next press.
+</para>
+</remarks>
+<param name="gestureClick">
+the instance on which the signal was invoked
+</param>
+<param name="nPress">
+number of press that is paired with this release
+</param>
+<param name="x">
+The X coordinate, in widget allocation coordinates
+</param>
+<param name="y">
+The Y coordinate, in widget allocation coordinates
+</param>
+</member>
+
+<member name='GestureClick.ReleasedSignal'>
+<seealso cref="ReleasedSignalHandler"/>
+</member>
+
+<member name='StoppedSignalHandler'>
+<summary>
+Emitted whenever any time/distance threshold has been exceeded.
+</summary>
+<param name="gestureClick">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='GestureClick.StoppedSignal'>
+<seealso cref="StoppedSignalHandler"/>
+</member>
+
+<member name='GestureClick'>
+<summary>
+Recognizes click gestures.
+</summary>
+<remarks>
+<para>
+It is able to recognize multiple clicks on a nearby zone, which
+can be listened for through the <see cref="GestureClick.PressedSignal"/>
+signal. Whenever time or distance between clicks exceed the GTK
+defaults, <see cref="GestureClick.StoppedSignal"/> is emitted, and the
+click counter is reset.
+</para>
+</remarks>
+</member>
+
+</declaration>

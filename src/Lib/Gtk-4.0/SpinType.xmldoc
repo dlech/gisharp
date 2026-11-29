@@ -45,7 +45,7 @@ Change by a specified amount.
 <member name='SpinType'>
 <summary>
 The values of the GtkSpinType enumeration are used to specify the
-change to make in gtk_spin_button_spin().
+change to make in <see cref="SpinButton.Spin(GISharp.Lib.Gtk.SpinType,double)"/>.
 </summary>
 </member>
 

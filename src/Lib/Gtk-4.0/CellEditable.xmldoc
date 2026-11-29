@@ -1,0 +1,107 @@
+<declaration>
+
+<member name='ICellEditable.EditingCanceled'>
+<summary>
+Indicates whether editing on the cell has been canceled.
+</summary>
+</member>
+
+<member name='EditingDoneSignalHandler'>
+<summary>
+This signal is a sign for the cell renderer to update its
+value from this instance.
+</summary>
+<remarks>
+<para>
+Implementations of `GtkCellEditable` are responsible for
+emitting this signal when they are done editing, e.g.
+`GtkEntry` emits this signal when the user presses Enter. Typical things to
+do in a handler for ::editing-done are to capture the edited value,
+disconnect this instance from signals on the `GtkCellRenderer`, etc.
+</para>
+<para>
+<see cref="CellEditable.EditingDone(GISharp.Lib.Gtk.ICellEditable)"/> is a convenience method
+for emitting `GtkCellEditable::editing-done`.
+</para>
+</remarks>
+<param name="cellEditable">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ICellEditable.EditingDoneSignal'>
+<seealso cref="EditingDoneSignalHandler"/>
+</member>
+
+<member name='RemoveWidgetSignalHandler'>
+<summary>
+This signal is meant to indicate that the cell is finished
+editing, and this instance widget is being removed and may
+subsequently be destroyed.
+</summary>
+<remarks>
+<para>
+Implementations of `GtkCellEditable` are responsible for
+emitting this signal when they are done editing. It must
+be emitted after the `GtkCellEditable::editing-done` signal,
+to give the cell renderer a chance to update the cell's value
+before the widget is removed.
+</para>
+<para>
+<see cref="CellEditable.RemoveWidget(GISharp.Lib.Gtk.ICellEditable)"/> is a convenience method
+for emitting `GtkCellEditable::remove-widget`.
+</para>
+</remarks>
+<param name="cellEditable">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ICellEditable.RemoveWidgetSignal'>
+<seealso cref="RemoveWidgetSignalHandler"/>
+</member>
+
+<member name='ICellEditable'>
+<summary>
+Interface for widgets that can be used for editing cells
+</summary>
+<remarks>
+<para>
+The `GtkCellEditable` interface must be implemented for widgets to be usable
+to edit the contents of a `GtkTreeView` cell. It provides a way to specify how
+temporary widgets should be configured for editing, get the new value, etc.
+</para>
+</remarks>
+</member>
+
+<member name='ICellEditableImplementation.DoEditingDone()'>
+<summary>
+Emits the `GtkCellEditable::editing-done` signal.
+</summary>
+</member>
+
+<member name='ICellEditableImplementation.DoRemoveWidget()'>
+<summary>
+Emits the `GtkCellEditable::remove-widget` signal.
+</summary>
+</member>
+
+<member name='CellEditable.EditingDone(GISharp.Lib.Gtk.ICellEditable)'>
+<summary>
+Emits the `GtkCellEditable::editing-done` signal.
+</summary>
+<param name="cellEditable">
+A `GtkCellEditable`
+</param>
+</member>
+
+<member name='CellEditable.RemoveWidget(GISharp.Lib.Gtk.ICellEditable)'>
+<summary>
+Emits the `GtkCellEditable::remove-widget` signal.
+</summary>
+<param name="cellEditable">
+A `GtkCellEditable`
+</param>
+</member>
+
+</declaration>

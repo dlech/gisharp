@@ -1,0 +1,63 @@
+<declaration>
+
+<member name='UnmanagedStruct.BaseIface'>
+</member>
+
+<member name='UnmanagedStruct.InsertText'>
+</member>
+
+<member name='UnmanagedStruct.DeleteText'>
+</member>
+
+<member name='UnmanagedStruct.Changed'>
+</member>
+
+<member name='UnmanagedStruct.GetText'>
+</member>
+
+<member name='UnmanagedStruct.DoInsertText'>
+</member>
+
+<member name='UnmanagedStruct.DoDeleteText'>
+</member>
+
+<member name='UnmanagedStruct.GetSelectionBounds'>
+</member>
+
+<member name='UnmanagedStruct.SetSelectionBounds'>
+</member>
+
+<member name='UnmanagedStruct.GetDelegate'>
+</member>
+
+<member name='_InsertText'>
+</member>
+
+<member name='_DeleteText'>
+</member>
+
+<member name='_Changed'>
+</member>
+
+<member name='_GetText'>
+</member>
+
+<member name='_DoInsertText'>
+</member>
+
+<member name='_DoDeleteText'>
+</member>
+
+<member name='_GetSelectionBounds'>
+</member>
+
+<member name='_SetSelectionBounds'>
+</member>
+
+<member name='_GetDelegate'>
+</member>
+
+<member name='EditableInterface'>
+</member>
+
+</declaration>

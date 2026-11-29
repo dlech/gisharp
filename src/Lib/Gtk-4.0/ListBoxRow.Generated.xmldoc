@@ -1,0 +1,130 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='ListBoxRow.Activatable'>
+<summary>
+Gets whether the row is activatable.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ListBoxRow.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='ListBoxRow.Header'>
+<summary>
+Returns the current header of this instance.
+</summary>
+<remarks>
+<para>
+This can be used
+in a <c>Gtk.ListBoxUpdateHeaderFunc</c> to see if
+there is a header set already, and if so to update
+the state of it.
+</para>
+</remarks>
+</member>
+
+<member name='ListBoxRow.Index'>
+<summary>
+Gets the current index of this instance in its `GtkListBox` container.
+</summary>
+</member>
+
+<member name='ListBoxRow.Selectable'>
+<summary>
+Gets whether the row can be selected.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ListBoxRow.IsSelected'>
+<summary>
+Returns whether the child is currently selected in its
+`GtkListBox` container.
+</summary>
+</member>
+
+<member name='ListBoxRow.ListBoxRow()'>
+<summary>
+Creates a new `GtkListBoxRow`.
+</summary>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+This is a keybinding signal, which will cause this row to be activated.
+</summary>
+<remarks>
+<para>
+If you want to be notified when the user activates a row (by key or not),
+use the <see cref="ListBox.RowActivatedSignal"/> signal on the row’s parent
+`GtkListBox`.
+</para>
+</remarks>
+<param name="listBoxRow">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ListBoxRow.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='ListBoxRow.Changed()'>
+<summary>
+Marks this instance as changed, causing any state that depends on this
+to be updated.
+</summary>
+<remarks>
+<para>
+This affects sorting, filtering and headers.
+</para>
+<para>
+Note that calls to this method must be in sync with the data
+used for the row functions. For instance, if the list is
+mirroring some external data set, and *two* rows changed in the
+external data set then when you call <see cref="ListBoxRow.Changed()"/>
+on the first row the sort function must only read the new data
+for the first of the two changed rows, otherwise the resorting
+of the rows will be wrong.
+</para>
+<para>
+This generally means that if you don’t fully control the data
+model you have to duplicate the data that affects the listbox
+row functions into the row widgets themselves. Another alternative
+is to call <see cref="ListBox.InvalidateSort()"/> on any model change,
+but that is more expensive.
+</para>
+</remarks>
+</member>
+
+<member name='ListBoxRow.DoActivate()'>
+</member>
+
+<member name='ListBoxRow'>
+<summary>
+The kind of widget that can be added to a `GtkListBox`.
+</summary>
+<remarks>
+<para>
+<see cref="ListBox"/> will automatically wrap its children in a `GtkListboxRow`
+when necessary.
+</para>
+</remarks>
+</member>
+
+</declaration>

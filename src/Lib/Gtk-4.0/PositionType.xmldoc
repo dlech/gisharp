@@ -30,8 +30,8 @@ Describes which edge of a widget a certain feature is positioned at.
 </summary>
 <remarks>
 <para>
-For examples, see the tabs of a <c>Notebook</c>, or the label
-of a <c>Scale</c>.
+For examples, see the tabs of a <see cref="Notebook"/>, or the label
+of a <see cref="Scale"/>.
 </para>
 </remarks>
 </member>

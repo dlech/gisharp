@@ -1,0 +1,133 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+<summary>
+The parent class.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Done'>
+<summary>
+Signal emitted when the print operation run has finished
+   doing everything required for printing.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.BeginPrint'>
+<summary>
+Signal emitted after the user has finished changing
+   print settings in the dialog, before the actual rendering starts.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Paginate'>
+<summary>
+Signal emitted after the “begin-print” signal, but
+   before the actual rendering starts.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.RequestPageSetup'>
+<summary>
+Emitted once for every page that is printed,
+   to give the application a chance to modify the page setup.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.DrawPage'>
+<summary>
+Signal emitted for every page that is printed.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.EndPrint'>
+<summary>
+Signal emitted after all pages have been rendered.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.StatusChanged'>
+<summary>
+Emitted at between the various phases of the print
+   operation.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CreateCustomWidget'>
+<summary>
+Signal emitted when displaying the print dialog.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CustomWidgetApply'>
+<summary>
+Signal emitted right before “begin-print” if
+   you added a custom widget in the “create-custom-widget” handler.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Preview'>
+<summary>
+Signal emitted when a preview is requested from the
+   native dialog.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.UpdateCustomWidget'>
+<summary>
+Emitted after change of selected printer.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Padding0'>
+</member>
+
+<member name='UnmanagedStruct.Padding1'>
+</member>
+
+<member name='UnmanagedStruct.Padding2'>
+</member>
+
+<member name='UnmanagedStruct.Padding3'>
+</member>
+
+<member name='UnmanagedStruct.Padding4'>
+</member>
+
+<member name='UnmanagedStruct.Padding5'>
+</member>
+
+<member name='UnmanagedStruct.Padding6'>
+</member>
+
+<member name='UnmanagedStruct.Padding7'>
+</member>
+
+<member name='_Done'>
+</member>
+
+<member name='_BeginPrint'>
+</member>
+
+<member name='_Paginate'>
+</member>
+
+<member name='_DrawPage'>
+</member>
+
+<member name='_EndPrint'>
+</member>
+
+<member name='_StatusChanged'>
+</member>
+
+<member name='_CustomWidgetApply'>
+</member>
+
+<member name='_Preview'>
+</member>
+
+<member name='PrintOperationClass'>
+</member>
+
+</declaration>

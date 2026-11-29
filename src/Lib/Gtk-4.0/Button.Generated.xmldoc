@@ -216,7 +216,7 @@ Other style classes that are commonly used with `GtkButton` include
 can be made round by adding the .circular style class.
 </para>
 <para>
-Button-like widgets like <c>Gtk.ToggleButton</c>, <c>Gtk.MenuButton</c>,
+Button-like widgets like <see cref="ToggleButton"/>, <see cref="MenuButton"/>,
 <c>Gtk.VolumeButton</c>, <c>Gtk.LockButton</c>, <c>Gtk.ColorButton</c>
 or <c>Gtk.FontButton</c> use style classes such as .toggle, .popup, .scale,
 .lock, .color on the button node to differentiate themselves from a plain

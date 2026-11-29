@@ -1,0 +1,112 @@
+<declaration>
+
+<member name='ShortcutAction.ParseString(string)'>
+<summary>
+Tries to parse the given string into an action.
+</summary>
+<remarks>
+<para>
+On success, the parsed action is returned. When parsing
+failed, <c>null</c> is returned.
+</para>
+<para>
+The accepted strings are:
+</para>
+<para>
+- `nothing`, for `GtkNothingAction`
+- `activate`, for `GtkActivateAction`
+- `mnemonic-activate`, for `GtkMnemonicAction`
+- `action(NAME)`, for a `GtkNamedAction` for the action named `NAME`
+- `signal(NAME)`, for a `GtkSignalAction` for the signal `NAME`
+</para>
+</remarks>
+<param name="string">
+the string to parse
+</param>
+<returns>
+a new `GtkShortcutAction`
+</returns>
+</member>
+
+<member name='ShortcutAction.Activate(GISharp.Lib.Gtk.ShortcutActionFlags,GISharp.Lib.Gtk.Widget,GISharp.Lib.GLib.Variant?)'>
+<summary>
+Activates the action on the <paramref name="widget"/> with the given <paramref name="args"/>.
+</summary>
+<remarks>
+<para>
+Note that some actions ignore the passed in <paramref name="flags"/>, <paramref name="widget"/> or <paramref name="args"/>.
+</para>
+<para>
+Activation of an action can fail for various reasons. If the action
+is not supported by the <paramref name="widget"/>, if the <paramref name="args"/> don't match the action
+or if the activation otherwise had no effect, <c>false</c> will be returned.
+</para>
+</remarks>
+<param name="flags">
+flags to activate with
+</param>
+<param name="widget">
+Target of the activation
+</param>
+<param name="args">
+arguments to pass
+</param>
+<returns>
+<c>true</c> if this action was activated successfully
+</returns>
+</member>
+
+<member name='ShortcutAction.ToString()'>
+<summary>
+Prints the given action into a human-readable string.
+</summary>
+<remarks>
+<para>
+This is a small wrapper around <c>Gtk.ShortcutAction.print</c>
+to help when debugging.
+</para>
+</remarks>
+<returns>
+a new string
+</returns>
+</member>
+
+<member name='ShortcutAction'>
+<summary>
+Encodes an action that can be triggered by a keyboard shortcut.
+</summary>
+<remarks>
+<para>
+`GtkShortcutActions` contain functions that allow easy presentation
+to end users as well as being printed for debugging.
+</para>
+<para>
+All `GtkShortcutActions` are immutable, you can only specify their
+properties during construction. If you want to change a action, you
+have to replace it with a new one. If you need to pass arguments to
+an action, these are specified by the higher-level `GtkShortcut` object.
+</para>
+<para>
+To activate a `GtkShortcutAction` manually, <see cref="ShortcutAction.Activate(GISharp.Lib.Gtk.ShortcutActionFlags,GISharp.Lib.Gtk.Widget,GISharp.Lib.GLib.Variant)"/>
+can be called.
+</para>
+<para>
+GTK provides various actions:
+</para>
+<para>
+ - <c>Gtk.MnemonicAction</c>: a shortcut action that calls
+   <see cref="Widget.MnemonicActivate(bool)"/>
+ - <c>Gtk.CallbackAction</c>: a shortcut action that invokes
+   a given callback
+ - <c>Gtk.SignalAction</c>: a shortcut action that emits a
+   given signal
+ - <c>Gtk.ActivateAction</c>: a shortcut action that calls
+   <see cref="Widget.Activate()"/>
+ - <see cref="NamedAction"/>: a shortcut action that calls
+   gtk_widget_activate_action()
+ - <c>Gtk.NothingAction</c>: a shortcut action that does nothing
+</para>
+</remarks>
+</member>
+
+</declaration>

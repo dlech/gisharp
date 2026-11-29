@@ -1,0 +1,112 @@
+<declaration>
+
+<member name='ActionBar.CenterWidget'>
+<summary>
+Retrieves the center bar widget of the bar.
+</summary>
+</member>
+
+<member name='ActionBar.Revealed'>
+<summary>
+Gets whether the contents of the action bar are revealed.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ActionBar.ActionBar()'>
+<summary>
+Creates a new action bar widget.
+</summary>
+</member>
+
+<member name='ActionBar.PackEnd(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a child to the action bar, packed with reference to the
+end of the action bar.
+</summary>
+<param name="child">
+the widget to be added
+</param>
+</member>
+
+<member name='ActionBar.PackStart(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a child to the action, packed with reference to the
+start of the action bar.
+</summary>
+<param name="child">
+the widget to be added
+</param>
+</member>
+
+<member name='ActionBar.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child from the action bar.
+</summary>
+<param name="child">
+the widget to be removed
+</param>
+</member>
+
+<member name='ActionBar'>
+<summary>
+Presents contextual actions.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="action-bar-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkActionBar" src="action-bar.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`GtkActionBar` is expected to be displayed below the content and expand
+horizontally to fill the area.
+</para>
+<para>
+It allows placing children at the start or the end. In addition, it
+contains an internal centered box which is centered with respect to
+the full width of the box, even if the children at either side take
+up different amounts of space.
+</para>
+<para>
+# GtkActionBar as GtkBuildable
+</para>
+<para>
+The `GtkActionBar` implementation of the `GtkBuildable` interface supports
+adding children at the start or end sides by specifying “start” or “end” as
+the “type” attribute of a `&lt;child&gt;` element, or setting the center widget
+by specifying “center” value.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+actionbar
+╰── revealer
+    ╰── box
+        ├── box.start
+        │   ╰── [start children]
+        ├── [center widget]
+        ╰── box.end
+            ╰── [end children]
+```
+</para>
+<para>
+A `GtkActionBar`'s CSS node is called `actionbar`. It contains a `revealer`
+subnode, which contains a `box` subnode, which contains two `box` subnodes at
+the start and end of the action bar, with `start` and `end` style classes
+respectively, as well as a center node that represents the center child.
+</para>
+<para>
+Each of the boxes contains children packed for that side.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,60 @@
+<declaration>
+
+<member name='Shortcut.Action'>
+<summary>
+Gets the action that is activated by this shortcut.
+</summary>
+</member>
+
+<member name='Shortcut.Arguments'>
+<summary>
+Gets the arguments that are passed when activating the shortcut.
+</summary>
+</member>
+
+<member name='Shortcut.Trigger'>
+<summary>
+Gets the trigger used to trigger this instance.
+</summary>
+</member>
+
+<member name='Shortcut.Shortcut(GISharp.Lib.Gtk.ShortcutTrigger?,GISharp.Lib.Gtk.ShortcutAction?)'>
+<summary>
+Creates a new `GtkShortcut` that is triggered by
+<paramref name="trigger"/> and then activates <paramref name="action"/>.
+</summary>
+<param name="trigger">
+The trigger that will trigger the shortcut
+</param>
+<param name="action">
+The action that will be activated upon
+   triggering
+</param>
+</member>
+
+<member name='Shortcut'>
+<summary>
+Describes a keyboard shortcut.
+</summary>
+<remarks>
+<para>
+It contains a description of how to trigger the shortcut via a
+<see cref="ShortcutTrigger"/> and a way to activate the shortcut
+on a widget via a <see cref="ShortcutAction"/>.
+</para>
+<para>
+The actual work is usually done via <see cref="ShortcutController"/>,
+which decides if and when to activate a shortcut. Using that controller
+directly however is rarely necessary as various higher level
+convenience APIs exist on `GtkWidget`s that make it easier to use
+shortcuts in GTK.
+</para>
+<para>
+`GtkShortcut` does provide functionality to make it easy for users
+to work with shortcuts, either by providing informational strings
+for display purposes or by allowing shortcuts to be configured.
+</para>
+</remarks>
+</member>
+
+</declaration>

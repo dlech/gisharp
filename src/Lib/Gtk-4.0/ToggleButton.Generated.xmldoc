@@ -1,0 +1,215 @@
+<declaration>
+
+<member name='UnmanagedStruct.Button'>
+</member>
+
+<member name='ToggleButton.Group'>
+<summary>
+The toggle button whose group this widget belongs to.
+</summary>
+</member>
+
+<member name='ToggleButton.Active'>
+<summary>
+Queries a `GtkToggleButton` and returns its current state.
+</summary>
+<remarks>
+<para>
+Returns <c>true</c> if the toggle button is pressed in and <c>false</c>
+if it is raised.
+</para>
+</remarks>
+</member>
+
+<member name='ToggleButton.ToggleButton()'>
+<summary>
+Creates a new toggle button.
+</summary>
+<remarks>
+<para>
+A widget should be packed into the button, as in <see cref="Button.Button()"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ToggleButton.ToggleButton(string)'>
+<summary>
+Creates a new toggle button with a text label.
+</summary>
+<param name="label">
+a string containing the message to be placed in the toggle button.
+</param>
+</member>
+
+<member name='ToggledSignalHandler'>
+<summary>
+Emitted whenever the `GtkToggleButton`'s state is changed.
+</summary>
+<param name="toggleButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ToggleButton.ToggledSignal'>
+<seealso cref="ToggledSignalHandler"/>
+</member>
+
+<member name='ToggleButton.NewWithMnemonic(string)'>
+<summary>
+Creates a new `GtkToggleButton` containing a label.
+</summary>
+<remarks>
+<para>
+The label will be created using <see cref="Label.NewWithMnemonic(string)"/>,
+so underscores in <paramref name="label"/> indicate the mnemonic for the button.
+</para>
+</remarks>
+<param name="label">
+the text of the button, with an underscore in front of the
+  mnemonic character
+</param>
+<returns>
+a new `GtkToggleButton`
+</returns>
+</member>
+
+<member name='ToggleButton.SetGroup(GISharp.Lib.Gtk.ToggleButton?)'>
+<summary>
+Adds <c>self</c> to the group of <paramref name="group"/>.
+</summary>
+<remarks>
+<para>
+In a group of multiple toggle buttons, only one button can be active
+at a time.
+</para>
+<para>
+Setting up groups in a cycle leads to undefined behavior.
+</para>
+<para>
+Note that the same effect can be achieved via the <see cref="IActionable"/>
+API, by using the same action with parameter type and state type 's'
+for all buttons in the group, and giving each button its own target
+value.
+</para>
+</remarks>
+<param name="group">
+another `GtkToggleButton` to
+  form a group with
+</param>
+</member>
+
+<member name='ToggleButton.Toggled()'>
+<summary>
+Emits the ::toggled signal on the `GtkToggleButton`.
+</summary>
+</member>
+
+<member name='ToggleButton.DoToggled()'>
+<summary>
+Emits the ::toggled signal on the `GtkToggleButton`.
+</summary>
+</member>
+
+<member name='ToggleButton'>
+<summary>
+Shows a button which remains “pressed-in” when clicked.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="toggle-button-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="Example GtkToggleButtons" src="toggle-button.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Clicking again will cause the toggle button to return to its normal state.
+</para>
+<para>
+A toggle button is created by calling either <see cref="ToggleButton.ToggleButton()"/> or
+<see cref="ToggleButton.ToggleButton(string)"/>. If using the former, it is advisable
+to pack a widget, (such as a `GtkLabel` and/or a `GtkImage`), into the toggle
+button’s container. (See <see cref="Button"/> for more information).
+</para>
+<para>
+The state of a `GtkToggleButton` can be set specifically using
+<see cref="ToggleButton.Active"/>, and retrieved using
+<see cref="ToggleButton.Active"/>.
+</para>
+<para>
+## Grouping
+</para>
+<para>
+Toggle buttons can be grouped together, to form mutually exclusive
+groups - only one of the buttons can be toggled at a time, and toggling
+another one will switch the currently toggled one off.
+</para>
+<para>
+To add a `GtkToggleButton` to a group, use <see cref="ToggleButton.SetGroup(GISharp.Lib.Gtk.ToggleButton)"/>.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`GtkToggleButton` has a single CSS node with name button. To differentiate
+it from a plain `GtkButton`, it gets the `.toggle` style class.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`GtkToggleButton` uses the <see cref="AccessibleRole.ToggleButton"/> role.
+</para>
+<para>
+## Creating two `GtkToggleButton` widgets.
+</para>
+<para>
+```c
+static void
+output_state (GtkToggleButton *source,
+              gpointer         user_data)
+{
+  g_print ("Toggle button "%s" is active: %s",
+           gtk_button_get_label (GTK_BUTTON (source)),
+           gtk_toggle_button_get_active (source) ? "Yes" : "No");
+}
+</para>
+<para>
+static void
+make_toggles (void)
+{
+  GtkWidget *window, *toggle1, *toggle2;
+  GtkWidget *box;
+  const char *text;
+</para>
+<para>
+  window = gtk_window_new ();
+  box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
+</para>
+<para>
+  text = "Hi, I’m toggle button one";
+  toggle1 = gtk_toggle_button_new_with_label (text);
+</para>
+<para>
+  g_signal_connect (toggle1, "toggled",
+                    G_CALLBACK (output_state),
+                    NULL);
+  gtk_box_append (GTK_BOX (box), toggle1);
+</para>
+<para>
+  text = "Hi, I’m toggle button two";
+  toggle2 = gtk_toggle_button_new_with_label (text);
+  g_signal_connect (toggle2, "toggled",
+                    G_CALLBACK (output_state),
+                    NULL);
+  gtk_box_append (GTK_BOX (box), toggle2);
+</para>
+<para>
+  gtk_window_set_child (GTK_WINDOW (window), box);
+  gtk_window_present (GTK_WINDOW (window));
+}
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

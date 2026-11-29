@@ -1,0 +1,60 @@
+<declaration>
+
+<member name='IAccessibleRange'>
+<summary>
+An interface for accessible objects containing a numeric value.
+</summary>
+<remarks>
+<para>
+`GtkAccessibleRange` describes ranged controls for Assistive Technologies.
+</para>
+<para>
+Ranged controls have a single value within an allowed range that can
+optionally be changed by the user.
+</para>
+<para>
+This interface is expected to be implemented by controls using the
+following roles:
+</para>
+<para>
+- `GTK_ACCESSIBLE_ROLE_METER`
+- `GTK_ACCESSIBLE_ROLE_PROGRESS_BAR`
+- `GTK_ACCESSIBLE_ROLE_SCROLLBAR`
+- `GTK_ACCESSIBLE_ROLE_SLIDER`
+- `GTK_ACCESSIBLE_ROLE_SPIN_BUTTON`
+</para>
+<para>
+If that is not the case, a warning will be issued at run time.
+</para>
+<para>
+In addition to this interface, its implementers are expected to provide the
+correct values for the following properties:
+</para>
+<para>
+- `GTK_ACCESSIBLE_PROPERTY_VALUE_MAX`
+- `GTK_ACCESSIBLE_PROPERTY_VALUE_MIN`
+- `GTK_ACCESSIBLE_PROPERTY_VALUE_NOW`
+- `GTK_ACCESSIBLE_PROPERTY_VALUE_TEXT`
+</para>
+</remarks>
+</member>
+
+<member name='IAccessibleRangeImplementation.DoSetCurrentValue(double)'>
+<summary>
+Sets the current value of the accessible range.
+</summary>
+<remarks>
+<para>
+This operation should behave similarly as if the user performed the
+action.
+</para>
+</remarks>
+<param name="value">
+the value to set
+</param>
+<returns>
+true if the operation was performed, false otherwise
+</returns>
+</member>
+
+</declaration>

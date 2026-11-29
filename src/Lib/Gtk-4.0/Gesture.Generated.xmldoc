@@ -1,0 +1,296 @@
+<declaration>
+
+<member name='Gesture.NPoints'>
+<summary>
+The number of touch points that trigger
+recognition on this gesture.
+</summary>
+<remarks>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='Gesture.Group'>
+<summary>
+Returns all gestures in the group of this instance
+</summary>
+</member>
+
+<member name='Gesture.IsActive'>
+<summary>
+Returns <c>true</c> if the gesture is currently active.
+</summary>
+<remarks>
+<para>
+A gesture is active while there are touch sequences
+interacting with it.
+</para>
+</remarks>
+</member>
+
+<member name='Gesture.IsRecognized'>
+<summary>
+Returns <c>true</c> if the gesture is currently recognized.
+</summary>
+<remarks>
+<para>
+A gesture is recognized if there are as many interacting
+touch sequences as required by this instance.
+</para>
+</remarks>
+</member>
+
+<member name='Gesture.TryGetBoundingBoxCenter(double,double)'>
+<summary>
+If there are touch sequences being currently handled by this instance,
+returns <c>true</c> and fills in <paramref name="x"/> and <paramref name="y"/> with the center of the bounding
+box containing all active touches.
+</summary>
+<remarks>
+<para>
+Otherwise, <c>false</c> will be returned.
+</para>
+</remarks>
+<param name="x">
+X coordinate for the bounding box center
+</param>
+<param name="y">
+Y coordinate for the bounding box center
+</param>
+<returns>
+<c>false</c> if no active touches are present, <c>true</c> otherwise
+</returns>
+</member>
+
+<member name='Gesture.GroupWith(GISharp.Lib.Gtk.Gesture)'>
+<summary>
+Adds <paramref name="gesture"/> to the same group than this instance.
+</summary>
+<remarks>
+<para>
+Gestures are by default isolated in their own groups.
+</para>
+<para>
+Both gestures must have been added to the same widget before
+they can be grouped.
+</para>
+<para>
+When gestures are grouped, the state of `GdkEventSequences`
+is kept in sync for all of those, so calling
+<c>Gtk.Gesture.set_sequence_state</c>, on one will transfer
+the same value to the others.
+</para>
+<para>
+Groups also perform an "implicit grabbing" of sequences, if a
+`GdkEventSequence` state is set to <see cref="EventSequenceState.Claimed"/>
+on one group, every other gesture group attached to the same
+`GtkWidget` will switch the state for that sequence to
+<see cref="EventSequenceState.Denied"/>.
+</para>
+</remarks>
+<param name="gesture">
+a `GtkGesture`
+</param>
+</member>
+
+<member name='Gesture.IsGroupedWith(GISharp.Lib.Gtk.Gesture)'>
+<summary>
+Returns <c>true</c> if both gestures pertain to the same group.
+</summary>
+<param name="other">
+another `GtkGesture`
+</param>
+<returns>
+whether the gestures are grouped
+</returns>
+</member>
+
+<member name='Gesture.SetState(GISharp.Lib.Gtk.EventSequenceState)'>
+<summary>
+Sets the state of all sequences that this instance is currently
+interacting with.
+</summary>
+<remarks>
+<para>
+Sequences start in state <see cref="EventSequenceState.None"/>, and whenever
+they change state, they can never go back to that state. Likewise,
+sequences in state <see cref="EventSequenceState.Denied"/> cannot turn back to
+a not denied state. With these rules, the lifetime of an event
+sequence is constrained to the next four:
+</para>
+<para>
+* None
+* None → Denied
+* None → Claimed
+* None → Claimed → Denied
+</para>
+<para>
+Note: Due to event handling ordering, it may be unsafe to set the
+state on another gesture within a <c>Gtk.Gesture::begin</c> signal
+handler, as the callback might be executed before the other gesture
+knows about the sequence. A safe way to perform this could be:
+</para>
+<para>
+```c
+static void
+first_gesture_begin_cb (GtkGesture       *first_gesture,
+                        GdkEventSequence *sequence,
+                        gpointer          user_data)
+{
+  gtk_gesture_set_state (first_gesture, GTK_EVENT_SEQUENCE_CLAIMED);
+  gtk_gesture_set_state (second_gesture, GTK_EVENT_SEQUENCE_DENIED);
+}
+</para>
+<para>
+static void
+second_gesture_begin_cb (GtkGesture       *second_gesture,
+                         GdkEventSequence *sequence,
+                         gpointer          user_data)
+{
+  if (gtk_gesture_get_sequence_state (first_gesture, sequence) == GTK_EVENT_SEQUENCE_CLAIMED)
+    gtk_gesture_set_state (second_gesture, GTK_EVENT_SEQUENCE_DENIED);
+}
+```
+</para>
+<para>
+If both gestures are in the same group, just set the state on
+the gesture emitting the event, the sequence will be already
+be initialized to the group's global state when the second
+gesture processes the event.
+</para>
+</remarks>
+<param name="state">
+the sequence state
+</param>
+<returns>
+<c>true</c> if the state of at least one sequence
+  was changed successfully
+</returns>
+</member>
+
+<member name='Gesture.Ungroup()'>
+<summary>
+Separates this instance into an isolated group.
+</summary>
+</member>
+
+<member name='Gesture'>
+<summary>
+The base class for gesture recognition.
+</summary>
+<remarks>
+<para>
+Although `GtkGesture` is quite generalized to serve as a base for
+multi-touch gestures, it is suitable to implement single-touch and
+pointer-based gestures (using the special <c>null</c> `GdkEventSequence`
+value for these).
+</para>
+<para>
+The number of touches that a `GtkGesture` need to be recognized is
+controlled by the <see cref="Gesture.NPoints"/> property, if a
+gesture is keeping track of less or more than that number of sequences,
+it won't check whether the gesture is recognized.
+</para>
+<para>
+As soon as the gesture has the expected number of touches, it will check
+regularly if it is recognized, the criteria to consider a gesture as
+"recognized" is left to `GtkGesture` subclasses.
+</para>
+<para>
+A recognized gesture will then emit the following signals:
+</para>
+<para>
+- <c>Gtk.Gesture::begin</c> when the gesture is recognized.
+- <c>Gtk.Gesture::update</c>, whenever an input event is processed.
+- <c>Gtk.Gesture::end</c> when the gesture is no longer recognized.
+</para>
+<para>
+## Event propagation
+</para>
+<para>
+In order to receive events, a gesture needs to set a propagation phase
+through <see cref="EventController.PropagationPhase"/>.
+</para>
+<para>
+In the capture phase, events are propagated from the toplevel down
+to the target widget, and gestures that are attached to containers
+above the widget get a chance to interact with the event before it
+reaches the target.
+</para>
+<para>
+In the bubble phase, events are propagated up from the target widget
+to the toplevel, and gestures that are attached to containers above
+the widget get a chance to interact with events that have not been
+handled yet.
+</para>
+<para>
+## States of a sequence
+</para>
+<para>
+Whenever input interaction happens, a single event may trigger a cascade
+of `GtkGesture`s, both across the parents of the widget receiving the
+event and in parallel within an individual widget. It is a responsibility
+of the widgets using those gestures to set the state of touch sequences
+accordingly in order to enable cooperation of gestures around the
+`GdkEventSequence`s triggering those.
+</para>
+<para>
+Within a widget, gestures can be grouped through <see cref="Gesture.GroupWith(GISharp.Lib.Gtk.Gesture)"/>.
+Grouped gestures synchronize the state of sequences, so calling
+<see cref="Gesture.SetState(GISharp.Lib.Gtk.EventSequenceState)"/> on one will effectively propagate
+the state throughout the group.
+</para>
+<para>
+By default, all sequences start out in the <see cref="EventSequenceState.None"/> state,
+sequences in this state trigger the gesture event handler, but event
+propagation will continue unstopped by gestures.
+</para>
+<para>
+If a sequence enters into the <see cref="EventSequenceState.Denied"/> state, the gesture
+group will effectively ignore the sequence, letting events go unstopped
+through the gesture, but the "slot" will still remain occupied while
+the touch is active.
+</para>
+<para>
+If a sequence enters in the <see cref="EventSequenceState.Claimed"/> state, the gesture
+group will grab all interaction on the sequence, by:
+</para>
+<para>
+- Setting the same sequence to <see cref="EventSequenceState.Denied"/> on every other
+  gesture group within the widget, and every gesture on parent widgets
+  in the propagation chain.
+- Emitting <c>Gtk.Gesture::cancel</c> on every gesture in widgets
+  underneath in the propagation chain.
+- Stopping event propagation after the gesture group handles the event.
+</para>
+<para>
+Note: if a sequence is set early to <see cref="EventSequenceState.Claimed"/> on
+%GDK_TOUCH_BEGIN/%GDK_BUTTON_PRESS (so those events are captured before
+reaching the event widget, this implies <see cref="PropagationPhase.Capture"/>), one similar
+event will be emulated if the sequence changes to <see cref="EventSequenceState.Denied"/>.
+This way event coherence is preserved before event propagation is unstopped
+again.
+</para>
+<para>
+Sequence states can't be changed freely.
+See <see cref="Gesture.SetState(GISharp.Lib.Gtk.EventSequenceState)"/> to know about the possible
+lifetimes of a `GdkEventSequence`.
+</para>
+<para>
+## Touchpad gestures
+</para>
+<para>
+On the platforms that support it, `GtkGesture` will handle transparently
+touchpad gesture events. The only precautions users of `GtkGesture` should
+do to enable this support are:
+</para>
+<para>
+- If the gesture has <see cref="PropagationPhase.None"/>, ensuring events of type
+  %GDK_TOUCHPAD_SWIPE and %GDK_TOUCHPAD_PINCH are handled by the `GtkGesture`
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,24 @@
+<declaration>
+
+<member name='ISymbolicPaintable'>
+<summary>
+An interface that supports symbolic colors in paintables.
+</summary>
+<remarks>
+<para>
+`GdkPaintable`s implementing the interface will have the
+<c>Gtk.SymbolicPaintable.snapshot_symbolic</c> function called and
+have the colors for drawing symbolic icons passed. At least 5 colors
+are guaranteed to be passed every time. These 5 colors are the
+foreground color, and the colors to use for errors, warnings
+and success information in that order, followed by the system
+accent color.
+</para>
+<para>
+The system accent color has been added in GTK 4.22.
+More colors may be added in the future.
+</para>
+</remarks>
+</member>
+
+</declaration>

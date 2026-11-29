@@ -1,0 +1,30 @@
+<declaration>
+
+<member name='GtkPrivateChangedSignalHandler'>
+<param name="styleProvider">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='IStyleProvider.GtkPrivateChangedSignal'>
+<seealso cref="GtkPrivateChangedSignalHandler"/>
+</member>
+
+<member name='IStyleProvider'>
+<summary>
+An interface for style information used by <c>Gtk.StyleContext</c>.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.StyleContext.add_provider</c> and
+<c>Gtk.StyleContext.add_provider_for_display</c> for
+adding `GtkStyleProviders`.
+</para>
+<para>
+GTK uses the `GtkStyleProvider` implementation for CSS in
+<see cref="CssProvider"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

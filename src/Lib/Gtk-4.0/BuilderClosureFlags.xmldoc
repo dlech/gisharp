@@ -9,12 +9,12 @@ The closure should be created swapped. See
 
 <member name='BuilderClosureFlags'>
 <summary>
-The list of flags that can be passed to gtk_builder_create_closure().
+The list of flags that can be passed to <see cref="Builder.CreateClosure(string,GISharp.Lib.Gtk.BuilderClosureFlags,GISharp.Lib.GObject.Object)"/>.
 </summary>
 <remarks>
 <para>
 New values may be added in the future for new features, so external
-implementations of <c>Gtk.BuilderScope</c> should test the flags
+implementations of <see cref="IBuilderScope"/> should test the flags
 for unknown values and raise a <see cref="BuilderError.InvalidAttribute"/> error
 when they encounter one.
 </para>

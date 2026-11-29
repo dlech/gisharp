@@ -1,0 +1,326 @@
+<declaration>
+
+<member name='Image.File'>
+<summary>
+A path to the file to display.
+</summary>
+</member>
+
+<member name='Image.Resource'>
+<summary>
+A path to a resource file to display.
+</summary>
+</member>
+
+<member name='Image.UseFallback'>
+<summary>
+Whether the icon displayed in the `GtkImage` will use
+standard icon names fallback.
+</summary>
+<remarks>
+<para>
+The value of this property is only relevant for images of type
+<see cref="ImageType.IconName"/> and <see cref="ImageType.Gicon"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Image.Gicon'>
+<summary>
+Gets the `GIcon` being displayed by the `GtkImage`.
+</summary>
+<remarks>
+<para>
+The storage type of the image must be <see cref="ImageType.Empty"/> or
+<see cref="ImageType.Gicon"/> (see <see cref="Image.StorageType"/>).
+The caller of this function does not own a reference to the
+returned `GIcon`.
+</para>
+</remarks>
+</member>
+
+<member name='Image.IconName'>
+<summary>
+Gets the icon name and size being displayed by the `GtkImage`.
+</summary>
+<remarks>
+<para>
+The storage type of the image must be <see cref="ImageType.Empty"/> or
+<see cref="ImageType.IconName"/> (see <see cref="Image.StorageType"/>).
+The returned string is owned by the `GtkImage` and should not
+be freed.
+</para>
+</remarks>
+</member>
+
+<member name='Image.IconSize'>
+<summary>
+Gets the icon size used by this instance when rendering icons.
+</summary>
+</member>
+
+<member name='Image.Paintable'>
+<summary>
+Gets the image `GdkPaintable` being displayed by the `GtkImage`.
+</summary>
+<remarks>
+<para>
+The storage type of the image must be <see cref="ImageType.Empty"/> or
+<see cref="ImageType.Paintable"/> (see <see cref="Image.StorageType"/>).
+The caller of this function does not own a reference to the
+returned paintable.
+</para>
+</remarks>
+</member>
+
+<member name='Image.PixelSize'>
+<summary>
+Gets the pixel size used for named icons.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Image.StorageType'>
+<summary>
+Gets the type of representation being used by the `GtkImage`
+to store image data.
+</summary>
+<remarks>
+<para>
+If the `GtkImage` has no image data, the return value will
+be <see cref="ImageType.Empty"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Image.Image()'>
+<summary>
+Creates a new empty `GtkImage` widget.
+</summary>
+</member>
+
+<member name='Image.Image(GISharp.Runtime.Filename)'>
+<summary>
+Creates a new `GtkImage` displaying the file <paramref name="filename"/>.
+</summary>
+<remarks>
+<para>
+If the file isn’t found or can’t be loaded, the resulting `GtkImage`
+will display a “broken image” icon. This function never returns <c>null</c>,
+it always returns a valid `GtkImage` widget.
+</para>
+<para>
+If you need to detect failures to load the file, use an
+image loading framework such as libglycin to load the file
+yourself, then create the `GtkImage` from the texture.
+</para>
+<para>
+The storage type (see <see cref="Image.StorageType"/>)
+of the returned image is not defined, it will be whatever
+is appropriate for displaying the file.
+</para>
+</remarks>
+<param name="filename">
+a filename
+</param>
+</member>
+
+<member name='Image.Image(GISharp.Lib.Gio.IIcon)'>
+<summary>
+Creates a `GtkImage` displaying an icon from the current icon theme.
+</summary>
+<remarks>
+<para>
+If the icon name isn’t known, a “broken image” icon will be
+displayed instead. If the current icon theme is changed, the icon
+will be updated appropriately.
+</para>
+</remarks>
+<param name="icon">
+an icon
+</param>
+</member>
+
+<member name='Image.Image(GISharp.Lib.Gdk.IPaintable?)'>
+<summary>
+Creates a new `GtkImage` displaying <paramref name="paintable"/>.
+</summary>
+<remarks>
+<para>
+The `GtkImage` does not assume a reference to the paintable; you still
+need to unref it if you own references. `GtkImage` will add its own
+reference rather than adopting yours.
+</para>
+<para>
+The `GtkImage` will track changes to the <paramref name="paintable"/> and update
+its size and contents in response to it.
+</para>
+<para>
+Note that paintables are still subject to the icon size that is
+set on the image. If you want to display a paintable at its intrinsic
+size, use <see cref="Picture"/> instead.
+</para>
+<para>
+If <paramref name="paintable"/> is a <see cref="ISymbolicPaintable"/>, then it will be
+recolored with the symbolic palette from the theme.
+</para>
+</remarks>
+<param name="paintable">
+a `GdkPaintable`
+</param>
+</member>
+
+<member name='Image.NewFromIconName(string?)'>
+<summary>
+Creates a `GtkImage` displaying an icon from the current icon theme.
+</summary>
+<remarks>
+<para>
+If the icon name isn’t known, a “broken image” icon will be
+displayed instead. If the current icon theme is changed, the icon
+will be updated appropriately.
+</para>
+</remarks>
+<param name="iconName">
+an icon name
+</param>
+<returns>
+a new `GtkImage` displaying the themed icon
+</returns>
+</member>
+
+<member name='Image.NewFromResource(string)'>
+<summary>
+Creates a new `GtkImage` displaying the resource file <paramref name="resourcePath"/>.
+</summary>
+<remarks>
+<para>
+If the file isn’t found or can’t be loaded, the resulting `GtkImage` will
+display a “broken image” icon. This function never returns <c>null</c>,
+it always returns a valid `GtkImage` widget.
+</para>
+<para>
+If you need to detect failures to load the file, use an
+image loading framework such as libglycin to load the file
+yourself, then create the `GtkImage` from the texture.
+</para>
+<para>
+The storage type (see <see cref="Image.StorageType"/>) of
+the returned image is not defined, it will be whatever is
+appropriate for displaying the file.
+</para>
+</remarks>
+<param name="resourcePath">
+a resource path
+</param>
+<returns>
+a new `GtkImage`
+</returns>
+</member>
+
+<member name='Image.Clear()'>
+<summary>
+Resets the image to be empty.
+</summary>
+</member>
+
+<member name='Image.SetFromFile(GISharp.Runtime.Filename?)'>
+<summary>
+Sets a `GtkImage` to show a file.
+</summary>
+<remarks>
+<para>
+See <see cref="Image.Image(GISharp.Runtime.Filename)"/> for details.
+</para>
+<para>
+::: warning
+    Note that this function should not be used with untrusted data.
+    Use a proper image loading framework such as libglycin, which can
+    load many image formats into a `GdkTexture`, and then use
+    <see cref="Image.Paintable"/>.
+</para>
+</remarks>
+<param name="filename">
+a filename
+</param>
+</member>
+
+<member name='Image.SetFromResource(string?)'>
+<summary>
+Sets a `GtkImage` to show a resource.
+</summary>
+<remarks>
+<para>
+See <see cref="Image.NewFromResource(string)"/> for details.
+</para>
+</remarks>
+<param name="resourcePath">
+a resource path
+</param>
+</member>
+
+<member name='Image'>
+<summary>
+Displays an image.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="image-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkImage" src="image.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Various kinds of object can be displayed as an image; most typically,
+you would load a `GdkTexture` from a file, using the convenience function
+<see cref="Image.Image(GISharp.Runtime.Filename)"/>, for instance:
+</para>
+<para>
+```c
+GtkWidget *image = gtk_image_new_from_file ("myfile.png");
+```
+</para>
+<para>
+If the file isn’t loaded successfully, the image will contain a
+“broken image” icon similar to that used in many web browsers.
+</para>
+<para>
+If you want to handle errors in loading the file yourself, for example
+by displaying an error message, then load the image with an image
+loading framework such as libglycin, then create the `GtkImage` with
+<see cref="Image.Image(GISharp.Lib.Gdk.IPaintable)"/>.
+</para>
+<para>
+Sometimes an application will want to avoid depending on external data
+files, such as image files. See the documentation of `GResource` inside
+GIO, for details. In this case, <see cref="Image.Resource"/>,
+<see cref="Image.NewFromResource(string)"/>, and <see cref="Image.SetFromResource(string)"/>
+should be used.
+</para>
+<para>
+`GtkImage` displays its image as an icon, with a size that is determined
+by the application. See <see cref="Picture"/> if you want to show an image
+at is actual size.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`GtkImage` has a single CSS node with the name `image`. The style classes
+`.normal-icons` or `.large-icons` may appear, depending on the
+<see cref="Image.IconSize"/> property.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`GtkImage` uses the <see cref="AccessibleRole.Img"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

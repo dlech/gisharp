@@ -1,0 +1,112 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Frame.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='Frame.Label'>
+<summary>
+Returns the frame labels text.
+</summary>
+<remarks>
+<para>
+If the frame's label widget is not a `GtkLabel`, <c>null</c>
+is returned.
+</para>
+</remarks>
+</member>
+
+<member name='Frame.LabelAlign'>
+<summary>
+Retrieves the X alignment of the frame’s label.
+</summary>
+</member>
+
+<member name='Frame.LabelWidget'>
+<summary>
+Retrieves the label widget for the frame.
+</summary>
+</member>
+
+<member name='Frame.Frame(string?)'>
+<summary>
+Creates a new `GtkFrame`, with optional label <paramref name="label"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="label"/> is <c>null</c>, the label is omitted.
+</para>
+</remarks>
+<param name="label">
+the text to use as the label of the frame
+</param>
+</member>
+
+<member name='Frame'>
+<summary>
+Surrounds its child with a decorative frame and an optional label.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="frame-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkFrame" src="frame.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+If present, the label is drawn inside the top edge of the frame.
+The horizontal position of the label can be controlled with
+<see cref="Frame.LabelAlign"/>.
+</para>
+<para>
+`GtkFrame` clips its child. You can use this to add rounded corners
+to widgets, but be aware that it also cuts off shadows.
+</para>
+<para>
+# GtkFrame as GtkBuildable
+</para>
+<para>
+An example of a UI definition fragment with GtkFrame:
+</para>
+<para>
+```xml
+&lt;object class="GtkFrame"&gt;
+  &lt;property name="label-widget"&gt;
+    &lt;object class="GtkLabel" id="frame_label"/&gt;
+  &lt;/property&gt;
+  &lt;property name="child"&gt;
+    &lt;object class="GtkEntry" id="frame_content"/&gt;
+  &lt;/property&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+frame
+├── &lt;label widget&gt;
+╰── &lt;child&gt;
+```
+</para>
+<para>
+`GtkFrame` has a main CSS node with name “frame”, which is used to draw the
+visible border. You can set the appearance of the border using CSS properties
+like “border-style” on this node.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkFrame` uses the <see cref="AccessibleRole.Group"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

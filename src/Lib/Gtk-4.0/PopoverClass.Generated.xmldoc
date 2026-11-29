@@ -1,0 +1,45 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.Closed'>
+</member>
+
+<member name='UnmanagedStruct.ActivateDefault'>
+</member>
+
+<member name='UnmanagedStruct.Reserved0'>
+</member>
+
+<member name='UnmanagedStruct.Reserved1'>
+</member>
+
+<member name='UnmanagedStruct.Reserved2'>
+</member>
+
+<member name='UnmanagedStruct.Reserved3'>
+</member>
+
+<member name='UnmanagedStruct.Reserved4'>
+</member>
+
+<member name='UnmanagedStruct.Reserved5'>
+</member>
+
+<member name='UnmanagedStruct.Reserved6'>
+</member>
+
+<member name='UnmanagedStruct.Reserved7'>
+</member>
+
+<member name='_Closed'>
+</member>
+
+<member name='_ActivateDefault'>
+</member>
+
+<member name='PopoverClass'>
+</member>
+
+</declaration>

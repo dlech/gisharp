@@ -1,0 +1,53 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.GetTypeFromName'>
+<summary>
+Try to lookup a `GType` via the its name. See
+  <see cref="Builder.GetTypeFromName(string)"/> for more details.
+  The C implementation will use g_type_from_name() and if that fails try to guess the
+  correct function name for registering the type and then use dlsym() to load it.
+  The default implementation just tries g_type_from_name() and otherwise fails.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetTypeFromFunction'>
+<summary>
+Try to lookup a `GType` via the given function name, specified
+  explicitly in a GtkBuilder file, like via the "type-func" attribute in the `&lt;object&gt;` tag.
+  This function is very rarely used.
+  The C implementation will use dlsym() and call the resulting function as a `GTypeFunc`.
+  The default implementation will fail and just return %G_TYPE_INVALID.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CreateClosure'>
+<summary>
+Create a closure with the given arguments. See <see cref="Builder.CreateClosure(string,GISharp.Lib.Gtk.BuilderClosureFlags,GISharp.Lib.GObject.Object)"/>
+  for more details on those.
+  The C implementation will try to use dlsym() to locate the function name and then
+  g_cclosure_new() to create a closure for the symbol.
+  The default implementation just fails and returns <c>null</c>.
+</summary>
+</member>
+
+<member name='_GetTypeFromName'>
+</member>
+
+<member name='_GetTypeFromFunction'>
+</member>
+
+<member name='_CreateClosure'>
+</member>
+
+<member name='BuilderScopeInterface'>
+<summary>
+The virtual function table to implement for `GtkBuilderScope` implementations.
+Default implementations for each function do exist, but they usually just fail,
+so it is suggested that implementations implement all of them.
+</summary>
+</member>
+
+</declaration>

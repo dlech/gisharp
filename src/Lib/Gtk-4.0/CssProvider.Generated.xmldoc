@@ -1,0 +1,177 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='CssProvider.CssProvider()'>
+<summary>
+Returns a newly created `GtkCssProvider`.
+</summary>
+</member>
+
+<member name='CssProvider.LoadFromBytes(GISharp.Lib.GLib.Bytes)'>
+<summary>
+Loads <paramref name="data"/> into this instance.
+</summary>
+<remarks>
+<para>
+This clears any previously loaded information.
+</para>
+</remarks>
+<param name="data">
+`GBytes` containing the data to load
+</param>
+</member>
+
+<member name='CssProvider.LoadFromData(string,int)'>
+<summary>
+Loads <paramref name="data"/> into this instance.
+</summary>
+<remarks>
+<para>
+This clears any previously loaded information.
+</para>
+</remarks>
+<param name="data">
+CSS data to be parsed
+</param>
+<param name="length">
+the length of <paramref name="data"/> in bytes, or -1 for NUL terminated strings
+</param>
+</member>
+
+<member name='CssProvider.LoadFromFile(GISharp.Lib.Gio.IFile)'>
+<summary>
+Loads the data contained in <paramref name="file"/> into this instance.
+</summary>
+<remarks>
+<para>
+This clears any previously loaded information.
+</para>
+</remarks>
+<param name="file">
+`GFile` pointing to a file to load
+</param>
+</member>
+
+<member name='CssProvider.LoadFromPath(GISharp.Runtime.Filename)'>
+<summary>
+Loads the data contained in <paramref name="path"/> into this instance.
+</summary>
+<remarks>
+<para>
+This clears any previously loaded information.
+</para>
+</remarks>
+<param name="path">
+the path of a filename to load, in the GLib filename encoding
+</param>
+</member>
+
+<member name='CssProvider.LoadFromResource(string)'>
+<summary>
+Loads the data contained in the resource at <paramref name="resourcePath"/> into
+this instance.
+</summary>
+<remarks>
+<para>
+This clears any previously loaded information.
+</para>
+</remarks>
+<param name="resourcePath">
+a `GResource` resource path
+</param>
+</member>
+
+<member name='CssProvider.LoadFromString(string)'>
+<summary>
+Loads <paramref name="string"/> into this instance.
+</summary>
+<remarks>
+<para>
+This clears any previously loaded information.
+</para>
+</remarks>
+<param name="string">
+the CSS to load
+</param>
+</member>
+
+<member name='CssProvider.LoadNamed(string,string?)'>
+<summary>
+Loads a theme from the usual theme paths.
+</summary>
+<remarks>
+<para>
+The actual process of finding the theme might change between
+releases, but it is guaranteed that this function uses the same
+mechanism to load the theme that GTK uses for loading its own theme.
+</para>
+</remarks>
+<param name="name">
+A theme name
+</param>
+<param name="variant">
+variant to load, for example, "dark", or
+  <c>null</c> for the default
+</param>
+</member>
+
+<member name='CssProvider.ToString()'>
+<summary>
+Converts this instance into a string representation in CSS
+format.
+</summary>
+<remarks>
+<para>
+Using <see cref="CssProvider.LoadFromString(string)"/> with the return
+value from this function on a new provider created with
+<see cref="CssProvider.CssProvider()"/> will basically create a duplicate
+of this this instance.
+</para>
+</remarks>
+<returns>
+a new string representing this instance.
+</returns>
+</member>
+
+<member name='CssProvider'>
+<summary>
+A style provider for CSS.
+</summary>
+<remarks>
+<para>
+It is able to parse CSS-like input in order to style widgets.
+</para>
+<para>
+An application can make GTK parse a specific CSS style sheet by calling
+<see cref="CssProvider.LoadFromFile(GISharp.Lib.Gio.IFile)"/> or
+<see cref="CssProvider.LoadFromResource(string)"/>
+and adding the provider with <c>Gtk.StyleContext.add_provider</c> or
+<c>Gtk.StyleContext.add_provider_for_display</c>.
+</para>
+<para>
+In addition, certain files will be read when GTK is initialized.
+First, the file `$XDG_CONFIG_HOME/gtk-4.0/gtk.css` is loaded if it
+exists. Then, GTK loads the first existing file among
+`XDG_DATA_HOME/themes/THEME/gtk-VERSION/gtk-VARIANT.css`,
+`$HOME/.themes/THEME/gtk-VERSION/gtk-VARIANT.css`,
+`$XDG_DATA_DIRS/themes/THEME/gtk-VERSION/gtk-VARIANT.css` and
+`DATADIR/share/themes/THEME/gtk-VERSION/gtk-VARIANT.css`,
+where `THEME` is the name of the current theme (see the
+<see cref="Settings.GtkThemeName"/> setting), `VARIANT` is the
+variant to load (see the
+<see cref="Settings.GtkApplicationPreferDarkTheme"/> setting),
+`DATADIR` is the prefix configured when GTK was compiled (unless
+overridden by the `GTK_DATA_PREFIX` environment variable), and
+`VERSION` is the GTK version number. If no file is found for the
+current version, GTK tries older versions all the way back to 4.0.
+</para>
+<para>
+To track errors while loading CSS, connect to the
+<c>Gtk.CssProvider::parsing-error</c> signal.
+</para>
+</remarks>
+</member>
+
+</declaration>

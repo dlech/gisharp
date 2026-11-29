@@ -2,49 +2,49 @@
 
 <member name='EditableProperties.PropText'>
 <summary>
-the property id for <c>Gtk.Editable:text</c>
+the property id for <see cref="IEditable.Text"/>
 </summary>
 </member>
 
 <member name='EditableProperties.PropCursorPosition'>
 <summary>
-the property id for <c>Gtk.Editable:cursor-position</c>
+the property id for <see cref="Editable.extension(IEditable).Position"/>
 </summary>
 </member>
 
 <member name='EditableProperties.PropSelectionBound'>
 <summary>
-the property id for <c>Gtk.Editable:selection-bound</c>
+the property id for <see cref="IEditable.SelectionBound"/>
 </summary>
 </member>
 
 <member name='EditableProperties.PropEditable'>
 <summary>
-the property id for <c>Gtk.Editable:editable</c>
+the property id for <see cref="IEditable.Editable"/>
 </summary>
 </member>
 
 <member name='EditableProperties.PropWidthChars'>
 <summary>
-the property id for <c>Gtk.Editable:width-chars</c>
+the property id for <see cref="IEditable.WidthChars"/>
 </summary>
 </member>
 
 <member name='EditableProperties.PropMaxWidthChars'>
 <summary>
-the property id for <c>Gtk.Editable:max-width-chars</c>
+the property id for <see cref="IEditable.MaxWidthChars"/>
 </summary>
 </member>
 
 <member name='EditableProperties.PropXalign'>
 <summary>
-the property id for <c>Gtk.Editable:xalign</c>
+the property id for <see cref="Editable.extension(IEditable).Alignment"/>
 </summary>
 </member>
 
 <member name='EditableProperties.PropEnableUndo'>
 <summary>
-the property id for <c>Gtk.Editable:enable-undo</c>
+the property id for <see cref="IEditable.EnableUndo"/>
 </summary>
 </member>
 
@@ -56,11 +56,11 @@ the number of properties
 
 <member name='EditableProperties'>
 <summary>
-The identifiers for <c>Gtk.Editable</c> properties.
+The identifiers for <see cref="IEditable"/> properties.
 </summary>
 <remarks>
 <para>
-See <c>Gtk.Editable.install_properties</c> for details on how to
+See <see cref="IEditable.InstallProperties(GISharp.Lib.GObject.ObjectClass,uint)"/> for details on how to
 implement the `GtkEditable` interface.
 </para>
 </remarks>

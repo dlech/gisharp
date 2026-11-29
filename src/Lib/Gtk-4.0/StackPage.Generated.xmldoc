@@ -1,0 +1,60 @@
+<declaration>
+
+<member name='StackPage.Child'>
+<summary>
+Returns the stack child to which this instance belongs.
+</summary>
+</member>
+
+<member name='StackPage.IconName'>
+<summary>
+Returns the icon name of the page.
+</summary>
+</member>
+
+<member name='StackPage.Name'>
+<summary>
+Returns the name of the page.
+</summary>
+</member>
+
+<member name='StackPage.NeedsAttention'>
+<summary>
+Returns whether the page is marked as “needs attention”.
+</summary>
+</member>
+
+<member name='StackPage.Title'>
+<summary>
+Gets the page title.
+</summary>
+</member>
+
+<member name='StackPage.UseUnderline'>
+<summary>
+Gets whether underlines in the page title indicate mnemonics.
+</summary>
+</member>
+
+<member name='StackPage.Visible'>
+<summary>
+Returns whether <c>page</c> is visible in its `GtkStack`.
+</summary>
+<remarks>
+<para>
+This is independent from the <see cref="Widget.Visible"/>
+property of its widget.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='StackPage'>
+<summary>
+An auxiliary class used by `GtkStack`.
+</summary>
+</member>
+
+</declaration>

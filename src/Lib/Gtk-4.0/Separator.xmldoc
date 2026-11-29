@@ -1,0 +1,44 @@
+<declaration>
+
+<member name='Separator.Separator(GISharp.Lib.Gtk.Orientation)'>
+<summary>
+Creates a new `GtkSeparator` with the given orientation.
+</summary>
+<param name="orientation">
+the separator’s orientation.
+</param>
+</member>
+
+<member name='Separator'>
+<summary>
+Draws a horizontal or vertical line to separate other widgets.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="separator-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkSeparator" src="separator.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+A `GtkSeparator` can be used to group the widgets within a window.
+It displays a line with a shadow to make it appear sunken into the
+interface.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkSeparator` has a single CSS node with name separator. The node
+gets one of the .horizontal or .vertical style classes.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkSeparator` uses the <see cref="AccessibleRole.Separator"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

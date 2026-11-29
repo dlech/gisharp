@@ -34,9 +34,33 @@ namespace GISharp.Lib.Gtk
     /// </summary>
     public unsafe partial interface IBuildableImplementation : GISharp.Lib.Gtk.IBuildable
     {
+        /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoAddChild(GISharp.Lib.Gtk.Builder,GISharp.Lib.GObject.Object,string?)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedAddChild))]
+        void DoAddChild(GISharp.Lib.Gtk.Builder builder, GISharp.Lib.GObject.Object child, string? type);
+
+        /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoCustomFinished(GISharp.Lib.Gtk.Builder,GISharp.Lib.GObject.Object?,string,System.IntPtr)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedCustomFinished))]
+        void DoCustomFinished(GISharp.Lib.Gtk.Builder builder, GISharp.Lib.GObject.Object? child, string tagname, System.IntPtr data);
+
+        /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoCustomTagEnd(GISharp.Lib.Gtk.Builder,GISharp.Lib.GObject.Object?,string,System.IntPtr)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedCustomTagEnd))]
+        void DoCustomTagEnd(GISharp.Lib.Gtk.Builder builder, GISharp.Lib.GObject.Object? child, string tagname, System.IntPtr data);
+
         /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoGetId()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedGetId))]
         GISharp.Runtime.UnownedUtf8 DoGetId();
+
+        /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoGetInternalChild(GISharp.Lib.Gtk.Builder,string)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedGetInternalChild))]
+        GISharp.Lib.GObject.Object? DoGetInternalChild(GISharp.Lib.Gtk.Builder builder, string childname);
+
+        /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoParserFinished(GISharp.Lib.Gtk.Builder)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedParserFinished))]
+        void DoParserFinished(GISharp.Lib.Gtk.Builder builder);
+
+        /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoSetBuildableProperty(GISharp.Lib.Gtk.Builder,string,GISharp.Lib.GObject.Value)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedSetBuildableProperty))]
+        void DoSetBuildableProperty(GISharp.Lib.Gtk.Builder builder, string name, in GISharp.Lib.GObject.Value value);
 
         /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoSetId(string)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedSetId))]

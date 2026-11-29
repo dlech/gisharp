@@ -1,0 +1,539 @@
+<declaration>
+
+<member name='SpinButton.ActivatesDefault'>
+<summary>
+Retrieves the value set by <see cref="SpinButton.ActivatesDefault"/>.
+</summary>
+</member>
+
+<member name='SpinButton.Adjustment'>
+<summary>
+Get the adjustment associated with a `GtkSpinButton`.
+</summary>
+</member>
+
+<member name='SpinButton.ClimbRate'>
+<summary>
+Returns the acceleration rate for repeated changes.
+</summary>
+</member>
+
+<member name='SpinButton.Digits'>
+<summary>
+Fetches the precision of this instance.
+</summary>
+</member>
+
+<member name='SpinButton.Numeric'>
+<summary>
+Returns whether non-numeric text can be typed into the spin button.
+</summary>
+</member>
+
+<member name='SpinButton.SnapToTicks'>
+<summary>
+Returns whether the values are corrected to the nearest step.
+</summary>
+</member>
+
+<member name='SpinButton.UpdatePolicy'>
+<summary>
+Gets the update behavior of a spin button.
+</summary>
+<remarks>
+<para>
+See <see cref="SpinButton.UpdatePolicy"/>.
+</para>
+</remarks>
+</member>
+
+<member name='SpinButton.Value'>
+<summary>
+Get the value in this instance.
+</summary>
+</member>
+
+<member name='SpinButton.ValueAsInt'>
+<summary>
+Get the value this instance represented as an integer.
+</summary>
+</member>
+
+<member name='SpinButton.Wrap'>
+<summary>
+Returns whether the spin button’s value wraps around to the
+opposite limit when the upper or lower limit of the range is
+exceeded.
+</summary>
+</member>
+
+<member name='SpinButton.SpinButton(GISharp.Lib.Gtk.Adjustment?,double,uint)'>
+<summary>
+Creates a new `GtkSpinButton`.
+</summary>
+<param name="adjustment">
+the `GtkAdjustment` that this spin button should use
+</param>
+<param name="climbRate">
+specifies by how much the rate of change in the value will
+  accelerate if you continue to hold down an up/down button or arrow key
+</param>
+<param name="digits">
+the number of decimal places to display
+</param>
+</member>
+
+<member name='SpinButton.SpinButton(double,double,double)'>
+<summary>
+Creates a new `GtkSpinButton` with the given properties.
+</summary>
+<remarks>
+<para>
+This is a convenience constructor that allows creation
+of a numeric `GtkSpinButton` without manually creating
+an adjustment. The value is initially set to the minimum
+value and a page increment of 10 * <paramref name="step"/> is the default.
+The precision of the spin button is equivalent to the
+precision of <paramref name="step"/>.
+</para>
+<para>
+Note that the way in which the precision is derived works
+best if <paramref name="step"/> is a power of ten. If the resulting precision
+is not suitable for your needs, use
+<see cref="SpinButton.Digits"/> to correct it.
+</para>
+</remarks>
+<param name="min">
+Minimum allowable value
+</param>
+<param name="max">
+Maximum allowable value
+</param>
+<param name="step">
+Increment added or subtracted by spinning the widget
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted when the spin button is activated.
+</summary>
+<remarks>
+<para>
+The keybindings for this signal are all forms of the &lt;kbd&gt;Enter&lt;/kbd&gt; key.
+</para>
+<para>
+If the &lt;kbd&gt;Enter&lt;/kbd&gt; key results in the value being committed to the
+spin button, then activation does not occur until &lt;kbd&gt;Enter&lt;/kbd&gt; is
+pressed again.
+</para>
+</remarks>
+<param name="spinButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='SpinButton.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='ChangeValueSignalHandler'>
+<summary>
+Emitted when the user initiates a value change.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+Applications should not connect to it, but may emit it with
+g_signal_emit_by_name() if they need to control the cursor
+programmatically.
+</para>
+<para>
+The default bindings for this signal are Up/Down and PageUp/PageDown.
+</para>
+</remarks>
+<param name="spinButton">
+the instance on which the signal was invoked
+</param>
+<param name="scroll">
+a `GtkScrollType` to specify the speed and amount of change
+</param>
+</member>
+
+<member name='SpinButton.ChangeValueSignal'>
+<seealso cref="ChangeValueSignalHandler"/>
+</member>
+
+<member name='InputSignalHandler'>
+<summary>
+Emitted to convert the users input into a double value.
+</summary>
+<remarks>
+<para>
+The signal handler is expected to use <see cref="Editable.GetText(GISharp.Lib.Gtk.IEditable)"/>
+to retrieve the text of the spinbutton and set <paramref name="newValue"/> to the
+new value.
+</para>
+<para>
+The default conversion uses g_strtod().
+</para>
+</remarks>
+<param name="spinButton">
+the instance on which the signal was invoked
+</param>
+<param name="newValue">
+return location for the new value
+</param>
+<returns>
+<c>true</c> for a successful conversion, <c>false</c> if the input
+  was not handled, and %GTK_INPUT_ERROR if the conversion failed.
+</returns>
+</member>
+
+<member name='SpinButton.InputSignal'>
+<seealso cref="InputSignalHandler"/>
+</member>
+
+<member name='OutputSignalHandler'>
+<summary>
+Emitted to tweak the formatting of the value for display.
+</summary>
+<remarks>
+<para>
+```c
+// show leading zeros
+static gboolean
+on_output (GtkSpinButton *spin,
+           gpointer       data)
+{
+   char *text;
+   int value;
+</para>
+<para>
+   value = gtk_spin_button_get_value_as_int (spin);
+   text = g_strdup_printf ("%02d", value);
+   gtk_editable_set_text (GTK_EDITABLE (spin), text):
+   g_free (text);
+</para>
+<para>
+   return TRUE;
+}
+```
+</para>
+</remarks>
+<param name="spinButton">
+the instance on which the signal was invoked
+</param>
+<returns>
+<c>true</c> if the value has been displayed
+</returns>
+</member>
+
+<member name='SpinButton.OutputSignal'>
+<seealso cref="OutputSignalHandler"/>
+</member>
+
+<member name='ValueChangedSignalHandler'>
+<summary>
+Emitted when the value is changed.
+</summary>
+<remarks>
+<para>
+Also see the <see cref="SpinButton.OutputSignal"/> signal.
+</para>
+</remarks>
+<param name="spinButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='SpinButton.ValueChangedSignal'>
+<seealso cref="ValueChangedSignalHandler"/>
+</member>
+
+<member name='WrappedSignalHandler'>
+<summary>
+Emitted right after the spinbutton wraps from its maximum
+to its minimum value or vice-versa.
+</summary>
+<param name="spinButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='SpinButton.WrappedSignal'>
+<seealso cref="WrappedSignalHandler"/>
+</member>
+
+<member name='SpinButton.Configure(GISharp.Lib.Gtk.Adjustment?,double,uint)'>
+<summary>
+Changes the properties of an existing spin button.
+</summary>
+<remarks>
+<para>
+The adjustment, climb rate, and number of decimal places
+are updated accordingly.
+</para>
+</remarks>
+<param name="adjustment">
+a `GtkAdjustment` to replace the spin button’s
+  existing adjustment, or <c>null</c> to leave its current adjustment unchanged
+</param>
+<param name="climbRate">
+the new climb rate
+</param>
+<param name="digits">
+the number of decimal places to display in the spin button
+</param>
+</member>
+
+<member name='SpinButton.GetIncrements(double,double)'>
+<summary>
+Gets the current step and page the increments
+used by this instance.
+</summary>
+<remarks>
+<para>
+See <see cref="SpinButton.SetIncrements(double,double)"/>.
+</para>
+</remarks>
+<param name="step">
+location to store step increment
+</param>
+<param name="page">
+location to store page increment
+</param>
+</member>
+
+<member name='SpinButton.GetRange(double,double)'>
+<summary>
+Gets the range allowed for this instance.
+</summary>
+<remarks>
+<para>
+See <see cref="SpinButton.SetRange(double,double)"/>.
+</para>
+</remarks>
+<param name="min">
+location to store minimum allowed value
+</param>
+<param name="max">
+location to store maximum allowed value
+</param>
+</member>
+
+<member name='SpinButton.SetIncrements(double,double)'>
+<summary>
+Sets the step and page increments for spin_button.
+</summary>
+<remarks>
+<para>
+This affects how quickly the value changes when
+the spin button’s arrows are activated.
+</para>
+</remarks>
+<param name="step">
+increment applied for a button 1 press.
+</param>
+<param name="page">
+increment applied for a button 2 press.
+</param>
+</member>
+
+<member name='SpinButton.SetRange(double,double)'>
+<summary>
+Sets the minimum and maximum allowable values for this instance.
+</summary>
+<remarks>
+<para>
+If the current value is outside this range, it will be adjusted
+to fit within the range, otherwise it will remain unchanged.
+</para>
+</remarks>
+<param name="min">
+minimum allowable value
+</param>
+<param name="max">
+maximum allowable value
+</param>
+</member>
+
+<member name='SpinButton.Spin(GISharp.Lib.Gtk.SpinType,double)'>
+<summary>
+Increment or decrement a spin button’s value in a specified
+direction by a specified amount.
+</summary>
+<param name="direction">
+a `GtkSpinType` indicating the direction to spin
+</param>
+<param name="increment">
+step increment to apply in the specified direction
+</param>
+</member>
+
+<member name='SpinButton.Update()'>
+<summary>
+Manually force an update of the spin button.
+</summary>
+</member>
+
+<member name='SpinButton'>
+<summary>
+Allows to enter or change numeric values.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="spinbutton-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkSpinButton" src="spinbutton.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Rather than having to directly type a number into a `GtkEntry`,
+`GtkSpinButton` allows the user to click on one of two arrows
+to increment or decrement the displayed value. A value can still be
+typed in, with the bonus that it can be checked to ensure it is in a
+given range.
+</para>
+<para>
+The main properties of a `GtkSpinButton` are through an adjustment.
+See the <see cref="Adjustment"/> documentation for more details about
+an adjustment's properties.
+</para>
+<para>
+Note that `GtkSpinButton` will by default make its entry large enough
+to accommodate the lower and upper bounds of the adjustment. If this
+is not desired, the automatic sizing can be turned off by explicitly
+setting <see cref="IEditable.WidthChars"/> to a value != -1.
+</para>
+<para>
+## Using a GtkSpinButton to get an integer
+</para>
+<para>
+```c
+// Provides a function to retrieve an integer value from a GtkSpinButton
+// and creates a spin button to model percentage values.
+</para>
+<para>
+int
+grab_int_value (GtkSpinButton *button,
+                gpointer       user_data)
+{
+  return gtk_spin_button_get_value_as_int (button);
+}
+</para>
+<para>
+void
+create_integer_spin_button (void)
+{
+</para>
+<para>
+  GtkWidget *window, *button;
+  GtkAdjustment *adjustment;
+</para>
+<para>
+  adjustment = gtk_adjustment_new (50.0, 0.0, 100.0, 1.0, 5.0, 0.0);
+</para>
+<para>
+  window = gtk_window_new ();
+</para>
+<para>
+  // creates the spinbutton, with no decimal places
+  button = gtk_spin_button_new (adjustment, 1.0, 0);
+  gtk_window_set_child (GTK_WINDOW (window), button);
+</para>
+<para>
+  gtk_window_present (GTK_WINDOW (window));
+}
+```
+</para>
+<para>
+## Using a GtkSpinButton to get a floating point value
+</para>
+<para>
+```c
+// Provides a function to retrieve a floating point value from a
+// GtkSpinButton, and creates a high precision spin button.
+</para>
+<para>
+float
+grab_float_value (GtkSpinButton *button,
+                  gpointer       user_data)
+{
+  return gtk_spin_button_get_value (button);
+}
+</para>
+<para>
+void
+create_floating_spin_button (void)
+{
+  GtkWidget *window, *button;
+  GtkAdjustment *adjustment;
+</para>
+<para>
+  adjustment = gtk_adjustment_new (2.500, 0.0, 5.0, 0.001, 0.1, 0.0);
+</para>
+<para>
+  window = gtk_window_new ();
+</para>
+<para>
+  // creates the spinbutton, with three decimal places
+  button = gtk_spin_button_new (adjustment, 0.001, 3);
+  gtk_window_set_child (GTK_WINDOW (window), button);
+</para>
+<para>
+  gtk_window_present (GTK_WINDOW (window));
+}
+```
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+The following signals have default keybindings:
+</para>
+<para>
+- <see cref="SpinButton.ChangeValueSignal"/>
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+spinbutton.horizontal
+├── text
+│    ├── undershoot.left
+│    ╰── undershoot.right
+├── button.down
+╰── button.up
+```
+</para>
+<para>
+```
+spinbutton.vertical
+├── button.up
+├── text
+│    ├── undershoot.left
+│    ╰── undershoot.right
+╰── button.down
+```
+</para>
+<para>
+`GtkSpinButton`s main CSS node has the name spinbutton. It creates subnodes
+for the entry and the two buttons, with these names. The button nodes have
+the style classes .up and .down. The `GtkText` subnodes (if present) are put
+below the text node. The orientation of the spin button is reflected in
+the .vertical or .horizontal style class on the main node.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkSpinButton` uses the <see cref="AccessibleRole.SpinButton"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,252 @@
+<declaration>
+
+<member name='SearchEntry.ActivatesDefault'>
+<summary>
+Whether to activate the default widget when Enter is pressed.
+</summary>
+</member>
+
+<member name='SearchEntry.InputHints'>
+<summary>
+Gets the input purpose for this instance.
+</summary>
+</member>
+
+<member name='SearchEntry.InputPurpose'>
+<summary>
+Gets the input purpose of this instance.
+</summary>
+</member>
+
+<member name='SearchEntry.KeyCaptureWidget'>
+<summary>
+Gets the widget that this instance is capturing key events from.
+</summary>
+</member>
+
+<member name='SearchEntry.PlaceholderText'>
+<summary>
+Gets the placeholder text associated with this instance.
+</summary>
+</member>
+
+<member name='SearchEntry.SearchDelay'>
+<summary>
+Get the delay to be used between the last keypress and the
+<see cref="SearchEntry.SearchChangedSignal"/> signal being emitted.
+</summary>
+<remarks>
+<para>
+The default value is 150.
+</para>
+</remarks>
+</member>
+
+<member name='SearchEntry.SearchEntry()'>
+<summary>
+Creates a `GtkSearchEntry`.
+</summary>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted when the entry is activated.
+</summary>
+<remarks>
+<para>
+The keybindings for this signal are all forms of the &lt;kbd&gt;Enter&lt;/kbd&gt; key.
+</para>
+</remarks>
+<param name="searchEntry">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='SearchEntry.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='NextMatchSignalHandler'>
+<summary>
+Emitted when the user initiates a move to the next match
+for the current search string.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+Applications should connect to it, to implement moving
+between matches.
+</para>
+<para>
+The default bindings for this signal is &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;g&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="searchEntry">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='SearchEntry.NextMatchSignal'>
+<seealso cref="NextMatchSignalHandler"/>
+</member>
+
+<member name='PreviousMatchSignalHandler'>
+<summary>
+Emitted when the user initiates a move to the previous match
+for the current search string.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+Applications should connect to it, to implement moving
+between matches.
+</para>
+<para>
+The default bindings for this signal is
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;g&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="searchEntry">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='SearchEntry.PreviousMatchSignal'>
+<seealso cref="PreviousMatchSignalHandler"/>
+</member>
+
+<member name='SearchChangedSignalHandler'>
+<summary>
+Emitted with a delay. The length of the delay can be
+changed with the <see cref="SearchEntry.SearchDelay"/>
+property.
+</summary>
+<param name="searchEntry">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='SearchEntry.SearchChangedSignal'>
+<seealso cref="SearchChangedSignalHandler"/>
+</member>
+
+<member name='SearchStartedSignalHandler'>
+<summary>
+Emitted when the user initiated a search on the entry.
+</summary>
+<param name="searchEntry">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='SearchEntry.SearchStartedSignal'>
+<seealso cref="SearchStartedSignalHandler"/>
+</member>
+
+<member name='StopSearchSignalHandler'>
+<summary>
+Emitted when the user stops a search via keyboard input.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+Applications should connect to it, to implement hiding
+the search entry in this case.
+</para>
+<para>
+The default bindings for this signal is &lt;kbd&gt;Escape&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="searchEntry">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='SearchEntry.StopSearchSignal'>
+<seealso cref="StopSearchSignalHandler"/>
+</member>
+
+<member name='SearchEntry'>
+<summary>
+A single-line text entry widget for use as a search entry.
+</summary>
+<remarks>
+<para>
+The main API for interacting with a `GtkSearchEntry` as entry
+is the `GtkEditable` interface.
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="search-entry-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkSearchEntry" src="search-entry.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It will show an inactive symbolic “find” icon when the search
+entry is empty, and a symbolic “clear” icon when there is text.
+Clicking on the “clear” icon will empty the search entry.
+</para>
+<para>
+To make filtering appear more reactive, it is a good idea to
+not react to every change in the entry text immediately, but
+only after a short delay. To support this, `GtkSearchEntry`
+emits the <see cref="SearchEntry.SearchChangedSignal"/> signal which
+can be used instead of the <see cref="IEditable.ChangedSignal"/> signal.
+</para>
+<para>
+The <see cref="SearchEntry.PreviousMatchSignal"/>,
+<see cref="SearchEntry.NextMatchSignal"/> and
+<see cref="SearchEntry.StopSearchSignal"/> signals can be used to
+implement moving between search results and ending the search.
+</para>
+<para>
+Often, `GtkSearchEntry` will be fed events by means of being
+placed inside a <see cref="SearchBar"/>. If that is not the case,
+you can use <see cref="SearchEntry.KeyCaptureWidget"/> to
+let it capture key input from another widget.
+</para>
+<para>
+`GtkSearchEntry` provides only minimal API and should be used with
+the <see cref="IEditable"/> API.
+</para>
+<para>
+## Shortcuts and Gestures
+</para>
+<para>
+The following signals have default keybindings:
+</para>
+<para>
+- <see cref="SearchEntry.ActivateSignal"/>
+- <see cref="SearchEntry.NextMatchSignal"/>
+- <see cref="SearchEntry.PreviousMatchSignal"/>
+- <see cref="SearchEntry.StopSearchSignal"/>
+</para>
+<para>
+## CSS Nodes
+</para>
+<para>
+```
+entry.search
+╰── text
+```
+</para>
+<para>
+`GtkSearchEntry` has a single CSS node with name entry that carries
+a `.search` style class, and the text node is a child of that.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`GtkSearchEntry` uses the <see cref="AccessibleRole.SearchBox"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -121,7 +121,7 @@ An item in a grid or tree grid.
 <member name='AccessibleRole.Group'>
 <summary>
 An element that groups multiple related widgets. GTK uses
-  this role for various containers, like <c>Gtk.HeaderBar</c> or <c>Gtk.Notebook</c>.
+  this role for various containers, like <see cref="HeaderBar"/> or <see cref="Notebook"/>.
 </summary>
 </member>
 

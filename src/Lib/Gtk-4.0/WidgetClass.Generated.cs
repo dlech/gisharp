@@ -1193,6 +1193,53 @@ double y);
         }
 
         /// <summary>
+        /// Installs a shortcut in @widget_class.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Every instance created for @widget_class or its subclasses will
+        /// inherit this shortcut and trigger it.
+        /// </para>
+        /// <para>
+        /// Shortcuts added this way will be triggered in the [enum@Gtk.PropagationPhase.bubble]
+        /// phase, which means they may also trigger if child widgets have focus.
+        /// </para>
+        /// <para>
+        /// This function must only be used in class initialization functions
+        /// otherwise it is not guaranteed that the shortcut will be installed.
+        /// </para>
+        /// </remarks>
+        /// <param name="widgetClass">
+        /// the class to add the shortcut to
+        /// </param>
+        /// <param name="shortcut">
+        /// the shortcut to add
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_widget_class_add_shortcut(
+        /* <type name="WidgetClass" type="GtkWidgetClass*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.WidgetClass.UnmanagedStruct* widgetClass,
+        /* <type name="Shortcut" type="GtkShortcut*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Shortcut.UnmanagedStruct* shortcut);
+        partial void CheckAddShortcutArgs(GISharp.Lib.Gtk.Shortcut shortcut);
+
+        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='WidgetClass.AddShortcut(GISharp.Lib.Gtk.Shortcut)']/*" />
+        public void AddShortcut(GISharp.Lib.Gtk.Shortcut shortcut)
+        {
+            CheckAddShortcutArgs(shortcut);
+            var widgetClass_ = (GISharp.Lib.Gtk.WidgetClass.UnmanagedStruct*)UnsafeHandle;
+            var shortcut_ = (GISharp.Lib.Gtk.Shortcut.UnmanagedStruct*)shortcut.UnsafeHandle;
+            gtk_widget_class_add_shortcut(widgetClass_, shortcut_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(shortcut);
+        }
+
+        /// <summary>
         /// Assigns an object declared in the class template XML to be set to
         /// a location on a freshly built instance’s private data, or
         /// alternatively accessible via [method@Gtk.Widget.get_template_child].
@@ -1895,6 +1942,49 @@ double y);
             {
                 resourceNameMarshaller_.Free();
             }
+        }
+
+        /// <summary>
+        /// Overrides the default scope to be used when parsing the class template.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is intended for language bindings.
+        /// </para>
+        /// <para>
+        /// Note that this must be called from a composite widget classes class
+        /// initializer after calling [method@Gtk.WidgetClass.set_template].
+        /// </para>
+        /// </remarks>
+        /// <param name="widgetClass">
+        /// a widget class
+        /// </param>
+        /// <param name="scope">
+        /// `GtkBuilderScope` to use when loading
+        ///   the class template
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_widget_class_set_template_scope(
+        /* <type name="WidgetClass" type="GtkWidgetClass*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.WidgetClass.UnmanagedStruct* widgetClass,
+        /* <type name="BuilderScope" type="GtkBuilderScope*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.BuilderScope.UnmanagedStruct* scope);
+        partial void CheckSetTemplateScopeArgs(GISharp.Lib.Gtk.IBuilderScope scope);
+
+        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='WidgetClass.SetTemplateScope(GISharp.Lib.Gtk.IBuilderScope)']/*" />
+        public void SetTemplateScope(GISharp.Lib.Gtk.IBuilderScope scope)
+        {
+            CheckSetTemplateScopeArgs(scope);
+            var widgetClass_ = (GISharp.Lib.Gtk.WidgetClass.UnmanagedStruct*)UnsafeHandle;
+            var scope_ = (GISharp.Lib.Gtk.BuilderScope.UnmanagedStruct*)scope.UnsafeHandle;
+            gtk_widget_class_set_template_scope(widgetClass_, scope_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(scope);
         }
     }
 }

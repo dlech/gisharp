@@ -11,7 +11,7 @@ properties of objects, parsing custom tags and constructing child objects.
 </para>
 <para>
 It is implemented by all widgets and many of the non-widget objects that are
-provided by GTK. The main user of this interface is <c>Gtk.Builder</c>.
+provided by GTK. The main user of this interface is <see cref="Builder"/>.
 There should be very little need for applications to call any of these
 functions directly.
 </para>
@@ -22,10 +22,98 @@ An object only needs to implement this interface if it needs to extend the
 </remarks>
 </member>
 
+<member name='IBuildableImplementation.DoAddChild(GISharp.Lib.Gtk.Builder,GISharp.Lib.GObject.Object,string?)'>
+<summary>
+Adds a child to this instance. <paramref name="type"/> is an optional string
+describing how the child should be added.
+</summary>
+<param name="builder">
+a `GtkBuilder`
+</param>
+<param name="child">
+child to add
+</param>
+<param name="type">
+kind of child or <c>null</c>
+</param>
+</member>
+
+<member name='IBuildableImplementation.DoCustomFinished(GISharp.Lib.Gtk.Builder,GISharp.Lib.GObject.Object?,string,System.IntPtr)'>
+<summary>
+Similar to gtk_buildable_parser_finished() but is
+called once for each custom tag handled by this instance.
+</summary>
+<param name="builder">
+a `GtkBuilder`
+</param>
+<param name="child">
+child object or <c>null</c> for non-child tags
+</param>
+<param name="tagname">
+the name of the tag
+</param>
+<param name="data">
+user data created in custom_tag_start
+</param>
+</member>
+
+<member name='IBuildableImplementation.DoCustomTagEnd(GISharp.Lib.Gtk.Builder,GISharp.Lib.GObject.Object?,string,System.IntPtr)'>
+<summary>
+Called at the end of each custom element handled by
+the buildable.
+</summary>
+<param name="builder">
+`GtkBuilder` used to construct this object
+</param>
+<param name="child">
+child object or <c>null</c> for non-child tags
+</param>
+<param name="tagname">
+name of tag
+</param>
+<param name="data">
+user data that will be passed in to parser functions
+</param>
+</member>
+
 <member name='IBuildableImplementation.DoGetId()'>
 <summary>
 The getter corresponding to <c>setId</c>. Implement this
   if you implement <c>setId</c>.
+</summary>
+</member>
+
+<member name='IBuildableImplementation.DoGetInternalChild(GISharp.Lib.Gtk.Builder,string)'>
+<summary>
+Retrieves the internal child called <paramref name="childname"/> of this instance object.
+</summary>
+<param name="builder">
+a `GtkBuilder`
+</param>
+<param name="childname">
+name of child
+</param>
+<returns>
+the internal child of the buildable object
+</returns>
+</member>
+
+<member name='IBuildableImplementation.DoParserFinished(GISharp.Lib.Gtk.Builder)'>
+<summary>
+Called when a builder finishes the parsing
+ of a UI definition. It is normally not necessary to implement this,
+ unless you need to perform special cleanup actions. `GtkWindow` sets
+ the `GtkWidget:visible` property here.
+</summary>
+</member>
+
+<member name='IBuildableImplementation.DoSetBuildableProperty(GISharp.Lib.Gtk.Builder,string,GISharp.Lib.GObject.Value)'>
+<summary>
+Sets a property of a buildable object.
+ It is normally not necessary to implement this, g_object_set_property()
+ is used by default. `GtkWindow` implements this to delay showing itself
+ (i.e. setting the <see cref="Widget.Visible"/> property) until the whole
+ interface is created.
 </summary>
 </member>
 

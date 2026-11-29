@@ -1,0 +1,386 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Grid.BaselineRow'>
+<summary>
+Returns which row defines the global baseline of this instance.
+</summary>
+</member>
+
+<member name='Grid.ColumnHomogeneous'>
+<summary>
+Returns whether all columns of this instance have the same width.
+</summary>
+</member>
+
+<member name='Grid.ColumnSpacing'>
+<summary>
+Returns the amount of space between the columns of this instance.
+</summary>
+</member>
+
+<member name='Grid.RowHomogeneous'>
+<summary>
+Returns whether all rows of this instance have the same height.
+</summary>
+</member>
+
+<member name='Grid.RowSpacing'>
+<summary>
+Returns the amount of space between the rows of this instance.
+</summary>
+</member>
+
+<member name='Grid.Grid()'>
+<summary>
+Creates a new grid widget.
+</summary>
+</member>
+
+<member name='Grid.Attach(GISharp.Lib.Gtk.Widget,int,int,int,int)'>
+<summary>
+Adds a widget to the grid.
+</summary>
+<remarks>
+<para>
+The position of <paramref name="child"/> is determined by <paramref name="column"/> and <paramref name="row"/>.
+The number of “cells” that <paramref name="child"/> will occupy is determined
+by <paramref name="width"/> and <paramref name="height"/>.
+</para>
+</remarks>
+<param name="child">
+the widget to add
+</param>
+<param name="column">
+the column number to attach the left side of <paramref name="child"/> to
+</param>
+<param name="row">
+the row number to attach the top side of <paramref name="child"/> to
+</param>
+<param name="width">
+the number of columns that <paramref name="child"/> will span
+</param>
+<param name="height">
+the number of rows that <paramref name="child"/> will span
+</param>
+</member>
+
+<member name='Grid.AttachNextTo(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget?,GISharp.Lib.Gtk.PositionType,int,int)'>
+<summary>
+Adds a widget to the grid.
+</summary>
+<remarks>
+<para>
+The widget is placed next to <paramref name="sibling"/>, on the side determined by
+<paramref name="side"/>. When <paramref name="sibling"/> is <c>null</c>, the widget is placed in row (for
+left or right placement) or column 0 (for top or bottom placement),
+at the end indicated by <paramref name="side"/>.
+</para>
+<para>
+Attaching widgets labeled `[1]`, `[2]`, `[3]` with `<paramref name="sibling"/> == <c>null</c>` and
+`<paramref name="side"/> == <see cref="PositionType.Left"/>` yields a layout of `[3][2][1]`.
+</para>
+</remarks>
+<param name="child">
+the widget to add
+</param>
+<param name="sibling">
+the child of this instance that <paramref name="child"/> will be placed
+  next to, or <c>null</c> to place <paramref name="child"/> at the beginning or end
+</param>
+<param name="side">
+the side of <paramref name="sibling"/> that <paramref name="child"/> is positioned next to
+</param>
+<param name="width">
+the number of columns that <paramref name="child"/> will span
+</param>
+<param name="height">
+the number of rows that <paramref name="child"/> will span
+</param>
+</member>
+
+<member name='Grid.GetChildAt(int,int)'>
+<summary>
+Gets the child of this instance whose area covers the grid
+cell at <paramref name="column"/>, <paramref name="row"/>.
+</summary>
+<param name="column">
+the left edge of the cell
+</param>
+<param name="row">
+the top edge of the cell
+</param>
+<returns>
+the child at the given position
+</returns>
+</member>
+
+<member name='Grid.GetRowBaselinePosition(int)'>
+<summary>
+Returns the baseline position of <paramref name="row"/>.
+</summary>
+<remarks>
+<para>
+See <see cref="Grid.SetRowBaselinePosition(int,GISharp.Lib.Gtk.BaselinePosition)"/>.
+</para>
+</remarks>
+<param name="row">
+a row index
+</param>
+<returns>
+the baseline position of <paramref name="row"/>
+</returns>
+</member>
+
+<member name='Grid.InsertColumn(int)'>
+<summary>
+Inserts a column at the specified position.
+</summary>
+<remarks>
+<para>
+Children which are attached at or to the right of this position
+are moved one column to the right. Children which span across this
+position are grown to span the new column.
+</para>
+</remarks>
+<param name="position">
+the position to insert the column at
+</param>
+</member>
+
+<member name='Grid.InsertNextTo(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.PositionType)'>
+<summary>
+Inserts a row or column at the specified position.
+</summary>
+<remarks>
+<para>
+The new row or column is placed next to <paramref name="sibling"/>, on the side
+determined by <paramref name="side"/>. If <paramref name="side"/> is <see cref="PositionType.Top"/> or <see cref="PositionType.Bottom"/>,
+a row is inserted. If <paramref name="side"/> is <see cref="PositionType.Left"/> of <see cref="PositionType.Right"/>,
+a column is inserted.
+</para>
+</remarks>
+<param name="sibling">
+the child of this instance that the new row or column will be
+  placed next to
+</param>
+<param name="side">
+the side of <paramref name="sibling"/> that <c>child</c> is positioned next to
+</param>
+</member>
+
+<member name='Grid.InsertRow(int)'>
+<summary>
+Inserts a row at the specified position.
+</summary>
+<remarks>
+<para>
+Children which are attached at or below this position
+are moved one row down. Children which span across this
+position are grown to span the new row.
+</para>
+</remarks>
+<param name="position">
+the position to insert the row at
+</param>
+</member>
+
+<member name='Grid.QueryChild(GISharp.Lib.Gtk.Widget,int,int,int,int)'>
+<summary>
+Queries the attach points and spans of <paramref name="child"/> inside the given `GtkGrid`.
+</summary>
+<param name="child">
+a `GtkWidget` child of this instance
+</param>
+<param name="column">
+the column used to attach the left side of <paramref name="child"/>
+</param>
+<param name="row">
+the row used to attach the top side of <paramref name="child"/>
+</param>
+<param name="width">
+the number of columns <paramref name="child"/> spans
+</param>
+<param name="height">
+the number of rows <paramref name="child"/> spans
+</param>
+</member>
+
+<member name='Grid.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child from this instance.
+</summary>
+<remarks>
+<para>
+The child must have been added with
+<see cref="Grid.Attach(GISharp.Lib.Gtk.Widget,int,int,int,int)"/> or <see cref="Grid.AttachNextTo(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.PositionType,int,int)"/>.
+</para>
+</remarks>
+<param name="child">
+the child widget to remove
+</param>
+</member>
+
+<member name='Grid.RemoveColumn(int)'>
+<summary>
+Removes a column from the grid.
+</summary>
+<remarks>
+<para>
+Children that are placed in this column are removed,
+spanning children that overlap this column have their
+width reduced by one, and children after the column
+are moved to the left.
+</para>
+</remarks>
+<param name="position">
+the position of the column to remove
+</param>
+</member>
+
+<member name='Grid.RemoveRow(int)'>
+<summary>
+Removes a row from the grid.
+</summary>
+<remarks>
+<para>
+Children that are placed in this row are removed,
+spanning children that overlap this row have their
+height reduced by one, and children below the row
+are moved up.
+</para>
+</remarks>
+<param name="position">
+the position of the row to remove
+</param>
+</member>
+
+<member name='Grid.SetRowBaselinePosition(int,GISharp.Lib.Gtk.BaselinePosition)'>
+<summary>
+Sets how the baseline should be positioned on <paramref name="row"/> of the
+grid, in case that row is assigned more space than is requested.
+</summary>
+<remarks>
+<para>
+The default baseline position is <see cref="BaselinePosition.Center"/>.
+</para>
+</remarks>
+<param name="row">
+a row index
+</param>
+<param name="pos">
+a `GtkBaselinePosition`
+</param>
+</member>
+
+<member name='Grid'>
+<summary>
+Arranges its child widgets in rows and columns.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="grid-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkGrid" src="grid.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It supports arbitrary positions and horizontal/vertical spans.
+</para>
+<para>
+Children are added using <see cref="Grid.Attach(GISharp.Lib.Gtk.Widget,int,int,int,int)"/>. They can span multiple
+rows or columns. It is also possible to add a child next to an existing
+child, using <see cref="Grid.AttachNextTo(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.PositionType,int,int)"/>. To remove a child from the
+grid, use <see cref="Grid.Remove(GISharp.Lib.Gtk.Widget)"/>.
+</para>
+<para>
+The behaviour of `GtkGrid` when several children occupy the same grid
+cell is undefined.
+</para>
+<para>
+# GtkGrid as GtkBuildable
+</para>
+<para>
+Every child in a `GtkGrid` has access to a custom <see cref="IBuildable"/>
+element, called `&lt;layout&gt;`. It can by used to specify a position in the
+grid and optionally spans. All properties that can be used in the `&lt;layout&gt;`
+element are implemented by <c>Gtk.GridLayoutChild</c>.
+</para>
+<para>
+It is implemented by `GtkWidget` using <c>Gtk.LayoutManager</c>.
+</para>
+<para>
+To showcase it, here is a simple example:
+</para>
+<para>
+```xml
+&lt;object class="GtkGrid" id="my_grid"&gt;
+  &lt;child&gt;
+    &lt;object class="GtkButton" id="button1"&gt;
+      &lt;property name="label"&gt;Button 1&lt;/property&gt;
+      &lt;layout&gt;
+        &lt;property name="column"&gt;0&lt;/property&gt;
+        &lt;property name="row"&gt;0&lt;/property&gt;
+      &lt;/layout&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+  &lt;child&gt;
+    &lt;object class="GtkButton" id="button2"&gt;
+      &lt;property name="label"&gt;Button 2&lt;/property&gt;
+      &lt;layout&gt;
+        &lt;property name="column"&gt;1&lt;/property&gt;
+        &lt;property name="row"&gt;0&lt;/property&gt;
+      &lt;/layout&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+  &lt;child&gt;
+    &lt;object class="GtkButton" id="button3"&gt;
+      &lt;property name="label"&gt;Button 3&lt;/property&gt;
+      &lt;layout&gt;
+        &lt;property name="column"&gt;2&lt;/property&gt;
+        &lt;property name="row"&gt;0&lt;/property&gt;
+        &lt;property name="row-span"&gt;2&lt;/property&gt;
+      &lt;/layout&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+  &lt;child&gt;
+    &lt;object class="GtkButton" id="button4"&gt;
+      &lt;property name="label"&gt;Button 4&lt;/property&gt;
+      &lt;layout&gt;
+        &lt;property name="column"&gt;0&lt;/property&gt;
+        &lt;property name="row"&gt;1&lt;/property&gt;
+        &lt;property name="column-span"&gt;2&lt;/property&gt;
+      &lt;/layout&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+It organizes the first two buttons side-by-side in one cell each.
+The third button is in the last column but spans across two rows.
+This is defined by the `row-span` property. The last button is
+located in the second row and spans across two columns, which is
+defined by the `column-span` property.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkGrid` uses a single CSS node with name `grid`.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+Until GTK 4.10, `GtkGrid` used the <see cref="AccessibleRole.Group"/> role.
+</para>
+<para>
+Starting from GTK 4.12, `GtkGrid` uses the <see cref="AccessibleRole.Generic"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

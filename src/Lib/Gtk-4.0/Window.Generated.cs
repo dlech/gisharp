@@ -37,6 +37,9 @@ namespace GISharp.Lib.Gtk
         [System.Diagnostics.CodeAnalysis.DisallowNullAttribute]
         public static string? DefaultIconName { get => GetDefaultIconName(); set => SetDefaultIconName(value!); }
 
+        /// <include file="Window.xmldoc" path="declaration/member[@name='Window.Toplevels']/*" />
+        public static GISharp.Lib.Gio.IListModel Toplevels { get => GetToplevels(); }
+
         /// <include file="Window.xmldoc" path="declaration/member[@name='Window.Application']/*" />
         [GISharp.Runtime.GPropertyAttribute("application")]
         public GISharp.Lib.Gtk.Application? Application { get => GetApplication(); set => SetApplication(value); }
@@ -323,6 +326,35 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_window_get_default_icon_name();
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
+            return ret;
+        }
+
+        /// <summary>
+        /// Returns the list of all existing toplevel windows.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If you want to iterate through the list and perform actions involving
+        /// callbacks that might destroy the widgets or add new ones, be aware that
+        /// the list of toplevels will change and emit the "items-changed" signal.
+        /// </para>
+        /// </remarks>
+        /// <returns>
+        /// the list
+        ///   of toplevel widgets
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.ListModel" type="GListModel*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gio.ListModel.UnmanagedStruct* gtk_window_get_toplevels();
+        static partial void CheckGetToplevelsArgs();
+
+        private static GISharp.Lib.Gio.IListModel GetToplevels()
+        {
+            CheckGetToplevelsArgs();
+            var ret_ = gtk_window_get_toplevels();
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
             return ret;
         }
 

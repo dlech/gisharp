@@ -1,0 +1,902 @@
+<declaration>
+
+<member name='Builder.CurrentObject'>
+<summary>
+Gets the current object set via <see cref="Builder.CurrentObject"/>.
+</summary>
+</member>
+
+<member name='Builder.Objects'>
+<summary>
+Gets all objects that have been constructed by this instance.
+</summary>
+<remarks>
+<para>
+Note that this function does not increment the reference
+counts of the returned objects.
+</para>
+</remarks>
+</member>
+
+<member name='Builder.Scope'>
+<summary>
+Gets the scope in use that was set via <see cref="Builder.Scope"/>.
+</summary>
+</member>
+
+<member name='Builder.TranslationDomain'>
+<summary>
+Gets the translation domain of this instance.
+</summary>
+</member>
+
+<member name='Builder.Builder()'>
+<summary>
+Creates a new empty builder object.
+</summary>
+<remarks>
+<para>
+This function is only useful if you intend to make multiple calls
+to <see cref="Builder.AddFromFile(GISharp.Runtime.Filename)"/>, <see cref="Builder.AddFromResource(string)"/>
+or <see cref="Builder.AddFromString(string,int)"/> in order to merge multiple UI
+descriptions into a single builder.
+</para>
+</remarks>
+</member>
+
+<member name='Builder.Builder(GISharp.Runtime.Filename)'>
+<summary>
+Parses the UI definition in the file <paramref name="filename"/>.
+</summary>
+<remarks>
+<para>
+If there is an error opening the file or parsing the description then
+the program will be aborted. You should only ever attempt to parse
+user interface descriptions that are shipped as part of your program.
+</para>
+</remarks>
+<param name="filename">
+filename of user interface description file
+</param>
+</member>
+
+<member name='Builder.Builder(string,int)'>
+<summary>
+Parses the UI definition in <paramref name="string"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="string"/> is <c>null</c>-terminated, then <paramref name="length"/> should be -1.
+If <paramref name="length"/> is not -1, then it is the length of <paramref name="string"/>.
+</para>
+<para>
+If there is an error parsing <paramref name="string"/> then the program will be
+aborted. You should not attempt to parse user interface description
+from untrusted sources.
+</para>
+</remarks>
+<param name="string">
+a user interface (XML) description
+</param>
+<param name="length">
+the length of <paramref name="string"/>, or -1
+</param>
+</member>
+
+<member name='Builder.NewFromResource(string)'>
+<summary>
+Parses the UI definition at <paramref name="resourcePath"/>.
+</summary>
+<remarks>
+<para>
+If there is an error locating the resource or parsing the
+description, then the program will be aborted.
+</para>
+</remarks>
+<param name="resourcePath">
+a `GResource` resource path
+</param>
+<returns>
+a `GtkBuilder` containing the described interface
+</returns>
+</member>
+
+<member name='Builder.AddFromFile(GISharp.Runtime.Filename)'>
+<summary>
+Parses a file containing a UI definition and merges it with
+the current contents of this instance.
+</summary>
+<remarks>
+<para>
+This function is useful if you need to call
+<see cref="Builder.CurrentObject"/>) to add user data to
+callbacks before loading GtkBuilder UI. Otherwise, you probably
+want <see cref="Builder.Builder(GISharp.Runtime.Filename)"/> instead.
+</para>
+<para>
+If an error occurs, 0 will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the `GTK_BUILDER_ERROR`, `G_MARKUP_ERROR` or `G_FILE_ERROR`
+domains.
+</para>
+<para>
+It’s not really reasonable to attempt to handle failures of this
+call. You should not use this function with untrusted files (ie:
+files that are not part of your application). Broken `GtkBuilder`
+files can easily crash your program, and it’s possible that memory
+was leaked leading up to the reported failure. The only reasonable
+thing to do when an error is detected is to call `g_error()`.
+</para>
+</remarks>
+<param name="filename">
+the name of the file to parse
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.AddFromResource(string)'>
+<summary>
+Parses a resource file containing a UI definition
+and merges it with the current contents of this instance.
+</summary>
+<remarks>
+<para>
+This function is useful if you need to call
+<see cref="Builder.CurrentObject"/> to add user data to
+callbacks before loading GtkBuilder UI. Otherwise, you probably
+want <see cref="Builder.NewFromResource(string)"/> instead.
+</para>
+<para>
+If an error occurs, 0 will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR, %G_MARKUP_ERROR or %G_RESOURCE_ERROR
+domain.
+</para>
+<para>
+It’s not really reasonable to attempt to handle failures of this
+call.  The only reasonable thing to do when an error is detected is
+to call g_error().
+</para>
+</remarks>
+<param name="resourcePath">
+the path of the resource file to parse
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.AddFromString(string,int)'>
+<summary>
+Parses a string containing a UI definition and merges it
+with the current contents of this instance.
+</summary>
+<remarks>
+<para>
+This function is useful if you need to call
+<see cref="Builder.CurrentObject"/> to add user data to
+callbacks before loading `GtkBuilder` UI. Otherwise, you probably
+want <see cref="Builder.Builder(string,int)"/> instead.
+</para>
+<para>
+Upon errors <c>false</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR, %G_MARKUP_ERROR or
+%G_VARIANT_PARSE_ERROR domain.
+</para>
+<para>
+It’s not really reasonable to attempt to handle failures of this
+call.  The only reasonable thing to do when an error is detected is
+to call g_error().
+</para>
+</remarks>
+<param name="buffer">
+the string to parse
+</param>
+<param name="length">
+the length of <paramref name="buffer"/> (may be -1 if <paramref name="buffer"/> is nul-terminated)
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.AddObjectsFromFile(GISharp.Runtime.Filename,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Parses a file containing a UI definition building only the
+requested objects and merges them with the current contents
+of this instance.
+</summary>
+<remarks>
+<para>
+Upon errors, 0 will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR, %G_MARKUP_ERROR or %G_FILE_ERROR
+domain.
+</para>
+<para>
+If you are adding an object that depends on an object that is not
+its child (for instance a `GtkTreeView` that depends on its
+`GtkTreeModel`), you have to explicitly list all of them in <paramref name="objectIds"/>.
+</para>
+</remarks>
+<param name="filename">
+the name of the file to parse
+</param>
+<param name="objectIds">
+nul-terminated array of objects to build
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.AddObjectsFromResource(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Parses a resource file containing a UI definition, building
+only the requested objects and merges them with the current
+contents of this instance.
+</summary>
+<remarks>
+<para>
+Upon errors, 0 will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR, %G_MARKUP_ERROR or %G_RESOURCE_ERROR
+domain.
+</para>
+<para>
+If you are adding an object that depends on an object that is not
+its child (for instance a `GtkTreeView` that depends on its
+`GtkTreeModel`), you have to explicitly list all of them in <paramref name="objectIds"/>.
+</para>
+</remarks>
+<param name="resourcePath">
+the path of the resource file to parse
+</param>
+<param name="objectIds">
+nul-terminated array of objects to build
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.AddObjectsFromString(string,int,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Parses a string containing a UI definition, building only the
+requested objects and merges them with the current contents of
+this instance.
+</summary>
+<remarks>
+<para>
+Upon errors <c>false</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR or %G_MARKUP_ERROR domain.
+</para>
+<para>
+If you are adding an object that depends on an object that is not
+its child (for instance a `GtkTreeView` that depends on its
+`GtkTreeModel`), you have to explicitly list all of them in <paramref name="objectIds"/>.
+</para>
+</remarks>
+<param name="buffer">
+the string to parse
+</param>
+<param name="length">
+the length of <paramref name="buffer"/> (may be -1 if <paramref name="buffer"/> is nul-terminated)
+</param>
+<param name="objectIds">
+nul-terminated array of objects to build
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.CreateClosure(string,GISharp.Lib.Gtk.BuilderClosureFlags,GISharp.Lib.GObject.Object?)'>
+<summary>
+Creates a closure to invoke the function called <paramref name="functionName"/>.
+</summary>
+<remarks>
+<para>
+This is using the create_closure() implementation of this instance's
+<see cref="IBuilderScope"/>.
+</para>
+<para>
+If no closure could be created, <c>null</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/>
+will be set.
+</para>
+</remarks>
+<param name="functionName">
+name of the function to look up
+</param>
+<param name="flags">
+closure creation flags
+</param>
+<param name="object">
+Object to create the closure with
+</param>
+<returns>
+A new closure for invoking <paramref name="functionName"/>
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.ExposeObject(string,GISharp.Lib.GObject.Object)'>
+<summary>
+Add <paramref name="object"/> to this instance object pool so it can be
+referenced just like any other object built by builder.
+</summary>
+<remarks>
+<para>
+Only a single object may be added using <paramref name="name"/>. However,
+it is not an error to expose the same object under multiple
+names. `<see cref="Builder.GetObject(string)"/>` may be used to determine
+if an object has already been added with <paramref name="name"/>.
+</para>
+</remarks>
+<param name="name">
+the name of the object exposed to the builder
+</param>
+<param name="object">
+the object to expose
+</param>
+</member>
+
+<member name='Builder.ExtendWithTemplate(GISharp.Lib.GObject.Object,GISharp.Runtime.GType,string,int)'>
+<summary>
+Main private entry point for building composite components
+from template XML.
+</summary>
+<remarks>
+<para>
+Most likely you do not need to call this function in applications as
+templates are handled by `GtkWidget`.
+</para>
+</remarks>
+<param name="object">
+the object that is being extended
+</param>
+<param name="templateType">
+the type that the template is for
+</param>
+<param name="buffer">
+the string to parse
+</param>
+<param name="length">
+the length of <paramref name="buffer"/> (may be -1 if <paramref name="buffer"/> is nul-terminated)
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.GetObject(string)'>
+<summary>
+Gets the object named <paramref name="name"/>.
+</summary>
+<remarks>
+<para>
+Note that this function does not increment the reference count
+of the returned object.
+</para>
+</remarks>
+<param name="name">
+name of object to get
+</param>
+<returns>
+the object named <paramref name="name"/>
+</returns>
+</member>
+
+<member name='Builder.GetTypeFromName(string)'>
+<summary>
+Looks up a type by name.
+</summary>
+<remarks>
+<para>
+This is using the virtual function that `GtkBuilder` has
+for that purpose. This is mainly used when implementing
+the `GtkBuildable` interface on a type.
+</para>
+</remarks>
+<param name="typeName">
+type name to lookup
+</param>
+<returns>
+the `GType` found for <paramref name="typeName"/> or %G_TYPE_INVALID
+  if no type was found
+</returns>
+</member>
+
+<member name='Builder.ValueFromString(GISharp.Lib.GObject.ParamSpec,string,GISharp.Lib.GObject.Value)'>
+<summary>
+Demarshals a value from a string.
+</summary>
+<remarks>
+<para>
+This function calls g_value_init() on the <paramref name="value"/> argument,
+so it need not be initialised beforehand.
+</para>
+<para>
+Can handle char, uchar, boolean, int, uint, long,
+ulong, enum, flags, float, double, string, `GdkRGBA` and
+`GtkAdjustment` type values.
+</para>
+<para>
+Upon errors <c>false</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be
+assigned a `GError` from the %GTK_BUILDER_ERROR domain.
+</para>
+</remarks>
+<param name="pspec">
+the `GParamSpec` for the property
+</param>
+<param name="string">
+the string representation of the value
+</param>
+<param name="value">
+the `GValue` to store the result in
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.ValueFromStringType(GISharp.Runtime.GType,string,GISharp.Lib.GObject.Value)'>
+<summary>
+Demarshals a value from a string.
+</summary>
+<remarks>
+<para>
+Unlike <see cref="Builder.ValueFromString(GISharp.Lib.GObject.ParamSpec,string,out GISharp.Lib.GObject.Value)"/>, this function
+takes a `GType` instead of `GParamSpec`.
+</para>
+<para>
+Calls g_value_init() on the <paramref name="value"/> argument, so it
+need not be initialised beforehand.
+</para>
+<para>
+Upon errors <c>false</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be
+assigned a `GError` from the %GTK_BUILDER_ERROR domain.
+</para>
+</remarks>
+<param name="type">
+the `GType` of the value
+</param>
+<param name="string">
+the string representation of the value
+</param>
+<param name="value">
+the `GValue` to store the result in
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder'>
+<summary>
+Reads XML descriptions of a user interface and instantiates the described objects.
+</summary>
+<remarks>
+<para>
+To create a `GtkBuilder` from a user interface description, call
+<see cref="Builder.Builder(GISharp.Runtime.Filename)"/>, <see cref="Builder.NewFromResource(string)"/>
+or <see cref="Builder.Builder(string,int)"/>.
+</para>
+<para>
+In the (unusual) case that you want to add user interface
+descriptions from multiple sources to the same `GtkBuilder` you can
+call <see cref="Builder.Builder()"/> to get an empty builder and populate it by
+(multiple) calls to <see cref="Builder.AddFromFile(GISharp.Runtime.Filename)"/>,
+<see cref="Builder.AddFromResource(string)"/> or
+<see cref="Builder.AddFromString(string,int)"/>.
+</para>
+<para>
+A `GtkBuilder` holds a reference to all objects that it has constructed
+and drops these references when it is finalized. This finalization can
+cause the destruction of non-widget objects or widgets which are not
+contained in a toplevel window. For toplevel windows constructed by a
+builder, it is the responsibility of the user to call
+<see cref="Window.Destroy()"/> to get rid of them and all the widgets
+they contain.
+</para>
+<para>
+The functions <see cref="Builder.GetObject(string)"/> and
+<see cref="Builder.Objects"/> can be used to access the widgets in
+the interface by the names assigned to them inside the UI description.
+Toplevel windows returned by these functions will stay around until the
+user explicitly destroys them with <see cref="Window.Destroy()"/>. Other
+widgets will either be part of a larger hierarchy constructed by the
+builder (in which case you should not have to worry about their lifecycle),
+or without a parent, in which case they have to be added to some container
+to make use of them. Non-widget objects need to be reffed with
+g_object_ref() to keep them beyond the lifespan of the builder.
+</para>
+<para>
+## GtkBuilder UI Definitions
+</para>
+<para>
+`GtkBuilder` parses textual descriptions of user interfaces which are
+specified in XML format. We refer to these descriptions as “GtkBuilder
+UI definitions” or just “UI definitions” if the context is clear.
+</para>
+<para>
+### Structure of UI definitions
+</para>
+<para>
+UI definition files are always encoded in UTF-8.
+</para>
+<para>
+The toplevel element is `&lt;interface&gt;`. It optionally takes a “domain”
+attribute, which will make the builder look for translated strings
+using `dgettext()` in the domain specified. This can also be done by
+calling <see cref="Builder.TranslationDomain"/> on the builder.
+For example:
+</para>
+<para>
+```xml
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;interface domain="your-app"&gt;
+  ...
+&lt;/interface&gt;
+```
+</para>
+<para>
+### Requirements
+</para>
+<para>
+The target toolkit version(s) are described by `&lt;requires&gt;` elements,
+the “lib” attribute specifies the widget library in question (currently
+the only supported value is “gtk”) and the “version” attribute specifies
+the target version in the form “`&lt;major&gt;`.`&lt;minor&gt;`”. `GtkBuilder` will
+error out if the version requirements are not met. For example:
+</para>
+<para>
+```xml
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;interface domain="your-app"&gt;
+  &lt;requires lib="gtk" version="4.0" /&gt;
+&lt;/interface&gt;
+```
+</para>
+<para>
+### Objects
+</para>
+<para>
+Objects are defined as children of the `&lt;interface&gt;` element.
+</para>
+<para>
+Objects are described by `&lt;object&gt;` elements, which can contain
+`&lt;property&gt;` elements to set properties, `&lt;signal&gt;` elements which
+connect signals to handlers, and `&lt;child&gt;` elements, which describe
+child objects.
+</para>
+<para>
+Typically, the specific kind of object represented by an `&lt;object&gt;`
+element is specified by the “class” attribute. If the type has not
+been loaded yet, GTK tries to find the `get_type()` function from the
+class name by applying heuristics. This works in most cases, but if
+necessary, it is possible to specify the name of the `get_type()`
+function explicitly with the "type-func" attribute. If your UI definition
+is referencing internal types, you should make sure to call
+`g_type_ensure()` for each object type before parsing the UI definition.
+</para>
+<para>
+Objects may be given a name with the “id” attribute, which allows the
+application to retrieve them from the builder with
+<see cref="Builder.GetObject(string)"/>. An id is also necessary to use the
+object as property value in other parts of the UI definition. GTK
+reserves ids starting and ending with `___` (three consecutive
+underscores) for its own purposes.
+</para>
+<para>
+### Properties
+</para>
+<para>
+Setting properties of objects is pretty straightforward with the
+`&lt;property&gt;` element: the “name” attribute specifies the name of the
+property, and the content of the element specifies the value:
+</para>
+<para>
+```xml
+&lt;object class="GtkButton"&gt;
+  &lt;property name="label"&gt;Hello, world&lt;/property&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+If the “translatable” attribute is set to a true value, GTK uses
+`gettext()` (or `dgettext()` if the builder has a translation domain set)
+to find a translation for the value. This happens before the value
+is parsed, so it can be used for properties of any type, but it is
+probably most useful for string properties. It is also possible to
+specify a context to disambiguate short strings, and comments which
+may help the translators:
+</para>
+<para>
+```xml
+&lt;object class="GtkButton"&gt;
+  &lt;property name="label"
+            translatable="yes"
+            context="button"
+            comments="A classic"&gt;Hello, world&lt;/property&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+The xgettext tool that is part of gettext can extract these strings,
+but note that it only looks for translatable="yes".
+</para>
+<para>
+`GtkBuilder` can parse textual representations for the most common
+property types:
+</para>
+<para>
+- characters
+- strings
+- integers
+- floating-point numbers
+- booleans (strings like “TRUE”, “t”, “yes”, “y”, “1” are interpreted
+  as true values, strings like “FALSE”, “f”, “no”, “n”, “0” are interpreted
+  as false values)
+- string lists (separated by newlines)
+- enumeration types (can be specified by their full C identifier their short
+  name used when registering the enumeration type, or their integer value)
+- flag types (can be specified by their C identifier or short name,
+  optionally combined with “|” for bitwise OR, or a single integer value
+  e.g., “GTK_INPUT_HINT_EMOJI|GTK_INPUT_HINT_LOWERCASE”, or “emoji|lowercase” or 520).
+- colors (in the format understood by <see cref="Gdk.Rgba.Parse(string)"/>)
+- transforms (in the format understood by <c>Gsk.Transform.parse</c>)
+- Pango attribute lists (in the format understood by <c>Pango.AttrList.to_string</c>)
+- Pango tab arrays (in the format understood by <c>Pango.TabArray.to_string</c>)
+- Pango font descriptions (in the format understood by <c>Pango.FontDescription.from_string</c>)
+- `GVariant` (in the format understood by <c>GLib.Variant.parse</c>)
+- textures (can be specified as an object id, a resource path or a filename of an image file to load relative to the Builder file or the CWD if <see cref="Builder.AddFromString(string,int)"/> was used)
+- GFile (like textures, can be specified as an object id, a URI or a filename of a file to load relative to the Builder file or the CWD if <see cref="Builder.AddFromString(string,int)"/> was used)
+</para>
+<para>
+Objects can be referred to by their name and by default refer to
+objects declared in the local XML fragment and objects exposed via
+<see cref="Builder.ExposeObject(string,GISharp.Lib.GObject.Object)"/>. In general, `GtkBuilder` allows
+forward references to objects declared in the local XML; an object
+doesn’t have to be constructed before it can be referred to. The
+exception to this rule is that an object has to be constructed before
+it can be used as the value of a construct-only property.
+</para>
+<para>
+### Child objects
+</para>
+<para>
+Many widgets have properties for child widgets, such as
+<see cref="Expander.Child"/>. In this case, the preferred way to
+specify the child widget in a ui file is to simply set the property:
+</para>
+<para>
+```xml
+&lt;object class="GtkExpander"&gt;
+  &lt;property name="child"&gt;
+    &lt;object class="GtkLabel"&gt;
+    ...
+    &lt;/object&gt;
+  &lt;/property&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+Generic containers that can contain an arbitrary number of children,
+such as <see cref="Box"/> instead use the `&lt;child&gt;` element. A `&lt;child&gt;`
+element contains an `&lt;object&gt;` element which describes the child object.
+Most often, child objects are widgets inside a container, but they can
+also be, e.g., actions in an action group, or columns in a tree model.
+</para>
+<para>
+Any object type that implements the <see cref="IBuildable"/> interface can
+specify how children may be added to it. Since many objects and widgets that
+are included with GTK already implement the `GtkBuildable` interface,
+typically child objects can be added using the `&lt;child&gt;` element without
+having to be concerned about the underlying implementation.
+</para>
+<para>
+See the [`GtkWidget` documentation](class.Widget.html#gtkwidget-as-gtkbuildable)
+for many examples of using `GtkBuilder` with widgets, including setting
+child objects using the `&lt;child&gt;` element.
+</para>
+<para>
+A noteworthy special case to the general rule that only objects implementing
+`GtkBuildable` may specify how to handle the `&lt;child&gt;` element is that
+`GtkBuilder` provides special support for adding objects to a
+<c>Gio.ListStore</c> by using the `&lt;child&gt;` element. For instance:
+</para>
+<para>
+```xml
+&lt;object class="GListStore"&gt;
+  &lt;property name="item-type"&gt;MyObject&lt;/property&gt;
+  &lt;child&gt;
+    &lt;object class="MyObject" /&gt;
+  &lt;/child&gt;
+  ...
+&lt;/object&gt;
+```
+</para>
+<para>
+### Property bindings
+</para>
+<para>
+It is also possible to bind a property value to another object's
+property value using the attributes "bind-source" to specify the
+source object of the binding, and optionally, "bind-property" and
+"bind-flags" to specify the source property and source binding flags
+respectively. Internally, `GtkBuilder` implements this using
+<see cref="GObject.Binding"/> objects.
+</para>
+<para>
+For instance, in the example below the “label” property of the
+`bottom_label` widget is bound to the “label” property of the
+`top_button` widget:
+</para>
+<para>
+```xml
+&lt;object class="GtkBox"&gt;
+  &lt;property name="orientation"&gt;vertical&lt;/property&gt;
+  &lt;child&gt;
+    &lt;object class="GtkButton" id="top_button"&gt;
+      &lt;property name="label"&gt;Hello, world&lt;/property&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+  &lt;child&gt;
+    &lt;object class="GtkLabel" id="bottom_label"&gt;
+      &lt;property name="label"
+                bind-source="top_button"
+                bind-property="label"
+                bind-flags="sync-create" /&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+For more information, see the documentation of the
+<see cref="GObject.Object.BindProperty(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags)"/> method.
+</para>
+<para>
+Please note that another way to set up bindings between objects in .ui files
+is to use the `GtkExpression` methodology. See the
+[`GtkExpression` documentation](class.Expression.html#gtkexpression-in-ui-files)
+for more information.
+</para>
+<para>
+### Internal children
+</para>
+<para>
+Sometimes it is necessary to refer to widgets which have implicitly
+been constructed by GTK as part of a composite widget, to set
+properties on them or to add further children (e.g. the content area
+of a `GtkDialog`). This can be achieved by setting the “internal-child”
+property of the `&lt;child&gt;` element to a true value. Note that `GtkBuilder`
+still requires an `&lt;object&gt;` element for the internal child, even if it
+has already been constructed.
+</para>
+<para>
+### Specialized children
+</para>
+<para>
+A number of widgets have different places where a child can be added
+(e.g. tabs vs. page content in notebooks). This can be reflected in
+a UI definition by specifying the “type” attribute on a `&lt;child&gt;`
+The possible values for the “type” attribute are described in the
+sections describing the widget-specific portions of UI definitions.
+</para>
+<para>
+### Signal handlers and function pointers
+</para>
+<para>
+Signal handlers are set up with the `&lt;signal&gt;` element. The “name”
+attribute specifies the name of the signal, and the “handler” attribute
+specifies the function to connect to the signal.
+</para>
+<para>
+```xml
+&lt;object class="GtkButton" id="hello_button"&gt;
+  &lt;signal name="clicked" handler="hello_button__clicked" /&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+The remaining attributes, “after”, “swapped” and “object”, have the
+same meaning as the corresponding parameters of the
+<c>GObject.signal_connect_object</c> or <c>GObject.signal_connect_data</c>
+functions:
+</para>
+<para>
+- “after” matches the `G_CONNECT_AFTER` flag, and will ensure that the
+  handler is called after the default class closure for the signal
+- “swapped” matches the `G_CONNECT_SWAPPED` flag, and will swap the
+  instance and closure arguments when invoking the signal handler
+- “object” will bind the signal handler to the lifetime of the object
+  referenced by the attribute
+</para>
+<para>
+By default "swapped" will be set to "yes" if not specified otherwise, in
+the case where "object" is set, for convenience. A “last_modification_time”
+attribute is also allowed, but it does not have a meaning to the builder.
+</para>
+<para>
+When compiling applications for Windows, you must declare signal callbacks
+with the `G_MODULE_EXPORT` decorator, or they will not be put in the symbol
+table:
+</para>
+<para>
+```c
+G_MODULE_EXPORT void
+hello_button__clicked (GtkButton *button,
+                       gpointer data)
+{
+  // ...
+}
+```
+</para>
+<para>
+On Linux and Unix, this is not necessary; applications should instead
+be compiled with the `-Wl,--export-dynamic` argument inside their compiler
+flags, and linked against `gmodule-export-2.0`.
+</para>
+<para>
+## Example UI Definition
+</para>
+<para>
+```xml
+&lt;interface&gt;
+  &lt;object class="GtkDialog" id="dialog1"&gt;
+    &lt;child internal-child="content_area"&gt;
+      &lt;object class="GtkBox"&gt;
+        &lt;child internal-child="action_area"&gt;
+          &lt;object class="GtkBox"&gt;
+            &lt;child&gt;
+              &lt;object class="GtkButton" id="ok_button"&gt;
+                &lt;property name="label" translatable="yes"&gt;_Ok&lt;/property&gt;
+                &lt;property name="use-underline"&gt;True&lt;/property&gt;
+                &lt;signal name="clicked" handler="ok_button_clicked"/&gt;
+              &lt;/object&gt;
+            &lt;/child&gt;
+          &lt;/object&gt;
+        &lt;/child&gt;
+      &lt;/object&gt;
+    &lt;/child&gt;
+  &lt;/object&gt;
+&lt;/interface&gt;
+```
+</para>
+<para>
+## Using GtkBuildable for extending UI definitions
+</para>
+<para>
+Objects can implement the <see cref="IBuildable"/> interface to add custom
+elements and attributes to the XML. Typically, any extension will be
+documented in each type that implements the interface.
+</para>
+<para>
+## Menus
+</para>
+<para>
+In addition to objects with properties that are created with `&lt;object&gt;` and
+`&lt;property&gt;` elements, `GtkBuilder` also allows to parse XML menu definitions
+as used by <c>Gio.Menu</c> when exporting menu models over D-Bus, and as
+described in the <see cref="PopoverMenu"/> documentation. Menus can be defined
+as toplevel elements, or as property values for properties of type `GMenuModel`.
+</para>
+<para>
+## Templates
+</para>
+<para>
+When describing a <see cref="Widget"/>, you can use the `&lt;template&gt;` tag to
+describe a UI bound to a specific widget type. GTK will automatically load
+the UI definition when instantiating the type, and bind children and
+signal handlers to instance fields and function symbols.
+</para>
+<para>
+For more information, see the [`GtkWidget` documentation](class.Widget.html#building-composite-widgets-from-template-xml)
+for details.
+</para>
+</remarks>
+</member>
+
+</declaration>

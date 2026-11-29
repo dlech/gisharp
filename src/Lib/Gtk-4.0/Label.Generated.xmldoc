@@ -281,6 +281,52 @@ the instance on which the signal was invoked
 <seealso cref="CopyClipboardSignalHandler"/>
 </member>
 
+<member name='MoveCursorSignalHandler'>
+<summary>
+Gets emitted when the user initiates a cursor movement.
+</summary>
+<remarks>
+<para>
+The `::move-cursor` signal is a [keybinding signal](class.SignalAction.html).
+If the cursor is not visible in <c>entry</c>, this signal causes the viewport to
+be moved instead.
+</para>
+<para>
+Applications should not connect to it, but may emit it with
+<c>GObject.signal_emit_by_name</c> if they need to control
+the cursor programmatically.
+</para>
+<para>
+The default bindings for this signal come in two variants, the
+variant with the &lt;kbd&gt;Shift&lt;/kbd&gt; modifier extends the selection,
+the variant without the &lt;kbd&gt;Shift&lt;/kbd&gt; modifier does not.
+There are too many key combinations to list them all here.
+</para>
+<para>
+- &lt;kbd&gt;←&lt;/kbd&gt;, &lt;kbd&gt;→&lt;/kbd&gt;, &lt;kbd&gt;↑&lt;/kbd&gt;, &lt;kbd&gt;↓&lt;/kbd&gt;
+  move by individual characters/lines
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;←&lt;/kbd&gt;, etc. move by words/paragraphs
+- &lt;kbd&gt;Home&lt;/kbd&gt; and &lt;kbd&gt;End&lt;/kbd&gt; move to the ends of the buffer
+</para>
+</remarks>
+<param name="label">
+the instance on which the signal was invoked
+</param>
+<param name="step">
+the granularity of the move, as a `GtkMovementStep`
+</param>
+<param name="count">
+the number of <paramref name="step"/> units to move
+</param>
+<param name="extendSelection">
+true if the move should extend the selection
+</param>
+</member>
+
+<member name='Label.MoveCursorSignal'>
+<seealso cref="MoveCursorSignalHandler"/>
+</member>
+
 <member name='Label.NewWithMnemonic(string?)'>
 <summary>
 Creates a new label with the given text inside it, and a mnemonic.
@@ -454,7 +500,7 @@ Displays a small amount of text.
 </summary>
 <remarks>
 <para>
-Most labels are used to label another widget (such as an <c>Entry</c>).
+Most labels are used to label another widget (such as an <see cref="Entry"/>).
 </para>
 <para>
 &lt;picture&gt;
@@ -482,7 +528,7 @@ Additionally, the following signals have default keybindings:
 <para>
 - <see cref="Label.ActivateCurrentLinkSignal"/>
 - <see cref="Label.CopyClipboardSignal"/>
-- <c>Gtk.Label::move-cursor</c>
+- <see cref="Label.MoveCursorSignal"/>
 </para>
 <para>
 ## Actions
@@ -605,7 +651,7 @@ GtkWidget *button = gtk_button_new_with_mnemonic ("_Hello");
 </para>
 <para>
 To create a mnemonic for a widget alongside the label, such as a
-<c>Gtk.Entry</c>, you have to point the label at the entry with
+<see cref="Entry"/>, you have to point the label at the entry with
 <see cref="Label.MnemonicWidget"/>:
 </para>
 <para>

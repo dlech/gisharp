@@ -26,13 +26,13 @@ the widget contains a `GdkPaintable`
 
 <member name='ImageType'>
 <summary>
-Describes the image data representation used by a <c>Gtk.Image</c>.
+Describes the image data representation used by a <see cref="Image"/>.
 </summary>
 <remarks>
 <para>
 If you want to get the image from the widget, you can only get the
-currently-stored representation; for instance, if the gtk_image_get_storage_type()
-returns <see cref="ImageType.Paintable"/>, then you can call gtk_image_get_paintable().
+currently-stored representation; for instance, if the <see cref="Image.StorageType"/>
+returns <see cref="ImageType.Paintable"/>, then you can call <see cref="Image.Paintable"/>.
 </para>
 <para>
 For empty images, you can request any storage type (call any of the "get"

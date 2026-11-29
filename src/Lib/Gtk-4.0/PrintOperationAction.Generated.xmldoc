@@ -33,7 +33,7 @@ Determines what action the print operation should perform.
 </summary>
 <remarks>
 <para>
-A parameter of this typs is passed to <c>Gtk.PrintOperation.run</c>.
+A parameter of this typs is passed to <see cref="PrintOperation.Run(GISharp.Lib.Gtk.PrintOperationAction,GISharp.Lib.Gtk.Window)"/>.
 </para>
 </remarks>
 </member>

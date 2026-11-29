@@ -1,0 +1,74 @@
+<declaration>
+
+<member name='NotebookPage.Detachable'>
+<summary>
+Whether the tab is detachable.
+</summary>
+</member>
+
+<member name='NotebookPage.Menu'>
+<summary>
+The label widget displayed in the child's menu entry.
+</summary>
+</member>
+
+<member name='NotebookPage.MenuLabel'>
+<summary>
+The text of the menu widget.
+</summary>
+</member>
+
+<member name='NotebookPage.Position'>
+<summary>
+The index of the child in the parent.
+</summary>
+</member>
+
+<member name='NotebookPage.Reorderable'>
+<summary>
+Whether the tab is reorderable by user action.
+</summary>
+</member>
+
+<member name='NotebookPage.Tab'>
+<summary>
+The tab widget for this page.
+</summary>
+</member>
+
+<member name='NotebookPage.TabExpand'>
+<summary>
+Whether to expand the child's tab.
+</summary>
+</member>
+
+<member name='NotebookPage.TabFill'>
+<summary>
+Whether the child's tab should fill the allocated area.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='NotebookPage.TabLabel'>
+<summary>
+The text of the tab widget.
+</summary>
+</member>
+
+<member name='NotebookPage.Child'>
+<summary>
+Returns the notebook child to which this instance belongs.
+</summary>
+</member>
+
+<member name='NotebookPage'>
+<summary>
+An auxiliary object used by `GtkNotebook`.
+</summary>
+</member>
+
+</declaration>
