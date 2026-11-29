@@ -1,0 +1,8 @@
+# Image
+
+# new() from an icon name and new() from a resource would both be
+# Image(string), which a string (and null) would call rather than new() from
+# a file name (Image(Filename))
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:class[@name='Image']/gi:constructor[@name='new_from_icon_name' or @name='new_from_resource']

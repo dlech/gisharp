@@ -1,0 +1,6 @@
+# ToggleButton
+
+# new() with a label and new() with a mnemonic would both be ToggleButton(string)
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:class[@name='ToggleButton']/gi:constructor[@name='new_with_mnemonic']

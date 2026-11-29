@@ -1,0 +1,7 @@
+# Gesture
+
+# the method would have the name of the property of get_group()
+- !set-attribute
+  name: gs:managed-name
+  value: GroupWith
+  xpath: gi:repository/gi:namespace/gi:class[@name='Gesture']/gi:method[@name='group']

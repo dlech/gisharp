@@ -1,0 +1,11 @@
+# MenuButton
+
+# the property would hide Widget.Direction, which is the text direction
+- !set-attribute
+  name: gs:managed-name
+  value: GetArrowDirection
+  xpath: gi:repository/gi:namespace/gi:class[@name='MenuButton']/gi:method[@name='get_direction']
+- !set-attribute
+  name: gs:managed-name
+  value: SetArrowDirection
+  xpath: gi:repository/gi:namespace/gi:class[@name='MenuButton']/gi:method[@name='set_direction']

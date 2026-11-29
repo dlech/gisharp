@@ -1,0 +1,12 @@
+# BuilderScope
+
+# GtkBuilder passes NULL if the signal handler has no object, which the GIR
+# does not say
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:interface[@name='BuilderScope']/gi:virtual-method[@name='create_closure']/gi:parameters/gi:parameter[@name='object']
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='BuilderScopeInterface']/gi:field[@name='create_closure']/gi:callback/gi:parameters/gi:parameter[@name='object']

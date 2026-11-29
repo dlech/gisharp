@@ -1,0 +1,6 @@
+# Expander
+
+# new() with a label and new() with a mnemonic would both be Expander(string)
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:class[@name='Expander']/gi:constructor[@name='new_with_mnemonic']

@@ -1,0 +1,12 @@
+# Buildable
+
+# an implementation returns NULL if it has no internal child of the name
+# (GtkBuilder handles it), which the GIR does not say
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Buildable']/gi:virtual-method[@name='get_internal_child']/gi:return-value
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='BuildableIface']/gi:field[@name='get_internal_child']/gi:callback/gi:return-value

@@ -1,0 +1,8 @@
+# TextIter
+
+# there is no hash function to go with Equals(), and an iterator changes
+# when it moves
+- !set-attribute
+  name: gs:equal
+  value: 0
+  xpath: gi:repository/gi:namespace/gi:record[@name='TextIter']/gi:method[@name='equal']

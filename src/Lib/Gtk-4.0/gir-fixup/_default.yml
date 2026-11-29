@@ -3,6 +3,7 @@
 # added here.
 - !generate
   names:
+    - AboutDialog
     - Accessible
     - accessible_property_init_value
     - accessible_relation_init_value
@@ -25,6 +26,9 @@
     - AccessibleTristate
     - Actionable
     - ActionableInterface
+    - ActionBar
+    - Adjustment
+    - AdjustmentClass
     - Align
     - Application
     - ApplicationClass
@@ -40,16 +44,25 @@
     - BoxClass
     - Buildable
     - BuildableIface
+    - Builder
     - builder_error_quark
+    - BuilderClass
     - BuilderClosureFlags
     - BuilderError
+    - BuilderScope
+    - BuilderScopeInterface
     - Button
     - ButtonClass
     - ButtonsType
+    - Calendar
     - CellRendererAccelMode
     - CellRendererMode
+    - CellEditable
+    - CellEditableIface
     - CellRendererState
     - check_version
+    - CheckButton
+    - CheckButtonClass
     - Collation
     - constraint_vfl_parser_error_quark
     - ConstraintAttribute
@@ -62,6 +75,8 @@
     - CornerType
     - CssParserError
     - CssParserWarning
+    - CssProvider
+    - CssProviderClass
     - DebugFlags
     - DeleteType
     - dialog_error_quark
@@ -69,28 +84,54 @@
     - DialogFlags
     - DirectionType
     - disable_setlocale
+    - DragSource
+    - DragSourceClass
+    - DropTarget
+    - DropTargetClass
+    - Editable
+    - EditableInterface
     - EditableProperties
+    - Entry
+    - EntryClass
     - EntryIconPosition
+    - EventController
+    - EventControllerClass
     - EventControllerScrollFlags
     - EventSequenceState
+    - Expander
     - file_chooser_error_quark
     - FileChooserAction
     - FileChooserError
     - FilterChange
     - FilterMatch
+    - FlowBox
     - FontChooserLevel
     - FontLevel
+    - Frame
+    - FrameClass
+    - Gesture
+    - GestureClass
+    - GestureClick
+    - GestureClickClass
+    - GestureSingle
+    - GestureSingleClass
     - get_binary_age
     - get_debug_flags
     - get_interface_age
     - get_major_version
     - get_micro_version
     - get_minor_version
+    - Grid
+    - GridClass
+    - HeaderBar
     - icon_theme_error_quark
     - IconLookupFlags
+    - IconPaintable
+    - IconPaintableClass
     - IconSize
     - IconThemeError
     - IconViewDropPosition
+    - Image
     - ImageType
     - init
     - init_check
@@ -100,16 +141,32 @@
     - INTERFACE_AGE
     - is_initialized
     - Justification
+    - KeyvalTrigger
+    - KeyvalTriggerClass
     - Label
+    - LevelBar
     - LevelBarMode
     - License
+    - LinkButton
+    - ListBox
+    - ListBoxRow
+    - ListBoxRowClass
     - MAJOR_VERSION
+    - MediaFile
+    - MediaFileClass
+    - MediaStream
+    - MediaStreamClass
+    - MenuButton
     - MessageType
     - MICRO_VERSION
     - MINOR_VERSION
     - MovementStep
+    - NamedAction
+    - NamedActionClass
     - Native
     - NativeInterface
+    - Notebook
+    - NotebookPage
     - NotebookTab
     - NumberUpLayout
     - Ordering
@@ -118,68 +175,133 @@
     - OrientableIface
     - Orientation
     - Overflow
+    - Overlay
     - PackType
     - PadActionType
     - PageOrientation
     - PageSet
     - PanDirection
+    - Paned
+    - PasswordEntry
+    - PasswordEntryClass
     - PickFlags
+    - Picture
+    - PictureClass
     - PolicyType
+    - Popover
+    - PopoverClass
+    - PopoverMenu
+    - PopoverMenuBar
     - PopoverMenuFlags
     - PositionType
     - print_error_quark
     - PrintCapabilities
+    - PrintContext
     - PrintDuplex
     - PrintError
+    - PrintOperation
     - PrintOperationAction
+    - PrintOperationClass
+    - PrintOperationPreview
+    - PrintOperationPreviewIface
     - PrintOperationResult
     - PrintPages
     - PrintQuality
     - PrintStatus
     - PRIORITY_RESIZE
+    - ProgressBar
     - PropagationLimit
     - PropagationPhase
+    - Range
+    - RangeClass
     - recent_manager_error_quark
     - RecentManagerError
     - ResponseType
+    - Revealer
     - RevealerTransitionType
     - Root
     - RootInterface
+    - Scale
+    - ScaleButton
+    - ScaleButtonClass
+    - ScaleClass
+    - Scrollable
+    - ScrollableInterface
     - ScrollablePolicy
+    - ScrolledWindow
     - ScrollStep
     - ScrollType
+    - SearchBar
+    - SearchEntry
     - SelectionMode
     - SensitivityType
+    - Separator
     - set_debug_flags
+    - Settings
+    - Shortcut
+    - ShortcutAction
+    - ShortcutActionClass
     - ShortcutActionFlags
+    - ShortcutClass
+    - ShortcutController
+    - ShortcutControllerClass
     - ShortcutManager
     - ShortcutManagerInterface
     - ShortcutScope
+    - ShortcutTrigger
+    - ShortcutTriggerClass
     - ShortcutType
+    - SizeGroup
     - SizeGroupMode
     - SizeRequestMode
     - SorterChange
     - SorterOrder
     - SortType
+    - SpinButton
     - SpinButtonUpdatePolicy
+    - Spinner
     - SpinType
+    - Stack
+    - StackPage
+    - StackSidebar
+    - StackSwitcher
     - StackTransitionType
     - StateFlags
     - StringFilterMatchMode
     - StyleContextPrintFlags
+    - StyleProvider
+    - Svg
+    - SvgClass
+    - Switch
+    - SymbolicPaintable
+    - SymbolicPaintableInterface
     - SystemSetting
+    - TextBuffer
+    - TextBufferClass
     - TextDirection
     - TextExtendSelection
+    - TextIter
     - TextSearchFlags
+    - TextTag
+    - TextTagClass
+    - TextTagTable
+    - TextView
+    - TextViewClass
     - TextViewLayer
     - TextWindowType
+    - ToggleButton
+    - ToggleButtonClass
     - TreeModelFlags
     - TreeViewColumnSizing
     - TreeViewDropPosition
     - TreeViewGridLines
     - Unit
+    - Video
+    - VideoClass
     - Widget
     - WidgetClass
+    - WidgetPaintable
+    - WidgetPaintableClass
     - Window
     - WindowClass
     - WrapMode
@@ -187,14 +309,6 @@
   name: introspectable
   value: 0
   xpath: gi:repository/gi:namespace/glib:boxed[@glib:name='TreeRowData']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace[@name='Gtk']/gi:interface[@name='AccessibleRange']
-- !set-attribute
-  name: introspectable
-  value: 0
-  xpath: gi:repository/gi:namespace[@name='Gtk']/gi:record[@name='AccessibleRangeInterface']
 - !set-attribute
   name: introspectable
   value: 0
