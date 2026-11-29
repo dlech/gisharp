@@ -23,7 +23,8 @@ namespace GISharp.CodeGen.Syntax
         {
             var list = List<MemberDeclarationSyntax>();
 
-            foreach (var signal in implements.Interface.Signals)
+            // (not ones that failed, e.g. for a parameter whose type is not generated)
+            foreach (var signal in implements.Interface.Signals.Where(x => !x.IsNotGenerated()))
             {
                 list = list.Add(signal.GetImplementsEventDeclaration());
             }

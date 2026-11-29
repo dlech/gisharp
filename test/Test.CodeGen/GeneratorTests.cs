@@ -72,6 +72,13 @@ namespace GISharp.Test.CodeGen
                       <glib:signal name="invalidate" when="last">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                       </glib:signal>
+                      <!-- a signal with a type that can't be resolved -->
+                      <glib:signal name="resize" when="last">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="size" transfer-ownership="none"><type name="Missing"/></parameter>
+                        </parameters>
+                      </glib:signal>
                     </interface>
                     <record name="PaintableInterface" c:type="TestPaintableInterface" glib:is-gtype-struct-for="Paintable">
                       <!-- a virtual method with a bool passed by reference -->
@@ -393,6 +400,28 @@ namespace GISharp.Test.CodeGen
             // not again in the subclass
             var memoryTexture = ns.Classes.Single(x => x.GirName == "MemoryTexture");
             Assert.That(getEvents(memoryTexture), Does.Not.Contain("InvalidateSignal"));
+        }
+
+        static string[] GetEvents(Class @class) =>
+            @class
+                .GetClassMembers()
+                .OfType<EventDeclarationSyntax>()
+                .Select(x => x.Identifier.Text)
+                .ToArray();
+
+        [Test]
+        public void TestSignalOfInterfaceThatIsNotGenerated()
+        {
+            var ns = NewNamespace();
+            var paintable = (Interface)ns.AllTypes.Single(x => x.GirName == "Paintable");
+            // (as when the interface was generated)
+            paintable.Signals.GetMemberDeclarations();
+            var resize = paintable.Signals.Single(x => x.GirName == "resize");
+            Assert.That(resize.IsNotGenerated(), Is.True);
+            // it would refer to the handler delegate of the interface
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            Assert.That(GetEvents(texture), Does.Not.Contain("ResizeSignal"));
+            Assert.That(GetEvents(texture), Does.Contain("InvalidateSignal"));
         }
     }
 }
