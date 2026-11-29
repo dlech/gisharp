@@ -704,5 +704,20 @@ namespace GISharp.Test.CodeGen
                 Is.EqualTo("<see cref=\"Paintable.extension(IPaintable).Alignment\"/>")
             );
         }
+
+        [Test]
+        public void TestObsoleteWarningsInGeneratedCode()
+        {
+            var ns = NewNamespace();
+            var repository = (Repository)ns.ParentNode;
+            foreach (var (_, unit) in repository.GetCompilationUnits())
+            {
+                // generated code wraps obsolete API, which is not using it
+                Assert.That(
+                    unit.ToFullString(),
+                    Does.Contain("#pragma warning disable CS0612, CS0618")
+                );
+            }
+        }
     }
 }
