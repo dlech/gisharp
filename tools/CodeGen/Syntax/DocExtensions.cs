@@ -247,7 +247,15 @@ namespace GISharp.CodeGen.Syntax
                             && !field.IsNotGenerated()
                         )
                         {
-                            builder.Replace(p.Value, $"<see cref=\"{field.ManagedName}\"/>");
+                            // plain structs and unions have the fields as private
+                            // members (camelCase), the others have them in
+                            // UnmanagedStruct, e.g. GtkTreeIter
+                            var fieldCref = declaringType
+                                is Union
+                                    or Record { IsDisguised: false, IsGTypeStructFor: null }
+                                ? field.ManagedName.ToCamelCase()
+                                : $"UnmanagedStruct.{field.ManagedName}";
+                            builder.Replace(p.Value, $"<see cref=\"{fieldCref}\"/>");
                             continue;
                         }
 

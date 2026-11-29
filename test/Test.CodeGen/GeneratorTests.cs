@@ -28,6 +28,7 @@ namespace GISharp.Test.CodeGen
                   <namespace name="Gen" version="1.0" shared-library="libtest.so.0" c:identifier-prefixes="Test" c:symbol-prefixes="test">
                     <!-- a boxed type whose managed name is not its GIR name -->
                     <record name="RGBA" c:type="TestRGBA" glib:type-name="TestRGBA" glib:get-type="test_rgba_get_type" c:symbol-prefix="rgba">
+                      <doc xml:space="preserve">A color with a @red component.</doc>
                       <field name="red" writable="1"><type name="gfloat"/></field>
                       <!-- an override of object.ToString() that is deprecated -->
                       <method name="to_string" c:identifier="test_rgba_to_string" deprecated="1" deprecated-version="1.2">
@@ -69,6 +70,7 @@ namespace GISharp.Test.CodeGen
                     </callback>
                     <!-- a plain struct -->
                     <record name="Point" c:type="TestPoint">
+                      <doc xml:space="preserve">A point with an @x coordinate.</doc>
                       <field name="x" writable="1"><type name="gint"/></field>
                     </record>
                     <interface name="Paintable" c:symbol-prefix="paintable" c:type="TestPaintable" glib:type-name="TestPaintable" glib:get-type="test_paintable_get_type" glib:type-struct="PaintableInterface">
@@ -709,6 +711,24 @@ namespace GISharp.Test.CodeGen
             Assert.That(
                 builder.ToString(),
                 Is.EqualTo("<see cref=\"Paintable.extension(IPaintable).Alignment\"/>")
+            );
+        }
+
+        [Test]
+        public void TestCrefOfField()
+        {
+            var ns = NewNamespace();
+            // the fields of a boxed type are in its UnmanagedStruct
+            var rgba = ns.AllTypes.Single(x => x.GirName == "RGBA");
+            Assert.That(
+                rgba.Doc.GetDocCommentTrivia().ToFullString(),
+                Does.Contain("<see cref=\"UnmanagedStruct.Red\"/>")
+            );
+            // (not the ones of a plain struct, which are private members)
+            var point = ns.AllTypes.Single(x => x.GirName == "Point");
+            Assert.That(
+                point.Doc.GetDocCommentTrivia().ToFullString(),
+                Does.Contain("<see cref=\"x\"/>")
             );
         }
 
