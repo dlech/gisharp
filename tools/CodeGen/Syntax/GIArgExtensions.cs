@@ -735,6 +735,80 @@ namespace GISharp.CodeGen.Syntax
             return statements.Concat(expressions.Select(x => ExpressionStatement(x))).ToArray();
         }
 
+        /// <summary>
+        /// Tests if an argument of an unmanaged callback is a number or an
+        /// enum passed by reference (out or inout), e.g. the position of
+        /// GtkEditableInterface.insert_text(), which is converted with a cast
+        /// (not a gboolean or a gunichar, whose managed types are bool and
+        /// System.Text.Rune).
+        /// </summary>
+        static bool IsCallbackValueByRef(this GIArg arg) =>
+            arg.Direction != "in"
+            && !arg.IsCallerAllocates
+            && arg.Type is not Gir.Array
+            && arg.Type.IsValueType()
+            && arg.Type.Interface is null or GIEnum
+            && arg.Type.GirName is not "gboolean" and not "gunichar";
+
+        /// <summary>
+        /// Gets the statements of an unmanaged callback that marshal an
+        /// argument before calling the managed callback.
+        /// </summary>
+        internal static IEnumerable<StatementSyntax> GetCallbackMarshalInStatements(this GIArg arg)
+        {
+            if (
+                arg.Direction != "in"
+                && !arg.IsCallerAllocates
+                && arg.Type.GirName is "gboolean" or "gunichar"
+            )
+            {
+                // (not converted with a cast, and only the out parameters of
+                // virtual methods are written back otherwise, which don't get
+                // here)
+                throw new NotSupportedException($"{arg.Type.GirName} passed by reference");
+            }
+            if (!arg.IsCallbackValueByRef())
+            {
+                return arg.GetMarshalUnmanagedToManagedStatements();
+            }
+            if (arg.Direction == "out")
+            {
+                // (the managed callback is called with "out var")
+                return [];
+            }
+            var type = arg.GetSpecializedManagedType();
+            var name = arg.ManagedName;
+            return
+            [
+                ParseStatement(
+                    $"var {name} = {name}_ is null ? default({type}) : ({type})(*{name}_);"
+                ),
+            ];
+        }
+
+        /// <summary>
+        /// Gets the statement of an unmanaged callback that marshals a number
+        /// or an enum passed by reference after calling the managed callback,
+        /// or <c>null</c> if the argument is not one.
+        /// </summary>
+        internal static StatementSyntax GetCallbackMarshalOutStatement(this GIArg arg)
+        {
+            if (!arg.IsCallbackValueByRef())
+            {
+                return null;
+            }
+            var unmanagedType = arg.Type.GetUnmanagedType();
+            // optional out parameters may be NULL
+            return IfStatement(
+                ParseExpression($"{arg.ManagedName}_ is not null"),
+                Block(
+                    ExpressionStatement(
+                        ParseExpression($"*{arg.ManagedName}_ = ({unmanagedType}){arg.ManagedName}")
+                    )
+                )
+            );
+        }
+
         public static StatementSyntax[] GetMarshalUnmanagedToManagedStatements(
             this GIArg arg,
             bool declareVariable = true

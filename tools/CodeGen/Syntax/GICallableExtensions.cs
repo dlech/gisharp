@@ -797,7 +797,7 @@ namespace GISharp.CodeGen.Syntax
 
             foreach (var arg in callable.ManagedParameters)
             {
-                foreach (var s in arg.GetMarshalUnmanagedToManagedStatements())
+                foreach (var s in arg.GetCallbackMarshalInStatements())
                 {
                     block = block.AddStatements(s);
                 }
@@ -827,6 +827,12 @@ namespace GISharp.CodeGen.Syntax
             }
             block = block.AddStatements(
                 callable.GetInvokeManagedCallbackStatement(callbackName, skipReturnValue)
+            );
+            block = block.AddStatements(
+                callable
+                    .ManagedParameters.Select(x => x.GetCallbackMarshalOutStatement())
+                    .Where(x => x is not null)
+                    .ToArray()
             );
 
             if (callable is not Signal)

@@ -49,6 +49,14 @@ namespace GISharp.Test.CodeGen
                         </parameters>
                       </method>
                     </record>
+                    <!-- a callback with a bool passed by reference -->
+                    <callback name="Filter" c:type="TestFilter">
+                      <return-value transfer-ownership="none"><type name="none"/></return-value>
+                      <parameters>
+                        <parameter name="keep" direction="out" caller-allocates="0" transfer-ownership="full"><type name="gboolean" c:type="gboolean*"/></parameter>
+                        <parameter name="user_data" transfer-ownership="none" closure="1"><type name="gpointer" c:type="gpointer"/></parameter>
+                      </parameters>
+                    </callback>
                     <!-- a plain struct -->
                     <record name="Point" c:type="TestPoint">
                       <field name="x" writable="1"><type name="gint"/></field>
@@ -98,6 +106,28 @@ namespace GISharp.Test.CodeGen
                           <parameters>
                             <parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></parameter>
                             <parameter name="point" direction="out" caller-allocates="1" transfer-ownership="none"><type name="Point" c:type="TestPoint*"/></parameter>
+                          </parameters>
+                        </callback>
+                      </field>
+                      <!-- a virtual method with numbers passed by reference -->
+                      <field name="insert">
+                        <callback name="insert">
+                          <return-value transfer-ownership="none"><type name="none"/></return-value>
+                          <parameters>
+                            <parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></parameter>
+                            <parameter name="position" direction="inout" caller-allocates="0" transfer-ownership="full"><type name="gint" c:type="int*"/></parameter>
+                            <parameter name="value" direction="out" caller-allocates="0" transfer-ownership="full"><type name="gdouble" c:type="double*"/></parameter>
+                          </parameters>
+                        </callback>
+                      </field>
+                      <!-- a virtual method with a bool and a char passed by reference -->
+                      <field name="query">
+                        <callback name="query">
+                          <return-value transfer-ownership="none"><type name="none"/></return-value>
+                          <parameters>
+                            <parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></parameter>
+                            <parameter name="enabled" direction="out" caller-allocates="0" transfer-ownership="full"><type name="gboolean" c:type="gboolean*"/></parameter>
+                            <parameter name="ch" direction="out" caller-allocates="0" transfer-ownership="full"><type name="gunichar" c:type="gunichar*"/></parameter>
                           </parameters>
                         </callback>
                       </field>
@@ -558,6 +588,44 @@ namespace GISharp.Test.CodeGen
             Assert.That(
                 getAll.ReturnValue.GetGirXmlTrivia().ToFullString(),
                 Does.Not.Contain("attribute")
+            );
+        }
+
+        static string Normalize(SyntaxList<MemberDeclarationSyntax> members) =>
+            string.Join("\n", members.Select(x => x.NormalizeWhitespace().ToFullString()));
+
+        [Test]
+        public void TestNumbersByReferenceInVirtualMethod()
+        {
+            var ns = NewNamespace();
+            var iface = (Record)ns.AllTypes.Single(x => x.GirName == "PaintableInterface");
+            var members = Normalize(iface.GetGTypeStructClassMembers());
+            Assert.That(iface.Fields.Single(x => x.GirName == "insert").IsNotGenerated(), Is.False);
+            // inout: read before and written after calling the override
+            Assert.That(
+                members,
+                Does.Contain("var position = position_ is null ? default(int) : (int)(*position_);")
+            );
+            Assert.That(members, Does.Match(@"doInsert\(ref position,\s+out\s+var\s+value\s*\);"));
+            Assert.That(members, Does.Contain("*position_ = (int)position;"));
+            // out: written after
+            Assert.That(members, Does.Contain("*value_ = (double)value;"));
+            Assert.That(members, Does.Not.Contain("fixed"));
+            // (not a bool or a char, which are not converted with a cast)
+            Assert.That(members, Does.Contain("ToBoolean(enabled)"));
+            Assert.That(members, Does.Contain("(uint)ch.Value"));
+        }
+
+        [Test]
+        public void TestBoolByReferenceInCallback()
+        {
+            var ns = NewNamespace();
+            var filter = ns.AllTypes.OfType<Callback>().Single(x => x.GirName == "Filter");
+            var keep = filter.Parameters.Single(x => x.GirName == "keep");
+            // (only an out parameter of a virtual method is written back)
+            Assert.That(
+                () => keep.GetCallbackMarshalInStatements().ToList(),
+                Throws.TypeOf<System.NotSupportedException>()
             );
         }
     }

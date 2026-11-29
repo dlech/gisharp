@@ -147,8 +147,8 @@ namespace GISharp.CodeGen.Syntax
                 )
             )
             {
-                var marshalStatements = arg.GetMarshalUnmanagedToManagedStatements();
-                tryStatement = tryStatement.AddBlockStatements(marshalStatements);
+                var marshalStatements = arg.GetCallbackMarshalInStatements();
+                tryStatement = tryStatement.AddBlockStatements(marshalStatements.ToArray());
             }
 
             var invokeMethod = $"do{callback.ManagedName}";
@@ -173,6 +173,11 @@ namespace GISharp.CodeGen.Syntax
                 )
             )
             {
+                if (arg.GetCallbackMarshalOutStatement() is StatementSyntax outStatement)
+                {
+                    tryStatement = tryStatement.AddBlockStatements(outStatement);
+                    continue;
+                }
                 var statements = arg.GetMarshalManagedToUnmanagedStatements(
                     out var fixedStatement,
                     false
@@ -356,7 +361,7 @@ namespace GISharp.CodeGen.Syntax
 
             foreach (var arg in callback.ManagedParameters)
             {
-                foreach (var s in arg.GetMarshalUnmanagedToManagedStatements())
+                foreach (var s in arg.GetCallbackMarshalInStatements())
                 {
                     block = block.AddStatements(s);
                 }
@@ -367,6 +372,12 @@ namespace GISharp.CodeGen.Syntax
 
             block = block.AddStatements(
                 callback.GetInvocationStatement($"{dataParamName}.Invoke", skipReturnValue)
+            );
+            block = block.AddStatements(
+                callback
+                    .ManagedParameters.Select(x => x.GetCallbackMarshalOutStatement())
+                    .Where(x => x is not null)
+                    .ToArray()
             );
 
             if (skipReturnValue)
@@ -431,7 +442,7 @@ namespace GISharp.CodeGen.Syntax
 
             foreach (var arg in callback.ManagedParameters)
             {
-                foreach (var s in arg.GetMarshalUnmanagedToManagedStatements())
+                foreach (var s in arg.GetCallbackMarshalInStatements())
                 {
                     block = block.AddStatements(s);
                 }
@@ -442,6 +453,12 @@ namespace GISharp.CodeGen.Syntax
 
             block = block.AddStatements(
                 callback.GetInvocationStatement($"{dataParamName}.ManagedDelegate", skipReturnValue)
+            );
+            block = block.AddStatements(
+                callback
+                    .ManagedParameters.Select(x => x.GetCallbackMarshalOutStatement())
+                    .Where(x => x is not null)
+                    .ToArray()
             );
 
             if (skipReturnValue)
