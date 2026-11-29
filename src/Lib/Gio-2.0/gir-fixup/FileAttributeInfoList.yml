@@ -1,0 +1,7 @@
+# FileAttributeInfoList
+
+# NULL if the attribute is not found, which the GIR does not say
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='FileAttributeInfoList']/gi:method[@name='lookup']/gi:return-value
