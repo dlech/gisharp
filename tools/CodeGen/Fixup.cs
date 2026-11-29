@@ -1628,6 +1628,13 @@ namespace GISharp.CodeGen
                         d.Element(gs + "managed-parameters") is null
                         || !d.Element(gs + "managed-parameters").Elements(gi + "parameter").Any()
                     )
+                    // not ones that return nothing (e.g. gtk_print_operation_get_error()
+                    // only throws), also in C# (the gboolean of a function that throws)
+                    && d.Element(gi + "return-value")
+                        ?.Element(gi + "type")
+                        ?.Attribute("name")
+                        ?.Value != "none"
+                    && d.Element(gi + "return-value")?.Attribute("skip").AsBool() != true
                 );
             foreach (var element in getters.ToList())
             {

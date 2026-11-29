@@ -171,6 +171,20 @@ namespace GISharp.Test.CodeGen
                           <parameter name="value" direction="inout" caller-allocates="0" transfer-ownership="full"><type name="gboolean" c:type="gboolean*"/></parameter>
                         </parameters>
                       </method>
+                      <!-- a getter that returns nothing -->
+                      <method name="get_error" c:identifier="test_texture_get_error" throws="1">
+                        <return-value transfer-ownership="none"><type name="none" c:type="void"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <!-- a getter whose return value is skipped -->
+                      <method name="get_valid" c:identifier="test_texture_get_valid" throws="1">
+                        <return-value transfer-ownership="none"><type name="gboolean" c:type="gboolean"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                        </parameters>
+                      </method>
                       <!-- has a length and is zero-terminated too -->
                       <method name="get_points" c:identifier="test_texture_get_points">
                         <return-value transfer-ownership="none" nullable="1">
@@ -422,6 +436,24 @@ namespace GISharp.Test.CodeGen
             var texture = ns.Classes.Single(x => x.GirName == "Texture");
             Assert.That(GetEvents(texture), Does.Not.Contain("ResizeSignal"));
             Assert.That(GetEvents(texture), Does.Contain("InvalidateSignal"));
+        }
+
+        [Test]
+        public void TestGetterThatReturnsNothing()
+        {
+            var ns = NewNamespace();
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            var getError = (GIBase)ns.FindNodeByCIdentifier("test_texture_get_error");
+            Assert.That(getError.ManagedName, Is.EqualTo("GetError"));
+            Assert.That(
+                texture.ManagedProperties.Select(x => x.ManagedName),
+                Does.Not.Contain("Error")
+            );
+            // (a gboolean of a function that throws is not returned)
+            Assert.That(
+                texture.ManagedProperties.Select(x => x.ManagedName),
+                Does.Not.Contain("Valid")
+            );
         }
     }
 }
