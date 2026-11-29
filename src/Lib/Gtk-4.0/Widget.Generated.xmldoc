@@ -590,8 +590,20 @@ even if this instance itself is sensitive.
 </para>
 <para>
 Also note that if you are looking for a way to obtain the
-<see cref="StateFlags"/> to pass to a <c>Gtk.StyleContext</c>
-method, you should look at <c>Gtk.StyleContext.get_state</c>.
+<see cref="StateFlags"/> to pass to a <see cref="StyleContext"/>
+method, you should look at <see cref="StyleContext.State"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.StyleContext'>
+<summary>
+Returns the style context associated to the widget.
+</summary>
+<remarks>
+<para>
+The returned object is guaranteed to be the same
+for the lifetime of this instance.
 </para>
 </remarks>
 </member>
@@ -1345,6 +1357,22 @@ ancestor type
 <returns>
 the ancestor widget
 </returns>
+</member>
+
+<member name='Widget.GetColor(GISharp.Lib.Gdk.Rgba)'>
+<summary>
+Gets the current foreground color for the widget’s style.
+</summary>
+<remarks>
+<para>
+This function should only be used in snapshot
+implementations that need to do custom drawing
+with the foreground color.
+</para>
+</remarks>
+<param name="color">
+return location for the color
+</param>
 </member>
 
 <member name='Widget.GetSize(GISharp.Lib.Gtk.Orientation)'>

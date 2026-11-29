@@ -1,0 +1,97 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.PackStart'>
+<summary>
+Packs the cell into the beginning of cell_layout.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.PackEnd'>
+<summary>
+Adds the cell to the end of cell_layout.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Clear'>
+<summary>
+Unsets all the mappings on all renderers on cell_layout and
+   removes all renderers from cell_layout.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.AddAttribute'>
+<summary>
+Adds an attribute mapping to the list in
+   cell_layout.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetCellDataFunc'>
+<summary>
+Sets the `GtkCellLayout`DataFunc to use for
+   cell_layout.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ClearAttributes'>
+<summary>
+Clears all existing attributes previously set
+   with gtk_cell_layout_set_attributes().
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Reorder'>
+<summary>
+Re-inserts cell at position.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetCells'>
+<summary>
+Get the cell renderers which have been added to
+   cell_layout.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetArea'>
+<summary>
+Get the underlying `GtkCellArea` which might be
+   cell_layout if called on a `GtkCellArea` or might be NULL if no
+   `GtkCellArea` is used by cell_layout.
+</summary>
+</member>
+
+<member name='_PackStart'>
+</member>
+
+<member name='_PackEnd'>
+</member>
+
+<member name='_Clear'>
+</member>
+
+<member name='_AddAttribute'>
+</member>
+
+<member name='_SetCellDataFunc'>
+</member>
+
+<member name='_ClearAttributes'>
+</member>
+
+<member name='_Reorder'>
+</member>
+
+<member name='_GetCells'>
+</member>
+
+<member name='_GetArea'>
+</member>
+
+<member name='CellLayoutIface'>
+</member>
+
+</declaration>

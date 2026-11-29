@@ -1,0 +1,39 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.RowDraggable'>
+<summary>
+Asks the `GtkTreeDragSource` whether a particular
+   row can be used as the source of a DND operation.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.DragDataGet'>
+<summary>
+Asks the `GtkTreeDragSource` to fill in
+   selection_data with a representation of the row at path.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.DragDataDelete'>
+<summary>
+Asks the `GtkTreeDragSource` to delete the row at
+   path, because it was moved somewhere else via drag-and-drop.
+</summary>
+</member>
+
+<member name='_RowDraggable'>
+</member>
+
+<member name='_DragDataGet'>
+</member>
+
+<member name='_DragDataDelete'>
+</member>
+
+<member name='TreeDragSourceIface'>
+</member>
+
+</declaration>

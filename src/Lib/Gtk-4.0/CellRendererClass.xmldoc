@@ -1,0 +1,121 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.GetRequestMode'>
+<summary>
+Called to gets whether the cell renderer prefers
+   a height-for-width layout or a width-for-height layout.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetPreferredWidth'>
+<summary>
+Called to get a renderer’s natural width.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetPreferredHeightForWidth'>
+<summary>
+Called to get a renderer’s natural height for width.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetPreferredHeight'>
+<summary>
+Called to get a renderer’s natural height.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetPreferredWidthForHeight'>
+<summary>
+Called to get a renderer’s natural width for height.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetAlignedArea'>
+<summary>
+Called to get the aligned area used by <c>cell</c> inside <c>cellArea</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Snapshot'>
+<summary>
+Called to snapshot the content of the `GtkCellRenderer`.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Activate'>
+<summary>
+Called to activate the content of the `GtkCellRenderer`.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.StartEditing'>
+<summary>
+Called to initiate editing the content of the `GtkCellRenderer`.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.EditingCanceled'>
+<summary>
+Signal gets emitted when the user cancels the process of editing a cell.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.EditingStarted'>
+<summary>
+Signal gets emitted when a cell starts to be edited.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Padding0'>
+</member>
+
+<member name='UnmanagedStruct.Padding1'>
+</member>
+
+<member name='UnmanagedStruct.Padding2'>
+</member>
+
+<member name='UnmanagedStruct.Padding3'>
+</member>
+
+<member name='UnmanagedStruct.Padding4'>
+</member>
+
+<member name='UnmanagedStruct.Padding5'>
+</member>
+
+<member name='UnmanagedStruct.Padding6'>
+</member>
+
+<member name='UnmanagedStruct.Padding7'>
+</member>
+
+<member name='_GetRequestMode'>
+</member>
+
+<member name='_GetPreferredWidth'>
+</member>
+
+<member name='_GetPreferredHeightForWidth'>
+</member>
+
+<member name='_GetPreferredHeight'>
+</member>
+
+<member name='_GetPreferredWidthForHeight'>
+</member>
+
+<member name='_EditingCanceled'>
+</member>
+
+<member name='_EditingStarted'>
+</member>
+
+<member name='CellRendererClass'>
+</member>
+
+</declaration>

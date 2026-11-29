@@ -1,0 +1,10 @@
+<declaration>
+
+<member name='CellLayoutDataFunc'>
+<summary>
+A function which should set the value of <paramref name="cellLayout"/>’s cell renderer(s)
+as appropriate.
+</summary>
+</member>
+
+</declaration>

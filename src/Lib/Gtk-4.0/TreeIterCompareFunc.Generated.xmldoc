@@ -1,0 +1,24 @@
+<declaration>
+
+<member name='TreeIterCompareFunc'>
+<summary>
+A GtkTreeIterCompareFunc should return a negative integer, zero, or a positive
+integer if <paramref name="a"/> sorts before <paramref name="b"/>, <paramref name="a"/> sorts with <paramref name="b"/>, or <paramref name="a"/> sorts after <paramref name="b"/>
+respectively.
+</summary>
+<remarks>
+<para>
+If two iters compare as equal, their order in the sorted model
+is undefined. In order to ensure that the `GtkTreeSortable` behaves as
+expected, the GtkTreeIterCompareFunc must define a partial order on
+the model, i.e. it must be reflexive, antisymmetric and transitive.
+</para>
+<para>
+For example, if <paramref name="model"/> is a product catalogue, then a compare function
+for the “price” column could be one which returns
+`price_of(<paramref name="a"/>) - price_of(<paramref name="b"/>)`.
+</para>
+</remarks>
+</member>
+
+</declaration>

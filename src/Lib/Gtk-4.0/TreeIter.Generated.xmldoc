@@ -1,0 +1,37 @@
+<declaration>
+
+<member name='UnmanagedStruct.Stamp'>
+<summary>
+a unique stamp to catch invalid iterators
+</summary>
+</member>
+
+<member name='UnmanagedStruct.UserData'>
+<summary>
+model-specific data
+</summary>
+</member>
+
+<member name='UnmanagedStruct.UserData2'>
+<summary>
+model-specific data
+</summary>
+</member>
+
+<member name='UnmanagedStruct.UserData3'>
+<summary>
+model-specific data
+</summary>
+</member>
+
+<member name='TreeIter'>
+<summary>
+The `GtkTreeIter` is the primary structure
+for accessing a `GtkTreeModel`. Models are expected to put a unique
+integer in the <see cref="UnmanagedStruct.Stamp"/> member, and put
+model-specific data in the three <see cref="UnmanagedStruct.UserData"/>
+members.
+</summary>
+</member>
+
+</declaration>

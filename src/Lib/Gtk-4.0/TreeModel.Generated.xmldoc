@@ -1,0 +1,1129 @@
+<declaration>
+
+<member name='RowChangedSignalHandler'>
+<summary>
+This signal is emitted when a row in the model has changed.
+</summary>
+<param name="treeModel">
+the instance on which the signal was invoked
+</param>
+<param name="path">
+a `GtkTreePath` identifying the changed row
+</param>
+<param name="iter">
+a valid `GtkTreeIter` pointing to the changed row
+</param>
+</member>
+
+<member name='ITreeModel.RowChangedSignal'>
+<seealso cref="RowChangedSignalHandler"/>
+</member>
+
+<member name='RowDeletedSignalHandler'>
+<summary>
+This signal is emitted when a row has been deleted.
+</summary>
+<remarks>
+<para>
+Note that no iterator is passed to the signal handler,
+since the row is already deleted.
+</para>
+<para>
+This should be called by models after a row has been removed.
+The location pointed to by <paramref name="path"/> should be the location that
+the row previously was at. It may not be a valid location anymore.
+</para>
+</remarks>
+<param name="treeModel">
+the instance on which the signal was invoked
+</param>
+<param name="path">
+a `GtkTreePath` identifying the row
+</param>
+</member>
+
+<member name='ITreeModel.RowDeletedSignal'>
+<seealso cref="RowDeletedSignalHandler"/>
+</member>
+
+<member name='RowHasChildToggledSignalHandler'>
+<summary>
+This signal is emitted when a row has gotten the first child
+row or lost its last child row.
+</summary>
+<param name="treeModel">
+the instance on which the signal was invoked
+</param>
+<param name="path">
+a `GtkTreePath` identifying the row
+</param>
+<param name="iter">
+a valid `GtkTreeIter` pointing to the row
+</param>
+</member>
+
+<member name='ITreeModel.RowHasChildToggledSignal'>
+<seealso cref="RowHasChildToggledSignalHandler"/>
+</member>
+
+<member name='RowInsertedSignalHandler'>
+<summary>
+This signal is emitted when a new row has been inserted in
+the model.
+</summary>
+<remarks>
+<para>
+Note that the row may still be empty at this point, since
+it is a common pattern to first insert an empty row, and
+then fill it with the desired values.
+</para>
+</remarks>
+<param name="treeModel">
+the instance on which the signal was invoked
+</param>
+<param name="path">
+a `GtkTreePath` identifying the new row
+</param>
+<param name="iter">
+a valid `GtkTreeIter` pointing to the new row
+</param>
+</member>
+
+<member name='ITreeModel.RowInsertedSignal'>
+<seealso cref="RowInsertedSignalHandler"/>
+</member>
+
+<member name='ITreeModel'>
+<summary>
+The tree interface used by GtkTreeView
+</summary>
+<remarks>
+<para>
+The `GtkTreeModel` interface defines a generic tree interface for
+use by the `GtkTreeView` widget. It is an abstract interface, and
+is designed to be usable with any appropriate data structure. The
+programmer just has to implement this interface on their own data
+type for it to be viewable by a `GtkTreeView` widget.
+</para>
+<para>
+The model is represented as a hierarchical tree of strongly-typed,
+columned data. In other words, the model can be seen as a tree where
+every node has different values depending on which column is being
+queried. The type of data found in a column is determined by using
+the GType system (ie. %G_TYPE_INT, %GTK_TYPE_BUTTON, %G_TYPE_POINTER,
+etc). The types are homogeneous per column across all nodes. It is
+important to note that this interface only provides a way of examining
+a model and observing changes. The implementation of each individual
+model decides how and if changes are made.
+</para>
+<para>
+In order to make life simpler for programmers who do not need to
+write their own specialized model, two generic models are provided
+— the `GtkTreeStore` and the `GtkListStore`. To use these, the
+developer simply pushes data into these models as necessary. These
+models provide the data structure as well as all appropriate tree
+interfaces. As a result, implementing drag and drop, sorting, and
+storing data is trivial. For the vast majority of trees and lists,
+these two models are sufficient.
+</para>
+<para>
+Models are accessed on a node/column level of granularity. One can
+query for the value of a model at a certain node and a certain
+column on that node. There are two structures used to reference a
+particular node in a model. They are the <see cref="TreePath"/> and
+the <see cref="TreeIter"/> (“iter” is short for iterator). Most of the
+interface consists of operations on a <see cref="TreeIter"/>.
+</para>
+<para>
+A path is essentially a potential node. It is a location on a model
+that may or may not actually correspond to a node on a specific
+model. A <see cref="TreePath"/> can be converted into either an
+array of unsigned integers or a string. The string form is a list
+of numbers separated by a colon. Each number refers to the offset
+at that level. Thus, the path `0` refers to the root
+node and the path `2:4` refers to the fifth child of
+the third node.
+</para>
+<para>
+By contrast, a <see cref="TreeIter"/> is a reference to a specific node on
+a specific model. It is a generic struct with an integer and three
+generic pointers. These are filled in by the model in a model-specific
+way. One can convert a path to an iterator by calling
+<see cref="TreeModel.TryGetIter(GISharp.Lib.Gtk.ITreeModel,out GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)"/>. These iterators are the primary way
+of accessing a model and are similar to the iterators used by
+`GtkTextBuffer`. They are generally statically allocated on the
+stack and only used for a short time. The model interface defines
+a set of operations using them for navigating the model.
+</para>
+<para>
+It is expected that models fill in the iterator with private data.
+For example, the `GtkListStore` model, which is internally a simple
+linked list, stores a list node in one of the pointers. The
+`GtkTreeModel`Sort stores an array and an offset in two of the
+pointers. Additionally, there is an integer field. This field is
+generally filled with a unique stamp per model. This stamp is for
+catching errors resulting from using invalid iterators with a model.
+</para>
+<para>
+The lifecycle of an iterator can be a little confusing at first.
+Iterators are expected to always be valid for as long as the model
+is unchanged (and doesn’t emit a signal). The model is considered
+to own all outstanding iterators and nothing needs to be done to
+free them from the user’s point of view. Additionally, some models
+guarantee that an iterator is valid for as long as the node it refers
+to is valid (most notably the `GtkTreeStore` and `GtkListStore`).
+Although generally uninteresting, as one always has to allow for
+the case where iterators do not persist beyond a signal, some very
+important performance enhancements were made in the sort model.
+As a result, the <see cref="TreeModelFlags.ItersPersist"/> flag was added to
+indicate this behavior.
+</para>
+<para>
+To help show some common operation of a model, some examples are
+provided. The first example shows three ways of getting the iter at
+the location `3:2:5`. While the first method shown is
+easier, the second is much more common, as you often get paths from
+callbacks.
+</para>
+<para>
+## Acquiring a `GtkTreeIter`
+</para>
+<para>
+```c
+// Three ways of getting the iter pointing to the location
+GtkTreePath *path;
+GtkTreeIter iter;
+GtkTreeIter parent_iter;
+</para>
+<para>
+// get the iterator from a string
+gtk_tree_model_get_iter_from_string (model,
+                                     &amp;iter,
+                                     "3:2:5");
+</para>
+<para>
+// get the iterator from a path
+path = gtk_tree_path_new_from_string ("3:2:5");
+gtk_tree_model_get_iter (model, &amp;iter, path);
+gtk_tree_path_free (path);
+</para>
+<para>
+// walk the tree to find the iterator
+gtk_tree_model_iter_nth_child (model, &amp;iter,
+                               NULL, 3);
+parent_iter = iter;
+gtk_tree_model_iter_nth_child (model, &amp;iter,
+                               &amp;parent_iter, 2);
+parent_iter = iter;
+gtk_tree_model_iter_nth_child (model, &amp;iter,
+                               &amp;parent_iter, 5);
+```
+</para>
+<para>
+This second example shows a quick way of iterating through a list
+and getting a string and an integer from each row. The
+populate_model() function used below is not
+shown, as it is specific to the `GtkListStore`. For information on
+how to write such a function, see the `GtkListStore` documentation.
+</para>
+<para>
+## Reading data from a `GtkTreeModel`
+</para>
+<para>
+```c
+enum
+{
+  STRING_COLUMN,
+  INT_COLUMN,
+  N_COLUMNS
+};
+</para>
+<para>
+...
+</para>
+<para>
+GtkTreeModel *list_store;
+GtkTreeIter iter;
+gboolean valid;
+int row_count = 0;
+</para>
+<para>
+// make a new list_store
+list_store = gtk_list_store_new (N_COLUMNS,
+                                 G_TYPE_STRING,
+                                 G_TYPE_INT);
+</para>
+<para>
+// Fill the list store with data
+populate_model (list_store);
+</para>
+<para>
+// Get the first iter in the list, check it is valid and walk
+// through the list, reading each row.
+</para>
+<para>
+valid = gtk_tree_model_get_iter_first (list_store,
+                                       &amp;iter);
+while (valid)
+ {
+   char *str_data;
+   int    int_data;
+</para>
+<para>
+   // Make sure you terminate calls to gtk_tree_model_get() with a “-1” value
+   gtk_tree_model_get (list_store, &amp;iter,
+                       STRING_COLUMN, &amp;str_data,
+                       INT_COLUMN, &amp;int_data,
+                       -1);
+</para>
+<para>
+   // Do something with the data
+   g_print ("Row %d: (%s,%d)\n",
+            row_count, str_data, int_data);
+   g_free (str_data);
+</para>
+<para>
+   valid = gtk_tree_model_iter_next (list_store,
+                                     &amp;iter);
+   row_count++;
+ }
+```
+</para>
+<para>
+The `GtkTreeModel` interface contains two methods for reference
+counting: <see cref="TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)"/> and <see cref="TreeModel.UnrefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)"/>.
+These two methods are optional to implement. The reference counting
+is meant as a way for views to let models know when nodes are being
+displayed. `GtkTreeView` will take a reference on a node when it is
+visible, which means the node is either in the toplevel or expanded.
+Being displayed does not mean that the node is currently directly
+visible to the user in the viewport. Based on this reference counting
+scheme a caching model, for example, can decide whether or not to cache
+a node based on the reference count. A file-system based model would
+not want to keep the entire file hierarchy in memory, but just the
+folders that are currently expanded in every current view.
+</para>
+<para>
+When working with reference counting, the following rules must be taken
+into account:
+</para>
+<para>
+- Never take a reference on a node without owning a reference on its parent.
+  This means that all parent nodes of a referenced node must be referenced
+  as well.
+</para>
+<para>
+- Outstanding references on a deleted node are not released. This is not
+  possible because the node has already been deleted by the time the
+  row-deleted signal is received.
+</para>
+<para>
+- Models are not obligated to emit a signal on rows of which none of its
+  siblings are referenced. To phrase this differently, signals are only
+  required for levels in which nodes are referenced. For the root level
+  however, signals must be emitted at all times (however the root level
+  is always referenced when any view is attached).
+</para>
+</remarks>
+</member>
+
+<member name='ITreeModelImplementation.DoGetColumnType(int)'>
+<summary>
+Returns the type of the column.
+</summary>
+<param name="index">
+the column index
+</param>
+<returns>
+the type of the column
+</returns>
+</member>
+
+<member name='ITreeModelImplementation.DoGetFlags()'>
+<summary>
+Returns a set of flags supported by this interface.
+</summary>
+<remarks>
+<para>
+The flags are a bitwise combination of `GtkTreeModel`Flags.
+The flags supported should not change during the lifetime
+of this instance.
+</para>
+</remarks>
+<returns>
+the flags supported by this interface
+</returns>
+</member>
+
+<member name='ITreeModelImplementation.DoGetNColumns()'>
+<summary>
+Returns the number of columns supported by this instance.
+</summary>
+<returns>
+the number of columns
+</returns>
+</member>
+
+<member name='ITreeModelImplementation.DoGetPath(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Returns a newly-created `GtkTreePath` referenced by <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+This path should be freed with gtk_tree_path_free().
+</para>
+</remarks>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+<returns>
+a newly-created `GtkTreePath`
+</returns>
+</member>
+
+<member name='ITreeModelImplementation.DoIterHasChild(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Returns <c>true</c> if <paramref name="iter"/> has children, <c>false</c> otherwise.
+</summary>
+<param name="iter">
+the `GtkTreeIter` to test for children
+</param>
+<returns>
+<c>true</c> if <paramref name="iter"/> has children
+</returns>
+</member>
+
+<member name='ITreeModelImplementation.DoIterNChildren(GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Returns the number of children that <paramref name="iter"/> has.
+</summary>
+<remarks>
+<para>
+As a special case, if <paramref name="iter"/> is <c>null</c>, then the number
+of toplevel nodes is returned.
+</para>
+</remarks>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+<returns>
+the number of children of <paramref name="iter"/>
+</returns>
+</member>
+
+<member name='ITreeModelImplementation.DoIterNext(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Sets <paramref name="iter"/> to point to the node following it at the current level.
+</summary>
+<remarks>
+<para>
+If there is no next <paramref name="iter"/>, <c>false</c> is returned and <paramref name="iter"/> is set
+to be invalid.
+</para>
+</remarks>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+<returns>
+<c>true</c> if <paramref name="iter"/> has been changed to the next node
+</returns>
+</member>
+
+<member name='ITreeModelImplementation.DoIterPrevious(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Sets <paramref name="iter"/> to point to the previous node at the current level.
+</summary>
+<remarks>
+<para>
+If there is no previous <paramref name="iter"/>, <c>false</c> is returned and <paramref name="iter"/> is
+set to be invalid.
+</para>
+</remarks>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+<returns>
+<c>true</c> if <paramref name="iter"/> has been changed to the previous node
+</returns>
+</member>
+
+<member name='ITreeModelImplementation.DoRefNode(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Lets the tree ref the node.
+</summary>
+<remarks>
+<para>
+This is an optional method for models to implement.
+To be more specific, models may ignore this call as it exists
+primarily for performance reasons.
+</para>
+<para>
+This function is primarily meant as a way for views to let
+caching models know when nodes are being displayed (and hence,
+whether or not to cache that node). Being displayed means a node
+is in an expanded branch, regardless of whether the node is currently
+visible in the viewport. For example, a file-system based model
+would not want to keep the entire file-hierarchy in memory,
+just the sections that are currently being displayed by
+every current view.
+</para>
+<para>
+A model should be expected to be able to get an iter independent
+of its reffed state.
+</para>
+</remarks>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+</member>
+
+<member name='ITreeModelImplementation.DoRowChanged(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Emits the ::row-changed signal on this instance.
+</summary>
+<remarks>
+<para>
+See <see cref="ITreeModel.RowChangedSignal"/>.
+</para>
+</remarks>
+<param name="path">
+a `GtkTreePath` pointing to the changed row
+</param>
+<param name="iter">
+a valid `GtkTreeIter` pointing to the changed row
+</param>
+</member>
+
+<member name='ITreeModelImplementation.DoRowDeleted(GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Emits the ::row-deleted signal on this instance.
+</summary>
+<remarks>
+<para>
+See <see cref="ITreeModel.RowDeletedSignal"/>.
+</para>
+<para>
+This should be called by models after a row has been removed.
+The location pointed to by <paramref name="path"/> should be the location that
+the row previously was at. It may not be a valid location anymore.
+</para>
+<para>
+Nodes that are deleted are not unreffed, this means that any
+outstanding references on the deleted node should not be released.
+</para>
+</remarks>
+<param name="path">
+a `GtkTreePath` pointing to the previous location of
+  the deleted row
+</param>
+</member>
+
+<member name='ITreeModelImplementation.DoRowHasChildToggled(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Emits the ::row-has-child-toggled signal on this instance.
+</summary>
+<remarks>
+<para>
+See <see cref="ITreeModel.RowHasChildToggledSignal"/>.
+</para>
+<para>
+This should be called by models after the child
+state of a node changes.
+</para>
+</remarks>
+<param name="path">
+a `GtkTreePath` pointing to the changed row
+</param>
+<param name="iter">
+a valid `GtkTreeIter` pointing to the changed row
+</param>
+</member>
+
+<member name='ITreeModelImplementation.DoRowInserted(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Emits the ::row-inserted signal on this instance.
+</summary>
+<remarks>
+<para>
+See <see cref="ITreeModel.RowInsertedSignal"/>.
+</para>
+</remarks>
+<param name="path">
+a `GtkTreePath` pointing to the inserted row
+</param>
+<param name="iter">
+a valid `GtkTreeIter` pointing to the inserted row
+</param>
+</member>
+
+<member name='ITreeModelImplementation.DoUnrefNode(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Lets the tree unref the node.
+</summary>
+<remarks>
+<para>
+This is an optional method for models to implement.
+To be more specific, models may ignore this call as it exists
+primarily for performance reasons. For more information on what
+this means, see <see cref="TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)"/>.
+</para>
+<para>
+Please note that nodes that are deleted are not unreffed.
+</para>
+</remarks>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+</member>
+
+<member name='TreeModel.Flags'>
+<summary>
+Returns a set of flags supported by this interface.
+</summary>
+<remarks>
+<para>
+The flags are a bitwise combination of `GtkTreeModel`Flags.
+The flags supported should not change during the lifetime
+of this instance.
+</para>
+</remarks>
+</member>
+
+<member name='TreeModel.NColumns'>
+<summary>
+Returns the number of columns supported by this instance.
+</summary>
+</member>
+
+<member name='TreeModel.FilterNew(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath?)'>
+<summary>
+Creates a new `GtkTreeModel`, with <paramref name="childModel"/> as the child_model
+and <paramref name="root"/> as the virtual root.
+</summary>
+<param name="childModel">
+A `GtkTreeModel`.
+</param>
+<param name="root">
+A `GtkTreePath`
+</param>
+<returns>
+A new `GtkTreeModel`.
+</returns>
+</member>
+
+<member name='TreeModel.Foreach(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeModelForeachFunc)'>
+<summary>
+Calls <paramref name="func"/> on each node in model in a depth-first fashion.
+</summary>
+<remarks>
+<para>
+If <paramref name="func"/> returns <c>true</c>, then the tree ceases to be walked,
+and <see cref="TreeModel.Foreach(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeModelForeachFunc)"/> returns.
+</para>
+</remarks>
+<param name="model">
+a `GtkTreeModel`
+</param>
+<param name="func">
+a function to be called on each row
+</param>
+</member>
+
+<member name='TreeModel.GetColumnType(GISharp.Lib.Gtk.ITreeModel,int)'>
+<summary>
+Returns the type of the column.
+</summary>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="index">
+the column index
+</param>
+<returns>
+the type of the column
+</returns>
+</member>
+
+<member name='TreeModel.TryGetIter(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Sets <paramref name="iter"/> to a valid iterator pointing to <paramref name="path"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="path"/> does not exist, <paramref name="iter"/> is set to an invalid
+iterator and <c>false</c> is returned.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the uninitialized `GtkTreeIter`
+</param>
+<param name="path">
+the `GtkTreePath`
+</param>
+<returns>
+<c>true</c>, if <paramref name="iter"/> was set
+</returns>
+</member>
+
+<member name='TreeModel.TryGetIterFirst(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Initializes <paramref name="iter"/> with the first iterator in the tree
+(the one at the path "0").
+</summary>
+<remarks>
+<para>
+Returns <c>false</c> if the tree is empty, <c>true</c> otherwise.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the uninitialized `GtkTreeIter`
+</param>
+<returns>
+<c>true</c>, if <paramref name="iter"/> was set
+</returns>
+</member>
+
+<member name='TreeModel.TryGetIterFromString(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,string)'>
+<summary>
+Sets <paramref name="iter"/> to a valid iterator pointing to <paramref name="pathString"/>, if it
+exists.
+</summary>
+<remarks>
+<para>
+Otherwise, <paramref name="iter"/> is left invalid and <c>false</c> is returned.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+an uninitialized `GtkTreeIter`
+</param>
+<param name="pathString">
+a string representation of a `GtkTreePath`
+</param>
+<returns>
+<c>true</c>, if <paramref name="iter"/> was set
+</returns>
+</member>
+
+<member name='TreeModel.GetPath(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Returns a newly-created `GtkTreePath` referenced by <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+This path should be freed with gtk_tree_path_free().
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+<returns>
+a newly-created `GtkTreePath`
+</returns>
+</member>
+
+<member name='TreeModel.GetStringFromIter(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Generates a string representation of the iter.
+</summary>
+<remarks>
+<para>
+This string is a “:” separated list of numbers.
+For example, “4:10:0:3” would be an acceptable
+return value for this string.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+a `GtkTreeIter`
+</param>
+<returns>
+a newly-allocated string
+</returns>
+</member>
+
+<member name='TreeModel.GetValue(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,int,GISharp.Lib.GObject.Value)'>
+<summary>
+Initializes and sets <paramref name="value"/> to that at <paramref name="column"/>.
+</summary>
+<remarks>
+<para>
+When done with <paramref name="value"/>, g_value_unset() needs to be called
+to free any allocated memory.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+<param name="column">
+the column to lookup the value at
+</param>
+<param name="value">
+an empty `GValue` to set
+</param>
+</member>
+
+<member name='TreeModel.TryIterChildren(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Sets <paramref name="iter"/> to point to the first child of <paramref name="parent"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="parent"/> has no children, <c>false</c> is returned and <paramref name="iter"/> is
+set to be invalid. <paramref name="parent"/> will remain a valid node after this
+function has been called.
+</para>
+<para>
+If <paramref name="parent"/> is <c>null</c> returns the first node, equivalent to
+`gtk_tree_model_get_iter_first (tree_model, iter);`
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the new `GtkTreeIter` to be set to the child
+</param>
+<param name="parent">
+the `GtkTreeIter`
+</param>
+<returns>
+<c>true</c>, if <paramref name="iter"/> has been set to the first child
+</returns>
+</member>
+
+<member name='TreeModel.IterHasChild(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Returns <c>true</c> if <paramref name="iter"/> has children, <c>false</c> otherwise.
+</summary>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the `GtkTreeIter` to test for children
+</param>
+<returns>
+<c>true</c> if <paramref name="iter"/> has children
+</returns>
+</member>
+
+<member name='TreeModel.IterNChildren(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Returns the number of children that <paramref name="iter"/> has.
+</summary>
+<remarks>
+<para>
+As a special case, if <paramref name="iter"/> is <c>null</c>, then the number
+of toplevel nodes is returned.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+<returns>
+the number of children of <paramref name="iter"/>
+</returns>
+</member>
+
+<member name='TreeModel.IterNext(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Sets <paramref name="iter"/> to point to the node following it at the current level.
+</summary>
+<remarks>
+<para>
+If there is no next <paramref name="iter"/>, <c>false</c> is returned and <paramref name="iter"/> is set
+to be invalid.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+<returns>
+<c>true</c> if <paramref name="iter"/> has been changed to the next node
+</returns>
+</member>
+
+<member name='TreeModel.TryIterNthChild(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?,int)'>
+<summary>
+Sets <paramref name="iter"/> to be the child of <paramref name="parent"/>, using the given index.
+</summary>
+<remarks>
+<para>
+The first index is 0. If <paramref name="n"/> is too big, or <paramref name="parent"/> has no children,
+<paramref name="iter"/> is set to an invalid iterator and <c>false</c> is returned. <paramref name="parent"/>
+will remain a valid node after this function has been called. As a
+special case, if <paramref name="parent"/> is <c>null</c>, then the <paramref name="n"/>-th root node
+is set.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the `GtkTreeIter` to set to the nth child
+</param>
+<param name="parent">
+the `GtkTreeIter` to get the child from
+</param>
+<param name="n">
+the index of the desired child
+</param>
+<returns>
+<c>true</c>, if <paramref name="parent"/> has an <paramref name="n"/>-th child
+</returns>
+</member>
+
+<member name='TreeModel.TryIterParent(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Sets <paramref name="iter"/> to be the parent of <paramref name="child"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="child"/> is at the toplevel, and doesn’t have a parent, then
+<paramref name="iter"/> is set to an invalid iterator and <c>false</c> is returned.
+<paramref name="child"/> will remain a valid node after this function has been
+called.
+</para>
+<para>
+<paramref name="iter"/> will be initialized before the lookup is performed, so <paramref name="child"/>
+and <paramref name="iter"/> cannot point to the same memory location.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the new `GtkTreeIter` to set to the parent
+</param>
+<param name="child">
+the `GtkTreeIter`
+</param>
+<returns>
+<c>true</c>, if <paramref name="iter"/> is set to the parent of <paramref name="child"/>
+</returns>
+</member>
+
+<member name='TreeModel.IterPrevious(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Sets <paramref name="iter"/> to point to the previous node at the current level.
+</summary>
+<remarks>
+<para>
+If there is no previous <paramref name="iter"/>, <c>false</c> is returned and <paramref name="iter"/> is
+set to be invalid.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+<returns>
+<c>true</c> if <paramref name="iter"/> has been changed to the previous node
+</returns>
+</member>
+
+<member name='TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Lets the tree ref the node.
+</summary>
+<remarks>
+<para>
+This is an optional method for models to implement.
+To be more specific, models may ignore this call as it exists
+primarily for performance reasons.
+</para>
+<para>
+This function is primarily meant as a way for views to let
+caching models know when nodes are being displayed (and hence,
+whether or not to cache that node). Being displayed means a node
+is in an expanded branch, regardless of whether the node is currently
+visible in the viewport. For example, a file-system based model
+would not want to keep the entire file-hierarchy in memory,
+just the sections that are currently being displayed by
+every current view.
+</para>
+<para>
+A model should be expected to be able to get an iter independent
+of its reffed state.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+</member>
+
+<member name='TreeModel.RowChanged(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Emits the ::row-changed signal on <paramref name="treeModel"/>.
+</summary>
+<remarks>
+<para>
+See <see cref="ITreeModel.RowChangedSignal"/>.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="path">
+a `GtkTreePath` pointing to the changed row
+</param>
+<param name="iter">
+a valid `GtkTreeIter` pointing to the changed row
+</param>
+</member>
+
+<member name='TreeModel.RowDeleted(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Emits the ::row-deleted signal on <paramref name="treeModel"/>.
+</summary>
+<remarks>
+<para>
+See <see cref="ITreeModel.RowDeletedSignal"/>.
+</para>
+<para>
+This should be called by models after a row has been removed.
+The location pointed to by <paramref name="path"/> should be the location that
+the row previously was at. It may not be a valid location anymore.
+</para>
+<para>
+Nodes that are deleted are not unreffed, this means that any
+outstanding references on the deleted node should not be released.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="path">
+a `GtkTreePath` pointing to the previous location of
+  the deleted row
+</param>
+</member>
+
+<member name='TreeModel.RowHasChildToggled(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Emits the ::row-has-child-toggled signal on <paramref name="treeModel"/>.
+</summary>
+<remarks>
+<para>
+See <see cref="ITreeModel.RowHasChildToggledSignal"/>.
+</para>
+<para>
+This should be called by models after the child
+state of a node changes.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="path">
+a `GtkTreePath` pointing to the changed row
+</param>
+<param name="iter">
+a valid `GtkTreeIter` pointing to the changed row
+</param>
+</member>
+
+<member name='TreeModel.RowInserted(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Emits the ::row-inserted signal on <paramref name="treeModel"/>.
+</summary>
+<remarks>
+<para>
+See <see cref="ITreeModel.RowInsertedSignal"/>.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="path">
+a `GtkTreePath` pointing to the inserted row
+</param>
+<param name="iter">
+a valid `GtkTreeIter` pointing to the inserted row
+</param>
+</member>
+
+<member name='TreeModel.RowsReordered(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter?,System.ReadOnlySpan&lt;int&gt;)'>
+<summary>
+Emits the ::rows-reordered signal on <paramref name="treeModel"/>.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.TreeModel::rows-reordered</c>.
+</para>
+<para>
+This should be called by models when their rows have been
+reordered.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="path">
+a `GtkTreePath` pointing to the tree node whose children
+  have been reordered
+</param>
+<param name="iter">
+a valid `GtkTreeIter` pointing to the node
+  whose children have been reordered, or <c>null</c> if the depth
+  of <paramref name="path"/> is 0
+</param>
+<param name="newOrder">
+an array of integers
+  mapping the current position of each child to its old
+  position before the re-ordering,
+  i.e. <paramref name="newOrder"/>`[newpos] = oldpos`
+</param>
+</member>
+
+<member name='TreeModel.UnrefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Lets the tree unref the node.
+</summary>
+<remarks>
+<para>
+This is an optional method for models to implement.
+To be more specific, models may ignore this call as it exists
+primarily for performance reasons. For more information on what
+this means, see <see cref="TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)"/>.
+</para>
+<para>
+Please note that nodes that are deleted are not unreffed.
+</para>
+</remarks>
+<param name="treeModel">
+a `GtkTreeModel`
+</param>
+<param name="iter">
+the `GtkTreeIter`
+</param>
+</member>
+
+</declaration>

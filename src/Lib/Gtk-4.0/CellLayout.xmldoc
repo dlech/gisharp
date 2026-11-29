@@ -1,0 +1,432 @@
+<declaration>
+
+<member name='ICellLayout'>
+<summary>
+An interface for packing cells
+</summary>
+<remarks>
+<para>
+`GtkCellLayout` is an interface to be implemented by all objects which
+want to provide a `GtkTreeViewColumn` like API for packing cells,
+setting attributes and data funcs.
+</para>
+<para>
+One of the notable features provided by implementations of
+`GtkCellLayout` are attributes. Attributes let you set the properties
+in flexible ways. They can just be set to constant values like regular
+properties. But they can also be mapped to a column of the underlying
+tree model with gtk_cell_layout_set_attributes(), which means that the value
+of the attribute can change from cell to cell as they are rendered by
+the cell renderer. Finally, it is possible to specify a function with
+<see cref="CellLayout.SetCellDataFunc(GISharp.Lib.Gtk.ICellLayout,GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.CellLayoutDataFunc)"/> that is called to determine the
+value of the attribute for each cell that is rendered.
+</para>
+<para>
+## GtkCellLayouts as GtkBuildable
+</para>
+<para>
+Implementations of GtkCellLayout which also implement the GtkBuildable
+interface (`GtkCellView`, `GtkIconView`, `GtkComboBox`,
+`GtkEntryCompletion`, `GtkTreeViewColumn`) accept `GtkCellRenderer` objects
+as `&lt;child&gt;` elements in UI definitions. They support a custom `&lt;attributes&gt;`
+element for their children, which can contain multiple `&lt;attribute&gt;`
+elements. Each `&lt;attribute&gt;` element has a name attribute which specifies
+a property of the cell renderer; the content of the element is the
+attribute value.
+</para>
+<para>
+This is an example of a UI definition fragment specifying attributes:
+</para>
+<para>
+```xml
+&lt;object class="GtkCellView"&gt;
+  &lt;child&gt;
+    &lt;object class="GtkCellRendererText"/&gt;
+    &lt;attributes&gt;
+      &lt;attribute name="text"&gt;0&lt;/attribute&gt;
+    &lt;/attributes&gt;
+  &lt;/child&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+Furthermore for implementations of `GtkCellLayout` that use a `GtkCellArea`
+to lay out cells (all `GtkCellLayout`s in GTK use a `GtkCellArea`)
+[cell properties](class.CellArea.html#cell-properties) can also be defined
+in the format by specifying the custom `&lt;cell-packing&gt;` attribute which can
+contain multiple `&lt;property&gt;` elements.
+</para>
+<para>
+Here is a UI definition fragment specifying cell properties:
+</para>
+<para>
+```xml
+&lt;object class="GtkTreeViewColumn"&gt;
+  &lt;child&gt;
+    &lt;object class="GtkCellRendererText"/&gt;
+    &lt;cell-packing&gt;
+      &lt;property name="align"&gt;True&lt;/property&gt;
+      &lt;property name="expand"&gt;False&lt;/property&gt;
+    &lt;/cell-packing&gt;
+  &lt;/child&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+## Subclassing GtkCellLayout implementations
+</para>
+<para>
+When subclassing a widget that implements `GtkCellLayout` like
+`GtkIconView` or `GtkComboBox`, there are some considerations related
+to the fact that these widgets internally use a `GtkCellArea`.
+The cell area is exposed as a construct-only property by these
+widgets. This means that it is possible to e.g. do
+</para>
+<para>
+```c
+GtkWIdget *combo =
+  g_object_new (GTK_TYPE_COMBO_BOX, "cell-area", my_cell_area, NULL);
+```
+</para>
+<para>
+to use a custom cell area with a combo box. But construct properties
+are only initialized after instance `init()`
+functions have run, which means that using functions which rely on
+the existence of the cell area in your subclass `init()` function will
+cause the default cell area to be instantiated. In this case, a provided
+construct property value will be ignored (with a warning, to alert
+you to the problem).
+</para>
+<para>
+```c
+static void
+my_combo_box_init (MyComboBox *b)
+{
+  GtkCellRenderer *cell;
+</para>
+<para>
+  cell = gtk_cell_renderer_pixbuf_new ();
+</para>
+<para>
+  // The following call causes the default cell area for combo boxes,
+  // a GtkCellAreaBox, to be instantiated
+  gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (b), cell, FALSE);
+  ...
+}
+</para>
+<para>
+GtkWidget *
+my_combo_box_new (GtkCellArea *area)
+{
+  // This call is going to cause a warning about area being ignored
+  return g_object_new (MY_TYPE_COMBO_BOX, "cell-area", area, NULL);
+}
+```
+</para>
+<para>
+If supporting alternative cell areas with your derived widget is
+not important, then this does not have to concern you. If you want
+to support alternative cell areas, you can do so by moving the
+problematic calls out of `init()` and into a `constructor()`
+for your class.
+</para>
+</remarks>
+</member>
+
+<member name='ICellLayoutImplementation.DoAddAttribute(GISharp.Lib.Gtk.CellRenderer,string,int)'>
+<summary>
+Adds an attribute mapping to the list in this instance.
+</summary>
+<remarks>
+<para>
+The <paramref name="column"/> is the column of the model to get a value from, and the
+<paramref name="attribute"/> is the property on <paramref name="cell"/> to be set from that value. So for
+example if column 2 of the model contains strings, you could have the
+“text” attribute of a `GtkCellRendererText` get its values from column 2.
+In this context "attribute" and "property" are used interchangeably.
+</para>
+</remarks>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+<param name="attribute">
+a property on the renderer
+</param>
+<param name="column">
+the column position on the model to get the attribute from
+</param>
+</member>
+
+<member name='ICellLayoutImplementation.DoClear()'>
+<summary>
+Unsets all the mappings on all renderers on this instance and
+removes all renderers from this instance.
+</summary>
+</member>
+
+<member name='ICellLayoutImplementation.DoClearAttributes(GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Clears all existing attributes previously set with
+gtk_cell_layout_set_attributes().
+</summary>
+<param name="cell">
+a `GtkCellRenderer` to clear the attribute mapping on
+</param>
+</member>
+
+<member name='ICellLayoutImplementation.DoGetArea()'>
+<summary>
+Returns the underlying `GtkCellArea` which might be this instance
+if called on a `GtkCellArea` or might be <c>null</c> if no `GtkCellArea`
+is used by this instance.
+</summary>
+<returns>
+the cell area used by this instance
+</returns>
+</member>
+
+<member name='ICellLayoutImplementation.DoGetCells()'>
+<summary>
+Returns the cell renderers which have been added to this instance.
+</summary>
+<returns>
+
+  a list of cell renderers. The list, but not the renderers has
+  been newly allocated and should be freed with g_list_free()
+  when no longer needed.
+</returns>
+</member>
+
+<member name='ICellLayoutImplementation.DoPackEnd(GISharp.Lib.Gtk.CellRenderer,bool)'>
+<summary>
+Adds the <paramref name="cell"/> to the end of this instance. If <paramref name="expand"/> is <c>false</c>, then the
+<paramref name="cell"/> is allocated no more space than it needs. Any unused space is
+divided evenly between cells for which <paramref name="expand"/> is <c>true</c>.
+</summary>
+<remarks>
+<para>
+Note that reusing the same cell renderer is not supported.
+</para>
+</remarks>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+<param name="expand">
+<c>true</c> if <paramref name="cell"/> is to be given extra space allocated to this instance
+</param>
+</member>
+
+<member name='ICellLayoutImplementation.DoPackStart(GISharp.Lib.Gtk.CellRenderer,bool)'>
+<summary>
+Packs the <paramref name="cell"/> into the beginning of this instance. If <paramref name="expand"/> is <c>false</c>,
+then the <paramref name="cell"/> is allocated no more space than it needs. Any unused space
+is divided evenly between cells for which <paramref name="expand"/> is <c>true</c>.
+</summary>
+<remarks>
+<para>
+Note that reusing the same cell renderer is not supported.
+</para>
+</remarks>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+<param name="expand">
+<c>true</c> if <paramref name="cell"/> is to be given extra space allocated to this instance
+</param>
+</member>
+
+<member name='ICellLayoutImplementation.DoReorder(GISharp.Lib.Gtk.CellRenderer,int)'>
+<summary>
+Re-inserts <paramref name="cell"/> at <paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+Note that <paramref name="cell"/> has already to be packed into this instance
+for this to function properly.
+</para>
+</remarks>
+<param name="cell">
+a `GtkCellRenderer` to reorder
+</param>
+<param name="position">
+new position to insert <paramref name="cell"/> at
+</param>
+</member>
+
+<member name='ICellLayoutImplementation.DoSetCellDataFunc(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.CellLayoutDataFunc?)'>
+<summary>
+Sets the `GtkCellLayout`DataFunc to use for this instance.
+</summary>
+<remarks>
+<para>
+This function is used instead of the standard attributes mapping
+for setting the column value, and should set the value of this instance’s
+cell renderer(s) as appropriate.
+</para>
+<para>
+<paramref name="func"/> may be <c>null</c> to remove a previously set function.
+</para>
+</remarks>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+<param name="func">
+the `GtkCellLayout`DataFunc to use
+</param>
+</member>
+
+<member name='CellLayout.Area'>
+<summary>
+Returns the underlying `GtkCellArea` which might be this instance
+if called on a `GtkCellArea` or might be <c>null</c> if no `GtkCellArea`
+is used by this instance.
+</summary>
+</member>
+
+<member name='CellLayout.Cells'>
+<summary>
+Returns the cell renderers which have been added to this instance.
+</summary>
+</member>
+
+<member name='CellLayout.AddAttribute(GISharp.Lib.Gtk.ICellLayout,GISharp.Lib.Gtk.CellRenderer,string,int)'>
+<summary>
+Adds an attribute mapping to the list in <paramref name="cellLayout"/>.
+</summary>
+<remarks>
+<para>
+The <paramref name="column"/> is the column of the model to get a value from, and the
+<paramref name="attribute"/> is the property on <paramref name="cell"/> to be set from that value. So for
+example if column 2 of the model contains strings, you could have the
+“text” attribute of a `GtkCellRendererText` get its values from column 2.
+In this context "attribute" and "property" are used interchangeably.
+</para>
+</remarks>
+<param name="cellLayout">
+a `GtkCellLayout`
+</param>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+<param name="attribute">
+a property on the renderer
+</param>
+<param name="column">
+the column position on the model to get the attribute from
+</param>
+</member>
+
+<member name='CellLayout.Clear(GISharp.Lib.Gtk.ICellLayout)'>
+<summary>
+Unsets all the mappings on all renderers on <paramref name="cellLayout"/> and
+removes all renderers from <paramref name="cellLayout"/>.
+</summary>
+<param name="cellLayout">
+a `GtkCellLayout`
+</param>
+</member>
+
+<member name='CellLayout.ClearAttributes(GISharp.Lib.Gtk.ICellLayout,GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Clears all existing attributes previously set with
+gtk_cell_layout_set_attributes().
+</summary>
+<param name="cellLayout">
+a `GtkCellLayout`
+</param>
+<param name="cell">
+a `GtkCellRenderer` to clear the attribute mapping on
+</param>
+</member>
+
+<member name='CellLayout.PackEnd(GISharp.Lib.Gtk.ICellLayout,GISharp.Lib.Gtk.CellRenderer,bool)'>
+<summary>
+Adds the <paramref name="cell"/> to the end of <paramref name="cellLayout"/>. If <paramref name="expand"/> is <c>false</c>, then the
+<paramref name="cell"/> is allocated no more space than it needs. Any unused space is
+divided evenly between cells for which <paramref name="expand"/> is <c>true</c>.
+</summary>
+<remarks>
+<para>
+Note that reusing the same cell renderer is not supported.
+</para>
+</remarks>
+<param name="cellLayout">
+a `GtkCellLayout`
+</param>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+<param name="expand">
+<c>true</c> if <paramref name="cell"/> is to be given extra space allocated to <paramref name="cellLayout"/>
+</param>
+</member>
+
+<member name='CellLayout.PackStart(GISharp.Lib.Gtk.ICellLayout,GISharp.Lib.Gtk.CellRenderer,bool)'>
+<summary>
+Packs the <paramref name="cell"/> into the beginning of <paramref name="cellLayout"/>. If <paramref name="expand"/> is <c>false</c>,
+then the <paramref name="cell"/> is allocated no more space than it needs. Any unused space
+is divided evenly between cells for which <paramref name="expand"/> is <c>true</c>.
+</summary>
+<remarks>
+<para>
+Note that reusing the same cell renderer is not supported.
+</para>
+</remarks>
+<param name="cellLayout">
+a `GtkCellLayout`
+</param>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+<param name="expand">
+<c>true</c> if <paramref name="cell"/> is to be given extra space allocated to <paramref name="cellLayout"/>
+</param>
+</member>
+
+<member name='CellLayout.Reorder(GISharp.Lib.Gtk.ICellLayout,GISharp.Lib.Gtk.CellRenderer,int)'>
+<summary>
+Re-inserts <paramref name="cell"/> at <paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+Note that <paramref name="cell"/> has already to be packed into <paramref name="cellLayout"/>
+for this to function properly.
+</para>
+</remarks>
+<param name="cellLayout">
+a `GtkCellLayout`
+</param>
+<param name="cell">
+a `GtkCellRenderer` to reorder
+</param>
+<param name="position">
+new position to insert <paramref name="cell"/> at
+</param>
+</member>
+
+<member name='CellLayout.SetCellDataFunc(GISharp.Lib.Gtk.ICellLayout,GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.CellLayoutDataFunc?)'>
+<summary>
+Sets the `GtkCellLayout`DataFunc to use for <paramref name="cellLayout"/>.
+</summary>
+<remarks>
+<para>
+This function is used instead of the standard attributes mapping
+for setting the column value, and should set the value of <paramref name="cellLayout"/>’s
+cell renderer(s) as appropriate.
+</para>
+<para>
+<paramref name="func"/> may be <c>null</c> to remove a previously set function.
+</para>
+</remarks>
+<param name="cellLayout">
+a `GtkCellLayout`
+</param>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+<param name="func">
+the `GtkCellLayout`DataFunc to use
+</param>
+</member>
+
+</declaration>

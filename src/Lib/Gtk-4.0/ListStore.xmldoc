@@ -1,0 +1,423 @@
+<declaration>
+
+<member name='UnmanagedStruct.Parent'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='ListStore.ListStore(System.ReadOnlySpan&lt;GISharp.Runtime.GType&gt;)'>
+<summary>
+Creates a new `GtkListStore`.
+</summary>
+<remarks>
+<para>
+This function is meant to be used by language bindings.
+</para>
+</remarks>
+<param name="types">
+an array of `GType` types for the columns, from first to last
+</param>
+</member>
+
+<member name='ListStore.Append(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Appends a new row to this instance.  <paramref name="iter"/> will be changed to point to this new
+row.  The row will be empty after this function is called.  To fill in
+values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+</summary>
+<param name="iter">
+An unset `GtkTreeIter` to set to the appended row
+</param>
+</member>
+
+<member name='ListStore.Clear()'>
+<summary>
+Removes all rows from the list store.
+</summary>
+</member>
+
+<member name='ListStore.Insert(GISharp.Lib.Gtk.TreeIter,int)'>
+<summary>
+Creates a new row at <paramref name="position"/>.  <paramref name="iter"/> will be changed to point to this new
+row.  If <paramref name="position"/> is -1 or is larger than the number of rows on the list,
+then the new row will be appended to the list. The row will be empty after
+this function is called.  To fill in values, you need to call
+gtk_list_store_set() or <see cref="ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+</summary>
+<param name="iter">
+An unset `GtkTreeIter` to set to the new row
+</param>
+<param name="position">
+position to insert the new row, or -1 for last
+</param>
+</member>
+
+<member name='ListStore.InsertAfter(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Inserts a new row after <paramref name="sibling"/>. If <paramref name="sibling"/> is <c>null</c>, then the row will be
+prepended to the beginning of the list. <paramref name="iter"/> will be changed to point to
+this new row. The row will be empty after this function is called. To fill
+in values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+</summary>
+<param name="iter">
+An unset `GtkTreeIter` to set to the new row
+</param>
+<param name="sibling">
+A valid `GtkTreeIter`
+</param>
+</member>
+
+<member name='ListStore.InsertBefore(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Inserts a new row before <paramref name="sibling"/>. If <paramref name="sibling"/> is <c>null</c>, then the row will
+be appended to the end of the list. <paramref name="iter"/> will be changed to point to this
+new row. The row will be empty after this function is called. To fill in
+values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+</summary>
+<param name="iter">
+An unset `GtkTreeIter` to set to the new row
+</param>
+<param name="sibling">
+A valid `GtkTreeIter`
+</param>
+</member>
+
+<member name='ListStore.InsertWithValues(GISharp.Lib.Gtk.TreeIter,int,System.ReadOnlySpan&lt;int&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)'>
+<summary>
+A variant of gtk_list_store_insert_with_values() which
+takes the columns and values as two arrays, instead of
+varargs.
+</summary>
+<remarks>
+<para>
+This function is mainly intended for language-bindings.
+</para>
+</remarks>
+<param name="iter">
+An unset `GtkTreeIter` to set to the new row
+</param>
+<param name="position">
+position to insert the new row, or -1 for last
+</param>
+<param name="columns">
+an array of column numbers
+</param>
+<param name="values">
+an array of GValues
+</param>
+</member>
+
+<member name='ListStore.IterIsValid(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Checks if the given iter is a valid iter for this `GtkListStore`.
+</summary>
+<remarks>
+<para>
+This function is slow. Only use it for debugging and/or testing
+purposes.
+</para>
+</remarks>
+<param name="iter">
+the iterator to check
+</param>
+<returns>
+<c>true</c> if the iter is valid, <c>false</c> if the iter is invalid.
+</returns>
+</member>
+
+<member name='ListStore.MoveAfter(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Moves <paramref name="iter"/> in this instance to the position after <paramref name="position"/>. Note that this
+function only works with unsorted stores. If <paramref name="position"/> is <c>null</c>, <paramref name="iter"/>
+will be moved to the start of the list.
+</summary>
+<param name="iter">
+A `GtkTreeIter`
+</param>
+<param name="position">
+A `GtkTreeIter`
+</param>
+</member>
+
+<member name='ListStore.MoveBefore(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Moves <paramref name="iter"/> in this instance to the position before <paramref name="position"/>. Note that this
+function only works with unsorted stores. If <paramref name="position"/> is <c>null</c>, <paramref name="iter"/>
+will be moved to the end of the list.
+</summary>
+<param name="iter">
+A `GtkTreeIter`
+</param>
+<param name="position">
+A `GtkTreeIter`
+</param>
+</member>
+
+<member name='ListStore.Prepend(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Prepends a new row to this instance. <paramref name="iter"/> will be changed to point to this new
+row. The row will be empty after this function is called. To fill in
+values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+</summary>
+<param name="iter">
+An unset `GtkTreeIter` to set to the prepend row
+</param>
+</member>
+
+<member name='ListStore.Remove(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Removes the given row from the list store.  After being removed,
+<paramref name="iter"/> is set to be the next valid row, or invalidated if it pointed
+to the last row in this instance.
+</summary>
+<param name="iter">
+A valid `GtkTreeIter`
+</param>
+<returns>
+<c>true</c> if <paramref name="iter"/> is valid, <c>false</c> if not.
+</returns>
+</member>
+
+<member name='ListStore.SetColumnTypes(System.ReadOnlySpan&lt;GISharp.Runtime.GType&gt;)'>
+<summary>
+Sets the types of the columns of a list store.
+</summary>
+<remarks>
+<para>
+This function is meant primarily for objects that inherit
+from `GtkListStore`, and should only be used when constructing
+a new instance.
+</para>
+<para>
+This function cannot be called after a row has been added, or
+a method on the `GtkTreeModel` interface is called.
+</para>
+</remarks>
+<param name="types">
+An array length n of `GType`s
+</param>
+</member>
+
+<member name='ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,GISharp.Lib.GObject.Value)'>
+<summary>
+Sets the data in the cell specified by <paramref name="iter"/> and <paramref name="column"/>.
+The type of <paramref name="value"/> must be convertible to the type of the
+column.
+</summary>
+<param name="iter">
+A valid `GtkTreeIter` for the row being modified
+</param>
+<param name="column">
+column number to modify
+</param>
+<param name="value">
+new value for the cell
+</param>
+</member>
+
+<member name='ListStore.Set(GISharp.Lib.Gtk.TreeIter,System.ReadOnlySpan&lt;int&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)'>
+<summary>
+A variant of gtk_list_store_set_valist() which
+takes the columns and values as two arrays, instead of
+varargs. This function is mainly intended for
+language-bindings and in case the number of columns to
+change is not known until run-time.
+</summary>
+<param name="iter">
+A valid `GtkTreeIter` for the row being modified
+</param>
+<param name="columns">
+an array of column numbers
+</param>
+<param name="values">
+an array of GValues
+</param>
+</member>
+
+<member name='ListStore.Swap(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Swaps <paramref name="a"/> and <paramref name="b"/> in this instance. Note that this function only works with
+unsorted stores.
+</summary>
+<param name="a">
+A `GtkTreeIter`
+</param>
+<param name="b">
+Another `GtkTreeIter`
+</param>
+</member>
+
+<member name='ListStore'>
+<summary>
+A list-like data structure that can be used with the <see cref="TreeView"/>.
+</summary>
+<remarks>
+<para>
+The `GtkListStore` object is a list model for use with a `GtkTreeView`
+widget.  It implements the `GtkTreeModel` interface, and consequentialy,
+can use all of the methods available there.  It also implements the
+`GtkTreeSortable` interface so it can be sorted by the view.
+Finally, it also implements the tree
+[drag](iface.TreeDragSource.html) and [drop](iface.TreeDragDest.html)
+interfaces.
+</para>
+<para>
+The `GtkListStore` can accept most `GType`s as a column type, though
+it can’t accept all custom types.  Internally, it will keep a copy of
+data passed in (such as a string or a boxed pointer).  Columns that
+accept `GObject`s are handled a little differently.  The
+`GtkListStore` will keep a reference to the object instead of copying the
+value.  As a result, if the object is modified, it is up to the
+application writer to call <see cref="TreeModel.RowChanged(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)"/> to emit the
+<c>Gtk.TreeModel::row_changed</c> signal. This most commonly affects lists
+with <see cref="Gdk.Texture"/>s stored.
+</para>
+<para>
+An example for creating a simple list store:
+</para>
+<para>
+```c
+enum {
+  COLUMN_STRING,
+  COLUMN_INT,
+  COLUMN_BOOLEAN,
+  N_COLUMNS
+};
+</para>
+<para>
+{
+  GtkListStore *list_store;
+  GtkTreePath *path;
+  GtkTreeIter iter;
+  int i;
+</para>
+<para>
+  list_store = gtk_list_store_new (N_COLUMNS,
+                                   G_TYPE_STRING,
+                                   G_TYPE_INT,
+                                   G_TYPE_BOOLEAN);
+</para>
+<para>
+  for (i = 0; i &lt; 10; i++)
+    {
+      char *some_data;
+</para>
+<para>
+      some_data = get_some_data (i);
+</para>
+<para>
+      // Add a new row to the model
+      gtk_list_store_append (list_store, &amp;iter);
+      gtk_list_store_set (list_store, &amp;iter,
+                          COLUMN_STRING, some_data,
+                          COLUMN_INT, i,
+                          COLUMN_BOOLEAN,  FALSE,
+                          -1);
+</para>
+<para>
+      // As the store will keep a copy of the string internally,
+      // we free some_data.
+      g_free (some_data);
+    }
+</para>
+<para>
+  // Modify a particular row
+  path = gtk_tree_path_new_from_string ("4");
+  gtk_tree_model_get_iter (GTK_TREE_MODEL (list_store),
+                           &amp;iter,
+                           path);
+  gtk_tree_path_free (path);
+  gtk_list_store_set (list_store, &amp;iter,
+                      COLUMN_BOOLEAN, TRUE,
+                      -1);
+}
+```
+</para>
+<para>
+`GtkListStore` is deprecated since GTK 4.10, and should not be used in newly
+written code. You should use <c>Gio.ListStore</c> instead, and the various
+list models provided by GTK.
+</para>
+<para>
+## Performance Considerations
+</para>
+<para>
+Internally, the `GtkListStore` was originally implemented with a linked list
+with a tail pointer.  As a result, it was fast at data insertion and deletion,
+and not fast at random data access.  The `GtkListStore` sets the
+`GTK_TREE_MODEL_ITERS_PERSIST` flag, which means that `GtkTreeIter`s can be
+cached while the row exists.  Thus, if access to a particular row is needed
+often and your code is expected to run on older versions of GTK, it is worth
+keeping the iter around.
+</para>
+<para>
+## Atomic Operations
+</para>
+<para>
+It is important to note that only the methods
+gtk_list_store_insert_with_values() and <see cref="ListStore.InsertWithValues(out GISharp.Lib.Gtk.TreeIter,int,System.ReadOnlySpan{int},System.ReadOnlySpan{GISharp.Lib.GObject.Value})"/>
+are atomic, in the sense that the row is being appended to the store and the
+values filled in in a single operation with regard to `GtkTreeModel` signaling.
+In contrast, using e.g. <see cref="ListStore.Append(out GISharp.Lib.Gtk.TreeIter)"/> and then gtk_list_store_set()
+will first create a row, which triggers the `GtkTreeModel::row-inserted` signal
+on `GtkListStore`. The row, however, is still empty, and any signal handler
+connecting to `GtkTreeModel::row-inserted` on this particular store should be prepared
+for the situation that the row might be empty. This is especially important
+if you are wrapping the `GtkListStore` inside a `GtkTreeModel`Filter and are
+using a `GtkTreeModel`FilterVisibleFunc. Using any of the non-atomic operations
+to append rows to the `GtkListStore` will cause the
+`GtkTreeModel`FilterVisibleFunc to be visited with an empty row first; the
+function must be prepared for that.
+</para>
+<para>
+## GtkListStore as GtkBuildable
+</para>
+<para>
+The GtkListStore implementation of the <see cref="IBuildable"/> interface allows
+to specify the model columns with a `&lt;columns&gt;` element that may contain
+multiple `&lt;column&gt;` elements, each specifying one model column. The “type”
+attribute specifies the data type for the column.
+</para>
+<para>
+Additionally, it is possible to specify content for the list store
+in the UI definition, with the `&lt;data&gt;` element. It can contain multiple
+`&lt;row&gt;` elements, each specifying to content for one row of the list model.
+Inside a `&lt;row&gt;`, the `&lt;col&gt;` elements specify the content for individual cells.
+</para>
+<para>
+Note that it is probably more common to define your models in the code,
+and one might consider it a layering violation to specify the content of
+a list store in a UI definition, data, not presentation, and common wisdom
+is to separate the two, as far as possible.
+</para>
+<para>
+An example of a UI Definition fragment for a list store:
+</para>
+<para>
+```xml
+&lt;object class="GtkListStore"&gt;
+  &lt;columns&gt;
+    &lt;column type="gchararray"/&gt;
+    &lt;column type="gchararray"/&gt;
+    &lt;column type="gint"/&gt;
+  &lt;/columns&gt;
+  &lt;data&gt;
+    &lt;row&gt;
+      &lt;col id="0"&gt;John&lt;/col&gt;
+      &lt;col id="1"&gt;Doe&lt;/col&gt;
+      &lt;col id="2"&gt;25&lt;/col&gt;
+    &lt;/row&gt;
+    &lt;row&gt;
+      &lt;col id="0"&gt;Johan&lt;/col&gt;
+      &lt;col id="1"&gt;Dahlin&lt;/col&gt;
+      &lt;col id="2"&gt;50&lt;/col&gt;
+    &lt;/row&gt;
+  &lt;/data&gt;
+&lt;/object&gt;
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

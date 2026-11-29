@@ -1,0 +1,58 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+<summary>
+The parent class.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Changed'>
+<summary>
+Signal is emitted when the active item is changed.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.FormatEntryText'>
+<summary>
+Signal which allows you to change how the text
+   displayed in a combo box’s entry is displayed.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Activate'>
+</member>
+
+<member name='UnmanagedStruct.Padding0'>
+</member>
+
+<member name='UnmanagedStruct.Padding1'>
+</member>
+
+<member name='UnmanagedStruct.Padding2'>
+</member>
+
+<member name='UnmanagedStruct.Padding3'>
+</member>
+
+<member name='UnmanagedStruct.Padding4'>
+</member>
+
+<member name='UnmanagedStruct.Padding5'>
+</member>
+
+<member name='UnmanagedStruct.Padding6'>
+</member>
+
+<member name='_Changed'>
+</member>
+
+<member name='_FormatEntryText'>
+</member>
+
+<member name='_Activate'>
+</member>
+
+<member name='ComboBoxClass'>
+</member>
+
+</declaration>

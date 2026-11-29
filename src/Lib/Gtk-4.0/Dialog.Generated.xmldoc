@@ -1,0 +1,411 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Dialog.UseHeaderBar'>
+<summary>
+<c>true</c> if the dialog uses a headerbar for action buttons
+instead of the action-area.
+</summary>
+<remarks>
+<para>
+For technical reasons, this property is declared as an integer
+property, but you should only set it to <c>true</c> or <c>false</c>.
+</para>
+<para>
+## Creating a dialog with headerbar
+</para>
+<para>
+Builtin `GtkDialog` subclasses such as <c>Gtk.ColorChooserDialog</c>
+set this property according to platform conventions (using the
+<see cref="Settings.GtkDialogsUseHeader"/> setting).
+</para>
+<para>
+Here is how you can achieve the same:
+</para>
+<para>
+```c
+g_object_get (settings, "gtk-dialogs-use-header", &amp;header, NULL);
+dialog = g_object_new (GTK_TYPE_DIALOG, header, TRUE, NULL);
+```
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Dialog.ContentArea'>
+<summary>
+Returns the content area of this instance.
+</summary>
+</member>
+
+<member name='Dialog.HeaderBar'>
+<summary>
+Returns the header bar of this instance.
+</summary>
+<remarks>
+<para>
+Note that the headerbar is only used by the dialog if the
+<see cref="Dialog.UseHeaderBar"/> property is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Dialog.Dialog()'>
+<summary>
+Creates a new dialog box.
+</summary>
+<remarks>
+<para>
+Widgets should not be packed into the `GtkWindow`
+directly, but into the <c>contentArea</c> and <c>actionArea</c>,
+as described above.
+</para>
+</remarks>
+</member>
+
+<member name='CloseSignalHandler'>
+<summary>
+Emitted when the user uses a keybinding to close the dialog.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is the Escape key.
+</para>
+</remarks>
+<param name="dialog">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Dialog.CloseSignal'>
+<seealso cref="CloseSignalHandler"/>
+</member>
+
+<member name='ResponseSignalHandler'>
+<summary>
+Emitted when an action widget is clicked.
+</summary>
+<remarks>
+<para>
+The signal is also emitted when the dialog receives a
+delete event, and when <see cref="Dialog.Response(int)"/> is called.
+On a delete event, the response ID is <see cref="ResponseType.DeleteEvent"/>.
+Otherwise, it depends on which action widget was clicked.
+</para>
+</remarks>
+<param name="dialog">
+the instance on which the signal was invoked
+</param>
+<param name="responseId">
+the response ID
+</param>
+</member>
+
+<member name='Dialog.ResponseSignal'>
+<seealso cref="ResponseSignalHandler"/>
+</member>
+
+<member name='Dialog.AddActionWidget(GISharp.Lib.Gtk.Widget,int)'>
+<summary>
+Adds an activatable widget to the action area of a `GtkDialog`.
+</summary>
+<remarks>
+<para>
+GTK connects a signal handler that will emit the
+<see cref="Dialog.ResponseSignal"/> signal on the dialog when the widget
+is activated. The widget is appended to the end of the dialog’s action
+area.
+</para>
+<para>
+If you want to add a non-activatable widget, simply pack it into
+the <c>actionArea</c> field of the `GtkDialog` struct.
+</para>
+</remarks>
+<param name="child">
+an activatable widget
+</param>
+<param name="responseId">
+response ID for <paramref name="child"/>
+</param>
+</member>
+
+<member name='Dialog.AddButton(string,int)'>
+<summary>
+Adds a button with the given text.
+</summary>
+<remarks>
+<para>
+GTK arranges things so that clicking the button will emit the
+<see cref="Dialog.ResponseSignal"/> signal with the given <paramref name="responseId"/>.
+The button is appended to the end of the dialog’s action area.
+The button widget is returned, but usually you don’t need it.
+</para>
+</remarks>
+<param name="buttonText">
+text of button
+</param>
+<param name="responseId">
+response ID for the button
+</param>
+<returns>
+the `GtkButton` widget that was added
+</returns>
+</member>
+
+<member name='Dialog.GetResponseForWidget(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Gets the response id of a widget in the action area
+of a dialog.
+</summary>
+<param name="widget">
+a widget in the action area of this instance
+</param>
+<returns>
+the response id of <paramref name="widget"/>, or <see cref="ResponseType.None"/>
+ if <paramref name="widget"/> doesn’t have a response id set.
+</returns>
+</member>
+
+<member name='Dialog.GetWidgetForResponse(int)'>
+<summary>
+Gets the widget button that uses the given response ID in the action area
+of a dialog.
+</summary>
+<param name="responseId">
+the response ID used by this instance widget
+</param>
+<returns>
+the <c>widget</c> button that uses the given
+  <paramref name="responseId"/>
+</returns>
+</member>
+
+<member name='Dialog.Response(int)'>
+<summary>
+Emits the ::response signal with the given response ID.
+</summary>
+<remarks>
+<para>
+Used to indicate that the user has responded to the dialog in some way.
+</para>
+</remarks>
+<param name="responseId">
+response ID
+</param>
+</member>
+
+<member name='Dialog.SetDefaultResponse(int)'>
+<summary>
+Sets the default widget for the dialog based on the response ID.
+</summary>
+<remarks>
+<para>
+Pressing “Enter” normally activates the default widget.
+</para>
+</remarks>
+<param name="responseId">
+a response ID
+</param>
+</member>
+
+<member name='Dialog.SetResponseSensitive(int,bool)'>
+<summary>
+A convenient way to sensitize/desensitize dialog buttons.
+</summary>
+<remarks>
+<para>
+Calls `gtk_widget_set_sensitive (widget, <paramref name="setting"/>)`
+for each widget in the dialog’s action area with the given <paramref name="responseId"/>.
+</para>
+</remarks>
+<param name="responseId">
+a response ID
+</param>
+<param name="setting">
+<c>true</c> for sensitive
+</param>
+</member>
+
+<member name='Dialog.DoClose()'>
+<summary>
+Signal emitted when the user uses a keybinding to close the dialog.
+</summary>
+</member>
+
+<member name='Dialog.DoResponse(int)'>
+<summary>
+Emits the ::response signal with the given response ID.
+</summary>
+<remarks>
+<para>
+Used to indicate that the user has responded to the dialog in some way.
+</para>
+</remarks>
+<param name="responseId">
+response ID
+</param>
+</member>
+
+<member name='Dialog'>
+<summary>
+Dialogs are a convenient way to prompt the user for a small amount
+of input.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="dialog-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkDialog" src="dialog.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Typical uses are to display a message, ask a question, or anything else
+that does not require extensive effort on the user’s part.
+</para>
+<para>
+The main area of a `GtkDialog` is called the "content area", and is yours
+to populate with widgets such a `GtkLabel` or `GtkEntry`, to present
+your information, questions, or tasks to the user.
+</para>
+<para>
+In addition, dialogs allow you to add "action widgets". Most commonly,
+action widgets are buttons. Depending on the platform, action widgets may
+be presented in the header bar at the top of the window, or at the bottom
+of the window. To add action widgets, create your `GtkDialog` using
+<c>Gtk.Dialog.new_with_buttons</c>, or use
+<see cref="Dialog.AddButton(string,int)"/>, <c>Gtk.Dialog.add_buttons</c>,
+or <see cref="Dialog.AddActionWidget(GISharp.Lib.Gtk.Widget,int)"/>.
+</para>
+<para>
+`GtkDialogs` uses some heuristics to decide whether to add a close
+button to the window decorations. If any of the action buttons use
+the response ID <see cref="ResponseType.Close"/> or <see cref="ResponseType.Cancel"/>, the
+close button is omitted.
+</para>
+<para>
+Clicking a button that was added as an action widget will emit the
+<see cref="Dialog.ResponseSignal"/> signal with a response ID that you specified.
+GTK will never assign a meaning to positive response IDs; these are
+entirely user-defined. But for convenience, you can use the response
+IDs in the <see cref="ResponseType"/> enumeration (these all have values
+less than zero). If a dialog receives a delete event, the
+<see cref="Dialog.ResponseSignal"/> signal will be emitted with the
+<see cref="ResponseType.DeleteEvent"/> response ID.
+</para>
+<para>
+Dialogs are created with a call to <see cref="Dialog.Dialog()"/> or
+<c>Gtk.Dialog.new_with_buttons</c>. The latter is recommended; it allows
+you to set the dialog title, some convenient flags, and add buttons.
+</para>
+<para>
+A “modal” dialog (that is, one which freezes the rest of the application
+from user input), can be created by calling <see cref="Window.Modal"/>
+on the dialog. When using <c>Gtk.Dialog.new_with_buttons</c>, you can also
+pass the <see cref="DialogFlags.Modal"/> flag to make a dialog modal.
+</para>
+<para>
+For the simple dialog in the following example, a <see cref="MessageDialog"/>
+would save some effort. But you’d need to create the dialog contents manually
+if you had more than a simple message in the dialog.
+</para>
+<para>
+An example for simple `GtkDialog` usage:
+</para>
+<para>
+```c
+// Function to open a dialog box with a message
+void
+quick_message (GtkWindow *parent, char *message)
+{
+ GtkWidget *dialog, *label, *content_area;
+ GtkDialogFlags flags;
+</para>
+<para>
+ // Create the widgets
+ flags = GTK_DIALOG_DESTROY_WITH_PARENT;
+ dialog = gtk_dialog_new_with_buttons ("Message",
+                                       parent,
+                                       flags,
+                                       _("_OK"),
+                                       GTK_RESPONSE_NONE,
+                                       NULL);
+ content_area = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
+ label = gtk_label_new (message);
+</para>
+<para>
+ // Ensure that the dialog box is destroyed when the user responds
+</para>
+<para>
+ g_signal_connect_swapped (dialog,
+                           "response",
+                           G_CALLBACK (gtk_window_destroy),
+                           dialog);
+</para>
+<para>
+ // Add the label, and show everything we’ve added
+</para>
+<para>
+ gtk_box_append (GTK_BOX (content_area), label);
+ gtk_widget_show (dialog);
+}
+```
+</para>
+<para>
+# GtkDialog as GtkBuildable
+</para>
+<para>
+The `GtkDialog` implementation of the `GtkBuildable` interface exposes the
+<c>contentArea</c> as an internal child with the name “content_area”.
+</para>
+<para>
+`GtkDialog` supports a custom `&lt;action-widgets&gt;` element, which can contain
+multiple `&lt;action-widget&gt;` elements. The “response” attribute specifies a
+numeric response, and the content of the element is the id of widget
+(which should be a child of the dialogs <c>actionArea</c>). To mark a response
+as default, set the “default” attribute of the `&lt;action-widget&gt;` element
+to true.
+</para>
+<para>
+`GtkDialog` supports adding action widgets by specifying “action” as
+the “type” attribute of a `&lt;child&gt;` element. The widget will be added
+either to the action area or the headerbar of the dialog, depending
+on the “use-header-bar” property. The response id has to be associated
+with the action widget using the `&lt;action-widgets&gt;` element.
+</para>
+<para>
+An example of a `GtkDialog` UI definition fragment:
+</para>
+<para>
+```xml
+&lt;object class="GtkDialog" id="dialog1"&gt;
+  &lt;child type="action"&gt;
+    &lt;object class="GtkButton" id="button_cancel"/&gt;
+  &lt;/child&gt;
+  &lt;child type="action"&gt;
+    &lt;object class="GtkButton" id="button_ok"&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+  &lt;action-widgets&gt;
+    &lt;action-widget response="cancel"&gt;button_cancel&lt;/action-widget&gt;
+    &lt;action-widget response="ok" default="true"&gt;button_ok&lt;/action-widget&gt;
+  &lt;/action-widgets&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkDialog` uses the <see cref="AccessibleRole.Dialog"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

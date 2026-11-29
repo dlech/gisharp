@@ -1,0 +1,18 @@
+<declaration>
+
+<member name='EntryCompletionMatchFunc'>
+<summary>
+A function which decides whether the row indicated by <paramref name="iter"/> matches
+a given <paramref name="key"/>, and should be displayed as a possible completion for <paramref name="key"/>.
+</summary>
+<remarks>
+<para>
+Note that <paramref name="key"/> is normalized and case-folded (see g_utf8_normalize()
+and g_utf8_casefold()). If this is not appropriate, match functions
+have access to the unmodified key via
+`gtk_editable_get_text (GTK_EDITABLE (gtk_entry_completion_get_entry ()))`.
+</para>
+</remarks>
+</member>
+
+</declaration>

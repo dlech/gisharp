@@ -1,0 +1,481 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='CellRenderer.CellBackground'>
+</member>
+
+<member name='CellRenderer.CellBackgroundRgba'>
+<summary>
+Cell background as a `GdkRGBA`
+</summary>
+</member>
+
+<member name='CellRenderer.CellBackgroundSet'>
+</member>
+
+<member name='CellRenderer.Editing'>
+</member>
+
+<member name='CellRenderer.Height'>
+</member>
+
+<member name='CellRenderer.Mode'>
+</member>
+
+<member name='CellRenderer.Width'>
+</member>
+
+<member name='CellRenderer.Xalign'>
+</member>
+
+<member name='CellRenderer.Xpad'>
+</member>
+
+<member name='CellRenderer.Yalign'>
+</member>
+
+<member name='CellRenderer.Ypad'>
+</member>
+
+<member name='CellRenderer.IsExpanded'>
+<summary>
+Checks whether the given `GtkCellRenderer` is expanded.
+</summary>
+</member>
+
+<member name='CellRenderer.IsExpander'>
+<summary>
+Checks whether the given `GtkCellRenderer` is an expander.
+</summary>
+</member>
+
+<member name='CellRenderer.RequestMode'>
+<summary>
+Gets whether the cell renderer prefers a height-for-width layout
+or a width-for-height layout.
+</summary>
+</member>
+
+<member name='CellRenderer.Sensitive'>
+<summary>
+Returns the cell renderer’s sensitivity.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='CellRenderer.Visible'>
+<summary>
+Returns the cell renderer’s visibility.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='CellRenderer.IsActivatable'>
+<summary>
+Checks whether the cell renderer can do something when activated.
+</summary>
+</member>
+
+<member name='EditingCanceledSignalHandler'>
+<summary>
+This signal gets emitted when the user cancels the process of editing a
+cell.  For example, an editable cell renderer could be written to cancel
+editing when the user presses Escape.
+</summary>
+<remarks>
+<para>
+See also: <see cref="CellRenderer.StopEditing(bool)"/>.
+</para>
+</remarks>
+<param name="cellRenderer">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='CellRenderer.EditingCanceledSignal'>
+<seealso cref="EditingCanceledSignalHandler"/>
+</member>
+
+<member name='EditingStartedSignalHandler'>
+<summary>
+This signal gets emitted when a cell starts to be edited.
+The intended use of this signal is to do special setup
+on <paramref name="editable"/>, e.g. adding a `GtkEntryCompletion` or setting
+up additional columns in a `GtkComboBox`.
+</summary>
+<remarks>
+<para>
+See gtk_cell_editable_start_editing() for information on the lifecycle of
+the <paramref name="editable"/> and a way to do setup that doesn’t depend on the <c>renderer</c>.
+</para>
+<para>
+Note that GTK doesn't guarantee that cell renderers will
+continue to use the same kind of widget for editing in future
+releases, therefore you should check the type of <paramref name="editable"/>
+before doing any specific setup, as in the following example:
+</para>
+<para>
+```c
+static void
+text_editing_started (GtkCellRenderer *cell,
+                      GtkCellEditable *editable,
+                      const char      *path,
+                      gpointer         data)
+{
+  if (GTK_IS_ENTRY (editable))
+    {
+      GtkEntry *entry = GTK_ENTRY (editable);
+</para>
+<para>
+      // ... create a GtkEntryCompletion
+</para>
+<para>
+      gtk_entry_set_completion (entry, completion);
+    }
+}
+```
+</para>
+</remarks>
+<param name="cellRenderer">
+the instance on which the signal was invoked
+</param>
+<param name="editable">
+the `GtkCellEditable`
+</param>
+<param name="path">
+the path identifying the edited cell
+</param>
+</member>
+
+<member name='CellRenderer.EditingStartedSignal'>
+<seealso cref="EditingStartedSignalHandler"/>
+</member>
+
+<member name='CellRenderer.GetAlignment(float,float)'>
+<summary>
+Fills in <paramref name="xalign"/> and <paramref name="yalign"/> with the appropriate values of this instance.
+</summary>
+<param name="xalign">
+location to fill in with the x alignment of the cell
+</param>
+<param name="yalign">
+location to fill in with the y alignment of the cell
+</param>
+</member>
+
+<member name='CellRenderer.GetFixedSize(int,int)'>
+<summary>
+Fills in <paramref name="width"/> and <paramref name="height"/> with the appropriate size of this instance.
+</summary>
+<param name="width">
+location to fill in with the fixed width of the cell
+</param>
+<param name="height">
+location to fill in with the fixed height of the cell
+</param>
+</member>
+
+<member name='CellRenderer.GetPadding(int,int)'>
+<summary>
+Fills in <paramref name="xpad"/> and <paramref name="ypad"/> with the appropriate values of this instance.
+</summary>
+<param name="xpad">
+location to fill in with the x padding of the cell
+</param>
+<param name="ypad">
+location to fill in with the y padding of the cell
+</param>
+</member>
+
+<member name='CellRenderer.GetPreferredHeight(GISharp.Lib.Gtk.Widget,int,int)'>
+<summary>
+Retrieves a renderer’s natural size when rendered to <paramref name="widget"/>.
+</summary>
+<param name="widget">
+the `GtkWidget` this cell will be rendering to
+</param>
+<param name="minimumSize">
+location to store the minimum size
+</param>
+<param name="naturalSize">
+location to store the natural size
+</param>
+</member>
+
+<member name='CellRenderer.GetPreferredHeightForWidth(GISharp.Lib.Gtk.Widget,int,int,int)'>
+<summary>
+Retrieves a cell renderers’s minimum and natural height if it were rendered to
+<paramref name="widget"/> with the specified <paramref name="width"/>.
+</summary>
+<param name="widget">
+the `GtkWidget` this cell will be rendering to
+</param>
+<param name="width">
+the size which is available for allocation
+</param>
+<param name="minimumHeight">
+location for storing the minimum size
+</param>
+<param name="naturalHeight">
+location for storing the preferred size
+</param>
+</member>
+
+<member name='CellRenderer.GetPreferredWidth(GISharp.Lib.Gtk.Widget,int,int)'>
+<summary>
+Retrieves a renderer’s natural size when rendered to <paramref name="widget"/>.
+</summary>
+<param name="widget">
+the `GtkWidget` this cell will be rendering to
+</param>
+<param name="minimumSize">
+location to store the minimum size
+</param>
+<param name="naturalSize">
+location to store the natural size
+</param>
+</member>
+
+<member name='CellRenderer.GetPreferredWidthForHeight(GISharp.Lib.Gtk.Widget,int,int,int)'>
+<summary>
+Retrieves a cell renderers’s minimum and natural width if it were rendered to
+<paramref name="widget"/> with the specified <paramref name="height"/>.
+</summary>
+<param name="widget">
+the `GtkWidget` this cell will be rendering to
+</param>
+<param name="height">
+the size which is available for allocation
+</param>
+<param name="minimumWidth">
+location for storing the minimum size
+</param>
+<param name="naturalWidth">
+location for storing the preferred size
+</param>
+</member>
+
+<member name='CellRenderer.GetState(GISharp.Lib.Gtk.Widget?,GISharp.Lib.Gtk.CellRendererState)'>
+<summary>
+Translates the cell renderer state to `GtkStateFlags`,
+based on the cell renderer and widget sensitivity, and
+the given `GtkCellRenderer`State.
+</summary>
+<param name="widget">
+a `GtkWidget`
+</param>
+<param name="cellState">
+cell renderer state
+</param>
+<returns>
+the widget state flags applying to this instance
+</returns>
+</member>
+
+<member name='CellRenderer.SetAlignment(float,float)'>
+<summary>
+Sets the renderer’s alignment within its available space.
+</summary>
+<param name="xalign">
+the x alignment of the cell renderer
+</param>
+<param name="yalign">
+the y alignment of the cell renderer
+</param>
+</member>
+
+<member name='CellRenderer.SetFixedSize(int,int)'>
+<summary>
+Sets the renderer size to be explicit, independent of the properties set.
+</summary>
+<param name="width">
+the width of the cell renderer, or -1
+</param>
+<param name="height">
+the height of the cell renderer, or -1
+</param>
+</member>
+
+<member name='CellRenderer.SetPadding(int,int)'>
+<summary>
+Sets the renderer’s padding.
+</summary>
+<param name="xpad">
+the x padding of the cell renderer
+</param>
+<param name="ypad">
+the y padding of the cell renderer
+</param>
+</member>
+
+<member name='CellRenderer.StopEditing(bool)'>
+<summary>
+Informs the cell renderer that the editing is stopped.
+If <paramref name="canceled"/> is <c>true</c>, the cell renderer will emit the
+`GtkCellRenderer`::editing-canceled signal.
+</summary>
+<remarks>
+<para>
+This function should be called by cell renderer implementations
+in response to the `GtkCellEditable::editing-done` signal of
+`GtkCellEditable`.
+</para>
+</remarks>
+<param name="canceled">
+<c>true</c> if the editing has been canceled
+</param>
+</member>
+
+<member name='CellRenderer.DoEditingCanceled()'>
+<summary>
+Signal gets emitted when the user cancels the process of editing a cell.
+</summary>
+</member>
+
+<member name='CellRenderer.DoEditingStarted(GISharp.Lib.Gtk.ICellEditable,string)'>
+<summary>
+Signal gets emitted when a cell starts to be edited.
+</summary>
+</member>
+
+<member name='CellRenderer.DoGetPreferredHeight(GISharp.Lib.Gtk.Widget,int,int)'>
+<summary>
+Retrieves a renderer’s natural size when rendered to <paramref name="widget"/>.
+</summary>
+<param name="widget">
+the `GtkWidget` this cell will be rendering to
+</param>
+<param name="minimumSize">
+location to store the minimum size
+</param>
+<param name="naturalSize">
+location to store the natural size
+</param>
+</member>
+
+<member name='CellRenderer.DoGetPreferredHeightForWidth(GISharp.Lib.Gtk.Widget,int,int,int)'>
+<summary>
+Retrieves a cell renderers’s minimum and natural height if it were rendered to
+<paramref name="widget"/> with the specified <paramref name="width"/>.
+</summary>
+<param name="widget">
+the `GtkWidget` this cell will be rendering to
+</param>
+<param name="width">
+the size which is available for allocation
+</param>
+<param name="minimumHeight">
+location for storing the minimum size
+</param>
+<param name="naturalHeight">
+location for storing the preferred size
+</param>
+</member>
+
+<member name='CellRenderer.DoGetPreferredWidth(GISharp.Lib.Gtk.Widget,int,int)'>
+<summary>
+Retrieves a renderer’s natural size when rendered to <paramref name="widget"/>.
+</summary>
+<param name="widget">
+the `GtkWidget` this cell will be rendering to
+</param>
+<param name="minimumSize">
+location to store the minimum size
+</param>
+<param name="naturalSize">
+location to store the natural size
+</param>
+</member>
+
+<member name='CellRenderer.DoGetPreferredWidthForHeight(GISharp.Lib.Gtk.Widget,int,int,int)'>
+<summary>
+Retrieves a cell renderers’s minimum and natural width if it were rendered to
+<paramref name="widget"/> with the specified <paramref name="height"/>.
+</summary>
+<param name="widget">
+the `GtkWidget` this cell will be rendering to
+</param>
+<param name="height">
+the size which is available for allocation
+</param>
+<param name="minimumWidth">
+location for storing the minimum size
+</param>
+<param name="naturalWidth">
+location for storing the preferred size
+</param>
+</member>
+
+<member name='CellRenderer.DoGetRequestMode()'>
+<summary>
+Gets whether the cell renderer prefers a height-for-width layout
+or a width-for-height layout.
+</summary>
+<returns>
+The `GtkSizeRequestMode` preferred by this renderer.
+</returns>
+</member>
+
+<member name='CellRenderer'>
+<summary>
+An object for rendering a single cell
+</summary>
+<remarks>
+<para>
+The `GtkCellRenderer` is a base class of a set of objects used for
+rendering a cell to a `cairo_t`.  These objects are used primarily by
+the `GtkTreeView` widget, though they aren’t tied to them in any
+specific way.  It is worth noting that `GtkCellRenderer` is not a
+`GtkWidget` and cannot be treated as such.
+</para>
+<para>
+The primary use of a `GtkCellRenderer` is for drawing a certain graphical
+elements on a `cairo_t`. Typically, one cell renderer is used to
+draw many cells on the screen.  To this extent, it isn’t expected that a
+CellRenderer keep any permanent state around.  Instead, any state is set
+just prior to use using `GObject`s property system.  Then, the
+cell is measured using gtk_cell_renderer_get_preferred_size(). Finally, the cell
+is rendered in the correct location using gtk_cell_renderer_snapshot().
+</para>
+<para>
+There are a number of rules that must be followed when writing a new
+`GtkCellRenderer`.  First and foremost, it’s important that a certain set
+of properties will always yield a cell renderer of the same size,
+barring a style change. The `GtkCellRenderer` also has a number of
+generic properties that are expected to be honored by all children.
+</para>
+<para>
+Beyond merely rendering a cell, cell renderers can optionally
+provide active user interface elements. A cell renderer can be
+“activatable” like `GtkCellRenderer`Toggle,
+which toggles when it gets activated by a mouse click, or it can be
+“editable” like `GtkCellRenderer`Text, which
+allows the user to edit the text using a widget implementing the
+`GtkCellEditable` interface, e.g. `GtkEntry`.
+To make a cell renderer activatable or editable, you have to
+implement the `GtkCellRenderer`Class.activate or
+`GtkCellRenderer`Class.start_editing virtual functions, respectively.
+</para>
+<para>
+Many properties of `GtkCellRenderer` and its subclasses have a
+corresponding “set” property, e.g. “cell-background-set” corresponds
+to “cell-background”. These “set” properties reflect whether a property
+has been set or not. You should not set them independently.
+</para>
+</remarks>
+</member>
+
+</declaration>

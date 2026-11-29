@@ -1,0 +1,279 @@
+<declaration>
+
+<member name='IFontChooser.Font'>
+<summary>
+The font description as a string, e.g. "Sans Italic 12".
+</summary>
+<remarks>
+<para>
+The default value is <c>"Sans 10"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='IFontChooser.FontFeatures'>
+<summary>
+The selected font features.
+</summary>
+<remarks>
+<para>
+The format of the string is compatible with
+CSS and with Pango attributes.
+</para>
+</remarks>
+</member>
+
+<member name='IFontChooser.Language'>
+<summary>
+The language for which the font features were selected.
+</summary>
+</member>
+
+<member name='IFontChooser.Level'>
+<summary>
+The level of granularity to offer for selecting fonts.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="FontChooserLevel.Style"/> | <see cref="FontChooserLevel.Size"/>.
+</para>
+</remarks>
+</member>
+
+<member name='IFontChooser.PreviewText'>
+<summary>
+The string with which to preview the font.
+</summary>
+<remarks>
+<para>
+The default value is <c>"The quick brown fox jumps over the lazy dog."</c>.
+</para>
+</remarks>
+</member>
+
+<member name='IFontChooser.ShowPreviewEntry'>
+<summary>
+Whether to show an entry to change the preview text.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='FontActivatedSignalHandler'>
+<summary>
+Emitted when a font is activated.
+</summary>
+<remarks>
+<para>
+This usually happens when the user double clicks an item,
+or an item is selected and the user presses one of the keys
+Space, Shift+Space, Return or Enter.
+</para>
+</remarks>
+<param name="fontChooser">
+the instance on which the signal was invoked
+</param>
+<param name="fontname">
+the font name
+</param>
+</member>
+
+<member name='IFontChooser.FontActivatedSignal'>
+<seealso cref="FontActivatedSignalHandler"/>
+</member>
+
+<member name='IFontChooser'>
+<summary>
+`GtkFontChooser` is an interface that can be implemented by widgets
+for choosing fonts.
+</summary>
+<remarks>
+<para>
+In GTK, the main objects that implement this interface are
+<c>Gtk.FontChooserWidget</c>, <c>Gtk.FontChooserDialog</c> and
+<see cref="FontButton"/>.
+</para>
+</remarks>
+</member>
+
+<member name='IFontChooserImplementation.DoFontActivated(string)'>
+</member>
+
+<member name='IFontChooserImplementation.DoGetFontSize()'>
+<summary>
+The selected font size.
+</summary>
+<returns>
+A n integer representing the selected font size,
+  or -1 if no font size is selected.
+</returns>
+</member>
+
+<member name='FontChooser.FontSize'>
+<summary>
+The selected font size.
+</summary>
+</member>
+
+<member name='FontChooser.GetFont(GISharp.Lib.Gtk.IFontChooser)'>
+<summary>
+Gets the currently-selected font name.
+</summary>
+<remarks>
+<para>
+Note that this can be a different string than what you set with
+<see cref="FontChooser.SetFont(GISharp.Lib.Gtk.IFontChooser,string)"/>, as the font chooser widget may
+normalize font names and thus return a string with a different
+structure. For example, “Helvetica Italic Bold 12” could be
+normalized to “Helvetica Bold Italic 12”.
+</para>
+<para>
+Use <c>Pango.FontDescription.equal</c> if you want to compare two
+font descriptions.
+</para>
+</remarks>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<returns>
+A string with the name
+  of the current font
+</returns>
+</member>
+
+<member name='FontChooser.GetFontFeatures(GISharp.Lib.Gtk.IFontChooser)'>
+<summary>
+Gets the currently-selected font features.
+</summary>
+<remarks>
+<para>
+The format of the returned string is compatible with the
+[CSS font-feature-settings property](https://www.w3.org/TR/css-fonts-4/#font-rend-desc).
+It can be passed to <c>Pango.AttrFontFeatures.new</c>.
+</para>
+</remarks>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<returns>
+the currently selected font features
+</returns>
+</member>
+
+<member name='FontChooser.GetLanguage(GISharp.Lib.Gtk.IFontChooser)'>
+<summary>
+Gets the language that is used for font features.
+</summary>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<returns>
+the currently selected language
+</returns>
+</member>
+
+<member name='FontChooser.GetLevel(GISharp.Lib.Gtk.IFontChooser)'>
+<summary>
+Returns the current level of granularity for selecting fonts.
+</summary>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<returns>
+the current granularity level
+</returns>
+</member>
+
+<member name='FontChooser.GetPreviewText(GISharp.Lib.Gtk.IFontChooser)'>
+<summary>
+Gets the text displayed in the preview area.
+</summary>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<returns>
+the text displayed in the preview area
+</returns>
+</member>
+
+<member name='FontChooser.GetShowPreviewEntry(GISharp.Lib.Gtk.IFontChooser)'>
+<summary>
+Returns whether the preview entry is shown or not.
+</summary>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<returns>
+<c>true</c> if the preview entry is shown or <c>false</c> if it is hidden.
+</returns>
+</member>
+
+<member name='FontChooser.SetFont(GISharp.Lib.Gtk.IFontChooser,string)'>
+<summary>
+Sets the currently-selected font.
+</summary>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<param name="fontname">
+a font name like “Helvetica 12” or “Times Bold 18”
+</param>
+</member>
+
+<member name='FontChooser.SetLanguage(GISharp.Lib.Gtk.IFontChooser,string)'>
+<summary>
+Sets the language to use for font features.
+</summary>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<param name="language">
+a language
+</param>
+</member>
+
+<member name='FontChooser.SetLevel(GISharp.Lib.Gtk.IFontChooser,GISharp.Lib.Gtk.FontChooserLevel)'>
+<summary>
+Sets the desired level of granularity for selecting fonts.
+</summary>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<param name="level">
+the desired level of granularity
+</param>
+</member>
+
+<member name='FontChooser.SetPreviewText(GISharp.Lib.Gtk.IFontChooser,string)'>
+<summary>
+Sets the text displayed in the preview area.
+</summary>
+<remarks>
+<para>
+The <paramref name="text"/> is used to show how the selected font looks.
+</para>
+</remarks>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<param name="text">
+the text to display in the preview area
+</param>
+</member>
+
+<member name='FontChooser.SetShowPreviewEntry(GISharp.Lib.Gtk.IFontChooser,bool)'>
+<summary>
+Shows or hides the editable preview entry.
+</summary>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<param name="showPreviewEntry">
+whether to show the editable preview entry or not
+</param>
+</member>
+
+</declaration>

@@ -1,0 +1,138 @@
+<declaration>
+
+<member name='ColorButton.ShowEditor'>
+<summary>
+Whether the color chooser should open in editor mode.
+</summary>
+<remarks>
+<para>
+This property should be used in cases where the palette
+in the editor would be redundant, such as when the color
+button is already part of a palette.
+</para>
+</remarks>
+</member>
+
+<member name='ColorButton.Modal'>
+<summary>
+Gets whether the dialog is modal.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ColorButton.Title'>
+<summary>
+Gets the title of the color chooser dialog.
+</summary>
+<remarks>
+<para>
+The default value is <c>"Pick a Color"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ColorButton.ColorButton()'>
+<summary>
+Creates a new color button.
+</summary>
+<remarks>
+<para>
+This returns a widget in the form of a small button containing
+a swatch representing the current selected color. When the button
+is clicked, a color chooser dialog will open, allowing the user
+to select a color. The swatch will be updated to reflect the new
+color when the user finishes.
+</para>
+</remarks>
+</member>
+
+<member name='ColorButton.ColorButton(GISharp.Lib.Gdk.Rgba)'>
+<summary>
+Creates a new color button showing the given color.
+</summary>
+<param name="rgba">
+A `GdkRGBA` to set the current color with
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted to when the color button is activated.
+</summary>
+<remarks>
+<para>
+The `::activate` signal on `GtkMenuButton` is an action signal and
+emitting it causes the button to pop up its dialog.
+</para>
+</remarks>
+<param name="colorButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ColorButton.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='ColorSetSignalHandler'>
+<summary>
+Emitted when the user selects a color.
+</summary>
+<remarks>
+<para>
+When handling this signal, use <see cref="ColorChooser.GetRgba(GISharp.Lib.Gtk.IColorChooser,out GISharp.Lib.Gdk.Rgba)"/>
+to find out which color was just selected.
+</para>
+<para>
+Note that this signal is only emitted when the user changes the color.
+If you need to react to programmatic color changes as well, use
+the notify::rgba signal.
+</para>
+</remarks>
+<param name="colorButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ColorButton.ColorSetSignal'>
+<seealso cref="ColorSetSignalHandler"/>
+</member>
+
+<member name='ColorButton'>
+<summary>
+The `GtkColorButton` allows to open a color chooser dialog to change
+the color.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="color-button-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkColorButton" src="color-button.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It is suitable widget for selecting a color in a preference dialog.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+colorbutton
+╰── button.color
+    ╰── [content]
+```
+</para>
+<para>
+`GtkColorButton` has a single CSS node with name colorbutton which
+contains a button node. To differentiate it from a plain `GtkButton`,
+it gets the .color style class.
+</para>
+</remarks>
+</member>
+
+</declaration>

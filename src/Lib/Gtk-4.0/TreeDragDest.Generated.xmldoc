@@ -1,0 +1,93 @@
+<declaration>
+
+<member name='ITreeDragDest'>
+<summary>
+Interface for Drag-and-Drop destinations in `GtkTreeView`.
+</summary>
+</member>
+
+<member name='ITreeDragDestImplementation.DoDragDataReceived(GISharp.Lib.Gtk.TreePath,GISharp.Lib.GObject.Value)'>
+<summary>
+Asks the `GtkTreeDragDest` to insert a row before the path <paramref name="dest"/>,
+deriving the contents of the row from <paramref name="value"/>. If <paramref name="dest"/> is
+outside the tree so that inserting before it is impossible, <c>false</c>
+will be returned. Also, <c>false</c> may be returned if the new row is
+not created for some model-specific reason.  Should robustly handle
+a <paramref name="dest"/> no longer found in the model!
+</summary>
+<param name="dest">
+row to drop in front of
+</param>
+<param name="value">
+data to drop
+</param>
+<returns>
+whether a new row was created before position <paramref name="dest"/>
+</returns>
+</member>
+
+<member name='ITreeDragDestImplementation.DoRowDropPossible(GISharp.Lib.Gtk.TreePath,GISharp.Lib.GObject.Value)'>
+<summary>
+Determines whether a drop is possible before the given <paramref name="destPath"/>,
+at the same depth as <paramref name="destPath"/>. i.e., can we drop the data in
+<paramref name="value"/> at that location. <paramref name="destPath"/> does not have to
+exist; the return value will almost certainly be <c>false</c> if the
+parent of <paramref name="destPath"/> doesn’t exist, though.
+</summary>
+<param name="destPath">
+destination row
+</param>
+<param name="value">
+the data being dropped
+</param>
+<returns>
+<c>true</c> if a drop is possible before <paramref name="destPath"/>
+</returns>
+</member>
+
+<member name='TreeDragDest.DragDataReceived(GISharp.Lib.Gtk.ITreeDragDest,GISharp.Lib.Gtk.TreePath,GISharp.Lib.GObject.Value)'>
+<summary>
+Asks the `GtkTreeDragDest` to insert a row before the path <paramref name="dest"/>,
+deriving the contents of the row from <paramref name="value"/>. If <paramref name="dest"/> is
+outside the tree so that inserting before it is impossible, <c>false</c>
+will be returned. Also, <c>false</c> may be returned if the new row is
+not created for some model-specific reason.  Should robustly handle
+a <paramref name="dest"/> no longer found in the model!
+</summary>
+<param name="dragDest">
+a `GtkTreeDragDest`
+</param>
+<param name="dest">
+row to drop in front of
+</param>
+<param name="value">
+data to drop
+</param>
+<returns>
+whether a new row was created before position <paramref name="dest"/>
+</returns>
+</member>
+
+<member name='TreeDragDest.RowDropPossible(GISharp.Lib.Gtk.ITreeDragDest,GISharp.Lib.Gtk.TreePath,GISharp.Lib.GObject.Value)'>
+<summary>
+Determines whether a drop is possible before the given <paramref name="destPath"/>,
+at the same depth as <paramref name="destPath"/>. i.e., can we drop the data in
+<paramref name="value"/> at that location. <paramref name="destPath"/> does not have to
+exist; the return value will almost certainly be <c>false</c> if the
+parent of <paramref name="destPath"/> doesn’t exist, though.
+</summary>
+<param name="dragDest">
+a `GtkTreeDragDest`
+</param>
+<param name="destPath">
+destination row
+</param>
+<param name="value">
+the data being dropped
+</param>
+<returns>
+<c>true</c> if a drop is possible before <paramref name="destPath"/>
+</returns>
+</member>
+
+</declaration>

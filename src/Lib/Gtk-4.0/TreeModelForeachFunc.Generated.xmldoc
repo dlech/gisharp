@@ -1,0 +1,10 @@
+<declaration>
+
+<member name='TreeModelForeachFunc'>
+<summary>
+Type of the callback passed to <see cref="TreeModel.Foreach(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeModelForeachFunc)"/> to
+iterate over the rows in a tree model.
+</summary>
+</member>
+
+</declaration>

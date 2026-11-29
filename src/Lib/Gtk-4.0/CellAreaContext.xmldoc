@@ -1,0 +1,401 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='CellAreaContext.MinimumHeight'>
+<summary>
+The minimum height for the `GtkCellArea` in this context
+for all `GtkTreeModel` rows that this context was requested
+for using <see cref="CellArea.GetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/>.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='CellAreaContext.MinimumWidth'>
+<summary>
+The minimum width for the `GtkCellArea` in this context
+for all `GtkTreeModel` rows that this context was requested
+for using <see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/>.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='CellAreaContext.NaturalHeight'>
+<summary>
+The natural height for the `GtkCellArea` in this context
+for all `GtkTreeModel` rows that this context was requested
+for using <see cref="CellArea.GetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/>.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='CellAreaContext.NaturalWidth'>
+<summary>
+The natural width for the `GtkCellArea` in this context
+for all `GtkTreeModel` rows that this context was requested
+for using <see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/>.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='CellAreaContext.Area'>
+<summary>
+Fetches the `GtkCellArea` this this instance was created by.
+</summary>
+<remarks>
+<para>
+This is generally unneeded by layouting widgets; however,
+it is important for the context implementation itself to
+fetch information about the area it is being used for.
+</para>
+<para>
+For instance at `GtkCellAreaContextClass.allocate()` time
+it’s important to know details about any cell spacing
+that the `GtkCellArea` is configured with in order to
+compute a proper allocation.
+</para>
+</remarks>
+</member>
+
+<member name='CellAreaContext.Allocate(int,int)'>
+<summary>
+Allocates a width and/or a height for all rows which are to be
+rendered with this instance.
+</summary>
+<remarks>
+<para>
+Usually allocation is performed only horizontally or sometimes
+vertically since a group of rows are usually rendered side by
+side vertically or horizontally and share either the same width
+or the same height. Sometimes they are allocated in both horizontal
+and vertical orientations producing a homogeneous effect of the
+rows. This is generally the case for `GtkTreeView` when
+`GtkTreeView:fixed-height-mode` is enabled.
+</para>
+</remarks>
+<param name="width">
+the allocated width for all `GtkTreeModel` rows rendered
+  with this instance, or -1
+</param>
+<param name="height">
+the allocated height for all `GtkTreeModel` rows rendered
+  with this instance, or -1
+</param>
+</member>
+
+<member name='CellAreaContext.GetAllocation(int,int)'>
+<summary>
+Fetches the current allocation size for this instance.
+</summary>
+<remarks>
+<para>
+If the context was not allocated in width or height, or if the
+context was recently reset with <see cref="CellAreaContext.Reset()"/>,
+the returned value will be -1.
+</para>
+</remarks>
+<param name="width">
+location to store the allocated width
+</param>
+<param name="height">
+location to store the allocated height
+</param>
+</member>
+
+<member name='CellAreaContext.GetPreferredHeight(int,int)'>
+<summary>
+Gets the accumulative preferred height for all rows which have been
+requested with this context.
+</summary>
+<remarks>
+<para>
+After <see cref="CellAreaContext.Reset()"/> is called and/or before ever
+requesting the size of a `GtkCellArea`, the returned values are 0.
+</para>
+</remarks>
+<param name="minimumHeight">
+location to store the minimum height
+</param>
+<param name="naturalHeight">
+location to store the natural height
+</param>
+</member>
+
+<member name='CellAreaContext.GetPreferredHeightForWidth(int,int,int)'>
+<summary>
+Gets the accumulative preferred height for <paramref name="width"/> for all rows
+which have been requested for the same said <paramref name="width"/> with this context.
+</summary>
+<remarks>
+<para>
+After <see cref="CellAreaContext.Reset()"/> is called and/or before ever
+requesting the size of a `GtkCellArea`, the returned values are -1.
+</para>
+</remarks>
+<param name="width">
+a proposed width for allocation
+</param>
+<param name="minimumHeight">
+location to store the minimum height
+</param>
+<param name="naturalHeight">
+location to store the natural height
+</param>
+</member>
+
+<member name='CellAreaContext.GetPreferredWidth(int,int)'>
+<summary>
+Gets the accumulative preferred width for all rows which have been
+requested with this context.
+</summary>
+<remarks>
+<para>
+After <see cref="CellAreaContext.Reset()"/> is called and/or before ever
+requesting the size of a `GtkCellArea`, the returned values are 0.
+</para>
+</remarks>
+<param name="minimumWidth">
+location to store the minimum width
+</param>
+<param name="naturalWidth">
+location to store the natural width
+</param>
+</member>
+
+<member name='CellAreaContext.GetPreferredWidthForHeight(int,int,int)'>
+<summary>
+Gets the accumulative preferred width for <paramref name="height"/> for all rows which
+have been requested for the same said <paramref name="height"/> with this context.
+</summary>
+<remarks>
+<para>
+After <see cref="CellAreaContext.Reset()"/> is called and/or before ever
+requesting the size of a `GtkCellArea`, the returned values are -1.
+</para>
+</remarks>
+<param name="height">
+a proposed height for allocation
+</param>
+<param name="minimumWidth">
+location to store the minimum width
+</param>
+<param name="naturalWidth">
+location to store the natural width
+</param>
+</member>
+
+<member name='CellAreaContext.PushPreferredHeight(int,int)'>
+<summary>
+Causes the minimum and/or natural height to grow if the new
+proposed sizes exceed the current minimum and natural height.
+</summary>
+<remarks>
+<para>
+This is used by `GtkCellAreaContext` implementations during
+the request process over a series of `GtkTreeModel` rows to
+progressively push the requested height over a series of
+<see cref="CellArea.GetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/> requests.
+</para>
+</remarks>
+<param name="minimumHeight">
+the proposed new minimum height for this instance
+</param>
+<param name="naturalHeight">
+the proposed new natural height for this instance
+</param>
+</member>
+
+<member name='CellAreaContext.PushPreferredWidth(int,int)'>
+<summary>
+Causes the minimum and/or natural width to grow if the new
+proposed sizes exceed the current minimum and natural width.
+</summary>
+<remarks>
+<para>
+This is used by `GtkCellAreaContext` implementations during
+the request process over a series of `GtkTreeModel` rows to
+progressively push the requested width over a series of
+<see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/> requests.
+</para>
+</remarks>
+<param name="minimumWidth">
+the proposed new minimum width for this instance
+</param>
+<param name="naturalWidth">
+the proposed new natural width for this instance
+</param>
+</member>
+
+<member name='CellAreaContext.Reset()'>
+<summary>
+Resets any previously cached request and allocation
+data.
+</summary>
+<remarks>
+<para>
+When underlying `GtkTreeModel` data changes its
+important to reset the context if the content
+size is allowed to shrink. If the content size
+is only allowed to grow (this is usually an option
+for views rendering large data stores as a measure
+of optimization), then only the row that changed
+or was inserted needs to be (re)requested with
+<see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/>.
+</para>
+<para>
+When the new overall size of the context requires
+that the allocated size changes (or whenever this
+allocation changes at all), the variable row
+sizes need to be re-requested for every row.
+</para>
+<para>
+For instance, if the rows are displayed all with
+the same width from top to bottom then a change
+in the allocated width necessitates a recalculation
+of all the displayed row heights using
+<see cref="CellArea.GetPreferredHeightForWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,out int,out int)"/>.
+</para>
+</remarks>
+</member>
+
+<member name='CellAreaContext.DoAllocate(int,int)'>
+<summary>
+Allocates a width and/or a height for all rows which are to be
+rendered with this instance.
+</summary>
+<remarks>
+<para>
+Usually allocation is performed only horizontally or sometimes
+vertically since a group of rows are usually rendered side by
+side vertically or horizontally and share either the same width
+or the same height. Sometimes they are allocated in both horizontal
+and vertical orientations producing a homogeneous effect of the
+rows. This is generally the case for `GtkTreeView` when
+`GtkTreeView:fixed-height-mode` is enabled.
+</para>
+</remarks>
+<param name="width">
+the allocated width for all `GtkTreeModel` rows rendered
+  with this instance, or -1
+</param>
+<param name="height">
+the allocated height for all `GtkTreeModel` rows rendered
+  with this instance, or -1
+</param>
+</member>
+
+<member name='CellAreaContext.DoGetPreferredHeightForWidth(int,int,int)'>
+<summary>
+Gets the accumulative preferred height for <paramref name="width"/> for all rows
+which have been requested for the same said <paramref name="width"/> with this context.
+</summary>
+<remarks>
+<para>
+After <see cref="CellAreaContext.Reset()"/> is called and/or before ever
+requesting the size of a `GtkCellArea`, the returned values are -1.
+</para>
+</remarks>
+<param name="width">
+a proposed width for allocation
+</param>
+<param name="minimumHeight">
+location to store the minimum height
+</param>
+<param name="naturalHeight">
+location to store the natural height
+</param>
+</member>
+
+<member name='CellAreaContext.DoGetPreferredWidthForHeight(int,int,int)'>
+<summary>
+Gets the accumulative preferred width for <paramref name="height"/> for all rows which
+have been requested for the same said <paramref name="height"/> with this context.
+</summary>
+<remarks>
+<para>
+After <see cref="CellAreaContext.Reset()"/> is called and/or before ever
+requesting the size of a `GtkCellArea`, the returned values are -1.
+</para>
+</remarks>
+<param name="height">
+a proposed height for allocation
+</param>
+<param name="minimumWidth">
+location to store the minimum width
+</param>
+<param name="naturalWidth">
+location to store the natural width
+</param>
+</member>
+
+<member name='CellAreaContext.DoReset()'>
+<summary>
+Resets any previously cached request and allocation
+data.
+</summary>
+<remarks>
+<para>
+When underlying `GtkTreeModel` data changes its
+important to reset the context if the content
+size is allowed to shrink. If the content size
+is only allowed to grow (this is usually an option
+for views rendering large data stores as a measure
+of optimization), then only the row that changed
+or was inserted needs to be (re)requested with
+<see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/>.
+</para>
+<para>
+When the new overall size of the context requires
+that the allocated size changes (or whenever this
+allocation changes at all), the variable row
+sizes need to be re-requested for every row.
+</para>
+<para>
+For instance, if the rows are displayed all with
+the same width from top to bottom then a change
+in the allocated width necessitates a recalculation
+of all the displayed row heights using
+<see cref="CellArea.GetPreferredHeightForWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,out int,out int)"/>.
+</para>
+</remarks>
+</member>
+
+<member name='CellAreaContext'>
+<summary>
+Stores geometrical information for a series of rows in a GtkCellArea
+</summary>
+<remarks>
+<para>
+The `GtkCellAreaContext` object is created by a given `GtkCellArea`
+implementation via its `GtkCellAreaClass.create_context()` virtual
+method and is used to store cell sizes and alignments for a series of
+`GtkTreeModel` rows that are requested and rendered in the same context.
+</para>
+<para>
+`GtkCellLayout` widgets can create any number of contexts in which to
+request and render groups of data rows. However, it’s important that the
+same context which was used to request sizes for a given `GtkTreeModel`
+row also be used for the same row when calling other `GtkCellArea` APIs
+such as gtk_cell_area_render() and gtk_cell_area_event().
+</para>
+</remarks>
+</member>
+
+</declaration>

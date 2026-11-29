@@ -1,0 +1,1402 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='TreeView.EnableGridLines'>
+</member>
+
+<member name='TreeView.ActivateOnSingleClick'>
+<summary>
+Gets the setting set by <see cref="TreeView.ActivateOnSingleClick"/>.
+</summary>
+</member>
+
+<member name='TreeView.Columns'>
+<summary>
+Returns a `GList` of all the `GtkTreeViewColumn`s currently in this instance.
+The returned list must be freed with g_list_free ().
+</summary>
+</member>
+
+<member name='TreeView.EnableSearch'>
+<summary>
+Returns whether or not the tree allows to start interactive searching
+by typing in text.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TreeView.EnableTreeLines'>
+<summary>
+Returns whether or not tree lines are drawn in this instance.
+</summary>
+</member>
+
+<member name='TreeView.ExpanderColumn'>
+<summary>
+Returns the column that is the current expander column,
+or <c>null</c> if none has been set.
+This column has the expander arrow drawn next to it.
+</summary>
+</member>
+
+<member name='TreeView.FixedHeightMode'>
+<summary>
+Returns whether fixed height mode is turned on for this instance.
+</summary>
+</member>
+
+<member name='TreeView.GridLines'>
+<summary>
+Returns which grid lines are enabled in this instance.
+</summary>
+</member>
+
+<member name='TreeView.HeadersClickable'>
+<summary>
+Returns whether all header columns are clickable.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TreeView.HeadersVisible'>
+<summary>
+Returns <c>true</c> if the headers on this instance are visible.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TreeView.HoverExpand'>
+<summary>
+Returns whether hover expansion mode is turned on for this instance.
+</summary>
+</member>
+
+<member name='TreeView.HoverSelection'>
+<summary>
+Returns whether hover selection mode is turned on for this instance.
+</summary>
+</member>
+
+<member name='TreeView.LevelIndentation'>
+<summary>
+Returns the amount, in pixels, of extra indentation for child levels
+in this instance.
+</summary>
+</member>
+
+<member name='TreeView.Model'>
+<summary>
+Returns the model the `GtkTreeView` is based on.  Returns <c>null</c> if the
+model is unset.
+</summary>
+</member>
+
+<member name='TreeView.NColumns'>
+<summary>
+Queries the number of columns in the given this instance.
+</summary>
+</member>
+
+<member name='TreeView.Reorderable'>
+<summary>
+Retrieves whether the user can reorder the tree via drag-and-drop. See
+<see cref="TreeView.Reorderable"/>.
+</summary>
+</member>
+
+<member name='TreeView.RubberBanding'>
+<summary>
+Returns whether rubber banding is turned on for this instance.  If the
+selection mode is <see cref="SelectionMode.Multiple"/>, rubber banding will allow the
+user to select multiple rows by dragging the mouse.
+</summary>
+</member>
+
+<member name='TreeView.SearchColumn'>
+<summary>
+Gets the column searched on by the interactive search code.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='TreeView.SearchEntry'>
+<summary>
+Returns the `GtkEntry` which is currently in use as interactive search
+entry for this instance.  In case the built-in entry is being used, <c>null</c>
+will be returned.
+</summary>
+</member>
+
+<member name='TreeView.Selection'>
+<summary>
+Gets the `GtkTreeSelection` associated with this instance.
+</summary>
+</member>
+
+<member name='TreeView.ShowExpanders'>
+<summary>
+Returns whether or not expanders are drawn in this instance.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TreeView.TooltipColumn'>
+<summary>
+Returns the column of this instance’s model which is being used for
+displaying tooltips on this instance’s rows.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='TreeView.IsRubberBandingActive'>
+<summary>
+Returns whether a rubber banding operation is currently being done
+in this instance.
+</summary>
+</member>
+
+<member name='TreeView.TreeView()'>
+<summary>
+Creates a new `GtkTreeView` widget.
+</summary>
+</member>
+
+<member name='TreeView.TreeView(GISharp.Lib.Gtk.ITreeModel)'>
+<summary>
+Creates a new `GtkTreeView` widget with the model initialized to <paramref name="model"/>.
+</summary>
+<param name="model">
+the model.
+</param>
+</member>
+
+<member name='ColumnsChangedSignalHandler'>
+<summary>
+The number of columns of the treeview has changed.
+</summary>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TreeView.ColumnsChangedSignal'>
+<seealso cref="ColumnsChangedSignalHandler"/>
+</member>
+
+<member name='CursorChangedSignalHandler'>
+<summary>
+The position of the cursor (focused cell) has changed.
+</summary>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TreeView.CursorChangedSignal'>
+<seealso cref="CursorChangedSignalHandler"/>
+</member>
+
+<member name='ExpandCollapseCursorRowSignalHandler'>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+<param name="logical">
+<c>false</c> if <paramref name="expand"/> is swapped when the text direction is right-to-left (as for the arrow keys)
+</param>
+<param name="expand">
+<c>true</c> to expand the row, <c>false</c> to collapse it
+</param>
+<param name="openAll">
+<c>true</c> to also expand or collapse all children of the row
+</param>
+</member>
+
+<member name='TreeView.ExpandCollapseCursorRowSignal'>
+<seealso cref="ExpandCollapseCursorRowSignalHandler"/>
+</member>
+
+<member name='MoveCursorSignalHandler'>
+<summary>
+The `GtkTreeView`::move-cursor signal is a [keybinding
+signal]<c>Gtk.SignalAction</c> which gets emitted when the user
+presses one of the cursor keys.
+</summary>
+<remarks>
+<para>
+Applications should not connect to it, but may emit it with
+g_signal_emit_by_name() if they need to control the cursor
+programmatically. In contrast to <see cref="TreeView.SetCursor(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn,bool)"/> and
+<see cref="TreeView.SetCursorOnCell(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn,GISharp.Lib.Gtk.CellRenderer,bool)"/> when moving horizontally
+`GtkTreeView`::move-cursor does not reset the current selection.
+</para>
+</remarks>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+<param name="step">
+the granularity of the move, as a `GtkMovementStep`.
+    <see cref="MovementStep.LogicalPositions"/>, <see cref="MovementStep.VisualPositions"/>,
+    <see cref="MovementStep.DisplayLines"/>, <see cref="MovementStep.Pages"/> and
+    <see cref="MovementStep.BufferEnds"/> are supported.
+    <see cref="MovementStep.LogicalPositions"/> and <see cref="MovementStep.VisualPositions"/>
+    are treated identically.
+</param>
+<param name="direction">
+the direction to move: +1 to move forwards; -1 to move
+    backwards. The resulting movement is undefined for all other values.
+</param>
+<param name="extend">
+whether to extend the selection
+</param>
+<param name="modify">
+whether to modify the selection
+</param>
+<returns>
+<c>true</c> if <paramref name="step"/> is supported, <c>false</c> otherwise.
+</returns>
+</member>
+
+<member name='TreeView.MoveCursorSignal'>
+<seealso cref="MoveCursorSignalHandler"/>
+</member>
+
+<member name='RowActivatedSignalHandler'>
+<summary>
+The "row-activated" signal is emitted when the method
+<see cref="TreeView.RowActivated(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn)"/> is called.
+</summary>
+<remarks>
+<para>
+This signal is emitted when the user double-clicks a treeview row with the
+<see cref="TreeView.ActivateOnSingleClick"/> property set to <c>false</c>,
+or when the user single-clicks a row when that property set to <c>true</c>.
+</para>
+<para>
+This signal is also emitted when a non-editable row is selected and one
+of the keys: &lt;kbd&gt;Space&lt;/kbd&gt;, &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Space&lt;/kbd&gt;,
+&lt;kbd&gt;Return&lt;/kbd&gt; or &lt;kbd&gt;Enter&lt;/kbd&gt; is pressed.
+</para>
+<para>
+For selection handling refer to the
+[tree widget conceptual overview](section-tree-widget.html)
+as well as `GtkTreeSelection`.
+</para>
+</remarks>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+<param name="path">
+the `GtkTreePath` for the activated row
+</param>
+<param name="column">
+the `GtkTreeViewColumn` in which the activation occurred
+</param>
+</member>
+
+<member name='TreeView.RowActivatedSignal'>
+<seealso cref="RowActivatedSignalHandler"/>
+</member>
+
+<member name='RowCollapsedSignalHandler'>
+<summary>
+The given row has been collapsed (child nodes are hidden).
+</summary>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+<param name="iter">
+the tree iter of the collapsed row
+</param>
+<param name="path">
+a tree path that points to the row
+</param>
+</member>
+
+<member name='TreeView.RowCollapsedSignal'>
+<seealso cref="RowCollapsedSignalHandler"/>
+</member>
+
+<member name='RowExpandedSignalHandler'>
+<summary>
+The given row has been expanded (child nodes are shown).
+</summary>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+<param name="iter">
+the tree iter of the expanded row
+</param>
+<param name="path">
+a tree path that points to the row
+</param>
+</member>
+
+<member name='TreeView.RowExpandedSignal'>
+<seealso cref="RowExpandedSignalHandler"/>
+</member>
+
+<member name='SelectAllSignalHandler'>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TreeView.SelectAllSignal'>
+<seealso cref="SelectAllSignalHandler"/>
+</member>
+
+<member name='SelectCursorParentSignalHandler'>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TreeView.SelectCursorParentSignal'>
+<seealso cref="SelectCursorParentSignalHandler"/>
+</member>
+
+<member name='SelectCursorRowSignalHandler'>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+<param name="startEditing">
+<c>true</c> to start editing the cell at the cursor if it can be edited (and Shift is not pressed); otherwise the row at the cursor is selected and, unless Shift is pressed, activated
+</param>
+</member>
+
+<member name='TreeView.SelectCursorRowSignal'>
+<seealso cref="SelectCursorRowSignalHandler"/>
+</member>
+
+<member name='StartInteractiveSearchSignalHandler'>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TreeView.StartInteractiveSearchSignal'>
+<seealso cref="StartInteractiveSearchSignalHandler"/>
+</member>
+
+<member name='TestCollapseRowSignalHandler'>
+<summary>
+The given row is about to be collapsed (hide its children nodes). Use this
+signal if you need to control the collapsibility of individual rows.
+</summary>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+<param name="iter">
+the tree iter of the row to collapse
+</param>
+<param name="path">
+a tree path that points to the row
+</param>
+<returns>
+<c>false</c> to allow collapsing, <c>true</c> to reject
+</returns>
+</member>
+
+<member name='TreeView.TestCollapseRowSignal'>
+<seealso cref="TestCollapseRowSignalHandler"/>
+</member>
+
+<member name='TestExpandRowSignalHandler'>
+<summary>
+The given row is about to be expanded (show its children nodes). Use this
+signal if you need to control the expandability of individual rows.
+</summary>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+<param name="iter">
+the tree iter of the row to expand
+</param>
+<param name="path">
+a tree path that points to the row
+</param>
+<returns>
+<c>false</c> to allow expansion, <c>true</c> to reject
+</returns>
+</member>
+
+<member name='TreeView.TestExpandRowSignal'>
+<seealso cref="TestExpandRowSignalHandler"/>
+</member>
+
+<member name='ToggleCursorRowSignalHandler'>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TreeView.ToggleCursorRowSignal'>
+<seealso cref="ToggleCursorRowSignalHandler"/>
+</member>
+
+<member name='UnselectAllSignalHandler'>
+<param name="treeView">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TreeView.UnselectAllSignal'>
+<seealso cref="UnselectAllSignalHandler"/>
+</member>
+
+<member name='TreeView.AppendColumn(GISharp.Lib.Gtk.TreeViewColumn)'>
+<summary>
+Appends <paramref name="column"/> to the list of columns. If this instance has “fixed_height”
+mode enabled, then <paramref name="column"/> must have its “sizing” property set to be
+GTK_TREE_VIEW_COLUMN_FIXED.
+</summary>
+<param name="column">
+The `GtkTreeViewColumn` to add.
+</param>
+<returns>
+The number of columns in this instance after appending.
+</returns>
+</member>
+
+<member name='TreeView.CollapseAll()'>
+<summary>
+Recursively collapses all visible, expanded nodes in this instance.
+</summary>
+</member>
+
+<member name='TreeView.CollapseRow(GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Collapses a row (hides its child rows, if they exist).
+</summary>
+<param name="path">
+path to a row in this instance
+</param>
+<returns>
+<c>true</c> if the row was collapsed.
+</returns>
+</member>
+
+<member name='TreeView.ColumnsAutosize()'>
+<summary>
+Resizes all columns to their optimal width. Only works after the
+treeview has been realized.
+</summary>
+</member>
+
+<member name='TreeView.ConvertBinWindowToTreeCoords(int,int,int,int)'>
+<summary>
+Converts bin_window coordinates to coordinates for the
+tree (the full scrollable area of the tree).
+</summary>
+<param name="bx">
+X coordinate relative to bin_window
+</param>
+<param name="by">
+Y coordinate relative to bin_window
+</param>
+<param name="tx">
+return location for tree X coordinate
+</param>
+<param name="ty">
+return location for tree Y coordinate
+</param>
+</member>
+
+<member name='TreeView.ConvertBinWindowToWidgetCoords(int,int,int,int)'>
+<summary>
+Converts bin_window coordinates to widget relative coordinates.
+</summary>
+<param name="bx">
+bin_window X coordinate
+</param>
+<param name="by">
+bin_window Y coordinate
+</param>
+<param name="wx">
+return location for widget X coordinate
+</param>
+<param name="wy">
+return location for widget Y coordinate
+</param>
+</member>
+
+<member name='TreeView.ConvertTreeToBinWindowCoords(int,int,int,int)'>
+<summary>
+Converts tree coordinates (coordinates in full scrollable area of the tree)
+to bin_window coordinates.
+</summary>
+<param name="tx">
+tree X coordinate
+</param>
+<param name="ty">
+tree Y coordinate
+</param>
+<param name="bx">
+return location for X coordinate relative to bin_window
+</param>
+<param name="by">
+return location for Y coordinate relative to bin_window
+</param>
+</member>
+
+<member name='TreeView.ConvertTreeToWidgetCoords(int,int,int,int)'>
+<summary>
+Converts tree coordinates (coordinates in full scrollable area of the tree)
+to widget coordinates.
+</summary>
+<param name="tx">
+X coordinate relative to the tree
+</param>
+<param name="ty">
+Y coordinate relative to the tree
+</param>
+<param name="wx">
+return location for widget X coordinate
+</param>
+<param name="wy">
+return location for widget Y coordinate
+</param>
+</member>
+
+<member name='TreeView.ConvertWidgetToBinWindowCoords(int,int,int,int)'>
+<summary>
+Converts widget coordinates to coordinates for the bin_window.
+</summary>
+<param name="wx">
+X coordinate relative to the widget
+</param>
+<param name="wy">
+Y coordinate relative to the widget
+</param>
+<param name="bx">
+return location for bin_window X coordinate
+</param>
+<param name="by">
+return location for bin_window Y coordinate
+</param>
+</member>
+
+<member name='TreeView.ConvertWidgetToTreeCoords(int,int,int,int)'>
+<summary>
+Converts widget coordinates to coordinates for the
+tree (the full scrollable area of the tree).
+</summary>
+<param name="wx">
+X coordinate relative to the widget
+</param>
+<param name="wy">
+Y coordinate relative to the widget
+</param>
+<param name="tx">
+return location for tree X coordinate
+</param>
+<param name="ty">
+return location for tree Y coordinate
+</param>
+</member>
+
+<member name='TreeView.CreateRowDragIcon(GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Creates a `cairo_surface_t` representation of the row at <paramref name="path"/>.
+This image is used for a drag icon.
+</summary>
+<param name="path">
+a `GtkTreePath` in this instance
+</param>
+<returns>
+a newly-allocated surface of the drag icon.
+</returns>
+</member>
+
+<member name='TreeView.EnableModelDragDest(GISharp.Lib.Gdk.ContentFormats,GISharp.Lib.Gdk.DragAction)'>
+<summary>
+Turns this instance into a drop destination for automatic DND. Calling
+this method sets `GtkTreeView`:reorderable to <c>false</c>.
+</summary>
+<param name="formats">
+the target formats that the drag will support
+</param>
+<param name="actions">
+the bitmask of possible actions for a drag from this
+   widget
+</param>
+</member>
+
+<member name='TreeView.EnableModelDragSource(GISharp.Lib.Gdk.ModifierType,GISharp.Lib.Gdk.ContentFormats,GISharp.Lib.Gdk.DragAction)'>
+<summary>
+Turns this instance into a drag source for automatic DND. Calling this
+method sets `GtkTreeView`:reorderable to <c>false</c>.
+</summary>
+<param name="startButtonMask">
+Mask of allowed buttons to start drag
+</param>
+<param name="formats">
+the target formats that the drag will support
+</param>
+<param name="actions">
+the bitmask of possible actions for a drag from this
+   widget
+</param>
+</member>
+
+<member name='TreeView.ExpandAll()'>
+<summary>
+Recursively expands all nodes in this instance.
+</summary>
+</member>
+
+<member name='TreeView.ExpandRow(GISharp.Lib.Gtk.TreePath,bool)'>
+<summary>
+Opens the row so its children are visible.
+</summary>
+<param name="path">
+path to a row
+</param>
+<param name="openAll">
+whether to recursively expand, or just expand immediate children
+</param>
+<returns>
+<c>true</c> if the row existed and had children
+</returns>
+</member>
+
+<member name='TreeView.ExpandToPath(GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Expands the row at <paramref name="path"/>. This will also expand all parent rows of
+<paramref name="path"/> as necessary.
+</summary>
+<param name="path">
+path to a row.
+</param>
+</member>
+
+<member name='TreeView.GetColumn(int)'>
+<summary>
+Gets the `GtkTreeViewColumn` at the given position in the #tree_view.
+</summary>
+<param name="n">
+The position of the column, counting from 0.
+</param>
+<returns>
+The `GtkTreeViewColumn`, or <c>null</c> if the
+position is outside the range of columns.
+</returns>
+</member>
+
+<member name='TreeView.GetCursor(GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewColumn?)'>
+<summary>
+Fills in <paramref name="path"/> and <paramref name="focusColumn"/> with the current path and focus column.  If
+the cursor isn’t currently set, then *<paramref name="path"/> will be <c>null</c>.  If no column
+currently has focus, then *<paramref name="focusColumn"/> will be <c>null</c>.
+</summary>
+<remarks>
+<para>
+The returned `GtkTreePath` must be freed with gtk_tree_path_free() when
+you are done with it.
+</para>
+</remarks>
+<param name="path">
+A pointer to be
+  filled with the current cursor path
+</param>
+<param name="focusColumn">
+A
+  pointer to be filled with the current focus column
+</param>
+</member>
+
+<member name='TreeView.TryGetDestRowAtPos(int,int,GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewDropPosition)'>
+<summary>
+Determines the destination row for a given position.  <paramref name="dragX"/> and
+<paramref name="dragY"/> are expected to be in widget coordinates.  This function is only
+meaningful if this instance is realized.  Therefore this function will always
+return <c>false</c> if this instance is not realized or does not have a model.
+</summary>
+<param name="dragX">
+the position to determine the destination row for
+</param>
+<param name="dragY">
+the position to determine the destination row for
+</param>
+<param name="path">
+Return location for the path of
+  the highlighted row
+</param>
+<param name="pos">
+Return location for the drop position, or
+  <c>null</c>
+</param>
+<returns>
+whether there is a row at the given position, <c>true</c> if this
+is indeed the case.
+</returns>
+</member>
+
+<member name='TreeView.GetDragDestRow(GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewDropPosition)'>
+<summary>
+Gets information about the row that is highlighted for feedback.
+</summary>
+<param name="path">
+Return location for the path of the highlighted row
+</param>
+<param name="pos">
+Return location for the drop position
+</param>
+</member>
+
+<member name='TreeView.TryGetPathAtPos(int,int,GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewColumn?,int,int)'>
+<summary>
+Finds the path at the point (<paramref name="x"/>, <paramref name="y"/>), relative to bin_window coordinates.
+That is, <paramref name="x"/> and <paramref name="y"/> are relative to an events coordinates. Widget-relative
+coordinates must be converted using
+<see cref="TreeView.ConvertWidgetToBinWindowCoords(int,int,out int,out int)"/>. It is primarily for
+things like popup menus. If <paramref name="path"/> is non-<c>null</c>, then it will be filled
+with the `GtkTreePath` at that point.  This path should be freed with
+gtk_tree_path_free().  If <paramref name="column"/> is non-<c>null</c>, then it will be filled
+with the column at that point.  <paramref name="cellX"/> and <paramref name="cellY"/> return the coordinates
+relative to the cell background (i.e. the <c>backgroundArea</c> passed to
+gtk_cell_renderer_render()).  This function is only meaningful if
+this instance is realized.  Therefore this function will always return <c>false</c>
+if this instance is not realized or does not have a model.
+</summary>
+<remarks>
+<para>
+For converting widget coordinates (eg. the ones you get from
+GtkWidget::query-tooltip), please see
+<see cref="TreeView.ConvertWidgetToBinWindowCoords(int,int,out int,out int)"/>.
+</para>
+</remarks>
+<param name="x">
+The x position to be identified (relative to bin_window).
+</param>
+<param name="y">
+The y position to be identified (relative to bin_window).
+</param>
+<param name="path">
+A pointer to a `GtkTreePath`
+  pointer to be filled in
+</param>
+<param name="column">
+A pointer to
+  a `GtkTreeViewColumn` pointer to be filled in
+</param>
+<param name="cellX">
+A pointer where the X coordinate
+  relative to the cell can be placed
+</param>
+<param name="cellY">
+A pointer where the Y coordinate
+  relative to the cell can be placed
+</param>
+<returns>
+<c>true</c> if a row exists at that coordinate.
+</returns>
+</member>
+
+<member name='TreeView.TryGetTooltipContext(int,int,bool,GISharp.Lib.Gtk.ITreeModel?,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+This function is supposed to be used in a ::query-tooltip
+signal handler for `GtkTreeView`. The <paramref name="x"/>, <paramref name="y"/> and <paramref name="keyboardTip"/> values
+which are received in the signal handler, should be passed to this
+function without modification.
+</summary>
+<remarks>
+<para>
+The return value indicates whether there is a tree view row at the given
+coordinates (<c>true</c>) or not (<c>false</c>) for mouse tooltips. For keyboard
+tooltips the row returned will be the cursor row. When <c>true</c>, then any of
+<paramref name="model"/>, <paramref name="path"/> and <paramref name="iter"/> which have been provided will be set to point to
+that row and the corresponding model. <paramref name="x"/> and <paramref name="y"/> will always be converted
+to be relative to this instance’s bin_window if <c>keyboardTooltip</c> is <c>false</c>.
+</para>
+</remarks>
+<param name="x">
+the x coordinate (relative to widget coordinates)
+</param>
+<param name="y">
+the y coordinate (relative to widget coordinates)
+</param>
+<param name="keyboardTip">
+whether this is a keyboard tooltip or not
+</param>
+<param name="model">
+a pointer to
+  receive a `GtkTreeModel`
+</param>
+<param name="path">
+a pointer to receive a `GtkTreePath`
+</param>
+<param name="iter">
+a pointer to receive a `GtkTreeIter`
+</param>
+<returns>
+whether or not the given tooltip context points to a row
+</returns>
+</member>
+
+<member name='TreeView.TryGetVisibleRange(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Sets <paramref name="startPath"/> and <paramref name="endPath"/> to be the first and last visible path.
+Note that there may be invisible paths in between.
+</summary>
+<remarks>
+<para>
+The paths should be freed with gtk_tree_path_free() after use.
+</para>
+</remarks>
+<param name="startPath">
+Return location for start of region
+</param>
+<param name="endPath">
+Return location for end of region
+</param>
+<returns>
+<c>true</c>, if valid paths were placed in <paramref name="startPath"/> and <paramref name="endPath"/>.
+</returns>
+</member>
+
+<member name='TreeView.InsertColumn(GISharp.Lib.Gtk.TreeViewColumn,int)'>
+<summary>
+This inserts the <paramref name="column"/> into this instance at <paramref name="position"/>.  If <paramref name="position"/> is
+-1, then the column is inserted at the end. If this instance has
+“fixed_height” mode enabled, then <paramref name="column"/> must have its “sizing” property
+set to be GTK_TREE_VIEW_COLUMN_FIXED.
+</summary>
+<param name="column">
+The `GtkTreeViewColumn` to be inserted.
+</param>
+<param name="position">
+The position to insert <paramref name="column"/> in.
+</param>
+<returns>
+The number of columns in this instance after insertion.
+</returns>
+</member>
+
+<member name='TreeView.InsertColumnWithDataFunc(int,string,GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.TreeCellDataFunc)'>
+<summary>
+Convenience function that inserts a new column into the `GtkTreeView`
+with the given cell renderer and a `GtkTreeCellDataFunc` to set cell renderer
+attributes (normally using data from the model). See also
+<see cref="TreeViewColumn.SetCellDataFunc(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.TreeCellDataFunc)"/>, <see cref="TreeViewColumn.PackStart(GISharp.Lib.Gtk.CellRenderer,bool)"/>.
+If this instance has “fixed_height” mode enabled, then the new column will have its
+“sizing” property set to be GTK_TREE_VIEW_COLUMN_FIXED.
+</summary>
+<param name="position">
+Position to insert, -1 for append
+</param>
+<param name="title">
+column title
+</param>
+<param name="cell">
+cell renderer for column
+</param>
+<param name="func">
+function to set attributes of cell renderer
+</param>
+<returns>
+number of columns in the tree view post-insert
+</returns>
+</member>
+
+<member name='TreeView.TryIsBlankAtPos(int,int,GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewColumn?,int,int)'>
+<summary>
+Determine whether the point (<paramref name="x"/>, <paramref name="y"/>) in this instance is blank, that is no
+cell content nor an expander arrow is drawn at the location. If so, the
+location can be considered as the background. You might wish to take
+special action on clicks on the background, such as clearing a current
+selection, having a custom context menu or starting rubber banding.
+</summary>
+<remarks>
+<para>
+The <paramref name="x"/> and <paramref name="y"/> coordinate that are provided must be relative to bin_window
+coordinates.  Widget-relative coordinates must be converted using
+<see cref="TreeView.ConvertWidgetToBinWindowCoords(int,int,out int,out int)"/>.
+</para>
+<para>
+For converting widget coordinates (eg. the ones you get from
+GtkWidget::query-tooltip), please see
+<see cref="TreeView.ConvertWidgetToBinWindowCoords(int,int,out int,out int)"/>.
+</para>
+<para>
+The <paramref name="path"/>, <paramref name="column"/>, <paramref name="cellX"/> and <paramref name="cellY"/> arguments will be filled in
+likewise as for <see cref="TreeView.TryGetPathAtPos(int,int,out GISharp.Lib.Gtk.TreePath,out GISharp.Lib.Gtk.TreeViewColumn,out int,out int)"/>.  Please see
+<see cref="TreeView.TryGetPathAtPos(int,int,out GISharp.Lib.Gtk.TreePath,out GISharp.Lib.Gtk.TreeViewColumn,out int,out int)"/> for more information.
+</para>
+</remarks>
+<param name="x">
+The x position to be identified (relative to bin_window)
+</param>
+<param name="y">
+The y position to be identified (relative to bin_window)
+</param>
+<param name="path">
+A pointer to a `GtkTreePath` pointer to
+  be filled in
+</param>
+<param name="column">
+A pointer to a
+  `GtkTreeViewColumn` pointer to be filled in
+</param>
+<param name="cellX">
+A pointer where the X coordinate relative to the
+  cell can be placed
+</param>
+<param name="cellY">
+A pointer where the Y coordinate relative to the
+  cell can be placed
+</param>
+<returns>
+<c>true</c> if the area at the given coordinates is blank,
+<c>false</c> otherwise.
+</returns>
+</member>
+
+<member name='TreeView.MapExpandedRows(GISharp.Lib.Gtk.TreeViewMappingFunc)'>
+<summary>
+Calls <paramref name="func"/> on all expanded rows.
+</summary>
+<param name="func">
+A function to be called
+</param>
+</member>
+
+<member name='TreeView.MoveColumnAfter(GISharp.Lib.Gtk.TreeViewColumn,GISharp.Lib.Gtk.TreeViewColumn?)'>
+<summary>
+Moves <paramref name="column"/> to be after to <paramref name="baseColumn"/>.  If <paramref name="baseColumn"/> is <c>null</c>, then
+<paramref name="column"/> is placed in the first position.
+</summary>
+<param name="column">
+The `GtkTreeViewColumn` to be moved.
+</param>
+<param name="baseColumn">
+The `GtkTreeViewColumn` to be moved relative to
+</param>
+</member>
+
+<member name='TreeView.RemoveColumn(GISharp.Lib.Gtk.TreeViewColumn)'>
+<summary>
+Removes <paramref name="column"/> from this instance.
+</summary>
+<param name="column">
+The `GtkTreeViewColumn` to remove.
+</param>
+<returns>
+The number of columns in this instance after removing.
+</returns>
+</member>
+
+<member name='TreeView.RowActivated(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn?)'>
+<summary>
+Activates the cell determined by <paramref name="path"/> and <paramref name="column"/>.
+</summary>
+<param name="path">
+The `GtkTreePath` to be activated.
+</param>
+<param name="column">
+The `GtkTreeViewColumn` to be activated.
+</param>
+</member>
+
+<member name='TreeView.RowExpanded(GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Returns <c>true</c> if the node pointed to by <paramref name="path"/> is expanded in this instance.
+</summary>
+<param name="path">
+A `GtkTreePath` to test expansion state.
+</param>
+<returns>
+<c>true</c> if #path is expanded.
+</returns>
+</member>
+
+<member name='TreeView.ScrollToCell(GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewColumn?,bool,float,float)'>
+<summary>
+Moves the alignments of this instance to the position specified by <paramref name="column"/> and
+<paramref name="path"/>.  If <paramref name="column"/> is <c>null</c>, then no horizontal scrolling occurs.  Likewise,
+if <paramref name="path"/> is <c>null</c> no vertical scrolling occurs.  At a minimum, one of <paramref name="column"/>
+or <paramref name="path"/> need to be non-<c>null</c>.  <paramref name="rowAlign"/> determines where the row is
+placed, and <paramref name="colAlign"/> determines where <paramref name="column"/> is placed.  Both are expected
+to be between 0.0 and 1.0. 0.0 means left/top alignment, 1.0 means
+right/bottom alignment, 0.5 means center.
+</summary>
+<remarks>
+<para>
+If <paramref name="useAlign"/> is <c>false</c>, then the alignment arguments are ignored, and the
+tree does the minimum amount of work to scroll the cell onto the screen.
+This means that the cell will be scrolled to the edge closest to its current
+position.  If the cell is currently visible on the screen, nothing is done.
+</para>
+<para>
+This function only works if the model is set, and <paramref name="path"/> is a valid row on the
+model.  If the model changes before this instance is realized, the centered
+path will be modified to reflect this change.
+</para>
+</remarks>
+<param name="path">
+The path of the row to move to
+</param>
+<param name="column">
+The `GtkTreeViewColumn` to move horizontally to
+</param>
+<param name="useAlign">
+whether to use alignment arguments, or <c>false</c>.
+</param>
+<param name="rowAlign">
+The vertical alignment of the row specified by <paramref name="path"/>.
+</param>
+<param name="colAlign">
+The horizontal alignment of the column specified by <paramref name="column"/>.
+</param>
+</member>
+
+<member name='TreeView.ScrollToPoint(int,int)'>
+<summary>
+Scrolls the tree view such that the top-left corner of the visible
+area is <paramref name="treeX"/>, <paramref name="treeY"/>, where <paramref name="treeX"/> and <paramref name="treeY"/> are specified
+in tree coordinates.  This instance must be realized before
+this function is called.  If it isn't, you probably want to be
+using <see cref="TreeView.ScrollToCell(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn,bool,float,float)"/>.
+</summary>
+<remarks>
+<para>
+If either <paramref name="treeX"/> or <paramref name="treeY"/> are -1, then that direction isn’t scrolled.
+</para>
+</remarks>
+<param name="treeX">
+X coordinate of new top-left pixel of visible area, or -1
+</param>
+<param name="treeY">
+Y coordinate of new top-left pixel of visible area, or -1
+</param>
+</member>
+
+<member name='TreeView.SetColumnDragFunction(GISharp.Lib.Gtk.TreeViewColumnDropFunc?)'>
+<summary>
+Sets a user function for determining where a column may be dropped when
+dragged.  This function is called on every column pair in turn at the
+beginning of a column drag to determine where a drop can take place.  The
+arguments passed to <paramref name="func"/> are: this instance, the `GtkTreeViewColumn` being
+dragged, the two `GtkTreeViewColumn`s determining the drop spot, and
+<c>userData</c>.  If either of the `GtkTreeViewColumn` arguments for the drop spot
+are <c>null</c>, then they indicate an edge.  If <paramref name="func"/> is set to be <c>null</c>, then
+this instance reverts to the default behavior of allowing all columns to be
+dropped everywhere.
+</summary>
+<param name="func">
+A function to determine which columns are reorderable
+</param>
+</member>
+
+<member name='TreeView.SetCursor(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn?,bool)'>
+<summary>
+Sets the current keyboard focus to be at <paramref name="path"/>, and selects it.  This is
+useful when you want to focus the user’s attention on a particular row.  If
+<paramref name="focusColumn"/> is not <c>null</c>, then focus is given to the column specified by
+it. Additionally, if <paramref name="focusColumn"/> is specified, and <paramref name="startEditing"/> is
+<c>true</c>, then editing should be started in the specified cell.
+This function is often followed by <c>gtkWidgetGrabFocus</c> (this instance)
+in order to give keyboard focus to the widget.  Please note that editing
+can only happen when the widget is realized.
+</summary>
+<remarks>
+<para>
+If <paramref name="path"/> is invalid for <c>model</c>, the current cursor (if any) will be unset
+and the function will return without failing.
+</para>
+</remarks>
+<param name="path">
+A `GtkTreePath`
+</param>
+<param name="focusColumn">
+A `GtkTreeViewColumn`
+</param>
+<param name="startEditing">
+<c>true</c> if the specified cell should start being edited.
+</param>
+</member>
+
+<member name='TreeView.SetCursorOnCell(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn?,GISharp.Lib.Gtk.CellRenderer?,bool)'>
+<summary>
+Sets the current keyboard focus to be at <paramref name="path"/>, and selects it.  This is
+useful when you want to focus the user’s attention on a particular row.  If
+<paramref name="focusColumn"/> is not <c>null</c>, then focus is given to the column specified by
+it. If <paramref name="focusColumn"/> and <paramref name="focusCell"/> are not <c>null</c>, and <paramref name="focusColumn"/>
+contains 2 or more editable or activatable cells, then focus is given to
+the cell specified by <paramref name="focusCell"/>. Additionally, if <paramref name="focusColumn"/> is
+specified, and <paramref name="startEditing"/> is <c>true</c>, then editing should be started in
+the specified cell.  This function is often followed by
+<c>gtkWidgetGrabFocus</c> (this instance) in order to give keyboard focus to the
+widget.  Please note that editing can only happen when the widget is
+realized.
+</summary>
+<remarks>
+<para>
+If <paramref name="path"/> is invalid for <c>model</c>, the current cursor (if any) will be unset
+and the function will return without failing.
+</para>
+</remarks>
+<param name="path">
+A `GtkTreePath`
+</param>
+<param name="focusColumn">
+A `GtkTreeViewColumn`
+</param>
+<param name="focusCell">
+A `GtkCellRenderer`
+</param>
+<param name="startEditing">
+<c>true</c> if the specified cell should start being edited.
+</param>
+</member>
+
+<member name='TreeView.SetDragDestRow(GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewDropPosition)'>
+<summary>
+Sets the row that is highlighted for feedback.
+If <paramref name="path"/> is <c>null</c>, an existing highlight is removed.
+</summary>
+<param name="path">
+The path of the row to highlight
+</param>
+<param name="pos">
+Specifies whether to drop before, after or into the row
+</param>
+</member>
+
+<member name='TreeView.SetRowSeparatorFunc(GISharp.Lib.Gtk.TreeViewRowSeparatorFunc?)'>
+<summary>
+Sets the row separator function, which is used to determine
+whether a row should be drawn as a separator. If the row separator
+function is <c>null</c>, no separators are drawn. This is the default value.
+</summary>
+<param name="func">
+a `GtkTreeView`RowSeparatorFunc
+</param>
+</member>
+
+<member name='TreeView.SetSearchEqualFunc(GISharp.Lib.Gtk.TreeViewSearchEqualFunc)'>
+<summary>
+Sets the compare function for the interactive search capabilities; note
+that somewhat like strcmp() returning 0 for equality
+`GtkTreeView`SearchEqualFunc returns <c>false</c> on matches.
+</summary>
+<param name="searchEqualFunc">
+the compare function to use during the search
+</param>
+</member>
+
+<member name='TreeView.UnsetRowsDragDest()'>
+<summary>
+Undoes the effect of
+<see cref="TreeView.EnableModelDragDest(GISharp.Lib.Gdk.ContentFormats,GISharp.Lib.Gdk.DragAction)"/>. Calling this method sets
+`GtkTreeView`:reorderable to <c>false</c>.
+</summary>
+</member>
+
+<member name='TreeView.UnsetRowsDragSource()'>
+<summary>
+Undoes the effect of
+<see cref="TreeView.EnableModelDragSource(GISharp.Lib.Gdk.ModifierType,GISharp.Lib.Gdk.ContentFormats,GISharp.Lib.Gdk.DragAction)"/>. Calling this method sets
+`GtkTreeView`:reorderable to <c>false</c>.
+</summary>
+</member>
+
+<member name='TreeView.DoColumnsChanged()'>
+</member>
+
+<member name='TreeView.DoCursorChanged()'>
+</member>
+
+<member name='TreeView.DoExpandCollapseCursorRow(bool,bool,bool)'>
+</member>
+
+<member name='TreeView.DoMoveCursor(GISharp.Lib.Gtk.MovementStep,int,bool,bool)'>
+</member>
+
+<member name='TreeView.DoRowActivated(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn?)'>
+<summary>
+Activates the cell determined by <paramref name="path"/> and <paramref name="column"/>.
+</summary>
+<param name="path">
+The `GtkTreePath` to be activated.
+</param>
+<param name="column">
+The `GtkTreeViewColumn` to be activated.
+</param>
+</member>
+
+<member name='TreeView.DoRowCollapsed(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)'>
+</member>
+
+<member name='TreeView.DoRowExpanded(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)'>
+</member>
+
+<member name='TreeView.DoSelectAll()'>
+</member>
+
+<member name='TreeView.DoSelectCursorParent()'>
+</member>
+
+<member name='TreeView.DoSelectCursorRow(bool)'>
+</member>
+
+<member name='TreeView.DoStartInteractiveSearch()'>
+</member>
+
+<member name='TreeView.DoTestCollapseRow(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)'>
+</member>
+
+<member name='TreeView.DoTestExpandRow(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)'>
+</member>
+
+<member name='TreeView.DoToggleCursorRow()'>
+</member>
+
+<member name='TreeView.DoUnselectAll()'>
+</member>
+
+<member name='TreeView'>
+<summary>
+A widget for displaying both trees and lists
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="list-and-tree-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkTreeView" src="list-and-tree.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Widget that displays any object that implements the <see cref="ITreeModel"/> interface.
+</para>
+<para>
+Please refer to the [tree widget conceptual overview](section-tree-widget.html)
+for an overview of all the objects and data types related to the tree
+widget and how they work together.
+</para>
+<para>
+## Coordinate systems in GtkTreeView API
+</para>
+<para>
+Several different coordinate systems are exposed in the `GtkTreeView` API.
+These are:
+</para>
+<para>
+![](tree-view-coordinates.png)
+</para>
+<para>
+- Widget coordinates: Coordinates relative to the widget (usually `widget-&gt;window`).
+</para>
+<para>
+- Bin window coordinates: Coordinates relative to the window that GtkTreeView renders to.
+</para>
+<para>
+- Tree coordinates: Coordinates relative to the entire scrollable area of GtkTreeView. These
+  coordinates start at (0, 0) for row 0 of the tree.
+</para>
+<para>
+Several functions are available for converting between the different
+coordinate systems.  The most common translations are between widget and bin
+window coordinates and between bin window and tree coordinates. For the
+former you can use <see cref="TreeView.ConvertWidgetToBinWindowCoords(int,int,out int,out int)"/>
+(and vice versa), for the latter <see cref="TreeView.ConvertBinWindowToTreeCoords(int,int,out int,out int)"/>
+(and vice versa).
+</para>
+<para>
+## `GtkTreeView` as `GtkBuildable`
+</para>
+<para>
+The `GtkTreeView` implementation of the `GtkBuildable` interface accepts
+<see cref="TreeViewColumn"/> objects as `&lt;child&gt;` elements and exposes the
+internal <see cref="TreeSelection"/> in UI definitions.
+</para>
+<para>
+An example of a UI definition fragment with `GtkTreeView`:
+</para>
+<para>
+```xml
+&lt;object class="GtkTreeView" id="treeview"&gt;
+  &lt;property name="model"&gt;liststore1&lt;/property&gt;
+  &lt;child&gt;
+    &lt;object class="GtkTreeViewColumn" id="test-column"&gt;
+      &lt;property name="title"&gt;Test&lt;/property&gt;
+      &lt;child&gt;
+        &lt;object class="GtkCellRendererText" id="test-renderer"/&gt;
+        &lt;attributes&gt;
+          &lt;attribute name="text"&gt;1&lt;/attribute&gt;
+        &lt;/attributes&gt;
+      &lt;/child&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+  &lt;child internal-child="selection"&gt;
+    &lt;object class="GtkTreeSelection" id="selection"&gt;
+      &lt;signal name="changed" handler="on_treeview_selection_changed"/&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+```
+treeview.view
+├── header
+│   ├── button
+│   │   ╰── [sort-indicator]
+┊   ┊
+│   ╰── button
+│       ╰── [sort-indicator]
+│
+├── [rubberband]
+╰── [dndtarget]
+```
+</para>
+<para>
+`GtkTreeView` has a main CSS node with name `treeview` and style class `.view`.
+It has a subnode with name `header`, which is the parent for all the column
+header widgets' CSS nodes.
+</para>
+<para>
+Each column header consists of a `button`, which among other content, has a
+child with name `sort-indicator`, which carries the `.ascending` or `.descending`
+style classes when the column header should show a sort indicator. The CSS
+is expected to provide a suitable image using the `-gtk-icon-source` property.
+</para>
+<para>
+For rubberband selection, a subnode with name `rubberband` is used.
+</para>
+<para>
+For the drop target location during DND, a subnode with name `dndtarget` is used.
+</para>
+</remarks>
+</member>
+
+</declaration>

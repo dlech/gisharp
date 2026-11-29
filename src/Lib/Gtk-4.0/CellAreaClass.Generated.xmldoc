@@ -1,0 +1,275 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.Add'>
+<summary>
+adds a `GtkCellRenderer` to the area.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Remove'>
+<summary>
+removes a `GtkCellRenderer` from the area.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Foreach'>
+<summary>
+calls the `GtkCellCallback` function on every `GtkCellRenderer` in
+  the area with the provided user data until the callback returns <c>true</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ForeachAlloc'>
+<summary>
+Calls the `GtkCellAllocCallback` function on every
+  `GtkCellRenderer` in the area with the allocated area for the cell
+  and the provided user data until the callback returns <c>true</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Event'>
+<summary>
+Handle an event in the area, this is generally used to activate
+  a cell at the event location for button events but can also be used
+  to generically pass events to `GtkWidget`s drawn onto the area.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Snapshot'>
+<summary>
+Actually snapshot the area’s cells to the specified rectangle,
+  <c>backgroundArea</c> should be correctly distributed to the cells
+  corresponding background areas.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.ApplyAttributes'>
+<summary>
+Apply the cell attributes to the cells. This is
+  implemented as a signal and generally `GtkCellArea` subclasses don't
+  need to implement it since it is handled by the base class.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CreateContext'>
+<summary>
+Creates and returns a class specific `GtkCellAreaContext`
+  to store cell alignment and allocation details for a said `GtkCellArea`
+  class.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.CopyContext'>
+<summary>
+Creates a new `GtkCellAreaContext` in the same state as
+  the passed <c>context</c> with any cell alignment data and allocations intact.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetRequestMode'>
+<summary>
+This allows an area to tell its layouting widget whether
+  it prefers to be allocated in <see cref="SizeRequestMode.HeightForWidth"/> or
+  <see cref="SizeRequestMode.WidthForHeight"/> mode.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetPreferredWidth'>
+<summary>
+Calculates the minimum and natural width of the
+  areas cells with the current attributes applied while considering
+  the particular layouting details of the said `GtkCellArea`. While
+  requests are performed over a series of rows, alignments and overall
+  minimum and natural sizes should be stored in the corresponding
+  `GtkCellAreaContext`.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetPreferredHeightForWidth'>
+<summary>
+Calculates the minimum and natural height
+  for the area if the passed <c>context</c> would be allocated the given width.
+  When implementing this virtual method it is safe to assume that <c>context</c>
+  has already stored the aligned cell widths for every `GtkTreeModel` row
+  that <c>context</c> will be allocated for since this information was stored
+  at `GtkCellAreaClass.get_preferred_width()` time. This virtual method
+  should also store any necessary alignments of cell heights for the
+  case that the context is allocated a height.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetPreferredHeight'>
+<summary>
+Calculates the minimum and natural height of the
+  areas cells with the current attributes applied. Essentially this is
+  the same as `GtkCellAreaClass.get_preferred_width()` only for areas
+  that are being requested as <see cref="SizeRequestMode.WidthForHeight"/>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetPreferredWidthForHeight'>
+<summary>
+Calculates the minimum and natural width
+  for the area if the passed <c>context</c> would be allocated the given
+  height. The same as `GtkCellAreaClass.get_preferred_height_for_width()`
+  only for handling requests in the <see cref="SizeRequestMode.WidthForHeight"/>
+  mode.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetCellProperty'>
+<summary>
+This should be implemented to handle changes in child
+  cell properties for a given `GtkCellRenderer` that were previously
+  installed on the `GtkCellAreaClass` with <see cref="CellAreaClass.InstallCellProperty(uint,GISharp.Lib.GObject.ParamSpec)"/>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetCellProperty'>
+<summary>
+This should be implemented to report the values of
+  child cell properties for a given child `GtkCellRenderer`.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Focus'>
+<summary>
+This virtual method should be implemented to navigate focus from
+  cell to cell inside the `GtkCellArea`. The `GtkCellArea` should move
+  focus from cell to cell inside the area and return <c>false</c> if focus
+  logically leaves the area with the following exceptions: When the
+  area contains no activatable cells, the entire area receives focus.
+  Focus should not be given to cells that are actually “focus siblings”
+  of other sibling cells (see <see cref="CellArea.GetFocusFromSibling(GISharp.Lib.Gtk.CellRenderer)"/>).
+  Focus is set by calling <see cref="CellArea.FocusCell"/>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.IsActivatable'>
+<summary>
+Returns whether the `GtkCellArea` can respond to
+  `GtkCellAreaClass.activate()`, usually this does not need to be
+  implemented since the base class takes care of this however it can
+  be enhanced if the `GtkCellArea` subclass can handle activation in
+  other ways than activating its `GtkCellRenderers`.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Activate'>
+<summary>
+This is called when the layouting widget rendering the
+  `GtkCellArea` activates the focus cell (see <see cref="CellArea.FocusCell"/>).
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Padding0'>
+</member>
+
+<member name='UnmanagedStruct.Padding1'>
+</member>
+
+<member name='UnmanagedStruct.Padding2'>
+</member>
+
+<member name='UnmanagedStruct.Padding3'>
+</member>
+
+<member name='UnmanagedStruct.Padding4'>
+</member>
+
+<member name='UnmanagedStruct.Padding5'>
+</member>
+
+<member name='UnmanagedStruct.Padding6'>
+</member>
+
+<member name='UnmanagedStruct.Padding7'>
+</member>
+
+<member name='_Add'>
+</member>
+
+<member name='_Remove'>
+</member>
+
+<member name='_Foreach'>
+</member>
+
+<member name='_ApplyAttributes'>
+</member>
+
+<member name='_CreateContext'>
+</member>
+
+<member name='_CopyContext'>
+</member>
+
+<member name='_GetRequestMode'>
+</member>
+
+<member name='_GetPreferredWidth'>
+</member>
+
+<member name='_GetPreferredHeightForWidth'>
+</member>
+
+<member name='_GetPreferredHeight'>
+</member>
+
+<member name='_GetPreferredWidthForHeight'>
+</member>
+
+<member name='_SetCellProperty'>
+</member>
+
+<member name='_GetCellProperty'>
+</member>
+
+<member name='_Focus'>
+</member>
+
+<member name='_IsActivatable'>
+</member>
+
+<member name='CellAreaClass.FindCellProperty(string)'>
+<summary>
+Finds a cell property of a cell area class by name.
+</summary>
+<param name="propertyName">
+the name of the child property to find
+</param>
+<returns>
+the `GParamSpec` of the child property
+</returns>
+</member>
+
+<member name='CellAreaClass.InstallCellProperty(uint,GISharp.Lib.GObject.ParamSpec)'>
+<summary>
+Installs a cell property on a cell area class.
+</summary>
+<param name="propertyId">
+the id for the property
+</param>
+<param name="pspec">
+the `GParamSpec` for the property
+</param>
+</member>
+
+<member name='CellAreaClass.ListCellProperties()'>
+<summary>
+Returns all cell properties of a cell area class.
+</summary>
+<returns>
+a newly
+    allocated <c>null</c>-terminated array of `GParamSpec`*.  The array
+    must be freed with g_free().
+</returns>
+</member>
+
+<member name='CellAreaClass'>
+</member>
+
+</declaration>

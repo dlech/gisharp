@@ -1,0 +1,437 @@
+<declaration>
+
+<member name='UnmanagedStruct.Parent'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='TreeStore.TreeStore(System.ReadOnlySpan&lt;GISharp.Runtime.GType&gt;)'>
+<summary>
+Creates a new tree store.
+</summary>
+<remarks>
+<para>
+This constructor is meant for language bindings.
+</para>
+</remarks>
+<param name="types">
+an array of `GType` types for the columns, from first to last
+</param>
+</member>
+
+<member name='TreeStore.Append(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Appends a new row to this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="parent"/> is non-<c>null</c>, then it will append the new row after the last
+child of <paramref name="parent"/>, otherwise it will append a row to the top level.
+</para>
+<para>
+The <paramref name="iter"/> parameter will be changed to point to this new row. The row will
+be empty after this function is called. To fill in values, you need to call
+gtk_tree_store_set() or <see cref="TreeStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+</para>
+</remarks>
+<param name="iter">
+An unset `GtkTreeIter` to set to the appended row
+</param>
+<param name="parent">
+A valid `GtkTreeIter`
+</param>
+</member>
+
+<member name='TreeStore.Clear()'>
+<summary>
+Removes all rows from this instance
+</summary>
+</member>
+
+<member name='TreeStore.Insert(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?,int)'>
+<summary>
+Creates a new row at <paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+If parent is non-<c>null</c>, then the row will be made a child of <paramref name="parent"/>.
+Otherwise, the row will be created at the toplevel.
+</para>
+<para>
+If <paramref name="position"/> is `-1` or is larger than the number of rows at that level,
+then the new row will be inserted to the end of the list.
+</para>
+<para>
+The <paramref name="iter"/> parameter will be changed to point to this new row. The row
+will be empty after this function is called. To fill in values, you
+need to call gtk_tree_store_set() or <see cref="TreeStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+</para>
+</remarks>
+<param name="iter">
+An unset `GtkTreeIter` to set to the new row
+</param>
+<param name="parent">
+A valid `GtkTreeIter`
+</param>
+<param name="position">
+position to insert the new row, or -1 for last
+</param>
+</member>
+
+<member name='TreeStore.InsertAfter(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Inserts a new row after <paramref name="sibling"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="sibling"/> is <c>null</c>, then the row will be prepended to <paramref name="parent"/>’s children.
+</para>
+<para>
+If <paramref name="parent"/> and <paramref name="sibling"/> are <c>null</c>, then the row will be prepended to the
+toplevel.
+</para>
+<para>
+If both <paramref name="sibling"/> and <paramref name="parent"/> are set, then <paramref name="parent"/> must be the parent
+of <paramref name="sibling"/>. When <paramref name="sibling"/> is set, <paramref name="parent"/> is optional.
+</para>
+<para>
+The <paramref name="iter"/> parameter will be changed to point to this new row. The row will
+be empty after this function is called. To fill in values, you need to call
+gtk_tree_store_set() or <see cref="TreeStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+</para>
+</remarks>
+<param name="iter">
+An unset `GtkTreeIter` to set to the new row
+</param>
+<param name="parent">
+A valid `GtkTreeIter`
+</param>
+<param name="sibling">
+A valid `GtkTreeIter`
+</param>
+</member>
+
+<member name='TreeStore.InsertBefore(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Inserts a new row before <paramref name="sibling"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="sibling"/> is <c>null</c>, then the row will be appended to <paramref name="parent"/>’s children.
+</para>
+<para>
+If <paramref name="parent"/> and <paramref name="sibling"/> are <c>null</c>, then the row will be appended to the
+toplevel.
+</para>
+<para>
+If both <paramref name="sibling"/> and <paramref name="parent"/> are set, then <paramref name="parent"/> must be the parent
+of <paramref name="sibling"/>. When <paramref name="sibling"/> is set, <paramref name="parent"/> is optional.
+</para>
+<para>
+The <paramref name="iter"/> parameter will be changed to point to this new row. The row will
+be empty after this function is called. To fill in values, you need to call
+gtk_tree_store_set() or <see cref="TreeStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+</para>
+</remarks>
+<param name="iter">
+An unset `GtkTreeIter` to set to the new row
+</param>
+<param name="parent">
+A valid `GtkTreeIter`
+</param>
+<param name="sibling">
+A valid `GtkTreeIter`
+</param>
+</member>
+
+<member name='TreeStore.InsertWithValues(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?,int,System.ReadOnlySpan&lt;int&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)'>
+<summary>
+A variant of gtk_tree_store_insert_with_values() which takes
+the columns and values as two arrays, instead of varargs.
+</summary>
+<remarks>
+<para>
+This function is mainly intended for language bindings.
+</para>
+</remarks>
+<param name="iter">
+An unset `GtkTreeIter` to set the new row
+</param>
+<param name="parent">
+A valid `GtkTreeIter`
+</param>
+<param name="position">
+position to insert the new row, or -1 for last
+</param>
+<param name="columns">
+an array of column numbers
+</param>
+<param name="values">
+an array of GValues
+</param>
+</member>
+
+<member name='TreeStore.IsAncestor(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Checks if <paramref name="iter"/> is an ancestor of <paramref name="descendant"/>.
+</summary>
+<param name="iter">
+A valid `GtkTreeIter`
+</param>
+<param name="descendant">
+A valid `GtkTreeIter`
+</param>
+<returns>
+true if <paramref name="iter"/> is an ancestor of <paramref name="descendant"/>, and false otherwise
+</returns>
+</member>
+
+<member name='TreeStore.IterDepth(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Returns the depth of the position pointed by the iterator
+</summary>
+<remarks>
+<para>
+The depth will be 0 for anything on the root level, 1 for anything down
+a level, etc.
+</para>
+</remarks>
+<param name="iter">
+A valid `GtkTreeIter`
+</param>
+<returns>
+The depth of the position pointed by the iterator
+</returns>
+</member>
+
+<member name='TreeStore.IterIsValid(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Checks if the given iter is a valid iter for this `GtkTreeStore`.
+</summary>
+<remarks>
+<para>
+This function is slow. Only use it for debugging and/or testing
+purposes.
+</para>
+</remarks>
+<param name="iter">
+the iterator to check
+</param>
+<returns>
+true if the iter is valid, and false otherwise
+</returns>
+</member>
+
+<member name='TreeStore.MoveAfter(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Moves <paramref name="iter"/> in this instance to the position after <paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+<paramref name="iter"/> and <paramref name="position"/> should be in the same level.
+</para>
+<para>
+Note that this function only works with unsorted stores.
+</para>
+<para>
+If <paramref name="position"/> is <c>null</c>, <paramref name="iter"/> will be moved to the start of the level.
+</para>
+</remarks>
+<param name="iter">
+A `GtkTreeIter`.
+</param>
+<param name="position">
+A `GtkTreeIter`.
+</param>
+</member>
+
+<member name='TreeStore.MoveBefore(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Moves <paramref name="iter"/> in this instance to the position before <paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+<paramref name="iter"/> and <paramref name="position"/> should be in the same level.
+</para>
+<para>
+Note that this function only works with unsorted stores.
+</para>
+<para>
+If <paramref name="position"/> is <c>null</c>, <paramref name="iter"/> will be moved to the end of the level.
+</para>
+</remarks>
+<param name="iter">
+A `GtkTreeIter`
+</param>
+<param name="position">
+A `GtkTreeIter`
+</param>
+</member>
+
+<member name='TreeStore.Prepend(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Prepends a new row to this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="parent"/> is non-<c>null</c>, then it will prepend the new row before the first
+child of <paramref name="parent"/>, otherwise it will prepend a row to the top level. The
+`iter` parameter will be changed to point to this new row.  The row will
+be empty after this function is called. To fill in values, you need to
+call gtk_tree_store_set() or <see cref="TreeStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+</para>
+</remarks>
+<param name="iter">
+An unset `GtkTreeIter` to set to the prepended row
+</param>
+<param name="parent">
+A valid `GtkTreeIter`
+</param>
+</member>
+
+<member name='TreeStore.Remove(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Removes <paramref name="iter"/> from this instance.
+</summary>
+<remarks>
+<para>
+After being removed, <paramref name="iter"/> is set to the next valid row at that level, or
+invalidated if it previously pointed to the last one.
+</para>
+</remarks>
+<param name="iter">
+A valid `GtkTreeIter`
+</param>
+<returns>
+true if <paramref name="iter"/> is still valid, and false otherwise
+</returns>
+</member>
+
+<member name='TreeStore.SetColumnTypes(System.ReadOnlySpan&lt;GISharp.Runtime.GType&gt;)'>
+<summary>
+Sets the type of the columns in a tree store.
+</summary>
+<remarks>
+<para>
+This function is meant primarily for types that inherit from
+`GtkTreeStore`, and should only be used when constructing a new
+`GtkTreeStore`.
+</para>
+<para>
+This functions cannot be called after a row has been added,
+or a method on the `GtkTreeModel` interface is called on the
+tree store.
+</para>
+</remarks>
+<param name="types">
+An array of `GType` types, one for each column
+</param>
+</member>
+
+<member name='TreeStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,GISharp.Lib.GObject.Value)'>
+<summary>
+Sets the data in the cell specified by <paramref name="iter"/> and <paramref name="column"/>.
+</summary>
+<remarks>
+<para>
+The type of <paramref name="value"/> must be convertible to the type of the
+column.
+</para>
+</remarks>
+<param name="iter">
+A valid `GtkTreeIter` for the row being modified
+</param>
+<param name="column">
+column number to modify
+</param>
+<param name="value">
+new value for the cell
+</param>
+</member>
+
+<member name='TreeStore.Set(GISharp.Lib.Gtk.TreeIter,System.ReadOnlySpan&lt;int&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)'>
+<summary>
+A variant of gtk_tree_store_set_valist() which takes
+the columns and values as two arrays, instead of using variadic
+arguments.
+</summary>
+<remarks>
+<para>
+This function is mainly intended for language bindings or in case
+the number of columns to change is not known until run-time.
+</para>
+</remarks>
+<param name="iter">
+A valid `GtkTreeIter` for the row being modified
+</param>
+<param name="columns">
+an array of column numbers
+</param>
+<param name="values">
+an array of GValues
+</param>
+</member>
+
+<member name='TreeStore.Swap(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Swaps <paramref name="a"/> and <paramref name="b"/> in the same level of this instance.
+</summary>
+<remarks>
+<para>
+Note that this function only works with unsorted stores.
+</para>
+</remarks>
+<param name="a">
+A `GtkTreeIter`.
+</param>
+<param name="b">
+Another `GtkTreeIter`.
+</param>
+</member>
+
+<member name='TreeStore'>
+<summary>
+A tree-like data structure that can be used with the <see cref="TreeView"/>.
+</summary>
+<remarks>
+<para>
+The `GtkTreeStore` object is a list model for use with a `GtkTreeView`
+widget. It implements the <see cref="ITreeModel"/> interface, and consequently,
+can use all of the methods available there. It also implements the
+<see cref="ITreeSortable"/> interface so it can be sorted by the view.
+Finally, it also implements the tree [drag]<see cref="ITreeDragSource"/>
+and [drop]<see cref="ITreeDragDest"/> interfaces.
+</para>
+<para>
+`GtkTreeStore` is deprecated since GTK 4.10, and should not be used in newly
+written code. You should use <c>Gtk.TreeListModel</c> for a tree-like model
+object.
+</para>
+<para>
+## GtkTreeStore as GtkBuildable
+</para>
+<para>
+The GtkTreeStore implementation of the `GtkBuildable` interface allows
+to specify the model columns with a `&lt;columns&gt;` element that may contain
+multiple `&lt;column&gt;` elements, each specifying one model column. The “type”
+attribute specifies the data type for the column.
+</para>
+<para>
+An example of a UI Definition fragment for a tree store:
+</para>
+<para>
+```xml
+&lt;object class="GtkTreeStore"&gt;
+  &lt;columns&gt;
+    &lt;column type="gchararray"/&gt;
+    &lt;column type="gchararray"/&gt;
+    &lt;column type="gint"/&gt;
+  &lt;/columns&gt;
+&lt;/object&gt;
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

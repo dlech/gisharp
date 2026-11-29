@@ -420,7 +420,7 @@ fundamental types.
 </para>
 <para>
 `GValue` users cannot make any assumptions about how data is stored
-within the 2 element <c>data</c> union, and the <see cref="GType"/> member should
+within the 2 element <c>data</c> union, and the <see cref="gType"/> member should
 only be accessed through the <c>GObject.VALUE_TYPE</c> macro and related
 macros.
 </para>

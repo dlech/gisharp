@@ -1,0 +1,235 @@
+<declaration>
+
+<member name='UnmanagedStruct.Parent'>
+</member>
+
+<member name='CellRendererText.AlignSet'>
+</member>
+
+<member name='CellRendererText.Background'>
+</member>
+
+<member name='CellRendererText.BackgroundRgba'>
+<summary>
+Background color as a `GdkRGBA`
+</summary>
+</member>
+
+<member name='CellRendererText.BackgroundSet'>
+</member>
+
+<member name='CellRendererText.Editable'>
+</member>
+
+<member name='CellRendererText.EditableSet'>
+</member>
+
+<member name='CellRendererText.EllipsizeSet'>
+</member>
+
+<member name='CellRendererText.Family'>
+</member>
+
+<member name='CellRendererText.FamilySet'>
+</member>
+
+<member name='CellRendererText.Font'>
+</member>
+
+<member name='CellRendererText.Foreground'>
+</member>
+
+<member name='CellRendererText.ForegroundRgba'>
+<summary>
+Foreground color as a `GdkRGBA`
+</summary>
+</member>
+
+<member name='CellRendererText.ForegroundSet'>
+</member>
+
+<member name='CellRendererText.Language'>
+</member>
+
+<member name='CellRendererText.LanguageSet'>
+</member>
+
+<member name='CellRendererText.Markup'>
+</member>
+
+<member name='CellRendererText.MaxWidthChars'>
+<summary>
+The desired maximum width of the cell, in characters. If this property
+is set to -1, the width will be calculated automatically.
+</summary>
+<remarks>
+<para>
+For cell renderers that ellipsize or wrap text; this property
+controls the maximum reported width of the cell. The
+cell should not receive any greater allocation unless it is
+set to expand in its `GtkCellLayout` and all of the cell's siblings
+have received their natural width.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='CellRendererText.PlaceholderText'>
+<summary>
+The text that will be displayed in the `GtkCellRenderer` if
+`GtkCellRendererText:editable` is <c>true</c> and the cell is empty.
+</summary>
+</member>
+
+<member name='CellRendererText.Rise'>
+</member>
+
+<member name='CellRendererText.RiseSet'>
+</member>
+
+<member name='CellRendererText.Scale'>
+</member>
+
+<member name='CellRendererText.ScaleSet'>
+</member>
+
+<member name='CellRendererText.SingleParagraphMode'>
+</member>
+
+<member name='CellRendererText.Size'>
+</member>
+
+<member name='CellRendererText.SizePoints'>
+</member>
+
+<member name='CellRendererText.SizeSet'>
+</member>
+
+<member name='CellRendererText.StretchSet'>
+</member>
+
+<member name='CellRendererText.Strikethrough'>
+</member>
+
+<member name='CellRendererText.StrikethroughSet'>
+</member>
+
+<member name='CellRendererText.StyleSet'>
+</member>
+
+<member name='CellRendererText.Text'>
+</member>
+
+<member name='CellRendererText.UnderlineSet'>
+</member>
+
+<member name='CellRendererText.VariantSet'>
+</member>
+
+<member name='CellRendererText.Weight'>
+</member>
+
+<member name='CellRendererText.WeightSet'>
+</member>
+
+<member name='CellRendererText.WidthChars'>
+<summary>
+The desired width of the cell, in characters. If this property is set to
+-1, the width will be calculated automatically, otherwise the cell will
+request either 3 characters or the property value, whichever is greater.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='CellRendererText.WrapWidth'>
+<summary>
+Specifies the minimum width at which the text is wrapped. The wrap-mode property can
+be used to influence at what character positions the line breaks can be placed.
+Setting wrap-width to -1 turns wrapping off.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='CellRendererText.CellRendererText()'>
+<summary>
+Creates a new `GtkCellRendererText`. Adjust how text is drawn using
+object properties. Object properties can be
+set globally (with g_object_set()). Also, with `GtkTreeViewColumn`,
+you can bind a property to a value in a `GtkTreeModel`. For example,
+you can bind the “text” property on the cell renderer to a string
+value in the model, thus rendering a different string in each row
+of the `GtkTreeView`.
+</summary>
+</member>
+
+<member name='EditedSignalHandler'>
+<summary>
+This signal is emitted after <c>renderer</c> has been edited.
+</summary>
+<remarks>
+<para>
+It is the responsibility of the application to update the model
+and store <paramref name="newText"/> at the position indicated by <paramref name="path"/>.
+</para>
+</remarks>
+<param name="cellRendererText">
+the instance on which the signal was invoked
+</param>
+<param name="path">
+the path identifying the edited cell
+</param>
+<param name="newText">
+the new text
+</param>
+</member>
+
+<member name='CellRendererText.EditedSignal'>
+<seealso cref="EditedSignalHandler"/>
+</member>
+
+<member name='CellRendererText.SetFixedHeightFromFont(int)'>
+<summary>
+Sets the height of a renderer to explicitly be determined by the “font” and
+“y_pad” property set on it.  Further changes in these properties do not
+affect the height, so they must be accompanied by a subsequent call to this
+function.  Using this function is inflexible, and should really only be used
+if calculating the size of a cell is too slow (ie, a massive number of cells
+displayed).  If <paramref name="numberOfRows"/> is -1, then the fixed height is unset, and
+the height is determined by the properties again.
+</summary>
+<param name="numberOfRows">
+Number of rows of text each cell renderer is allocated, or -1
+</param>
+</member>
+
+<member name='CellRendererText.DoEdited(string,string)'>
+</member>
+
+<member name='CellRendererText'>
+<summary>
+Renders text in a cell
+</summary>
+<remarks>
+<para>
+A `GtkCellRendererText` renders a given text in its cell, using the font, color and
+style information provided by its properties. The text will be ellipsized if it is
+too long and the `GtkCellRendererText:ellipsize` property allows it.
+</para>
+<para>
+If the `GtkCellRenderer:mode` is <see cref="CellRendererMode.Editable"/>,
+the `GtkCellRendererText` allows to edit its text using an entry.
+</para>
+</remarks>
+</member>
+
+</declaration>

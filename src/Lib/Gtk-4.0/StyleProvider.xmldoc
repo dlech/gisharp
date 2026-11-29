@@ -12,12 +12,12 @@ the instance on which the signal was invoked
 
 <member name='IStyleProvider'>
 <summary>
-An interface for style information used by <c>Gtk.StyleContext</c>.
+An interface for style information used by <see cref="StyleContext"/>.
 </summary>
 <remarks>
 <para>
-See <c>Gtk.StyleContext.add_provider</c> and
-<c>Gtk.StyleContext.add_provider_for_display</c> for
+See <see cref="StyleContext.AddProvider(GISharp.Lib.Gtk.IStyleProvider,uint)"/> and
+<see cref="StyleContext.AddProviderForDisplay(GISharp.Lib.Gdk.Display,GISharp.Lib.Gtk.IStyleProvider,uint)"/> for
 adding `GtkStyleProviders`.
 </para>
 <para>

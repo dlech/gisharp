@@ -1,0 +1,10 @@
+<declaration>
+
+<member name='TreeSelectionForeachFunc'>
+<summary>
+A function used by <see cref="TreeSelection.SelectedForeach(GISharp.Lib.Gtk.TreeSelectionForeachFunc)"/> to map all
+selected rows.  It will be called on every selected row in the view.
+</summary>
+</member>
+
+</declaration>

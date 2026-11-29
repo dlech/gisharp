@@ -1,0 +1,10 @@
+<declaration>
+
+<member name='CellCallback'>
+<summary>
+The type of the callback functions used for iterating over
+the cell renderers of a `GtkCellArea`, see <see cref="CellArea.Foreach(GISharp.Lib.Gtk.CellCallback)"/>.
+</summary>
+</member>
+
+</declaration>

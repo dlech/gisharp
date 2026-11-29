@@ -1,0 +1,147 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.RowActivated'>
+</member>
+
+<member name='UnmanagedStruct.TestExpandRow'>
+</member>
+
+<member name='UnmanagedStruct.TestCollapseRow'>
+</member>
+
+<member name='UnmanagedStruct.RowExpanded'>
+</member>
+
+<member name='UnmanagedStruct.RowCollapsed'>
+</member>
+
+<member name='UnmanagedStruct.ColumnsChanged'>
+</member>
+
+<member name='UnmanagedStruct.CursorChanged'>
+</member>
+
+<member name='UnmanagedStruct.MoveCursor'>
+</member>
+
+<member name='UnmanagedStruct.SelectAll'>
+</member>
+
+<member name='UnmanagedStruct.UnselectAll'>
+</member>
+
+<member name='UnmanagedStruct.SelectCursorRow'>
+</member>
+
+<member name='UnmanagedStruct.ToggleCursorRow'>
+</member>
+
+<member name='UnmanagedStruct.ExpandCollapseCursorRow'>
+</member>
+
+<member name='UnmanagedStruct.SelectCursorParent'>
+</member>
+
+<member name='UnmanagedStruct.StartInteractiveSearch'>
+</member>
+
+<member name='UnmanagedStruct.Reserved0'>
+</member>
+
+<member name='UnmanagedStruct.Reserved1'>
+</member>
+
+<member name='UnmanagedStruct.Reserved2'>
+</member>
+
+<member name='UnmanagedStruct.Reserved3'>
+</member>
+
+<member name='UnmanagedStruct.Reserved4'>
+</member>
+
+<member name='UnmanagedStruct.Reserved5'>
+</member>
+
+<member name='UnmanagedStruct.Reserved6'>
+</member>
+
+<member name='UnmanagedStruct.Reserved7'>
+</member>
+
+<member name='UnmanagedStruct.Reserved8'>
+</member>
+
+<member name='UnmanagedStruct.Reserved9'>
+</member>
+
+<member name='UnmanagedStruct.Reserved10'>
+</member>
+
+<member name='UnmanagedStruct.Reserved11'>
+</member>
+
+<member name='UnmanagedStruct.Reserved12'>
+</member>
+
+<member name='UnmanagedStruct.Reserved13'>
+</member>
+
+<member name='UnmanagedStruct.Reserved14'>
+</member>
+
+<member name='UnmanagedStruct.Reserved15'>
+</member>
+
+<member name='_RowActivated'>
+</member>
+
+<member name='_TestExpandRow'>
+</member>
+
+<member name='_TestCollapseRow'>
+</member>
+
+<member name='_RowExpanded'>
+</member>
+
+<member name='_RowCollapsed'>
+</member>
+
+<member name='_ColumnsChanged'>
+</member>
+
+<member name='_CursorChanged'>
+</member>
+
+<member name='_MoveCursor'>
+</member>
+
+<member name='_SelectAll'>
+</member>
+
+<member name='_UnselectAll'>
+</member>
+
+<member name='_SelectCursorRow'>
+</member>
+
+<member name='_ToggleCursorRow'>
+</member>
+
+<member name='_ExpandCollapseCursorRow'>
+</member>
+
+<member name='_SelectCursorParent'>
+</member>
+
+<member name='_StartInteractiveSearch'>
+</member>
+
+<member name='TreeViewClass'>
+</member>
+
+</declaration>

@@ -1,0 +1,12 @@
+<declaration>
+
+<member name='TreeViewRowSeparatorFunc'>
+<summary>
+Function type for determining whether the row pointed to by <paramref name="iter"/> should
+be rendered as a separator. A common way to implement this is to have a
+boolean column in the model, whose values the `GtkTreeViewRowSeparatorFunc`
+returns.
+</summary>
+</member>
+
+</declaration>

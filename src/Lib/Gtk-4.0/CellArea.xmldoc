@@ -1,0 +1,1228 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='CellArea.CurrentPathString'>
+<summary>
+Gets the current `GtkTreePath` string for the currently
+applied `GtkTreeIter`, this is implicitly updated when
+<see cref="CellArea.ApplyAttributes(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,bool,bool)"/> is called and can be
+used to interact with renderers from `GtkCellArea`
+subclasses.
+</summary>
+</member>
+
+<member name='CellArea.EditWidget'>
+<summary>
+Gets the `GtkCellEditable` widget currently used
+to edit the currently edited cell.
+</summary>
+</member>
+
+<member name='CellArea.EditedCell'>
+<summary>
+Gets the `GtkCellRenderer` in this instance that is currently
+being edited.
+</summary>
+</member>
+
+<member name='CellArea.FocusCell'>
+<summary>
+Retrieves the currently focused cell for this instance
+</summary>
+</member>
+
+<member name='CellArea.RequestMode'>
+<summary>
+Gets whether the area prefers a height-for-width layout
+or a width-for-height layout.
+</summary>
+</member>
+
+<member name='CellArea.IsActivatable'>
+<summary>
+Returns whether the area can do anything when activated,
+after applying new attributes to this instance.
+</summary>
+</member>
+
+<member name='ApplyAttributesSignalHandler'>
+<summary>
+This signal is emitted whenever applying attributes to <c>area</c> from <paramref name="model"/>
+</summary>
+<param name="cellArea">
+the instance on which the signal was invoked
+</param>
+<param name="model">
+the `GtkTreeModel` to apply the attributes from
+</param>
+<param name="iter">
+the `GtkTreeIter` indicating which row to apply the attributes of
+</param>
+<param name="isExpander">
+whether the view shows children for this row
+</param>
+<param name="isExpanded">
+whether the view is currently showing the children of this row
+</param>
+</member>
+
+<member name='CellArea.ApplyAttributesSignal'>
+<seealso cref="ApplyAttributesSignalHandler"/>
+</member>
+
+<member name='FocusChangedSignalHandler'>
+<summary>
+Indicates that focus changed on this <c>area</c>. This signal
+is emitted either as a result of focus handling or event
+handling.
+</summary>
+<remarks>
+<para>
+It's possible that the signal is emitted even if the
+currently focused renderer did not change, this is
+because focus may change to the same renderer in the
+same cell area for a different row of data.
+</para>
+</remarks>
+<param name="cellArea">
+the instance on which the signal was invoked
+</param>
+<param name="renderer">
+the `GtkCellRenderer` that has focus
+</param>
+<param name="path">
+the current `GtkTreePath` string set for <c>area</c>
+</param>
+</member>
+
+<member name='CellArea.FocusChangedSignal'>
+<seealso cref="FocusChangedSignalHandler"/>
+</member>
+
+<member name='RemoveEditableSignalHandler'>
+<summary>
+Indicates that editing finished on <paramref name="renderer"/> and that <paramref name="editable"/>
+should be removed from the owning cell-layouting widget.
+</summary>
+<param name="cellArea">
+the instance on which the signal was invoked
+</param>
+<param name="renderer">
+the `GtkCellRenderer` that finished editeding
+</param>
+<param name="editable">
+the `GtkCellEditable` widget to remove
+</param>
+</member>
+
+<member name='CellArea.RemoveEditableSignal'>
+<seealso cref="RemoveEditableSignalHandler"/>
+</member>
+
+<member name='CellArea.Add(GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Adds <paramref name="renderer"/> to this instance with the default child cell properties.
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` to add to this instance
+</param>
+</member>
+
+<member name='CellArea.AddFocusSibling(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Adds <paramref name="sibling"/> to <paramref name="renderer"/>’s focusable area, focus will be drawn
+around <paramref name="renderer"/> and all of its siblings if <paramref name="renderer"/> can
+focus for a given row.
+</summary>
+<remarks>
+<para>
+Events handled by focus siblings can also activate the given
+focusable <paramref name="renderer"/>.
+</para>
+</remarks>
+<param name="renderer">
+the `GtkCellRenderer` expected to have focus
+</param>
+<param name="sibling">
+the `GtkCellRenderer` to add to <paramref name="renderer"/>’s focus area
+</param>
+</member>
+
+<member name='CellArea.ApplyAttributes(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,bool,bool)'>
+<summary>
+Applies any connected attributes to the renderers in
+this instance by pulling the values from <paramref name="treeModel"/>.
+</summary>
+<param name="treeModel">
+the `GtkTreeModel` to pull values from
+</param>
+<param name="iter">
+the `GtkTreeIter` in <paramref name="treeModel"/> to apply values for
+</param>
+<param name="isExpander">
+whether <paramref name="iter"/> has children
+</param>
+<param name="isExpanded">
+whether <paramref name="iter"/> is expanded in the view and
+              children are visible
+</param>
+</member>
+
+<member name='CellArea.AttributeConnect(GISharp.Lib.Gtk.CellRenderer,string,int)'>
+<summary>
+Connects an <paramref name="attribute"/> to apply values from <paramref name="column"/> for the
+`GtkTreeModel` in use.
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` to connect an attribute for
+</param>
+<param name="attribute">
+the attribute name
+</param>
+<param name="column">
+the `GtkTreeModel` column to fetch attribute values from
+</param>
+</member>
+
+<member name='CellArea.AttributeDisconnect(GISharp.Lib.Gtk.CellRenderer,string)'>
+<summary>
+Disconnects <paramref name="attribute"/> for the <paramref name="renderer"/> in this instance so that
+attribute will no longer be updated with values from the
+model.
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` to disconnect an attribute for
+</param>
+<param name="attribute">
+the attribute name
+</param>
+</member>
+
+<member name='CellArea.AttributeGetColumn(GISharp.Lib.Gtk.CellRenderer,string)'>
+<summary>
+Returns the model column that an attribute has been mapped to,
+or -1 if the attribute is not mapped.
+</summary>
+<param name="renderer">
+a `GtkCellRenderer`
+</param>
+<param name="attribute">
+an attribute on the renderer
+</param>
+<returns>
+the model column, or -1
+</returns>
+</member>
+
+<member name='CellArea.CellGetProperty(GISharp.Lib.Gtk.CellRenderer,string,GISharp.Lib.GObject.Value)'>
+<summary>
+Gets the value of a cell property for <paramref name="renderer"/> in this instance.
+</summary>
+<param name="renderer">
+a `GtkCellRenderer` inside this instance
+</param>
+<param name="propertyName">
+the name of the property to get
+</param>
+<param name="value">
+a location to return the value
+</param>
+</member>
+
+<member name='CellArea.CellSetProperty(GISharp.Lib.Gtk.CellRenderer,string,GISharp.Lib.GObject.Value)'>
+<summary>
+Sets a cell property for <paramref name="renderer"/> in this instance.
+</summary>
+<param name="renderer">
+a `GtkCellRenderer` inside this instance
+</param>
+<param name="propertyName">
+the name of the cell property to set
+</param>
+<param name="value">
+the value to set the cell property to
+</param>
+</member>
+
+<member name='CellArea.CopyContext(GISharp.Lib.Gtk.CellAreaContext)'>
+<summary>
+This is sometimes needed for cases where rows need to share
+alignments in one orientation but may be separately grouped
+in the opposing orientation.
+</summary>
+<remarks>
+<para>
+For instance, `GtkIconView` creates all icons (rows) to have
+the same width and the cells theirin to have the same
+horizontal alignments. However each row of icons may have
+a separate collective height. `GtkIconView` uses this to
+request the heights of each row based on a context which
+was already used to request all the row widths that are
+to be displayed.
+</para>
+</remarks>
+<param name="context">
+the `GtkCellArea`Context to copy
+</param>
+<returns>
+a newly created `GtkCellArea`Context copy of <paramref name="context"/>.
+</returns>
+</member>
+
+<member name='CellArea.CreateContext()'>
+<summary>
+Creates a `GtkCellArea`Context to be used with this instance for
+all purposes. `GtkCellArea`Context stores geometry information
+for rows for which it was operated on, it is important to use
+the same context for the same row of data at all times (i.e.
+one should render and handle events with the same `GtkCellArea`Context
+which was used to request the size of those rows of data).
+</summary>
+<returns>
+a newly created `GtkCellArea`Context which can be used with this instance.
+</returns>
+</member>
+
+<member name='CellArea.Focus(GISharp.Lib.Gtk.DirectionType)'>
+<summary>
+This should be called by this instance’s owning layout widget
+when focus is to be passed to this instance, or moved within this instance
+for a given <paramref name="direction"/> and row data.
+</summary>
+<remarks>
+<para>
+Implementing `GtkCellArea` classes should implement this
+method to receive and navigate focus in its own way particular
+to how it lays out cells.
+</para>
+</remarks>
+<param name="direction">
+the `GtkDirectionType`
+</param>
+<returns>
+<c>true</c> if focus remains inside this instance as a result of this call.
+</returns>
+</member>
+
+<member name='CellArea.Foreach(GISharp.Lib.Gtk.CellCallback)'>
+<summary>
+Calls <paramref name="callback"/> for every `GtkCellRenderer` in this instance.
+</summary>
+<param name="callback">
+the `GtkCellCallback` to call
+</param>
+</member>
+
+<member name='CellArea.GetFocusFromSibling(GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Gets the `GtkCellRenderer` which is expected to be focusable
+for which <paramref name="renderer"/> is, or may be a sibling.
+</summary>
+<remarks>
+<para>
+This is handy for `GtkCellArea` subclasses when handling events,
+after determining the renderer at the event location it can
+then chose to activate the focus cell for which the event
+cell may have been a sibling.
+</para>
+</remarks>
+<param name="renderer">
+the `GtkCellRenderer`
+</param>
+<returns>
+the `GtkCellRenderer`
+  for which <paramref name="renderer"/> is a sibling
+</returns>
+</member>
+
+<member name='CellArea.GetFocusSiblings(GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Gets the focus sibling cell renderers for <paramref name="renderer"/>.
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` expected to have focus
+</param>
+<returns>
+A `GList` of `GtkCellRenderer`s.
+      The returned list is internal and should not be freed.
+</returns>
+</member>
+
+<member name='CellArea.GetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int)'>
+<summary>
+Retrieves a cell area’s initial minimum and natural height.
+</summary>
+<remarks>
+<para>
+this instance will store some geometrical information in <paramref name="context"/> along the way;
+when requesting sizes over an arbitrary number of rows, it’s not important
+to check the <paramref name="minimumHeight"/> and <paramref name="naturalHeight"/> of this call but rather to
+consult <see cref="CellAreaContext.GetPreferredHeight(out int,out int)"/> after a series of
+requests.
+</para>
+</remarks>
+<param name="context">
+the `GtkCellArea`Context to perform this request with
+</param>
+<param name="widget">
+the `GtkWidget` where this instance will be rendering
+</param>
+<param name="minimumHeight">
+location to store the minimum height
+</param>
+<param name="naturalHeight">
+location to store the natural height
+</param>
+</member>
+
+<member name='CellArea.GetPreferredHeightForWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int,int)'>
+<summary>
+Retrieves a cell area’s minimum and natural height if it would be given
+the specified <paramref name="width"/>.
+</summary>
+<remarks>
+<para>
+this instance stores some geometrical information in <paramref name="context"/> along the way
+while calling <see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/>. It’s important to
+perform a series of <see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/> requests with
+<paramref name="context"/> first and then call <see cref="CellArea.GetPreferredHeightForWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,out int,out int)"/>
+on each cell area individually to get the height for width of each
+fully requested row.
+</para>
+<para>
+If at some point, the width of a single row changes, it should be
+requested with <see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/> again and then
+the full width of the requested rows checked again with
+<see cref="CellAreaContext.GetPreferredWidth(out int,out int)"/>.
+</para>
+</remarks>
+<param name="context">
+the `GtkCellArea`Context which has already been requested for widths.
+</param>
+<param name="widget">
+the `GtkWidget` where this instance will be rendering
+</param>
+<param name="width">
+the width for which to check the height of this area
+</param>
+<param name="minimumHeight">
+location to store the minimum height
+</param>
+<param name="naturalHeight">
+location to store the natural height
+</param>
+</member>
+
+<member name='CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int)'>
+<summary>
+Retrieves a cell area’s initial minimum and natural width.
+</summary>
+<remarks>
+<para>
+this instance will store some geometrical information in <paramref name="context"/> along the way;
+when requesting sizes over an arbitrary number of rows, it’s not important
+to check the <paramref name="minimumWidth"/> and <paramref name="naturalWidth"/> of this call but rather to
+consult <see cref="CellAreaContext.GetPreferredWidth(out int,out int)"/> after a series of
+requests.
+</para>
+</remarks>
+<param name="context">
+the `GtkCellArea`Context to perform this request with
+</param>
+<param name="widget">
+the `GtkWidget` where this instance will be rendering
+</param>
+<param name="minimumWidth">
+location to store the minimum width
+</param>
+<param name="naturalWidth">
+location to store the natural width
+</param>
+</member>
+
+<member name='CellArea.GetPreferredWidthForHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int,int)'>
+<summary>
+Retrieves a cell area’s minimum and natural width if it would be given
+the specified <paramref name="height"/>.
+</summary>
+<remarks>
+<para>
+this instance stores some geometrical information in <paramref name="context"/> along the way
+while calling <see cref="CellArea.GetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/>. It’s important to
+perform a series of <see cref="CellArea.GetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/> requests with
+<paramref name="context"/> first and then call <see cref="CellArea.GetPreferredWidthForHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,out int,out int)"/>
+on each cell area individually to get the height for width of each
+fully requested row.
+</para>
+<para>
+If at some point, the height of a single row changes, it should be
+requested with <see cref="CellArea.GetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/> again and then
+the full height of the requested rows checked again with
+<see cref="CellAreaContext.GetPreferredHeight(out int,out int)"/>.
+</para>
+</remarks>
+<param name="context">
+the `GtkCellArea`Context which has already been requested for widths.
+</param>
+<param name="widget">
+the `GtkWidget` where this instance will be rendering
+</param>
+<param name="height">
+the height for which to check the width of this area
+</param>
+<param name="minimumWidth">
+location to store the minimum width
+</param>
+<param name="naturalWidth">
+location to store the natural width
+</param>
+</member>
+
+<member name='CellArea.HasRenderer(GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Checks if this instance contains <paramref name="renderer"/>.
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` to check
+</param>
+<returns>
+<c>true</c> if <paramref name="renderer"/> is in this instance.
+</returns>
+</member>
+
+<member name='CellArea.IsFocusSibling(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Returns whether <paramref name="sibling"/> is one of <paramref name="renderer"/>’s focus siblings
+(see <see cref="CellArea.AddFocusSibling(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.CellRenderer)"/>).
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` expected to have focus
+</param>
+<param name="sibling">
+the `GtkCellRenderer` to check against <paramref name="renderer"/>’s sibling list
+</param>
+<returns>
+<c>true</c> if <paramref name="sibling"/> is a focus sibling of <paramref name="renderer"/>
+</returns>
+</member>
+
+<member name='CellArea.Remove(GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Removes <paramref name="renderer"/> from this instance.
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` to remove from this instance
+</param>
+</member>
+
+<member name='CellArea.RemoveFocusSibling(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Removes <paramref name="sibling"/> from <paramref name="renderer"/>’s focus sibling list
+(see <see cref="CellArea.AddFocusSibling(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.CellRenderer)"/>).
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` expected to have focus
+</param>
+<param name="sibling">
+the `GtkCellRenderer` to remove from <paramref name="renderer"/>’s focus area
+</param>
+</member>
+
+<member name='CellArea.RequestRenderer(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.Orientation,GISharp.Lib.Gtk.Widget,int,int,int)'>
+<summary>
+This is a convenience function for `GtkCellArea` implementations
+to request size for cell renderers. It’s important to use this
+function to request size and then use gtk_cell_area_inner_cell_area()
+at render and event time since this function will add padding
+around the cell for focus painting.
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` to request size for
+</param>
+<param name="orientation">
+the `GtkOrientation` in which to request size
+</param>
+<param name="widget">
+the `GtkWidget` that this instance is rendering onto
+</param>
+<param name="forSize">
+the allocation contextual size to request for, or -1 if
+the base request for the orientation is to be returned.
+</param>
+<param name="minimumSize">
+location to store the minimum size
+</param>
+<param name="naturalSize">
+location to store the natural size
+</param>
+</member>
+
+<member name='CellArea.StopEditing(bool)'>
+<summary>
+Explicitly stops the editing of the currently edited cell.
+</summary>
+<remarks>
+<para>
+If <paramref name="canceled"/> is <c>true</c>, the currently edited cell renderer
+will emit the ::editing-canceled signal, otherwise the
+the ::editing-done signal will be emitted on the current
+edit widget.
+</para>
+<para>
+See <see cref="CellArea.EditedCell"/> and <see cref="CellArea.EditWidget"/>.
+</para>
+</remarks>
+<param name="canceled">
+whether editing was canceled.
+</param>
+</member>
+
+<member name='CellArea.DoAdd(GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Adds <paramref name="renderer"/> to this instance with the default child cell properties.
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` to add to this instance
+</param>
+</member>
+
+<member name='CellArea.DoApplyAttributes(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,bool,bool)'>
+<summary>
+Applies any connected attributes to the renderers in
+this instance by pulling the values from <paramref name="treeModel"/>.
+</summary>
+<param name="treeModel">
+the `GtkTreeModel` to pull values from
+</param>
+<param name="iter">
+the `GtkTreeIter` in <paramref name="treeModel"/> to apply values for
+</param>
+<param name="isExpander">
+whether <paramref name="iter"/> has children
+</param>
+<param name="isExpanded">
+whether <paramref name="iter"/> is expanded in the view and
+              children are visible
+</param>
+</member>
+
+<member name='CellArea.DoCopyContext(GISharp.Lib.Gtk.CellAreaContext)'>
+<summary>
+This is sometimes needed for cases where rows need to share
+alignments in one orientation but may be separately grouped
+in the opposing orientation.
+</summary>
+<remarks>
+<para>
+For instance, `GtkIconView` creates all icons (rows) to have
+the same width and the cells theirin to have the same
+horizontal alignments. However each row of icons may have
+a separate collective height. `GtkIconView` uses this to
+request the heights of each row based on a context which
+was already used to request all the row widths that are
+to be displayed.
+</para>
+</remarks>
+<param name="context">
+the `GtkCellArea`Context to copy
+</param>
+<returns>
+a newly created `GtkCellArea`Context copy of <paramref name="context"/>.
+</returns>
+</member>
+
+<member name='CellArea.DoCreateContext()'>
+<summary>
+Creates a `GtkCellArea`Context to be used with this instance for
+all purposes. `GtkCellArea`Context stores geometry information
+for rows for which it was operated on, it is important to use
+the same context for the same row of data at all times (i.e.
+one should render and handle events with the same `GtkCellArea`Context
+which was used to request the size of those rows of data).
+</summary>
+<returns>
+a newly created `GtkCellArea`Context which can be used with this instance.
+</returns>
+</member>
+
+<member name='CellArea.DoFocus(GISharp.Lib.Gtk.DirectionType)'>
+<summary>
+This should be called by this instance’s owning layout widget
+when focus is to be passed to this instance, or moved within this instance
+for a given <paramref name="direction"/> and row data.
+</summary>
+<remarks>
+<para>
+Implementing `GtkCellArea` classes should implement this
+method to receive and navigate focus in its own way particular
+to how it lays out cells.
+</para>
+</remarks>
+<param name="direction">
+the `GtkDirectionType`
+</param>
+<returns>
+<c>true</c> if focus remains inside this instance as a result of this call.
+</returns>
+</member>
+
+<member name='CellArea.DoForeach(GISharp.Lib.Gtk.CellCallback)'>
+<summary>
+Calls <paramref name="callback"/> for every `GtkCellRenderer` in this instance.
+</summary>
+<param name="callback">
+the `GtkCellCallback` to call
+</param>
+</member>
+
+<member name='CellArea.DoGetCellProperty(GISharp.Lib.Gtk.CellRenderer,uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)'>
+<summary>
+This should be implemented to report the values of
+  child cell properties for a given child `GtkCellRenderer`.
+</summary>
+</member>
+
+<member name='CellArea.DoGetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int)'>
+<summary>
+Retrieves a cell area’s initial minimum and natural height.
+</summary>
+<remarks>
+<para>
+this instance will store some geometrical information in <paramref name="context"/> along the way;
+when requesting sizes over an arbitrary number of rows, it’s not important
+to check the <paramref name="minimumHeight"/> and <paramref name="naturalHeight"/> of this call but rather to
+consult <see cref="CellAreaContext.GetPreferredHeight(out int,out int)"/> after a series of
+requests.
+</para>
+</remarks>
+<param name="context">
+the `GtkCellArea`Context to perform this request with
+</param>
+<param name="widget">
+the `GtkWidget` where this instance will be rendering
+</param>
+<param name="minimumHeight">
+location to store the minimum height
+</param>
+<param name="naturalHeight">
+location to store the natural height
+</param>
+</member>
+
+<member name='CellArea.DoGetPreferredHeightForWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int,int)'>
+<summary>
+Retrieves a cell area’s minimum and natural height if it would be given
+the specified <paramref name="width"/>.
+</summary>
+<remarks>
+<para>
+this instance stores some geometrical information in <paramref name="context"/> along the way
+while calling <see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/>. It’s important to
+perform a series of <see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/> requests with
+<paramref name="context"/> first and then call <see cref="CellArea.GetPreferredHeightForWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,out int,out int)"/>
+on each cell area individually to get the height for width of each
+fully requested row.
+</para>
+<para>
+If at some point, the width of a single row changes, it should be
+requested with <see cref="CellArea.GetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/> again and then
+the full width of the requested rows checked again with
+<see cref="CellAreaContext.GetPreferredWidth(out int,out int)"/>.
+</para>
+</remarks>
+<param name="context">
+the `GtkCellArea`Context which has already been requested for widths.
+</param>
+<param name="widget">
+the `GtkWidget` where this instance will be rendering
+</param>
+<param name="width">
+the width for which to check the height of this area
+</param>
+<param name="minimumHeight">
+location to store the minimum height
+</param>
+<param name="naturalHeight">
+location to store the natural height
+</param>
+</member>
+
+<member name='CellArea.DoGetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int)'>
+<summary>
+Retrieves a cell area’s initial minimum and natural width.
+</summary>
+<remarks>
+<para>
+this instance will store some geometrical information in <paramref name="context"/> along the way;
+when requesting sizes over an arbitrary number of rows, it’s not important
+to check the <paramref name="minimumWidth"/> and <paramref name="naturalWidth"/> of this call but rather to
+consult <see cref="CellAreaContext.GetPreferredWidth(out int,out int)"/> after a series of
+requests.
+</para>
+</remarks>
+<param name="context">
+the `GtkCellArea`Context to perform this request with
+</param>
+<param name="widget">
+the `GtkWidget` where this instance will be rendering
+</param>
+<param name="minimumWidth">
+location to store the minimum width
+</param>
+<param name="naturalWidth">
+location to store the natural width
+</param>
+</member>
+
+<member name='CellArea.DoGetPreferredWidthForHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int,int)'>
+<summary>
+Retrieves a cell area’s minimum and natural width if it would be given
+the specified <paramref name="height"/>.
+</summary>
+<remarks>
+<para>
+this instance stores some geometrical information in <paramref name="context"/> along the way
+while calling <see cref="CellArea.GetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/>. It’s important to
+perform a series of <see cref="CellArea.GetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/> requests with
+<paramref name="context"/> first and then call <see cref="CellArea.GetPreferredWidthForHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,out int,out int)"/>
+on each cell area individually to get the height for width of each
+fully requested row.
+</para>
+<para>
+If at some point, the height of a single row changes, it should be
+requested with <see cref="CellArea.GetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,out int,out int)"/> again and then
+the full height of the requested rows checked again with
+<see cref="CellAreaContext.GetPreferredHeight(out int,out int)"/>.
+</para>
+</remarks>
+<param name="context">
+the `GtkCellArea`Context which has already been requested for widths.
+</param>
+<param name="widget">
+the `GtkWidget` where this instance will be rendering
+</param>
+<param name="height">
+the height for which to check the width of this area
+</param>
+<param name="minimumWidth">
+location to store the minimum width
+</param>
+<param name="naturalWidth">
+location to store the natural width
+</param>
+</member>
+
+<member name='CellArea.DoGetRequestMode()'>
+<summary>
+Gets whether the area prefers a height-for-width layout
+or a width-for-height layout.
+</summary>
+<returns>
+The `GtkSizeRequestMode` preferred by this instance.
+</returns>
+</member>
+
+<member name='CellArea.DoIsActivatable()'>
+<summary>
+Returns whether the area can do anything when activated,
+after applying new attributes to this instance.
+</summary>
+<returns>
+whether this instance can do anything when activated.
+</returns>
+</member>
+
+<member name='CellArea.DoRemove(GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Removes <paramref name="renderer"/> from this instance.
+</summary>
+<param name="renderer">
+the `GtkCellRenderer` to remove from this instance
+</param>
+</member>
+
+<member name='CellArea.DoSetCellProperty(GISharp.Lib.Gtk.CellRenderer,uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)'>
+<summary>
+This should be implemented to handle changes in child
+  cell properties for a given `GtkCellRenderer` that were previously
+  installed on the `GtkCellAreaClass` with <see cref="CellAreaClass.InstallCellProperty(uint,GISharp.Lib.GObject.ParamSpec)"/>.
+</summary>
+</member>
+
+<member name='CellArea'>
+<summary>
+An abstract class for laying out `GtkCellRenderer`s
+</summary>
+<remarks>
+<para>
+The `GtkCellArea` is an abstract class for <see cref="ICellLayout"/>
+widgets (also referred to as "layouting widgets") to interface with
+an arbitrary number of <see cref="CellRenderer"/>s and interact with the user
+for a given <see cref="ITreeModel"/> row.
+</para>
+<para>
+The cell area handles events, focus navigation, drawing and
+size requests and allocations for a given row of data.
+</para>
+<para>
+Usually users dont have to interact with the `GtkCellArea` directly
+unless they are implementing a cell-layouting widget themselves.
+</para>
+<para>
+## Requesting area sizes
+</para>
+<para>
+As outlined in
+[GtkWidget’s geometry management section](class.Widget.html#height-for-width-geometry-management),
+GTK uses a height-for-width
+geometry management system to compute the sizes of widgets and user
+interfaces. `GtkCellArea` uses the same semantics to calculate the
+size of an area for an arbitrary number of `GtkTreeModel` rows.
+</para>
+<para>
+When requesting the size of a cell area one needs to calculate
+the size for a handful of rows, and this will be done differently by
+different layouting widgets. For instance a <see cref="TreeViewColumn"/>
+always lines up the areas from top to bottom while a <see cref="IconView"/>
+on the other hand might enforce that all areas received the same
+width and wrap the areas around, requesting height for more cell
+areas when allocated less width.
+</para>
+<para>
+It’s also important for areas to maintain some cell
+alignments with areas rendered for adjacent rows (cells can
+appear “columnized” inside an area even when the size of
+cells are different in each row). For this reason the `GtkCellArea`
+uses a <see cref="CellAreaContext"/> object to store the alignments
+and sizes along the way (as well as the overall largest minimum
+and natural size for all the rows which have been calculated
+with the said context).
+</para>
+<para>
+The <see cref="CellAreaContext"/> is an opaque object specific to the
+`GtkCellArea` which created it (see <see cref="CellArea.CreateContext()"/>).
+</para>
+<para>
+The owning cell-layouting widget can create as many contexts as
+it wishes to calculate sizes of rows which should receive the
+same size in at least one orientation (horizontally or vertically),
+However, it’s important that the same <see cref="CellAreaContext"/> which
+was used to request the sizes for a given `GtkTreeModel` row be
+used when rendering or processing events for that row.
+</para>
+<para>
+In order to request the width of all the rows at the root level
+of a `GtkTreeModel` one would do the following:
+</para>
+<para>
+```c
+GtkTreeIter iter;
+int minimum_width;
+int natural_width;
+</para>
+<para>
+valid = gtk_tree_model_get_iter_first (model, &amp;iter);
+while (valid)
+  {
+    gtk_cell_area_apply_attributes (area, model, &amp;iter, FALSE, FALSE);
+    gtk_cell_area_get_preferred_width (area, context, widget, NULL, NULL);
+</para>
+<para>
+    valid = gtk_tree_model_iter_next (model, &amp;iter);
+  }
+</para>
+<para>
+gtk_cell_area_context_get_preferred_width (context, &amp;minimum_width, &amp;natural_width);
+```
+</para>
+<para>
+Note that in this example it’s not important to observe the
+returned minimum and natural width of the area for each row
+unless the cell-layouting object is actually interested in the
+widths of individual rows. The overall width is however stored
+in the accompanying `GtkCellAreaContext` object and can be consulted
+at any time.
+</para>
+<para>
+This can be useful since `GtkCellLayout` widgets usually have to
+support requesting and rendering rows in treemodels with an
+exceedingly large amount of rows. The `GtkCellLayout` widget in
+that case would calculate the required width of the rows in an
+idle or timeout source (see <c>GLib.timeout_add</c>) and when the widget
+is requested its actual width in <c>Gtk.Widget.measure</c>
+it can simply consult the width accumulated so far in the
+`GtkCellAreaContext` object.
+</para>
+<para>
+A simple example where rows are rendered from top to bottom and
+take up the full width of the layouting widget would look like:
+</para>
+<para>
+```c
+static void
+foo_get_preferred_width (GtkWidget *widget,
+                         int       *minimum_size,
+                         int       *natural_size)
+{
+  Foo *self = FOO (widget);
+  FooPrivate *priv = foo_get_instance_private (self);
+</para>
+<para>
+  foo_ensure_at_least_one_handfull_of_rows_have_been_requested (self);
+</para>
+<para>
+  gtk_cell_area_context_get_preferred_width (priv-&gt;context, minimum_size, natural_size);
+}
+```
+</para>
+<para>
+In the above example the `Foo` widget has to make sure that some
+row sizes have been calculated (the amount of rows that `Foo` judged
+was appropriate to request space for in a single timeout iteration)
+before simply returning the amount of space required by the area via
+the `GtkCellAreaContext`.
+</para>
+<para>
+Requesting the height for width (or width for height) of an area is
+a similar task except in this case the `GtkCellAreaContext` does not
+store the data (actually, it does not know how much space the layouting
+widget plans to allocate it for every row. It’s up to the layouting
+widget to render each row of data with the appropriate height and
+width which was requested by the `GtkCellArea`).
+</para>
+<para>
+In order to request the height for width of all the rows at the
+root level of a `GtkTreeModel` one would do the following:
+</para>
+<para>
+```c
+GtkTreeIter iter;
+int minimum_height;
+int natural_height;
+int full_minimum_height = 0;
+int full_natural_height = 0;
+</para>
+<para>
+valid = gtk_tree_model_get_iter_first (model, &amp;iter);
+while (valid)
+  {
+    gtk_cell_area_apply_attributes (area, model, &amp;iter, FALSE, FALSE);
+    gtk_cell_area_get_preferred_height_for_width (area, context, widget,
+                                                  width, &amp;minimum_height, &amp;natural_height);
+</para>
+<para>
+    if (width_is_for_allocation)
+       cache_row_height (&amp;iter, minimum_height, natural_height);
+</para>
+<para>
+    full_minimum_height += minimum_height;
+    full_natural_height += natural_height;
+</para>
+<para>
+    valid = gtk_tree_model_iter_next (model, &amp;iter);
+  }
+```
+</para>
+<para>
+Note that in the above example we would need to cache the heights
+returned for each row so that we would know what sizes to render the
+areas for each row. However we would only want to really cache the
+heights if the request is intended for the layouting widgets real
+allocation.
+</para>
+<para>
+In some cases the layouting widget is requested the height for an
+arbitrary for_width, this is a special case for layouting widgets
+who need to request size for tens of thousands  of rows. For this
+case it’s only important that the layouting widget calculate
+one reasonably sized chunk of rows and return that height
+synchronously. The reasoning here is that any layouting widget is
+at least capable of synchronously calculating enough height to fill
+the screen height (or scrolled window height) in response to a single
+call to <c>Gtk.Widget.measure</c>. Returning
+a perfect height for width that is larger than the screen area is
+inconsequential since after the layouting receives an allocation
+from a scrolled window it simply continues to drive the scrollbar
+values while more and more height is required for the row heights
+that are calculated in the background.
+</para>
+<para>
+## Rendering Areas
+</para>
+<para>
+Once area sizes have been acquired at least for the rows in the
+visible area of the layouting widget they can be rendered at
+<c>Gtk.Widget.snapshot</c> time.
+</para>
+<para>
+A crude example of how to render all the rows at the root level
+runs as follows:
+</para>
+<para>
+```c
+GtkAllocation allocation;
+GdkRectangle cell_area = { 0, };
+GtkTreeIter iter;
+int minimum_width;
+int natural_width;
+</para>
+<para>
+gtk_widget_get_allocation (widget, &amp;allocation);
+cell_area.width = allocation.width;
+</para>
+<para>
+valid = gtk_tree_model_get_iter_first (model, &amp;iter);
+while (valid)
+  {
+    cell_area.height = get_cached_height_for_row (&amp;iter);
+</para>
+<para>
+    gtk_cell_area_apply_attributes (area, model, &amp;iter, FALSE, FALSE);
+    gtk_cell_area_render (area, context, widget, cr,
+                          &amp;cell_area, &amp;cell_area, state_flags, FALSE);
+</para>
+<para>
+    cell_area.y += cell_area.height;
+</para>
+<para>
+    valid = gtk_tree_model_iter_next (model, &amp;iter);
+  }
+```
+</para>
+<para>
+Note that the cached height in this example really depends on how
+the layouting widget works. The layouting widget might decide to
+give every row its minimum or natural height or, if the model content
+is expected to fit inside the layouting widget without scrolling, it
+would make sense to calculate the allocation for each row at
+the time the widget is allocated using <c>Gtk.distribute_natural_allocation</c>.
+</para>
+<para>
+## Handling Events and Driving Keyboard Focus
+</para>
+<para>
+Passing events to the area is as simple as handling events on any
+normal widget and then passing them to the <c>Gtk.CellArea.event</c>
+API as they come in. Usually `GtkCellArea` is only interested in
+button events, however some customized derived areas can be implemented
+who are interested in handling other events. Handling an event can
+trigger the <see cref="CellArea.FocusChangedSignal"/> signal to fire; as well
+as <c>Gtk.CellArea::add-editable</c> in the case that an editable cell
+was clicked and needs to start editing. You can call
+<see cref="CellArea.StopEditing(bool)"/> at any time to cancel any cell editing
+that is currently in progress.
+</para>
+<para>
+The `GtkCellArea` drives keyboard focus from cell to cell in a way
+similar to `GtkWidget`. For layouting widgets that support giving
+focus to cells it’s important to remember to pass `GTK_CELL_RENDERER_FOCUSED`
+to the area functions for the row that has focus and to tell the
+area to paint the focus at render time.
+</para>
+<para>
+Layouting widgets that accept focus on cells should implement the
+<c>Gtk.Widget.focus</c> virtual method. The layouting widget is always
+responsible for knowing where `GtkTreeModel` rows are rendered inside
+the widget, so at <c>Gtk.Widget.focus</c> time the layouting widget
+should use the `GtkCellArea` methods to navigate focus inside the area
+and then observe the <see cref="DirectionType"/> to pass the focus to adjacent
+rows and areas.
+</para>
+<para>
+A basic example of how the <c>Gtk.Widget.focus</c> virtual method
+should be implemented:
+</para>
+<para>
+```
+static gboolean
+foo_focus (GtkWidget       *widget,
+           GtkDirectionType direction)
+{
+  Foo *self = FOO (widget);
+  FooPrivate *priv = foo_get_instance_private (self);
+  int focus_row = priv-&gt;focus_row;
+  gboolean have_focus = FALSE;
+</para>
+<para>
+  if (!gtk_widget_has_focus (widget))
+    gtk_widget_grab_focus (widget);
+</para>
+<para>
+  valid = gtk_tree_model_iter_nth_child (priv-&gt;model, &amp;iter, NULL, priv-&gt;focus_row);
+  while (valid)
+    {
+      gtk_cell_area_apply_attributes (priv-&gt;area, priv-&gt;model, &amp;iter, FALSE, FALSE);
+</para>
+<para>
+      if (gtk_cell_area_focus (priv-&gt;area, direction))
+        {
+           priv-&gt;focus_row = focus_row;
+           have_focus = TRUE;
+           break;
+        }
+      else
+        {
+          if (direction == GTK_DIR_RIGHT ||
+              direction == GTK_DIR_LEFT)
+            break;
+          else if (direction == GTK_DIR_UP ||
+                   direction == GTK_DIR_TAB_BACKWARD)
+           {
+              if (focus_row == 0)
+                break;
+              else
+               {
+                  focus_row--;
+                  valid = gtk_tree_model_iter_nth_child (priv-&gt;model, &amp;iter, NULL, focus_row);
+               }
+            }
+          else
+            {
+              if (focus_row == last_row)
+                break;
+              else
+                {
+                  focus_row++;
+                  valid = gtk_tree_model_iter_next (priv-&gt;model, &amp;iter);
+                }
+            }
+        }
+    }
+    return have_focus;
+}
+```
+</para>
+<para>
+Note that the layouting widget is responsible for matching the
+`GtkDirectionType` values to the way it lays out its cells.
+</para>
+<para>
+## Cell Properties
+</para>
+<para>
+The `GtkCellArea` introduces cell properties for `GtkCellRenderer`s.
+This provides some general interfaces for defining the relationship
+cell areas have with their cells. For instance in a <c>Gtk.CellAreaBox</c>
+a cell might “expand” and receive extra space when the area is allocated
+more than its full natural request, or a cell might be configured to “align”
+with adjacent rows which were requested and rendered with the same
+`GtkCellAreaContext`.
+</para>
+<para>
+Use <c>Gtk.CellAreaClass.install_cell_property</c> to install cell
+properties for a cell area class and <c>Gtk.CellAreaClass.find_cell_property</c>
+or <c>Gtk.CellAreaClass.list_cell_properties</c> to get information about
+existing cell properties.
+</para>
+<para>
+To set the value of a cell property, use <see cref="CellArea.CellSetProperty(GISharp.Lib.Gtk.CellRenderer,string,in GISharp.Lib.GObject.Value)"/>,
+<c>Gtk.CellArea.cell_set</c> or <c>Gtk.CellArea.cell_set_valist</c>. To obtain
+the value of a cell property, use <see cref="CellArea.CellGetProperty(GISharp.Lib.Gtk.CellRenderer,string,ref GISharp.Lib.GObject.Value)"/>
+<c>Gtk.CellArea.cell_get</c> or <c>Gtk.CellArea.cell_get_valist</c>.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,49 @@
+<declaration>
+
+<member name='UnmanagedStruct.Parent'>
+</member>
+
+<member name='VolumeButton.UseSymbolic'>
+<summary>
+Whether to use symbolic icons as the icons.
+</summary>
+<remarks>
+<para>
+Note that if the symbolic icons are not available in your installed
+theme, then the normal (potentially colorful) icons will be used.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='VolumeButton.VolumeButton()'>
+<summary>
+Creates a `GtkVolumeButton`.
+</summary>
+<remarks>
+<para>
+The button has a range between 0.0 and 1.0, with a stepping of 0.02.
+Volume values can be obtained and modified using the functions from
+<see cref="ScaleButton"/>.
+</para>
+</remarks>
+</member>
+
+<member name='VolumeButton'>
+<summary>
+`GtkVolumeButton` is a `GtkScaleButton` subclass tailored for
+volume control.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="volumebutton-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkVolumeButton" src="volumebutton.png"&gt;
+&lt;/picture&gt;
+</para>
+</remarks>
+</member>
+
+</declaration>

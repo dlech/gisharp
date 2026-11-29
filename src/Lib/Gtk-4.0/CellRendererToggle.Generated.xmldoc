@@ -1,0 +1,81 @@
+<declaration>
+
+<member name='CellRendererToggle.Inconsistent'>
+</member>
+
+<member name='CellRendererToggle.Activatable'>
+<summary>
+Returns whether the cell renderer is activatable. See
+<see cref="CellRendererToggle.Activatable"/>.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='CellRendererToggle.Active'>
+<summary>
+Returns whether the cell renderer is active. See
+<see cref="CellRendererToggle.Active"/>.
+</summary>
+</member>
+
+<member name='CellRendererToggle.Radio'>
+<summary>
+Returns whether we’re rendering radio toggles rather than checkboxes.
+</summary>
+</member>
+
+<member name='CellRendererToggle.CellRendererToggle()'>
+<summary>
+Creates a new `GtkCellRendererToggle`. Adjust rendering
+parameters using object properties. Object properties can be set
+globally (with g_object_set()). Also, with `GtkTreeViewColumn`, you
+can bind a property to a value in a `GtkTreeModel`. For example, you
+can bind the “active” property on the cell renderer to a boolean value
+in the model, thus causing the check button to reflect the state of
+the model.
+</summary>
+</member>
+
+<member name='ToggledSignalHandler'>
+<summary>
+The ::toggled signal is emitted when the cell is toggled.
+</summary>
+<remarks>
+<para>
+It is the responsibility of the application to update the model
+with the correct value to store at <paramref name="path"/>.  Often this is simply the
+opposite of the value currently stored at <paramref name="path"/>.
+</para>
+</remarks>
+<param name="cellRendererToggle">
+the instance on which the signal was invoked
+</param>
+<param name="path">
+string representation of `GtkTreePath` describing the
+       event location
+</param>
+</member>
+
+<member name='CellRendererToggle.ToggledSignal'>
+<seealso cref="ToggledSignalHandler"/>
+</member>
+
+<member name='CellRendererToggle'>
+<summary>
+Renders a toggle button in a cell
+</summary>
+<remarks>
+<para>
+`GtkCellRendererToggle` renders a toggle button in a cell. The
+button is drawn as a radio or a checkbutton, depending on the
+`GtkCellRendererToggle:radio` property.
+When activated, it emits the `GtkCellRendererToggle::toggled` signal.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,17 @@
+<declaration>
+
+<member name='TreeSelectionFunc'>
+<summary>
+A function used by <see cref="TreeSelection.SetSelectFunction(GISharp.Lib.Gtk.TreeSelectionFunc)"/> to filter
+whether or not a row may be selected. It is called whenever a row's
+state might change.
+</summary>
+<remarks>
+<para>
+A return value of <c>true</c> indicates to <paramref name="selection"/> that it is okay to
+change the selection.
+</para>
+</remarks>
+</member>
+
+</declaration>

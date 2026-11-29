@@ -1,0 +1,70 @@
+<declaration>
+
+<member name='ColorChooserWidget.ShowEditor'>
+<summary>
+<c>true</c> when the color chooser is showing the single-color editor.
+</summary>
+<remarks>
+<para>
+It can be set to switch the color chooser into single-color editing mode.
+</para>
+</remarks>
+</member>
+
+<member name='ColorChooserWidget.ColorChooserWidget()'>
+<summary>
+Creates a new `GtkColorChooserWidget`.
+</summary>
+</member>
+
+<member name='ColorChooserWidget'>
+<summary>
+The `GtkColorChooserWidget` widget lets the user select a color.
+</summary>
+<remarks>
+<para>
+By default, the chooser presents a predefined palette of colors,
+plus a small number of settable custom colors. It is also possible
+to select a different color with the single-color editor.
+</para>
+<para>
+To enter the single-color editing mode, use the context menu of any
+color of the palette, or use the '+' button to add a new custom color.
+</para>
+<para>
+The chooser automatically remembers the last selection, as well
+as custom colors.
+</para>
+<para>
+To create a `GtkColorChooserWidget`, use <see cref="ColorChooserWidget.ColorChooserWidget()"/>.
+</para>
+<para>
+To change the initially selected color, use
+<see cref="ColorChooser.SetRgba(GISharp.Lib.Gtk.IColorChooser,GISharp.Lib.Gdk.Rgba)"/>. To get the selected color use
+<see cref="ColorChooser.GetRgba(GISharp.Lib.Gtk.IColorChooser,out GISharp.Lib.Gdk.Rgba)"/>.
+</para>
+<para>
+The `GtkColorChooserWidget` is used in the <c>Gtk.ColorChooserDialog</c>
+to provide a dialog for selecting colors.
+</para>
+<para>
+# Actions
+</para>
+<para>
+`GtkColorChooserWidget` defines a set of built-in actions:
+</para>
+<para>
+- `color.customize` activates the color editor for the given color.
+- `color.select` emits the <see cref="IColorChooser.ColorActivatedSignal"/> signal
+  for the given color.
+</para>
+<para>
+# CSS names
+</para>
+<para>
+`GtkColorChooserWidget` has a single CSS node with name colorchooser.
+</para>
+</remarks>
+</member>
+
+</declaration>

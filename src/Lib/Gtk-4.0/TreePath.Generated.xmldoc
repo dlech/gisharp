@@ -1,0 +1,202 @@
+<declaration>
+
+<member name='TreePath.Depth'>
+<summary>
+Returns the current depth of this instance.
+</summary>
+</member>
+
+<member name='TreePath.Indices'>
+<summary>
+Returns the current indices of this instance.
+</summary>
+<remarks>
+<para>
+This is an array of integers, each representing a node in a tree.
+It also returns the number of elements in the array.
+The array should not be freed.
+</para>
+</remarks>
+</member>
+
+<member name='TreePath.TreePath()'>
+<summary>
+Creates a new `GtkTreePath`
+This refers to a row.
+</summary>
+</member>
+
+<member name='TreePath.TreePath(System.ReadOnlySpan&lt;int&gt;)'>
+<summary>
+Creates a new path with the given <paramref name="indices"/> array of the length of <paramref name="indices"/>.
+</summary>
+<param name="indices">
+array of indices
+</param>
+</member>
+
+<member name='TreePath.NewFirst()'>
+<summary>
+Creates a new `GtkTreePath`.
+</summary>
+<remarks>
+<para>
+The string representation of this path is “0”.
+</para>
+</remarks>
+<returns>
+A new `GtkTreePath`
+</returns>
+</member>
+
+<member name='TreePath.NewFromString(string)'>
+<summary>
+Creates a new `GtkTreePath` initialized to <paramref name="path"/>.
+</summary>
+<remarks>
+<para>
+<paramref name="path"/> is expected to be a colon separated list of numbers.
+For example, the string “10:4:0” would create a path of depth
+3 pointing to the 11th child of the root node, the 5th
+child of that 11th child, and the 1st child of that 5th child.
+If an invalid path string is passed in, <c>null</c> is returned.
+</para>
+</remarks>
+<param name="path">
+The string representation of a path
+</param>
+<returns>
+A newly-created `GtkTreePath`
+</returns>
+</member>
+
+<member name='TreePath.Compare(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Compares two paths.
+</summary>
+<remarks>
+<para>
+If <paramref name="a"/> appears before <paramref name="b"/> in a tree, then -1 is returned.
+If <paramref name="b"/> appears before <paramref name="a"/>, then 1 is returned.
+If the two nodes are equal, then 0 is returned.
+</para>
+</remarks>
+<param name="a">
+a `GtkTreePath`
+</param>
+<param name="b">
+a `GtkTreePath` to compare with
+</param>
+<returns>
+the relative positions of <paramref name="a"/> and <paramref name="b"/>
+</returns>
+</member>
+
+<member name='TreePath.AppendIndex(int)'>
+<summary>
+Appends a new index to a path.
+</summary>
+<remarks>
+<para>
+As a result, the depth of the path is increased.
+</para>
+</remarks>
+<param name="index">
+the index
+</param>
+</member>
+
+<member name='TreePath.Down()'>
+<summary>
+Moves this instance to point to the first child of the current path.
+</summary>
+</member>
+
+<member name='TreePath.IsAncestor(GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Returns <c>true</c> if <paramref name="descendant"/> is a descendant of this instance.
+</summary>
+<param name="descendant">
+another `GtkTreePath`
+</param>
+<returns>
+<c>true</c> if <paramref name="descendant"/> is contained inside this instance
+</returns>
+</member>
+
+<member name='TreePath.IsDescendant(GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Returns <c>true</c> if this instance is a descendant of <paramref name="ancestor"/>.
+</summary>
+<param name="ancestor">
+another `GtkTreePath`
+</param>
+<returns>
+<c>true</c> if <paramref name="ancestor"/> contains this instance somewhere below it
+</returns>
+</member>
+
+<member name='TreePath.Next()'>
+<summary>
+Moves this instance to point to the next node at the current depth.
+</summary>
+</member>
+
+<member name='TreePath.PrependIndex(int)'>
+<summary>
+Prepends a new index to a path.
+</summary>
+<remarks>
+<para>
+As a result, the depth of the path is increased.
+</para>
+</remarks>
+<param name="index">
+the index
+</param>
+</member>
+
+<member name='TreePath.Prev()'>
+<summary>
+Moves this instance to point to the previous node at the
+current depth, if it exists.
+</summary>
+<returns>
+<c>true</c> if this instance has a previous node, and
+  the move was made
+</returns>
+</member>
+
+<member name='TreePath.ToString()'>
+<summary>
+Generates a string representation of the path.
+</summary>
+<remarks>
+<para>
+This string is a “:” separated list of numbers.
+For example, “4:10:0:3” would be an acceptable
+return value for this string. If the path has
+depth 0, <c>null</c> is returned.
+</para>
+</remarks>
+<returns>
+A newly-allocated string
+</returns>
+</member>
+
+<member name='TreePath.Up()'>
+<summary>
+Moves this instance to point to its parent node, if it has a parent.
+</summary>
+<returns>
+<c>true</c> if this instance has a parent, and the move was made
+</returns>
+</member>
+
+<member name='TreePath'>
+<summary>
+An opaque structure representing a path to a row in a model.
+</summary>
+</member>
+
+</declaration>

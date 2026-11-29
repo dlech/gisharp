@@ -1,0 +1,69 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.SortColumnChanged'>
+<summary>
+Signal emitted when the sort column or sort
+   order of sortable is changed.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetSortColumnId'>
+<summary>
+Fills in sort_column_id and order with the
+   current sort column and the order.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetSortColumnId'>
+<summary>
+Sets the current sort column to be
+   sort_column_id.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetSortFunc'>
+<summary>
+Sets the comparison function used when sorting to
+   be sort_func.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetDefaultSortFunc'>
+<summary>
+Sets the default comparison function used
+   when sorting to be sort_func.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.HasDefaultSortFunc'>
+<summary>
+<c>true</c> if the model has a default sort
+function.
+</summary>
+</member>
+
+<member name='_SortColumnChanged'>
+</member>
+
+<member name='_GetSortColumnId'>
+</member>
+
+<member name='_SetSortColumnId'>
+</member>
+
+<member name='_SetSortFunc'>
+</member>
+
+<member name='_SetDefaultSortFunc'>
+</member>
+
+<member name='_HasDefaultSortFunc'>
+</member>
+
+<member name='TreeSortableIface'>
+</member>
+
+</declaration>

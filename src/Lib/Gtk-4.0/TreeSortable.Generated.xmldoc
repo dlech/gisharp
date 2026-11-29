@@ -1,0 +1,237 @@
+<declaration>
+
+<member name='SortColumnChangedSignalHandler'>
+<summary>
+The ::sort-column-changed signal is emitted when the sort column
+or sort order of <c>sortable</c> is changed. The signal is emitted before
+the contents of <c>sortable</c> are resorted.
+</summary>
+<param name="treeSortable">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ITreeSortable.SortColumnChangedSignal'>
+<seealso cref="SortColumnChangedSignalHandler"/>
+</member>
+
+<member name='ITreeSortable'>
+<summary>
+The interface for sortable models used by GtkTreeView
+</summary>
+<remarks>
+<para>
+`GtkTreeSortable` is an interface to be implemented by tree models which
+support sorting. The `GtkTreeView` uses the methods provided by this interface
+to sort the model.
+</para>
+</remarks>
+</member>
+
+<member name='ITreeSortableImplementation.DoTryGetSortColumnId(int,GISharp.Lib.Gtk.SortType)'>
+<summary>
+Fills in <paramref name="sortColumnId"/> and <paramref name="order"/> with the current sort column and the
+order. It returns <c>true</c> unless the <paramref name="sortColumnId"/> is
+%GTK_TREE_SORTABLE_DEFAULT_SORT_COLUMN_ID or
+%GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID.
+</summary>
+<param name="sortColumnId">
+The sort column id to be filled in
+</param>
+<param name="order">
+The `GtkSortType` to be filled in
+</param>
+<returns>
+<c>true</c> if the sort column is not one of the special sort
+  column ids.
+</returns>
+</member>
+
+<member name='ITreeSortableImplementation.DoHasDefaultSortFunc()'>
+<summary>
+Returns <c>true</c> if the model has a default sort function. This is used
+primarily by GtkTreeViewColumns in order to determine if a model can
+go back to the default state, or not.
+</summary>
+<returns>
+<c>true</c>, if the model has a default sort function
+</returns>
+</member>
+
+<member name='ITreeSortableImplementation.DoSetDefaultSortFunc(GISharp.Lib.Gtk.TreeIterCompareFunc)'>
+<summary>
+Sets the default comparison function used when sorting to be <paramref name="sortFunc"/>.
+If the current sort column id of this instance is
+%GTK_TREE_SORTABLE_DEFAULT_SORT_COLUMN_ID, then the model will sort using
+this function.
+</summary>
+<remarks>
+<para>
+If <paramref name="sortFunc"/> is <c>null</c>, then there will be no default comparison function.
+This means that once the model  has been sorted, it can’t go back to the
+default state. In this case, when the current sort column id of this instance
+is %GTK_TREE_SORTABLE_DEFAULT_SORT_COLUMN_ID, the model will be unsorted.
+</para>
+</remarks>
+<param name="sortFunc">
+The comparison function
+</param>
+</member>
+
+<member name='ITreeSortableImplementation.DoSetSortColumnId(int,GISharp.Lib.Gtk.SortType)'>
+<summary>
+Sets the current sort column to be <paramref name="sortColumnId"/>. This instance will
+resort itself to reflect this change, after emitting a
+`GtkTreeSortable::sort-column-changed` signal. <paramref name="sortColumnId"/> may either be
+a regular column id, or one of the following special values:
+</summary>
+<remarks>
+<para>
+- %GTK_TREE_SORTABLE_DEFAULT_SORT_COLUMN_ID: the default sort function
+  will be used, if it is set
+</para>
+<para>
+- %GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID: no sorting will occur
+</para>
+</remarks>
+<param name="sortColumnId">
+the sort column id to set
+</param>
+<param name="order">
+The sort order of the column
+</param>
+</member>
+
+<member name='ITreeSortableImplementation.DoSetSortFunc(int,GISharp.Lib.Gtk.TreeIterCompareFunc)'>
+<summary>
+Sets the comparison function used when sorting to be <paramref name="sortFunc"/>. If the
+current sort column id of this instance is the same as <paramref name="sortColumnId"/>, then
+the model will sort using this function.
+</summary>
+<param name="sortColumnId">
+the sort column id to set the function for
+</param>
+<param name="sortFunc">
+The comparison function
+</param>
+</member>
+
+<member name='ITreeSortableImplementation.DoSortColumnChanged()'>
+<summary>
+Emits a `GtkTreeSortable::sort-column-changed` signal on this instance.
+</summary>
+</member>
+
+<member name='TreeSortable.TryGetSortColumnId(GISharp.Lib.Gtk.ITreeSortable,int,GISharp.Lib.Gtk.SortType)'>
+<summary>
+Fills in <paramref name="sortColumnId"/> and <paramref name="order"/> with the current sort column and the
+order. It returns <c>true</c> unless the <paramref name="sortColumnId"/> is
+%GTK_TREE_SORTABLE_DEFAULT_SORT_COLUMN_ID or
+%GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID.
+</summary>
+<param name="sortable">
+A `GtkTreeSortable`
+</param>
+<param name="sortColumnId">
+The sort column id to be filled in
+</param>
+<param name="order">
+The `GtkSortType` to be filled in
+</param>
+<returns>
+<c>true</c> if the sort column is not one of the special sort
+  column ids.
+</returns>
+</member>
+
+<member name='TreeSortable.HasDefaultSortFunc(GISharp.Lib.Gtk.ITreeSortable)'>
+<summary>
+Returns <c>true</c> if the model has a default sort function. This is used
+primarily by GtkTreeViewColumns in order to determine if a model can
+go back to the default state, or not.
+</summary>
+<param name="sortable">
+A `GtkTreeSortable`
+</param>
+<returns>
+<c>true</c>, if the model has a default sort function
+</returns>
+</member>
+
+<member name='TreeSortable.SetDefaultSortFunc(GISharp.Lib.Gtk.ITreeSortable,GISharp.Lib.Gtk.TreeIterCompareFunc)'>
+<summary>
+Sets the default comparison function used when sorting to be <paramref name="sortFunc"/>.
+If the current sort column id of <paramref name="sortable"/> is
+%GTK_TREE_SORTABLE_DEFAULT_SORT_COLUMN_ID, then the model will sort using
+this function.
+</summary>
+<remarks>
+<para>
+If <paramref name="sortFunc"/> is <c>null</c>, then there will be no default comparison function.
+This means that once the model  has been sorted, it can’t go back to the
+default state. In this case, when the current sort column id of <paramref name="sortable"/>
+is %GTK_TREE_SORTABLE_DEFAULT_SORT_COLUMN_ID, the model will be unsorted.
+</para>
+</remarks>
+<param name="sortable">
+A `GtkTreeSortable`
+</param>
+<param name="sortFunc">
+The comparison function
+</param>
+</member>
+
+<member name='TreeSortable.SetSortColumnId(GISharp.Lib.Gtk.ITreeSortable,int,GISharp.Lib.Gtk.SortType)'>
+<summary>
+Sets the current sort column to be <paramref name="sortColumnId"/>. The <paramref name="sortable"/> will
+resort itself to reflect this change, after emitting a
+`GtkTreeSortable::sort-column-changed` signal. <paramref name="sortColumnId"/> may either be
+a regular column id, or one of the following special values:
+</summary>
+<remarks>
+<para>
+- %GTK_TREE_SORTABLE_DEFAULT_SORT_COLUMN_ID: the default sort function
+  will be used, if it is set
+</para>
+<para>
+- %GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID: no sorting will occur
+</para>
+</remarks>
+<param name="sortable">
+A `GtkTreeSortable`
+</param>
+<param name="sortColumnId">
+the sort column id to set
+</param>
+<param name="order">
+The sort order of the column
+</param>
+</member>
+
+<member name='TreeSortable.SetSortFunc(GISharp.Lib.Gtk.ITreeSortable,int,GISharp.Lib.Gtk.TreeIterCompareFunc)'>
+<summary>
+Sets the comparison function used when sorting to be <paramref name="sortFunc"/>. If the
+current sort column id of <paramref name="sortable"/> is the same as <paramref name="sortColumnId"/>, then
+the model will sort using this function.
+</summary>
+<param name="sortable">
+A `GtkTreeSortable`
+</param>
+<param name="sortColumnId">
+the sort column id to set the function for
+</param>
+<param name="sortFunc">
+The comparison function
+</param>
+</member>
+
+<member name='TreeSortable.SortColumnChanged(GISharp.Lib.Gtk.ITreeSortable)'>
+<summary>
+Emits a `GtkTreeSortable::sort-column-changed` signal on <paramref name="sortable"/>.
+</summary>
+<param name="sortable">
+A `GtkTreeSortable`
+</param>
+</member>
+
+</declaration>

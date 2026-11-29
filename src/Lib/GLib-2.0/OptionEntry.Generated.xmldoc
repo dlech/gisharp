@@ -70,10 +70,10 @@ The placeholder to use for the extra argument parsed
 </summary>
 <remarks>
 <para>
-    If <see cref="Arg"/> type is <see cref="OptionArg.String"/> or <see cref="OptionArg.Filename"/>,
+    If <see cref="arg"/> type is <see cref="OptionArg.String"/> or <see cref="OptionArg.Filename"/>,
     the location will contain a newly allocated string if the option
     was given. That string needs to be freed by the callee using g_free().
-    Likewise if <see cref="Arg"/> type is <see cref="OptionArg.StringArray"/> or
+    Likewise if <see cref="arg"/> type is <see cref="OptionArg.StringArray"/> or
     <see cref="OptionArg.FilenameArray"/>, the data should be freed using g_strfreev().
 A GOptionEntry struct defines a single option. To have an effect, they
 must be added to a <see cref="OptionGroup"/> with g_option_context_add_main_entries()

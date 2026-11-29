@@ -1,0 +1,16 @@
+<declaration>
+
+<member name='TreeViewColumnDropFunc'>
+<summary>
+Function type for determining whether <paramref name="column"/> can be dropped in a
+particular spot (as determined by <paramref name="prevColumn"/> and <paramref name="nextColumn"/>).  In
+left to right locales, <paramref name="prevColumn"/> is on the left of the potential drop
+spot, and <paramref name="nextColumn"/> is on the right.  In right to left mode, this is
+reversed.  This function should return <c>true</c> if the spot is a valid drop
+spot.  Please note that returning <c>true</c> does not actually indicate that
+the column drop was made, but is meant only to indicate a possible drop
+spot to the user.
+</summary>
+</member>
+
+</declaration>

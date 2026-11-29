@@ -1,0 +1,9 @@
+<declaration>
+
+<member name='TreeViewMappingFunc'>
+<summary>
+Function used for <see cref="TreeView.MapExpandedRows(GISharp.Lib.Gtk.TreeViewMappingFunc)"/>.
+</summary>
+</member>
+
+</declaration>

@@ -1,0 +1,30 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.DragDataReceived'>
+<summary>
+Asks the `GtkTreeDragDest` to insert a row
+   before the path dest, deriving the contents of the row from
+   selection_data.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.RowDropPossible'>
+<summary>
+Determines whether a drop is possible before
+   the given dest_path, at the same depth as dest_path.
+</summary>
+</member>
+
+<member name='_DragDataReceived'>
+</member>
+
+<member name='_RowDropPossible'>
+</member>
+
+<member name='TreeDragDestIface'>
+</member>
+
+</declaration>

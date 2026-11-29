@@ -1,0 +1,241 @@
+<declaration>
+
+<member name='ComboBoxText.ActiveText'>
+<summary>
+Returns the currently active string in this instance.
+</summary>
+<remarks>
+<para>
+If no row is currently selected, <c>null</c> is returned.
+If this instance contains an entry, this function will
+return its contents (which will not necessarily
+be an item from the list).
+</para>
+</remarks>
+</member>
+
+<member name='ComboBoxText.ComboBoxText()'>
+<summary>
+Creates a new `GtkComboBoxText`.
+</summary>
+</member>
+
+<member name='ComboBoxText.NewWithEntry()'>
+<summary>
+Creates a new `GtkComboBoxText` with an entry.
+</summary>
+<returns>
+a new `GtkComboBoxText`
+</returns>
+</member>
+
+<member name='ComboBoxText.Append(string?,string)'>
+<summary>
+Appends <paramref name="text"/> to the list of strings stored in this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="id"/> is non-<c>null</c> then it is used as the ID of the row.
+</para>
+<para>
+This is the same as calling <see cref="ComboBoxText.Insert(int,string,string)"/>
+with a position of -1.
+</para>
+</remarks>
+<param name="id">
+a string ID for this value
+</param>
+<param name="text">
+A string
+</param>
+</member>
+
+<member name='ComboBoxText.AppendText(string)'>
+<summary>
+Appends <paramref name="text"/> to the list of strings stored in this instance.
+</summary>
+<remarks>
+<para>
+This is the same as calling <see cref="ComboBoxText.InsertText(int,string)"/>
+with a position of -1.
+</para>
+</remarks>
+<param name="text">
+A string
+</param>
+</member>
+
+<member name='ComboBoxText.Insert(int,string?,string)'>
+<summary>
+Inserts <paramref name="text"/> at <paramref name="position"/> in the list of strings stored in this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="id"/> is non-<c>null</c> then it is used as the ID of the row.
+See <see cref="ComboBox.IdColumn"/>.
+</para>
+<para>
+If <paramref name="position"/> is negative then <paramref name="text"/> is appended.
+</para>
+</remarks>
+<param name="position">
+An index to insert <paramref name="text"/>
+</param>
+<param name="id">
+a string ID for this value
+</param>
+<param name="text">
+A string to display
+</param>
+</member>
+
+<member name='ComboBoxText.InsertText(int,string)'>
+<summary>
+Inserts <paramref name="text"/> at <paramref name="position"/> in the list of strings stored in this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="position"/> is negative then <paramref name="text"/> is appended.
+</para>
+<para>
+This is the same as calling <see cref="ComboBoxText.Insert(int,string,string)"/>
+with a <c>null</c> ID string.
+</para>
+</remarks>
+<param name="position">
+An index to insert <paramref name="text"/>
+</param>
+<param name="text">
+A string
+</param>
+</member>
+
+<member name='ComboBoxText.Prepend(string?,string)'>
+<summary>
+Prepends <paramref name="text"/> to the list of strings stored in this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="id"/> is non-<c>null</c> then it is used as the ID of the row.
+</para>
+<para>
+This is the same as calling <see cref="ComboBoxText.Insert(int,string,string)"/>
+with a position of 0.
+</para>
+</remarks>
+<param name="id">
+a string ID for this value
+</param>
+<param name="text">
+a string
+</param>
+</member>
+
+<member name='ComboBoxText.PrependText(string)'>
+<summary>
+Prepends <paramref name="text"/> to the list of strings stored in this instance.
+</summary>
+<remarks>
+<para>
+This is the same as calling <see cref="ComboBoxText.InsertText(int,string)"/>
+with a position of 0.
+</para>
+</remarks>
+<param name="text">
+A string
+</param>
+</member>
+
+<member name='ComboBoxText.Remove(int)'>
+<summary>
+Removes the string at <paramref name="position"/> from this instance.
+</summary>
+<param name="position">
+Index of the item to remove
+</param>
+</member>
+
+<member name='ComboBoxText.RemoveAll()'>
+<summary>
+Removes all the text entries from the combo box.
+</summary>
+</member>
+
+<member name='ComboBoxText'>
+<summary>
+A `GtkComboBoxText` is a simple variant of `GtkComboBox` for text-only
+use cases.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="combo-box-text-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkComboBoxText" src="combo-box-text.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`GtkComboBoxText` hides the model-view complexity of `GtkComboBox`.
+</para>
+<para>
+To create a `GtkComboBoxText`, use <see cref="ComboBoxText.ComboBoxText()"/> or
+<see cref="ComboBoxText.NewWithEntry()"/>.
+</para>
+<para>
+You can add items to a `GtkComboBoxText` with
+<see cref="ComboBoxText.AppendText(string)"/>,
+<see cref="ComboBoxText.InsertText(int,string)"/> or
+<see cref="ComboBoxText.PrependText(string)"/> and remove options with
+<see cref="ComboBoxText.Remove(int)"/>.
+</para>
+<para>
+If the `GtkComboBoxText` contains an entry (via the
+<see cref="ComboBox.HasEntry"/> property), its contents can be retrieved
+using <see cref="ComboBoxText.ActiveText"/>.
+</para>
+<para>
+You should not call <see cref="ComboBox.Model"/> or attempt to pack more
+cells into this combo box via its <see cref="ICellLayout"/> interface.
+</para>
+<para>
+## GtkComboBoxText as GtkBuildable
+</para>
+<para>
+The `GtkComboBoxText` implementation of the `GtkBuildable` interface supports
+adding items directly using the `&lt;items&gt;` element and specifying `&lt;item&gt;`
+elements for each item. Each `&lt;item&gt;` element can specify the “id”
+corresponding to the appended text and also supports the regular
+translation attributes “translatable”, “context” and “comments”.
+</para>
+<para>
+Here is a UI definition fragment specifying `GtkComboBoxText` items:
+```xml
+&lt;object class="GtkComboBoxText"&gt;
+  &lt;items&gt;
+    &lt;item translatable="yes" id="factory"&gt;Factory&lt;/item&gt;
+    &lt;item translatable="yes" id="home"&gt;Home&lt;/item&gt;
+    &lt;item translatable="yes" id="subway"&gt;Subway&lt;/item&gt;
+  &lt;/items&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+```
+combobox
+╰── box.linked
+    ├── entry.combo
+    ├── button.combo
+    ╰── window.popup
+```
+</para>
+<para>
+`GtkComboBoxText` has a single CSS node with name combobox. It adds
+the style class .combo to the main CSS nodes of its entry and button
+children, and the .linked class to the node of its internal box.
+</para>
+</remarks>
+</member>
+
+</declaration>

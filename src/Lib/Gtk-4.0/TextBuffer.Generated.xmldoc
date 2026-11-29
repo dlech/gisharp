@@ -739,6 +739,161 @@ See that function for a full explanation.
 </remarks>
 </member>
 
+<member name='TextBuffer.GetBounds(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Retrieves the first and last iterators in the buffer, i.e. the
+entire buffer lies within the range [<paramref name="start"/>,<paramref name="end"/>).
+</summary>
+<param name="start">
+iterator to initialize with first position in the buffer
+</param>
+<param name="end">
+iterator to initialize with the end iterator
+</param>
+</member>
+
+<member name='TextBuffer.GetEndIter(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Initializes <paramref name="iter"/> with the “end iterator,” one past the last valid
+character in the text buffer.
+</summary>
+<remarks>
+<para>
+If dereferenced with <see cref="TextIter.Char"/>, the end
+iterator has a character value of 0.
+The entire buffer lies in the range from the first position in
+the buffer (call <see cref="TextBuffer.GetStartIter(out GISharp.Lib.Gtk.TextIter)"/> to get
+character position 0) to the end iterator.
+</para>
+</remarks>
+<param name="iter">
+iterator to initialize
+</param>
+</member>
+
+<member name='TextBuffer.TryGetIterAtLine(GISharp.Lib.Gtk.TextIter,int)'>
+<summary>
+Initializes <paramref name="iter"/> to the start of the given line.
+</summary>
+<remarks>
+<para>
+If <paramref name="lineNumber"/> is greater than or equal to the number of lines
+in this instance, the end iterator is returned.
+</para>
+</remarks>
+<param name="iter">
+iterator to initialize
+</param>
+<param name="lineNumber">
+line number counting from 0
+</param>
+<returns>
+whether the exact position has been found
+</returns>
+</member>
+
+<member name='TextBuffer.TryGetIterAtLineIndex(GISharp.Lib.Gtk.TextIter,int,int)'>
+<summary>
+Obtains an iterator pointing to <paramref name="byteIndex"/> within the given line.
+</summary>
+<remarks>
+<para>
+<paramref name="byteIndex"/> must be the start of a UTF-8 character. Note bytes, not
+characters; UTF-8 may encode one character as multiple bytes.
+</para>
+<para>
+If <paramref name="lineNumber"/> is greater than or equal to the number of lines in this instance,
+the end iterator is returned. And if <paramref name="byteIndex"/> is off the
+end of the line, the iterator at the end of the line is returned.
+</para>
+</remarks>
+<param name="iter">
+iterator to initialize
+</param>
+<param name="lineNumber">
+line number counting from 0
+</param>
+<param name="byteIndex">
+byte index from start of line
+</param>
+<returns>
+whether the exact position has been found
+</returns>
+</member>
+
+<member name='TextBuffer.TryGetIterAtLineOffset(GISharp.Lib.Gtk.TextIter,int,int)'>
+<summary>
+Obtains an iterator pointing to <paramref name="charOffset"/> within the given line.
+</summary>
+<remarks>
+<para>
+Note characters, not bytes; UTF-8 may encode one character as multiple
+bytes.
+</para>
+<para>
+If <paramref name="lineNumber"/> is greater than or equal to the number of lines in this instance,
+the end iterator is returned. And if <paramref name="charOffset"/> is off the
+end of the line, the iterator at the end of the line is returned.
+</para>
+</remarks>
+<param name="iter">
+iterator to initialize
+</param>
+<param name="lineNumber">
+line number counting from 0
+</param>
+<param name="charOffset">
+char offset from start of line
+</param>
+<returns>
+whether the exact position has been found
+</returns>
+</member>
+
+<member name='TextBuffer.GetIterAtOffset(GISharp.Lib.Gtk.TextIter,int)'>
+<summary>
+Initializes <paramref name="iter"/> to a position <paramref name="charOffset"/> chars from the start
+of the entire buffer.
+</summary>
+<remarks>
+<para>
+If <paramref name="charOffset"/> is -1 or greater than the number
+of characters in the buffer, <paramref name="iter"/> is initialized to the end iterator,
+the iterator one past the last valid character in the buffer.
+</para>
+</remarks>
+<param name="iter">
+iterator to initialize
+</param>
+<param name="charOffset">
+char offset from start of buffer, counting from 0, or -1
+</param>
+</member>
+
+<member name='TextBuffer.TryGetSelectionBounds(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Returns <c>true</c> if some text is selected; places the bounds
+of the selection in <paramref name="start"/> and <paramref name="end"/>.
+</summary>
+<remarks>
+<para>
+If the selection has length 0, then <paramref name="start"/> and <paramref name="end"/> are filled
+in with the same value. <paramref name="start"/> and <paramref name="end"/> will be in ascending order.
+If <paramref name="start"/> and <paramref name="end"/> are <c>null</c>, then they are not filled in, but the
+return value still indicates whether text is selected.
+</para>
+</remarks>
+<param name="start">
+iterator to initialize with selection start
+</param>
+<param name="end">
+iterator to initialize with selection end
+</param>
+<returns>
+whether the selection has nonzero length
+</returns>
+</member>
+
 <member name='TextBuffer.GetSlice(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)'>
 <summary>
 Returns the text in the range [<paramref name="start"/>,<paramref name="end"/>).
@@ -767,6 +922,21 @@ whether to include invisible text
 <returns>
 an allocated UTF-8 string
 </returns>
+</member>
+
+<member name='TextBuffer.GetStartIter(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Initialized <paramref name="iter"/> with the first position in the text buffer.
+</summary>
+<remarks>
+<para>
+This is the same as using <see cref="TextBuffer.GetIterAtOffset(out GISharp.Lib.Gtk.TextIter,int)"/>
+to get the iter at character offset 0.
+</para>
+</remarks>
+<param name="iter">
+iterator to initialize
+</param>
 </member>
 
 <member name='TextBuffer.GetText(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)'>

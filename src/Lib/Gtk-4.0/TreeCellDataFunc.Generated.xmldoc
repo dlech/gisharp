@@ -1,0 +1,20 @@
+<declaration>
+
+<member name='TreeCellDataFunc'>
+<summary>
+A function to set the properties of a cell instead of just using the
+straight mapping between the cell and the model.
+</summary>
+<remarks>
+<para>
+This function is useful for customizing the cell renderer. For example,
+a function might get an* integer from the <paramref name="treeModel"/>, and render it to
+the “text” attribute of “cell” by converting it to its written equivalent.
+</para>
+<para>
+See also: <see cref="TreeViewColumn.SetCellDataFunc(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.TreeCellDataFunc)"/>
+</para>
+</remarks>
+</member>
+
+</declaration>

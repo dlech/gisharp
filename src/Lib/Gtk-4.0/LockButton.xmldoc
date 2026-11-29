@@ -1,0 +1,125 @@
+<declaration>
+
+<member name='LockButton.TextLock'>
+<summary>
+The text to display when prompting the user to lock.
+</summary>
+<remarks>
+<para>
+The default value is <c>"Lock"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='LockButton.TextUnlock'>
+<summary>
+The text to display when prompting the user to unlock.
+</summary>
+<remarks>
+<para>
+The default value is <c>"Unlock"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='LockButton.TooltipLock'>
+<summary>
+The tooltip to display when prompting the user to lock.
+</summary>
+<remarks>
+<para>
+The default value is <c>"Dialog is unlocked.\nClick to prevent further changes"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='LockButton.TooltipNotAuthorized'>
+<summary>
+The tooltip to display when the user cannot obtain authorization.
+</summary>
+<remarks>
+<para>
+The default value is <c>"System policy prevents changes.\nContact your system administrator"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='LockButton.TooltipUnlock'>
+<summary>
+The tooltip to display when prompting the user to unlock.
+</summary>
+<remarks>
+<para>
+The default value is <c>"Dialog is locked.\nClick to make changes"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='LockButton'>
+<summary>
+`GtkLockButton` is a widget to obtain and revoke authorizations
+needed to operate the controls.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="lockbutton-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkLockButton" src="lockbutton.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It is typically used in preference dialogs or control panels.
+</para>
+<para>
+The required authorization is represented by a `GPermission` object.
+Concrete implementations of `GPermission` may use PolicyKit or some
+other authorization framework. To obtain a PolicyKit-based
+`GPermission`, use `polkit_permission_new()`.
+</para>
+<para>
+If the user is not currently allowed to perform the action, but can
+obtain the permission, the widget looks like this:
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="lockbutton-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An locked GtkLockButton" src="lockbutton.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+and the user can click the button to request the permission. Depending
+on the platform, this may pop up an authentication dialog or ask the user
+to authenticate in some other way. Once the user has obtained the permission,
+the widget changes to this:
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="lockbutton-unlocked-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An unlocked GtkLockButton" src="lockbutton-unlocked.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+and the permission can be dropped again by clicking the button. If the user
+is not able to obtain the permission at all, the widget looks like this:
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="lockbutton-sorry-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An unobtainable GtkLockButton" src="lockbutton-sorry.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+If the user has the permission and cannot drop it, the button is hidden.
+</para>
+<para>
+The text (and tooltips) that are shown in the various cases can be adjusted
+with the <see cref="LockButton.TextLock"/>,
+<see cref="LockButton.TextUnlock"/>,
+<see cref="LockButton.TooltipLock"/>,
+<see cref="LockButton.TooltipUnlock"/> and
+<see cref="LockButton.TooltipNotAuthorized"/> properties.
+</para>
+</remarks>
+</member>
+
+</declaration>

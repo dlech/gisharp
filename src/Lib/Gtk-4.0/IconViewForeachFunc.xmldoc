@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='IconViewForeachFunc'>
+<summary>
+A function used by <see cref="IconView.SelectedForeach(GISharp.Lib.Gtk.IconViewForeachFunc)"/> to map all
+selected rows.
+</summary>
+<remarks>
+<para>
+It will be called on every selected row in the view.
+</para>
+</remarks>
+</member>
+
+</declaration>

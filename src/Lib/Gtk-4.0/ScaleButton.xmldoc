@@ -187,7 +187,7 @@ Provides a button which pops up a scale widget.
 <remarks>
 <para>
 This kind of widget is commonly used for volume controls in multimedia
-applications, and GTK provides a <c>Gtk.VolumeButton</c> subclass that
+applications, and GTK provides a <see cref="VolumeButton"/> subclass that
 is tailored for this use case.
 </para>
 <para>

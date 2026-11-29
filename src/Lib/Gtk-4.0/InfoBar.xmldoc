@@ -1,0 +1,298 @@
+<declaration>
+
+<member name='InfoBar.MessageType'>
+<summary>
+Returns the message type of the message area.
+</summary>
+</member>
+
+<member name='InfoBar.Revealed'>
+<summary>
+Returns whether the info bar is currently revealed.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='InfoBar.ShowCloseButton'>
+<summary>
+Returns whether the widget will display a standard close button.
+</summary>
+</member>
+
+<member name='InfoBar.InfoBar()'>
+<summary>
+Creates a new `GtkInfoBar` object.
+</summary>
+</member>
+
+<member name='CloseSignalHandler'>
+<summary>
+Gets emitted when the user uses a keybinding to dismiss the info bar.
+</summary>
+<remarks>
+<para>
+The ::close signal is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is the Escape key.
+</para>
+</remarks>
+<param name="infoBar">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='InfoBar.CloseSignal'>
+<seealso cref="CloseSignalHandler"/>
+</member>
+
+<member name='ResponseSignalHandler'>
+<summary>
+Emitted when an action widget is clicked.
+</summary>
+<remarks>
+<para>
+The signal is also emitted when the application programmer
+calls <see cref="InfoBar.Response(int)"/>. The <paramref name="responseId"/> depends
+on which action widget was clicked.
+</para>
+</remarks>
+<param name="infoBar">
+the instance on which the signal was invoked
+</param>
+<param name="responseId">
+the response ID
+</param>
+</member>
+
+<member name='InfoBar.ResponseSignal'>
+<seealso cref="ResponseSignalHandler"/>
+</member>
+
+<member name='InfoBar.AddActionWidget(GISharp.Lib.Gtk.Widget,int)'>
+<summary>
+Add an activatable widget to the action area of a `GtkInfoBar`.
+</summary>
+<remarks>
+<para>
+This also connects a signal handler that will emit the
+<see cref="InfoBar.ResponseSignal"/> signal on the message area
+when the widget is activated. The widget is appended to the
+end of the message areas action area.
+</para>
+</remarks>
+<param name="child">
+an activatable widget
+</param>
+<param name="responseId">
+response ID for <paramref name="child"/>
+</param>
+</member>
+
+<member name='InfoBar.AddButton(string,int)'>
+<summary>
+Adds a button with the given text.
+</summary>
+<remarks>
+<para>
+Clicking the button will emit the <see cref="InfoBar.ResponseSignal"/>
+signal with the given response_id. The button is appended to the
+end of the info bar's action area. The button widget is returned,
+but usually you don't need it.
+</para>
+</remarks>
+<param name="buttonText">
+text of button
+</param>
+<param name="responseId">
+response ID for the button
+</param>
+<returns>
+the `GtkButton` widget
+that was added
+</returns>
+</member>
+
+<member name='InfoBar.AddChild(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a widget to the content area of the info bar.
+</summary>
+<param name="widget">
+the child to be added
+</param>
+</member>
+
+<member name='InfoBar.RemoveActionWidget(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a widget from the action area of this instance.
+</summary>
+<remarks>
+<para>
+The widget must have been put there by a call to
+<see cref="InfoBar.AddActionWidget(GISharp.Lib.Gtk.Widget,int)"/> or <see cref="InfoBar.AddButton(string,int)"/>.
+</para>
+</remarks>
+<param name="widget">
+an action widget to remove
+</param>
+</member>
+
+<member name='InfoBar.RemoveChild(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a widget from the content area of the info bar.
+</summary>
+<param name="widget">
+a child that has been added to the content area
+</param>
+</member>
+
+<member name='InfoBar.Response(int)'>
+<summary>
+Emits the “response” signal with the given <paramref name="responseId"/>.
+</summary>
+<param name="responseId">
+a response ID
+</param>
+</member>
+
+<member name='InfoBar.SetDefaultResponse(int)'>
+<summary>
+Sets the last widget in the info bar’s action area with
+the given response_id as the default widget for the dialog.
+</summary>
+<remarks>
+<para>
+Pressing “Enter” normally activates the default widget.
+</para>
+<para>
+Note that this function currently requires this instance to
+be added to a widget hierarchy.
+</para>
+</remarks>
+<param name="responseId">
+a response ID
+</param>
+</member>
+
+<member name='InfoBar.SetResponseSensitive(int,bool)'>
+<summary>
+Sets the sensitivity of action widgets for <paramref name="responseId"/>.
+</summary>
+<remarks>
+<para>
+Calls `gtk_widget_set_sensitive (widget, setting)` for each
+widget in the info bars’s action area with the given <paramref name="responseId"/>.
+A convenient way to sensitize/desensitize buttons.
+</para>
+</remarks>
+<param name="responseId">
+a response ID
+</param>
+<param name="setting">
+TRUE for sensitive
+</param>
+</member>
+
+<member name='InfoBar'>
+<summary>
+`GtkInfoBar` can be used to show messages to the user without a dialog.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="info-bar-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkInfoBar" src="info-bar.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It is often temporarily shown at the top or bottom of a document.
+In contrast to <see cref="Dialog"/>, which has an action area at the
+bottom, `GtkInfoBar` has an action area at the side.
+</para>
+<para>
+The API of `GtkInfoBar` is very similar to `GtkDialog`, allowing you
+to add buttons to the action area with <see cref="InfoBar.AddButton(string,int)"/>
+or <c>Gtk.InfoBar.new_with_buttons</c>. The sensitivity of action widgets
+can be controlled with <see cref="InfoBar.SetResponseSensitive(int,bool)"/>.
+</para>
+<para>
+To add widgets to the main content area of a `GtkInfoBar`, use
+<see cref="InfoBar.AddChild(GISharp.Lib.Gtk.Widget)"/>.
+</para>
+<para>
+Similar to <see cref="MessageDialog"/>, the contents of a `GtkInfoBar`
+can by classified as error message, warning, informational message, etc,
+by using <see cref="InfoBar.MessageType"/>. GTK may use the message
+type to determine how the message is displayed.
+</para>
+<para>
+A simple example for using a `GtkInfoBar`:
+```c
+GtkWidget *message_label;
+GtkWidget *widget;
+GtkWidget *grid;
+GtkInfoBar *bar;
+</para>
+<para>
+// set up info bar
+widget = gtk_info_bar_new ();
+bar = GTK_INFO_BAR (widget);
+grid = gtk_grid_new ();
+</para>
+<para>
+message_label = gtk_label_new ("");
+gtk_info_bar_add_child (bar, message_label);
+gtk_info_bar_add_button (bar,
+                         _("_OK"),
+                         GTK_RESPONSE_OK);
+g_signal_connect (bar,
+                  "response",
+                  G_CALLBACK (gtk_widget_hide),
+                  NULL);
+gtk_grid_attach (GTK_GRID (grid),
+                 widget,
+                 0, 2, 1, 1);
+</para>
+<para>
+// ...
+</para>
+<para>
+// show an error message
+gtk_label_set_text (GTK_LABEL (message_label), "An error occurred!");
+gtk_info_bar_set_message_type (bar, GTK_MESSAGE_ERROR);
+gtk_widget_show (bar);
+```
+</para>
+<para>
+# GtkInfoBar as GtkBuildable
+</para>
+<para>
+`GtkInfoBar` supports a custom `&lt;action-widgets&gt;` element, which can contain
+multiple `&lt;action-widget&gt;` elements. The “response” attribute specifies a
+numeric response, and the content of the element is the id of widget
+(which should be a child of the dialogs <c>actionArea</c>).
+</para>
+<para>
+`GtkInfoBar` supports adding action widgets by specifying “action” as
+the “type” attribute of a `&lt;child&gt;` element. The widget will be added
+either to the action area. The response id has to be associated
+with the action widget using the `&lt;action-widgets&gt;` element.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkInfoBar` has a single CSS node with name infobar. The node may get
+one of the style classes .info, .warning, .error or .question, depending
+on the message type.
+If the info bar shows a close button, that button will have the .close
+style class applied.
+</para>
+</remarks>
+</member>
+
+</declaration>

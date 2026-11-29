@@ -147,8 +147,8 @@ It is able to parse CSS-like input in order to style widgets.
 An application can make GTK parse a specific CSS style sheet by calling
 <see cref="CssProvider.LoadFromFile(GISharp.Lib.Gio.IFile)"/> or
 <see cref="CssProvider.LoadFromResource(string)"/>
-and adding the provider with <c>Gtk.StyleContext.add_provider</c> or
-<c>Gtk.StyleContext.add_provider_for_display</c>.
+and adding the provider with <see cref="StyleContext.AddProvider(GISharp.Lib.Gtk.IStyleProvider,uint)"/> or
+<see cref="StyleContext.AddProviderForDisplay(GISharp.Lib.Gdk.Display,GISharp.Lib.Gtk.IStyleProvider,uint)"/>.
 </para>
 <para>
 In addition, certain files will be read when GTK is initialized.

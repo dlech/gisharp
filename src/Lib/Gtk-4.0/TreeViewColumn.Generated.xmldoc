@@ -1,0 +1,412 @@
+<declaration>
+
+<member name='TreeViewColumn.CellArea'>
+<summary>
+The `GtkCellArea` used to layout cell renderers for this column.
+</summary>
+<remarks>
+<para>
+If no area is specified when creating the tree view column with <see cref="TreeViewColumn.TreeViewColumn(GISharp.Lib.Gtk.CellArea)"/>
+a horizontally oriented `GtkCellAreaBox` will be used.
+</para>
+</remarks>
+</member>
+
+<member name='TreeViewColumn.Alignment'>
+<summary>
+Returns the current x alignment of this instance.  This value can range
+between 0.0 and 1.0.
+</summary>
+</member>
+
+<member name='TreeViewColumn.Button'>
+<summary>
+Returns the button used in the treeview column header
+</summary>
+</member>
+
+<member name='TreeViewColumn.Clickable'>
+<summary>
+Returns <c>true</c> if the user can click on the header for the column.
+</summary>
+</member>
+
+<member name='TreeViewColumn.Expand'>
+<summary>
+Returns <c>true</c> if the column expands to fill available space.
+</summary>
+</member>
+
+<member name='TreeViewColumn.FixedWidth'>
+<summary>
+Gets the fixed width of the column.  This may not be the actual displayed
+width of the column; for that, use <see cref="TreeViewColumn.Width"/>.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='TreeViewColumn.MaxWidth'>
+<summary>
+Returns the maximum width in pixels of this instance, or -1 if no maximum
+width is set.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='TreeViewColumn.MinWidth'>
+<summary>
+Returns the minimum width in pixels of this instance, or -1 if no minimum
+width is set.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='TreeViewColumn.Reorderable'>
+<summary>
+Returns <c>true</c> if this instance can be reordered by the user.
+</summary>
+</member>
+
+<member name='TreeViewColumn.Resizable'>
+<summary>
+Returns <c>true</c> if this instance can be resized by the end user.
+</summary>
+</member>
+
+<member name='TreeViewColumn.Sizing'>
+<summary>
+Returns the current type of this instance.
+</summary>
+</member>
+
+<member name='TreeViewColumn.SortColumnId'>
+<summary>
+Gets the logical <c>sortColumnId</c> that the model sorts on
+when this column is selected for sorting.
+</summary>
+<remarks>
+<para>
+See <see cref="TreeViewColumn.SortColumnId"/>.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='TreeViewColumn.SortIndicator'>
+<summary>
+Gets the value set by <see cref="TreeViewColumn.SortIndicator"/>.
+</summary>
+</member>
+
+<member name='TreeViewColumn.SortOrder'>
+<summary>
+Gets the value set by <see cref="TreeViewColumn.SortOrder"/>.
+</summary>
+</member>
+
+<member name='TreeViewColumn.Spacing'>
+<summary>
+Returns the spacing of this instance.
+</summary>
+</member>
+
+<member name='TreeViewColumn.Title'>
+<summary>
+Returns the title of the widget.
+</summary>
+</member>
+
+<member name='TreeViewColumn.TreeView'>
+<summary>
+Returns the `GtkTreeView` wherein this instance has been inserted.
+If <c>column</c> is currently not inserted in any tree view, <c>null</c> is
+returned.
+</summary>
+</member>
+
+<member name='TreeViewColumn.Visible'>
+<summary>
+Returns <c>true</c> if this instance is visible.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='TreeViewColumn.Widget'>
+<summary>
+Returns the `GtkWidget` in the button on the column header.
+</summary>
+<remarks>
+<para>
+If a custom widget has not been set then <c>null</c> is returned.
+</para>
+</remarks>
+</member>
+
+<member name='TreeViewColumn.Width'>
+<summary>
+Returns the current size of this instance in pixels.
+</summary>
+</member>
+
+<member name='TreeViewColumn.XOffset'>
+<summary>
+Returns the current X offset of this instance in pixels.
+</summary>
+</member>
+
+<member name='TreeViewColumn.TreeViewColumn()'>
+<summary>
+Creates a new `GtkTreeViewColumn`.
+</summary>
+</member>
+
+<member name='TreeViewColumn.TreeViewColumn(GISharp.Lib.Gtk.CellArea)'>
+<summary>
+Creates a new `GtkTreeViewColumn` using <paramref name="area"/> to render its cells.
+</summary>
+<param name="area">
+the `GtkCellArea` that the newly created column should use to layout cells.
+</param>
+</member>
+
+<member name='ClickedSignalHandler'>
+<summary>
+Emitted when the column's header has been clicked.
+</summary>
+<param name="treeViewColumn">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='TreeViewColumn.ClickedSignal'>
+<seealso cref="ClickedSignalHandler"/>
+</member>
+
+<member name='TreeViewColumn.AddAttribute(GISharp.Lib.Gtk.CellRenderer,string,int)'>
+<summary>
+Adds an attribute mapping to the list in this instance.
+</summary>
+<remarks>
+<para>
+The <paramref name="column"/> is the
+column of the model to get a value from, and the <paramref name="attribute"/> is the
+parameter on <paramref name="cellRenderer"/> to be set from the value. So for example
+if column 2 of the model contains strings, you could have the
+“text” attribute of a `GtkCellRendererText` get its values from
+column 2.
+</para>
+</remarks>
+<param name="cellRenderer">
+the `GtkCellRenderer` to set attributes on
+</param>
+<param name="attribute">
+An attribute on the renderer
+</param>
+<param name="column">
+The column position on the model to get the attribute from.
+</param>
+</member>
+
+<member name='TreeViewColumn.TryCellGetPosition(GISharp.Lib.Gtk.CellRenderer,int,int)'>
+<summary>
+Obtains the horizontal position and size of a cell in a column.
+</summary>
+<remarks>
+<para>
+If the  cell is not found in the column, <c>startPos</c> and <paramref name="width"/>
+are not changed and <c>false</c> is returned.
+</para>
+</remarks>
+<param name="cellRenderer">
+a `GtkCellRenderer`
+</param>
+<param name="xOffset">
+return location for the horizontal
+  position of <c>cell</c> within this instance
+</param>
+<param name="width">
+return location for the width of <c>cell</c>
+</param>
+<returns>
+<c>true</c> if <c>cell</c> belongs to this instance
+</returns>
+</member>
+
+<member name='TreeViewColumn.CellGetSize(int,int,int,int)'>
+<summary>
+Obtains the width and height needed to render the column.  This is used
+primarily by the `GtkTreeView`.
+</summary>
+<param name="xOffset">
+location to return x offset of a cell relative to <c>cellArea</c>
+</param>
+<param name="yOffset">
+location to return y offset of a cell relative to <c>cellArea</c>
+</param>
+<param name="width">
+location to return width needed to render a cell
+</param>
+<param name="height">
+location to return height needed to render a cell
+</param>
+</member>
+
+<member name='TreeViewColumn.CellIsVisible()'>
+<summary>
+Returns <c>true</c> if any of the cells packed into this instance are visible.
+For this to be meaningful, you must first initialize the cells with
+<see cref="TreeViewColumn.CellSetCellData(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,bool,bool)"/>
+</summary>
+<returns>
+<c>true</c>, if any of the cells packed into this instance are currently visible
+</returns>
+</member>
+
+<member name='TreeViewColumn.CellSetCellData(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,bool,bool)'>
+<summary>
+Sets the cell renderer based on the <paramref name="treeModel"/> and <paramref name="iter"/>.  That is, for
+every attribute mapping in this instance, it will get a value from the set
+column on the <paramref name="iter"/>, and use that value to set the attribute on the cell
+renderer.  This is used primarily by the `GtkTreeView`.
+</summary>
+<param name="treeModel">
+The `GtkTreeModel` to get the cell renderers attributes from.
+</param>
+<param name="iter">
+The `GtkTreeIter` to get the cell renderer’s attributes from.
+</param>
+<param name="isExpander">
+<c>true</c>, if the row has children
+</param>
+<param name="isExpanded">
+<c>true</c>, if the row has visible children
+</param>
+</member>
+
+<member name='TreeViewColumn.Clear()'>
+<summary>
+Unsets all the mappings on all renderers on this instance.
+</summary>
+</member>
+
+<member name='TreeViewColumn.ClearAttributes(GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Clears all existing attributes previously set with
+gtk_tree_view_column_set_attributes().
+</summary>
+<param name="cellRenderer">
+a `GtkCellRenderer` to clear the attribute mapping on.
+</param>
+</member>
+
+<member name='TreeViewColumn.Clicked()'>
+<summary>
+Emits the “clicked” signal on the column.  This function will only work if
+this instance is clickable.
+</summary>
+</member>
+
+<member name='TreeViewColumn.FocusCell(GISharp.Lib.Gtk.CellRenderer)'>
+<summary>
+Sets the current keyboard focus to be at <paramref name="cell"/>, if the column contains
+2 or more editable and activatable cells.
+</summary>
+<param name="cell">
+A `GtkCellRenderer`
+</param>
+</member>
+
+<member name='TreeViewColumn.PackEnd(GISharp.Lib.Gtk.CellRenderer,bool)'>
+<summary>
+Adds the <paramref name="cell"/> to end of the column. If <paramref name="expand"/> is <c>false</c>, then the <paramref name="cell"/>
+is allocated no more space than it needs. Any unused space is divided
+evenly between cells for which <paramref name="expand"/> is <c>true</c>.
+</summary>
+<param name="cell">
+The `GtkCellRenderer`
+</param>
+<param name="expand">
+<c>true</c> if <paramref name="cell"/> is to be given extra space allocated to this instance.
+</param>
+</member>
+
+<member name='TreeViewColumn.PackStart(GISharp.Lib.Gtk.CellRenderer,bool)'>
+<summary>
+Packs the <paramref name="cell"/> into the beginning of the column. If <paramref name="expand"/> is <c>false</c>, then
+the <paramref name="cell"/> is allocated no more space than it needs. Any unused space is divided
+evenly between cells for which <paramref name="expand"/> is <c>true</c>.
+</summary>
+<param name="cell">
+The `GtkCellRenderer`
+</param>
+<param name="expand">
+<c>true</c> if <paramref name="cell"/> is to be given extra space allocated to this instance.
+</param>
+</member>
+
+<member name='TreeViewColumn.QueueResize()'>
+<summary>
+Flags the column, and the cell renderers added to this column, to have
+their sizes renegotiated.
+</summary>
+</member>
+
+<member name='TreeViewColumn.SetCellDataFunc(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.TreeCellDataFunc?)'>
+<summary>
+Sets the `GtkTreeCellDataFunc` to use for the column.
+</summary>
+<remarks>
+<para>
+This
+function is used instead of the standard attributes mapping for
+setting the column value, and should set the value of this instance's
+cell renderer as appropriate.  <paramref name="func"/> may be <c>null</c> to remove an
+older one.
+</para>
+</remarks>
+<param name="cellRenderer">
+A `GtkCellRenderer`
+</param>
+<param name="func">
+The `GtkTreeCellDataFunc` to use.
+</param>
+</member>
+
+<member name='TreeViewColumn'>
+<summary>
+A visible column in a <see cref="TreeView"/> widget
+</summary>
+<remarks>
+<para>
+The `GtkTreeViewColumn` object represents a visible column in a `GtkTreeView` widget.
+It allows to set properties of the column header, and functions as a holding pen
+for the cell renderers which determine how the data in the column is displayed.
+</para>
+<para>
+Please refer to the [tree widget conceptual overview](section-tree-widget.html)
+for an overview of all the objects and data types related to the tree widget and
+how they work together, and to the <see cref="TreeView"/> documentation for specifics
+about the CSS node structure for treeviews and their headers.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -69,7 +69,7 @@ Returned by Help buttons in GTK dialogs
 
 <member name='ResponseType'>
 <summary>
-Predefined values for use as response ids in gtk_dialog_add_button().
+Predefined values for use as response ids in <see cref="Dialog.AddButton(string,int)"/>.
 </summary>
 <remarks>
 <para>

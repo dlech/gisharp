@@ -791,6 +791,93 @@ a `GtkWidget`
 </returns>
 </member>
 
+<member name='TextView.TryGetIterAtLocation(GISharp.Lib.Gtk.TextIter,int,int)'>
+<summary>
+Retrieves the iterator at buffer coordinates <paramref name="x"/> and <paramref name="y"/>.
+</summary>
+<remarks>
+<para>
+Buffer coordinates are coordinates for the entire buffer, not just
+the currently-displayed portion. If you have coordinates from an
+event, you have to convert those to buffer coordinates with
+<see cref="TextView.WindowToBufferCoords(GISharp.Lib.Gtk.TextWindowType,int,int,out int,out int)"/>.
+</para>
+</remarks>
+<param name="iter">
+a `GtkTextIter`
+</param>
+<param name="x">
+x position, in buffer coordinates
+</param>
+<param name="y">
+y position, in buffer coordinates
+</param>
+<returns>
+<c>true</c> if the position is over text
+</returns>
+</member>
+
+<member name='TextView.TryGetIterAtPosition(GISharp.Lib.Gtk.TextIter,int,int,int)'>
+<summary>
+Retrieves the iterator pointing to the character at buffer
+coordinates <paramref name="x"/> and <paramref name="y"/>.
+</summary>
+<remarks>
+<para>
+Buffer coordinates are coordinates for the entire buffer, not just
+the currently-displayed portion. If you have coordinates from an event,
+you have to convert those to buffer coordinates with
+<see cref="TextView.WindowToBufferCoords(GISharp.Lib.Gtk.TextWindowType,int,int,out int,out int)"/>.
+</para>
+<para>
+Note that this is different from <see cref="TextView.TryGetIterAtLocation(out GISharp.Lib.Gtk.TextIter,int,int)"/>,
+which returns cursor locations, i.e. positions between characters.
+</para>
+</remarks>
+<param name="iter">
+a `GtkTextIter`
+</param>
+<param name="trailing">
+if non-<c>null</c>, location to store
+   an integer indicating where in the grapheme the user clicked.
+   It will either be zero, or the number of characters in the grapheme.
+   0 represents the trailing edge of the grapheme.
+</param>
+<param name="x">
+x position, in buffer coordinates
+</param>
+<param name="y">
+y position, in buffer coordinates
+</param>
+<returns>
+<c>true</c> if the position is over text
+</returns>
+</member>
+
+<member name='TextView.GetLineAtY(GISharp.Lib.Gtk.TextIter,int,int)'>
+<summary>
+Gets the `GtkTextIter` at the start of the line containing
+the coordinate <paramref name="y"/>.
+</summary>
+<remarks>
+<para>
+<paramref name="y"/> is in buffer coordinates, convert from window coordinates with
+<see cref="TextView.WindowToBufferCoords(GISharp.Lib.Gtk.TextWindowType,int,int,out int,out int)"/>. If non-<c>null</c>,
+<paramref name="lineTop"/> will be filled with the coordinate of the top edge
+of the line.
+</para>
+</remarks>
+<param name="targetIter">
+a `GtkTextIter`
+</param>
+<param name="y">
+a y coordinate
+</param>
+<param name="lineTop">
+return location for top coordinate of the line
+</param>
+</member>
+
 <member name='TextView.GetLineYrange(GISharp.Lib.Gtk.TextIter,int,int)'>
 <summary>
 Gets the y coordinate of the top of the line containing <paramref name="iter"/>,

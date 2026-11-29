@@ -126,7 +126,7 @@ Returns the character offset of an iterator.
 <para>
 Each character in a `GtkTextBuffer` has an offset,
 starting with 0 for the first character in the buffer.
-Use <c>Gtk.TextBuffer.get_iter_at_offset</c> to convert
+Use <see cref="TextBuffer.GetIterAtOffset(out GISharp.Lib.Gtk.TextIter,int)"/> to convert
 an offset back into an iterator.
 </para>
 </remarks>
@@ -357,6 +357,36 @@ number of lines to move backward
 </param>
 <returns>
 whether this instance moved and is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.TryBackwardSearch(string,GISharp.Lib.Gtk.TextSearchFlags,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter?)'>
+<summary>
+Same as <see cref="TextIter.TryForwardSearch(string,GISharp.Lib.Gtk.TextSearchFlags,out GISharp.Lib.Gtk.TextIter,out GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>, but moves backward.
+</summary>
+<remarks>
+<para>
+<paramref name="matchEnd"/> will never be set to a `GtkTextIter` located after this instance,
+even if there is a possible <paramref name="matchStart"/> before or at this instance.
+</para>
+</remarks>
+<param name="str">
+search string
+</param>
+<param name="flags">
+bitmask of flags affecting the search
+</param>
+<param name="matchStart">
+return location for start of match
+</param>
+<param name="matchEnd">
+return location for end of match
+</param>
+<param name="limit">
+location of last possible <paramref name="matchStart"/>, or <c>null</c> for start of buffer
+</param>
+<returns>
+whether a match was found
 </returns>
 </member>
 
@@ -832,6 +862,43 @@ number of lines to move forward
 </param>
 <returns>
 whether this instance moved and is dereferenceable
+</returns>
+</member>
+
+<member name='TextIter.TryForwardSearch(string,GISharp.Lib.Gtk.TextSearchFlags,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter?)'>
+<summary>
+Searches forward for <paramref name="str"/>.
+</summary>
+<remarks>
+<para>
+Any match is returned by setting <paramref name="matchStart"/> to the first character
+of the match and <paramref name="matchEnd"/> to the first character after the match.
+The search will not continue past <paramref name="limit"/>. Note that a search is a
+linear or O(n) operation, so you may wish to use <paramref name="limit"/> to avoid
+locking up your UI on large buffers.
+</para>
+<para>
+<paramref name="matchStart"/> will never be set to a `GtkTextIter` located before this instance,
+even if there is a possible <paramref name="matchEnd"/> after or at this instance.
+</para>
+</remarks>
+<param name="str">
+a search string
+</param>
+<param name="flags">
+flags affecting how the search is done
+</param>
+<param name="matchStart">
+return location for start of match
+</param>
+<param name="matchEnd">
+return location for end of match
+</param>
+<param name="limit">
+location of last possible <paramref name="matchEnd"/>, or <c>null</c> for the end of the buffer
+</param>
+<returns>
+whether a match was found
 </returns>
 </member>
 

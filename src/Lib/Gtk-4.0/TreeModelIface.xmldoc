@@ -1,0 +1,180 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.RowChanged'>
+<summary>
+Signal emitted when a row in the model has changed.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.RowInserted'>
+<summary>
+Signal emitted when a new row has been inserted in
+   the model.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.RowHasChildToggled'>
+<summary>
+Signal emitted when a row has gotten the
+   first child row or lost its last child row.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.RowDeleted'>
+<summary>
+Signal emitted when a row has been deleted.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.RowsReordered'>
+<summary>
+Signal emitted when the children of a node in the
+   GtkTreeModel have been reordered.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetFlags'>
+<summary>
+Get `GtkTreeModelFlags` supported by this interface.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetNColumns'>
+<summary>
+Get the number of columns supported by the model.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetColumnType'>
+<summary>
+Get the type of the column.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetIter'>
+<summary>
+Sets iter to a valid iterator pointing to path.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetPath'>
+<summary>
+Gets a newly-created `GtkTreePath` referenced by iter.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetValue'>
+<summary>
+Initializes and sets value to that at column.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.IterNext'>
+<summary>
+Sets iter to point to the node following it at the
+   current level.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.IterPrevious'>
+<summary>
+Sets iter to point to the previous node at the
+   current level.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.IterChildren'>
+<summary>
+Sets iter to point to the first child of parent.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.IterHasChild'>
+<summary>
+<c>true</c> if iter has children, <c>false</c> otherwise.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.IterNChildren'>
+<summary>
+Gets the number of children that iter has.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.IterNthChild'>
+<summary>
+Sets iter to be the child of parent, using the
+   given index.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.IterParent'>
+<summary>
+Sets iter to be the parent of child.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.RefNode'>
+<summary>
+Lets the tree ref the node.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.UnrefNode'>
+<summary>
+Lets the tree unref the node.
+</summary>
+</member>
+
+<member name='_RowChanged'>
+</member>
+
+<member name='_RowInserted'>
+</member>
+
+<member name='_RowHasChildToggled'>
+</member>
+
+<member name='_RowDeleted'>
+</member>
+
+<member name='_RowsReordered'>
+</member>
+
+<member name='_GetFlags'>
+</member>
+
+<member name='_GetNColumns'>
+</member>
+
+<member name='_GetColumnType'>
+</member>
+
+<member name='_GetPath'>
+</member>
+
+<member name='_IterNext'>
+</member>
+
+<member name='_IterPrevious'>
+</member>
+
+<member name='_IterHasChild'>
+</member>
+
+<member name='_IterNChildren'>
+</member>
+
+<member name='_RefNode'>
+</member>
+
+<member name='_UnrefNode'>
+</member>
+
+<member name='TreeModelIface'>
+</member>
+
+</declaration>

@@ -1,0 +1,127 @@
+<declaration>
+
+<member name='FontButton.Modal'>
+<summary>
+Gets whether the dialog is modal.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='FontButton.Title'>
+<summary>
+Retrieves the title of the font chooser dialog.
+</summary>
+<remarks>
+<para>
+The default value is <c>"Pick a Font"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='FontButton.UseFont'>
+<summary>
+Returns whether the selected font is used in the label.
+</summary>
+</member>
+
+<member name='FontButton.UseSize'>
+<summary>
+Returns whether the selected size is used in the label.
+</summary>
+</member>
+
+<member name='FontButton.FontButton()'>
+<summary>
+Creates a new font picker widget.
+</summary>
+</member>
+
+<member name='FontButton.FontButton(string)'>
+<summary>
+Creates a new font picker widget showing the given font.
+</summary>
+<param name="fontname">
+Name of font to display in font chooser dialog
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted to when the font button is activated.
+</summary>
+<remarks>
+<para>
+The `::activate` signal on `GtkFontButton` is an action signal and
+emitting it causes the button to present its dialog.
+</para>
+</remarks>
+<param name="fontButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='FontButton.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='FontSetSignalHandler'>
+<summary>
+Emitted when the user selects a font.
+</summary>
+<remarks>
+<para>
+When handling this signal, use <see cref="FontChooser.GetFont(GISharp.Lib.Gtk.IFontChooser)"/>
+to find out which font was just selected.
+</para>
+<para>
+Note that this signal is only emitted when the user changes the font.
+If you need to react to programmatic font changes as well, use
+the notify::font signal.
+</para>
+</remarks>
+<param name="fontButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='FontButton.FontSetSignal'>
+<seealso cref="FontSetSignalHandler"/>
+</member>
+
+<member name='FontButton'>
+<summary>
+The `GtkFontButton` allows to open a font chooser dialog to change
+the font.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="font-button-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkFontButton" src="font-button.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It is suitable widget for selecting a font in a preference dialog.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+fontbutton
+╰── button.font
+    ╰── [content]
+```
+</para>
+<para>
+`GtkFontButton` has a single CSS node with name fontbutton which
+contains a button node with the .font style class.
+</para>
+</remarks>
+</member>
+
+</declaration>

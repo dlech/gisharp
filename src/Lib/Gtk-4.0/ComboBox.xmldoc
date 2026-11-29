@@ -1,0 +1,539 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='ComboBox.HasFrame'>
+<summary>
+The `has-frame` property controls whether a frame is drawn around the entry.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ComboBox.PopupShown'>
+<summary>
+Whether the combo boxes dropdown is popped up.
+</summary>
+<remarks>
+<para>
+Note that this property is mainly useful, because
+it allows you to connect to notify::popup-shown.
+</para>
+</remarks>
+</member>
+
+<member name='ComboBox.Active'>
+<summary>
+Returns the index of the currently active item.
+</summary>
+<remarks>
+<para>
+If the model is a non-flat treemodel, and the active item is not
+an immediate child of the root of the tree, this function returns
+`gtk_tree_path_get_indices (path)[0]`, where `path` is the
+<see cref="TreePath"/> of the active item.
+</para>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='ComboBox.ActiveId'>
+<summary>
+Returns the ID of the active row of this instance.
+</summary>
+<remarks>
+<para>
+This value is taken from the active row and the column specified
+by the <see cref="ComboBox.IdColumn"/> property of this instance
+(see <see cref="ComboBox.IdColumn"/>).
+</para>
+<para>
+The returned value is an interned string which means that you can
+compare the pointer by value to other interned strings and that you
+must not free it.
+</para>
+<para>
+If the <see cref="ComboBox.IdColumn"/> property of this instance is
+not set, or if no row is active, or if the active row has a <c>null</c>
+ID value, then <c>null</c> is returned.
+</para>
+</remarks>
+</member>
+
+<member name='ComboBox.ButtonSensitivity'>
+<summary>
+Returns whether the combo box sets the dropdown button
+sensitive or not when there are no items in the model.
+</summary>
+</member>
+
+<member name='ComboBox.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='ComboBox.EntryTextColumn'>
+<summary>
+Returns the column which this instance is using to get the strings
+from to display in the internal entry.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='ComboBox.HasEntry'>
+<summary>
+Returns whether the combo box has an entry.
+</summary>
+</member>
+
+<member name='ComboBox.IdColumn'>
+<summary>
+Returns the column which this instance is using to get string IDs
+for values from.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='ComboBox.Model'>
+<summary>
+Returns the `GtkTreeModel` of this instance.
+</summary>
+</member>
+
+<member name='ComboBox.PopupFixedWidth'>
+<summary>
+Gets whether the popup uses a fixed width.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ComboBox.ComboBox()'>
+<summary>
+Creates a new empty `GtkComboBox`.
+</summary>
+</member>
+
+<member name='ComboBox.ComboBox(GISharp.Lib.Gtk.ITreeModel)'>
+<summary>
+Creates a new `GtkComboBox` with a model.
+</summary>
+<param name="model">
+a `GtkTreeModel`
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted to when the combo box is activated.
+</summary>
+<remarks>
+<para>
+The `::activate` signal on `GtkComboBox` is an action signal and
+emitting it causes the combo box to pop up its dropdown.
+</para>
+</remarks>
+<param name="comboBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ComboBox.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='ChangedSignalHandler'>
+<summary>
+Emitted when the active item is changed.
+</summary>
+<remarks>
+<para>
+The can be due to the user selecting a different item from the list,
+or due to a call to <see cref="ComboBox.SetActiveIter(GISharp.Lib.Gtk.TreeIter)"/>. It will
+also be emitted while typing into the entry of a combo box with an entry.
+</para>
+</remarks>
+<param name="comboBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ComboBox.ChangedSignal'>
+<seealso cref="ChangedSignalHandler"/>
+</member>
+
+<member name='FormatEntryTextSignalHandler'>
+<summary>
+Emitted to allow changing how the text in a combo box's entry is displayed.
+</summary>
+<remarks>
+<para>
+See <see cref="ComboBox.HasEntry"/>.
+</para>
+<para>
+Connect a signal handler which returns an allocated string representing
+<paramref name="path"/>. That string will then be used to set the text in the combo box's
+entry. The default signal handler uses the text from the
+<see cref="ComboBox.EntryTextColumn"/> model column.
+</para>
+<para>
+Here's an example signal handler which fetches data from the model and
+displays it in the entry.
+```c
+static char *
+format_entry_text_callback (GtkComboBox *combo,
+                            const char *path,
+                            gpointer     user_data)
+{
+  GtkTreeIter iter;
+  GtkTreeModel model;
+  double       value;
+</para>
+<para>
+  model = gtk_combo_box_get_model (combo);
+</para>
+<para>
+  gtk_tree_model_get_iter_from_string (model, &amp;iter, path);
+  gtk_tree_model_get (model, &amp;iter,
+                      THE_DOUBLE_VALUE_COLUMN, &amp;value,
+                      -1);
+</para>
+<para>
+  return g_strdup_printf ("%g", value);
+}
+```
+</para>
+</remarks>
+<param name="comboBox">
+the instance on which the signal was invoked
+</param>
+<param name="path">
+the <see cref="TreePath"/> string from the combo box's current model
+  to format text for
+</param>
+<returns>
+a newly allocated string representing <paramref name="path"/>
+  for the current `GtkComboBox` model.
+</returns>
+</member>
+
+<member name='ComboBox.FormatEntryTextSignal'>
+<seealso cref="FormatEntryTextSignalHandler"/>
+</member>
+
+<member name='MoveActiveSignalHandler'>
+<summary>
+Emitted to move the active selection.
+</summary>
+<remarks>
+<para>
+This is an [keybinding signal](class.SignalAction.html).
+</para>
+</remarks>
+<param name="comboBox">
+the instance on which the signal was invoked
+</param>
+<param name="scrollType">
+a `GtkScrollType`
+</param>
+</member>
+
+<member name='ComboBox.MoveActiveSignal'>
+<seealso cref="MoveActiveSignalHandler"/>
+</member>
+
+<member name='PopdownSignalHandler'>
+<summary>
+Emitted to popdown the combo box list.
+</summary>
+<remarks>
+<para>
+This is an [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal are Alt+Up and Escape.
+</para>
+</remarks>
+<param name="comboBox">
+the instance on which the signal was invoked
+</param>
+<returns>
+whether the combo box was popped down
+</returns>
+</member>
+
+<member name='ComboBox.PopdownSignal'>
+<seealso cref="PopdownSignalHandler"/>
+</member>
+
+<member name='PopupSignalHandler'>
+<summary>
+Emitted to popup the combo box list.
+</summary>
+<remarks>
+<para>
+This is an [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default binding for this signal is Alt+Down.
+</para>
+</remarks>
+<param name="comboBox">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ComboBox.PopupSignal'>
+<seealso cref="PopupSignalHandler"/>
+</member>
+
+<member name='ComboBox.NewWithEntry()'>
+<summary>
+Creates a new empty `GtkComboBox` with an entry.
+</summary>
+<remarks>
+<para>
+In order to use a combo box with entry, you need to tell it
+which column of the model contains the text for the entry
+by calling <see cref="ComboBox.EntryTextColumn"/>.
+</para>
+</remarks>
+<returns>
+A new `GtkComboBox`
+</returns>
+</member>
+
+<member name='ComboBox.NewWithModelAndEntry(GISharp.Lib.Gtk.ITreeModel)'>
+<summary>
+Creates a new empty `GtkComboBox` with an entry and a model.
+</summary>
+<remarks>
+<para>
+See also <see cref="ComboBox.NewWithEntry()"/>.
+</para>
+</remarks>
+<param name="model">
+A `GtkTreeModel`
+</param>
+<returns>
+A new `GtkComboBox`
+</returns>
+</member>
+
+<member name='ComboBox.TryGetActiveIter(GISharp.Lib.Gtk.TreeIter)'>
+<summary>
+Sets <paramref name="iter"/> to point to the currently active item.
+</summary>
+<remarks>
+<para>
+If no item is active, <paramref name="iter"/> is left unchanged.
+</para>
+</remarks>
+<param name="iter">
+A `GtkTreeIter`
+</param>
+<returns>
+<c>true</c> if <paramref name="iter"/> was set, <c>false</c> otherwise
+</returns>
+</member>
+
+<member name='ComboBox.Popdown()'>
+<summary>
+Hides the menu or dropdown list of this instance.
+</summary>
+<remarks>
+<para>
+This function is mostly intended for use by accessibility technologies;
+applications should have little use for it.
+</para>
+</remarks>
+</member>
+
+<member name='ComboBox.Popup()'>
+<summary>
+Pops up the menu or dropdown list of this instance.
+</summary>
+<remarks>
+<para>
+This function is mostly intended for use by accessibility technologies;
+applications should have little use for it.
+</para>
+<para>
+Before calling this, this instance must be mapped, or nothing will happen.
+</para>
+</remarks>
+</member>
+
+<member name='ComboBox.SetActiveId(string?)'>
+<summary>
+Changes the active row of this instance to the one that has an ID equal to
+<paramref name="activeId"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="activeId"/> is <c>null</c>, the active row is unset. Rows having
+a <c>null</c> ID string cannot be made active by this function.
+</para>
+<para>
+If the <see cref="ComboBox.IdColumn"/> property of this instance is
+unset or if no row has the given ID then the function does nothing
+and returns <c>false</c>.
+</para>
+</remarks>
+<param name="activeId">
+the ID of the row to select
+</param>
+<returns>
+<c>true</c> if a row with a matching ID was found. If a <c>null</c>
+  <paramref name="activeId"/> was given to unset the active row, the function
+  always returns <c>true</c>.
+</returns>
+</member>
+
+<member name='ComboBox.SetActiveIter(GISharp.Lib.Gtk.TreeIter?)'>
+<summary>
+Sets the current active item to be the one referenced by <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="iter"/> is <c>null</c>, the active item is unset.
+</para>
+</remarks>
+<param name="iter">
+The `GtkTreeIter`
+</param>
+</member>
+
+<member name='ComboBox.SetRowSeparatorFunc(GISharp.Lib.Gtk.TreeViewRowSeparatorFunc?)'>
+<summary>
+Sets the row separator function, which is used to determine
+whether a row should be drawn as a separator.
+</summary>
+<remarks>
+<para>
+If the row separator function is <c>null</c>, no separators are drawn.
+This is the default value.
+</para>
+</remarks>
+<param name="func">
+a `GtkTreeViewRowSeparatorFunc`
+</param>
+</member>
+
+<member name='ComboBox.DoActivate()'>
+</member>
+
+<member name='ComboBox.DoChanged()'>
+<summary>
+Signal is emitted when the active item is changed.
+</summary>
+</member>
+
+<member name='ComboBox.DoFormatEntryText(string)'>
+<summary>
+Signal which allows you to change how the text
+   displayed in a combo box’s entry is displayed.
+</summary>
+</member>
+
+<member name='ComboBox'>
+<summary>
+A `GtkComboBox` is a widget that allows the user to choose from a list of
+valid choices.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="combo-box-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkComboBox" src="combo-box.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The `GtkComboBox` displays the selected choice; when activated, the
+`GtkComboBox` displays a popup which allows the user to make a new choice.
+</para>
+<para>
+The `GtkComboBox` uses the model-view pattern; the list of valid choices
+is specified in the form of a tree model, and the display of the choices
+can be adapted to the data in the model by using cell renderers, as you
+would in a tree view. This is possible since `GtkComboBox` implements the
+<see cref="ICellLayout"/> interface. The tree model holding the valid
+choices is not restricted to a flat list, it can be a real tree, and the
+popup will reflect the tree structure.
+</para>
+<para>
+To allow the user to enter values not in the model, the
+<see cref="ComboBox.HasEntry"/> property allows the `GtkComboBox` to
+contain a <see cref="Entry"/>. This entry can be accessed by calling
+<see cref="ComboBox.Child"/> on the combo box.
+</para>
+<para>
+For a simple list of textual choices, the model-view API of `GtkComboBox`
+can be a bit overwhelming. In this case, <see cref="ComboBoxText"/> offers
+a simple alternative. Both `GtkComboBox` and `GtkComboBoxText` can contain
+an entry.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+```
+combobox
+├── box.linked
+│   ╰── button.combo
+│       ╰── box
+│           ├── cellview
+│           ╰── arrow
+╰── window.popup
+```
+</para>
+<para>
+A normal combobox contains a box with the .linked class, a button
+with the .combo class and inside those buttons, there are a cellview and
+an arrow.
+</para>
+<para>
+```
+combobox
+├── box.linked
+│   ├── entry.combo
+│   ╰── button.combo
+│       ╰── box
+│           ╰── arrow
+╰── window.popup
+```
+</para>
+<para>
+A `GtkComboBox` with an entry has a single CSS node with name combobox.
+It contains a box with the .linked class. That box contains an entry and
+a button, both with the .combo class added. The button also contains another
+node with name arrow.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`GtkComboBox` uses the <see cref="AccessibleRole.ComboBox"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -282,6 +282,13 @@ See also: <see cref="Editable.extension(IEditable).Alignment"/>
 </remarks>
 </member>
 
+<member name='Entry.Completion'>
+<summary>
+Returns the auxiliary completion object currently
+in use by this instance.
+</summary>
+</member>
+
 <member name='Entry.CurrentIconDragSource'>
 <summary>
 Returns the index of the icon which is the source of the

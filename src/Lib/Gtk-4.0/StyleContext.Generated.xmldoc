@@ -1,0 +1,297 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentObject'>
+</member>
+
+<member name='StyleContext.Display'>
+<summary>
+Returns the `GdkDisplay` to which this instance is attached.
+</summary>
+</member>
+
+<member name='StyleContext.Scale'>
+<summary>
+Returns the scale used for assets.
+</summary>
+</member>
+
+<member name='StyleContext.State'>
+<summary>
+Returns the state used for style matching.
+</summary>
+<remarks>
+<para>
+This method should only be used to retrieve the `GtkStateFlags`
+to pass to `GtkStyleContext` methods, like
+<c>Gtk.StyleContext.get_padding</c>.
+If you need to retrieve the current state of a `GtkWidget`, use
+<see cref="Widget.StateFlags"/>.
+</para>
+</remarks>
+</member>
+
+<member name='StyleContext.AddProviderForDisplay(GISharp.Lib.Gdk.Display,GISharp.Lib.Gtk.IStyleProvider,uint)'>
+<summary>
+Adds a global style provider to <paramref name="display"/>, which will be used
+in style construction for all `GtkStyleContexts` under <paramref name="display"/>.
+</summary>
+<remarks>
+<para>
+GTK uses this to make styling information from `GtkSettings`
+available.
+</para>
+<para>
+Note: If both priorities are the same, A `GtkStyleProvider`
+added through <see cref="StyleContext.AddProvider(GISharp.Lib.Gtk.IStyleProvider,uint)"/> takes
+precedence over another added through this function.
+</para>
+</remarks>
+<param name="display">
+a `GdkDisplay`
+</param>
+<param name="provider">
+a `GtkStyleProvider`
+</param>
+<param name="priority">
+the priority of the style provider. The lower
+  it is, the earlier it will be used in the style construction.
+  Typically this will be in the range between
+  %GTK_STYLE_PROVIDER_PRIORITY_FALLBACK and
+  %GTK_STYLE_PROVIDER_PRIORITY_USER
+</param>
+</member>
+
+<member name='StyleContext.RemoveProviderForDisplay(GISharp.Lib.Gdk.Display,GISharp.Lib.Gtk.IStyleProvider)'>
+<summary>
+Removes <paramref name="provider"/> from the global style providers list in <paramref name="display"/>.
+</summary>
+<param name="display">
+a `GdkDisplay`
+</param>
+<param name="provider">
+a `GtkStyleProvider`
+</param>
+</member>
+
+<member name='StyleContext.AddClass(string)'>
+<summary>
+Adds a style class to this instance, so later uses of the
+style context will make use of this new class for styling.
+</summary>
+<remarks>
+<para>
+In the CSS file format, a `GtkEntry` defining a “search”
+class, would be matched by:
+</para>
+<para>
+```css
+entry.search { ... }
+```
+</para>
+<para>
+While any widget defining a “search” class would be
+matched by:
+```css
+.search { ... }
+```
+</para>
+</remarks>
+<param name="className">
+class name to use in styling
+</param>
+</member>
+
+<member name='StyleContext.AddProvider(GISharp.Lib.Gtk.IStyleProvider,uint)'>
+<summary>
+Adds a style provider to this instance, to be used in style construction.
+</summary>
+<remarks>
+<para>
+Note that a style provider added by this function only affects
+the style of the widget to which this instance belongs. If you want
+to affect the style of all widgets, use
+<see cref="StyleContext.AddProviderForDisplay(GISharp.Lib.Gdk.Display,GISharp.Lib.Gtk.IStyleProvider,uint)"/>.
+</para>
+<para>
+Note: If both priorities are the same, a `GtkStyleProvider`
+added through this function takes precedence over another added
+through <see cref="StyleContext.AddProviderForDisplay(GISharp.Lib.Gdk.Display,GISharp.Lib.Gtk.IStyleProvider,uint)"/>.
+</para>
+</remarks>
+<param name="provider">
+a `GtkStyleProvider`
+</param>
+<param name="priority">
+the priority of the style provider. The lower
+  it is, the earlier it will be used in the style construction.
+  Typically this will be in the range between
+  %GTK_STYLE_PROVIDER_PRIORITY_FALLBACK and
+  %GTK_STYLE_PROVIDER_PRIORITY_USER
+</param>
+</member>
+
+<member name='StyleContext.GetColor(GISharp.Lib.Gdk.Rgba)'>
+<summary>
+Gets the foreground color for a given state.
+</summary>
+<param name="color">
+return value for the foreground color
+</param>
+</member>
+
+<member name='StyleContext.HasClass(string)'>
+<summary>
+Returns <c>true</c> if this instance currently has defined the
+given class name.
+</summary>
+<param name="className">
+a class name
+</param>
+<returns>
+<c>true</c> if this instance has <paramref name="className"/> defined
+</returns>
+</member>
+
+<member name='StyleContext.TryLookupColor(string,GISharp.Lib.Gdk.Rgba)'>
+<summary>
+Looks up and resolves a color name in this instance color map.
+</summary>
+<param name="colorName">
+color name to lookup
+</param>
+<param name="color">
+Return location for the looked up color
+</param>
+<returns>
+<c>true</c> if <paramref name="colorName"/> was found and resolved, <c>false</c> otherwise
+</returns>
+</member>
+
+<member name='StyleContext.RemoveClass(string)'>
+<summary>
+Removes <paramref name="className"/> from this instance.
+</summary>
+<param name="className">
+class name to remove
+</param>
+</member>
+
+<member name='StyleContext.RemoveProvider(GISharp.Lib.Gtk.IStyleProvider)'>
+<summary>
+Removes <paramref name="provider"/> from the style providers list in this instance.
+</summary>
+<param name="provider">
+a `GtkStyleProvider`
+</param>
+</member>
+
+<member name='StyleContext.Restore()'>
+<summary>
+Restores this instance state to a previous stage.
+</summary>
+<remarks>
+<para>
+See <see cref="StyleContext.Save()"/>.
+</para>
+</remarks>
+</member>
+
+<member name='StyleContext.Save()'>
+<summary>
+Saves this instance state.
+</summary>
+<remarks>
+<para>
+This allows temporary modifications done through
+<see cref="StyleContext.AddClass(string)"/>,
+<see cref="StyleContext.RemoveClass(string)"/>,
+<see cref="StyleContext.State"/> to be quickly
+reverted in one go through <see cref="StyleContext.Restore()"/>.
+</para>
+<para>
+The matching call to <see cref="StyleContext.Restore()"/>
+must be done before GTK returns to the main loop.
+</para>
+</remarks>
+</member>
+
+<member name='StyleContext.ToString(GISharp.Lib.Gtk.StyleContextPrintFlags)'>
+<summary>
+Converts the style context into a string representation.
+</summary>
+<remarks>
+<para>
+The string representation always includes information about
+the name, state, id, visibility and style classes of the CSS
+node that is backing this instance. Depending on the flags, more
+information may be included.
+</para>
+<para>
+This function is intended for testing and debugging of the
+CSS implementation in GTK. There are no guarantees about
+the format of the returned string, it may change.
+</para>
+</remarks>
+<param name="flags">
+Flags that determine what to print
+</param>
+<returns>
+a newly allocated string representing this instance
+</returns>
+</member>
+
+<member name='StyleContext.DoChanged()'>
+</member>
+
+<member name='StyleContext'>
+<summary>
+`GtkStyleContext` stores styling information affecting a widget.
+</summary>
+<remarks>
+<para>
+In order to construct the final style information, `GtkStyleContext`
+queries information from all attached `GtkStyleProviders`. Style
+providers can be either attached explicitly to the context through
+<see cref="StyleContext.AddProvider(GISharp.Lib.Gtk.IStyleProvider,uint)"/>, or to the display through
+<see cref="StyleContext.AddProviderForDisplay(GISharp.Lib.Gdk.Display,GISharp.Lib.Gtk.IStyleProvider,uint)"/>. The resulting
+style is a combination of all providers’ information in priority order.
+</para>
+<para>
+For GTK widgets, any `GtkStyleContext` returned by
+<see cref="Widget.StyleContext"/> will already have a `GdkDisplay`
+and RTL/LTR information set. The style context will also be updated
+automatically if any of these settings change on the widget.
+</para>
+<para>
+## Style Classes
+</para>
+<para>
+Widgets can add style classes to their context, which can be used to associate
+different styles by class. The documentation for individual widgets lists
+which style classes it uses itself, and which style classes may be added by
+applications to affect their appearance.
+</para>
+<para>
+# Custom styling in UI libraries and applications
+</para>
+<para>
+If you are developing a library with custom widgets that render differently
+than standard components, you may need to add a `GtkStyleProvider` yourself
+with the %GTK_STYLE_PROVIDER_PRIORITY_FALLBACK priority, either a
+`GtkCssProvider` or a custom object implementing the `GtkStyleProvider`
+interface. This way themes may still attempt to style your UI elements in
+a different way if needed so.
+</para>
+<para>
+If you are using custom styling on an applications, you probably want then
+to make your style information prevail to the theme’s, so you must use
+a `GtkStyleProvider` with the %GTK_STYLE_PROVIDER_PRIORITY_APPLICATION
+priority, keep in mind that the user settings in
+`XDG_CONFIG_HOME/gtk-4.0/gtk.css` will
+still take precedence over your changes, as it uses the
+%GTK_STYLE_PROVIDER_PRIORITY_USER priority.
+</para>
+</remarks>
+</member>
+
+</declaration>

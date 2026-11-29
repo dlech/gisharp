@@ -1,0 +1,136 @@
+<declaration>
+
+<member name='IColorChooser.Rgba'>
+<summary>
+The currently selected color, as a `GdkRGBA` struct.
+</summary>
+<remarks>
+<para>
+The property can be set to change the current selection
+programmatically.
+</para>
+</remarks>
+</member>
+
+<member name='IColorChooser.UseAlpha'>
+<summary>
+Whether colors may have alpha (translucency).
+</summary>
+<remarks>
+<para>
+When ::use-alpha is <c>false</c>, the `GdkRGBA` struct obtained
+via the <see cref="IColorChooser.Rgba"/> property will be
+forced to have alpha == 1.
+</para>
+<para>
+Implementations are expected to show alpha by rendering the color
+over a non-uniform background (like a checkerboard pattern).
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ColorActivatedSignalHandler'>
+<summary>
+Emitted when a color is activated from the color chooser.
+</summary>
+<remarks>
+<para>
+This usually happens when the user clicks a color swatch,
+or a color is selected and the user presses one of the keys
+Space, Shift+Space, Return or Enter.
+</para>
+</remarks>
+<param name="colorChooser">
+the instance on which the signal was invoked
+</param>
+<param name="color">
+the color
+</param>
+</member>
+
+<member name='IColorChooser.ColorActivatedSignal'>
+<seealso cref="ColorActivatedSignalHandler"/>
+</member>
+
+<member name='IColorChooser'>
+<summary>
+`GtkColorChooser` is an interface that is implemented by widgets
+for choosing colors.
+</summary>
+<remarks>
+<para>
+Depending on the situation, colors may be allowed to have alpha (translucency).
+</para>
+<para>
+In GTK, the main widgets that implement this interface are
+<see cref="ColorChooserWidget"/>, <c>Gtk.ColorChooserDialog</c> and
+<see cref="ColorButton"/>.
+</para>
+</remarks>
+</member>
+
+<member name='IColorChooserImplementation.DoColorActivated(GISharp.Lib.Gdk.Rgba)'>
+</member>
+
+<member name='IColorChooserImplementation.DoSetRgba(GISharp.Lib.Gdk.Rgba)'>
+<summary>
+Sets the color.
+</summary>
+<param name="color">
+the new color
+</param>
+</member>
+
+<member name='ColorChooser.GetRgba(GISharp.Lib.Gtk.IColorChooser,GISharp.Lib.Gdk.Rgba)'>
+<summary>
+Gets the currently-selected color.
+</summary>
+<param name="chooser">
+a `GtkColorChooser`
+</param>
+<param name="color">
+a `GdkRGBA` to fill in with the current color
+</param>
+</member>
+
+<member name='ColorChooser.GetUseAlpha(GISharp.Lib.Gtk.IColorChooser)'>
+<summary>
+Returns whether the color chooser shows the alpha channel.
+</summary>
+<param name="chooser">
+a `GtkColorChooser`
+</param>
+<returns>
+<c>true</c> if the color chooser uses the alpha channel,
+  <c>false</c> if not
+</returns>
+</member>
+
+<member name='ColorChooser.SetRgba(GISharp.Lib.Gtk.IColorChooser,GISharp.Lib.Gdk.Rgba)'>
+<summary>
+Sets the color.
+</summary>
+<param name="chooser">
+a `GtkColorChooser`
+</param>
+<param name="color">
+the new color
+</param>
+</member>
+
+<member name='ColorChooser.SetUseAlpha(GISharp.Lib.Gtk.IColorChooser,bool)'>
+<summary>
+Sets whether or not the color chooser should use the alpha channel.
+</summary>
+<param name="chooser">
+a `GtkColorChooser`
+</param>
+<param name="useAlpha">
+<c>true</c> if color chooser should use alpha channel, <c>false</c> if not
+</param>
+</member>
+
+</declaration>
