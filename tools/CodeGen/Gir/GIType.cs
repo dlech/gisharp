@@ -18,7 +18,8 @@ namespace GISharp.CodeGen.Gir
         /// <summary>
         /// Indicates if this type is a pointer type
         /// </summary>
-        public bool IsPointer { get; }
+        public bool IsPointer => _IsPointer.Value;
+        readonly Lazy<bool> _IsPointer;
 
         public IEnumerable<GIType> TypeParameters => _TypeParameters.Value;
         readonly Lazy<List<GIType>> _TypeParameters;
@@ -36,9 +37,24 @@ namespace GISharp.CodeGen.Gir
             : base(element, parent ?? throw new ArgumentNullException(nameof(parent)))
         {
             CType = element.Attribute(c + "type").AsString();
-            IsPointer = element.Attribute(gs + "is-pointer").AsBool();
+            _IsPointer = new(LazyGetIsPointer);
             _TypeParameters = new(() => LazyGetTypeParameters().ToList());
             _Interface = new(() => LazyGetInterface());
+        }
+
+        bool LazyGetIsPointer()
+        {
+            var isPointer = Element.Attribute(gs + "is-pointer").AsBool();
+            // Types of signals have no c:type unless they are basic types, so
+            // Fixup takes them for pointers, but enums and flags are passed
+            // by value (e.g. the return value of GtkDropTarget::enter). (The
+            // pointer of an out parameter is not in the type, like the one of
+            // an out int.)
+            if (CType is null && Element.Ancestors(glib + "signal").Any() && Interface is GIEnum)
+            {
+                return false;
+            }
+            return isPointer;
         }
 
         IEnumerable<GIType> LazyGetTypeParameters() =>

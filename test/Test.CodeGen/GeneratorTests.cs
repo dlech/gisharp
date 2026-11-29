@@ -49,6 +49,9 @@ namespace GISharp.Test.CodeGen
                         </parameters>
                       </method>
                     </record>
+                    <bitfield name="DragAction" c:type="TestDragAction" glib:type-name="TestDragAction" glib:get-type="test_drag_action_get_type">
+                      <member name="copy" value="1" c:identifier="TEST_ACTION_COPY"/>
+                    </bitfield>
                     <!-- a callback with a bool passed by reference -->
                     <callback name="Filter" c:type="TestFilter">
                       <return-value transfer-ownership="none"><type name="none"/></return-value>
@@ -229,6 +232,25 @@ namespace GISharp.Test.CodeGen
                           <type name="Texture" c:type="TestTexture*"/>
                         </return-value>
                       </function>
+                      <!-- a signal that returns flags, and one with an out parameter -->
+                      <glib:signal name="enter" when="last">
+                        <return-value transfer-ownership="none"><type name="DragAction"/></return-value>
+                        <parameters>
+                          <parameter name="x" transfer-ownership="none"><type name="gdouble" c:type="gdouble"/></parameter>
+                        </parameters>
+                      </glib:signal>
+                      <glib:signal name="pick" when="last">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="action" direction="out" caller-allocates="0" transfer-ownership="full"><type name="DragAction"/></parameter>
+                        </parameters>
+                      </glib:signal>
+                      <glib:signal name="input" when="last">
+                        <return-value transfer-ownership="none"><type name="gint" c:type="gint"/></return-value>
+                        <parameters>
+                          <parameter name="new_value" direction="out" caller-allocates="0" transfer-ownership="full"><type name="gdouble" c:type="gpointer"/></parameter>
+                        </parameters>
+                      </glib:signal>
                       <!-- has a length and is zero-terminated too -->
                       <method name="get_points" c:identifier="test_texture_get_points">
                         <return-value transfer-ownership="none" nullable="1">
@@ -627,6 +649,29 @@ namespace GISharp.Test.CodeGen
                 () => keep.GetCallbackMarshalInStatements().ToList(),
                 Throws.TypeOf<System.NotSupportedException>()
             );
+        }
+
+        [Test]
+        public void TestSignals()
+        {
+            var ns = NewNamespace();
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            var members = Normalize(texture.GetClassMembers());
+            // flags are returned by value (a signal has no c:type for them)
+            Assert.That(
+                members,
+                Does.Contain("public delegate GISharp.Lib.Gen.DragAction EnterSignalHandler(")
+            );
+            Assert.That(
+                members,
+                Does.Contain("private static GISharp.Lib.Gen.DragAction ManagedEnterSignalHandler(")
+            );
+            // an out parameter is written after calling the handler
+            Assert.That(members, Does.Match(@"\(texture,\s+out\s+var\s+newValue\s*\);"));
+            Assert.That(members, Does.Contain("*newValue_ = (double)newValue;"));
+            // (an out one is a pointer, not a pointer of a pointer)
+            Assert.That(members, Does.Contain("GISharp.Lib.Gen.DragAction* action_"));
+            Assert.That(members, Does.Contain("*action_ = (GISharp.Lib.Gen.DragAction)action;"));
         }
     }
 }
