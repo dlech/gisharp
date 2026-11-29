@@ -54,6 +54,12 @@ namespace GISharp.Test.Gtk
             Assert.That(store.IterNext(iter), Is.False);
 
             Assert.That(store.TryGetIterFromString(out var second, "1"), Is.True);
+            // (the same variable again, which has a string, without unsetting
+            // it first, which leaks the string)
+            store.GetValue(second, 0, out var reused);
+            store.GetValue(second, 1, out reused);
+            Assert.That((int)reused, Is.EqualTo(1));
+
             Assert.That(store.Remove(second), Is.False);
             Assert.That(store.IterNChildren(null), Is.EqualTo(1));
         }
