@@ -1,0 +1,11 @@
+# TreeSelection
+
+# the model is NULL if the tree view has none
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='TreeSelection']/gi:method[@name='get_selected']/gi:parameters/gi:parameter[@name='model']
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='TreeSelection']/gi:method[@name='get_selected_rows']/gi:parameters/gi:parameter[@name='model']

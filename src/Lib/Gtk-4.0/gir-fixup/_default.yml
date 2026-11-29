@@ -55,15 +55,37 @@
     - ButtonClass
     - ButtonsType
     - Calendar
-    - CellRendererAccelMode
-    - CellRendererMode
+    - CellAllocCallback
+    - CellArea
+    - CellAreaClass
+    - CellAreaContext
+    - CellAreaContextClass
+    - CellCallback
     - CellEditable
     - CellEditableIface
+    - CellLayout
+    - CellLayoutDataFunc
+    - CellLayoutIface
+    - CellRenderer
+    - CellRendererAccelMode
+    - CellRendererClass
+    - CellRendererMode
+    - CellRendererPixbuf
     - CellRendererState
+    - CellRendererText
+    - CellRendererTextClass
+    - CellRendererToggle
     - check_version
     - CheckButton
     - CheckButtonClass
     - Collation
+    - ColorButton
+    - ColorChooser
+    - ColorChooserInterface
+    - ColorChooserWidget
+    - ComboBox
+    - ComboBoxClass
+    - ComboBoxText
     - constraint_vfl_parser_error_quark
     - ConstraintAttribute
     - ConstraintRelation
@@ -79,7 +101,9 @@
     - CssProviderClass
     - DebugFlags
     - DeleteType
+    - Dialog
     - dialog_error_quark
+    - DialogClass
     - DialogError
     - DialogFlags
     - DirectionType
@@ -93,6 +117,8 @@
     - EditableProperties
     - Entry
     - EntryClass
+    - EntryCompletion
+    - EntryCompletionMatchFunc
     - EntryIconPosition
     - EventController
     - EventControllerClass
@@ -105,7 +131,11 @@
     - FilterChange
     - FilterMatch
     - FlowBox
+    - FontButton
+    - FontChooser
+    - FontChooserIface
     - FontChooserLevel
+    - FontFilterFunc
     - FontLevel
     - Frame
     - FrameClass
@@ -130,9 +160,12 @@
     - IconPaintableClass
     - IconSize
     - IconThemeError
+    - IconView
     - IconViewDropPosition
+    - IconViewForeachFunc
     - Image
     - ImageType
+    - InfoBar
     - init
     - init_check
     - InputHints
@@ -151,12 +184,17 @@
     - ListBox
     - ListBoxRow
     - ListBoxRowClass
+    - ListStore
+    - ListStoreClass
+    - LockButton
     - MAJOR_VERSION
     - MediaFile
     - MediaFileClass
     - MediaStream
     - MediaStreamClass
     - MenuButton
+    - MessageDialog
+    - MessageDialogClass
     - MessageType
     - MICRO_VERSION
     - MINOR_VERSION
@@ -267,7 +305,10 @@
     - StackSwitcher
     - StackTransitionType
     - StateFlags
+    - Statusbar
     - StringFilterMatchMode
+    - StyleContext
+    - StyleContextClass
     - StyleContextPrintFlags
     - StyleProvider
     - Svg
@@ -291,13 +332,39 @@
     - TextWindowType
     - ToggleButton
     - ToggleButtonClass
+    - TreeCellDataFunc
+    - TreeDragDest
+    - TreeDragDestIface
+    - TreeDragSource
+    - TreeDragSourceIface
+    - TreeIter
+    - TreeIterCompareFunc
+    - TreeModel
     - TreeModelFlags
+    - TreeModelForeachFunc
+    - TreeModelIface
+    - TreePath
+    - TreeSelection
+    - TreeSelectionForeachFunc
+    - TreeSelectionFunc
+    - TreeSortable
+    - TreeSortableIface
+    - TreeStore
+    - TreeStoreClass
+    - TreeView
+    - TreeViewClass
+    - TreeViewColumn
+    - TreeViewColumnDropFunc
     - TreeViewColumnSizing
     - TreeViewDropPosition
     - TreeViewGridLines
+    - TreeViewMappingFunc
+    - TreeViewRowSeparatorFunc
+    - TreeViewSearchEqualFunc
     - Unit
     - Video
     - VideoClass
+    - VolumeButton
     - Widget
     - WidgetClass
     - WidgetPaintable

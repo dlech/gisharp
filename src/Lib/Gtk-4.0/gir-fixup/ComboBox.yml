@@ -1,0 +1,10 @@
+# ComboBox
+
+# new() and new_with_entry() would both be ComboBox(), and new_with_model()
+# and new_with_model_and_entry() would both be ComboBox(ITreeModel)
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:class[@name='ComboBox']/gi:constructor[@name='new_with_entry']
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:class[@name='ComboBox']/gi:constructor[@name='new_with_model_and_entry']

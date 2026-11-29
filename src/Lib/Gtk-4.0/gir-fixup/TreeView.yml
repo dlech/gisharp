@@ -1,0 +1,32 @@
+# TreeView
+
+# the parameters of these keybinding signals have no names or docs (the names
+# are the ones of the TreeViewClass virtual methods)
+- !set-attribute
+  name: name
+  value: logical
+  xpath: gi:repository/gi:namespace/gi:class[@name='TreeView']/glib:signal[@name='expand-collapse-cursor-row']/gi:parameters/gi:parameter[@name='object']
+- !add-element
+  xml: <gi:doc xml:space="preserve">%FALSE if @expand is swapped when the text direction is right-to-left (as for the arrow keys)</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:class[@name='TreeView']/glib:signal[@name='expand-collapse-cursor-row']/gi:parameters/gi:parameter[@name='logical']
+- !set-attribute
+  name: name
+  value: expand
+  xpath: gi:repository/gi:namespace/gi:class[@name='TreeView']/glib:signal[@name='expand-collapse-cursor-row']/gi:parameters/gi:parameter[@name='p0']
+- !add-element
+  xml: <gi:doc xml:space="preserve">%TRUE to expand the row, %FALSE to collapse it</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:class[@name='TreeView']/glib:signal[@name='expand-collapse-cursor-row']/gi:parameters/gi:parameter[@name='expand']
+- !set-attribute
+  name: name
+  value: open_all
+  xpath: gi:repository/gi:namespace/gi:class[@name='TreeView']/glib:signal[@name='expand-collapse-cursor-row']/gi:parameters/gi:parameter[@name='p1']
+- !add-element
+  xml: <gi:doc xml:space="preserve">%TRUE to also expand or collapse all children of the row</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:class[@name='TreeView']/glib:signal[@name='expand-collapse-cursor-row']/gi:parameters/gi:parameter[@name='open_all']
+- !set-attribute
+  name: name
+  value: start_editing
+  xpath: gi:repository/gi:namespace/gi:class[@name='TreeView']/glib:signal[@name='select-cursor-row']/gi:parameters/gi:parameter[@name='object']
+- !add-element
+  xml: <gi:doc xml:space="preserve">%TRUE to start editing the cell at the cursor if it can be edited (and Shift is not pressed); otherwise the row at the cursor is selected and, unless Shift is pressed, activated</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:class[@name='TreeView']/glib:signal[@name='select-cursor-row']/gi:parameters/gi:parameter[@name='start_editing']

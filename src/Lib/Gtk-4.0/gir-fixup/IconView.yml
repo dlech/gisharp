@@ -1,0 +1,7 @@
+# IconView
+
+# the cell is NULL if no cell has the focus
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='IconView']/gi:method[@name='get_cursor']/gi:parameters/gi:parameter[@name='cell']

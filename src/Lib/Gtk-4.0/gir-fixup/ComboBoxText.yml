@@ -1,0 +1,6 @@
+# ComboBoxText
+
+# new() and new_with_entry() would both be ComboBoxText()
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:class[@name='ComboBoxText']/gi:constructor[@name='new_with_entry']

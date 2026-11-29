@@ -1,0 +1,10 @@
+# TreePath
+
+# new() and new_first() would both be TreePath(), and new_from_string()
+# returns NULL for a string that is not a path
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:record[@name='TreePath']/gi:constructor[@name='new_first']
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:record[@name='TreePath']/gi:constructor[@name='new_from_string']
