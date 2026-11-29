@@ -287,11 +287,11 @@ namespace GISharp.Test.CodeGen
                       </method>
                       <!-- pointers to a struct, which can be NULL, and which can't -->
                       <method name="find_anchor" c:identifier="test_texture_find_anchor">
-                        <return-value transfer-ownership="none" nullable="1"><type name="Point" c:type="const TestPoint*"/></return-value>
+                        <return-value transfer-ownership="none" nullable="1"><doc xml:space="preserve">the anchor, or %NULL</doc><type name="Point" c:type="const TestPoint*"/></return-value>
                         <parameters>
                           <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
                           <parameter name="index" transfer-ownership="none"><type name="gint" c:type="int"/></parameter>
-                          <parameter name="near" transfer-ownership="none" nullable="1" gs:default="null"><type name="Texture" c:type="TestTexture*"/></parameter>
+                          <parameter name="near" transfer-ownership="none" nullable="1" gs:default="null"><doc xml:space="preserve">a texture to look near, or %NULL</doc><type name="Texture" c:type="TestTexture*"/></parameter>
                         </parameters>
                       </method>
                       <method name="get_anchor" c:identifier="test_texture_get_anchor">
@@ -1008,6 +1008,22 @@ namespace GISharp.Test.CodeGen
                         "public bool TryFindAnchor(int index, out GISharp.Lib.Gen.Point result, GISharp.Lib.Gen.Texture? near = null) "
                             + "{ var ret_ = FindAnchor(index, near); result = ret_.GetValueOrDefault(); return ret_.HasValue; }"
                     )
+                )
+            );
+            // the docs of the result say default for NULL, and the ones of a
+            // parameter still say null
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "<param name=\"near\">/// a texture to look near, or <c>null</c>/// </param>"
+                    )
+                )
+            );
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip("<param name=\"result\">/// the anchor, or <c>default</c>/// </param>")
                 )
             );
             // (a property, for a getter, which is a copy or null, since a

@@ -7,6 +7,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using GISharp.CodeGen.Gir;
@@ -107,14 +108,21 @@ namespace GISharp.CodeGen.Syntax
 
             // the return value is the result (an out parameter), and the
             // return value is whether there is one
-            var docText = string.Concat(
+            var docText = Regex.Replace(
+                string.Concat(
                     docs.Where(x => x.IsKind(SingleLineDocumentationCommentTrivia))
                         .Select(x => x.ToFullString())
-                )
-                .Replace("<returns>", $"<param name=\"{result}\">", StringComparison.Ordinal)
-                .Replace("</returns>", "</param>", StringComparison.Ordinal)
-                // (the result is the default value for NULL, not null)
-                .Replace("<c>null</c>", "<c>default</c>", StringComparison.Ordinal);
+                ),
+                "<returns>(.*?)</returns>",
+                m =>
+                    $"<param name=\"{result}\">"
+                    // (the result is the default value for NULL, not null,
+                    // unlike in the docs of parameters)
+                    + m.Groups[1]
+                        .Value.Replace("<c>null</c>", "<c>default</c>", StringComparison.Ordinal)
+                    + "</param>",
+                RegexOptions.Singleline
+            );
             docText += string.Join(
                 "\n",
                 "/// <returns>",
