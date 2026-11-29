@@ -29,6 +29,13 @@ namespace GISharp.Test.CodeGen
                     <!-- a boxed type whose managed name is not its GIR name -->
                     <record name="RGBA" c:type="TestRGBA" glib:type-name="TestRGBA" glib:get-type="test_rgba_get_type" c:symbol-prefix="rgba">
                       <field name="red" writable="1"><type name="gfloat"/></field>
+                      <!-- an override of object.ToString() that is deprecated -->
+                      <method name="to_string" c:identifier="test_rgba_to_string" deprecated="1" deprecated-version="1.2">
+                        <return-value transfer-ownership="full"><type name="utf8" c:type="char*"/></return-value>
+                        <parameters>
+                          <instance-parameter name="rgba" transfer-ownership="none"><type name="RGBA" c:type="const TestRGBA*"/></instance-parameter>
+                        </parameters>
+                      </method>
                       <method name="copy" c:identifier="test_rgba_copy">
                         <return-value transfer-ownership="full"><type name="RGBA" c:type="TestRGBA*"/></return-value>
                         <parameters>
@@ -703,6 +710,23 @@ namespace GISharp.Test.CodeGen
                 builder.ToString(),
                 Is.EqualTo("<see cref=\"Paintable.extension(IPaintable).Alignment\"/>")
             );
+        }
+
+        [Test]
+        public void TestDeprecatedToString()
+        {
+            var ns = NewNamespace();
+            var rgba = (Boxed)ns.AllTypes.Single(x => x.GirName == "RGBA");
+            var toString = rgba.GetClassMembers()
+                .OfType<MethodDeclarationSyntax>()
+                .Single(x => x.Identifier.Text == "ToString");
+            var attributes = toString
+                .AttributeLists.SelectMany(x => x.Attributes)
+                .Select(x => x.Name.ToString())
+                .ToList();
+            // an override can't be obsolete (CS0809)
+            Assert.That(attributes, Does.Not.Contain("System.ObsoleteAttribute"));
+            Assert.That(attributes, Does.Contain("GISharp.Runtime.DeprecatedSinceAttribute"));
         }
 
         [Test]

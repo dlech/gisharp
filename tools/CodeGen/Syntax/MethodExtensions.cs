@@ -163,9 +163,20 @@ namespace GISharp.CodeGen.Syntax
         {
             var returnType = method.ReturnValue.GetManagedTypeName();
 
+            var attributeLists = method.GetCommonAttributeLists();
+            if ((method.IsHash || method.IsToString) && !method.IsExtensionMethod)
+            {
+                // an override of a member that is not obsolete can't be
+                // obsolete (CS0809), e.g. gtk_tree_path_to_string()
+                var obsolete = typeof(ObsoleteAttribute).FullName;
+                attributeLists = List(
+                    attributeLists.Where(x => x.Attributes.All(a => a.Name.ToString() != obsolete))
+                );
+            }
+
             var syntax = MethodDeclaration(returnType, method.ManagedName)
                 .WithModifiers(method.GetAccessModifiers())
-                .WithAttributeLists(method.GetCommonAttributeLists())
+                .WithAttributeLists(attributeLists)
                 .WithParameterList(method.ManagedParameters.GetParameterList())
                 .WithBody(Block());
 
