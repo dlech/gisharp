@@ -196,6 +196,17 @@ namespace GISharp.Test.CodeGen
                           <parameter name="rgba" direction="out" caller-allocates="1" transfer-ownership="none"><type name="RGBA" c:type="TestRGBA*"/></parameter>
                         </parameters>
                       </method>
+                      <!-- an array of structs (not pointers) of a boxed type -->
+                      <method name="set_palette" c:identifier="test_texture_set_palette">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="colors" transfer-ownership="none">
+                            <array length="1" zero-terminated="0" c:type="TestRGBA*"><type name="RGBA" c:type="TestRGBA"/></array>
+                          </parameter>
+                          <parameter name="n_colors" transfer-ownership="none"><type name="gint" c:type="int"/></parameter>
+                        </parameters>
+                      </method>
                       <!-- a bool passed by reference -->
                       <method name="expand" c:identifier="test_texture_expand">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
@@ -488,6 +499,7 @@ namespace GISharp.Test.CodeGen
         }
 
         [TestCase("test_texture_get_rgba")]
+        [TestCase("test_texture_set_palette")]
         [TestCase("test_texture_expand")]
         [TestCase("test_texture_toggle")]
         public void TestArgumentThatCantBeMarshalled(string identifier)

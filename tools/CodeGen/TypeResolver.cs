@@ -161,11 +161,18 @@ namespace GISharp.CodeGen
                 "va_list" =>
                 // va_list should be filtered out, but just in case...
                 throw new NotSupportedException("va_list is not supported"),
-                var n when n is null && type is Gir.Array => type
-                    .TypeParameters.Single()
-                    .IsValueType()
-                    ? "GISharp.Runtime.CArray"
-                    : "GISharp.Runtime.CPtrArray",
+                var n when n is null && type is Gir.Array => type.TypeParameters.Single() switch
+                {
+                    var t when t.IsValueType() => "GISharp.Runtime.CArray",
+                    // the elements are structs, not pointers (e.g. the GdkRGBA
+                    // array of gtk_color_chooser_add_palette()), which a
+                    // CPtrArray of the managed objects is not
+                    { CType: { } cType, Interface: Gir.Boxed or Gir.Record }
+                        when !cType.EndsWith('*') => throw new NotSupportedException(
+                        "array of structs of an opaque type"
+                    ),
+                    _ => "GISharp.Runtime.CPtrArray",
+                },
                 var n when n is not null && n.EndsWith("Private") => "System.IntPtr",
                 _ => type.GetLibTypeName(),
             };
