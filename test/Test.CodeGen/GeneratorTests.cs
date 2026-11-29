@@ -90,6 +90,14 @@ namespace GISharp.Test.CodeGen
                           <parameter name="size" transfer-ownership="none"><type name="Missing"/></parameter>
                         </parameters>
                       </glib:signal>
+                      <!-- the getter of a property, which is an extension property -->
+                      <method name="get_alignment" c:identifier="test_paintable_get_alignment" glib:get-property="xalign">
+                        <return-value transfer-ownership="none"><type name="gfloat" c:type="float"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <property name="xalign" writable="1" transfer-ownership="none" getter="get_alignment"><type name="gfloat" c:type="gfloat"/></property>
                     </interface>
                     <record name="PaintableInterface" c:type="TestPaintableInterface" glib:is-gtype-struct-for="Paintable">
                       <!-- a virtual method with a bool passed by reference -->
@@ -672,6 +680,17 @@ namespace GISharp.Test.CodeGen
             // (an out one is a pointer, not a pointer of a pointer)
             Assert.That(members, Does.Contain("GISharp.Lib.Gen.DragAction* action_"));
             Assert.That(members, Does.Contain("*action_ = (GISharp.Lib.Gen.DragAction)action;"));
+        }
+
+        [Test]
+        public void TestCrefOfExtensionProperty()
+        {
+            var builder = new StringBuilder("[property@Gen.Paintable:xalign]");
+            DocExtensions.ConvertGiDocgenLinks(builder, NewNamespace());
+            Assert.That(
+                builder.ToString(),
+                Is.EqualTo("<see cref=\"Paintable.extension(IPaintable).Alignment\"/>")
+            );
         }
     }
 }

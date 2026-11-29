@@ -599,9 +599,23 @@ namespace GISharp.CodeGen.Syntax
                             ?? type.Element.Elements(gi + "property")
                                 .SingleOrDefault(x => x.Attribute("name")?.Value == parts[1]);
                         var managedName = property?.Attribute(gs + "managed-name")?.Value;
-                        return managedName is null || property.IsNotGenerated()
-                            ? null
-                            : $"{GetTypeCref(type, current)}.{managedName}";
+                        if (managedName is null || property.IsNotGenerated())
+                        {
+                            return null;
+                        }
+                        if (type is Interface && property.Name == gs + "managed-property")
+                        {
+                            // an extension property of the static class of the
+                            // interface (e.g. IEditable.Alignment of
+                            // gtk_editable_get_alignment())
+                            var qualifier =
+                                type.Namespace.Name == current.Name
+                                    ? ""
+                                    : $"{type.Namespace.Name}.";
+                            var staticClass = type.GetDeclarationName(staticClass: true);
+                            return $"{qualifier}{staticClass}.extension({GetTypeCref(type, current)}).{managedName}";
+                        }
+                        return $"{GetTypeCref(type, current)}.{managedName}";
                     }
                     case "const":
                     {
