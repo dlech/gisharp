@@ -777,6 +777,7 @@ nuint privateSize);
             {
                 CheckQueryArgs(type);
                 var type_ = (GISharp.Runtime.GType)type;
+                query = default;
                 g_type_query(type_, query_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
             }

@@ -16,7 +16,7 @@
 <summary>
 Sets a flag on the closure to indicate that its calling
 environment has become invalid, and thus causes any future
-invocations of <see cref="Closure.Invoke(out GISharp.Lib.GObject.Value,System.ReadOnlySpan{GISharp.Lib.GObject.Value},System.IntPtr)"/> on this this instance to be
+invocations of <see cref="Closure.Invoke(ref GISharp.Lib.GObject.Value,System.ReadOnlySpan{GISharp.Lib.GObject.Value},System.IntPtr)"/> on this this instance to be
 ignored.
 </summary>
 <remarks>

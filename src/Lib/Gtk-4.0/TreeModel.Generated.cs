@@ -773,6 +773,7 @@ namespace GISharp.Lib.Gtk
                 var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
                 var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
                 var column_ = (int)column;
+                value = default;
                 gtk_tree_model_get_value(treeModel_, iter_, column_, value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(treeModel);

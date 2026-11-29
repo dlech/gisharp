@@ -1762,7 +1762,7 @@ given `GType` is not supported, this operation can fail and
             <doc xml:space="preserve" filename="gdk/gdkcontentprovider.c" line="337">a `GdkContentProvider`</doc>
             <type name="ContentProvider" c:type="GdkContentProvider*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="value" direction="out" caller-allocates="1" transfer-ownership="none" gs:managed-name="value">
+          <parameter name="value" direction="inout" caller-allocates="1" transfer-ownership="none" gs:managed-name="value">
             <doc xml:space="preserve" filename="gdk/gdkcontentprovider.c" line="338">the `GValue` to fill</doc>
             <type name="GObject.Value" c:type="GValue*" />
           </parameter>
@@ -1772,7 +1772,7 @@ given `GType` is not supported, this operation can fail and
           </gs:error-parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="value" direction="out" caller-allocates="1" transfer-ownership="none" gs:managed-name="value">
+          <parameter name="value" direction="inout" caller-allocates="1" transfer-ownership="none" gs:managed-name="value">
             <doc xml:space="preserve" filename="gdk/gdkcontentprovider.c" line="338">the `GValue` to fill</doc>
             <type name="GObject.Value" c:type="GValue*" />
           </parameter>

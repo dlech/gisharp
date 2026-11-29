@@ -1455,7 +1455,7 @@ been invalidated before).</doc>
             <doc xml:space="preserve" filename="gobject/gclosure.c" line="868">a #GClosure</doc>
             <type name="Closure" c:type="GClosure*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="return_value" direction="out" caller-allocates="1" transfer-ownership="none" optional="1" allow-none="1" gs:managed-name="returnValue">
+          <parameter name="return_value" direction="inout" caller-allocates="1" transfer-ownership="none" optional="1" allow-none="1" gs:managed-name="returnValue">
             <doc xml:space="preserve" filename="gobject/gclosure.c" line="869">a #GValue to store the return
                value. May be %NULL if the callback of @closure
                doesn't return a value.</doc>
@@ -1479,7 +1479,7 @@ been invalidated before).</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="return_value" direction="out" caller-allocates="1" transfer-ownership="none" optional="1" allow-none="1" gs:managed-name="returnValue">
+          <parameter name="return_value" direction="inout" caller-allocates="1" transfer-ownership="none" optional="1" allow-none="1" gs:managed-name="returnValue">
             <doc xml:space="preserve" filename="gobject/gclosure.c" line="869">a #GValue to store the return
                value. May be %NULL if the callback of @closure
                doesn't return a value.</doc>
@@ -8512,7 +8512,7 @@ dest_value-&gt;data[0].v_pointer = g_strdup (src_value-&gt;data[0].v_pointer);
           <doc xml:space="preserve" filename="gobject/gtype.h" line="1218">the value to copy</doc>
           <type name="Value" c:type="const GValue*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="dest_value" direction="out" caller-allocates="1" transfer-ownership="none" gs:managed-name="destValue">
+        <parameter name="dest_value" direction="inout" caller-allocates="1" transfer-ownership="none" gs:managed-name="destValue">
           <doc xml:space="preserve" filename="gobject/gtype.h" line="1219">the location of the copy</doc>
           <type name="Value" c:type="GValue*" />
         </parameter>
@@ -8522,7 +8522,7 @@ dest_value-&gt;data[0].v_pointer = g_strdup (src_value-&gt;data[0].v_pointer);
           <doc xml:space="preserve" filename="gobject/gtype.h" line="1218">the value to copy</doc>
           <type name="Value" c:type="const GValue*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="dest_value" direction="out" caller-allocates="1" transfer-ownership="none" gs:managed-name="destValue">
+        <parameter name="dest_value" direction="inout" caller-allocates="1" transfer-ownership="none" gs:managed-name="destValue">
           <doc xml:space="preserve" filename="gobject/gtype.h" line="1219">the location of the copy</doc>
           <type name="Value" c:type="GValue*" />
         </parameter>

@@ -74,6 +74,7 @@ namespace GISharp.Lib.GLib
             {
                 System.ArgumentNullException.ThrowIfNull(isoDate, nameof(isoDate));
                 CheckTryFromIso8601Args(isoDate);
+                time = default;
                 scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn isoDateMarshaller_ = new();
                 isoDateMarshaller_.FromManaged(isoDate, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 var isoDate_ = (byte*)isoDateMarshaller_.ToUnmanaged();

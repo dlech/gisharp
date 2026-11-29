@@ -33,12 +33,12 @@ namespace GISharp.Lib.GObject
     /* transfer-ownership:none direction:in */
     GISharp.Lib.GObject.Value* srcValue,
     /* <type name="Value" type="GValue*" /> */
-    /* direction:out caller-allocates:1 transfer-ownership:none */
+    /* direction:inout caller-allocates:1 transfer-ownership:none */
     GISharp.Lib.GObject.Value* destValue);
 
     /// <include file="TypeValueCopyFunc.xmldoc" path="declaration/member[@name='TypeValueCopyFunc']/*" />
     [GISharp.Runtime.SinceAttribute("2.78")]
-    public delegate void TypeValueCopyFunc(in GISharp.Lib.GObject.Value srcValue, out GISharp.Lib.GObject.Value destValue);
+    public delegate void TypeValueCopyFunc(in GISharp.Lib.GObject.Value srcValue, ref GISharp.Lib.GObject.Value destValue);
 
     /// <summary>
     /// Class for marshalling <see cref="TypeValueCopyFunc"/> methods.
@@ -50,7 +50,7 @@ namespace GISharp.Lib.GObject
         /// </summary>
         public static GISharp.Lib.GObject.TypeValueCopyFunc FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Value*, GISharp.Lib.GObject.Value*, void> callback_, System.IntPtr userData_)
         {
-            void managedCallback(in GISharp.Lib.GObject.Value srcValue, out GISharp.Lib.GObject.Value destValue)
+            void managedCallback(in GISharp.Lib.GObject.Value srcValue, ref GISharp.Lib.GObject.Value destValue)
             {
                 fixed (GISharp.Lib.GObject.Value* destValue_ = &destValue)
                 {

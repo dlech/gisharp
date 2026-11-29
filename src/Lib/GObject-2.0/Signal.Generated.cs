@@ -1405,6 +1405,7 @@ namespace GISharp.Lib.GObject
             {
                 CheckQueryArgs(signalId);
                 var signalId_ = (uint)signalId;
+                query = default;
                 g_signal_query(signalId_, query_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
             }

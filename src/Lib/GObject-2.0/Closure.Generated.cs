@@ -345,7 +345,7 @@ namespace GISharp.Lib.GObject
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Closure.UnmanagedStruct* closure,
         /* <type name="Value" type="GValue*" /> */
-        /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
+        /* direction:inout caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
         GISharp.Lib.GObject.Value* returnValue,
         /* <type name="guint" type="guint" /> */
         /* transfer-ownership:none direction:in */
@@ -358,16 +358,16 @@ namespace GISharp.Lib.GObject
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr invocationHint);
-        partial void CheckInvokeArgs(System.ReadOnlySpan<GISharp.Lib.GObject.Value> paramValues, System.IntPtr invocationHint);
+        partial void CheckInvokeArgs(ref GISharp.Lib.GObject.Value returnValue, System.ReadOnlySpan<GISharp.Lib.GObject.Value> paramValues, System.IntPtr invocationHint);
 
         /// <include file="Closure.xmldoc" path="declaration/member[@name='Closure.Invoke(GISharp.Lib.GObject.Value,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;,System.IntPtr)']/*" />
-        public void Invoke(out GISharp.Lib.GObject.Value returnValue, System.ReadOnlySpan<GISharp.Lib.GObject.Value> paramValues, System.IntPtr invocationHint)
+        public void Invoke(ref GISharp.Lib.GObject.Value returnValue, System.ReadOnlySpan<GISharp.Lib.GObject.Value> paramValues, System.IntPtr invocationHint)
         {
             fixed (GISharp.Lib.GObject.Value* paramValuesData_ = paramValues)
             {
                 fixed (GISharp.Lib.GObject.Value* returnValue_ = &returnValue)
                 {
-                    CheckInvokeArgs(paramValues, invocationHint);
+                    CheckInvokeArgs(ref returnValue, paramValues, invocationHint);
                     var closure_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)UnsafeHandle;
                     var paramValues_ = (GISharp.Lib.GObject.Value*)paramValuesData_;
                     var nParamValues_ = (uint)paramValues.Length;

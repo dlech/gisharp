@@ -270,19 +270,19 @@ namespace GISharp.Lib.Gdk
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider,
         /* <type name="GObject.Value" type="GValue*" /> */
-        /* direction:out caller-allocates:1 transfer-ownership:none */
+        /* direction:inout caller-allocates:1 transfer-ownership:none */
         GISharp.Lib.GObject.Value* value,
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckGetValueArgs();
+        partial void CheckGetValueArgs(ref GISharp.Lib.GObject.Value value);
 
         /// <include file="ContentProvider.xmldoc" path="declaration/member[@name='ContentProvider.GetValue(GISharp.Lib.GObject.Value)']/*" />
-        public void GetValue(out GISharp.Lib.GObject.Value value)
+        public void GetValue(ref GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
-                CheckGetValueArgs();
+                CheckGetValueArgs(ref value);
                 var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
                 gdk_content_provider_get_value(provider_, value_, &error_);

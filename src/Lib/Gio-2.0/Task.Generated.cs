@@ -829,6 +829,7 @@ namespace GISharp.Lib.Gio
             {
                 CheckPropagateValueArgs();
                 var task_ = (GISharp.Lib.Gio.Task.UnmanagedStruct*)UnsafeHandle;
+                value = default;
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
                 g_task_propagate_value(task_, value_, &error_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();

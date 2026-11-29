@@ -1356,6 +1356,7 @@ namespace GISharp.Lib.Gtk
                 CheckValueFromStringArgs(pspec, @string);
                 var builder_ = (GISharp.Lib.Gtk.Builder.UnmanagedStruct*)UnsafeHandle;
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
+                value = default;
                 scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @stringMarshaller_ = new();
                 @stringMarshaller_.FromManaged(@string, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 var @string_ = (byte*)@stringMarshaller_.ToUnmanaged();
@@ -1445,6 +1446,7 @@ namespace GISharp.Lib.Gtk
                 CheckValueFromStringTypeArgs(type, @string);
                 var builder_ = (GISharp.Lib.Gtk.Builder.UnmanagedStruct*)UnsafeHandle;
                 var type_ = (GISharp.Runtime.GType)type;
+                value = default;
                 scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @stringMarshaller_ = new();
                 @stringMarshaller_.FromManaged(@string, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 var @string_ = (byte*)@stringMarshaller_.ToUnmanaged();
