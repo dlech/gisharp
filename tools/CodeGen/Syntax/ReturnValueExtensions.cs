@@ -47,6 +47,11 @@ namespace GISharp.CodeGen.Syntax
                 syntax = RefType(syntax).WithReadOnlyKeyword(Token(ReadOnlyKeyword));
             }
 
+            if (returnValue.IsNullableStructPointerReturn())
+            {
+                return NullableType(syntax);
+            }
+
             if (
                 returnValue.IsNullable
                 && !returnValue.Type.IsValueType()
@@ -85,8 +90,33 @@ namespace GISharp.CodeGen.Syntax
                 );
             }
 
-            return true;
+            // (a reference can't be null, see IsNullableStructPointerReturn())
+            return !returnValue.IsCopiedForNull();
         }
+
+        /// <summary>
+        /// Tests if a return value is a pointer to a struct that can be NULL,
+        /// e.g. the GEnumValue of g_enum_get_value(), which is a copy of the
+        /// struct (or null) rather than a reference to it.
+        /// </summary>
+        public static bool IsNullableStructPointerReturn(this ReturnValue returnValue) =>
+            returnValue.Type.IsValueType()
+            && returnValue.Type.GetManagedType() != "System.IntPtr"
+            && returnValue.Type.IsPointer
+            // (it throws for one that is owned, which is not freed)
+            && !returnValue.IsRefReturn()
+            && returnValue.IsCopiedForNull();
+
+        // A copy of a struct is a shallow copy, which shares the data that
+        // the struct points to, so not a GValue, which its owner unsets (e.g.
+        // the one of gtk_drop_target_get_value() after a drop), so that a
+        // copy would point to freed data (a reference sees that it is unset).
+        // And not the return value of a callback or a virtual method that
+        // managed code implements, which is not marshalled as a copy.
+        static bool IsCopiedForNull(this ReturnValue returnValue) =>
+            returnValue.IsNullable
+            && returnValue.Type.GetManagedType() != "GISharp.Lib.GObject.Value"
+            && returnValue.Callable is not (Callback or VirtualMethod or Signal);
 
         internal static IEnumerable<string> GetAsyncReturnTypes(this ReturnValue returnValue)
         {

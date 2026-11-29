@@ -65,7 +65,10 @@ namespace GISharp.CodeGen.Syntax
                         }
                     }
 
-                    yield return declaration;
+                    foreach (var d in method.WithTryMethod(declaration))
+                    {
+                        yield return d;
+                    }
                 }
 
                 if (method.IsFinish)

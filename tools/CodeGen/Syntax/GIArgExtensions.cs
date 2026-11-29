@@ -903,6 +903,18 @@ namespace GISharp.CodeGen.Syntax
             {
                 // value types are used directly
                 if (
+                    arg is ReturnValue nullableReturnValue
+                    && nullableReturnValue.IsNullableStructPointerReturn()
+                )
+                {
+                    // a copy of the struct, or null for NULL
+                    expressions.Add(
+                        ParseExpression(
+                            $"{@var}{arg.ManagedName} = {arg.ManagedName}_ is null ? null : ({type}?)(*{arg.ManagedName}_)"
+                        )
+                    );
+                }
+                else if (
                     (arg is ReturnValue returnValue && returnValue.IsRefReturn())
                     || (arg.Direction == "in" && arg.IsByRefValueType())
                 )

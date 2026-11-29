@@ -283,6 +283,27 @@ namespace GISharp.Test.CodeGen
                           <parameter name="point" direction="inout" caller-allocates="1" transfer-ownership="none"><type name="Point" c:type="TestPoint*"/></parameter>
                         </parameters>
                       </method>
+                      <!-- pointers to a struct, which can be NULL, and which can't -->
+                      <method name="find_anchor" c:identifier="test_texture_find_anchor">
+                        <return-value transfer-ownership="none" nullable="1"><type name="Point" c:type="const TestPoint*"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="index" transfer-ownership="none"><type name="gint" c:type="int"/></parameter>
+                          <parameter name="near" transfer-ownership="none" nullable="1" gs:default="null"><type name="Texture" c:type="TestTexture*"/></parameter>
+                        </parameters>
+                      </method>
+                      <method name="get_anchor" c:identifier="test_texture_get_anchor">
+                        <return-value transfer-ownership="none" nullable="1"><type name="Point" c:type="const TestPoint*"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <method name="get_center" c:identifier="test_texture_get_center">
+                        <return-value transfer-ownership="none"><type name="Point" c:type="const TestPoint*"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                        </parameters>
+                      </method>
                       <!-- a bool passed by reference -->
                       <method name="expand" c:identifier="test_texture_expand">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
@@ -928,6 +949,60 @@ namespace GISharp.Test.CodeGen
                 Does.Contain(strip("public void Translate(ref GISharp.Lib.Gen.Point point)"))
             );
             Assert.That(members, Does.Not.Contain(strip("point = default;")));
+        }
+
+        [Test]
+        public void TestNullableStructPointerReturn()
+        {
+            var ns = NewNamespace();
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var members = strip(Normalize(texture.GetClassMembers()));
+            // a copy, or null for NULL (a reference can't be null), which a Try
+            // method gives
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "private GISharp.Lib.Gen.Point? FindAnchor(int index, GISharp.Lib.Gen.Texture? near = null)"
+                    )
+                )
+            );
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip("var ret = ret_ is null ? null : (GISharp.Lib.Gen.Point?)(*ret_);")
+                )
+            );
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "public bool TryFindAnchor(int index, out GISharp.Lib.Gen.Point result, GISharp.Lib.Gen.Texture? near = null) "
+                            + "{ var ret_ = FindAnchor(index, near); result = ret_.GetValueOrDefault(); return ret_.HasValue; }"
+                    )
+                )
+            );
+            // (a property, for a getter, which is a copy or null, since a
+            // property can't be a Try method)
+            Assert.That(
+                members,
+                Does.Contain(strip("public GISharp.Lib.Gen.Point? Anchor { get => GetAnchor(); }"))
+            );
+            Assert.That(members, Does.Not.Contain(strip("TryGetAnchor")));
+            // (a reference, for one that can't be NULL)
+            Assert.That(
+                members,
+                Does.Contain(strip("private ref readonly GISharp.Lib.Gen.Point GetCenter()"))
+            );
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "public ref readonly GISharp.Lib.Gen.Point Center { get => ref GetCenter(); }"
+                    )
+                )
+            );
         }
     }
 }

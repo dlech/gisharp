@@ -52,6 +52,107 @@ namespace GISharp.CodeGen.Syntax
         }
 
         /// <summary>
+        /// Gets the method of a callable that returns a pointer to a struct
+        /// that can be NULL (see IsNullableStructPointerReturn()) as a Try
+        /// method, e.g. Enum.TryGetValue(..., out EnumValue result) for
+        /// g_enum_get_value(), which calls the method that returns a copy of
+        /// the struct or null (private).
+        /// </summary>
+        internal static IEnumerable<MethodDeclarationSyntax> WithTryMethod(
+            this GICallable callable,
+            MethodDeclarationSyntax declaration
+        )
+        {
+            if (
+                !callable.ReturnValue.IsNullableStructPointerReturn()
+                || !declaration.Modifiers.Any(PublicKeyword)
+                || declaration.ReturnType is not NullableTypeSyntax nullableType
+            )
+            {
+                yield return declaration;
+                yield break;
+            }
+
+            var docs = declaration.GetLeadingTrivia();
+            var otherTrivia = docs.Where(x => !x.IsKind(SingleLineDocumentationCommentTrivia));
+
+            yield return declaration
+                .WithModifiers(
+                    TokenList(
+                        declaration.Modifiers.Select(x =>
+                            x.IsKind(PublicKeyword) ? Token(PrivateKeyword) : x
+                        )
+                    )
+                )
+                .WithAttributeLists(List<AttributeListSyntax>())
+                .WithoutAnnotations("extern doc")
+                .WithLeadingTrivia(otherTrivia);
+
+            var parameters = declaration.ParameterList.Parameters;
+            var result = parameters.Any(x => x.Identifier.ValueText == "result")
+                ? "result_"
+                : "result";
+            var arguments = parameters.Select(x =>
+            {
+                var argument = Argument(IdentifierName(x.Identifier));
+                var refKind = x.Modifiers.FirstOrDefault(m =>
+                    m.IsKind(RefKeyword) || m.IsKind(OutKeyword) || m.IsKind(InKeyword)
+                );
+                return refKind == default ? argument : argument.WithRefKindKeyword(refKind);
+            });
+            var invocation = InvocationExpression(
+                IdentifierName(declaration.Identifier),
+                ArgumentList(SeparatedList(arguments))
+            );
+
+            // the return value is the result (an out parameter), and the
+            // return value is whether there is one
+            var docText = string.Concat(
+                    docs.Where(x => x.IsKind(SingleLineDocumentationCommentTrivia))
+                        .Select(x => x.ToFullString())
+                )
+                .Replace("<returns>", $"<param name=\"{result}\">", StringComparison.Ordinal)
+                .Replace("</returns>", "</param>", StringComparison.Ordinal)
+                // (the result is the default value for NULL, not null)
+                .Replace("<c>null</c>", "<c>default</c>", StringComparison.Ordinal);
+            docText += string.Join(
+                "\n",
+                "/// <returns>",
+                "/// <c>true</c> if there is a result, or <c>false</c> (and <c>default</c>",
+                $"/// in <paramref name=\"{result}\"/>) if there is none (<c>NULL</c>)",
+                "/// </returns>",
+                ""
+            );
+
+            yield return MethodDeclaration(
+                    PredefinedType(Token(BoolKeyword)),
+                    "Try" + declaration.Identifier.ValueText
+                )
+                .WithModifiers(declaration.Modifiers)
+                .WithAttributeLists(declaration.AttributeLists)
+                .WithParameterList(
+                    declaration.ParameterList.WithParameters(
+                        // (before optional parameters, which are last)
+                        parameters.Insert(
+                            parameters.TakeWhile(x => x.Default is null).Count(),
+                            Parameter(Identifier(result))
+                                .WithModifiers(TokenList(Token(OutKeyword)))
+                                .WithType(nullableType.ElementType)
+                        )
+                    )
+                )
+                .WithBody(
+                    Block(
+                        ParseStatement($"var ret_ = {invocation};\n"),
+                        ParseStatement($"{result} = ret_.GetValueOrDefault();\n"),
+                        ParseStatement("return ret_.HasValue;\n")
+                    )
+                )
+                .WithLeadingTrivia(otherTrivia.Concat(ParseLeadingTrivia(docText)))
+                .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"));
+        }
+
+        /// <summary>
         /// Gets a partial static method declaration for checking managed return value.
         /// </summary>
         internal static MethodDeclarationSyntax GetCheckReturnMethodDeclaration(

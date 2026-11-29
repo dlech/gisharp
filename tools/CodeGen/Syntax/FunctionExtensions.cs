@@ -39,7 +39,10 @@ namespace GISharp.CodeGen.Syntax
                     {
                         declaration = declaration.AddModifiers(Token(NewKeyword));
                     }
-                    yield return declaration;
+                    foreach (var d in function.WithTryMethod(declaration))
+                    {
+                        yield return d;
+                    }
                 }
 
                 if (function.IsCompare)
