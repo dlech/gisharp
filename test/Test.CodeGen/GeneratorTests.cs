@@ -268,6 +268,21 @@ namespace GISharp.Test.CodeGen
                           <parameter name="n_colors" transfer-ownership="none"><type name="gint" c:type="int"/></parameter>
                         </parameters>
                       </method>
+                      <!-- a struct that the callee fills in, and one that it changes -->
+                      <method name="get_origin" c:identifier="test_texture_get_origin">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="origin" direction="out" caller-allocates="1" transfer-ownership="none"><type name="Point" c:type="TestPoint*"/></parameter>
+                        </parameters>
+                      </method>
+                      <method name="translate" c:identifier="test_texture_translate">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="point" direction="inout" caller-allocates="1" transfer-ownership="none"><type name="Point" c:type="TestPoint*"/></parameter>
+                        </parameters>
+                      </method>
                       <!-- a bool passed by reference -->
                       <method name="expand" c:identifier="test_texture_expand">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
@@ -881,6 +896,38 @@ namespace GISharp.Test.CodeGen
                 members,
                 Does.Contain(strip("CheckNewFromSpecReturn((System.IntPtr)ret_);"))
             );
+        }
+
+        [Test]
+        public void TestOutStruct()
+        {
+            var ns = NewNamespace();
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var members = strip(Normalize(texture.GetClassMembers()));
+            Assert.That(
+                members,
+                Does.Contain(strip("public void GetOrigin(out GISharp.Lib.Gen.Point origin)"))
+            );
+            // the callee gets the caller's variable, which is cleared first (it
+            // has a value if the caller used it before, e.g. an initialized
+            // GValue)
+            var clear = members.IndexOf(
+                strip("origin = default;"),
+                System.StringComparison.Ordinal
+            );
+            var call = members.IndexOf(
+                strip("test_texture_get_origin(texture_, origin_);"),
+                System.StringComparison.Ordinal
+            );
+            Assert.That(clear, Is.GreaterThan(0));
+            Assert.That(call, Is.GreaterThan(clear));
+            // (not one that the callee changes)
+            Assert.That(
+                members,
+                Does.Contain(strip("public void Translate(ref GISharp.Lib.Gen.Point point)"))
+            );
+            Assert.That(members, Does.Not.Contain(strip("point = default;")));
         }
     }
 }

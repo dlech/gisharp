@@ -623,6 +623,16 @@ namespace GISharp.CodeGen.Syntax
                     {
                         throw new NotSupportedException("bool passed by reference");
                     }
+                    if (arg.Direction == "out" && declareVariable)
+                    {
+                        // the callee gets the caller's variable (fixed), which
+                        // has a value if the caller passes one that it used
+                        // before, but an out parameter is for the callee to
+                        // fill in, e.g. an empty GValue for
+                        // gtk_tree_model_get_value(), which initializes it (a
+                        // function that needs a value is inout, with a fixup)
+                        statements.Add(ParseStatement($"{arg.ManagedName} = default;\n"));
+                    }
                     fixedStatement = FixedStatement(
                         VariableDeclaration(ParseTypeName($"{unmanagedType}*"))
                             .AddVariables(
