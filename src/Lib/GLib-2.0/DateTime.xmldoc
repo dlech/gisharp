@@ -233,11 +233,6 @@ In the case that the given time is ambiguous in the given time zone
 savings time) then the time falling within standard (ie:
 non-daylight) time is taken.
 </para>
-<para>
-It not considered a programmer error for the values to this function
-to be out of range, but in the case that they are, the function will
-return <c>null</c>.
-</para>
 </remarks>
 <param name="tz">
 a <see cref="TimeZone"/>
@@ -260,6 +255,9 @@ the minute component of the date
 <param name="seconds">
 the number of seconds past the minute
 </param>
+<exception cref="System.ArgumentOutOfRangeException">
+A value is out of range (named by <see cref="System.ArgumentException.ParamName"/>).
+</exception>
 </member>
 
 <member name='DateTime.FromIso8601(string,GISharp.Lib.GLib.TimeZone?)'>
@@ -452,6 +450,9 @@ the number of seconds past the minute
 <returns>
 a <see cref="DateTime"/> or <c>null</c>
 </returns>
+<exception cref="System.ArgumentOutOfRangeException">
+A value is out of range (named by <see cref="System.ArgumentException.ParamName"/>).
+</exception>
 </member>
 
 <member name='DateTime.GetNow(GISharp.Lib.GLib.TimeZone)'>
@@ -506,6 +507,9 @@ the number of seconds past the minute
 <returns>
 a <see cref="DateTime"/> or <c>null</c>
 </returns>
+<exception cref="System.ArgumentOutOfRangeException">
+A value is out of range (named by <see cref="System.ArgumentException.ParamName"/>).
+</exception>
 </member>
 
 <member name='DateTime.Compare(GISharp.Lib.GLib.DateTime,GISharp.Lib.GLib.DateTime)'>
