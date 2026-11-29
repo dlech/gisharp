@@ -82,6 +82,20 @@ namespace GISharp.Test.GLib
                 () => new DateTime(TimeZone.Utc, 0, 0, 0, 0, 0, 0),
                 Throws.TypeOf<ArgumentOutOfRangeException>()
             );
+            Assert.That(
+                () => new DateTime(TimeZone.Utc, 2021, 2, 29, 0, 0, 0),
+                Throws
+                    .TypeOf<ArgumentOutOfRangeException>()
+                    .With.Property(nameof(ArgumentException.ParamName))
+                    .EqualTo("day")
+            );
+            Assert.That(
+                () => new DateTime(TimeZone.Utc, 2021, 1, 1, 0, 0, double.NaN),
+                Throws
+                    .TypeOf<ArgumentOutOfRangeException>()
+                    .With.Property(nameof(ArgumentException.ParamName))
+                    .EqualTo("seconds")
+            );
         }
 
         [Test]

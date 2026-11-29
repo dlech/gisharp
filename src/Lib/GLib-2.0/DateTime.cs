@@ -19,7 +19,7 @@ namespace GISharp.Lib.GLib
             }
             if (day < 1 || day > System.DateTime.DaysInMonth(year, month))
             {
-                throw new ArgumentOutOfRangeException(nameof(month));
+                throw new ArgumentOutOfRangeException(nameof(day));
             }
             if (hour < 0 || hour > 23)
             {
@@ -29,7 +29,8 @@ namespace GISharp.Lib.GLib
             {
                 throw new ArgumentOutOfRangeException(nameof(minute));
             }
-            if (seconds < 0.0 || seconds >= 60.0)
+            // (also NaN, for which g_date_time_new() returns NULL)
+            if (!(seconds >= 0.0 && seconds < 60.0))
             {
                 throw new ArgumentOutOfRangeException(nameof(seconds));
             }
