@@ -93,6 +93,8 @@ namespace GISharp.Test.CodeGen
                         </parameters>
                       </method>
                     </record>
+                    <!-- an alias of a basic type -->
+                    <alias name="Glyph" c:type="TestGlyph"><type name="guint32" c:type="guint32"/></alias>
                     <bitfield name="DragAction" c:type="TestDragAction" glib:type-name="TestDragAction" glib:get-type="test_drag_action_get_type">
                       <member name="copy" value="1" c:identifier="TEST_ACTION_COPY"/>
                     </bitfield>
@@ -359,6 +361,14 @@ namespace GISharp.Test.CodeGen
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
                           <parameter name="action" direction="out" caller-allocates="0" transfer-ownership="full"><type name="DragAction"/></parameter>
+                        </parameters>
+                      </glib:signal>
+                      <!-- basic types without c:type, which are not pointers -->
+                      <glib:signal name="resized" when="last">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="width" transfer-ownership="none"><type name="gint"/></parameter>
+                          <parameter name="glyph" transfer-ownership="none"><type name="Glyph"/></parameter>
                         </parameters>
                       </glib:signal>
                       <glib:signal name="input" when="last">
@@ -797,6 +807,23 @@ namespace GISharp.Test.CodeGen
             // (an out one is a pointer, not a pointer of a pointer)
             Assert.That(members, Does.Contain("GISharp.Lib.Gen.DragAction* action_"));
             Assert.That(members, Does.Contain("*action_ = (GISharp.Lib.Gen.DragAction)action;"));
+            // basic types are passed by value (signals have no c:type for
+            // them in some GIRs), and none is void, not a reference to it
+            Assert.That(members, Does.Not.Contain("ref readonly void"));
+            Assert.That(
+                members,
+                Does.Contain(
+                    "public delegate void ResizedSignalHandler(GISharp.Lib.Gen.Texture texture, int width, GISharp.Lib.Gen.Glyph glyph);"
+                )
+            );
+            // (and the handler that C calls takes them by value too)
+            Assert.That(
+                members,
+                Does.Contain(
+                    "ManagedResizedSignalHandler(GISharp.Lib.Gen.Texture.UnmanagedStruct* texture_, int width_, GISharp.Lib.Gen.Glyph glyph_,"
+                )
+            );
+            Assert.That(members, Does.Contain("public delegate void PickSignalHandler("));
         }
 
         [Test]

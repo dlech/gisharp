@@ -47,15 +47,61 @@ namespace GISharp.CodeGen.Gir
             var isPointer = Element.Attribute(gs + "is-pointer").AsBool();
             // Types of signals have no c:type unless they are basic types, so
             // Fixup takes them for pointers, but enums and flags are passed
-            // by value (e.g. the return value of GtkDropTarget::enter). (The
+            // by value (e.g. the return value of GtkDropTarget::enter), and
+            // so are basic types that have no c:type (e.g. none, which would
+            // be a reference to void), and aliases of them (e.g. GQuark). (The
             // pointer of an out parameter is not in the type, like the one of
             // an out int.)
-            if (CType is null && Element.Ancestors(glib + "signal").Any() && Interface is GIEnum)
+            if (
+                CType is null
+                && this is not Array
+                && Element.Ancestors(glib + "signal").Any()
+                && IsValue(this)
+            )
             {
                 return false;
             }
             return isPointer;
+
+            static bool IsValue(GIType type) =>
+                type.Interface switch
+                {
+                    GIEnum => true,
+                    Alias alias => IsValue(alias.Type),
+                    _ => IsBasicValueType(type.GirName),
+                };
         }
+
+        static bool IsBasicValueType(string girName) =>
+            girName
+                is "none"
+                    or "gboolean"
+                    or "gchar"
+                    or "guchar"
+                    or "gshort"
+                    or "gushort"
+                    or "gint"
+                    or "guint"
+                    or "glong"
+                    or "gulong"
+                    or "gint8"
+                    or "guint8"
+                    or "gint16"
+                    or "guint16"
+                    or "gint32"
+                    or "guint32"
+                    or "gint64"
+                    or "guint64"
+                    or "gfloat"
+                    or "gdouble"
+                    or "gtype"
+                    or "GType"
+                    or "gintptr"
+                    or "guintptr"
+                    or "gsize"
+                    or "gssize"
+                    or "gunichar"
+                    or "gunichar2";
 
         IEnumerable<GIType> LazyGetTypeParameters() =>
             Element
