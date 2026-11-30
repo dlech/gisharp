@@ -1,0 +1,7 @@
+# CssProvider
+
+# strings with a length in bytes (UTF-8 bytes, and a string overload)
+- !set-attribute
+  name: gs:utf8-length
+  value: length
+  xpath: gi:repository/gi:namespace/gi:class[@name='CssProvider']/gi:method[@name='load_from_data']/gi:parameters/gi:parameter[@name='data']

@@ -5,3 +5,29 @@
 - !change-element
   new-name: gi:function
   xpath: gi:repository/gi:namespace/gi:class[@name='Builder']/gi:constructor[@name='new_from_resource']
+# and new() from a string would be Builder(string) too (a string overload)
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:class[@name='Builder']/gi:constructor[@name='new_from_string']
+
+# strings with a length in bytes (UTF-8 bytes, and a string overload)
+- !set-attribute
+  name: gs:utf8-length
+  value: length
+  xpath: gi:repository/gi:namespace/gi:class[@name='Builder']/gi:function[@name='new_from_string']/gi:parameters/gi:parameter[@name='string']
+- !set-attribute
+  name: gs:utf8-length
+  value: length
+  xpath: gi:repository/gi:namespace/gi:class[@name='Builder']/gi:method[@name='add_from_string' or @name='add_objects_from_string' or @name='extend_with_template']/gi:parameters/gi:parameter[@name='buffer']
+
+# (docs without the length or NUL-termination, which the binding takes care of)
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:class[@name='Builder']/gi:function[@name='new_from_string']/gi:doc
+- !add-element
+  xml: |
+    <gi:doc xml:space="preserve">Parses the UI definition in @string.
+
+    If there is an error parsing @string then the program will be
+    aborted. You should not attempt to parse user interface description
+    from untrusted sources.</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:class[@name='Builder']/gi:function[@name='new_from_string']

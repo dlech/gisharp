@@ -1,0 +1,19 @@
+# Editable
+
+# strings with a length in bytes (UTF-8 bytes, and a string overload)
+- !set-attribute
+  name: gs:utf8-length
+  value: length
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Editable']/gi:method[@name='insert_text']/gi:parameters/gi:parameter[@name='text']
+
+# (docs without the length or NUL-termination, which the binding takes care of)
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Editable']/gi:method[@name='insert_text']/gi:doc
+- !add-element
+  xml: |
+    <gi:doc xml:space="preserve">Inserts @text into the contents of the widget, at position @position.
+
+    Note that the position is in characters, not in bytes.
+    The function updates @position to point after the newly
+    inserted text.</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Editable']/gi:method[@name='insert_text']

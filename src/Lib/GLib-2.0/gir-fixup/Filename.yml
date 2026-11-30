@@ -55,3 +55,39 @@
   name: gs:pinvoke-only
   value: 1
   xpath: gi:repository/gi:namespace/gs:static-class[@name='FilenameExtensions']/gi:method[contains(@name,'utf8')]
+
+# strings with a length in bytes (UTF-8 bytes, and a string overload)
+- !set-attribute
+  name: gs:utf8-length
+  value: len
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='FilenameExtensions']/gi:function[@name='from_utf8']/gi:parameters/gi:parameter[@name='utf8string']
+
+# (docs without the length or NUL-termination, which the binding takes care of)
+- !remove-element
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='FilenameExtensions']/gi:function[@name='from_utf8']/gi:doc
+- !add-element
+  xml: |
+    <gi:doc xml:space="preserve">Converts a string from UTF-8 to the encoding GLib uses for
+    filenames. Note that on Windows GLib uses UTF-8 for filenames;
+    on other platforms, this function indirectly depends on the
+    [current locale](running.html#locale).
+
+    The input string shall not contain nul characters. A nul character found
+    inside the string will result in error %G_CONVERT_ERROR_ILLEGAL_SEQUENCE.
+    If the filename encoding is not UTF-8 and the conversion output contains a
+    nul character, the error %G_CONVERT_ERROR_EMBEDDED_NUL is set and the
+    function returns %NULL.</gi:doc>
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='FilenameExtensions']/gi:function[@name='from_utf8']
+- !remove-element
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='FilenameExtensions']/gi:function[@name='from_utf8']/gi:parameters/gi:parameter[@name='bytes_read']/gi:doc
+- !add-element
+  xml: |
+    <gi:doc xml:space="preserve">location to store the number of bytes in the
+    input string that were successfully converted, or %NULL.
+    Even if the conversion was successful, this may be
+    less than the length in bytes of @utf8string if there were partial
+    characters at the end of the input. If the error
+    %G_CONVERT_ERROR_ILLEGAL_SEQUENCE occurs, the value
+    stored will be the byte offset after the last valid
+    input sequence.</gi:doc>
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='FilenameExtensions']/gi:function[@name='from_utf8']/gi:parameters/gi:parameter[@name='bytes_read']

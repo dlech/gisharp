@@ -1,0 +1,53 @@
+# TextBuffer
+
+# strings with a length in bytes (UTF-8 bytes, and a string overload)
+- !set-attribute
+  name: gs:utf8-length
+  value: len
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='insert' or @name='insert_at_cursor' or @name='insert_interactive' or @name='insert_interactive_at_cursor' or @name='set_text']/gi:parameters/gi:parameter[@name='text']
+- !set-attribute
+  name: gs:utf8-length
+  value: len
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='insert_markup']/gi:parameters/gi:parameter[@name='markup']
+
+# (docs without the length or NUL-termination, which the binding takes care of)
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='insert']/gi:doc
+- !add-element
+  xml: |
+    <gi:doc xml:space="preserve">Inserts @text at position @iter.
+
+    Emits the “insert-text” signal; insertion actually occurs
+    in the default handler for the signal. @iter is invalidated when
+    insertion occurs (because the buffer contents change), but the
+    default signal handler revalidates it to point to the end of the
+    inserted text.</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='insert']
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='insert_markup']/gi:doc
+- !add-element
+  xml: |
+    <gi:doc xml:space="preserve">Inserts the text in @markup at position @iter.
+
+    @markup will be inserted in its entirety and must be valid UTF-8.
+    Emits the [signal@Gtk.TextBuffer::insert-text] signal,
+    possibly multiple times; insertion actually occurs in the default handler
+    for the signal. @iter will point to the end of the inserted text on return.</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='insert_markup']
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='insert_markup']/gi:parameters/gi:parameter[@name='markup']/gi:doc
+- !add-element
+  xml: |
+    <gi:doc xml:space="preserve">a UTF-8 string containing Pango markup</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='insert_markup']/gi:parameters/gi:parameter[@name='markup']
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='set_text']/gi:doc
+- !add-element
+  xml: |
+    <gi:doc xml:space="preserve">Deletes current contents of @buffer, and inserts @text instead. This is
+    automatically marked as an irreversible action in the undo stack. If you
+    wish to mark this action as part of a larger undo operation, call
+    [method@TextBuffer.delete] and [method@TextBuffer.insert] directly instead.
+
+    @text must be valid UTF-8.</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='set_text']
