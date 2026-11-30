@@ -69,7 +69,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_InsertText']/*" />
-        public delegate void _InsertText(string text, int length, ref int position);
+        public delegate void _InsertText(string text, ref int position);
 
         /// <summary>
         /// Unmanaged callback
@@ -107,10 +107,9 @@ int* position);
                     try
                     {
                         var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var text = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_)!;
-                        var length = (int)length_;
+                        var text = (length_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_) : length_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_, checked((int)length_)))!;
                         var position = position_ is null ? default(int) : (int)(*position_); var doInsertText = (_InsertText)methodInfo.CreateDelegate(typeof(_InsertText), editable);
-                        doInsertText(text, length, ref position);
+                        doInsertText(text, ref position);
                         if (position_ is not null)
                         {
                             *position_ = (int)position;
@@ -268,7 +267,7 @@ GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable);
         }
 
         /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_DoInsertText']/*" />
-        public delegate void _DoInsertText(string text, int length, ref int position);
+        public delegate void _DoInsertText(string text, ref int position);
 
         /// <summary>
         /// Unmanaged callback
@@ -306,10 +305,9 @@ int* position);
                     try
                     {
                         var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var text = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_)!;
-                        var length = (int)length_;
+                        var text = (length_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_) : length_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_, checked((int)length_)))!;
                         var position = position_ is null ? default(int) : (int)(*position_); var doDoInsertText = (_DoInsertText)methodInfo.CreateDelegate(typeof(_DoInsertText), editable);
-                        doDoInsertText(text, length, ref position);
+                        doDoInsertText(text, ref position);
                         if (position_ is not null)
                         {
                             *position_ = (int)position;

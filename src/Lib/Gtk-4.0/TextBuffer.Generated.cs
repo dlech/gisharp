@@ -255,7 +255,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='InsertTextSignalHandler']/*" />
-        public delegate void InsertTextSignalHandler(GISharp.Lib.Gtk.TextBuffer textBuffer, GISharp.Lib.Gtk.TextIter location, string text, int len);
+        public delegate void InsertTextSignalHandler(GISharp.Lib.Gtk.TextBuffer textBuffer, GISharp.Lib.Gtk.TextIter location, string text);
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertTextSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("insert-text", When = GISharp.Runtime.EmissionStage.Last)]
@@ -268,11 +268,10 @@ namespace GISharp.Lib.Gtk
             {
                 var textBuffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)textBuffer_, GISharp.Runtime.Transfer.None)!;
                 var location = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)location_, GISharp.Runtime.Transfer.None)!;
-                var text = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_)!;
-                var len = (int)len_;
+                var text = (len_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_) : len_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_, checked((int)len_)))!;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
-                ((InsertTextSignalHandler)userData.Callback)(textBuffer, location, text, len);
+                ((InsertTextSignalHandler)userData.Callback)(textBuffer, location, text);
             }
             catch (System.Exception ex)
             {
@@ -3279,17 +3278,17 @@ namespace GISharp.Lib.Gtk
             System.GC.KeepAlive(paintable);
         }
 
-        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoInsertText(GISharp.Lib.Gtk.TextIter,string,int)']/*" />
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoInsertText(GISharp.Lib.Gtk.TextIter,string)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedInsertText))]
-        protected virtual void DoInsertText(GISharp.Lib.Gtk.TextIter pos, string newText, int newTextLength)
+        protected virtual void DoInsertText(GISharp.Lib.Gtk.TextIter pos, string newText)
         {
             System.ArgumentNullException.ThrowIfNull(newText, nameof(newText));
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             var pos_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)pos.UnsafeHandle;
-            var newTextLength_ = (int)newTextLength;
             scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn newTextMarshaller_ = new();
             newTextMarshaller_.FromManaged(newText, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
             var newText_ = (byte*)newTextMarshaller_.ToUnmanaged();
+            var newTextLength_ = checked((int)System.Text.Encoding.UTF8.GetByteCount(newText));
             try
             {
                 GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedInsertText>(_GType)!(buffer_, pos_, newText_, newTextLength_);

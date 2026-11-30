@@ -341,9 +341,6 @@ position to insert <paramref name="text"/> in <c>textbuffer</c>
 <param name="text">
 the UTF-8 text to be inserted
 </param>
-<param name="len">
-length of the inserted text in bytes
-</param>
 </member>
 
 <member name='TextBuffer.InsertTextSignal'>
@@ -1599,7 +1596,7 @@ a `GdkPaintable`
 </param>
 </member>
 
-<member name='TextBuffer.DoInsertText(GISharp.Lib.Gtk.TextIter,string,int)'>
+<member name='TextBuffer.DoInsertText(GISharp.Lib.Gtk.TextIter,string)'>
 <summary>
 The class handler for the `GtkTextBuffer::insert-text` signal.
 </summary>

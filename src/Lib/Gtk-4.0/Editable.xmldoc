@@ -128,10 +128,6 @@ the instance on which the signal was invoked
 <param name="text">
 the new text to insert
 </param>
-<param name="length">
-the length of the new text, in bytes,
-    or -1 if new_text is nul-terminated
-</param>
 <param name="position">
 the position, in characters,
     at which to insert the new text. this is an in-out
@@ -442,10 +438,9 @@ end position
 </param>
 </member>
 
-<member name='IEditableImplementation.DoDoInsertText(string,int,int)'>
+<member name='IEditableImplementation.DoDoInsertText(string,int)'>
 <summary>
-Inserts <paramref name="length"/> bytes of <paramref name="text"/> into the contents of the
-widget, at position <paramref name="position"/>.
+Inserts <paramref name="text"/> into the contents of the widget, at position <paramref name="position"/>.
 </summary>
 <remarks>
 <para>
@@ -456,9 +451,6 @@ inserted text.
 </remarks>
 <param name="text">
 the text to insert
-</param>
-<param name="length">
-the length of the text in bytes, or -1
 </param>
 <param name="position">
 location of the position text will be inserted at
@@ -519,10 +511,9 @@ a pointer to the contents of the editable
 </returns>
 </member>
 
-<member name='IEditableImplementation.DoInsertText(string,int,int)'>
+<member name='IEditableImplementation.DoInsertText(string,int)'>
 <summary>
-Inserts <paramref name="length"/> bytes of <paramref name="text"/> into the contents of the
-widget, at position <paramref name="position"/>.
+Inserts <paramref name="text"/> into the contents of the widget, at position <paramref name="position"/>.
 </summary>
 <remarks>
 <para>
@@ -533,9 +524,6 @@ inserted text.
 </remarks>
 <param name="text">
 the text to insert
-</param>
-<param name="length">
-the length of the text in bytes, or -1
 </param>
 <param name="position">
 location of the position text will be inserted at

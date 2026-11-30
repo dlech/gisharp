@@ -85,7 +85,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='InsertTextSignalHandler']/*" />
-        public delegate void InsertTextSignalHandler(GISharp.Lib.Gtk.IEditable editable, string text, int length, ref int position);
+        public delegate void InsertTextSignalHandler(GISharp.Lib.Gtk.IEditable editable, string text, ref int position);
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditable.InsertTextSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("insert-text", When = GISharp.Runtime.EmissionStage.Last)]
@@ -97,11 +97,10 @@ namespace GISharp.Lib.Gtk
             try
             {
                 var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                var text = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_)!;
-                var length = (int)length_;
+                var text = (length_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_) : length_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_, checked((int)length_)))!;
                 var position = position_ is null ? default(int) : (int)(*position_); var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
-                ((InsertTextSignalHandler)userData.Callback)(editable, text, length, ref position);
+                ((InsertTextSignalHandler)userData.Callback)(editable, text, ref position);
                 if (position_ is not null)
                 {
                     *position_ = (int)position;
@@ -333,9 +332,9 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedDoDeleteText))]
         void DoDoDeleteText(int startPos, int endPos);
 
-        /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoDoInsertText(string,int,int)']/*" />
+        /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoDoInsertText(string,int)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedDoInsertText))]
-        void DoDoInsertText(string text, int length, ref int position);
+        void DoDoInsertText(string text, ref int position);
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoGetDelegate()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedGetDelegate))]
@@ -349,9 +348,9 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedGetText))]
         GISharp.Runtime.UnownedUtf8 DoGetText();
 
-        /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoInsertText(string,int,int)']/*" />
+        /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoInsertText(string,int)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedInsertText))]
-        void DoInsertText(string text, int length, ref int position);
+        void DoInsertText(string text, ref int position);
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoSetSelectionBounds(int,int)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedSetSelectionBounds))]

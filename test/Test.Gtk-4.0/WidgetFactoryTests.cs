@@ -201,13 +201,11 @@ namespace GISharp.Test.Gtk
         public void TestTextBufferInsertTextSignal()
         {
             var buffer = new TextBuffer(null);
-            var texts = new System.Collections.Generic.List<(string, int)>();
-            buffer.InsertTextSignal += (_, _, text, len) => texts.Add((text, len));
+            var texts = new System.Collections.Generic.List<string>();
+            buffer.InsertTextSignal += (_, _, text) => texts.Add(text);
             buffer.GetEndIter(out var end);
-            // (the handler gets the text up to its length, not to the end of
-            // the slice, since the text that managed code inserts is
-            // NUL-terminated for it; not markup, of which GTK inserts each
-            // run, which is not NUL-terminated)
+            // (the handler gets the text without the length, also of a slice,
+            // which is NUL-terminated when managed code inserts it)
             buffer.Insert(end, "abcXYZ"u8[..3]);
             var bytes = System.Text.Encoding.UTF8.GetBytes("défTAIL");
             buffer.InsertAtCursor(bytes.AsSpan(0, 4));
@@ -216,7 +214,24 @@ namespace GISharp.Test.Gtk
             buffer.InsertAtCursor(
                 System.Text.Encoding.UTF8.GetBytes(longText + "TAIL").AsSpan(0, 1000)
             );
-            Assert.That(texts, Is.EqualTo(new[] { ("abc", 3), ("déf", 4), (longText, 1000) }));
+            // (of markup, GTK inserts each run, which is not NUL-terminated,
+            // with its length, which the handler gets the text with)
+            buffer.GetEndIter(out end);
+            buffer.InsertMarkup(end, "<b>a</b>bc"u8);
+            Assert.That(texts, Is.EqualTo(new[] { "abc", "déf", longText, "a", "bc" }));
+        }
+
+        [Test]
+        public void TestEditableInsertTextSignal()
+        {
+            var entry = new Entry();
+            var texts = new System.Collections.Generic.List<string>();
+            // (the handler gets the text without the length)
+            ((IEditable)entry).InsertTextSignal += (_, text, ref position) => texts.Add(text);
+            var position = 0;
+            entry.InsertText("héXYZ"u8[..3], ref position);
+            Assert.That(texts, Is.EqualTo(new[] { "hé" }));
+            Assert.That(entry.GetText(), Is.EqualTo("hé"));
         }
 
         [Test]

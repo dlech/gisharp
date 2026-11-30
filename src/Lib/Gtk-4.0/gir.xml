@@ -27104,12 +27104,6 @@ Note that the positions are specified in characters, not bytes.</doc>
         </gs:managed-parameters>
       </virtual-method>
       <virtual-method name="do_insert_text" invoker="insert_text" gs:dll-name="gtk-4" gs:managed-name="DoDoInsertText">
-        <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="464">Inserts @length bytes of @text into the contents of the
-widget, at position @position.
-
-Note that the position is in characters, not in bytes.
-The function updates @position to point after the newly
-inserted text.</doc>
         <source-position filename="gtk/gtkeditable.h" line="61" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <type name="none" c:type="void" />
@@ -27119,7 +27113,7 @@ inserted text.</doc>
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="466">a `GtkEditable`</doc>
             <type name="Editable" c:type="GtkEditable*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="467">the text to insert</doc>
             <type name="utf8" c:type="const char*" gs:is-pointer="1" />
           </parameter>
@@ -27132,14 +27126,15 @@ inserted text.</doc>
             <type name="gint" c:type="int*" />
           </parameter>
         </parameters>
+        <doc xml:space="preserve">Inserts @text into the contents of the widget, at position @position.
+
+Note that the position is in characters, not in bytes.
+The function updates @position to point after the newly
+inserted text.</doc>
         <gs:managed-parameters>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="467">the text to insert</doc>
             <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="468">the length of the text in bytes, or -1</doc>
-            <type name="gint" c:type="int" />
           </parameter>
           <parameter name="position" direction="inout" caller-allocates="0" transfer-ownership="full" gs:managed-name="position">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="469">location of the position text will be inserted at</doc>
@@ -27221,12 +27216,6 @@ The returned string is owned by GTK and must not be modified or freed.</doc>
         <gs:managed-parameters />
       </virtual-method>
       <virtual-method name="insert_text" invoker="insert_text" gs:dll-name="gtk-4" gs:managed-name="DoInsertText">
-        <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="464">Inserts @length bytes of @text into the contents of the
-widget, at position @position.
-
-Note that the position is in characters, not in bytes.
-The function updates @position to point after the newly
-inserted text.</doc>
         <source-position filename="gtk/gtkeditable.h" line="50" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <type name="none" c:type="void" />
@@ -27236,7 +27225,7 @@ inserted text.</doc>
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="466">a `GtkEditable`</doc>
             <type name="Editable" c:type="GtkEditable*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="467">the text to insert</doc>
             <type name="utf8" c:type="const char*" gs:is-pointer="1" />
           </parameter>
@@ -27249,14 +27238,15 @@ inserted text.</doc>
             <type name="gint" c:type="int*" />
           </parameter>
         </parameters>
+        <doc xml:space="preserve">Inserts @text into the contents of the widget, at position @position.
+
+Note that the position is in characters, not in bytes.
+The function updates @position to point after the newly
+inserted text.</doc>
         <gs:managed-parameters>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="467">the text to insert</doc>
             <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="468">the length of the text in bytes, or -1</doc>
-            <type name="gint" c:type="int" />
           </parameter>
           <parameter name="position" direction="inout" caller-allocates="0" transfer-ownership="full" gs:managed-name="position">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="469">location of the position text will be inserted at</doc>
@@ -28218,7 +28208,7 @@ to modify the inserted text, or prevent it from being inserted entirely.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="Editable" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="294">the new text to insert</doc>
             <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
           </parameter>
@@ -28243,14 +28233,9 @@ to modify the inserted text, or prevent it from being inserted entirely.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="Editable" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="294">the new text to insert</doc>
             <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="295">the length of the new text, in bytes,
-    or -1 if new_text is nul-terminated</doc>
-            <type name="gint" c:type="gint" />
           </parameter>
           <parameter name="position" direction="inout" caller-allocates="0" transfer-ownership="full" gs:managed-name="position">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="297">the position, in characters,
@@ -28285,7 +28270,7 @@ to modify the inserted text, or prevent it from being inserted entirely.</doc>
               <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="466">a `GtkEditable`</doc>
               <type name="Editable" c:type="GtkEditable*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+            <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
               <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="467">the text to insert</doc>
               <type name="utf8" c:type="const char*" gs:is-pointer="1" />
             </parameter>
@@ -28303,13 +28288,9 @@ to modify the inserted text, or prevent it from being inserted entirely.</doc>
               <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="466">a `GtkEditable`</doc>
               <type name="Editable" c:type="GtkEditable*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+            <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
               <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="467">the text to insert</doc>
               <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-            </parameter>
-            <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-              <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="468">the length of the text in bytes, or -1</doc>
-              <type name="gint" c:type="int" />
             </parameter>
             <parameter name="position" direction="inout" caller-allocates="0" transfer-ownership="full" gs:managed-name="position">
               <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="469">location of the position text will be inserted at</doc>
@@ -28404,7 +28385,7 @@ to modify the inserted text, or prevent it from being inserted entirely.</doc>
               <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="466">a `GtkEditable`</doc>
               <type name="Editable" c:type="GtkEditable*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+            <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
               <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="467">the text to insert</doc>
               <type name="utf8" c:type="const char*" gs:is-pointer="1" />
             </parameter>
@@ -28422,13 +28403,9 @@ to modify the inserted text, or prevent it from being inserted entirely.</doc>
               <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="466">a `GtkEditable`</doc>
               <type name="Editable" c:type="GtkEditable*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+            <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
               <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="467">the text to insert</doc>
               <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-            </parameter>
-            <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-              <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="468">the length of the text in bytes, or -1</doc>
-              <type name="gint" c:type="int" />
             </parameter>
             <parameter name="position" direction="inout" caller-allocates="0" transfer-ownership="full" gs:managed-name="position">
               <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="469">location of the position text will be inserted at</doc>
@@ -76073,7 +76050,7 @@ variants do not. e.g. see [method@Gtk.TextBuffer.get_slice] and
           <parameter name="pos" transfer-ownership="none" gs:managed-name="pos" direction="in">
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="new_text" transfer-ownership="none" gs:managed-name="newText" direction="in">
+          <parameter name="new_text" transfer-ownership="none" gs:utf8-length="new_text_length" gs:managed-name="newText" direction="in">
             <type name="utf8" c:type="const char*" gs:is-pointer="1" />
           </parameter>
           <parameter name="new_text_length" transfer-ownership="none" gs:managed-name="newTextLength" direction="in">
@@ -76084,11 +76061,8 @@ variants do not. e.g. see [method@Gtk.TextBuffer.get_slice] and
           <parameter name="pos" transfer-ownership="none" gs:managed-name="pos" direction="in">
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="new_text" transfer-ownership="none" gs:managed-name="newText" direction="in">
+          <parameter name="new_text" transfer-ownership="none" gs:utf8-length="new_text_length" gs:managed-name="newText" direction="in">
             <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="new_text_length" transfer-ownership="none" gs:managed-name="newTextLength" direction="in">
-            <type name="gint" c:type="int" />
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
@@ -79099,7 +79073,7 @@ See also: [method@Gtk.TextBuffer.insert],
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="607">position to insert @text in @textbuffer</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="608">the UTF-8 text to be inserted</doc>
             <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
           </parameter>
@@ -79120,13 +79094,9 @@ See also: [method@Gtk.TextBuffer.insert],
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="607">position to insert @text in @textbuffer</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="608">the UTF-8 text to be inserted</doc>
             <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="609">length of the inserted text in bytes</doc>
-            <type name="gint" c:type="gint" />
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
@@ -79386,7 +79356,7 @@ been grouped together.</doc>
             <parameter name="pos" transfer-ownership="none" gs:managed-name="pos" direction="in">
               <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="new_text" transfer-ownership="none" gs:managed-name="newText" direction="in">
+            <parameter name="new_text" transfer-ownership="none" gs:utf8-length="new_text_length" gs:managed-name="newText" direction="in">
               <type name="utf8" c:type="const char*" gs:is-pointer="1" />
             </parameter>
             <parameter name="new_text_length" transfer-ownership="none" gs:managed-name="newTextLength" direction="in">
@@ -79400,11 +79370,8 @@ been grouped together.</doc>
             <parameter name="pos" transfer-ownership="none" gs:managed-name="pos" direction="in">
               <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="new_text" transfer-ownership="none" gs:managed-name="newText" direction="in">
+            <parameter name="new_text" transfer-ownership="none" gs:utf8-length="new_text_length" gs:managed-name="newText" direction="in">
               <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-            </parameter>
-            <parameter name="new_text_length" transfer-ownership="none" gs:managed-name="newTextLength" direction="in">
-              <type name="gint" c:type="int" />
             </parameter>
           </gs:managed-parameters>
         </callback>

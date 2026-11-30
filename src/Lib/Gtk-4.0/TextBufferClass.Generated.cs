@@ -105,7 +105,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_InsertText']/*" />
-        public delegate void _InsertText(GISharp.Lib.Gtk.TextIter pos, string newText, int newTextLength);
+        public delegate void _InsertText(GISharp.Lib.Gtk.TextIter pos, string newText);
 
         /// <summary>
         /// Unmanaged callback
@@ -144,10 +144,9 @@ int newTextLength);
                     {
                         var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
                         var pos = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)pos_, GISharp.Runtime.Transfer.None)!;
-                        var newText = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_)!;
-                        var newTextLength = (int)newTextLength_;
+                        var newText = (newTextLength_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_) : newTextLength_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_, checked((int)newTextLength_)))!;
                         var doInsertText = (_InsertText)methodInfo.CreateDelegate(typeof(_InsertText), buffer);
-                        doInsertText(pos, newText, newTextLength);
+                        doInsertText(pos, newText);
                     }
                     catch (System.Exception ex)
                     {
