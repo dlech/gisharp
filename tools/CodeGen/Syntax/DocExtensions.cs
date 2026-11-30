@@ -206,9 +206,13 @@ namespace GISharp.CodeGen.Syntax
                             callable
                                 .Parameters.Where(x =>
                                     x.Type is Array { LengthIndex: >= 0 } array
-                                    && callable
-                                        .Parameters.RegularParameters.ElementAt(array.LengthIndex)
-                                        .GirName == p.Value[1..]
+                                        && callable
+                                            .Parameters.RegularParameters.ElementAt(
+                                                array.LengthIndex
+                                            )
+                                            .GirName == p.Value[1..]
+                                    // (or of a string, see gs:utf8-length)
+                                    || x.IsUtf8StringWithLength && x.Utf8LengthName == p.Value[1..]
                                 )
                                 .FirstOrDefault()
                             is GIArg arrayArg

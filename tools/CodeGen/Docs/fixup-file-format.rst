@@ -135,7 +135,7 @@ Attributes
 ``gs:utf8-length``
     Description
         On a UTF-8 string ``parameter`` of a ``function``, ``method`` or
-        ``constructor``, the name of the parameter that is its length in
+        ``constructor`` (or see below), the name of the parameter that is its length in
         bytes (e.g. ``len`` of ``gtk_text_buffer_insert()``), which the GIR
         doesn't say. The string is then UTF-8 bytes (``ReadOnlySpan<byte>``,
         which don't have to be null-terminated) whose length is passed for
@@ -144,10 +144,14 @@ Attributes
         unless another member has its signature. Only for an in string
         (transfer none) that is not nullable and an in ``gint``, ``guint``,
         ``gssize`` or ``gsize`` length of only that string, neither with
-        ``gs:default`` or ``gs:params``, not of a callback, virtual method or
-        signal, and not of an async function (one with a
+        ``gs:default`` or ``gs:params``, and not of an async function (one with a
         ``GAsyncReadyCallback``, a ``glib:finish-func`` or an ``_async``
-        name, unless ``gs:async`` is ``0``), else the fixup fails. (Mind that
+        name, unless ``gs:async`` is ``0``), else the fixup fails.
+        Of a ``callback``, ``virtual-method`` or ``glib:signal``, which
+        managed code implements, the string is a ``string`` that is read with
+        the length (or up to the null for -1), and the length is not a
+        parameter (when managed code calls one, e.g. the base of a virtual
+        method, the length is the one of the UTF-8 bytes). (Mind that
         the overload with a ``string`` takes calls that went to another
         overload through an implicit conversion, e.g. to ``Filename``.)
     Values

@@ -585,6 +585,17 @@ namespace GISharp.CodeGen.Syntax
                             $"{@var}{unmanagedName} = {unmanagedCast}{marshaller}.ToUnmanaged();\n"
                         )
                     );
+                    if (arg.IsUtf8StringWithLength)
+                    {
+                        // (the length in bytes, which is not a managed
+                        // parameter, e.g. of the invoker of a virtual method)
+                        var length = arg.GetUtf8LengthArg();
+                        statements.Add(
+                            ParseStatement(
+                                $"var {length.ManagedName}_ = checked(({length.Type.GetUnmanagedType()})System.Text.Encoding.UTF8.GetByteCount({arg.ManagedName}));\n"
+                            )
+                        );
+                    }
                     cleanupStatements.Add(
                         ExpressionStatement(ParseExpression($"{marshaller}.Free()"))
                     );
@@ -859,6 +870,12 @@ namespace GISharp.CodeGen.Syntax
             );
         }
 
+        /// <summary>
+        /// Gets the length parameter of a string (gs:utf8-length).
+        /// </summary>
+        internal static GIArg GetUtf8LengthArg(this GIArg arg) =>
+            arg.Callable.Parameters.RegularParameters.Single(x => x.GirName == arg.Utf8LengthName);
+
         public static StatementSyntax[] GetMarshalUnmanagedToManagedStatements(
             this GIArg arg,
             bool declareVariable = true
@@ -876,6 +893,20 @@ namespace GISharp.CodeGen.Syntax
                     arg.TransferOwnership == "none"
                         ? $"System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr){arg.ManagedName}_)"
                         : $"GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr){arg.ManagedName}_)";
+                if (arg.IsUtf8StringWithLength)
+                {
+                    // read with the length in bytes (it is not NUL-terminated
+                    // then, e.g. a run of markup of GtkTextBuffer::insert-text)
+                    // or up to the NUL for -1 (of a signed one)
+                    var length = arg.GetUtf8LengthArg();
+                    // (and "" for 0, which may be NULL, which
+                    // PtrToStringUTF8() with a length doesn't take)
+                    var withLength =
+                        $"{length.ManagedName}_ == 0 ? \"\" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr){arg.ManagedName}_, checked((int){length.ManagedName}_))";
+                    getter = length.Type.GirName is "gint" or "gssize"
+                        ? $"({length.ManagedName}_ < 0 ? {getter} : {withLength})"
+                        : $"({withLength})";
+                }
                 expressions.Add(
                     ParseExpression($"{@var}{arg.ManagedName} = {getter}{notNullable}")
                 );

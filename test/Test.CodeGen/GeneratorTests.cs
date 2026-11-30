@@ -106,6 +106,15 @@ namespace GISharp.Test.CodeGen
                         <parameter name="user_data" transfer-ownership="none" closure="1"><type name="gpointer" c:type="gpointer"/></parameter>
                       </parameters>
                     </callback>
+                    <!-- a string with a length in bytes -->
+                    <callback name="TextFunc" c:type="TestTextFunc">
+                      <return-value transfer-ownership="none"><type name="none"/></return-value>
+                      <parameters>
+                        <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                        <parameter name="len" transfer-ownership="none"><type name="gssize" c:type="gssize"/></parameter>
+                        <parameter name="user_data" transfer-ownership="none" closure="2"><type name="gpointer" c:type="gpointer"/></parameter>
+                      </parameters>
+                    </callback>
                     <!-- a plain struct -->
                     <record name="Point" c:type="TestPoint">
                       <doc xml:space="preserve">A point with an @x coordinate.</doc>
@@ -129,6 +138,30 @@ namespace GISharp.Test.CodeGen
                       </virtual-method>
                       <glib:signal name="invalidate" when="last">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
+                      </glib:signal>
+                      <!-- strings with a length in bytes, which managed code implements -->
+                      <virtual-method name="label">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </virtual-method>
+                      <virtual-method name="caption">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </virtual-method>
+                      <glib:signal name="typed" when="last">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gsize"/></parameter>
+                        </parameters>
                       </glib:signal>
                       <!-- a signal with a type that can't be resolved -->
                       <glib:signal name="resize" when="last">
@@ -179,6 +212,28 @@ namespace GISharp.Test.CodeGen
                           <parameters>
                             <parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></parameter>
                             <parameter name="point" direction="out" caller-allocates="1" transfer-ownership="none"><type name="Point" c:type="TestPoint*"/></parameter>
+                          </parameters>
+                        </callback>
+                      </field>
+                      <!-- (gs:utf8-length for the virtual method, with other names) -->
+                      <field name="caption">
+                        <callback name="caption">
+                          <return-value transfer-ownership="none"><type name="none"/></return-value>
+                          <parameters>
+                            <parameter name="self" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></parameter>
+                            <parameter name="str" transfer-ownership="none" gs:utf8-length="n"><type name="utf8" c:type="const char*"/></parameter>
+                            <parameter name="n" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                          </parameters>
+                        </callback>
+                      </field>
+                      <!-- (gs:utf8-length of the virtual method) -->
+                      <field name="label">
+                        <callback name="label">
+                          <return-value transfer-ownership="none"><type name="none"/></return-value>
+                          <parameters>
+                            <parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></parameter>
+                            <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                            <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
                           </parameters>
                         </callback>
                       </field>
@@ -934,7 +989,7 @@ namespace GISharp.Test.CodeGen
         }
 
         [TestCase(
-            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none' nullable='1'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
             "callback"
         )]
         [TestCase(
@@ -974,7 +1029,7 @@ namespace GISharp.Test.CodeGen
             "function"
         )]
         [TestCase(
-            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none' nullable='1'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
             "virtual-method"
         )]
         [TestCase(
@@ -1031,6 +1086,50 @@ namespace GISharp.Test.CodeGen
         }
 
         [Test]
+        public void TestUtf8LengthOfVirtualMethodAndFieldThatDiffer()
+        {
+            var gir = XDocument.Parse(
+                """
+                <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0"
+                            xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
+                  <namespace name="Bad" version="1.0" shared-library="libbad.so.0" c:identifier-prefixes="Bad" c:symbol-prefixes="bad">
+                    <class name="Obj" c:type="BadObj" glib:type-name="BadObj" glib:get-type="bad_obj_get_type" glib:type-struct="ObjClass">
+                      <virtual-method name="f">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="obj" transfer-ownership="none"><type name="Obj"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint"/></parameter>
+                          <parameter name="size" transfer-ownership="none"><type name="gint"/></parameter>
+                        </parameters>
+                      </virtual-method>
+                    </class>
+                    <record name="ObjClass" c:type="BadObjClass" glib:is-gtype-struct-for="Obj">
+                      <field name="f">
+                        <callback name="f">
+                          <return-value transfer-ownership="none"><type name="none"/></return-value>
+                          <parameters>
+                            <parameter name="obj" transfer-ownership="none"><type name="Obj"/></parameter>
+                            <parameter name="text" transfer-ownership="none" gs:utf8-length="size"><type name="utf8"/></parameter>
+                            <parameter name="len" transfer-ownership="none"><type name="gint"/></parameter>
+                            <parameter name="size" transfer-ownership="none"><type name="gint"/></parameter>
+                          </parameters>
+                        </callback>
+                      </field>
+                    </record>
+                  </namespace>
+                </repository>
+                """
+            );
+            Assert.That(
+                () => gir.ApplyBuiltinFixup(),
+                Throws.TypeOf<System.NotSupportedException>()
+            );
+        }
+
+        [Test]
         public void TestUtf8LengthOfReturnValue()
         {
             var gir = XDocument.Parse(
@@ -1051,6 +1150,63 @@ namespace GISharp.Test.CodeGen
             Assert.That(
                 () => gir.ApplyBuiltinFixup(),
                 Throws.TypeOf<System.NotSupportedException>()
+            );
+        }
+
+        [Test]
+        // (named to run before TestObsoleteWarningsInGeneratedCode, after
+        // which the members of a GTypeStruct have no virtual methods)
+        public void TestManagedImplementationOfUtf8StringWithLength()
+        {
+            var ns = NewNamespace();
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            // a virtual method: a string, read with the length (or up to the
+            // NUL for -1), without the length
+            var record = (Record)ns.AllTypes.Single(x => x.GirName == "PaintableInterface");
+            var marshal = strip(Normalize(record.GetGTypeStructClassMembers()));
+            Assert.That(marshal, Does.Contain(strip("public delegate void _Label(string text);")));
+            Assert.That(
+                marshal,
+                Does.Contain(
+                    strip(
+                        "var text = (len_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_) : len_ == 0 ? \"\" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_, checked((int)len_)))!;"
+                    )
+                )
+            );
+            Assert.That(marshal, Does.Contain(strip("doLabel(text);")));
+            var paintable = (Interface)ns.AllTypes.Single(x => x.GirName == "Paintable");
+            var iface = strip(Normalize(paintable.GetImplementationInterfaceMembers()));
+            Assert.That(iface, Does.Contain(strip("void DoLabel(string text);")));
+            // (also of the field, whose parameters have other names)
+            Assert.That(marshal, Does.Contain(strip("public delegate void _Caption(string str);")));
+            Assert.That(iface, Does.Contain(strip("void DoCaption(string text);")));
+            // a callback that managed code calls (from a pointer), which gets
+            // the length in bytes of the string
+            var textFunc = ns.AllTypes.OfType<Callback>().Single(x => x.GirName == "TextFunc");
+            var callback = strip(Normalize(textFunc.GetCallbackDelegateMarshalClassMembers()));
+            Assert.That(
+                callback,
+                Does.Contain(
+                    strip("var len_ = checked((nint)System.Text.Encoding.UTF8.GetByteCount(text));")
+                )
+            );
+            // a signal (with an unsigned length, which is not -1)
+            var signal = strip(Normalize(paintable.GetInterfaceMembers()));
+            Assert.That(
+                signal,
+                Does.Contain(
+                    strip(
+                        "public delegate void TypedSignalHandler(GISharp.Lib.Gen.IPaintable paintable, string text);"
+                    )
+                )
+            );
+            Assert.That(
+                signal,
+                Does.Contain(
+                    strip(
+                        "var text = (len_ == 0 ? \"\" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_, checked((int)len_)))!;"
+                    )
+                )
             );
         }
 

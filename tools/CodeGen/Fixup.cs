@@ -872,7 +872,84 @@ namespace GISharp.CodeGen
             // strings with a length in bytes in another parameter (which a
             // fixup says with gs:utf8-length, since the GIR doesn't) are
             // arrays of UTF-8 bytes with a length, which don't have to be
-            // NUL-terminated (and a string overload is generated)
+            // NUL-terminated (and a string overload is generated); of a
+            // callback, virtual method or signal, which managed code
+            // implements, they are strings that are read with the length
+            // (without the length parameter)
+
+            // (the same on a virtual method and the callback of its field of
+            // the class or interface struct, which are its two sides: the
+            // override and its marshalling)
+            foreach (var virtualMethod in document.Descendants(gi + "virtual-method").ToList())
+            {
+                var structName = virtualMethod.Parent.Attribute(glib + "type-struct").AsString();
+                var callback = virtualMethod
+                    .Parent.Parent.Elements(gi + "record")
+                    .FirstOrDefault(x => x.Attribute("name").AsString() == structName)
+                    ?.Elements(gi + "field")
+                    .FirstOrDefault(x =>
+                        x.Attribute("name").AsString() == virtualMethod.Attribute("name").AsString()
+                    )
+                    ?.Element(gi + "callback");
+                if (callback is null)
+                {
+                    continue;
+                }
+                // (by position, since the names may differ, and the first
+                // parameter of the callback is the instance)
+                var methodParameters = virtualMethod
+                    .Element(gi + "parameters")
+                    ?.Elements(gi + "parameter")
+                    .ToList()
+                    ?? [];
+                var callbackParameters = callback
+                    .Element(gi + "parameters")
+                    ?.Elements(gi + "parameter")
+                    .ToList()
+                    ?? [];
+                if (callbackParameters.Count != methodParameters.Count + 1)
+                {
+                    if (
+                        methodParameters
+                            .Concat(callbackParameters)
+                            .Any(x => x.Attribute(gs + "utf8-length") is not null)
+                    )
+                    {
+                        throw new NotSupportedException(
+                            $"gs:utf8-length of a virtual method whose field has other parameters: {virtualMethod}"
+                        );
+                    }
+                    continue;
+                }
+                // the name of the parameter at the position of one of the other side
+                static string Map(List<XElement> from, List<XElement> to, int offset, string name)
+                {
+                    var index = from.FindIndex(x => x.Attribute("name").AsString() == name);
+                    return index < 0 || index + offset < 0 || index + offset >= to.Count
+                        ? name
+                        : to[index + offset].Attribute("name").AsString();
+                }
+                for (var index = 0; index < methodParameters.Count; index++)
+                {
+                    var p = methodParameters[index];
+                    var q = callbackParameters[index + 1];
+                    var a = p.Attribute(gs + "utf8-length").AsString();
+                    var b = q.Attribute(gs + "utf8-length").AsString();
+                    var aOfB = b is null ? null : Map(callbackParameters, methodParameters, -1, b);
+                    var bOfA = a is null ? null : Map(methodParameters, callbackParameters, 1, a);
+                    if (a is not null && b is not null && a != aOfB)
+                    {
+                        throw new NotSupportedException(
+                            $"gs:utf8-length of a virtual method and of its field differ: {p}"
+                        );
+                    }
+                    if (a is not null || b is not null)
+                    {
+                        p.SetAttributeValue(gs + "utf8-length", a ?? aOfB);
+                        q.SetAttributeValue(gs + "utf8-length", b ?? bOfA);
+                    }
+                }
+            }
 
             if (
                 document
@@ -899,12 +976,18 @@ namespace GISharp.CodeGen
                 );
                 var lengthElement = lengthIndex < 0 ? null : siblings[lengthIndex];
                 var typeElement = element.Element(gi + "type");
+                var callableName = element.Parent.Parent.Name;
+                var isImplemented =
+                    callableName == gi + "callback"
+                    || callableName == gi + "virtual-method"
+                    || callableName == glib + "signal";
                 if (
-                    // (managed code calls it, not implements it, e.g. a
-                    // virtual method, and not async, which pins memory,
-                    // which would be NULL for an empty span)
-                    element.Parent.Parent.Name
-                        is not { LocalName: "function" or "method" or "constructor" }
+                    // (not async, which pins memory, which would be NULL for
+                    // an empty span)
+                    !isImplemented
+                        && callableName != gi + "function"
+                        && callableName != gi + "method"
+                        && callableName != gi + "constructor"
                     // (async: what may be async below, unless a fixup says
                     // with gs:async that it is not, e.g. a GAsyncReadyCallback
                     // of a function that is not async)
@@ -946,8 +1029,13 @@ namespace GISharp.CodeGen
                 )
                 {
                     throw new NotSupportedException(
-                        $"gs:utf8-length is for an in string (transfer none) that is not null and an in integer length of only that string in another parameter of a function, method or constructor that is not async: {element}"
+                        $"gs:utf8-length is for an in string (transfer none) that is not null and an in integer length of only that string in another parameter of a function, method or constructor that is not async, or of a callback, virtual method or signal: {element}"
                     );
+                }
+                if (isImplemented)
+                {
+                    // (a string, see EnumerateManagedParameters())
+                    continue;
                 }
                 typeElement.ReplaceWith(
                     new XElement(
@@ -2070,6 +2158,19 @@ namespace GISharp.CodeGen
 
             var indexesToRemove = new List<int>();
             var isMethod = parameters.Parent.Name == gi + "method";
+            // (the length in bytes of a string, see gs:utf8-length, which is
+            // an array with a length unless managed code implements it)
+            indexesToRemove.AddRange(
+                list.Where(p =>
+                        p.Attribute(gs + "utf8-length") is not null
+                        && p.Element(gi + "array") is null
+                    )
+                    .Select(p =>
+                        list.FindIndex(x =>
+                            x.Attribute("name").AsString() == p.Attribute(gs + "utf8-length").Value
+                        )
+                    )
+            );
             // Closure args are tricky. Most of the time, the "closure" attribute
             // is on the callback argument. But, sometimes the user data argument
             // is annotated with (closure) or (closure <func>), in which case it

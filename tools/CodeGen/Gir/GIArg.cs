@@ -75,6 +75,19 @@ namespace GISharp.CodeGen.Gir
         public bool IsUtf8Bytes { get; }
 
         /// <summary>
+        /// Tests if this is a string with a length in bytes in another
+        /// parameter (gs:utf8-length) of a callback, virtual method or signal,
+        /// which is read with the length (see <see cref="Utf8LengthName"/>).
+        /// </summary>
+        public bool IsUtf8StringWithLength { get; }
+
+        /// <summary>
+        /// Gets the GIR name of the length parameter of a string
+        /// (gs:utf8-length), or <c>null</c>.
+        /// </summary>
+        public string Utf8LengthName { get; }
+
+        /// <summary>
         /// Gets the GIR type for this parameter
         /// </summary>
         public GIType Type => _Type.Value;
@@ -100,7 +113,9 @@ namespace GISharp.CodeGen.Gir
             IsSkip = Element.Attribute("skip").AsBool();
             IsParams = parent is ManagedParameters && Element.Attribute(gs + "params").AsBool();
             DefaultValue = Element.Attribute(gs + "default").AsString();
-            IsUtf8Bytes = Element.Attribute(gs + "utf8-length") is not null;
+            Utf8LengthName = Element.Attribute(gs + "utf8-length").AsString();
+            IsUtf8Bytes = Utf8LengthName is not null && Element.Element(gi + "array") is not null;
+            IsUtf8StringWithLength = Utf8LengthName is not null && !IsUtf8Bytes;
             _Type = new Lazy<GIType>(LazyGetType, false);
             _Callable = new Lazy<GICallable>(LazyGetCallable, false);
         }
