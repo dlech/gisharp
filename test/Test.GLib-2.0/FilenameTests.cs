@@ -66,5 +66,19 @@ namespace GISharp.Test.GLib
                 Assert.That<string>(uri, Is.EqualTo(new Uri(fullPath)));
             }
         }
+
+        [Test]
+        public void TestFromUtf8()
+        {
+            // UTF-8 bytes, a slice
+            var filename = FilenameExtensions.FromUtf8(
+                "héllo/x"u8[..6],
+                out var bytesRead,
+                out var bytesWritten
+            );
+            Assert.That(filename.ToString(), Is.EqualTo("héllo"));
+            Assert.That((bytesRead, bytesWritten), Is.EqualTo((6, 6)));
+            Assert.That(FilenameExtensions.FromUtf8("", out _, out _).ToString(), Is.Empty);
+        }
     }
 }

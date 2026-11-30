@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 
+using System;
 using GISharp.Lib.Gio;
+using GISharp.Lib.GObject;
 using GISharp.Lib.Gtk;
 using NUnit.Framework;
 
@@ -39,6 +41,13 @@ namespace GISharp.Test.Gtk
             entry.InsertText("X", ref position);
             Assert.That(position, Is.EqualTo(2));
             Assert.That(entry.GetText(), Is.EqualTo("aXb"));
+            // UTF-8 bytes, a slice (the position is in characters)
+            entry.InsertText("éY"u8[..2], ref position);
+            Assert.That(position, Is.EqualTo(3));
+            Assert.That(entry.GetText(), Is.EqualTo("aXéb"));
+            // (empty, which is "", not NULL)
+            entry.InsertText(""u8, ref position);
+            Assert.That(position, Is.EqualTo(3));
             // an extension property of the interface
             ((IEditable)entry).Position = 3;
             Assert.That(((IEditable)entry).Position, Is.EqualTo(3));
@@ -99,6 +108,10 @@ namespace GISharp.Test.Gtk
                 </interface>
                 """;
             var builder = Builder.NewFromString(ui);
+            // (UTF-8 bytes, a slice, the rest of which would not parse)
+            var bytes = System.Text.Encoding.UTF8.GetBytes(ui + "<garbage");
+            var builder2 = Builder.NewFromString(bytes.AsSpan(0, bytes.Length - 8));
+            Assert.That(builder2.GetObject("label"), Is.TypeOf<Label>());
             var label = builder.GetObject("label");
             Assert.That(label, Is.TypeOf<Label>());
             Assert.That(((Label)label!).LabelText, Is.EqualTo("text"));
@@ -119,12 +132,91 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestBuilderAddFromString()
+        {
+            const string ui = "<interface><object class=\"GtkLabel\" id=\"label\"/></interface>";
+            var builder = new Builder();
+            // UTF-8 bytes, a slice (the rest would not parse)
+            var bytes = System.Text.Encoding.UTF8.GetBytes(ui + "<garbage");
+            builder.AddFromString(bytes.AsSpan(0, ui.Length));
+            Assert.That(builder.GetObject("label"), Is.TypeOf<Label>());
+        }
+
+        [Test]
+        public void TestBuilderExtendWithTemplateEmpty()
+        {
+            var builder = new Builder();
+            var label = new Label(null);
+            // (an exception, not a critical and false without an error)
+            Assert.That(
+                () => builder.ExtendWithTemplate(label, typeof(Label).ToGType(), ""u8),
+                Throws.ArgumentException
+            );
+            Assert.That(
+                () => builder.ExtendWithTemplate(label, typeof(Label).ToGType(), ""),
+                Throws.ArgumentException
+            );
+            // (which GTK takes for empty, too)
+            Assert.That(
+                () =>
+                    builder.ExtendWithTemplate(label, typeof(Label).ToGType(), "\0<interface/>"u8),
+                Throws.ArgumentException
+            );
+        }
+
+        [Test]
         public void TestTextBuffer()
         {
             var buffer = new TextBuffer(null);
             buffer.Text = "one\ntwo";
             Assert.That(buffer.LineCount, Is.EqualTo(2));
             Assert.That(buffer.CharCount, Is.EqualTo(7));
+        }
+
+        [Test]
+        public void TestTextBufferUtf8()
+        {
+            var buffer = new TextBuffer(null);
+            // a string, whose length in bytes is not its Length
+            buffer.SetText("héllo");
+            Assert.That(buffer.CharCount, Is.EqualTo(5));
+            buffer.GetEndIter(out var end);
+            // UTF-8 bytes, which don't have to be NUL-terminated
+            buffer.Insert(end, " wörld!"u8[..7]);
+            // an empty one is "", not NULL
+            buffer.InsertAtCursor(""u8);
+            buffer.InsertAtCursor(default(System.ReadOnlySpan<byte>));
+            buffer.GetBounds(out var start, out end);
+            Assert.That(buffer.GetText(start, end, false), Is.EqualTo("héllo wörld"));
+            Assert.That(() => buffer.SetText((string)null!), Throws.ArgumentNullException);
+            // markup
+            buffer.SetText("");
+            buffer.GetStartIter(out start);
+            buffer.InsertMarkup(start, "<b>bold</b>XX"u8[..11]);
+            buffer.GetBounds(out start, out end);
+            Assert.That(buffer.GetText(start, end, false), Is.EqualTo("bold"));
+        }
+
+        [Test]
+        public void TestTextBufferInsertTextSignal()
+        {
+            var buffer = new TextBuffer(null);
+            var texts = new System.Collections.Generic.List<(string, int)>();
+            buffer.InsertTextSignal += (_, _, text, len) => texts.Add((text, len));
+            buffer.GetEndIter(out var end);
+            // (the handler gets the text up to its length, not to the end of
+            // the slice, since the text that managed code inserts is
+            // NUL-terminated for it; not markup, of which GTK inserts each
+            // run, which is not NUL-terminated)
+            buffer.Insert(end, "abcXYZ"u8[..3]);
+            var bytes = System.Text.Encoding.UTF8.GetBytes("défTAIL");
+            buffer.InsertAtCursor(bytes.AsSpan(0, 4));
+            // (a long one, which is not copied on the stack)
+            var longText = new string('x', 1000);
+            buffer.InsertAtCursor(
+                System.Text.Encoding.UTF8.GetBytes(longText + "TAIL").AsSpan(0, 1000)
+            );
+            Assert.That(texts, Is.EqualTo(new[] { ("abc", 3), ("déf", 4), (longText, 1000) }));
         }
 
         [Test]

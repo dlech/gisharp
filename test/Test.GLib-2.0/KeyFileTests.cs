@@ -16,6 +16,23 @@ namespace GISharp.Test.GLib
         const string TestKey2 = "TestKey2";
 
         [Test]
+        public void TestLoadFromData()
+        {
+            using var keyFile = new KeyFile();
+            // (a string, whose length in bytes is not its Length)
+            keyFile.LoadFromData("[gröup]\nkey=välue\n", KeyFileFlags.None);
+            Assert.That(keyFile.GetString("gröup", "key"), Is.EqualTo("välue"));
+            // UTF-8 bytes, a slice (the rest would not parse)
+            using var keyFile2 = new KeyFile();
+            keyFile2.LoadFromData("[g]\nk=v\n[bad"u8[..8], KeyFileFlags.None);
+            Assert.That(keyFile2.GetString("g", "k"), Is.EqualTo("v"));
+            // (empty, which loads; GLib takes NULL for it, too)
+            using var keyFile3 = new KeyFile();
+            keyFile3.LoadFromData(""u8, KeyFileFlags.None);
+            Assert.That(keyFile3.Groups, Is.Empty);
+        }
+
+        [Test]
         public void TestString()
         {
             using var keyFile = new KeyFile();
