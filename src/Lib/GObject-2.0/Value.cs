@@ -4,6 +4,7 @@
 using System;
 using System.Diagnostics;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using GISharp.Lib.GLib;
 using GISharp.Runtime;
@@ -74,7 +75,7 @@ namespace GISharp.Lib.GObject
             }
             if (gtype == GType.Boxed)
             {
-                return Boxed;
+                return BoxedObject;
             }
             if (gtype == GType.Char)
             {
@@ -171,7 +172,7 @@ namespace GISharp.Lib.GObject
                 }
                 else if (fundamentalType == GType.Boxed)
                 {
-                    Boxed = (Boxed?)obj;
+                    BoxedObject = obj;
                 }
                 else if (fundamentalType == GType.Char)
                 {
@@ -747,11 +748,98 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
+        /// The contents of a %G_TYPE_BOXED derived #GValue: a
+        /// <see cref="Boxed"/>, or a copy of a struct (a boxed type that is a
+        /// C# value type, e.g. a GtkTextIter).
+        /// </summary>
+        object? BoxedObject
+        {
+            get
+            {
+                AssertType(GType.Boxed);
+                var managedType = ValueGType.ToType();
+                if (!managedType.IsValueType)
+                {
+                    return Boxed;
+                }
+                fixed (Value* value_ = &this)
+                {
+                    var ret_ = g_value_get_boxed(value_);
+                    GMarshal.PopUnhandledException();
+                    if (ret_ == IntPtr.Zero)
+                    {
+                        return null;
+                    }
+                    if (managedType == typeof(Value))
+                    {
+                        // (a copy of its contents, which it owns, e.g. a
+                        // string, not of its bytes, which would share them)
+                        // (an unset one, of no type, is copied as such)
+                        var type = ((Value*)ret_)->ValueGType;
+                        if (type == GType.Invalid)
+                        {
+                            return default(Value);
+                        }
+                        var copy = new Value(type);
+                        g_value_copy((Value*)ret_, &copy);
+                        GMarshal.PopUnhandledException();
+                        return copy;
+                    }
+                    // (a boxed copy of the (blittable) struct, which owns
+                    // nothing, e.g. a GtkTextIter)
+                    var ret = RuntimeHelpers.GetUninitializedObject(managedType);
+                    var size = RuntimeHelpers.SizeOf(managedType.TypeHandle);
+                    var handle = GCHandle.Alloc(ret, GCHandleType.Pinned);
+                    try
+                    {
+                        Buffer.MemoryCopy(
+                            (void*)ret_,
+                            (void*)handle.AddrOfPinnedObject(),
+                            size,
+                            size
+                        );
+                    }
+                    finally
+                    {
+                        handle.Free();
+                    }
+                    return ret;
+                }
+            }
+            set
+            {
+                if (value is null || !value.GetType().IsValueType)
+                {
+                    Boxed = (Boxed?)value;
+                    return;
+                }
+                AssertType(GType.Boxed);
+                if (value.GetType() != ValueGType.ToType())
+                {
+                    throw new InvalidCastException(
+                        $"Cannot set {value.GetType()} to a value of {ValueGType.Name}"
+                    );
+                }
+                // (a copy of the struct, with the copy function of the type)
+                var handle = GCHandle.Alloc(value, GCHandleType.Pinned);
+                try
+                {
+                    fixed (Value* value_ = &this)
+                    {
+                        g_value_set_boxed(value_, handle.AddrOfPinnedObject());
+                        GMarshal.PopUnhandledException();
+                    }
+                }
+                finally
+                {
+                    handle.Free();
+                }
+            }
+        }
+
+        /// <summary>
         /// Get the contents of a %G_TYPE_BOXED derived #GValue.
         /// </summary>
-        /// <returns>
-        /// boxed contents of @value
-        /// </returns>
         Boxed? Boxed
         {
             get
