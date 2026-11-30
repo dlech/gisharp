@@ -65,9 +65,22 @@ namespace GISharp.CodeGen.Syntax
                         }
                     }
 
+                    // (new for one that hides the overload with strings of a
+                    // method of a parent, see WithUtf8StringOverload())
+                    if (
+                        method.HidesInheritedUtf8StringOverload()
+                        && !declaration.Modifiers.Any(NewKeyword)
+                    )
+                    {
+                        declaration = declaration.AddModifiers(Token(NewKeyword));
+                    }
+
                     foreach (var d in method.WithTryMethod(declaration))
                     {
-                        yield return d;
+                        foreach (var o in method.WithUtf8StringOverload(d))
+                        {
+                            yield return o;
+                        }
                     }
                 }
 

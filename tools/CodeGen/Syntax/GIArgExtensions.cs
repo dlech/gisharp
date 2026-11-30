@@ -419,7 +419,7 @@ namespace GISharp.CodeGen.Syntax
                 var takeData = arg.TransferOwnership == "full";
                 var isAsync = arg.Ancestors.Any(x => x is GICallable callable && callable.IsAsync);
 
-                if (!takeData && !isAsync)
+                if (!takeData && !isAsync && !arg.IsUtf8Bytes)
                 {
                     var isPtrArray = type.Contains(nameof(CPtrArray), StringComparison.Ordinal);
                     var dataType = ParseTypeName(isPtrArray ? "System.IntPtr*" : unmanagedType);
@@ -452,6 +452,36 @@ namespace GISharp.CodeGen.Syntax
                 }
 
                 var getter = $"{unmanagedCast}{arg.ManagedName}Data_";
+                if (arg.IsUtf8Bytes)
+                {
+                    if (isAsync)
+                    {
+                        // (the fixup does not allow it, see ApplyBuiltinFixup())
+                        throw new NotSupportedException("UTF-8 bytes of an async method");
+                    }
+                    // a temporary NUL-terminated copy (not pinned), on the
+                    // stack if it is small, since the callee may pass it on to
+                    // code that reads up to a NUL (e.g. the handlers of
+                    // GtkTextBuffer::insert-text), which is "" (not NULL) for
+                    // an empty span
+                    if (cleanupStatements is null)
+                    {
+                        throw new NotSupportedException(
+                            "temporary UTF-8 copy needs cleanup statements"
+                        );
+                    }
+                    var copy = $"{arg.ManagedName}Copy_";
+                    const string copyType = "GISharp.Runtime.TemporaryUtf8Bytes";
+                    statements.Add(
+                        ParseStatement(
+                            $"scoped {copyType} {copy} = new({arg.ManagedName}, stackalloc byte[{copyType}.BufferSize]);\n"
+                        )
+                    );
+                    cleanupStatements.Add(
+                        ExpressionStatement(ParseExpression($"{copy}.Dispose()"))
+                    );
+                    getter = $"{unmanagedCast}{copy}.Pointer";
+                }
                 if (isAsync)
                 {
                     // pinned until the async operation completes

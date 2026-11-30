@@ -41,7 +41,12 @@ namespace GISharp.CodeGen.Syntax
 
                     if (!constructor.HasCustomConstructor)
                     {
-                        yield return constructor.GetConstructorDeclaration();
+                        var declaration = constructor.GetConstructorDeclaration();
+                        yield return declaration;
+                        foreach (var o in constructor.GetUtf8StringOverload(declaration))
+                        {
+                            yield return o;
+                        }
                     }
                 }
             }

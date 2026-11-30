@@ -35,13 +35,16 @@ namespace GISharp.CodeGen.Syntax
                     var declaration = function
                         .GetStaticMethodDeclaration()
                         .WithBody(function.GetInvokeBlock(function.CIdentifier));
-                    if (function.HidesInherited())
+                    if (function.HidesInherited() && !declaration.Modifiers.Any(NewKeyword))
                     {
                         declaration = declaration.AddModifiers(Token(NewKeyword));
                     }
                     foreach (var d in function.WithTryMethod(declaration))
                     {
-                        yield return d;
+                        foreach (var o in function.WithUtf8StringOverload(d))
+                        {
+                            yield return o;
+                        }
                     }
                 }
 
@@ -75,6 +78,11 @@ namespace GISharp.CodeGen.Syntax
             if (function.ParentNode is not Class @class)
             {
                 return false;
+            }
+            // (or the overload with strings of one, see WithUtf8StringOverload())
+            if (function.HidesInheritedUtf8StringOverload())
+            {
+                return true;
             }
             var signature = function.GetManagedSignature();
             for (var parent = @class.ParentType; parent is not null; parent = parent.ParentType)

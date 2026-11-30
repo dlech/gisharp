@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -866,6 +867,103 @@ namespace GISharp.CodeGen
                     functionElement.SetAttributeValue(gs + "dll-name", typeDllName);
                 }
                 element.Add(functionElement);
+            }
+
+            // strings with a length in bytes in another parameter (which a
+            // fixup says with gs:utf8-length, since the GIR doesn't) are
+            // arrays of UTF-8 bytes with a length, which don't have to be
+            // NUL-terminated (and a string overload is generated)
+
+            if (
+                document
+                    .Descendants()
+                    .FirstOrDefault(x =>
+                        x.Attribute(gs + "utf8-length") is not null && x.Name != gi + "parameter"
+                    )
+                is XElement misplaced
+            )
+            {
+                throw new NotSupportedException($"gs:utf8-length is for a parameter: {misplaced}");
+            }
+            foreach (
+                var element in document
+                    .Descendants(gi + "parameter")
+                    .Where(x => x.Attribute(gs + "utf8-length") is not null)
+                    .ToList()
+            )
+            {
+                var lengthName = element.Attribute(gs + "utf8-length").Value;
+                var siblings = element.Parent.Elements(gi + "parameter").ToList();
+                var lengthIndex = siblings.FindIndex(x =>
+                    x.Attribute("name").AsString() == lengthName
+                );
+                var lengthElement = lengthIndex < 0 ? null : siblings[lengthIndex];
+                var typeElement = element.Element(gi + "type");
+                if (
+                    // (managed code calls it, not implements it, e.g. a
+                    // virtual method, and not async, which pins memory,
+                    // which would be NULL for an empty span)
+                    element.Parent.Parent.Name
+                        is not { LocalName: "function" or "method" or "constructor" }
+                    // (async: what may be async below, unless a fixup says
+                    // with gs:async that it is not, e.g. a GAsyncReadyCallback
+                    // of a function that is not async)
+                    || element
+                        .Parent.Parent.Attribute(gs + "async")
+                        .AsBool(
+                            siblings.Any(x =>
+                                x.Element(gi + "type")?.Attribute(c + "type").AsString()
+                                == "GAsyncReadyCallback"
+                            )
+                                || element.Parent.Parent.Attribute(glib + "finish-func") is not null
+                                || element
+                                    .Parent.Parent.Attribute("name")
+                                    .AsString("")
+                                    .EndsWith("_async", StringComparison.Ordinal)
+                        )
+                    || typeElement?.Attribute("name").AsString() != "utf8"
+                    || element.Attribute("direction").AsString("in") != "in"
+                    || element.Attribute("transfer-ownership").AsString("none") != "none"
+                    || element.Attribute("nullable").AsBool()
+                    // (a span can't have a default value, and the overload
+                    // would be params string)
+                    || new[] { element, lengthElement }.Any(x =>
+                        x?.Attribute(gs + "default") is not null
+                        || x?.Attribute(gs + "params") is not null
+                    )
+                    // (a length of one string, not of another or an array)
+                    || siblings.Any(x =>
+                        x != element
+                        && (
+                            x.Attribute(gs + "utf8-length").AsString() == lengthName
+                            || x.Element(gi + "array")?.Attribute("length").AsString()
+                                == lengthIndex.ToString(CultureInfo.InvariantCulture)
+                        )
+                    )
+                    || lengthElement?.Attribute("direction").AsString("in") != "in"
+                    || lengthElement.Element(gi + "type")?.Attribute("name").AsString()
+                        is not ("gint" or "guint" or "gssize" or "gsize")
+                )
+                {
+                    throw new NotSupportedException(
+                        $"gs:utf8-length is for an in string (transfer none) that is not null and an in integer length of only that string in another parameter of a function, method or constructor that is not async: {element}"
+                    );
+                }
+                typeElement.ReplaceWith(
+                    new XElement(
+                        gi + "array",
+                        new XAttribute("length", lengthIndex),
+                        new XAttribute(
+                            c + "type",
+                            typeElement.Attribute(c + "type").AsString("const char*")
+                        ),
+                        new XElement(
+                            gi + "type",
+                            new XAttribute("name", "guint8"),
+                            new XAttribute(c + "type", "guint8")
+                        )
+                    )
+                );
             }
 
             // if arrays don't have a length or fixed-size, assume zero-terminated
@@ -1753,7 +1851,11 @@ namespace GISharp.CodeGen
                 var setterParameterType = setterParameter.Element(gi + "type")
                     ?? setterParameter.Element(gi + "array");
                 var setterParameterTypeName = setterParameterType.Attribute("name")?.Value;
-                if (getterReturnTypeName != setterParameterTypeName)
+                if (
+                    getterReturnTypeName != setterParameterTypeName
+                    // (UTF-8 bytes, whose array has no name, as another array)
+                    || setterParameter.Attribute(gs + "utf8-length") is not null
+                )
                 {
                     // this isn't the setter if the types don't match
                     continue;
@@ -1826,7 +1928,11 @@ namespace GISharp.CodeGen
                 )
                     ?.Attribute("name")
                     ?.Value;
-                if (getterType != setterType)
+                if (
+                    getterType != setterType
+                    // (UTF-8 bytes, whose array has no name, as another array)
+                    || parameters[0].Attribute(gs + "utf8-length") is not null
+                )
                 {
                     continue;
                 }

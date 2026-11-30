@@ -69,6 +69,12 @@ namespace GISharp.CodeGen.Gir
         public string DefaultValue { get; }
 
         /// <summary>
+        /// Tests if this is a string as UTF-8 bytes with a length in another
+        /// parameter (gs:utf8-length), which has a string overload.
+        /// </summary>
+        public bool IsUtf8Bytes { get; }
+
+        /// <summary>
         /// Gets the GIR type for this parameter
         /// </summary>
         public GIType Type => _Type.Value;
@@ -94,6 +100,7 @@ namespace GISharp.CodeGen.Gir
             IsSkip = Element.Attribute("skip").AsBool();
             IsParams = parent is ManagedParameters && Element.Attribute(gs + "params").AsBool();
             DefaultValue = Element.Attribute(gs + "default").AsString();
+            IsUtf8Bytes = Element.Attribute(gs + "utf8-length") is not null;
             _Type = new Lazy<GIType>(LazyGetType, false);
             _Callable = new Lazy<GICallable>(LazyGetCallable, false);
         }

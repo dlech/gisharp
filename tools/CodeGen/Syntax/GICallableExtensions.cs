@@ -136,7 +136,9 @@ namespace GISharp.CodeGen.Syntax
                     PredefinedType(Token(BoolKeyword)),
                     "Try" + declaration.Identifier.ValueText
                 )
-                .WithModifiers(declaration.Modifiers)
+                // (not new, which is for the private method, see
+                // FunctionExtensions.HidesInherited())
+                .WithModifiers(TokenList(declaration.Modifiers.Where(x => !x.IsKind(NewKeyword))))
                 .WithAttributeLists(declaration.AttributeLists)
                 .WithParameterList(
                     declaration.ParameterList.WithParameters(
@@ -158,6 +160,297 @@ namespace GISharp.CodeGen.Syntax
                 )
                 .WithLeadingTrivia(otherTrivia.Concat(ParseLeadingTrivia(docText)))
                 .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"));
+        }
+
+        /// <summary>
+        /// Gets the parameters of an overload with strings instead of the
+        /// UTF-8 bytes of parameters with gs:utf8-length, and the arguments
+        /// with which it calls the method with UTF-8 bytes.
+        /// </summary>
+        static bool TryGetUtf8StringOverload(
+            this GICallable callable,
+            ParameterListSyntax parameterList,
+            out ParameterListSyntax stringParameterList,
+            out ArgumentListSyntax argumentList
+        )
+        {
+            var utf8 = callable
+                .ManagedParameters.Where(x => x.IsUtf8Bytes)
+                .Select(x => x.ManagedName)
+                .ToHashSet();
+            if (utf8.Count == 0)
+            {
+                stringParameterList = null;
+                argumentList = null;
+                return false;
+            }
+
+            var parameters = parameterList.Parameters;
+            stringParameterList = parameterList.WithParameters(
+                SeparatedList(
+                    parameters.Select(x =>
+                        utf8.Contains(x.Identifier.Text)
+                            ? x.WithType(ParseTypeName("string").WithTrailingTrivia(Space))
+                            : x
+                    )
+                )
+            );
+            argumentList = ArgumentList(
+                SeparatedList(
+                    parameters.Select(x =>
+                    {
+                        var name = x.Identifier.Text;
+                        var argument = Argument(
+                            utf8.Contains(name)
+                                ? ParseExpression(
+                                    $"System.Text.Encoding.UTF8.GetBytes({name} ?? throw new System.ArgumentNullException(nameof({name})))"
+                                )
+                                : IdentifierName(x.Identifier)
+                        );
+                        var refKind = x.Modifiers.FirstOrDefault(m =>
+                            m.IsKind(RefKeyword) || m.IsKind(OutKeyword) || m.IsKind(InKeyword)
+                        );
+                        return refKind == default ? argument : argument.WithRefKindKeyword(refKind);
+                    })
+                )
+            );
+            return true;
+        }
+
+        /// <summary>
+        /// Tests if another member of the type has the signature of the
+        /// overload with strings of a callable (or of its overload with
+        /// strings), e.g. Canvas(string spec) for Canvas(string markup), so
+        /// that the overload is not generated (it would not compile).
+        /// </summary>
+        static bool HasMemberWithUtf8StringSignature(this GICallable callable)
+        {
+            if (callable.ParentNode is not GIRegisteredType type)
+            {
+                return false;
+            }
+            var signature = callable.GetSignature(true);
+            var others =
+                callable is Constructor
+                    ? type.Constructors.Cast<GIFunction>()
+                    : type
+                        .Methods.Cast<GIFunction>()
+                        .Concat(type.Functions)
+                        .Where(x => x.ManagedName == callable.ManagedName)
+                        // (extension methods are in the static class of an
+                        // interface, and its functions in the interface)
+                        .Where(x =>
+                            x is Method { IsExtensionMethod: true }
+                            == callable is Method { IsExtensionMethod: true }
+                        );
+            return others.Any(x =>
+                x != callable
+                && !x.IsPInvokeOnly
+                && !x.IsNotGenerated()
+                && x.TryGetSignature(true) is { } s
+                && s.SequenceEqual(signature)
+            );
+        }
+
+        /// <summary>
+        /// Tests if the overload with strings of a callable of a class hides a
+        /// member of an ancestor class with its signature (which needs new).
+        /// </summary>
+        static bool Utf8StringOverloadHidesInherited(this GICallable callable) =>
+            callable.GetSignature(true) is { } signature
+            && callable
+                .GetInheritedMembers()
+                .Any(x =>
+                    x.IsVisibleToSubclassOf(callable)
+                        && x.TryGetSignature(false) is { } s
+                        && s.SequenceEqual(signature)
+                    || x.HasUtf8StringOverload()
+                        && x.TryGetSignature(true) is { } u
+                        && u.SequenceEqual(signature)
+                );
+
+        // the parameter types (with the this parameter of an extension
+        // method) and whether they are passed by reference, of the declaration
+        // or (asStrings) of its overload with strings, as the generated types
+        static List<string> GetSignature(this GICallable callable, bool asStrings)
+        {
+            IEnumerable<GIArg> parameters = callable.ManagedParameters.RegularParameters;
+            if (
+                callable is Method { IsExtensionMethod: true }
+                && callable.ManagedParameters.ThisParameter is { } @this
+            )
+            {
+                parameters = parameters.Prepend(@this);
+            }
+            return parameters
+                .Select(x =>
+                    $"{(x.Direction == "in" ? "" : "ref ")}{(asStrings && x.IsUtf8Bytes ? "string" : x.GetSpecializedManagedType().TrimEnd('?'))}"
+                )
+                .ToList();
+        }
+
+        static List<string> TryGetSignature(this GICallable callable, bool asStrings)
+        {
+            try
+            {
+                return callable.GetSignature(asStrings);
+            }
+            catch (Exception)
+            {
+                // e.g. a type that is not resolved, which is not generated
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Tests if a callable has an overload with strings for UTF-8 bytes
+        /// (gs:utf8-length): not if it is not public, nor if it is the
+        /// private method of a Try method, nor if another member has its
+        /// signature.
+        /// </summary>
+        internal static bool HasUtf8StringOverload(this GIFunction function) =>
+            !function.IsPInvokeOnly
+            && !function.IsNotGenerated()
+            && function.ManagedParameters.Any(x => x.IsUtf8Bytes)
+            // (a constructor is always public, see GetConstructorDeclaration())
+            && (function is Constructor || function.GetCommonAccessModifiers().Any(PublicKeyword))
+            && !function.ReturnValue.IsNullableStructPointerReturn()
+            && !function.HasMemberWithUtf8StringSignature();
+
+        // a member that a subclass sees (not a private one, e.g. the private
+        // method of a Try method, see WithTryMethod(), nor an internal one of
+        // another assembly)
+        static bool IsVisibleToSubclassOf(this GIFunction function, GICallable subclassMember)
+        {
+            var modifiers = function.GetCommonAccessModifiers();
+            var isPublic = modifiers.Any(PublicKeyword);
+            var isProtected = modifiers.Any(ProtectedKeyword);
+            var isInternal = modifiers.Any(InternalKeyword);
+            return (
+                    isPublic
+                    || isProtected
+                    // (internal is only visible in the same assembly)
+                    || isInternal && function.Namespace == subclassMember.Namespace
+                )
+                // (a public one that WithTryMethod() makes private)
+                && !(isPublic && function.ReturnValue.IsNullableStructPointerReturn());
+        }
+
+        // the generated members of the ancestor classes of a callable
+        static IEnumerable<GIFunction> GetInheritedMembers(this GICallable callable)
+        {
+            if (callable.ParentNode is not Class @class)
+            {
+                yield break;
+            }
+            for (var parent = @class.ParentType; parent is not null; parent = parent.ParentType)
+            {
+                foreach (
+                    var x in parent
+                        .Functions.Cast<GIFunction>()
+                        .Concat(parent.Methods)
+                        .Where(x =>
+                            x.ManagedName == callable.ManagedName
+                            && !x.IsPInvokeOnly
+                            && !x.IsNotGenerated()
+                        )
+                )
+                {
+                    yield return x;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Tests if (the declaration of) a callable hides the overload with
+        /// strings of a member of an ancestor class (which needs new).
+        /// </summary>
+        internal static bool HidesInheritedUtf8StringOverload(this GICallable callable) =>
+            callable.TryGetSignature(false) is { } signature
+            && callable
+                .GetInheritedMembers()
+                .Any(x =>
+                    x.HasUtf8StringOverload()
+                    && x.TryGetSignature(true) is { } s
+                    && s.SequenceEqual(signature)
+                );
+
+        /// <summary>
+        /// Gets a method with an overload with strings for parameters that are
+        /// UTF-8 bytes (gs:utf8-length), e.g. TextBuffer.Insert(iter, string)
+        /// for TextBuffer.Insert(iter, ReadOnlySpan&lt;byte&gt;), which
+        /// encodes them as UTF-8 and calls it.
+        /// </summary>
+        internal static IEnumerable<MethodDeclarationSyntax> WithUtf8StringOverload(
+            this GICallable callable,
+            MethodDeclarationSyntax declaration
+        )
+        {
+            yield return declaration;
+
+            if (
+                callable is not GIFunction function
+                || !function.HasUtf8StringOverload()
+                || !declaration.Modifiers.Any(PublicKeyword)
+                // (not of a Try method, see WithTryMethod(), whose signature
+                // is not the one of the callable)
+                || declaration.Identifier.ValueText != callable.ManagedName
+                || !callable.TryGetUtf8StringOverload(
+                    declaration.ParameterList,
+                    out var parameterList,
+                    out var argumentList
+                )
+            )
+            {
+                yield break;
+            }
+
+            var invocation = InvocationExpression(
+                IdentifierName(declaration.Identifier),
+                argumentList
+            );
+            var isVoid =
+                declaration.ReturnType is PredefinedTypeSyntax p && p.Keyword.IsKind(VoidKeyword);
+            // (new for the signature of the overload, not of the method)
+            var modifiers = declaration.Modifiers.Where(x => !x.IsKind(NewKeyword));
+            if (callable.Utf8StringOverloadHidesInherited())
+            {
+                modifiers = modifiers.Append(Token(NewKeyword));
+            }
+            yield return declaration
+                .WithModifiers(TokenList(modifiers))
+                .WithParameterList(parameterList)
+                .WithBody(
+                    Block(isVoid ? ExpressionStatement(invocation) : ReturnStatement(invocation))
+                );
+        }
+
+        /// <summary>
+        /// Gets the overload of a constructor with strings for parameters that
+        /// are UTF-8 bytes (gs:utf8-length), if there are any.
+        /// </summary>
+        internal static IEnumerable<ConstructorDeclarationSyntax> GetUtf8StringOverload(
+            this GICallable callable,
+            ConstructorDeclarationSyntax declaration
+        )
+        {
+            if (
+                callable is not GIFunction function
+                || !function.HasUtf8StringOverload()
+                || !callable.TryGetUtf8StringOverload(
+                    declaration.ParameterList,
+                    out var parameterList,
+                    out var argumentList
+                )
+            )
+            {
+                yield break;
+            }
+
+            yield return declaration
+                .WithParameterList(parameterList)
+                .WithInitializer(ConstructorInitializer(ThisConstructorInitializer, argumentList))
+                .WithBody(Block());
         }
 
         /// <summary>
@@ -374,15 +667,15 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
-            // Callbacks allocate a GCHandle and strings may allocate a
-            // temporary copy, so they go last: marshalling other arguments can
+            // Callbacks allocate a GCHandle and strings (and UTF-8 bytes) may
+            // allocate a temporary copy, so they go last: marshalling other arguments can
             // throw and nothing would free them.
             foreach (
                 var arg in callable
                     .ManagedParameters.Where(x => x.Direction != "out" || x.IsCallerAllocates)
                     .OrderBy(x =>
                         x.Type.Interface is Callback ? 2
-                        : x.IsManagedString() ? 1
+                        : x.IsManagedString() || x.IsUtf8Bytes ? 1
                         : 0
                     )
             )

@@ -137,6 +137,21 @@ namespace GISharp.Test.CodeGen
                           <parameter name="size" transfer-ownership="none"><type name="Missing"/></parameter>
                         </parameters>
                       </glib:signal>
+                      <!-- an extension method (whose overload is not the function) -->
+                      <method name="describe" c:identifier="test_paintable_describe">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </method>
+                      <function name="describe_all" c:identifier="test_paintable_describe_all" gs:managed-name="Describe">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
                       <!-- the getter of a property, which is an extension property -->
                       <method name="get_alignment" c:identifier="test_paintable_get_alignment" glib:get-property="xalign">
                         <return-value transfer-ownership="none"><type name="gfloat" c:type="float"/></return-value>
@@ -412,6 +427,123 @@ namespace GISharp.Test.CodeGen
                           <parameter name="spec" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
                         </parameters>
                       </constructor>
+                      <!-- strings with a length in bytes (gs:utf8-length) -->
+                      <constructor name="new_from_text" c:identifier="test_canvas_new_from_text">
+                        <return-value transfer-ownership="full"><type name="Canvas" c:type="TestCanvas*"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="length"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="length" transfer-ownership="none"><type name="gssize" c:type="gssize"/></parameter>
+                          <parameter name="scale" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </constructor>
+                      <!-- (whose string overload would be Canvas(string spec)) -->
+                      <constructor name="new_from_markup" c:identifier="test_canvas_new_from_markup">
+                        <return-value transfer-ownership="full"><type name="Canvas" c:type="TestCanvas*"/></return-value>
+                        <parameters>
+                          <parameter name="markup" transfer-ownership="none" gs:utf8-length="length"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="length" transfer-ownership="none"><type name="gssize" c:type="gssize"/></parameter>
+                        </parameters>
+                      </constructor>
+                      <method name="insert_near" c:identifier="test_canvas_insert_near">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="canvas" transfer-ownership="none"><type name="Canvas" c:type="TestCanvas*"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                          <parameter name="near" transfer-ownership="none"><type name="Canvas" c:type="TestCanvas*"/></parameter>
+                        </parameters>
+                      </method>
+                      <!-- (a Try method, which has no overload with strings) -->
+                      <method name="find_text" c:identifier="test_canvas_find_text">
+                        <return-value transfer-ownership="none" nullable="1"><type name="Point" c:type="const TestPoint*"/></return-value>
+                        <parameters>
+                          <instance-parameter name="canvas" transfer-ownership="none"><type name="Canvas" c:type="TestCanvas*"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </method>
+                      <!-- (whose overload the one of Board hides) -->
+                      <method name="put" c:identifier="test_canvas_put">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="canvas" transfer-ownership="none"><type name="Canvas" c:type="TestCanvas*"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </method>
+                      <function name="mix" c:identifier="test_canvas_mix">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="a" transfer-ownership="none" gs:utf8-length="a_len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="a_len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                          <parameter name="b" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <!-- (internal and protected, which the ones of Board hide) -->
+                      <function name="inner" c:identifier="test_canvas_inner" gs:access-modifiers="internal">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <function name="locate" c:identifier="test_canvas_locate" gs:access-modifiers="protected">
+                        <return-value transfer-ownership="none" nullable="1"><type name="Point" c:type="const TestPoint*"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <!-- (private, which the one of Board does not hide) -->
+                      <function name="hidden" c:identifier="test_canvas_hidden" gs:access-modifiers="private">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <!-- (whose overload the Try method of Board does not hide) -->
+                      <function name="seek" c:identifier="test_canvas_seek">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </function>
+                      <!-- (whose overload would be the other Tag(string text)) -->
+                      <function name="tag" c:identifier="test_canvas_tag">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="guint" c:type="guint"/></parameter>
+                        </parameters>
+                      </function>
+                      <function name="tag_string" c:identifier="test_canvas_tag_string" gs:managed-name="Tag">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <!-- (a string, which the one of Board hides) -->
+                      <function name="label" c:identifier="test_canvas_label">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <function name="measure" c:identifier="test_canvas_measure">
+                        <return-value transfer-ownership="none"><type name="gint" c:type="gint"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="length"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="length" transfer-ownership="none"><type name="gsize" c:type="gsize"/></parameter>
+                        </parameters>
+                      </function>
+                      <method name="insert" c:identifier="test_canvas_insert">
+                        <return-value transfer-ownership="none"><type name="gboolean" c:type="gboolean"/></return-value>
+                        <parameters>
+                          <instance-parameter name="canvas" transfer-ownership="none"><type name="Canvas" c:type="TestCanvas*"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                          <parameter name="position" direction="inout" caller-allocates="0" transfer-ownership="full"><type name="gint" c:type="gint*"/></parameter>
+                        </parameters>
+                      </method>
                       <function name="make" c:identifier="test_canvas_make">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
@@ -441,6 +573,72 @@ namespace GISharp.Test.CodeGen
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
                           <parameter name="name" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <!-- (hides the string overload of the one of Canvas) -->
+                      <function name="measure" c:identifier="test_board_measure">
+                        <return-value transfer-ownership="none"><type name="gint" c:type="gint"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <!-- (whose string overload hides the one of Canvas) -->
+                      <function name="label" c:identifier="test_board_label">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </function>
+                      <function name="inner" c:identifier="test_board_inner">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </function>
+                      <function name="locate" c:identifier="test_board_locate">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </function>
+                      <function name="hidden" c:identifier="test_board_hidden">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </function>
+                      <function name="seek" c:identifier="test_board_seek">
+                        <return-value transfer-ownership="none" nullable="1"><type name="Point" c:type="const TestPoint*"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <!-- (Canvas has no overload with strings of it) -->
+                      <function name="find_text" c:identifier="test_board_find_text">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </function>
+                      <!-- (hides the overload of the method of Canvas) -->
+                      <method name="put" c:identifier="test_board_put">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="board" transfer-ownership="none"><type name="Board" c:type="TestBoard*"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                        </parameters>
+                      </method>
+                      <!-- (whose overload, not itself, hides the one of Canvas) -->
+                      <function name="mix" c:identifier="test_board_mix">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="a" transfer-ownership="none"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="b" transfer-ownership="none" gs:utf8-length="b_len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="b_len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
                         </parameters>
                       </function>
                       <!-- an out parameter, which the one of the parent is not -->
@@ -547,6 +745,312 @@ namespace GISharp.Test.CodeGen
                         "Loads the length of <paramref name=\"string\"/> bytes of <paramref name=\"string\"/>."
                     )
                 )
+            );
+        }
+
+        [Test]
+        public void TestUtf8Bytes()
+        {
+            var ns = NewNamespace();
+            var canvas = ns.Classes.Single(x => x.GirName == "Canvas");
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var members = strip(Normalize(canvas.GetClassMembers()));
+            // UTF-8 bytes, whose length is the length parameter
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip("public bool Insert(System.ReadOnlySpan<byte> text, ref int position)")
+                )
+            );
+            Assert.That(members, Does.Contain(strip("var len_ = (int)text.Length;")));
+            // (a NUL-terminated copy, for code that reads up to a NUL, which
+            // is "", not NULL, for an empty span)
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "scoped GISharp.Runtime.TemporaryUtf8Bytes textCopy_ = new(text, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);"
+                    )
+                )
+            );
+            Assert.That(members, Does.Contain(strip("var text_ = (byte*)textCopy_.Pointer;")));
+            Assert.That(members, Does.Contain(strip("textCopy_.Dispose();")));
+            Assert.That(members, Does.Not.Contain(strip("textData_")));
+            // and an overload with a string
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "public bool Insert(string text, ref int position)\n{\n    return Insert(System.Text.Encoding.UTF8.GetBytes(text ?? throw new System.ArgumentNullException(nameof(text))), ref position);\n}"
+                    )
+                )
+            );
+            // also of a constructor
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip("public Canvas(System.ReadOnlySpan<byte> text, int scale) : this(")
+                )
+            );
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "public Canvas(string text, int scale) : this(System.Text.Encoding.UTF8.GetBytes(text ?? throw new System.ArgumentNullException(nameof(text))), scale)"
+                    )
+                )
+            );
+            // and of a static method (with a gsize length)
+            Assert.That(
+                members,
+                Does.Contain(strip("public static int Measure(System.ReadOnlySpan<byte> text)"))
+            );
+            Assert.That(members, Does.Contain(strip("var length_ = (nuint)text.Length;")));
+            Assert.That(members, Does.Contain(strip("public static int Measure(string text)")));
+            // (the copy after other arguments, which can throw, so that it is
+            // freed in finally)
+            var insertNear = members[
+                members.IndexOf(
+                    strip(
+                        "public void InsertNear(System.ReadOnlySpan<byte> text, GISharp.Lib.Gen.Canvas near)"
+                    ),
+                    System.StringComparison.Ordinal
+                )..
+            ];
+            Assert.That(
+                insertNear.IndexOf(strip("var near_ ="), System.StringComparison.Ordinal),
+                Is.LessThan(
+                    insertNear.IndexOf(
+                        strip("scoped GISharp.Runtime.TemporaryUtf8Bytes textCopy_"),
+                        System.StringComparison.Ordinal
+                    )
+                )
+            );
+            Assert.That(
+                insertNear.IndexOf(strip("textCopy_ = new"), System.StringComparison.Ordinal),
+                Is.LessThan(insertNear.IndexOf("try{", System.StringComparison.Ordinal))
+            );
+            Assert.That(insertNear, Does.Contain(strip("finally { textCopy_.Dispose(); }")));
+            // new for an overload or a member that hides one of a parent
+            var board = ns.Classes.Single(x => x.GirName == "Board");
+            var boardMembers = strip(Normalize(board.GetClassMembers()));
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("public static new int Measure(string text)"))
+            );
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("public static void Label(System.ReadOnlySpan<byte> text)"))
+            );
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("public static new void Label(string text)"))
+            );
+            // (not for an overload of a Try method, which there is not)
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip("private GISharp.Lib.Gen.Point? FindText(System.ReadOnlySpan<byte> text)")
+                )
+            );
+            Assert.That(members, Does.Not.Contain(strip("FindText(string text)")));
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("public static void FindText(string text)"))
+            );
+            // (of an internal one, and of a protected one that is not a Try
+            // method, which only public ones are)
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("public static new void Inner(string text)"))
+            );
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("public static new void Locate(string text)"))
+            );
+            // (not of a member that a subclass doesn't see)
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("public static void Hidden(string text)"))
+            );
+            // (the private method of a Try method hides it, not the Try method)
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("private static new GISharp.Lib.Gen.Point? Seek(string text)"))
+            );
+            Assert.That(
+                boardMembers,
+                Does.Contain(
+                    strip(
+                        "public static bool TrySeek(string text, out GISharp.Lib.Gen.Point result)"
+                    )
+                )
+            );
+            // (an instance method that hides an overload)
+            Assert.That(boardMembers, Does.Contain(strip("public new void Put(string text)")));
+            // (the overload, not the declaration, hides one)
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("public static void Mix(string a, System.ReadOnlySpan<byte> b)"))
+            );
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("public static new void Mix(string a, string b)"))
+            );
+            // an extension method, whose overload is not taken for the static
+            // function Describe(string text), which has no this parameter
+            var paintable = (Interface)ns.AllTypes.Single(x => x.GirName == "Paintable");
+            var ext = strip(Normalize(paintable.GetExtClassMembers()));
+            Assert.That(
+                ext,
+                Does.Contain(
+                    strip(
+                        "public static void Describe(this GISharp.Lib.Gen.IPaintable paintable, string text)"
+                    )
+                )
+            );
+            // but not one that another member has, which would not compile
+            // (also of a function, with a guint length)
+            Assert.That(
+                members,
+                Does.Contain(strip("public static void Tag(System.ReadOnlySpan<byte> text)"))
+            );
+            Assert.That(members, Does.Contain(strip("var len_ = (uint)text.Length;")));
+            Assert.That(
+                System.Text.RegularExpressions.Regex.Count(
+                    members,
+                    System.Text.RegularExpressions.Regex.Escape(
+                        strip("public static void Tag(string text)")
+                    )
+                ),
+                Is.EqualTo(1)
+            );
+            Assert.That(
+                members,
+                Does.Contain(strip("public Canvas(System.ReadOnlySpan<byte> markup) : this("))
+            );
+            Assert.That(members, Does.Not.Contain(strip("public Canvas(string markup)")));
+            Assert.That(members, Does.Contain(strip("public Canvas(string spec)")));
+        }
+
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "callback"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none' nullable='1'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gdouble'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='size' transfer-ownership='none'><type name='utf8'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter><parameter name='callback' transfer-ownership='none' scope='async'><type name='Gio.AsyncReadyCallback' c:type='GAsyncReadyCallback'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='full'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' direction='out' transfer-ownership='full'><type name='gint'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='a' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='b' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='data' transfer-ownership='none'><array length='2'><type name='guint8'/></array></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='glong'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "virtual-method"
+        )]
+        [TestCase(
+            "<instance-parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></instance-parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "method"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "function",
+            "glib:finish-func='f_finish'"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' gs:default='default' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' gs:params='1' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "function"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "function",
+            "gs:async='1'"
+        )]
+        [TestCase(
+            "<parameter name='text' gs:utf8-length='len' transfer-ownership='none' direction='inout'><type name='utf8'/></parameter><parameter name='len' transfer-ownership='none'><type name='gint'/></parameter>",
+            "function"
+        )]
+        public void TestUtf8LengthThatIsNotSupported(
+            string parameters,
+            string element,
+            string attributes = ""
+        )
+        {
+            var gir = XDocument.Parse(
+                $"""
+                <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0"
+                            xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
+                  <namespace name="Bad" version="1.0" shared-library="libbad.so.0" c:identifier-prefixes="Bad" c:symbol-prefixes="bad">
+                    <{element} name="f" c:identifier="bad_f" {attributes}>
+                      <return-value transfer-ownership="none"><type name="none"/></return-value>
+                      <parameters>{parameters}</parameters>
+                    </{element}>
+                  </namespace>
+                </repository>
+                """
+            );
+            Assert.That(
+                () => gir.ApplyBuiltinFixup(),
+                Throws.TypeOf<System.NotSupportedException>()
+            );
+        }
+
+        [Test]
+        public void TestUtf8LengthOfReturnValue()
+        {
+            var gir = XDocument.Parse(
+                """
+                <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
+                  <namespace name="Bad" version="1.0" shared-library="libbad.so.0" c:identifier-prefixes="Bad" c:symbol-prefixes="bad">
+                    <function name="f" c:identifier="bad_f">
+                      <return-value transfer-ownership="none" gs:utf8-length="len"><type name="utf8"/></return-value>
+                      <parameters><parameter name="len" transfer-ownership="none"><type name="gint"/></parameter></parameters>
+                    </function>
+                  </namespace>
+                </repository>
+                """
+            );
+            // (not ignored)
+            Assert.That(
+                () => gir.ApplyBuiltinFixup(),
+                Throws.TypeOf<System.NotSupportedException>()
             );
         }
 
