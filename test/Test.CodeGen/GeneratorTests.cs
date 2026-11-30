@@ -136,6 +136,26 @@ namespace GISharp.Test.CodeGen
                           <parameter name="point" transfer-ownership="none"><type name="Point" c:type="TestPoint"/></parameter>
                         </parameters>
                       </virtual-method>
+                      <!-- structs, which a signal gets by reference (no c:type) -->
+                      <glib:signal name="moved" when="last">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="point" transfer-ownership="none"><type name="Point"/></parameter>
+                        </parameters>
+                      </glib:signal>
+                      <virtual-method name="placed">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                          <parameter name="point" transfer-ownership="none"><type name="Point" c:type="const TestPoint*"/></parameter>
+                        </parameters>
+                      </virtual-method>
+                      <glib:signal name="placed" when="last">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="point" transfer-ownership="none"><type name="Point"/></parameter>
+                        </parameters>
+                      </glib:signal>
                       <glib:signal name="invalidate" when="last">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                       </glib:signal>
@@ -353,6 +373,22 @@ namespace GISharp.Test.CodeGen
                         <parameters>
                           <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
                           <parameter name="point" direction="inout" caller-allocates="1" transfer-ownership="none"><type name="Point" c:type="TestPoint*"/></parameter>
+                        </parameters>
+                      </method>
+                      <!-- a struct that can be NULL -->
+                      <method name="nudge" c:identifier="test_texture_nudge">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="by" transfer-ownership="none" nullable="1"><type name="Point" c:type="const TestPoint*"/></parameter>
+                        </parameters>
+                      </method>
+                      <!-- (one that is not const, which the callee may set, is ref) -->
+                      <method name="shove" c:identifier="test_texture_shove">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="texture" transfer-ownership="none"><type name="Texture" c:type="TestTexture*"/></instance-parameter>
+                          <parameter name="by" transfer-ownership="none" nullable="1"><type name="Point" c:type="TestPoint*"/></parameter>
                         </parameters>
                       </method>
                       <!-- pointers to a struct, which can be NULL, and which can't -->
@@ -1211,6 +1247,64 @@ namespace GISharp.Test.CodeGen
         }
 
         [Test]
+        public void TestStructInSignal()
+        {
+            var ns = NewNamespace();
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var paintable = (Interface)ns.AllTypes.Single(x => x.GirName == "Paintable");
+            var members = strip(Normalize(paintable.GetInterfaceMembers()));
+            // by reference, the one of the caller (no c:type, which is not
+            // const)
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "public delegate void MovedSignalHandler(GISharp.Lib.Gen.IPaintable paintable, ref GISharp.Lib.Gen.Point point);"
+                    )
+                )
+            );
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "ref var point = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gen.Point>(point_);"
+                    )
+                )
+            );
+            Assert.That(members, Does.Contain(strip("(paintable, ref point);")));
+            // in, if the one of its virtual method is const (gs:const)
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "public delegate void PlacedSignalHandler(GISharp.Lib.Gen.IPaintable paintable, in GISharp.Lib.Gen.Point point);"
+                    )
+                )
+            );
+        }
+
+        [Test]
+        public void TestNullableStructPointer()
+        {
+            var ns = NewNamespace();
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            var members = strip(Normalize(texture.GetClassMembers()));
+            // a nullable value (a reference can't be null), a pointer to a
+            // copy, or NULL
+            Assert.That(
+                members,
+                Does.Contain(strip("public void Nudge(GISharp.Lib.Gen.Point? by)"))
+            );
+            Assert.That(members, Does.Contain(strip("var byValue_ = by.GetValueOrDefault();")));
+            Assert.That(members, Does.Contain(strip("var by_ = by.HasValue ? &byValue_ : null;")));
+            Assert.That(
+                members,
+                Does.Contain(strip("public void Shove(ref GISharp.Lib.Gen.Point by)"))
+            );
+        }
+
+        [Test]
         public void TestConstructorOfAbstractClass()
         {
             var ns = NewNamespace();
@@ -1646,11 +1740,10 @@ namespace GISharp.Test.CodeGen
                 members,
                 Does.Contain(strip("public void GetOrigin(out GISharp.Lib.Gen.Point origin)"))
             );
-            // the callee gets the caller's variable, which is cleared first (it
-            // has a value if the caller used it before, e.g. an initialized
-            // GValue)
+            // the callee gets the caller's variable, which is not cleared
+            // (only a GValue), since it can be the same variable as an in one
             var clear = members.IndexOf(
-                strip("origin = default;"),
+                strip("System.Runtime.CompilerServices.Unsafe.SkipInit(out origin);"),
                 System.StringComparison.Ordinal
             );
             var call = members.IndexOf(

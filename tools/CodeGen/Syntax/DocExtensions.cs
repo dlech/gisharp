@@ -428,6 +428,11 @@ namespace GISharp.CodeGen.Syntax
                 var type = arg.GetSpecializedManagedType();
 
                 var result = type.ToString();
+                // (a struct that can be NULL is a nullable value)
+                if (arg.IsNullableValueTypePointer())
+                {
+                    result = $"System.Nullable{{{result}}}";
+                }
 
                 // see rules at https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/documentation-comments#id-string-format
                 // Roslyn compiler doesn't seem to follow these rules
@@ -441,7 +446,7 @@ namespace GISharp.CodeGen.Syntax
                 }
                 if (arg.Direction == "in" && arg.IsByRefValueType())
                 {
-                    if (arg.Type.CType.Contains("const"))
+                    if (arg.IsConstPointer())
                     {
                         result = "in " + result;
                     }

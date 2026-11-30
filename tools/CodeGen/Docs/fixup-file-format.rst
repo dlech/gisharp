@@ -125,6 +125,17 @@ Attributes
     Values
         ``1`` (true), ``0`` (false)
 
+``gs:const``
+    Description
+        Says that a pointer ``parameter`` is const (or not, ``0``), which
+        its ``c:type`` doesn't say (e.g. of a signal, which has none, or of
+        a ``GtkTreeIter`` that the callee only reads), e.g. a struct that is
+        ``in`` (not ``ref``). The parameters of a signal get it from the
+        ones of its virtual method (the class handler), if it has one (by
+        its ``gs:const``, else its ``c:type``), unless it is set on them.
+    Values
+        ``1`` (true), ``0`` (false)
+
 ``gs:to-string``
     Description
         Indicates that a method fits the .NET ToString() pattern (e.g. it will

@@ -137,9 +137,7 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         internal static bool IsComparable(this Function function) =>
             function.IsCompare
-            && !function.ManagedParameters.Any(x =>
-                x.IsByRefValueType() && !(x.Type.CType?.Contains("const") ?? false)
-            );
+            && !function.ManagedParameters.Any(x => x.IsByRefValueType() && !x.IsConstPointer());
 
         /// <summary>
         /// Appends base types for interfaces implemented by functions to a class

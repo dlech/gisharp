@@ -594,9 +594,7 @@ namespace GISharp.CodeGen.Syntax
                     var @ref =
                         arg.Direction == "inout"
                         || (
-                            arg.Direction == "in"
-                            && arg.IsByRefValueType()
-                            && !arg.Type.CType.Contains("const")
+                            arg.Direction == "in" && arg.IsByRefValueType() && !arg.IsConstPointer()
                         )
                             ? "ref "
                             : "";

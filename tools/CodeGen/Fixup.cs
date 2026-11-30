@@ -1103,6 +1103,59 @@ namespace GISharp.CodeGen
                 element.Element(gi + "parameters").Add(errorElement);
             }
 
+            // a parameter of a signal (which has no c:type) is const if the one
+            // of its virtual method (the class handler) is (gs:const), e.g. the
+            // start of GtkTextBuffer::apply-tag
+
+            foreach (var signal in document.Descendants(glib + "signal"))
+            {
+                var name = signal.Attribute("name").AsString("").Replace('-', '_');
+                var virtualMethod = signal
+                    .Parent.Elements(gi + "virtual-method")
+                    .FirstOrDefault(x => x.Attribute("name").AsString() == name);
+                var signalParameters = signal
+                    .Element(gi + "parameters")
+                    ?.Elements(gi + "parameter")
+                    .ToList()
+                    ?? [];
+                var methodParameters = virtualMethod
+                    ?.Element(gi + "parameters")
+                    ?.Elements(gi + "parameter")
+                    .ToList()
+                    ?? [];
+                if (signalParameters.Count != methodParameters.Count)
+                {
+                    continue;
+                }
+                for (var i = 0; i < signalParameters.Count; i++)
+                {
+                    // (gs:const of the virtual method, by a fixup, else its c:type)
+                    var isConst = methodParameters[i].Attribute(gs + "const") is { } methodConst
+                        ? methodConst.AsBool()
+                        : methodParameters[i]
+                            .Element(gi + "type")
+                            ?.Attribute(c + "type")
+                            ?.Value.StartsWith("const ", StringComparison.Ordinal)
+                            ?? false;
+                    if (
+                        // (not one that a fixup set)
+                        signalParameters[i].Attribute(gs + "const")
+                            is null
+                        // (the same parameter, by its type)
+                        && signalParameters[i].Element(gi + "type")?.Attribute("name").AsString()
+                            == methodParameters[i]
+                                .Element(gi + "type")
+                                ?.Attribute("name")
+                                .AsString()
+                        && signalParameters[i].Element(gi + "type")?.Attribute(c + "type") is null
+                        && isConst
+                    )
+                    {
+                        signalParameters[i].SetAttributeValue(gs + "const", "1");
+                    }
+                }
+            }
+
             // add instance parameter and user data parameter for signals
 
             foreach (var element in document.Descendants(glib + "signal"))

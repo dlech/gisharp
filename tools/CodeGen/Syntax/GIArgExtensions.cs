@@ -283,8 +283,7 @@ namespace GISharp.CodeGen.Syntax
                 }
                 else if (arg.Direction == "in" && arg.IsByRefValueType())
                 {
-                    // TODO: make const and attribute on its own so it can be overridden
-                    if (arg.Type.CType.Contains("const"))
+                    if (arg.IsConstPointer())
                     {
                         yield return Token(InKeyword);
                     }
@@ -300,7 +299,11 @@ namespace GISharp.CodeGen.Syntax
                 .WithModifiers(TokenList(getModifiers()))
                 .WithType(ParseTypeName(type));
 
-            if (
+            if (managed && arg.IsNullableValueTypePointer())
+            {
+                syntax = syntax.WithType(NullableType(syntax.Type));
+            }
+            else if (
                 arg.IsNullable
                 && !arg.Type.IsValueType()
                 && !type.Contains('*')
@@ -320,6 +323,18 @@ namespace GISharp.CodeGen.Syntax
             }
             return syntax;
         }
+
+        /// <summary>
+        /// Tests if an argument is a pointer to const (e.g. an in parameter
+        /// that is a const struct, which is in, not ref), by gs:const, e.g.
+        /// of a signal, which has no c:type (which the fixup sets from the
+        /// virtual method of the signal), or of one that the callee only
+        /// reads though its c:type isn't const (a fixup), else its c:type.
+        /// </summary>
+        internal static bool IsConstPointer(this GIArg arg) =>
+            arg.Element.Attribute(gs + "const") is { } @const
+                ? @const.AsBool()
+                : arg.Type.CType?.Contains("const", StringComparison.Ordinal) ?? false;
 
         public static ArgumentSyntax GetArgument(
             this GIArg arg,
@@ -342,7 +357,7 @@ namespace GISharp.CodeGen.Syntax
                 }
                 else if (arg.Direction == "in" && arg.IsByRefValueType())
                 {
-                    if (!arg.Type.CType.Contains("const"))
+                    if (!arg.IsConstPointer())
                     {
                         expression = $"ref {expression}";
                     }
@@ -671,8 +686,17 @@ namespace GISharp.CodeGen.Syntax
                         // before, but an out parameter is for the callee to
                         // fill in, e.g. an empty GValue for
                         // gtk_tree_model_get_value(), which initializes it (a
-                        // function that needs a value is inout, with a fixup)
-                        statements.Add(ParseStatement($"{arg.ManagedName} = default;\n"));
+                        // function that needs a value is inout, with a fixup);
+                        // another struct is not cleared, since it can be the
+                        // same variable as an in one, e.g. the match start of
+                        // gtk_text_iter_forward_search() (which C allows)
+                        statements.Add(
+                            ParseStatement(
+                                arg.Type.GetManagedType() == "GISharp.Lib.GObject.Value"
+                                    ? $"{arg.ManagedName} = default;\n"
+                                    : $"System.Runtime.CompilerServices.Unsafe.SkipInit(out {arg.ManagedName});\n"
+                            )
+                        );
                     }
                     fixedStatement = FixedStatement(
                         VariableDeclaration(ParseTypeName($"{unmanagedType}*"))
@@ -703,6 +727,20 @@ namespace GISharp.CodeGen.Syntax
                                     )
                             ),
                         Block()
+                    );
+                }
+                else if (arg.IsNullableValueTypePointer())
+                {
+                    // a pointer to a copy, or NULL for null
+                    expressions.Add(
+                        ParseExpression(
+                            $"var {arg.ManagedName}Value_ = {arg.ManagedName}.GetValueOrDefault()"
+                        )
+                    );
+                    expressions.Add(
+                        ParseExpression(
+                            $"{@var}{unmanagedName} = {arg.ManagedName}.HasValue ? &{arg.ManagedName}Value_ : null"
+                        )
                     );
                 }
                 else if (unmanagedType.Contains('*'))
@@ -1001,6 +1039,15 @@ namespace GISharp.CodeGen.Syntax
                         )
                     );
                 }
+                else if (arg.IsNullableValueTypePointer())
+                {
+                    // a copy, or null for NULL
+                    expressions.Add(
+                        ParseExpression(
+                            $"{@var}{arg.ManagedName} = {arg.ManagedName}_ is null ? null : ({type}?)(*{arg.ManagedName}_)"
+                        )
+                    );
+                }
                 else
                 {
                     expressions.Add(
@@ -1218,7 +1265,38 @@ namespace GISharp.CodeGen.Syntax
                 return false;
             }
 
+            // (a reference can't be null, so one that can be NULL is a
+            // nullable value, see IsNullableValueTypePointer())
+            if (arg.IsNullableValueTypePointer())
+            {
+                return false;
+            }
+
             return true;
         }
+
+        /// <summary>
+        /// Tests if an argument is an in pointer to a const struct that can be
+        /// NULL (e.g. the parent GtkTreeIter of gtk_tree_store_append(), by
+        /// gs:const), or one that managed code implements (a callback,
+        /// virtual method or signal), which is a nullable value (a copy, or
+        /// NULL), since a reference can't be null. (One that is not const of a
+        /// function, method or constructor is ref, so it can't be NULL.)
+        /// </summary>
+        public static bool IsNullableValueTypePointer(this GIArg arg) =>
+            arg.IsNullable
+            && arg.Direction == "in"
+            && arg is not ReturnValue
+            && arg.Type.IsValueType()
+            && arg.Type.IsPointer
+            && arg.Type.Interface is Record
+            && arg.Type.GetUnmanagedType() != "System.IntPtr"
+            // (only a const one, which the callee doesn't set, since it gets a
+            // copy, e.g. a GtkTreeIter that it only reads, see gs:const; or
+            // one that managed code implements, which can't get NULL as a
+            // reference, e.g. the iter of GtkTreeModel::iter_n_children())
+            && (arg.IsConstPointer() || arg.Callable is Callback or VirtualMethod or Signal)
+            // (not a GValue, a copy of which shares its data)
+            && arg.Type.GetManagedType() != "GISharp.Lib.GObject.Value";
     }
 }
