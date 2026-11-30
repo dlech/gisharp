@@ -1,0 +1,7 @@
+
+# the value of GtkDropTarget::drop is const (a const GValue*), which it has no
+# virtual method to get from (in, not ref)
+- !set-attribute
+  name: gs:const
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='DropTarget']/glib:signal[@name='drop']/gi:parameters/gi:parameter[@name='value']
