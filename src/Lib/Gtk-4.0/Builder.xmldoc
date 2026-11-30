@@ -432,6 +432,9 @@ the string to parse
 <exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
+<exception cref="System.ArgumentException">
+<paramref name="buffer"/> is empty (or starts with a NUL byte)
+</exception>
 </member>
 
 <member name='Builder.ExtendWithTemplate(GISharp.Lib.GObject.Object,GISharp.Runtime.GType,string)'>
@@ -456,6 +459,9 @@ the string to parse
 </param>
 <exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
+</exception>
+<exception cref="System.ArgumentException">
+<paramref name="buffer"/> is empty (or starts with a NUL byte)
 </exception>
 </member>
 
