@@ -9,10 +9,10 @@ namespace GISharp.Lib.GObject
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="ObjectConstructParam.xmldoc" path="declaration/member[@name='ObjectConstructParam.pspec']/*" />
-        private readonly GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec;
+        private GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec;
 
         /// <include file="ObjectConstructParam.xmldoc" path="declaration/member[@name='ObjectConstructParam.value']/*" />
-        private readonly GISharp.Lib.GObject.Value* value;
+        private GISharp.Lib.GObject.Value* value;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

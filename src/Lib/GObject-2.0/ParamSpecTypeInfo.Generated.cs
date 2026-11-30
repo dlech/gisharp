@@ -9,16 +9,16 @@ namespace GISharp.Lib.GObject
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="ParamSpecTypeInfo.xmldoc" path="declaration/member[@name='ParamSpecTypeInfo.instanceSize']/*" />
-        private readonly ushort instanceSize;
+        private ushort instanceSize;
 
         /// <include file="ParamSpecTypeInfo.xmldoc" path="declaration/member[@name='ParamSpecTypeInfo.nPreallocs']/*" />
-        private readonly ushort nPreallocs;
+        private ushort nPreallocs;
 
         /// <include file="ParamSpecTypeInfo.xmldoc" path="declaration/member[@name='ParamSpecTypeInfo.instanceInit']/*" />
         private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*, void> instanceInit;
 
         /// <include file="ParamSpecTypeInfo.xmldoc" path="declaration/member[@name='ParamSpecTypeInfo.valueType']/*" />
-        private readonly GISharp.Runtime.GType valueType;
+        private GISharp.Runtime.GType valueType;
 
         /// <include file="ParamSpecTypeInfo.xmldoc" path="declaration/member[@name='ParamSpecTypeInfo.finalize']/*" />
         private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*, void> finalize;

@@ -11,13 +11,13 @@ namespace GISharp.Lib.GLib
         internal static readonly GISharp.Runtime.GType _GType = g_pollfd_get_type();
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="PollFD.xmldoc" path="declaration/member[@name='PollFD.fd']/*" />
-        private readonly int fd;
+        private int fd;
 
         /// <include file="PollFD.xmldoc" path="declaration/member[@name='PollFD.events']/*" />
-        private readonly ushort events;
+        private ushort events;
 
         /// <include file="PollFD.xmldoc" path="declaration/member[@name='PollFD.revents']/*" />
-        private readonly ushort revents;
+        private ushort revents;
 #pragma warning restore CS0169, CS0414, CS0649
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */

@@ -17,10 +17,10 @@ namespace GISharp.Lib.Gio
         {
 #pragma warning disable CS0169, CS0414, CS0649
             /// <include file="FileAttributeInfoList.xmldoc" path="declaration/member[@name='UnmanagedStruct.Infos']/*" />
-            public readonly GISharp.Lib.Gio.FileAttributeInfo* Infos;
+            public GISharp.Lib.Gio.FileAttributeInfo* Infos;
 
             /// <include file="FileAttributeInfoList.xmldoc" path="declaration/member[@name='UnmanagedStruct.NInfos']/*" />
-            public readonly int NInfos;
+            public int NInfos;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 

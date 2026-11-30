@@ -11,39 +11,39 @@ namespace GISharp.Lib.GObject
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="_Value__data__union.xmldoc" path="declaration/member[@name='_Value__data__union.vInt']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly int vInt;
+        private int vInt;
 
         /// <include file="_Value__data__union.xmldoc" path="declaration/member[@name='_Value__data__union.vUint']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly uint vUint;
+        private uint vUint;
 
         /// <include file="_Value__data__union.xmldoc" path="declaration/member[@name='_Value__data__union.vLong']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly System.Runtime.InteropServices.CLong vLong;
+        private System.Runtime.InteropServices.CLong vLong;
 
         /// <include file="_Value__data__union.xmldoc" path="declaration/member[@name='_Value__data__union.vUlong']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly System.Runtime.InteropServices.CULong vUlong;
+        private System.Runtime.InteropServices.CULong vUlong;
 
         /// <include file="_Value__data__union.xmldoc" path="declaration/member[@name='_Value__data__union.vInt64']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly long vInt64;
+        private long vInt64;
 
         /// <include file="_Value__data__union.xmldoc" path="declaration/member[@name='_Value__data__union.vUint64']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly ulong vUint64;
+        private ulong vUint64;
 
         /// <include file="_Value__data__union.xmldoc" path="declaration/member[@name='_Value__data__union.vFloat']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly float vFloat;
+        private float vFloat;
 
         /// <include file="_Value__data__union.xmldoc" path="declaration/member[@name='_Value__data__union.vDouble']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly double vDouble;
+        private double vDouble;
 
         /// <include file="_Value__data__union.xmldoc" path="declaration/member[@name='_Value__data__union.vPointer']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly System.IntPtr vPointer;
+        private System.IntPtr vPointer;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

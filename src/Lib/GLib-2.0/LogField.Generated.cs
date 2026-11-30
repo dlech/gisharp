@@ -10,13 +10,13 @@ namespace GISharp.Lib.GLib
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="LogField.xmldoc" path="declaration/member[@name='LogField.key']/*" />
-        private readonly byte* key;
+        private byte* key;
 
         /// <include file="LogField.xmldoc" path="declaration/member[@name='LogField.value']/*" />
-        private readonly System.IntPtr value;
+        private System.IntPtr value;
 
         /// <include file="LogField.xmldoc" path="declaration/member[@name='LogField.length']/*" />
-        private readonly nint length;
+        private nint length;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

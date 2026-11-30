@@ -92,6 +92,36 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropSignalHandler']/*" />
+        public delegate bool DropSignalHandler(GISharp.Lib.Gtk.DropTarget dropTarget, ref GISharp.Lib.GObject.Value value, double x, double y);
+
+        /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropTarget.DropSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("drop", When = GISharp.Runtime.EmissionStage.Last)]
+        public event DropSignalHandler DropSignal { add => AddEventSignalHandler("drop", value); remove => RemoveEventSignalHandler("drop", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static GISharp.Runtime.Boolean ManagedDropSignalHandler(GISharp.Lib.Gtk.DropTarget.UnmanagedStruct* dropTarget_, GISharp.Lib.GObject.Value* value_, double x_, double y_, System.IntPtr userData_)
+        {
+            try
+            {
+                var dropTarget = GISharp.Lib.Gtk.DropTarget.GetInstance<GISharp.Lib.Gtk.DropTarget>((System.IntPtr)dropTarget_, GISharp.Runtime.Transfer.None)!;
+                ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
+                var x = (double)x_;
+                var y = (double)y_;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                var ret = ((DropSignalHandler)userData.Callback)(dropTarget, ref value, x, y);
+                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                return ret_;
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+
+            return default(GISharp.Runtime.Boolean);
+        }
+
         /// <include file="DropTarget.xmldoc" path="declaration/member[@name='EnterSignalHandler']/*" />
         public delegate GISharp.Lib.Gdk.DragAction EnterSignalHandler(GISharp.Lib.Gtk.DropTarget dropTarget, double x, double y);
 

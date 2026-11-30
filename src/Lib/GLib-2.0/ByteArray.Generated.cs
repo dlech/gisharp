@@ -17,10 +17,10 @@ namespace GISharp.Lib.GLib
         {
 #pragma warning disable CS0169, CS0414, CS0649
             /// <include file="ByteArray.xmldoc" path="declaration/member[@name='UnmanagedStruct.Data']/*" />
-            public readonly byte* Data;
+            public byte* Data;
 
             /// <include file="ByteArray.xmldoc" path="declaration/member[@name='UnmanagedStruct.Len']/*" />
-            public readonly uint Len;
+            public uint Len;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 

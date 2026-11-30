@@ -9,25 +9,25 @@ namespace GISharp.Lib.GLib
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="OptionEntry.xmldoc" path="declaration/member[@name='OptionEntry.longName']/*" />
-        private readonly byte* longName;
+        private byte* longName;
 
         /// <include file="OptionEntry.xmldoc" path="declaration/member[@name='OptionEntry.shortName']/*" />
-        private readonly sbyte shortName;
+        private sbyte shortName;
 
         /// <include file="OptionEntry.xmldoc" path="declaration/member[@name='OptionEntry.flags']/*" />
-        private readonly int flags;
+        private int flags;
 
         /// <include file="OptionEntry.xmldoc" path="declaration/member[@name='OptionEntry.arg']/*" />
-        private readonly GISharp.Lib.GLib.OptionArg arg;
+        private GISharp.Lib.GLib.OptionArg arg;
 
         /// <include file="OptionEntry.xmldoc" path="declaration/member[@name='OptionEntry.argData']/*" />
-        private readonly System.IntPtr argData;
+        private System.IntPtr argData;
 
         /// <include file="OptionEntry.xmldoc" path="declaration/member[@name='OptionEntry.description']/*" />
-        private readonly byte* description;
+        private byte* description;
 
         /// <include file="OptionEntry.xmldoc" path="declaration/member[@name='OptionEntry.argDescription']/*" />
-        private readonly byte* argDescription;
+        private byte* argDescription;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

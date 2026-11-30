@@ -10,10 +10,10 @@ namespace GISharp.Lib.Gio
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="OutputVector.xmldoc" path="declaration/member[@name='OutputVector.buffer']/*" />
-        private readonly System.IntPtr buffer;
+        private System.IntPtr buffer;
 
         /// <include file="OutputVector.xmldoc" path="declaration/member[@name='OutputVector.size']/*" />
-        private readonly nuint size;
+        private nuint size;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

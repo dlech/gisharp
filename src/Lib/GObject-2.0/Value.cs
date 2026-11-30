@@ -736,7 +736,7 @@ namespace GISharp.Lib.GObject
             return new Value(GType.Variant, value);
         }
 
-        partial void CheckGetBooleanArgs()
+        readonly partial void CheckGetBooleanArgs()
         {
             AssertType(GType.Boolean);
         }
@@ -777,7 +777,7 @@ namespace GISharp.Lib.GObject
             }
         }
 
-        partial void CheckGetDoubleArgs()
+        readonly partial void CheckGetDoubleArgs()
         {
             AssertType(GType.Double);
         }
@@ -787,7 +787,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Double);
         }
 
-        partial void CheckGetEnumArgs()
+        readonly partial void CheckGetEnumArgs()
         {
             AssertType(GType.Enum);
         }
@@ -797,7 +797,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Enum);
         }
 
-        partial void CheckGetFlagsArgs()
+        readonly partial void CheckGetFlagsArgs()
         {
             AssertType(GType.Flags);
         }
@@ -807,7 +807,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Flags);
         }
 
-        partial void CheckGetFloatArgs()
+        readonly partial void CheckGetFloatArgs()
         {
             AssertType(GType.Float);
         }
@@ -817,7 +817,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Float);
         }
 
-        partial void CheckGetGTypeArgs()
+        readonly partial void CheckGetGTypeArgs()
         {
             AssertType(GType.Type);
         }
@@ -827,7 +827,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Type);
         }
 
-        partial void CheckGetIntArgs()
+        readonly partial void CheckGetIntArgs()
         {
             AssertType(GType.Int);
         }
@@ -837,7 +837,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Int);
         }
 
-        partial void CheckGetInt64Args()
+        readonly partial void CheckGetInt64Args()
         {
             AssertType(GType.Int64);
         }
@@ -847,7 +847,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Int64);
         }
 
-        partial void CheckGetLongArgs()
+        readonly partial void CheckGetLongArgs()
         {
             AssertType(GType.Long);
         }
@@ -857,7 +857,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Long);
         }
 
-        partial void CheckGetObjectArgs()
+        readonly partial void CheckGetObjectArgs()
         {
             AssertType(GType.Object);
         }
@@ -867,7 +867,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Object);
         }
 
-        partial void CheckGetParamArgs()
+        readonly partial void CheckGetParamArgs()
         {
             AssertType(GType.Param);
         }
@@ -877,7 +877,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Param);
         }
 
-        partial void CheckGetPointerArgs()
+        readonly partial void CheckGetPointerArgs()
         {
             AssertType(GType.Pointer);
         }
@@ -887,7 +887,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Pointer);
         }
 
-        partial void CheckGetCharArgs()
+        readonly partial void CheckGetCharArgs()
         {
             AssertType(GType.Char);
         }
@@ -897,7 +897,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.Char);
         }
 
-        partial void CheckGetStringArgs()
+        readonly partial void CheckGetStringArgs()
         {
             AssertType(GType.String);
         }
@@ -907,7 +907,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.String);
         }
 
-        partial void CheckGetUCharArgs()
+        readonly partial void CheckGetUCharArgs()
         {
             AssertType(GType.UChar);
         }
@@ -917,7 +917,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.UChar);
         }
 
-        partial void CheckGetUIntArgs()
+        readonly partial void CheckGetUIntArgs()
         {
             AssertType(GType.UInt);
         }
@@ -927,7 +927,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.UInt);
         }
 
-        partial void CheckGetUInt64Args()
+        readonly partial void CheckGetUInt64Args()
         {
             AssertType(GType.UInt64);
         }
@@ -937,7 +937,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.UInt64);
         }
 
-        partial void CheckGetULongArgs()
+        readonly partial void CheckGetULongArgs()
         {
             AssertType(GType.ULong);
         }
@@ -947,7 +947,7 @@ namespace GISharp.Lib.GObject
             AssertType(GType.ULong);
         }
 
-        partial void CheckGetVariantArgs()
+        readonly partial void CheckGetVariantArgs()
         {
             AssertType(GType.Variant);
         }
@@ -990,7 +990,7 @@ namespace GISharp.Lib.GObject
             }
         }
 
-        partial void CheckTransformArgs(ref Value destValue)
+        readonly partial void CheckTransformArgs(ref Value destValue)
         {
             AssertInitialized();
         }
@@ -1047,7 +1047,7 @@ namespace GISharp.Lib.GObject
             Set(value);
         }
 
-        void AssertType(GType type)
+        readonly void AssertType(GType type)
         {
             AssertInitialized();
             if (!gType.IsA(type))
@@ -1057,7 +1057,7 @@ namespace GISharp.Lib.GObject
             }
         }
 
-        void AssertInitialized()
+        readonly void AssertInitialized()
         {
             if (gType == GType.Invalid)
             {

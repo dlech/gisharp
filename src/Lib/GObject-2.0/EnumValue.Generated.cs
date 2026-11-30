@@ -9,13 +9,13 @@ namespace GISharp.Lib.GObject
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="EnumValue.xmldoc" path="declaration/member[@name='EnumValue.value']/*" />
-        private readonly int value;
+        private int value;
 
         /// <include file="EnumValue.xmldoc" path="declaration/member[@name='EnumValue.valueName']/*" />
-        private readonly byte* valueName;
+        private byte* valueName;
 
         /// <include file="EnumValue.xmldoc" path="declaration/member[@name='EnumValue.valueNick']/*" />
-        private readonly byte* valueNick;
+        private byte* valueNick;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

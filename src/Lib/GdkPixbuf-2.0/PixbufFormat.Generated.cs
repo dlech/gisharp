@@ -18,31 +18,31 @@ namespace GISharp.Lib.GdkPixbuf
         {
 #pragma warning disable CS0169, CS0414, CS0649
             /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='UnmanagedStruct.Name']/*" />
-            public readonly byte* Name;
+            public byte* Name;
 
             /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='UnmanagedStruct.Signature']/*" />
-            public readonly GISharp.Lib.GdkPixbuf.PixbufModulePattern* Signature;
+            public GISharp.Lib.GdkPixbuf.PixbufModulePattern* Signature;
 
             /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='UnmanagedStruct.Domain']/*" />
-            public readonly byte* Domain;
+            public byte* Domain;
 
             /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='UnmanagedStruct.Description']/*" />
-            public readonly byte* Description;
+            public byte* Description;
 
             /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='UnmanagedStruct.MimeTypes']/*" />
-            public readonly byte** MimeTypes;
+            public byte** MimeTypes;
 
             /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='UnmanagedStruct.Extensions']/*" />
-            public readonly byte** Extensions;
+            public byte** Extensions;
 
             /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='UnmanagedStruct.Flags']/*" />
-            public readonly uint Flags;
+            public uint Flags;
 
             /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='UnmanagedStruct.Disabled']/*" />
-            public readonly GISharp.Runtime.Boolean Disabled;
+            public GISharp.Runtime.Boolean Disabled;
 
             /// <include file="PixbufFormat.xmldoc" path="declaration/member[@name='UnmanagedStruct.License']/*" />
-            public readonly byte* License;
+            public byte* License;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 

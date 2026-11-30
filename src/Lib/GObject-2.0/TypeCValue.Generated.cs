@@ -11,23 +11,23 @@ namespace GISharp.Lib.GObject
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="TypeCValue.xmldoc" path="declaration/member[@name='TypeCValue.vInt']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly int vInt;
+        private int vInt;
 
         /// <include file="TypeCValue.xmldoc" path="declaration/member[@name='TypeCValue.vLong']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly System.Runtime.InteropServices.CLong vLong;
+        private System.Runtime.InteropServices.CLong vLong;
 
         /// <include file="TypeCValue.xmldoc" path="declaration/member[@name='TypeCValue.vInt64']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly long vInt64;
+        private long vInt64;
 
         /// <include file="TypeCValue.xmldoc" path="declaration/member[@name='TypeCValue.vDouble']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly double vDouble;
+        private double vDouble;
 
         /// <include file="TypeCValue.xmldoc" path="declaration/member[@name='TypeCValue.vPointer']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly System.IntPtr vPointer;
+        private System.IntPtr vPointer;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

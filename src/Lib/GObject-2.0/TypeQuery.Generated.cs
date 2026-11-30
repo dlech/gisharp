@@ -9,16 +9,16 @@ namespace GISharp.Lib.GObject
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="TypeQuery.xmldoc" path="declaration/member[@name='TypeQuery.type']/*" />
-        private readonly GISharp.Runtime.GType type;
+        private GISharp.Runtime.GType type;
 
         /// <include file="TypeQuery.xmldoc" path="declaration/member[@name='TypeQuery.typeName']/*" />
-        private readonly byte* typeName;
+        private byte* typeName;
 
         /// <include file="TypeQuery.xmldoc" path="declaration/member[@name='TypeQuery.classSize']/*" />
-        private readonly uint classSize;
+        private uint classSize;
 
         /// <include file="TypeQuery.xmldoc" path="declaration/member[@name='TypeQuery.instanceSize']/*" />
-        private readonly uint instanceSize;
+        private uint instanceSize;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

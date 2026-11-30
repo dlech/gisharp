@@ -1412,7 +1412,7 @@ namespace GISharp.Lib.GObject
             {
                 CheckQueryArgs(signalId);
                 var signalId_ = (uint)signalId;
-                query = default;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out query);
                 g_signal_query(signalId_, query_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
             }

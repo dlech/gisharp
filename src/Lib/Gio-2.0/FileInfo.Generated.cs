@@ -1483,7 +1483,7 @@ namespace GISharp.Lib.Gio
             {
                 CheckGetModificationTimeArgs();
                 var info_ = (GISharp.Lib.Gio.FileInfo.UnmanagedStruct*)UnsafeHandle;
-                result = default;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out result);
                 g_file_info_get_modification_time(info_, result_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);

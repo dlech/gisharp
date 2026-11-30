@@ -11,10 +11,10 @@ namespace GISharp.Lib.GObject
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="Parameter.xmldoc" path="declaration/member[@name='Parameter.name']/*" />
-        private readonly byte* name;
+        private byte* name;
 
         /// <include file="Parameter.xmldoc" path="declaration/member[@name='Parameter.value']/*" />
-        private readonly GISharp.Lib.GObject.Value value;
+        private GISharp.Lib.GObject.Value value;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

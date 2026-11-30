@@ -64,6 +64,43 @@ the supported actions
 </param>
 </member>
 
+<member name='DropSignalHandler'>
+<summary>
+Emitted on the drop site when the user drops the data onto the widget.
+</summary>
+<remarks>
+<para>
+The signal handler must determine whether the pointer position is in
+a drop zone or not. If it is not in a drop zone, it returns <c>false</c>
+and no further processing is necessary.
+</para>
+<para>
+Otherwise, the handler returns <c>true</c>. In this case, this handler will
+accept the drop. The handler is responsible for using the given <paramref name="value"/>
+and performing the drop operation.
+</para>
+</remarks>
+<param name="dropTarget">
+the instance on which the signal was invoked
+</param>
+<param name="value">
+the `GValue` being dropped
+</param>
+<param name="x">
+the x coordinate of the current pointer position
+</param>
+<param name="y">
+the y coordinate of the current pointer position
+</param>
+<returns>
+whether the drop was accepted at the given pointer position
+</returns>
+</member>
+
+<member name='DropTarget.DropSignal'>
+<seealso cref="DropSignalHandler"/>
+</member>
+
 <member name='EnterSignalHandler'>
 <summary>
 Emitted on the drop site when the pointer enters the widget.
@@ -160,7 +197,7 @@ An event controller to receive Drag-and-Drop operations.
 The most basic way to use a `GtkDropTarget` to receive drops on a
 widget is to create it via <see cref="DropTarget.DropTarget(GISharp.Runtime.GType,GISharp.Lib.Gdk.DragAction)"/>, passing in the
 `GType` of the data you want to receive and connect to the
-<c>Gtk.DropTarget::drop</c> signal to receive the data:
+<see cref="DropTarget.DropSignal"/> signal to receive the data:
 </para>
 <para>
 ```c

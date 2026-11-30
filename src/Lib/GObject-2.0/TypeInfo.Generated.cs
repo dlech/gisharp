@@ -9,34 +9,34 @@ namespace GISharp.Lib.GObject
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="TypeInfo.xmldoc" path="declaration/member[@name='TypeInfo.classSize']/*" />
-        private readonly ushort classSize;
+        private ushort classSize;
 
         /// <include file="TypeInfo.xmldoc" path="declaration/member[@name='TypeInfo.baseInit']/*" />
-        private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.TypeClass.UnmanagedStruct*, void> baseInit;
+        private delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.TypeClass.UnmanagedStruct*, void> baseInit;
 
         /// <include file="TypeInfo.xmldoc" path="declaration/member[@name='TypeInfo.baseFinalize']/*" />
-        private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.TypeClass.UnmanagedStruct*, void> baseFinalize;
+        private delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.TypeClass.UnmanagedStruct*, void> baseFinalize;
 
         /// <include file="TypeInfo.xmldoc" path="declaration/member[@name='TypeInfo.classInit']/*" />
-        private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.TypeClass.UnmanagedStruct*, System.IntPtr, void> classInit;
+        private delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.TypeClass.UnmanagedStruct*, System.IntPtr, void> classInit;
 
         /// <include file="TypeInfo.xmldoc" path="declaration/member[@name='TypeInfo.classFinalize']/*" />
-        private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.TypeClass.UnmanagedStruct*, System.IntPtr, void> classFinalize;
+        private delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.TypeClass.UnmanagedStruct*, System.IntPtr, void> classFinalize;
 
         /// <include file="TypeInfo.xmldoc" path="declaration/member[@name='TypeInfo.classData']/*" />
-        private readonly System.IntPtr classData;
+        private System.IntPtr classData;
 
         /// <include file="TypeInfo.xmldoc" path="declaration/member[@name='TypeInfo.instanceSize']/*" />
-        private readonly ushort instanceSize;
+        private ushort instanceSize;
 
         /// <include file="TypeInfo.xmldoc" path="declaration/member[@name='TypeInfo.nPreallocs']/*" />
-        private readonly ushort nPreallocs;
+        private ushort nPreallocs;
 
         /// <include file="TypeInfo.xmldoc" path="declaration/member[@name='TypeInfo.instanceInit']/*" />
-        private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.TypeInstance.UnmanagedStruct*, GISharp.Lib.GObject.TypeClass.UnmanagedStruct*, void> instanceInit;
+        private delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.TypeInstance.UnmanagedStruct*, GISharp.Lib.GObject.TypeClass.UnmanagedStruct*, void> instanceInit;
 
         /// <include file="TypeInfo.xmldoc" path="declaration/member[@name='TypeInfo.valueTable']/*" />
-        private readonly GISharp.Lib.GObject.TypeValueTable* valueTable;
+        private GISharp.Lib.GObject.TypeValueTable* valueTable;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

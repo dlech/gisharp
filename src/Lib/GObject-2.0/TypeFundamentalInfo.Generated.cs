@@ -9,7 +9,7 @@ namespace GISharp.Lib.GObject
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="TypeFundamentalInfo.xmldoc" path="declaration/member[@name='TypeFundamentalInfo.typeFlags']/*" />
-        private readonly GISharp.Lib.GObject.TypeFundamentalFlags typeFlags;
+        private GISharp.Lib.GObject.TypeFundamentalFlags typeFlags;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

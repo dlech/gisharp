@@ -10,13 +10,13 @@ namespace GISharp.Lib.GdkPixbuf
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="PixbufModulePattern.xmldoc" path="declaration/member[@name='PixbufModulePattern.prefix']/*" />
-        private readonly byte* prefix;
+        private byte* prefix;
 
         /// <include file="PixbufModulePattern.xmldoc" path="declaration/member[@name='PixbufModulePattern.mask']/*" />
-        private readonly byte* mask;
+        private byte* mask;
 
         /// <include file="PixbufModulePattern.xmldoc" path="declaration/member[@name='PixbufModulePattern.relevance']/*" />
-        private readonly int relevance;
+        private int relevance;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

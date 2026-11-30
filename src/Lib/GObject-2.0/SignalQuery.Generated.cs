@@ -9,25 +9,25 @@ namespace GISharp.Lib.GObject
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="SignalQuery.xmldoc" path="declaration/member[@name='SignalQuery.signalId']/*" />
-        private readonly uint signalId;
+        private uint signalId;
 
         /// <include file="SignalQuery.xmldoc" path="declaration/member[@name='SignalQuery.signalName']/*" />
-        private readonly byte* signalName;
+        private byte* signalName;
 
         /// <include file="SignalQuery.xmldoc" path="declaration/member[@name='SignalQuery.itype']/*" />
-        private readonly GISharp.Runtime.GType itype;
+        private GISharp.Runtime.GType itype;
 
         /// <include file="SignalQuery.xmldoc" path="declaration/member[@name='SignalQuery.signalFlags']/*" />
-        private readonly GISharp.Lib.GObject.SignalFlags signalFlags;
+        private GISharp.Lib.GObject.SignalFlags signalFlags;
 
         /// <include file="SignalQuery.xmldoc" path="declaration/member[@name='SignalQuery.returnType']/*" />
-        private readonly GISharp.Runtime.GType returnType;
+        private GISharp.Runtime.GType returnType;
 
         /// <include file="SignalQuery.xmldoc" path="declaration/member[@name='SignalQuery.nParams']/*" />
-        private readonly uint nParams;
+        private uint nParams;
 
         /// <include file="SignalQuery.xmldoc" path="declaration/member[@name='SignalQuery.paramTypes']/*" />
-        private readonly GISharp.Runtime.GType* paramTypes;
+        private GISharp.Runtime.GType* paramTypes;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

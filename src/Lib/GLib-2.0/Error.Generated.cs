@@ -17,13 +17,13 @@ namespace GISharp.Lib.GLib
         {
 #pragma warning disable CS0169, CS0414, CS0649
             /// <include file="Error.xmldoc" path="declaration/member[@name='UnmanagedStruct.Domain']/*" />
-            public readonly GISharp.Lib.GLib.Quark Domain;
+            public GISharp.Lib.GLib.Quark Domain;
 
             /// <include file="Error.xmldoc" path="declaration/member[@name='UnmanagedStruct.Code']/*" />
-            public readonly int Code;
+            public int Code;
 
             /// <include file="Error.xmldoc" path="declaration/member[@name='UnmanagedStruct.Message']/*" />
-            public readonly byte* Message;
+            public byte* Message;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 

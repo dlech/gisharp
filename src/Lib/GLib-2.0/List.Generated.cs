@@ -14,13 +14,13 @@ namespace GISharp.Lib.GLib
         {
 #pragma warning disable CS0169, CS0414, CS0649
             /// <include file="List.xmldoc" path="declaration/member[@name='UnmanagedStruct.Data']/*" />
-            public readonly System.IntPtr Data;
+            public System.IntPtr Data;
 
             /// <include file="List.xmldoc" path="declaration/member[@name='UnmanagedStruct.Next']/*" />
-            public readonly GISharp.Lib.GLib.List.UnmanagedStruct* Next;
+            public GISharp.Lib.GLib.List.UnmanagedStruct* Next;
 
             /// <include file="List.xmldoc" path="declaration/member[@name='UnmanagedStruct.Prev']/*" />
-            public readonly GISharp.Lib.GLib.List.UnmanagedStruct* Prev;
+            public GISharp.Lib.GLib.List.UnmanagedStruct* Prev;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 

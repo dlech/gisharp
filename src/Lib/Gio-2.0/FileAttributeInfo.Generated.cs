@@ -9,13 +9,13 @@ namespace GISharp.Lib.Gio
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="FileAttributeInfo.xmldoc" path="declaration/member[@name='FileAttributeInfo.name']/*" />
-        private readonly byte* name;
+        private byte* name;
 
         /// <include file="FileAttributeInfo.xmldoc" path="declaration/member[@name='FileAttributeInfo.type']/*" />
-        private readonly GISharp.Lib.Gio.FileAttributeType type;
+        private GISharp.Lib.Gio.FileAttributeType type;
 
         /// <include file="FileAttributeInfo.xmldoc" path="declaration/member[@name='FileAttributeInfo.flags']/*" />
-        private readonly GISharp.Lib.Gio.FileAttributeInfoFlags flags;
+        private GISharp.Lib.Gio.FileAttributeInfoFlags flags;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

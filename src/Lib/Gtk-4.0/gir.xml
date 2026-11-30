@@ -22056,7 +22056,7 @@ Space, Shift+Space, Return or Enter.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="ColorChooser" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="color" transfer-ownership="none" gs:managed-name="color" direction="in">
+          <parameter name="color" transfer-ownership="none" gs:const="1" gs:managed-name="color" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcolorchooser.c" line="96">the color</doc>
             <type name="Gdk.RGBA" gs:is-pointer="1" />
           </parameter>
@@ -22069,7 +22069,7 @@ Space, Shift+Space, Return or Enter.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="ColorChooser" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="color" transfer-ownership="none" gs:managed-name="color" direction="in">
+          <parameter name="color" transfer-ownership="none" gs:const="1" gs:managed-name="color" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcolorchooser.c" line="96">the color</doc>
             <type name="Gdk.RGBA" gs:is-pointer="1" />
           </parameter>
@@ -26577,7 +26577,7 @@ should be inspected via the ::notify:value signal, calling
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="drop" when="last" gs:dll-name="gtk-4" gs:managed-name="DropSignal" gs:failed-to-generate="1">
+      <glib:signal name="drop" when="last" gs:dll-name="gtk-4" gs:managed-name="DropSignal">
         <doc xml:space="preserve" filename="gtk/gtkdroptarget.c" line="878">Emitted on the drop site when the user drops the data onto the widget.
 
 The signal handler must determine whether the pointer position is in
@@ -78797,11 +78797,11 @@ See also:
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="820">the applied tag</doc>
             <type name="TextTag" gs:is-pointer="1" />
           </parameter>
-          <parameter name="start" transfer-ownership="none" gs:managed-name="start" direction="in">
+          <parameter name="start" transfer-ownership="none" gs:const="1" gs:managed-name="start" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="821">the start of the range the tag is applied to</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
-          <parameter name="end" transfer-ownership="none" gs:managed-name="end" direction="in">
+          <parameter name="end" transfer-ownership="none" gs:const="1" gs:managed-name="end" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="822">the end of the range the tag is applied to</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
@@ -78818,11 +78818,11 @@ See also:
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="820">the applied tag</doc>
             <type name="TextTag" gs:is-pointer="1" />
           </parameter>
-          <parameter name="start" transfer-ownership="none" gs:managed-name="start" direction="in">
+          <parameter name="start" transfer-ownership="none" gs:const="1" gs:managed-name="start" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="821">the start of the range the tag is applied to</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
-          <parameter name="end" transfer-ownership="none" gs:managed-name="end" direction="in">
+          <parameter name="end" transfer-ownership="none" gs:const="1" gs:managed-name="end" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="822">the end of the range the tag is applied to</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
@@ -79145,7 +79145,7 @@ See also:
             <doc>the instance on which the signal was invoked</doc>
             <type name="TextBuffer" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="location" transfer-ownership="none" gs:managed-name="location" direction="in">
+          <parameter name="location" transfer-ownership="none" gs:const="1" gs:managed-name="location" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="773">The location of @mark in @textbuffer</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
@@ -79162,7 +79162,7 @@ See also:
             <doc>the instance on which the signal was invoked</doc>
             <type name="TextBuffer" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="location" transfer-ownership="none" gs:managed-name="location" direction="in">
+          <parameter name="location" transfer-ownership="none" gs:const="1" gs:managed-name="location" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="773">The location of @mark in @textbuffer</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
@@ -79273,11 +79273,11 @@ See also: [method@Gtk.TextBuffer.remove_tag].</doc>
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="856">the tag to be removed</doc>
             <type name="TextTag" gs:is-pointer="1" />
           </parameter>
-          <parameter name="start" transfer-ownership="none" gs:managed-name="start" direction="in">
+          <parameter name="start" transfer-ownership="none" gs:const="1" gs:managed-name="start" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="857">the start of the range the tag is removed from</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
-          <parameter name="end" transfer-ownership="none" gs:managed-name="end" direction="in">
+          <parameter name="end" transfer-ownership="none" gs:const="1" gs:managed-name="end" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="858">the end of the range the tag is removed from</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
@@ -79294,11 +79294,11 @@ See also: [method@Gtk.TextBuffer.remove_tag].</doc>
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="856">the tag to be removed</doc>
             <type name="TextTag" gs:is-pointer="1" />
           </parameter>
-          <parameter name="start" transfer-ownership="none" gs:managed-name="start" direction="in">
+          <parameter name="start" transfer-ownership="none" gs:const="1" gs:managed-name="start" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="857">the start of the range the tag is removed from</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
-          <parameter name="end" transfer-ownership="none" gs:managed-name="end" direction="in">
+          <parameter name="end" transfer-ownership="none" gs:const="1" gs:managed-name="end" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="858">the end of the range the tag is removed from</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
@@ -86451,7 +86451,7 @@ deleting a word backwards.</doc>
             <doc xml:space="preserve" filename="gtk/gtktextview.c" line="1556">the granularity type</doc>
             <type name="TextExtendSelection" gs:is-pointer="1" />
           </parameter>
-          <parameter name="location" transfer-ownership="none" gs:managed-name="location" direction="in">
+          <parameter name="location" transfer-ownership="none" gs:const="1" gs:managed-name="location" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextview.c" line="1557">the location where to extend the selection</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>
@@ -86476,7 +86476,7 @@ deleting a word backwards.</doc>
             <doc xml:space="preserve" filename="gtk/gtktextview.c" line="1556">the granularity type</doc>
             <type name="TextExtendSelection" gs:is-pointer="1" />
           </parameter>
-          <parameter name="location" transfer-ownership="none" gs:managed-name="location" direction="in">
+          <parameter name="location" transfer-ownership="none" gs:const="1" gs:managed-name="location" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextview.c" line="1557">the location where to extend the selection</doc>
             <type name="TextIter" gs:is-pointer="1" />
           </parameter>

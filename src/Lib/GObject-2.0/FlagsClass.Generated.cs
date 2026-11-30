@@ -14,16 +14,16 @@ namespace GISharp.Lib.GObject
         {
 #pragma warning disable CS0169, CS0414, CS0649
             /// <include file="FlagsClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.GTypeClass']/*" />
-            public readonly GISharp.Lib.GObject.TypeClass.UnmanagedStruct GTypeClass;
+            public GISharp.Lib.GObject.TypeClass.UnmanagedStruct GTypeClass;
 
             /// <include file="FlagsClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Mask']/*" />
-            public readonly uint Mask;
+            public uint Mask;
 
             /// <include file="FlagsClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.NValues']/*" />
-            public readonly uint NValues;
+            public uint NValues;
 
             /// <include file="FlagsClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Values']/*" />
-            public readonly GISharp.Lib.GObject.FlagsValue* Values;
+            public GISharp.Lib.GObject.FlagsValue* Values;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 

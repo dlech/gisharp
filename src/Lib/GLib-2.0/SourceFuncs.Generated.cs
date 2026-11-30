@@ -9,16 +9,16 @@ namespace GISharp.Lib.GLib
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="SourceFuncs.xmldoc" path="declaration/member[@name='SourceFuncs.prepare']/*" />
-        private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, int*, GISharp.Runtime.Boolean> prepare;
+        private delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, int*, GISharp.Runtime.Boolean> prepare;
 
         /// <include file="SourceFuncs.xmldoc" path="declaration/member[@name='SourceFuncs.check']/*" />
-        private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, GISharp.Runtime.Boolean> check;
+        private delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, GISharp.Runtime.Boolean> check;
 
         /// <include file="SourceFuncs.xmldoc" path="declaration/member[@name='SourceFuncs.dispatch']/*" />
-        private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean>, System.IntPtr, GISharp.Runtime.Boolean> dispatch;
+        private delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean>, System.IntPtr, GISharp.Runtime.Boolean> dispatch;
 
         /// <include file="SourceFuncs.xmldoc" path="declaration/member[@name='SourceFuncs.finalize']/*" />
-        private readonly delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, void> finalize;
+        private delegate* unmanaged[Cdecl]<GISharp.Lib.GLib.Source.UnmanagedStruct*, void> finalize;
 
         /// <include file="SourceFuncs.xmldoc" path="declaration/member[@name='SourceFuncs.closureCallback']/*" />
         private readonly delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean> closureCallback;

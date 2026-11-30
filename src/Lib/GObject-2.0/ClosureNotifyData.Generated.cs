@@ -9,10 +9,10 @@ namespace GISharp.Lib.GObject
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="ClosureNotifyData.xmldoc" path="declaration/member[@name='ClosureNotifyData.data']/*" />
-        private readonly System.IntPtr data;
+        private System.IntPtr data;
 
         /// <include file="ClosureNotifyData.xmldoc" path="declaration/member[@name='ClosureNotifyData.notify']/*" />
-        private readonly delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Lib.GObject.Closure.UnmanagedStruct*, void> notify;
+        private delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Lib.GObject.Closure.UnmanagedStruct*, void> notify;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

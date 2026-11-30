@@ -21,71 +21,71 @@ namespace GISharp.Lib.GObject
         private readonly GISharp.Runtime.GType gType;
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.data0']/*" />
-        private readonly GISharp.Lib.GObject._Value__data__union data0;
+        private GISharp.Lib.GObject._Value__data__union data0;
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.data1']/*" />
-        private readonly GISharp.Lib.GObject._Value__data__union data1;
+        private GISharp.Lib.GObject._Value__data__union data1;
 #pragma warning restore CS0169, CS0414, CS0649
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Boolean']/*" />
-        public bool Boolean { get => GetBoolean(); set => SetBoolean(value); }
+        public bool Boolean { readonly get => GetBoolean(); set => SetBoolean(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Double']/*" />
-        public double Double { get => GetDouble(); set => SetDouble(value); }
+        public double Double { readonly get => GetDouble(); set => SetDouble(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Enum']/*" />
-        public int Enum { get => GetEnum(); set => SetEnum(value); }
+        public int Enum { readonly get => GetEnum(); set => SetEnum(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Flags']/*" />
-        public uint Flags { get => GetFlags(); set => SetFlags(value); }
+        public uint Flags { readonly get => GetFlags(); set => SetFlags(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Float']/*" />
-        public float Float { get => GetFloat(); set => SetFloat(value); }
+        public float Float { readonly get => GetFloat(); set => SetFloat(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.GType']/*" />
         [GISharp.Runtime.SinceAttribute("2.12")]
-        public GISharp.Runtime.GType GType { get => GetGType(); set => SetGType(value); }
+        public GISharp.Runtime.GType GType { readonly get => GetGType(); set => SetGType(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Int']/*" />
-        public int Int { get => GetInt(); set => SetInt(value); }
+        public int Int { readonly get => GetInt(); set => SetInt(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Int64']/*" />
-        public long Int64 { get => GetInt64(); set => SetInt64(value); }
+        public long Int64 { readonly get => GetInt64(); set => SetInt64(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Long']/*" />
-        public System.Runtime.InteropServices.CLong Long { get => GetLong(); set => SetLong(value); }
+        public System.Runtime.InteropServices.CLong Long { readonly get => GetLong(); set => SetLong(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Object']/*" />
-        public GISharp.Lib.GObject.Object? Object { get => GetObject(); set => SetObject(value); }
+        public GISharp.Lib.GObject.Object? Object { readonly get => GetObject(); set => SetObject(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Param']/*" />
         [System.Diagnostics.CodeAnalysis.AllowNullAttribute]
-        public GISharp.Lib.GObject.ParamSpec Param { get => GetParam(); set => SetParam(value); }
+        public GISharp.Lib.GObject.ParamSpec Param { readonly get => GetParam(); set => SetParam(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Pointer']/*" />
-        public System.IntPtr Pointer { get => GetPointer(); set => SetPointer(value); }
+        public System.IntPtr Pointer { readonly get => GetPointer(); set => SetPointer(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Char']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        public sbyte Char { get => GetChar(); set => SetChar(value); }
+        public sbyte Char { readonly get => GetChar(); set => SetChar(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.String']/*" />
-        public string? String { get => GetString(); set => SetString(value); }
+        public string? String { readonly get => GetString(); set => SetString(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.UChar']/*" />
-        public byte UChar { get => GetUChar(); set => SetUChar(value); }
+        public byte UChar { readonly get => GetUChar(); set => SetUChar(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.UInt']/*" />
-        public uint UInt { get => GetUInt(); set => SetUInt(value); }
+        public uint UInt { readonly get => GetUInt(); set => SetUInt(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.UInt64']/*" />
-        public ulong UInt64 { get => GetUInt64(); set => SetUInt64(value); }
+        public ulong UInt64 { readonly get => GetUInt64(); set => SetUInt64(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.ULong']/*" />
-        public System.Runtime.InteropServices.CULong ULong { get => GetULong(); set => SetULong(value); }
+        public System.Runtime.InteropServices.CULong ULong { readonly get => GetULong(); set => SetULong(value); }
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Variant']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public GISharp.Lib.GLib.Variant? Variant { get => GetVariant(); set => SetVariant(value); }
+        public GISharp.Lib.GLib.Variant? Variant { readonly get => GetVariant(); set => SetVariant(value); }
 
         /// <summary>
         /// Registers a value transformation function for use in
@@ -246,10 +246,10 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* destValue);
-        partial void CheckCopyArgs(ref GISharp.Lib.GObject.Value destValue);
+        readonly partial void CheckCopyArgs(ref GISharp.Lib.GObject.Value destValue);
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Copy(GISharp.Lib.GObject.Value)']/*" />
-        public void Copy(ref GISharp.Lib.GObject.Value destValue)
+        public readonly void Copy(ref GISharp.Lib.GObject.Value destValue)
         {
             fixed (GISharp.Lib.GObject.Value* destValue_ = &destValue)
             {
@@ -302,10 +302,10 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckDupObjectArgs();
+        readonly partial void CheckDupObjectArgs();
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.DupObject()']/*" />
-        public GISharp.Lib.GObject.Object? DupObject()
+        public readonly GISharp.Lib.GObject.Object? DupObject()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -334,10 +334,10 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckDupStringArgs();
+        readonly partial void CheckDupStringArgs();
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.DupString()']/*" />
-        public string? DupString()
+        public readonly string? DupString()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -369,11 +369,11 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckDupVariantArgs();
+        readonly partial void CheckDupVariantArgs();
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.DupVariant()']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        public GISharp.Lib.GLib.Variant? DupVariant()
+        public readonly GISharp.Lib.GLib.Variant? DupVariant()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -407,10 +407,10 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckFitsPointerArgs();
+        readonly partial void CheckFitsPointerArgs();
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.FitsPointer()']/*" />
-        public bool FitsPointer()
+        public readonly bool FitsPointer()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -439,9 +439,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetBooleanArgs();
+        readonly partial void CheckGetBooleanArgs();
 
-        private bool GetBoolean()
+        private readonly bool GetBoolean()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -487,9 +487,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetDoubleArgs();
+        readonly partial void CheckGetDoubleArgs();
 
-        private double GetDouble()
+        private readonly double GetDouble()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -518,9 +518,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetEnumArgs();
+        readonly partial void CheckGetEnumArgs();
 
-        private int GetEnum()
+        private readonly int GetEnum()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -549,9 +549,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetFlagsArgs();
+        readonly partial void CheckGetFlagsArgs();
 
-        private uint GetFlags()
+        private readonly uint GetFlags()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -580,9 +580,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetFloatArgs();
+        readonly partial void CheckGetFloatArgs();
 
-        private float GetFloat()
+        private readonly float GetFloat()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -612,10 +612,10 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetGTypeArgs();
+        readonly partial void CheckGetGTypeArgs();
 
         [GISharp.Runtime.SinceAttribute("2.12")]
-        private GISharp.Runtime.GType GetGType()
+        private readonly GISharp.Runtime.GType GetGType()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -644,9 +644,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetIntArgs();
+        readonly partial void CheckGetIntArgs();
 
-        private int GetInt()
+        private readonly int GetInt()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -675,9 +675,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetInt64Args();
+        readonly partial void CheckGetInt64Args();
 
-        private long GetInt64()
+        private readonly long GetInt64()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -706,9 +706,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetLongArgs();
+        readonly partial void CheckGetLongArgs();
 
-        private System.Runtime.InteropServices.CLong GetLong()
+        private readonly System.Runtime.InteropServices.CLong GetLong()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -737,9 +737,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetObjectArgs();
+        readonly partial void CheckGetObjectArgs();
 
-        private GISharp.Lib.GObject.Object? GetObject()
+        private readonly GISharp.Lib.GObject.Object? GetObject()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -768,9 +768,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetParamArgs();
+        readonly partial void CheckGetParamArgs();
 
-        private GISharp.Lib.GObject.ParamSpec GetParam()
+        private readonly GISharp.Lib.GObject.ParamSpec GetParam()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -799,9 +799,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetPointerArgs();
+        readonly partial void CheckGetPointerArgs();
 
-        private System.IntPtr GetPointer()
+        private readonly System.IntPtr GetPointer()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -831,10 +831,10 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetCharArgs();
+        readonly partial void CheckGetCharArgs();
 
         [GISharp.Runtime.SinceAttribute("2.32")]
-        private sbyte GetChar()
+        private readonly sbyte GetChar()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -863,9 +863,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetStringArgs();
+        readonly partial void CheckGetStringArgs();
 
-        private string? GetString()
+        private readonly string? GetString()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -894,9 +894,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetUCharArgs();
+        readonly partial void CheckGetUCharArgs();
 
-        private byte GetUChar()
+        private readonly byte GetUChar()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -925,9 +925,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetUIntArgs();
+        readonly partial void CheckGetUIntArgs();
 
-        private uint GetUInt()
+        private readonly uint GetUInt()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -956,9 +956,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetUInt64Args();
+        readonly partial void CheckGetUInt64Args();
 
-        private ulong GetUInt64()
+        private readonly ulong GetUInt64()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -987,9 +987,9 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetULongArgs();
+        readonly partial void CheckGetULongArgs();
 
-        private System.Runtime.InteropServices.CULong GetULong()
+        private readonly System.Runtime.InteropServices.CULong GetULong()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -1019,10 +1019,10 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="const GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckGetVariantArgs();
+        readonly partial void CheckGetVariantArgs();
 
         [GISharp.Runtime.SinceAttribute("2.26")]
-        private GISharp.Lib.GLib.Variant? GetVariant()
+        private readonly GISharp.Lib.GLib.Variant? GetVariant()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
@@ -2209,10 +2209,10 @@ namespace GISharp.Lib.GObject
         /* <type name="Value" type="GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* destValue);
-        partial void CheckTransformArgs(ref GISharp.Lib.GObject.Value destValue);
+        readonly partial void CheckTransformArgs(ref GISharp.Lib.GObject.Value destValue);
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Transform(GISharp.Lib.GObject.Value)']/*" />
-        public bool Transform(ref GISharp.Lib.GObject.Value destValue)
+        public readonly bool Transform(ref GISharp.Lib.GObject.Value destValue)
         {
             fixed (GISharp.Lib.GObject.Value* destValue_ = &destValue)
             {

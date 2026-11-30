@@ -17,16 +17,16 @@ namespace GISharp.Lib.Gdk
         {
 #pragma warning disable CS0169, CS0414, CS0649
             /// <include file="RGBA.xmldoc" path="declaration/member[@name='UnmanagedStruct.Red']/*" />
-            public readonly float Red;
+            public float Red;
 
             /// <include file="RGBA.xmldoc" path="declaration/member[@name='UnmanagedStruct.Green']/*" />
-            public readonly float Green;
+            public float Green;
 
             /// <include file="RGBA.xmldoc" path="declaration/member[@name='UnmanagedStruct.Blue']/*" />
-            public readonly float Blue;
+            public float Blue;
 
             /// <include file="RGBA.xmldoc" path="declaration/member[@name='UnmanagedStruct.Alpha']/*" />
-            public readonly float Alpha;
+            public float Alpha;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 

@@ -11,87 +11,87 @@ namespace GISharp.Lib.GIRepository
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vBoolean']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly GISharp.Runtime.Boolean vBoolean;
+        private GISharp.Runtime.Boolean vBoolean;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vInt8']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly sbyte vInt8;
+        private sbyte vInt8;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vUInt8']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly byte vUInt8;
+        private byte vUInt8;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vInt16']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly short vInt16;
+        private short vInt16;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vUInt16']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly ushort vUInt16;
+        private ushort vUInt16;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vInt32']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly int vInt32;
+        private int vInt32;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vUInt32']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly uint vUInt32;
+        private uint vUInt32;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vInt64']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly long vInt64;
+        private long vInt64;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vUInt64']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly ulong vUInt64;
+        private ulong vUInt64;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vFloat']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly float vFloat;
+        private float vFloat;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vDouble']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly double vDouble;
+        private double vDouble;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vShort']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly short vShort;
+        private short vShort;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vUShort']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly ushort vUShort;
+        private ushort vUShort;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vInt']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly int vInt;
+        private int vInt;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vUInt']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly uint vUInt;
+        private uint vUInt;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vLong']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly System.Runtime.InteropServices.CLong vLong;
+        private System.Runtime.InteropServices.CLong vLong;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vULong']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly System.Runtime.InteropServices.CULong vULong;
+        private System.Runtime.InteropServices.CULong vULong;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vSSize']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly nint vSSize;
+        private nint vSSize;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vSize']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly nuint vSize;
+        private nuint vSize;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vString']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly byte* vString;
+        private byte* vString;
 
         /// <include file="Argument.xmldoc" path="declaration/member[@name='Argument.vPointer']/*" />
         [System.Runtime.InteropServices.FieldOffsetAttribute(0)]
-        private readonly System.IntPtr vPointer;
+        private System.IntPtr vPointer;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }

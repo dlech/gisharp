@@ -88,7 +88,7 @@ System.IntPtr* symbol);
                 System.ArgumentNullException.ThrowIfNull(symbolName, nameof(symbolName));
                 CheckTrySymbolArgs(symbolName);
                 var typelib_ = (GISharp.Lib.GIRepository.Typelib.UnmanagedStruct*)UnsafeHandle;
-                symbol = default;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out symbol);
                 scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn symbolNameMarshaller_ = new();
                 symbolNameMarshaller_.FromManaged(symbolName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 var symbolName_ = (byte*)symbolNameMarshaller_.ToUnmanaged();

@@ -11,10 +11,10 @@ namespace GISharp.Lib.GLib
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="TimeVal.xmldoc" path="declaration/member[@name='TimeVal.tvSec']/*" />
-        private readonly System.Runtime.InteropServices.CLong tvSec;
+        private System.Runtime.InteropServices.CLong tvSec;
 
         /// <include file="TimeVal.xmldoc" path="declaration/member[@name='TimeVal.tvUsec']/*" />
-        private readonly System.Runtime.InteropServices.CLong tvUsec;
+        private System.Runtime.InteropServices.CLong tvUsec;
 #pragma warning restore CS0169, CS0414, CS0649
         /// <summary>
         /// Converts a string containing an ISO 8601 encoded date and time
@@ -74,7 +74,7 @@ namespace GISharp.Lib.GLib
             {
                 System.ArgumentNullException.ThrowIfNull(isoDate, nameof(isoDate));
                 CheckTryFromIso8601Args(isoDate);
-                time = default;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out time);
                 scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn isoDateMarshaller_ = new();
                 isoDateMarshaller_.FromManaged(isoDate, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 var isoDate_ = (byte*)isoDateMarshaller_.ToUnmanaged();

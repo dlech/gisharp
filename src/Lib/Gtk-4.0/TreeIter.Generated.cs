@@ -19,16 +19,16 @@ namespace GISharp.Lib.Gtk
         {
 #pragma warning disable CS0169, CS0414, CS0649
             /// <include file="TreeIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Stamp']/*" />
-            public readonly int Stamp;
+            public int Stamp;
 
             /// <include file="TreeIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.UserData']/*" />
-            public readonly System.IntPtr UserData;
+            public System.IntPtr UserData;
 
             /// <include file="TreeIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.UserData2']/*" />
-            public readonly System.IntPtr UserData2;
+            public System.IntPtr UserData2;
 
             /// <include file="TreeIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.UserData3']/*" />
-            public readonly System.IntPtr UserData3;
+            public System.IntPtr UserData3;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 

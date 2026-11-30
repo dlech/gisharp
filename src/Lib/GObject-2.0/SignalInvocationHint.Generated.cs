@@ -9,13 +9,13 @@ namespace GISharp.Lib.GObject
     {
 #pragma warning disable CS0169, CS0414, CS0649
         /// <include file="SignalInvocationHint.xmldoc" path="declaration/member[@name='SignalInvocationHint.signalId']/*" />
-        private readonly uint signalId;
+        private uint signalId;
 
         /// <include file="SignalInvocationHint.xmldoc" path="declaration/member[@name='SignalInvocationHint.detail']/*" />
-        private readonly GISharp.Lib.GLib.Quark detail;
+        private GISharp.Lib.GLib.Quark detail;
 
         /// <include file="SignalInvocationHint.xmldoc" path="declaration/member[@name='SignalInvocationHint.runType']/*" />
-        private readonly GISharp.Lib.GObject.SignalFlags runType;
+        private GISharp.Lib.GObject.SignalFlags runType;
 #pragma warning restore CS0169, CS0414, CS0649
     }
 }
