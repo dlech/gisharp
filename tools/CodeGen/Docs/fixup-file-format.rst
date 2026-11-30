@@ -125,6 +125,17 @@ Attributes
     Values
         ``1`` (true), ``0`` (false)
 
+``gs:check-valid``
+    Description
+        On a ``record`` that is a struct (a value type) that is not valid
+        when it is ``default`` (e.g. ``GtkTextIter``, which GTK would
+        dereference), that the generated code calls the static
+        ``CheckValid(in T, string)`` of the struct (hand-written) before it
+        passes one (if it has a value, for a nullable one), and before a
+        method of one.
+    Values
+        ``1`` (true), ``0`` (false)
+
 ``gs:const``
     Description
         Says that a pointer ``parameter`` is const (or not, ``0``), which

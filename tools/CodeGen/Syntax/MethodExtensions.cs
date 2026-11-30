@@ -173,6 +173,18 @@ namespace GISharp.CodeGen.Syntax
         }
 
         /// <summary>
+        /// Tests if a method is a readonly member of a struct: its instance
+        /// parameter is const (e.g. gtk_text_iter_get_offset()), so that it
+        /// can be called on an in parameter or a readonly field without a
+        /// (defensive) copy.
+        /// </summary>
+        internal static bool IsReadOnlyStructMember(this Method method) =>
+            !method.IsExtensionMethod
+            && method.ParentNode is Record { IsDisguised: false, IsGTypeStructFor: null }
+            && method.Parameters.InstanceParameter is { } instance
+            && instance.IsConstPointer();
+
+        /// <summary>
         /// Gets the C# instance method declaration for a GIR method
         /// </summary>
         public static MethodDeclarationSyntax GetInstanceMethodDeclaration(this Method method)
@@ -199,6 +211,10 @@ namespace GISharp.CodeGen.Syntax
             if (method.IsExtensionMethod)
             {
                 syntax = syntax.AddModifiers(Token(StaticKeyword));
+            }
+            else if (method.IsReadOnlyStructMember())
+            {
+                syntax = syntax.AddModifiers(Token(ReadOnlyKeyword));
             }
 
             if (method.IsToString && !method.IsExtensionMethod)

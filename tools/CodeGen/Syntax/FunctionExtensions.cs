@@ -191,6 +191,12 @@ namespace GISharp.CodeGen.Syntax
             var declaringType = (GIRegisteredType)function.ParentNode;
             var declaration = MethodDeclaration(ParseName("System.Int32"), "CompareTo")
                 .AddModifiers(Token(PublicKeyword))
+                // (readonly, of a struct, see MethodExtensions.IsReadOnlyStructMember())
+                .AddModifiers(
+                    declaringType is Record { IsDisguised: false, IsGTypeStructFor: null }
+                        ? [Token(ReadOnlyKeyword)]
+                        : []
+                )
                 .AddParameterListParameters(Parameter(Identifier("other")).WithType(otherParamType))
                 .AddBodyStatements(
                     ReturnStatement(

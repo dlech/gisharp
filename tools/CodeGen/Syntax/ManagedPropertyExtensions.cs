@@ -51,6 +51,11 @@ namespace GISharp.CodeGen.Syntax
             var getAccessor = AccessorDeclaration(GetAccessorDeclaration)
                 .WithExpressionBody(ArrowExpressionClause(getterExpression))
                 .WithSemicolonToken(Token(SemicolonToken));
+            // (readonly, if its getter is, see IsReadOnlyStructMember())
+            if (getter is Method getterMethod && getterMethod.IsReadOnlyStructMember())
+            {
+                getAccessor = getAccessor.AddModifiers(Token(ReadOnlyKeyword));
+            }
             syntax = syntax.AddAccessorListAccessors(getAccessor);
 
             var setter = property.Setter;
@@ -103,6 +108,23 @@ namespace GISharp.CodeGen.Syntax
                     .WithExpressionBody(ArrowExpressionClause(gobjectProperty.GetSetExpression()))
                     .WithSemicolonToken(Token(SemicolonToken));
                 syntax = syntax.AddAccessorListAccessors(setAccessor);
+            }
+
+            // (a property without a setter is readonly itself, not its getter)
+            if (
+                syntax.AccessorList.Accessors.Count == 1
+                && syntax.AccessorList.Accessors[0].Modifiers.Any(ReadOnlyKeyword)
+            )
+            {
+                syntax = syntax
+                    .WithAccessorList(
+                        syntax.AccessorList.WithAccessors(
+                            SingletonList(
+                                syntax.AccessorList.Accessors[0].WithModifiers(TokenList())
+                            )
+                        )
+                    )
+                    .AddModifiers(Token(ReadOnlyKeyword));
             }
 
             syntax = syntax

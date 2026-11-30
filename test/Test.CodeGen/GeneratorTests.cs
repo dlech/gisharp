@@ -120,6 +120,31 @@ namespace GISharp.Test.CodeGen
                       <doc xml:space="preserve">A point with an @x coordinate.</doc>
                       <field name="x" writable="1"><type name="gint"/></field>
                     </record>
+                    <!-- a struct with a GType, which is not valid if default -->
+                    <record name="Vector" c:type="TestVector" glib:type-name="TestVector" glib:get-type="test_vector_get_type" c:symbol-prefix="vector" gs:check-valid="1">
+                      <field name="x" writable="1"><type name="gint" c:type="int"/></field>
+                      <field name="y"><type name="gint" c:type="int"/></field>
+                      <method name="compare" c:identifier="test_vector_compare">
+                        <return-value transfer-ownership="none"><type name="gint" c:type="int"/></return-value>
+                        <parameters>
+                          <instance-parameter name="a" transfer-ownership="none"><type name="Vector" c:type="const TestVector*"/></instance-parameter>
+                          <parameter name="b" transfer-ownership="none"><type name="Vector" c:type="const TestVector*"/></parameter>
+                        </parameters>
+                      </method>
+                      <method name="get_length" c:identifier="test_vector_get_length">
+                        <return-value transfer-ownership="none"><type name="gint" c:type="int"/></return-value>
+                        <parameters>
+                          <instance-parameter name="vector" transfer-ownership="none"><type name="Vector" c:type="const TestVector*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <method name="move" c:identifier="test_vector_move">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="vector" transfer-ownership="none"><type name="Vector" c:type="TestVector*"/></instance-parameter>
+                          <parameter name="by" transfer-ownership="none" gs:const="1"><type name="Vector" c:type="TestVector*"/></parameter>
+                        </parameters>
+                      </method>
+                    </record>
                     <interface name="Paintable" c:symbol-prefix="paintable" c:type="TestPaintable" glib:type-name="TestPaintable" glib:get-type="test_paintable_get_type" glib:type-struct="PaintableInterface">
                       <method name="draw" c:identifier="test_paintable_draw">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
@@ -1301,6 +1326,47 @@ namespace GISharp.Test.CodeGen
             Assert.That(
                 members,
                 Does.Contain(strip("public void Shove(ref GISharp.Lib.Gen.Point by)"))
+            );
+        }
+
+        [Test]
+        public void TestStructMembers()
+        {
+            var ns = NewNamespace();
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var vector = (Record)ns.AllTypes.Single(x => x.GirName == "Vector");
+            Assert.That(
+                strip(vector.GetStructDeclaration().NormalizeWhitespace().ToFullString()),
+                Does.Contain(strip("partial struct Vector : System.IComparable<Vector>"))
+            );
+            var members = strip(Normalize(vector.GetStructMembers()));
+            // a writable field is not readonly (writable, not writeable)
+            Assert.That(members, Does.Contain(strip("private int x;")));
+            Assert.That(members, Does.Contain(strip("private readonly int y;")));
+            // readonly, if its instance parameter is const (also its check
+            // and its property, which has no setter)
+            Assert.That(
+                members,
+                Does.Contain(strip("public readonly int Length { get => GetLength(); }"))
+            );
+            Assert.That(members, Does.Contain(strip("private readonly int GetLength()")));
+            Assert.That(
+                members,
+                Does.Contain(strip("readonly partial void CheckGetLengthArgs();"))
+            );
+            Assert.That(
+                members,
+                Does.Contain(strip("public void Move(in GISharp.Lib.Gen.Vector by)"))
+            );
+            Assert.That(members, Does.Not.Contain(strip("readonly void Move(")));
+            // gs:check-valid: checked before it is used (also this)
+            Assert.That(
+                members,
+                Does.Contain(strip("GISharp.Lib.Gen.Vector.CheckValid(in this, \"this\");"))
+            );
+            Assert.That(
+                members,
+                Does.Contain(strip("GISharp.Lib.Gen.Vector.CheckValid(in by, nameof(by));"))
             );
         }
 

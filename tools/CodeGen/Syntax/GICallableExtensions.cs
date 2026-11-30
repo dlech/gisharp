@@ -21,6 +21,8 @@ namespace GISharp.CodeGen.Syntax
 {
     public static class GICallableExtensions
     {
+        static readonly System.Xml.Linq.XNamespace gs = Globals.GISharpNamespace;
+
         /// <summary>
         /// Gets a partial static method declaration for checking managed arguments.
         /// </summary>
@@ -46,6 +48,13 @@ namespace GISharp.CodeGen.Syntax
             {
                 declaration = declaration.WithModifiers(
                     TokenList(declaration.Modifiers.Prepend(Token(StaticKeyword)))
+                );
+            }
+            // (readonly, as the method, which calls it, see IsReadOnlyStructMember())
+            else if (method.IsReadOnlyStructMember())
+            {
+                declaration = declaration.WithModifiers(
+                    TokenList(declaration.Modifiers.Prepend(Token(ReadOnlyKeyword)))
                 );
             }
 
@@ -474,6 +483,13 @@ namespace GISharp.CodeGen.Syntax
                     TokenList(declaration.Modifiers.Prepend(Token(StaticKeyword)))
                 );
             }
+            // (readonly, as the method, which calls it, see IsReadOnlyStructMember())
+            else if (method.IsReadOnlyStructMember())
+            {
+                declaration = declaration.WithModifiers(
+                    TokenList(declaration.Modifiers.Prepend(Token(ReadOnlyKeyword)))
+                );
+            }
 
             if (callable is Constructor)
             {
@@ -582,6 +598,33 @@ namespace GISharp.CodeGen.Syntax
                         )
                     )
                 );
+            }
+
+            // structs that are not valid when they are default (gs:check-valid),
+            // e.g. a GtkTextIter, which GTK would dereference (a crash), are
+            // checked by the static CheckValid() of the struct
+            static bool isCheckValid(GIArg arg) =>
+                arg.Direction != "out"
+                && arg.Type.Interface is Record record
+                && record.Element.Attribute(gs + "check-valid").AsBool();
+            if (
+                callable is Method { IsExtensionMethod: false } instanceMethod
+                && instanceMethod.Parameters.InstanceParameter is { } instance
+                && isCheckValid(instance)
+            )
+            {
+                block = block.AddStatements(
+                    ParseStatement(
+                        $"{instance.Type.GetManagedType()}.CheckValid(in this, \"this\");\n"
+                    )
+                );
+            }
+            foreach (var arg in callable.ManagedParameters.Where(isCheckValid))
+            {
+                var check = arg.IsNullableValueTypePointer()
+                    ? $"if ({arg.ManagedName}.HasValue) {{ {arg.Type.GetManagedType()}.CheckValid({arg.ManagedName}.Value, nameof({arg.ManagedName})); }}\n"
+                    : $"{arg.Type.GetManagedType()}.CheckValid(in {arg.ManagedName}, nameof({arg.ManagedName}));\n";
+                block = block.AddStatements(ParseStatement(check));
             }
 
             // call check arg method
