@@ -44,7 +44,7 @@ namespace GISharp.CodeGen.Gir
             }
 
             IsReadable = Element.Attribute("readable").AsBool(true);
-            IsWriteable = Element.Attribute("writeable").AsBool(false);
+            IsWriteable = Element.Attribute("writable").AsBool(false);
             IsPrivate = Element.Attribute("private").AsBool(false);
             _Type = new(LazyGetType, false);
             _Callback = new(LazyGetCallback, false);
