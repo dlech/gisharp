@@ -51,3 +51,18 @@
 
     @text must be valid UTF-8.</gi:doc>
   xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='set_text']
+
+# strings with a length in bytes that managed code implements (strings that
+# are read with the length, which is not NUL-terminated, e.g. a run of markup)
+- !set-attribute
+  name: gs:utf8-length
+  value: len
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/glib:signal[@name='insert-text']/gi:parameters/gi:parameter[@name='text']
+- !set-attribute
+  name: gs:utf8-length
+  value: new_text_length
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:virtual-method[@name='insert_text']/gi:parameters/gi:parameter[@name='new_text']
+- !set-attribute
+  name: gs:utf8-length
+  value: new_text_length
+  xpath: gi:repository/gi:namespace/gi:record[@name='TextBufferClass']/gi:field[@name='insert_text']/gi:callback/gi:parameters/gi:parameter[@name='new_text']

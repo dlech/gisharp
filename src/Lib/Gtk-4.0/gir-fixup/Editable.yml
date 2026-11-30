@@ -17,3 +17,37 @@
     The function updates @position to point after the newly
     inserted text.</gi:doc>
   xpath: gi:repository/gi:namespace/gi:interface[@name='Editable']/gi:method[@name='insert_text']
+
+# strings with a length in bytes that managed code implements (strings that
+# are read with the length, which is not NUL-terminated, e.g. a run of markup)
+- !set-attribute
+  name: gs:utf8-length
+  value: length
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Editable']/glib:signal[@name='insert-text']/gi:parameters/gi:parameter[@name='text']
+- !set-attribute
+  name: gs:utf8-length
+  value: length
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Editable']/gi:virtual-method[@name='insert_text' or @name='do_insert_text']/gi:parameters/gi:parameter[@name='text']
+- !set-attribute
+  name: gs:utf8-length
+  value: length
+  xpath: gi:repository/gi:namespace/gi:record[@name='EditableInterface']/gi:field[@name='insert_text' or @name='do_insert_text']/gi:callback/gi:parameters/gi:parameter[@name='text']
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Editable']/gi:virtual-method[@name='insert_text' or @name='do_insert_text']/gi:doc
+# (add-element adds to one element)
+- !add-element
+  xml: |
+    <gi:doc xml:space="preserve">Inserts @text into the contents of the widget, at position @position.
+
+    Note that the position is in characters, not in bytes.
+    The function updates @position to point after the newly
+    inserted text.</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Editable']/gi:virtual-method[@name='insert_text']
+- !add-element
+  xml: |
+    <gi:doc xml:space="preserve">Inserts @text into the contents of the widget, at position @position.
+
+    Note that the position is in characters, not in bytes.
+    The function updates @position to point after the newly
+    inserted text.</gi:doc>
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Editable']/gi:virtual-method[@name='do_insert_text']
