@@ -21,11 +21,20 @@ namespace GISharp.CodeGen.Syntax
         public static StructDeclarationSyntax GetStructDeclaration(this Record record)
         {
             var identifier = record.GirName;
-            return StructDeclaration(identifier)
+            var syntax = StructDeclaration(identifier)
                 .AddModifiers(Token(PublicKeyword), Token(UnsafeKeyword), Token(PartialKeyword))
                 .WithAttributeLists(record.GetGTypeAttributeLists())
                 .WithLeadingTrivia(record.Doc.GetDocCommentTrivia())
                 .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"));
+            // (the interfaces of its functions, e.g. IComparable<T> of a compare
+            // function, as of a class; not IEquatable<T> of an equal method,
+            // whose Equals() takes it by reference, not as IEquatable<T>)
+            var baseTypes = record.Functions.GetBaseListTypes();
+            if (baseTypes.Any())
+            {
+                syntax = syntax.WithBaseList(BaseList(baseTypes));
+            }
+            return syntax;
         }
 
         /// <summary>

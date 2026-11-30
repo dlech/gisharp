@@ -48,7 +48,7 @@ namespace GISharp.CodeGen.Syntax
                     }
                 }
 
-                if (function.IsCompare)
+                if (function.IsComparable())
                 {
                     yield return function.GetIComparableInterfaceMethodDeclaration();
                     foreach (var op in function.GetComparisonOperatorDeclarations())
@@ -131,6 +131,17 @@ namespace GISharp.CodeGen.Syntax
         }
 
         /// <summary>
+        /// Tests if a compare function is for IComparable&lt;T&gt; (its
+        /// CompareTo(T other) and comparison operators): not one of a struct
+        /// that takes it by ref (not const), which they can't pass.
+        /// </summary>
+        internal static bool IsComparable(this Function function) =>
+            function.IsCompare
+            && !function.ManagedParameters.Any(x =>
+                x.IsByRefValueType() && !(x.Type.CType?.Contains("const") ?? false)
+            );
+
+        /// <summary>
         /// Appends base types for interfaces implemented by functions to a class
         /// declaration, if any.
         /// </summary>
@@ -142,7 +153,7 @@ namespace GISharp.CodeGen.Syntax
             foreach (var function in functions)
             {
                 var type = (GIRegisteredType)function.ParentNode;
-                if (function.IsCompare)
+                if (function.IsComparable())
                 {
                     // if we have an Compare method, then we implement the IComparable<T> interface
                     var typeName = string.Concat(
