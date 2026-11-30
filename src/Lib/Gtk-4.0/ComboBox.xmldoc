@@ -167,7 +167,7 @@ Emitted when the active item is changed.
 <remarks>
 <para>
 The can be due to the user selecting a different item from the list,
-or due to a call to <see cref="ComboBox.SetActiveIter(GISharp.Lib.Gtk.TreeIter)"/>. It will
+or due to a call to <see cref="ComboBox.SetActiveIter(System.Nullable{GISharp.Lib.Gtk.TreeIter})"/>. It will
 also be emitted while typing into the entry of a combo box with an entry.
 </para>
 </remarks>

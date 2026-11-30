@@ -34,10 +34,10 @@ namespace GISharp.Lib.Gtk
     GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model,
     /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
     /* transfer-ownership:none direction:in */
-    GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* a,
+    GISharp.Lib.Gtk.TreeIter* a,
     /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
     /* transfer-ownership:none direction:in */
-    GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* b,
+    GISharp.Lib.Gtk.TreeIter* b,
     /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
     /* transfer-ownership:none nullable:1 allow-none:1 closure:3 direction:in */
     System.IntPtr userData);
@@ -45,7 +45,7 @@ namespace GISharp.Lib.Gtk
     /// <include file="TreeIterCompareFunc.xmldoc" path="declaration/member[@name='TreeIterCompareFunc']/*" />
     [System.ObsoleteAttribute("There is no replacement")]
     [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
-    public delegate int TreeIterCompareFunc(GISharp.Lib.Gtk.ITreeModel model, GISharp.Lib.Gtk.TreeIter a, GISharp.Lib.Gtk.TreeIter b);
+    public delegate int TreeIterCompareFunc(GISharp.Lib.Gtk.ITreeModel model, in GISharp.Lib.Gtk.TreeIter a, in GISharp.Lib.Gtk.TreeIter b);
 
     /// <summary>
     /// Class for marshalling <see cref="TreeIterCompareFunc"/> methods.
@@ -55,20 +55,22 @@ namespace GISharp.Lib.Gtk
         /// <summary>
         /// Marshals an unmanaged pointer to a <see cref="TreeIterCompareFunc"/>.
         /// </summary>
-        public static GISharp.Lib.Gtk.TreeIterCompareFunc FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, int> callback_, System.IntPtr userData_)
+        public static GISharp.Lib.Gtk.TreeIterCompareFunc FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> callback_, System.IntPtr userData_)
         {
-            int managedCallback(GISharp.Lib.Gtk.ITreeModel model, GISharp.Lib.Gtk.TreeIter a, GISharp.Lib.Gtk.TreeIter b)
+            int managedCallback(GISharp.Lib.Gtk.ITreeModel model, in GISharp.Lib.Gtk.TreeIter a, in GISharp.Lib.Gtk.TreeIter b)
             {
-                var model_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)model.UnsafeHandle;
-                var a_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)a.UnsafeHandle;
-                var b_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)b.UnsafeHandle;
-                var ret_ = callback_(model_,a_,b_,userData_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = (int)ret_;
-                System.GC.KeepAlive(model);
-                System.GC.KeepAlive(a);
-                System.GC.KeepAlive(b);
-                return ret;
+                fixed (GISharp.Lib.Gtk.TreeIter* b_ = &b)
+                {
+                    fixed (GISharp.Lib.Gtk.TreeIter* a_ = &a)
+                    {
+                        var model_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)model.UnsafeHandle;
+                        var ret_ = callback_(model_,a_,b_,userData_);
+                        GISharp.Runtime.GMarshal.PopUnhandledException();
+                        var ret = (int)ret_;
+                        System.GC.KeepAlive(model);
+                        return ret;
+                    }
+                }
             }
 
             return managedCallback;
@@ -78,7 +80,7 @@ namespace GISharp.Lib.Gtk
         /// For runtime use only.
         /// </summary>
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        public static int Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* a_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* b_, System.IntPtr userData_)
+        public static int Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter* a_, GISharp.Lib.Gtk.TreeIter* b_, System.IntPtr userData_)
         {
             try
             {
@@ -87,8 +89,8 @@ namespace GISharp.Lib.Gtk
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                    var a = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)a_, GISharp.Runtime.Transfer.None)!;
-                    var b = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)b_, GISharp.Runtime.Transfer.None)!;
+                    ref var a = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(a_);
+                    ref var b = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(b_);
                     var ret = userData.Invoke(model, a, b);
                     var ret_ = (int)ret;
                     return ret_;

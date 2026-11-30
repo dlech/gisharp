@@ -167,20 +167,20 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="EntryCompletion.xmldoc" path="declaration/member[@name='CursorOnMatchSignalHandler']/*" />
-        public delegate bool CursorOnMatchSignalHandler(GISharp.Lib.Gtk.EntryCompletion entryCompletion, GISharp.Lib.Gtk.ITreeModel model, GISharp.Lib.Gtk.TreeIter iter);
+        public delegate bool CursorOnMatchSignalHandler(GISharp.Lib.Gtk.EntryCompletion entryCompletion, GISharp.Lib.Gtk.ITreeModel model, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="EntryCompletion.xmldoc" path="declaration/member[@name='EntryCompletion.CursorOnMatchSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("cursor-on-match", When = GISharp.Runtime.EmissionStage.Last)]
         public event CursorOnMatchSignalHandler CursorOnMatchSignal { add => AddEventSignalHandler("cursor-on-match", value); remove => RemoveEventSignalHandler("cursor-on-match", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        private static GISharp.Runtime.Boolean ManagedCursorOnMatchSignalHandler(GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct* entryCompletion_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, System.IntPtr userData_)
+        private static GISharp.Runtime.Boolean ManagedCursorOnMatchSignalHandler(GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct* entryCompletion_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr userData_)
         {
             try
             {
                 var entryCompletion = GISharp.Lib.Gtk.EntryCompletion.GetInstance<GISharp.Lib.Gtk.EntryCompletion>((System.IntPtr)entryCompletion_, GISharp.Runtime.Transfer.None)!;
                 var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
                 var ret = ((CursorOnMatchSignalHandler)userData.Callback)(entryCompletion, model, iter);
@@ -224,20 +224,20 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="EntryCompletion.xmldoc" path="declaration/member[@name='MatchSelectedSignalHandler']/*" />
-        public delegate bool MatchSelectedSignalHandler(GISharp.Lib.Gtk.EntryCompletion entryCompletion, GISharp.Lib.Gtk.ITreeModel model, GISharp.Lib.Gtk.TreeIter iter);
+        public delegate bool MatchSelectedSignalHandler(GISharp.Lib.Gtk.EntryCompletion entryCompletion, GISharp.Lib.Gtk.ITreeModel model, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="EntryCompletion.xmldoc" path="declaration/member[@name='EntryCompletion.MatchSelectedSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("match-selected", When = GISharp.Runtime.EmissionStage.Last)]
         public event MatchSelectedSignalHandler MatchSelectedSignal { add => AddEventSignalHandler("match-selected", value); remove => RemoveEventSignalHandler("match-selected", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        private static GISharp.Runtime.Boolean ManagedMatchSelectedSignalHandler(GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct* entryCompletion_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, System.IntPtr userData_)
+        private static GISharp.Runtime.Boolean ManagedMatchSelectedSignalHandler(GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct* entryCompletion_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr userData_)
         {
             try
             {
                 var entryCompletion = GISharp.Lib.Gtk.EntryCompletion.GetInstance<GISharp.Lib.Gtk.EntryCompletion>((System.IntPtr)entryCompletion_, GISharp.Runtime.Transfer.None)!;
                 var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
                 var ret = ((MatchSelectedSignalHandler)userData.Callback)(entryCompletion, model, iter);
@@ -849,7 +849,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct* completion,
         /* <type name="EntryCompletionMatchFunc" type="GtkEntryCompletionMatchFunc" /> */
         /* transfer-ownership:none scope:notified closure:1 destroy:2 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*, byte*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean> func,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*, byte*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr funcData,
@@ -865,7 +865,7 @@ namespace GISharp.Lib.Gtk
         {
             CheckSetMatchFuncArgs(func);
             var completion_ = (GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*)UnsafeHandle;
-            var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*, byte*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.EntryCompletionMatchFuncMarshal.Callback;
+            var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*, byte*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.EntryCompletionMatchFuncMarshal.Callback;
             var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Notified));
             var funcData_ = (System.IntPtr)funcHandle;
             var funcNotify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;

@@ -6,116 +6,96 @@ namespace GISharp.Lib.Gtk
 {
     /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter']/*" />
     [GISharp.Runtime.GTypeAttribute("GtkTextIter", IsProxyForUnmanagedType = true)]
-    public sealed unsafe partial class TextIter : GISharp.Runtime.Boxed, System.IComparable<TextIter>
+    public unsafe partial struct TextIter : System.IComparable<TextIter>
     {
         internal static readonly GISharp.Runtime.GType _GType = gtk_text_iter_get_type();
-
-        /// <summary>
-        /// The unmanaged data structure.
-        /// </summary>
-        public struct UnmanagedStruct
-        {
 #pragma warning disable CS0169, CS0414, CS0649
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy1']/*" />
-            internal readonly System.IntPtr Dummy1;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy1']/*" />
+        private readonly System.IntPtr dummy1;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy2']/*" />
-            internal readonly System.IntPtr Dummy2;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy2']/*" />
+        private readonly System.IntPtr dummy2;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy3']/*" />
-            internal readonly int Dummy3;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy3']/*" />
+        private readonly int dummy3;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy4']/*" />
-            internal readonly int Dummy4;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy4']/*" />
+        private readonly int dummy4;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy5']/*" />
-            internal readonly int Dummy5;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy5']/*" />
+        private readonly int dummy5;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy6']/*" />
-            internal readonly int Dummy6;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy6']/*" />
+        private readonly int dummy6;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy7']/*" />
-            internal readonly int Dummy7;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy7']/*" />
+        private readonly int dummy7;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy8']/*" />
-            internal readonly int Dummy8;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy8']/*" />
+        private readonly int dummy8;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy9']/*" />
-            internal readonly System.IntPtr Dummy9;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy9']/*" />
+        private readonly System.IntPtr dummy9;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy10']/*" />
-            internal readonly System.IntPtr Dummy10;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy10']/*" />
+        private readonly System.IntPtr dummy10;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy11']/*" />
-            internal readonly int Dummy11;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy11']/*" />
+        private readonly int dummy11;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy12']/*" />
-            internal readonly int Dummy12;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy12']/*" />
+        private readonly int dummy12;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy13']/*" />
-            internal readonly int Dummy13;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy13']/*" />
+        private readonly int dummy13;
 
-            /// <include file="TextIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Dummy14']/*" />
-            internal readonly System.IntPtr Dummy14;
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.dummy14']/*" />
+        private readonly System.IntPtr dummy14;
 #pragma warning restore CS0169, CS0414, CS0649
-        }
-
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Buffer']/*" />
-        public GISharp.Lib.Gtk.TextBuffer Buffer { get => GetBuffer(); }
+        public readonly GISharp.Lib.Gtk.TextBuffer Buffer { get => GetBuffer(); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BytesInLine']/*" />
-        public int BytesInLine { get => GetBytesInLine(); }
+        public readonly int BytesInLine { get => GetBytesInLine(); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Char']/*" />
-        public System.Text.Rune Char { get => GetChar(); }
+        public readonly System.Text.Rune Char { get => GetChar(); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.CharsInLine']/*" />
-        public int CharsInLine { get => GetCharsInLine(); }
+        public readonly int CharsInLine { get => GetCharsInLine(); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Line']/*" />
-        public int Line { get => GetLine(); set => SetLine(value); }
+        public int Line { readonly get => GetLine(); set => SetLine(value); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.LineIndex']/*" />
-        public int LineIndex { get => GetLineIndex(); set => SetLineIndex(value); }
+        public int LineIndex { readonly get => GetLineIndex(); set => SetLineIndex(value); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.LineOffset']/*" />
-        public int LineOffset { get => GetLineOffset(); set => SetLineOffset(value); }
+        public int LineOffset { readonly get => GetLineOffset(); set => SetLineOffset(value); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Offset']/*" />
-        public int Offset { get => GetOffset(); set => SetOffset(value); }
+        public int Offset { readonly get => GetOffset(); set => SetOffset(value); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Paintable']/*" />
-        public GISharp.Lib.Gdk.IPaintable? Paintable { get => GetPaintable(); }
+        public readonly GISharp.Lib.Gdk.IPaintable? Paintable { get => GetPaintable(); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Tags']/*" />
-        public GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag> Tags { get => GetTags(); }
+        public readonly GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag> Tags { get => GetTags(); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.VisibleLineIndex']/*" />
-        public int VisibleLineIndex { get => GetVisibleLineIndex(); set => SetVisibleLineIndex(value); }
+        public int VisibleLineIndex { readonly get => GetVisibleLineIndex(); set => SetVisibleLineIndex(value); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.VisibleLineOffset']/*" />
-        public int VisibleLineOffset { get => GetVisibleLineOffset(); set => SetVisibleLineOffset(value); }
+        public int VisibleLineOffset { readonly get => GetVisibleLineOffset(); set => SetVisibleLineOffset(value); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.IsCursorPosition']/*" />
-        public bool IsCursorPosition { get => GetIsCursorPosition(); }
+        public readonly bool IsCursorPosition { get => GetIsCursorPosition(); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.IsEnd']/*" />
-        public bool IsEnd { get => GetIsEnd(); }
+        public readonly bool IsEnd { get => GetIsEnd(); }
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.IsStart']/*" />
-        public bool IsStart { get => GetIsStart(); }
-
-        /// <summary>
-        /// For internal runtime use only.
-        /// </summary>
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        public TextIter(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle)
-        {
-            if (ownership == GISharp.Runtime.Transfer.None)
-            {
-                this.handle = (System.IntPtr)gtk_text_iter_copy((UnmanagedStruct*)handle);
-            }
-        }
+        public readonly bool IsStart { get => GetIsStart(); }
 
         /// <summary>
         /// A qsort()-style function that returns negative if @lhs is less than
@@ -142,53 +122,57 @@ namespace GISharp.Lib.Gtk
         private static extern int gtk_text_iter_compare(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* lhs,
+        GISharp.Lib.Gtk.TextIter* lhs,
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* rhs);
-        static partial void CheckCompareArgs(GISharp.Lib.Gtk.TextIter lhs, GISharp.Lib.Gtk.TextIter rhs);
+        GISharp.Lib.Gtk.TextIter* rhs);
+        static partial void CheckCompareArgs(in GISharp.Lib.Gtk.TextIter lhs, in GISharp.Lib.Gtk.TextIter rhs);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Compare(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)']/*" />
-        public static int Compare(GISharp.Lib.Gtk.TextIter lhs, GISharp.Lib.Gtk.TextIter rhs)
+        public static int Compare(in GISharp.Lib.Gtk.TextIter lhs, in GISharp.Lib.Gtk.TextIter rhs)
         {
-            CheckCompareArgs(lhs, rhs);
-            var lhs_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)lhs.UnsafeHandle;
-            var rhs_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)rhs.UnsafeHandle;
-            var ret_ = gtk_text_iter_compare(lhs_,rhs_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            System.GC.KeepAlive(lhs);
-            System.GC.KeepAlive(rhs);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* rhs_ = &rhs)
+            {
+                fixed (GISharp.Lib.Gtk.TextIter* lhs_ = &lhs)
+                {
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in lhs, nameof(lhs));
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in rhs, nameof(rhs));
+                    CheckCompareArgs(lhs, rhs);
+                    var ret_ = gtk_text_iter_compare(lhs_,rhs_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = (int)ret_;
+                    return ret;
+                }
+            }
         }
 
         /// <inheritdoc/>
         /// <seealso cref="GISharp.Lib.Gtk.TextIter.Compare"/>
-        public System.Int32 CompareTo(GISharp.Lib.Gtk.TextIter? other)
+        public readonly System.Int32 CompareTo(GISharp.Lib.Gtk.TextIter other)
         {
-            return Compare(this, other ?? throw new System.ArgumentNullException(nameof(other)));
+            return Compare(this, other);
         }
 
         /// <inheritdoc/>
-        public static System.Boolean operator <(GISharp.Lib.Gtk.TextIter lhs, GISharp.Lib.Gtk.TextIter rhs)
+        public static System.Boolean operator <(in GISharp.Lib.Gtk.TextIter lhs, in GISharp.Lib.Gtk.TextIter rhs)
         {
             return Compare(lhs, rhs) < 0;
         }
 
         /// <inheritdoc/>
-        public static System.Boolean operator >(GISharp.Lib.Gtk.TextIter lhs, GISharp.Lib.Gtk.TextIter rhs)
+        public static System.Boolean operator >(in GISharp.Lib.Gtk.TextIter lhs, in GISharp.Lib.Gtk.TextIter rhs)
         {
             return Compare(lhs, rhs) > 0;
         }
 
         /// <inheritdoc/>
-        public static System.Boolean operator <=(GISharp.Lib.Gtk.TextIter lhs, GISharp.Lib.Gtk.TextIter rhs)
+        public static System.Boolean operator <=(in GISharp.Lib.Gtk.TextIter lhs, in GISharp.Lib.Gtk.TextIter rhs)
         {
             return Compare(lhs, rhs) <= 0;
         }
 
         /// <inheritdoc/>
-        public static System.Boolean operator >=(GISharp.Lib.Gtk.TextIter lhs, GISharp.Lib.Gtk.TextIter rhs)
+        public static System.Boolean operator >=(in GISharp.Lib.Gtk.TextIter lhs, in GISharp.Lib.Gtk.TextIter rhs)
         {
             return Compare(lhs, rhs) >= 0;
         }
@@ -197,48 +181,6 @@ namespace GISharp.Lib.Gtk
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_text_iter_get_type();
-
-        /// <summary>
-        /// Assigns the value of @other to @iter.
-        /// </summary>
-        /// <remarks>
-        /// <para>
-        /// This function is not useful in applications, because
-        /// iterators can be assigned with `GtkTextIter i = j;`.
-        /// </para>
-        /// <para>
-        /// The function is used by language bindings.
-        /// </para>
-        /// </remarks>
-        /// <param name="iter">
-        /// a `GtkTextIter`
-        /// </param>
-        /// <param name="other">
-        /// another `GtkTextIter`
-        /// </param>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="none" type="void" /> */
-        /* transfer-ownership:none direction:in */
-        private static extern void gtk_text_iter_assign(
-        /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
-        /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* other);
-        partial void CheckAssignArgs(GISharp.Lib.Gtk.TextIter other);
-
-        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Assign(GISharp.Lib.Gtk.TextIter)']/*" />
-        public void Assign(GISharp.Lib.Gtk.TextIter other)
-        {
-            CheckAssignArgs(other);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var other_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)other.UnsafeHandle;
-            gtk_text_iter_assign(iter_, other_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(other);
-        }
 
         /// <summary>
         /// Moves backward by one character offset.
@@ -262,19 +204,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_char(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckBackwardCharArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardChar()']/*" />
         public bool BackwardChar()
         {
-            CheckBackwardCharArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_backward_char(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardCharArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_backward_char(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -307,7 +252,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_chars(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -316,14 +261,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardChars(int)']/*" />
         public bool BackwardChars(int count)
         {
-            CheckBackwardCharsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_backward_chars(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardCharsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_backward_chars(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -341,19 +289,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_cursor_position(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckBackwardCursorPositionArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardCursorPosition()']/*" />
         public bool BackwardCursorPosition()
         {
-            CheckBackwardCursorPositionArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_backward_cursor_position(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardCursorPositionArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_backward_cursor_position(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -379,7 +330,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_cursor_positions(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -388,14 +339,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardCursorPositions(int)']/*" />
         public bool BackwardCursorPositions(int count)
         {
-            CheckBackwardCursorPositionsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_backward_cursor_positions(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardCursorPositionsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_backward_cursor_positions(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -424,19 +378,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_line(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckBackwardLineArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardLine()']/*" />
         public bool BackwardLine()
         {
-            CheckBackwardLineArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_backward_line(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardLineArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_backward_line(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -470,7 +427,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_lines(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -479,14 +436,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardLines(int)']/*" />
         public bool BackwardLines(int count)
         {
-            CheckBackwardLinesArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_backward_lines(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardLinesArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_backward_lines(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -525,7 +485,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_search(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* str,
@@ -534,44 +494,50 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TextSearchFlags flags,
         /* <type name="TextIter" type="GtkTextIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* matchStart,
+        GISharp.Lib.Gtk.TextIter* matchStart,
         /* <type name="TextIter" type="GtkTextIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* matchEnd,
+        GISharp.Lib.Gtk.TextIter* matchEnd,
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* limit);
-        partial void CheckTryBackwardSearchArgs(string str, GISharp.Lib.Gtk.TextSearchFlags flags, GISharp.Lib.Gtk.TextIter? limit);
+        GISharp.Lib.Gtk.TextIter* limit);
+        readonly partial void CheckTryBackwardSearchArgs(string str, GISharp.Lib.Gtk.TextSearchFlags flags, GISharp.Lib.Gtk.TextIter? limit);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.TryBackwardSearch(string,GISharp.Lib.Gtk.TextSearchFlags,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter?)']/*" />
-        public bool TryBackwardSearch(string str, GISharp.Lib.Gtk.TextSearchFlags flags, out GISharp.Lib.Gtk.TextIter matchStart, out GISharp.Lib.Gtk.TextIter matchEnd, GISharp.Lib.Gtk.TextIter? limit)
+        public readonly bool TryBackwardSearch(string str, GISharp.Lib.Gtk.TextSearchFlags flags, out GISharp.Lib.Gtk.TextIter matchStart, out GISharp.Lib.Gtk.TextIter matchEnd, GISharp.Lib.Gtk.TextIter? limit)
         {
-            System.ArgumentNullException.ThrowIfNull(str, nameof(str));
-            CheckTryBackwardSearchArgs(str, flags, limit);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var flags_ = (GISharp.Lib.Gtk.TextSearchFlags)flags;
-            var matchStartStruct_ = default(GISharp.Lib.Gtk.TextIter.UnmanagedStruct);
-            var matchStart_ = &matchStartStruct_;
-            var matchEndStruct_ = default(GISharp.Lib.Gtk.TextIter.UnmanagedStruct);
-            var matchEnd_ = &matchEndStruct_;
-            var limit_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)(limit?.UnsafeHandle ?? System.IntPtr.Zero);
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn strMarshaller_ = new();
-            strMarshaller_.FromManaged(str, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var str_ = (byte*)strMarshaller_.ToUnmanaged();
-            try
+            fixed (GISharp.Lib.Gtk.TextIter* matchEnd_ = &matchEnd)
             {
-                var ret_ = gtk_text_iter_backward_search(iter_,str_,flags_,matchStart_,matchEnd_,limit_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                matchStart = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)matchStart_, GISharp.Runtime.Transfer.None)!;
-                matchEnd = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)matchEnd_, GISharp.Runtime.Transfer.None)!;
-                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-                System.GC.KeepAlive(this);
-                System.GC.KeepAlive(limit);
-                return ret;
-            }
-            finally
-            {
-                strMarshaller_.Free();
+                fixed (GISharp.Lib.Gtk.TextIter* matchStart_ = &matchStart)
+                {
+                    fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+                    {
+                        System.ArgumentNullException.ThrowIfNull(str, nameof(str));
+                        GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                        if (limit.HasValue) { GISharp.Lib.Gtk.TextIter.CheckValid(limit.Value, nameof(limit)); }
+                        CheckTryBackwardSearchArgs(str, flags, limit);
+                        var iter_ = this_;
+                        var flags_ = (GISharp.Lib.Gtk.TextSearchFlags)flags;
+                        System.Runtime.CompilerServices.Unsafe.SkipInit(out matchStart);
+                        System.Runtime.CompilerServices.Unsafe.SkipInit(out matchEnd);
+                        var limitValue_ = limit.GetValueOrDefault();
+                        var limit_ = limit.HasValue ? &limitValue_ : null;
+                        scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn strMarshaller_ = new();
+                        strMarshaller_.FromManaged(str, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                        var str_ = (byte*)strMarshaller_.ToUnmanaged();
+                        try
+                        {
+                            var ret_ = gtk_text_iter_backward_search(iter_,str_,flags_,matchStart_,matchEnd_,limit_);
+                            GISharp.Runtime.GMarshal.PopUnhandledException();
+                            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                            return ret;
+                        }
+                        finally
+                        {
+                            strMarshaller_.Free();
+                        }
+                    }
+                }
             }
         }
 
@@ -600,19 +566,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_sentence_start(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckBackwardSentenceStartArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardSentenceStart()']/*" />
         public bool BackwardSentenceStart()
         {
-            CheckBackwardSentenceStartArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_backward_sentence_start(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardSentenceStartArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_backward_sentence_start(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -638,7 +607,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_sentence_starts(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -647,14 +616,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardSentenceStarts(int)']/*" />
         public bool BackwardSentenceStarts(int count)
         {
-            CheckBackwardSentenceStartsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_backward_sentence_starts(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardSentenceStartsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_backward_sentence_starts(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -686,7 +658,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_to_tag_toggle(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="TextTag" type="GtkTextTag*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag);
@@ -695,15 +667,18 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardToTagToggle(GISharp.Lib.Gtk.TextTag?)']/*" />
         public bool BackwardToTagToggle(GISharp.Lib.Gtk.TextTag? tag)
         {
-            CheckBackwardToTagToggleArgs(tag);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)(tag?.UnsafeHandle ?? System.IntPtr.Zero);
-            var ret_ = gtk_text_iter_backward_to_tag_toggle(iter_,tag_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(tag);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardToTagToggleArgs(tag);
+                var iter_ = this_;
+                var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)(tag?.UnsafeHandle ?? System.IntPtr.Zero);
+                var ret_ = gtk_text_iter_backward_to_tag_toggle(iter_,tag_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(tag);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -726,19 +701,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_visible_cursor_position(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckBackwardVisibleCursorPositionArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardVisibleCursorPosition()']/*" />
         public bool BackwardVisibleCursorPosition()
         {
-            CheckBackwardVisibleCursorPositionArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_backward_visible_cursor_position(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardVisibleCursorPositionArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_backward_visible_cursor_position(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -764,7 +742,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_visible_cursor_positions(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -773,14 +751,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardVisibleCursorPositions(int)']/*" />
         public bool BackwardVisibleCursorPositions(int count)
         {
-            CheckBackwardVisibleCursorPositionsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_backward_visible_cursor_positions(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardVisibleCursorPositionsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_backward_visible_cursor_positions(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -809,19 +790,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_visible_line(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckBackwardVisibleLineArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardVisibleLine()']/*" />
         public bool BackwardVisibleLine()
         {
-            CheckBackwardVisibleLineArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_backward_visible_line(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardVisibleLineArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_backward_visible_line(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -855,7 +839,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_visible_lines(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -864,14 +848,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardVisibleLines(int)']/*" />
         public bool BackwardVisibleLines(int count)
         {
-            CheckBackwardVisibleLinesArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_backward_visible_lines(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardVisibleLinesArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_backward_visible_lines(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -899,19 +886,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_visible_word_start(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckBackwardVisibleWordStartArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardVisibleWordStart()']/*" />
         public bool BackwardVisibleWordStart()
         {
-            CheckBackwardVisibleWordStartArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_backward_visible_word_start(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardVisibleWordStartArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_backward_visible_word_start(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -932,7 +922,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_visible_word_starts(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -941,14 +931,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardVisibleWordStarts(int)']/*" />
         public bool BackwardVisibleWordStarts(int count)
         {
-            CheckBackwardVisibleWordStartsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_backward_visible_word_starts(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardVisibleWordStartsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_backward_visible_word_starts(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -976,19 +969,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_word_start(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckBackwardWordStartArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardWordStart()']/*" />
         public bool BackwardWordStart()
         {
-            CheckBackwardWordStartArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_backward_word_start(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardWordStartArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_backward_word_start(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1009,7 +1005,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_backward_word_starts(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -1018,14 +1014,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.BackwardWordStarts(int)']/*" />
         public bool BackwardWordStarts(int count)
         {
-            CheckBackwardWordStartsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_backward_word_starts(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckBackwardWordStartsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_backward_word_starts(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1056,51 +1055,27 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_can_insert(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean defaultEditability);
-        partial void CheckCanInsertArgs(bool defaultEditability);
+        readonly partial void CheckCanInsertArgs(bool defaultEditability);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.CanInsert(bool)']/*" />
-        public bool CanInsert(bool defaultEditability)
+        public readonly bool CanInsert(bool defaultEditability)
         {
-            CheckCanInsertArgs(defaultEditability);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var defaultEditability_ = GISharp.Runtime.BooleanExtensions.ToBoolean(defaultEditability);
-            var ret_ = gtk_text_iter_can_insert(iter_,defaultEditability_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckCanInsertArgs(defaultEditability);
+                var iter_ = this_;
+                var defaultEditability_ = GISharp.Runtime.BooleanExtensions.ToBoolean(defaultEditability);
+                var ret_ = gtk_text_iter_can_insert(iter_,defaultEditability_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
-
-        /// <summary>
-        /// Creates a dynamically-allocated copy of an iterator.
-        /// </summary>
-        /// <remarks>
-        /// <para>
-        /// This function is not useful in applications, because
-        /// iterators can be copied with a simple assignment
-        /// (`GtkTextIter i = j;`).
-        /// </para>
-        /// <para>
-        /// The function is used by language bindings.
-        /// </para>
-        /// </remarks>
-        /// <param name="iter">
-        /// an iterator
-        /// </param>
-        /// <returns>
-        /// a copy of the @iter, free with [method@Gtk.TextIter.free]
-        /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
-        private static extern GISharp.Lib.Gtk.TextIter.UnmanagedStruct* gtk_text_iter_copy(
-        /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
 
         /// <summary>
         /// Returns whether the character at @iter is within an editable region
@@ -1136,23 +1111,26 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_editable(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean defaultSetting);
-        partial void CheckEditableArgs(bool defaultSetting);
+        readonly partial void CheckEditableArgs(bool defaultSetting);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Editable(bool)']/*" />
-        public bool Editable(bool defaultSetting)
+        public readonly bool Editable(bool defaultSetting)
         {
-            CheckEditableArgs(defaultSetting);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var defaultSetting_ = GISharp.Runtime.BooleanExtensions.ToBoolean(defaultSetting);
-            var ret_ = gtk_text_iter_editable(iter_,defaultSetting_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckEditableArgs(defaultSetting);
+                var iter_ = this_;
+                var defaultSetting_ = GISharp.Runtime.BooleanExtensions.ToBoolean(defaultSetting);
+                var ret_ = gtk_text_iter_editable(iter_,defaultSetting_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1184,19 +1162,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_ends_line(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckEndsLineArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckEndsLineArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.EndsLine()']/*" />
-        public bool EndsLine()
+        public readonly bool EndsLine()
         {
-            CheckEndsLineArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_ends_line(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckEndsLineArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_ends_line(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1220,19 +1201,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_ends_sentence(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckEndsSentenceArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckEndsSentenceArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.EndsSentence()']/*" />
-        public bool EndsSentence()
+        public readonly bool EndsSentence()
         {
-            CheckEndsSentenceArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_ends_sentence(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckEndsSentenceArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_ends_sentence(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1266,24 +1250,27 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_ends_tag(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="TextTag" type="GtkTextTag*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag);
-        partial void CheckEndsTagArgs(GISharp.Lib.Gtk.TextTag? tag);
+        readonly partial void CheckEndsTagArgs(GISharp.Lib.Gtk.TextTag? tag);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.EndsTag(GISharp.Lib.Gtk.TextTag?)']/*" />
-        public bool EndsTag(GISharp.Lib.Gtk.TextTag? tag)
+        public readonly bool EndsTag(GISharp.Lib.Gtk.TextTag? tag)
         {
-            CheckEndsTagArgs(tag);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)(tag?.UnsafeHandle ?? System.IntPtr.Zero);
-            var ret_ = gtk_text_iter_ends_tag(iter_,tag_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(tag);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckEndsTagArgs(tag);
+                var iter_ = this_;
+                var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)(tag?.UnsafeHandle ?? System.IntPtr.Zero);
+                var ret_ = gtk_text_iter_ends_tag(iter_,tag_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(tag);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1307,19 +1294,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_ends_word(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckEndsWordArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckEndsWordArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.EndsWord()']/*" />
-        public bool EndsWord()
+        public readonly bool EndsWord()
         {
-            CheckEndsWordArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_ends_word(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckEndsWordArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_ends_word(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1349,24 +1339,29 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_equal(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* lhs,
+        GISharp.Lib.Gtk.TextIter* lhs,
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* rhs);
-        partial void CheckEqualArgs(GISharp.Lib.Gtk.TextIter rhs);
+        GISharp.Lib.Gtk.TextIter* rhs);
+        readonly partial void CheckEqualArgs(in GISharp.Lib.Gtk.TextIter rhs);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Equal(GISharp.Lib.Gtk.TextIter)']/*" />
-        public bool Equal(GISharp.Lib.Gtk.TextIter rhs)
+        public readonly bool Equal(in GISharp.Lib.Gtk.TextIter rhs)
         {
-            CheckEqualArgs(rhs);
-            var lhs_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var rhs_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)rhs.UnsafeHandle;
-            var ret_ = gtk_text_iter_equal(lhs_,rhs_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(rhs);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* rhs_ = &rhs)
+            {
+                fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+                {
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in rhs, nameof(rhs));
+                    CheckEqualArgs(rhs);
+                    var lhs_ = this_;
+                    var ret_ = gtk_text_iter_equal(lhs_,rhs_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                    return ret;
+                }
+            }
         }
 
         /// <summary>
@@ -1393,19 +1388,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_char(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckForwardCharArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardChar()']/*" />
         public bool ForwardChar()
         {
-            CheckForwardCharArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_forward_char(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardCharArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_forward_char(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1438,7 +1436,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_chars(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -1447,14 +1445,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardChars(int)']/*" />
         public bool ForwardChars(int count)
         {
-            CheckForwardCharsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_forward_chars(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardCharsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_forward_chars(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1491,19 +1492,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_cursor_position(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckForwardCursorPositionArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardCursorPosition()']/*" />
         public bool ForwardCursorPosition()
         {
-            CheckForwardCursorPositionArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_forward_cursor_position(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardCursorPositionArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_forward_cursor_position(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1529,7 +1533,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_cursor_positions(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -1538,14 +1542,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardCursorPositions(int)']/*" />
         public bool ForwardCursorPositions(int count)
         {
-            CheckForwardCursorPositionsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_forward_cursor_positions(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardCursorPositionsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_forward_cursor_positions(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1571,19 +1578,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_line(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckForwardLineArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardLine()']/*" />
         public bool ForwardLine()
         {
-            CheckForwardLineArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_forward_line(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardLineArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_forward_line(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1617,7 +1627,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_lines(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -1626,14 +1636,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardLines(int)']/*" />
         public bool ForwardLines(int count)
         {
-            CheckForwardLinesArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_forward_lines(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardLinesArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_forward_lines(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1679,7 +1692,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_search(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* str,
@@ -1688,44 +1701,50 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TextSearchFlags flags,
         /* <type name="TextIter" type="GtkTextIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* matchStart,
+        GISharp.Lib.Gtk.TextIter* matchStart,
         /* <type name="TextIter" type="GtkTextIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* matchEnd,
+        GISharp.Lib.Gtk.TextIter* matchEnd,
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* limit);
-        partial void CheckTryForwardSearchArgs(string str, GISharp.Lib.Gtk.TextSearchFlags flags, GISharp.Lib.Gtk.TextIter? limit);
+        GISharp.Lib.Gtk.TextIter* limit);
+        readonly partial void CheckTryForwardSearchArgs(string str, GISharp.Lib.Gtk.TextSearchFlags flags, GISharp.Lib.Gtk.TextIter? limit);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.TryForwardSearch(string,GISharp.Lib.Gtk.TextSearchFlags,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter?)']/*" />
-        public bool TryForwardSearch(string str, GISharp.Lib.Gtk.TextSearchFlags flags, out GISharp.Lib.Gtk.TextIter matchStart, out GISharp.Lib.Gtk.TextIter matchEnd, GISharp.Lib.Gtk.TextIter? limit)
+        public readonly bool TryForwardSearch(string str, GISharp.Lib.Gtk.TextSearchFlags flags, out GISharp.Lib.Gtk.TextIter matchStart, out GISharp.Lib.Gtk.TextIter matchEnd, GISharp.Lib.Gtk.TextIter? limit)
         {
-            System.ArgumentNullException.ThrowIfNull(str, nameof(str));
-            CheckTryForwardSearchArgs(str, flags, limit);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var flags_ = (GISharp.Lib.Gtk.TextSearchFlags)flags;
-            var matchStartStruct_ = default(GISharp.Lib.Gtk.TextIter.UnmanagedStruct);
-            var matchStart_ = &matchStartStruct_;
-            var matchEndStruct_ = default(GISharp.Lib.Gtk.TextIter.UnmanagedStruct);
-            var matchEnd_ = &matchEndStruct_;
-            var limit_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)(limit?.UnsafeHandle ?? System.IntPtr.Zero);
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn strMarshaller_ = new();
-            strMarshaller_.FromManaged(str, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var str_ = (byte*)strMarshaller_.ToUnmanaged();
-            try
+            fixed (GISharp.Lib.Gtk.TextIter* matchEnd_ = &matchEnd)
             {
-                var ret_ = gtk_text_iter_forward_search(iter_,str_,flags_,matchStart_,matchEnd_,limit_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                matchStart = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)matchStart_, GISharp.Runtime.Transfer.None)!;
-                matchEnd = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)matchEnd_, GISharp.Runtime.Transfer.None)!;
-                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-                System.GC.KeepAlive(this);
-                System.GC.KeepAlive(limit);
-                return ret;
-            }
-            finally
-            {
-                strMarshaller_.Free();
+                fixed (GISharp.Lib.Gtk.TextIter* matchStart_ = &matchStart)
+                {
+                    fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+                    {
+                        System.ArgumentNullException.ThrowIfNull(str, nameof(str));
+                        GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                        if (limit.HasValue) { GISharp.Lib.Gtk.TextIter.CheckValid(limit.Value, nameof(limit)); }
+                        CheckTryForwardSearchArgs(str, flags, limit);
+                        var iter_ = this_;
+                        var flags_ = (GISharp.Lib.Gtk.TextSearchFlags)flags;
+                        System.Runtime.CompilerServices.Unsafe.SkipInit(out matchStart);
+                        System.Runtime.CompilerServices.Unsafe.SkipInit(out matchEnd);
+                        var limitValue_ = limit.GetValueOrDefault();
+                        var limit_ = limit.HasValue ? &limitValue_ : null;
+                        scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn strMarshaller_ = new();
+                        strMarshaller_.FromManaged(str, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                        var str_ = (byte*)strMarshaller_.ToUnmanaged();
+                        try
+                        {
+                            var ret_ = gtk_text_iter_forward_search(iter_,str_,flags_,matchStart_,matchEnd_,limit_);
+                            GISharp.Runtime.GMarshal.PopUnhandledException();
+                            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                            return ret;
+                        }
+                        finally
+                        {
+                            strMarshaller_.Free();
+                        }
+                    }
+                }
             }
         }
 
@@ -1754,19 +1773,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_sentence_end(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckForwardSentenceEndArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardSentenceEnd()']/*" />
         public bool ForwardSentenceEnd()
         {
-            CheckForwardSentenceEndArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_forward_sentence_end(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardSentenceEndArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_forward_sentence_end(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1792,7 +1814,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_sentence_ends(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -1801,14 +1823,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardSentenceEnds(int)']/*" />
         public bool ForwardSentenceEnds(int count)
         {
-            CheckForwardSentenceEndsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_forward_sentence_ends(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardSentenceEndsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_forward_sentence_ends(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1830,17 +1855,20 @@ namespace GISharp.Lib.Gtk
         private static extern void gtk_text_iter_forward_to_end(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckForwardToEndArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardToEnd()']/*" />
         public void ForwardToEnd()
         {
-            CheckForwardToEndArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            gtk_text_iter_forward_to_end(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardToEndArgs();
+                var iter_ = this_;
+                gtk_text_iter_forward_to_end(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
         }
 
         /// <summary>
@@ -1872,19 +1900,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_to_line_end(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckForwardToLineEndArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardToLineEnd()']/*" />
         public bool ForwardToLineEnd()
         {
-            CheckForwardToLineEndArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_forward_to_line_end(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardToLineEndArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_forward_to_line_end(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1916,7 +1947,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_to_tag_toggle(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="TextTag" type="GtkTextTag*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag);
@@ -1925,15 +1956,18 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardToTagToggle(GISharp.Lib.Gtk.TextTag?)']/*" />
         public bool ForwardToTagToggle(GISharp.Lib.Gtk.TextTag? tag)
         {
-            CheckForwardToTagToggleArgs(tag);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)(tag?.UnsafeHandle ?? System.IntPtr.Zero);
-            var ret_ = gtk_text_iter_forward_to_tag_toggle(iter_,tag_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(tag);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardToTagToggleArgs(tag);
+                var iter_ = this_;
+                var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)(tag?.UnsafeHandle ?? System.IntPtr.Zero);
+                var ret_ = gtk_text_iter_forward_to_tag_toggle(iter_,tag_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(tag);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1956,19 +1990,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_visible_cursor_position(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckForwardVisibleCursorPositionArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardVisibleCursorPosition()']/*" />
         public bool ForwardVisibleCursorPosition()
         {
-            CheckForwardVisibleCursorPositionArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_forward_visible_cursor_position(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardVisibleCursorPositionArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_forward_visible_cursor_position(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1994,7 +2031,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_visible_cursor_positions(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -2003,14 +2040,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardVisibleCursorPositions(int)']/*" />
         public bool ForwardVisibleCursorPositions(int count)
         {
-            CheckForwardVisibleCursorPositionsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_forward_visible_cursor_positions(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardVisibleCursorPositionsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_forward_visible_cursor_positions(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2036,19 +2076,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_visible_line(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckForwardVisibleLineArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardVisibleLine()']/*" />
         public bool ForwardVisibleLine()
         {
-            CheckForwardVisibleLineArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_forward_visible_line(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardVisibleLineArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_forward_visible_line(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2082,7 +2125,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_visible_lines(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -2091,14 +2134,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardVisibleLines(int)']/*" />
         public bool ForwardVisibleLines(int count)
         {
-            CheckForwardVisibleLinesArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_forward_visible_lines(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardVisibleLinesArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_forward_visible_lines(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2126,19 +2172,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_visible_word_end(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckForwardVisibleWordEndArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardVisibleWordEnd()']/*" />
         public bool ForwardVisibleWordEnd()
         {
-            CheckForwardVisibleWordEndArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_forward_visible_word_end(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardVisibleWordEndArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_forward_visible_word_end(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2159,7 +2208,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_visible_word_ends(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -2168,14 +2217,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardVisibleWordEnds(int)']/*" />
         public bool ForwardVisibleWordEnds(int count)
         {
-            CheckForwardVisibleWordEndsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_forward_visible_word_ends(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardVisibleWordEndsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_forward_visible_word_ends(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2203,19 +2255,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_word_end(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TextIter* iter);
         partial void CheckForwardWordEndArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardWordEnd()']/*" />
         public bool ForwardWordEnd()
         {
-            CheckForwardWordEndArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_forward_word_end(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardWordEndArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_forward_word_end(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2236,7 +2291,7 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_forward_word_ends(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int count);
@@ -2245,47 +2300,17 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ForwardWordEnds(int)']/*" />
         public bool ForwardWordEnds(int count)
         {
-            CheckForwardWordEndsArgs(count);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var count_ = (int)count;
-            var ret_ = gtk_text_iter_forward_word_ends(iter_,count_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
-        }
-
-        /// <summary>
-        /// Free an iterator allocated on the heap.
-        /// </summary>
-        /// <remarks>
-        /// <para>
-        /// This function is intended for use in language bindings,
-        /// and is not especially useful for applications, because
-        /// iterators can simply be allocated on the stack.
-        /// </para>
-        /// </remarks>
-        /// <param name="iter">
-        /// a dynamically-allocated iterator
-        /// </param>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="none" type="void" /> */
-        /* transfer-ownership:none direction:in */
-        private static extern void gtk_text_iter_free(
-        /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-
-        /// <inheritdoc/>
-        protected override void Dispose(bool disposing)
-        {
-            if (handle != System.IntPtr.Zero)
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
             {
-                gtk_text_iter_free((UnmanagedStruct*)handle);
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckForwardWordEndsArgs(count);
+                var iter_ = this_;
+                var count_ = (int)count;
+                var ret_ = gtk_text_iter_forward_word_ends(iter_,count_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
             }
-
-            base.Dispose(disposing);
-            GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
         }
 
         /// <summary>
@@ -2303,18 +2328,21 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* gtk_text_iter_get_buffer(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetBufferArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetBufferArgs();
 
-        private GISharp.Lib.Gtk.TextBuffer GetBuffer()
+        private readonly GISharp.Lib.Gtk.TextBuffer GetBuffer()
         {
-            CheckGetBufferArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_buffer(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetBufferArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_buffer(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2333,18 +2361,21 @@ namespace GISharp.Lib.Gtk
         private static extern int gtk_text_iter_get_bytes_in_line(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetBytesInLineArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetBytesInLineArgs();
 
-        private int GetBytesInLine()
+        private readonly int GetBytesInLine()
         {
-            CheckGetBytesInLineArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_bytes_in_line(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetBytesInLineArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_bytes_in_line(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (int)ret_;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2374,18 +2405,21 @@ namespace GISharp.Lib.Gtk
         private static extern uint gtk_text_iter_get_char(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetCharArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetCharArgs();
 
-        private System.Text.Rune GetChar()
+        private readonly System.Text.Rune GetChar()
         {
-            CheckGetCharArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_char(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (System.Text.Rune)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetCharArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_char(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (System.Text.Rune)ret_;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2404,18 +2438,21 @@ namespace GISharp.Lib.Gtk
         private static extern int gtk_text_iter_get_chars_in_line(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetCharsInLineArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetCharsInLineArgs();
 
-        private int GetCharsInLine()
+        private readonly int GetCharsInLine()
         {
-            CheckGetCharsInLineArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_chars_in_line(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetCharsInLineArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_chars_in_line(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (int)ret_;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2439,18 +2476,21 @@ namespace GISharp.Lib.Gtk
         private static extern int gtk_text_iter_get_line(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetLineArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetLineArgs();
 
-        private int GetLine()
+        private readonly int GetLine()
         {
-            CheckGetLineArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_line(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetLineArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_line(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (int)ret_;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2476,18 +2516,21 @@ namespace GISharp.Lib.Gtk
         private static extern int gtk_text_iter_get_line_index(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetLineIndexArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetLineIndexArgs();
 
-        private int GetLineIndex()
+        private readonly int GetLineIndex()
         {
-            CheckGetLineIndexArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_line_index(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetLineIndexArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_line_index(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (int)ret_;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2511,18 +2554,21 @@ namespace GISharp.Lib.Gtk
         private static extern int gtk_text_iter_get_line_offset(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetLineOffsetArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetLineOffsetArgs();
 
-        private int GetLineOffset()
+        private readonly int GetLineOffset()
         {
-            CheckGetLineOffsetArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_line_offset(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetLineOffsetArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_line_offset(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (int)ret_;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2548,18 +2594,21 @@ namespace GISharp.Lib.Gtk
         private static extern int gtk_text_iter_get_offset(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetOffsetArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetOffsetArgs();
 
-        private int GetOffset()
+        private readonly int GetOffset()
         {
-            CheckGetOffsetArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_offset(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetOffsetArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_offset(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (int)ret_;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2582,18 +2631,21 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Lib.Gdk.Paintable.UnmanagedStruct* gtk_text_iter_get_paintable(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetPaintableArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetPaintableArgs();
 
-        private GISharp.Lib.Gdk.IPaintable? GetPaintable()
+        private readonly GISharp.Lib.Gdk.IPaintable? GetPaintable()
         {
-            CheckGetPaintableArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_paintable(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable?>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetPaintableArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_paintable(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable?>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2626,24 +2678,29 @@ namespace GISharp.Lib.Gtk
         private static extern byte* gtk_text_iter_get_slice(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start,
+        GISharp.Lib.Gtk.TextIter* start,
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
-        partial void CheckGetSliceArgs(GISharp.Lib.Gtk.TextIter end);
+        GISharp.Lib.Gtk.TextIter* end);
+        readonly partial void CheckGetSliceArgs(in GISharp.Lib.Gtk.TextIter end);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.GetSlice(GISharp.Lib.Gtk.TextIter)']/*" />
-        public string GetSlice(GISharp.Lib.Gtk.TextIter end)
+        public readonly string GetSlice(in GISharp.Lib.Gtk.TextIter end)
         {
-            CheckGetSliceArgs(end);
-            var start_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var end_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)end.UnsafeHandle;
-            var ret_ = gtk_text_iter_get_slice(start_,end_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(end);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* end_ = &end)
+            {
+                fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+                {
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in end, nameof(end));
+                    CheckGetSliceArgs(end);
+                    var start_ = this_;
+                    var ret_ = gtk_text_iter_get_slice(start_,end_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                    return ret;
+                }
+            }
         }
 
         /// <summary>
@@ -2674,18 +2731,21 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Lib.GLib.SList.UnmanagedStruct* gtk_text_iter_get_tags(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetTagsArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetTagsArgs();
 
-        private GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag> GetTags()
+        private readonly GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag> GetTags()
         {
-            CheckGetTagsArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_tags(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>.GetInstance<GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetTagsArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_tags(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>.GetInstance<GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2715,24 +2775,29 @@ namespace GISharp.Lib.Gtk
         private static extern byte* gtk_text_iter_get_text(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start,
+        GISharp.Lib.Gtk.TextIter* start,
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
-        partial void CheckGetTextArgs(GISharp.Lib.Gtk.TextIter end);
+        GISharp.Lib.Gtk.TextIter* end);
+        readonly partial void CheckGetTextArgs(in GISharp.Lib.Gtk.TextIter end);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.GetText(GISharp.Lib.Gtk.TextIter)']/*" />
-        public string GetText(GISharp.Lib.Gtk.TextIter end)
+        public readonly string GetText(in GISharp.Lib.Gtk.TextIter end)
         {
-            CheckGetTextArgs(end);
-            var start_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var end_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)end.UnsafeHandle;
-            var ret_ = gtk_text_iter_get_text(start_,end_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(end);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* end_ = &end)
+            {
+                fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+                {
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in end, nameof(end));
+                    CheckGetTextArgs(end);
+                    var start_ = this_;
+                    var ret_ = gtk_text_iter_get_text(start_,end_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                    return ret;
+                }
+            }
         }
 
         /// <summary>
@@ -2766,23 +2831,26 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Lib.GLib.SList.UnmanagedStruct* gtk_text_iter_get_toggled_tags(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean toggledOn);
-        partial void CheckGetToggledTagsArgs(bool toggledOn);
+        readonly partial void CheckGetToggledTagsArgs(bool toggledOn);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.GetToggledTags(bool)']/*" />
-        public GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag> GetToggledTags(bool toggledOn)
+        public readonly GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag> GetToggledTags(bool toggledOn)
         {
-            CheckGetToggledTagsArgs(toggledOn);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var toggledOn_ = GISharp.Runtime.BooleanExtensions.ToBoolean(toggledOn);
-            var ret_ = gtk_text_iter_get_toggled_tags(iter_,toggledOn_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>.GetInstance<GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetToggledTagsArgs(toggledOn);
+                var iter_ = this_;
+                var toggledOn_ = GISharp.Runtime.BooleanExtensions.ToBoolean(toggledOn);
+                var ret_ = gtk_text_iter_get_toggled_tags(iter_,toggledOn_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>.GetInstance<GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2803,18 +2871,21 @@ namespace GISharp.Lib.Gtk
         private static extern int gtk_text_iter_get_visible_line_index(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetVisibleLineIndexArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetVisibleLineIndexArgs();
 
-        private int GetVisibleLineIndex()
+        private readonly int GetVisibleLineIndex()
         {
-            CheckGetVisibleLineIndexArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_visible_line_index(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetVisibleLineIndexArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_visible_line_index(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (int)ret_;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2835,18 +2906,21 @@ namespace GISharp.Lib.Gtk
         private static extern int gtk_text_iter_get_visible_line_offset(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetVisibleLineOffsetArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetVisibleLineOffsetArgs();
 
-        private int GetVisibleLineOffset()
+        private readonly int GetVisibleLineOffset()
         {
-            CheckGetVisibleLineOffsetArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_get_visible_line_offset(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (int)ret_;
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetVisibleLineOffsetArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_visible_line_offset(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = (int)ret_;
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2875,24 +2949,29 @@ namespace GISharp.Lib.Gtk
         private static extern byte* gtk_text_iter_get_visible_slice(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start,
+        GISharp.Lib.Gtk.TextIter* start,
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
-        partial void CheckGetVisibleSliceArgs(GISharp.Lib.Gtk.TextIter end);
+        GISharp.Lib.Gtk.TextIter* end);
+        readonly partial void CheckGetVisibleSliceArgs(in GISharp.Lib.Gtk.TextIter end);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.GetVisibleSlice(GISharp.Lib.Gtk.TextIter)']/*" />
-        public string GetVisibleSlice(GISharp.Lib.Gtk.TextIter end)
+        public readonly string GetVisibleSlice(in GISharp.Lib.Gtk.TextIter end)
         {
-            CheckGetVisibleSliceArgs(end);
-            var start_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var end_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)end.UnsafeHandle;
-            var ret_ = gtk_text_iter_get_visible_slice(start_,end_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(end);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* end_ = &end)
+            {
+                fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+                {
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in end, nameof(end));
+                    CheckGetVisibleSliceArgs(end);
+                    var start_ = this_;
+                    var ret_ = gtk_text_iter_get_visible_slice(start_,end_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                    return ret;
+                }
+            }
         }
 
         /// <summary>
@@ -2922,24 +3001,29 @@ namespace GISharp.Lib.Gtk
         private static extern byte* gtk_text_iter_get_visible_text(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start,
+        GISharp.Lib.Gtk.TextIter* start,
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
-        partial void CheckGetVisibleTextArgs(GISharp.Lib.Gtk.TextIter end);
+        GISharp.Lib.Gtk.TextIter* end);
+        readonly partial void CheckGetVisibleTextArgs(in GISharp.Lib.Gtk.TextIter end);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.GetVisibleText(GISharp.Lib.Gtk.TextIter)']/*" />
-        public string GetVisibleText(GISharp.Lib.Gtk.TextIter end)
+        public readonly string GetVisibleText(in GISharp.Lib.Gtk.TextIter end)
         {
-            CheckGetVisibleTextArgs(end);
-            var start_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var end_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)end.UnsafeHandle;
-            var ret_ = gtk_text_iter_get_visible_text(start_,end_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(end);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* end_ = &end)
+            {
+                fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+                {
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in end, nameof(end));
+                    CheckGetVisibleTextArgs(end);
+                    var start_ = this_;
+                    var ret_ = gtk_text_iter_get_visible_text(start_,end_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                    return ret;
+                }
+            }
         }
 
         /// <summary>
@@ -2967,24 +3051,27 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_has_tag(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="TextTag" type="GtkTextTag*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag);
-        partial void CheckHasTagArgs(GISharp.Lib.Gtk.TextTag tag);
+        readonly partial void CheckHasTagArgs(GISharp.Lib.Gtk.TextTag tag);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.HasTag(GISharp.Lib.Gtk.TextTag)']/*" />
-        public bool HasTag(GISharp.Lib.Gtk.TextTag tag)
+        public readonly bool HasTag(GISharp.Lib.Gtk.TextTag tag)
         {
-            CheckHasTagArgs(tag);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)tag.UnsafeHandle;
-            var ret_ = gtk_text_iter_has_tag(iter_,tag_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(tag);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckHasTagArgs(tag);
+                var iter_ = this_;
+                var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)tag.UnsafeHandle;
+                var ret_ = gtk_text_iter_has_tag(iter_,tag_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(tag);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -3013,29 +3100,36 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_in_range(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start,
+        GISharp.Lib.Gtk.TextIter* start,
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
-        partial void CheckInRangeArgs(GISharp.Lib.Gtk.TextIter start, GISharp.Lib.Gtk.TextIter end);
+        GISharp.Lib.Gtk.TextIter* end);
+        readonly partial void CheckInRangeArgs(in GISharp.Lib.Gtk.TextIter start, in GISharp.Lib.Gtk.TextIter end);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.InRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)']/*" />
-        public bool InRange(GISharp.Lib.Gtk.TextIter start, GISharp.Lib.Gtk.TextIter end)
+        public readonly bool InRange(in GISharp.Lib.Gtk.TextIter start, in GISharp.Lib.Gtk.TextIter end)
         {
-            CheckInRangeArgs(start, end);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var start_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)start.UnsafeHandle;
-            var end_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)end.UnsafeHandle;
-            var ret_ = gtk_text_iter_in_range(iter_,start_,end_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(start);
-            System.GC.KeepAlive(end);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* end_ = &end)
+            {
+                fixed (GISharp.Lib.Gtk.TextIter* start_ = &start)
+                {
+                    fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+                    {
+                        GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                        GISharp.Lib.Gtk.TextIter.CheckValid(in start, nameof(start));
+                        GISharp.Lib.Gtk.TextIter.CheckValid(in end, nameof(end));
+                        CheckInRangeArgs(start, end);
+                        var iter_ = this_;
+                        var ret_ = gtk_text_iter_in_range(iter_,start_,end_);
+                        GISharp.Runtime.GMarshal.PopUnhandledException();
+                        var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                        return ret;
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -3061,19 +3155,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_inside_sentence(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckInsideSentenceArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckInsideSentenceArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.InsideSentence()']/*" />
-        public bool InsideSentence()
+        public readonly bool InsideSentence()
         {
-            CheckInsideSentenceArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_inside_sentence(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckInsideSentenceArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_inside_sentence(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -3103,19 +3200,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_inside_word(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckInsideWordArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckInsideWordArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.InsideWord()']/*" />
-        public bool InsideWord()
+        public readonly bool InsideWord()
         {
-            CheckInsideWordArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_inside_word(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckInsideWordArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_inside_word(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -3140,18 +3240,21 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_is_cursor_position(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetIsCursorPositionArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetIsCursorPositionArgs();
 
-        private bool GetIsCursorPosition()
+        private readonly bool GetIsCursorPosition()
         {
-            CheckGetIsCursorPositionArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_is_cursor_position(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetIsCursorPositionArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_is_cursor_position(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -3176,18 +3279,21 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_is_end(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetIsEndArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetIsEndArgs();
 
-        private bool GetIsEnd()
+        private readonly bool GetIsEnd()
         {
-            CheckGetIsEndArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_is_end(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetIsEndArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_is_end(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -3205,18 +3311,21 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_is_start(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckGetIsStartArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetIsStartArgs();
 
-        private bool GetIsStart()
+        private readonly bool GetIsStart()
         {
-            CheckGetIsStartArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_is_start(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetIsStartArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_is_start(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -3245,22 +3354,27 @@ namespace GISharp.Lib.Gtk
         private static extern void gtk_text_iter_order(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* first,
+        GISharp.Lib.Gtk.TextIter* first,
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* second);
-        partial void CheckOrderArgs(GISharp.Lib.Gtk.TextIter second);
+        GISharp.Lib.Gtk.TextIter* second);
+        partial void CheckOrderArgs(ref GISharp.Lib.Gtk.TextIter second);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Order(GISharp.Lib.Gtk.TextIter)']/*" />
-        public void Order(GISharp.Lib.Gtk.TextIter second)
+        public void Order(ref GISharp.Lib.Gtk.TextIter second)
         {
-            CheckOrderArgs(second);
-            var first_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var second_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)second.UnsafeHandle;
-            gtk_text_iter_order(first_, second_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(second);
+            fixed (GISharp.Lib.Gtk.TextIter* second_ = &second)
+            {
+                fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+                {
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in second, nameof(second));
+                    CheckOrderArgs(ref second);
+                    var first_ = this_;
+                    gtk_text_iter_order(first_, second_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                }
+            }
         }
 
         /// <summary>
@@ -3284,7 +3398,7 @@ namespace GISharp.Lib.Gtk
         private static extern void gtk_text_iter_set_line(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int lineNumber);
@@ -3292,12 +3406,15 @@ namespace GISharp.Lib.Gtk
 
         private void SetLine(int lineNumber)
         {
-            CheckSetLineArgs(lineNumber);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var lineNumber_ = (int)lineNumber;
-            gtk_text_iter_set_line(iter_, lineNumber_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckSetLineArgs(lineNumber);
+                var iter_ = this_;
+                var lineNumber_ = (int)lineNumber;
+                gtk_text_iter_set_line(iter_, lineNumber_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
         }
 
         /// <summary>
@@ -3318,7 +3435,7 @@ namespace GISharp.Lib.Gtk
         private static extern void gtk_text_iter_set_line_index(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int byteOnLine);
@@ -3326,12 +3443,15 @@ namespace GISharp.Lib.Gtk
 
         private void SetLineIndex(int byteOnLine)
         {
-            CheckSetLineIndexArgs(byteOnLine);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var byteOnLine_ = (int)byteOnLine;
-            gtk_text_iter_set_line_index(iter_, byteOnLine_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckSetLineIndexArgs(byteOnLine);
+                var iter_ = this_;
+                var byteOnLine_ = (int)byteOnLine;
+                gtk_text_iter_set_line_index(iter_, byteOnLine_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
         }
 
         /// <summary>
@@ -3357,7 +3477,7 @@ namespace GISharp.Lib.Gtk
         private static extern void gtk_text_iter_set_line_offset(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int charOnLine);
@@ -3365,12 +3485,15 @@ namespace GISharp.Lib.Gtk
 
         private void SetLineOffset(int charOnLine)
         {
-            CheckSetLineOffsetArgs(charOnLine);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var charOnLine_ = (int)charOnLine;
-            gtk_text_iter_set_line_offset(iter_, charOnLine_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckSetLineOffsetArgs(charOnLine);
+                var iter_ = this_;
+                var charOnLine_ = (int)charOnLine;
+                gtk_text_iter_set_line_offset(iter_, charOnLine_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
         }
 
         /// <summary>
@@ -3394,7 +3517,7 @@ namespace GISharp.Lib.Gtk
         private static extern void gtk_text_iter_set_offset(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int charOffset);
@@ -3402,12 +3525,15 @@ namespace GISharp.Lib.Gtk
 
         private void SetOffset(int charOffset)
         {
-            CheckSetOffsetArgs(charOffset);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var charOffset_ = (int)charOffset;
-            gtk_text_iter_set_offset(iter_, charOffset_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckSetOffsetArgs(charOffset);
+                var iter_ = this_;
+                var charOffset_ = (int)charOffset;
+                gtk_text_iter_set_offset(iter_, charOffset_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
         }
 
         /// <summary>
@@ -3427,7 +3553,7 @@ namespace GISharp.Lib.Gtk
         private static extern void gtk_text_iter_set_visible_line_index(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int byteOnLine);
@@ -3435,12 +3561,15 @@ namespace GISharp.Lib.Gtk
 
         private void SetVisibleLineIndex(int byteOnLine)
         {
-            CheckSetVisibleLineIndexArgs(byteOnLine);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var byteOnLine_ = (int)byteOnLine;
-            gtk_text_iter_set_visible_line_index(iter_, byteOnLine_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckSetVisibleLineIndexArgs(byteOnLine);
+                var iter_ = this_;
+                var byteOnLine_ = (int)byteOnLine;
+                gtk_text_iter_set_visible_line_index(iter_, byteOnLine_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
         }
 
         /// <summary>
@@ -3460,7 +3589,7 @@ namespace GISharp.Lib.Gtk
         private static extern void gtk_text_iter_set_visible_line_offset(
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int charOnLine);
@@ -3468,12 +3597,15 @@ namespace GISharp.Lib.Gtk
 
         private void SetVisibleLineOffset(int charOnLine)
         {
-            CheckSetVisibleLineOffsetArgs(charOnLine);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var charOnLine_ = (int)charOnLine;
-            gtk_text_iter_set_visible_line_offset(iter_, charOnLine_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckSetVisibleLineOffsetArgs(charOnLine);
+                var iter_ = this_;
+                var charOnLine_ = (int)charOnLine;
+                gtk_text_iter_set_visible_line_offset(iter_, charOnLine_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+            }
         }
 
         /// <summary>
@@ -3500,19 +3632,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_starts_line(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckStartsLineArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckStartsLineArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.StartsLine()']/*" />
-        public bool StartsLine()
+        public readonly bool StartsLine()
         {
-            CheckStartsLineArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_starts_line(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckStartsLineArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_starts_line(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -3536,19 +3671,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_starts_sentence(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckStartsSentenceArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckStartsSentenceArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.StartsSentence()']/*" />
-        public bool StartsSentence()
+        public readonly bool StartsSentence()
         {
-            CheckStartsSentenceArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_starts_sentence(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckStartsSentenceArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_starts_sentence(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -3582,24 +3720,27 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_starts_tag(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="TextTag" type="GtkTextTag*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag);
-        partial void CheckStartsTagArgs(GISharp.Lib.Gtk.TextTag? tag);
+        readonly partial void CheckStartsTagArgs(GISharp.Lib.Gtk.TextTag? tag);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.StartsTag(GISharp.Lib.Gtk.TextTag?)']/*" />
-        public bool StartsTag(GISharp.Lib.Gtk.TextTag? tag)
+        public readonly bool StartsTag(GISharp.Lib.Gtk.TextTag? tag)
         {
-            CheckStartsTagArgs(tag);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)(tag?.UnsafeHandle ?? System.IntPtr.Zero);
-            var ret_ = gtk_text_iter_starts_tag(iter_,tag_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(tag);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckStartsTagArgs(tag);
+                var iter_ = this_;
+                var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)(tag?.UnsafeHandle ?? System.IntPtr.Zero);
+                var ret_ = gtk_text_iter_starts_tag(iter_,tag_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(tag);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -3623,19 +3764,22 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_starts_word(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter);
-        partial void CheckStartsWordArgs();
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckStartsWordArgs();
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.StartsWord()']/*" />
-        public bool StartsWord()
+        public readonly bool StartsWord()
         {
-            CheckStartsWordArgs();
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = gtk_text_iter_starts_word(iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckStartsWordArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_starts_word(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -3663,24 +3807,27 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.Boolean gtk_text_iter_toggles_tag(
         /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TextIter* iter,
         /* <type name="TextTag" type="GtkTextTag*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag);
-        partial void CheckTogglesTagArgs(GISharp.Lib.Gtk.TextTag? tag);
+        readonly partial void CheckTogglesTagArgs(GISharp.Lib.Gtk.TextTag? tag);
 
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.TogglesTag(GISharp.Lib.Gtk.TextTag?)']/*" />
-        public bool TogglesTag(GISharp.Lib.Gtk.TextTag? tag)
+        public readonly bool TogglesTag(GISharp.Lib.Gtk.TextTag? tag)
         {
-            CheckTogglesTagArgs(tag);
-            var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)UnsafeHandle;
-            var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)(tag?.UnsafeHandle ?? System.IntPtr.Zero);
-            var ret_ = gtk_text_iter_toggles_tag(iter_,tag_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(tag);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckTogglesTagArgs(tag);
+                var iter_ = this_;
+                var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)(tag?.UnsafeHandle ?? System.IntPtr.Zero);
+                var ret_ = gtk_text_iter_toggles_tag(iter_,tag_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(tag);
+                return ret;
+            }
         }
     }
 }

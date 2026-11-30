@@ -226,7 +226,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkTextBuffer", typeof(GISharp.Lib.Gtk.TextBuffer), static () => GISharp.Lib.Gtk.TextBuffer._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TextBuffer(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTextDirection", typeof(GISharp.Lib.Gtk.TextDirection), static () => GISharp.Lib.Gtk.TextDirectionExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTextExtendSelection", typeof(GISharp.Lib.Gtk.TextExtendSelection), static () => GISharp.Lib.Gtk.TextExtendSelectionExtensions._GType, null);
-            GISharp.Runtime.GTypeRegistry.Register("GtkTextIter", typeof(GISharp.Lib.Gtk.TextIter), static () => GISharp.Lib.Gtk.TextIter._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TextIter(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GtkTextIter", typeof(GISharp.Lib.Gtk.TextIter), static () => GISharp.Lib.Gtk.TextIter._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTextSearchFlags", typeof(GISharp.Lib.Gtk.TextSearchFlags), static () => GISharp.Lib.Gtk.TextSearchFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTextTag", typeof(GISharp.Lib.Gtk.TextTag), static () => GISharp.Lib.Gtk.TextTag._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TextTag(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTextTagTable", typeof(GISharp.Lib.Gtk.TextTagTable), static () => GISharp.Lib.Gtk.TextTagTable._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TextTagTable(handle, ownership));
@@ -236,7 +236,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkToggleButton", typeof(GISharp.Lib.Gtk.ToggleButton), static () => GISharp.Lib.Gtk.ToggleButton._GType, static (handle, ownership) => new GISharp.Lib.Gtk.ToggleButton(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTreeDragDest", typeof(GISharp.Lib.Gtk.ITreeDragDest), static () => GISharp.Lib.Gtk.ITreeDragDest._GType, static (handle, ownership) => new GISharp.Lib.Gtk.ITreeDragDest.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTreeDragSource", typeof(GISharp.Lib.Gtk.ITreeDragSource), static () => GISharp.Lib.Gtk.ITreeDragSource._GType, static (handle, ownership) => new GISharp.Lib.Gtk.ITreeDragSource.Proxy(handle, ownership));
-            GISharp.Runtime.GTypeRegistry.Register("GtkTreeIter", typeof(GISharp.Lib.Gtk.TreeIter), static () => GISharp.Lib.Gtk.TreeIter._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TreeIter(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GtkTreeIter", typeof(GISharp.Lib.Gtk.TreeIter), static () => GISharp.Lib.Gtk.TreeIter._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTreeModel", typeof(GISharp.Lib.Gtk.ITreeModel), static () => GISharp.Lib.Gtk.ITreeModel._GType, static (handle, ownership) => new GISharp.Lib.Gtk.ITreeModel.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTreeModelFlags", typeof(GISharp.Lib.Gtk.TreeModelFlags), static () => GISharp.Lib.Gtk.TreeModelFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTreePath", typeof(GISharp.Lib.Gtk.TreePath), static () => GISharp.Lib.Gtk.TreePath._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TreePath(handle, ownership));

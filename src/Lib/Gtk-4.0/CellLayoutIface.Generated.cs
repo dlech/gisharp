@@ -29,7 +29,7 @@ namespace GISharp.Lib.Gtk
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, byte*, int, void> AddAttribute;
 
             /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.SetCellDataFunc']/*" />
-            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void>, System.IntPtr, delegate* unmanaged[Cdecl]<System.IntPtr, void>, void> SetCellDataFunc;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void>, System.IntPtr, delegate* unmanaged[Cdecl]<System.IntPtr, void>, void> SetCellDataFunc;
 
             /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.ClearAttributes']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, void> ClearAttributes;
@@ -287,7 +287,7 @@ GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout,
 GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell,
 /* <type name="CellLayoutDataFunc" type="GtkCellLayoutDataFunc" /> */
 /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:3 destroy:4 direction:in */
-delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void> func,
+delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void> func,
 /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
 /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
 System.IntPtr funcData,
@@ -305,7 +305,7 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
             /// </summary>
             public static UnmanagedSetCellDataFunc Create(System.Reflection.MethodInfo methodInfo)
             {
-                void unmanagedSetCellDataFunc(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void> func_, System.IntPtr funcData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
+                void unmanagedSetCellDataFunc(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void> func_, System.IntPtr funcData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
                 {
                     try
                     {

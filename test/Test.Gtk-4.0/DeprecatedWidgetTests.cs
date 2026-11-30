@@ -48,10 +48,10 @@ namespace GISharp.Test.Gtk
             Assert.That(path.Indices.ToArray(), Is.EqualTo(new[] { 0 }));
 
             // the iter is changed in place
-            Assert.That(store.IterNext(iter), Is.True);
+            Assert.That(store.IterNext(ref iter), Is.True);
             store.GetValue(iter, 1, out var number);
             Assert.That((int)number, Is.EqualTo(1));
-            Assert.That(store.IterNext(iter), Is.False);
+            Assert.That(store.IterNext(ref iter), Is.False);
 
             Assert.That(store.TryGetIterFromString(out var second, "1"), Is.True);
             // (the same variable again, which has a string, without unsetting
@@ -60,7 +60,7 @@ namespace GISharp.Test.Gtk
             store.GetValue(second, 1, out reused);
             Assert.That((int)reused, Is.EqualTo(1));
 
-            Assert.That(store.Remove(second), Is.False);
+            Assert.That(store.Remove(ref second), Is.False);
             Assert.That(store.IterNChildren(null), Is.EqualTo(1));
         }
 

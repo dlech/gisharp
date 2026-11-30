@@ -132,7 +132,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* listStore,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
         partial void CheckAppendArgs();
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.Append(GISharp.Lib.Gtk.TreeIter)']/*" />
@@ -140,14 +140,15 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public void Append(out GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckAppendArgs();
-            var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            gtk_list_store_append(listStore_, iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            System.GC.KeepAlive(this);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckAppendArgs();
+                var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                gtk_list_store_append(listStore_, iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>
@@ -206,7 +207,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* listStore,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int position);
@@ -217,15 +218,16 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public void Insert(out GISharp.Lib.Gtk.TreeIter iter, int position)
         {
-            CheckInsertArgs(position);
-            var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            var position_ = (int)position;
-            gtk_list_store_insert(listStore_, iter_, position_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            System.GC.KeepAlive(this);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckInsertArgs(position);
+                var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                var position_ = (int)position;
+                gtk_list_store_insert(listStore_, iter_, position_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>
@@ -254,10 +256,10 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* listStore,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* sibling);
+        GISharp.Lib.Gtk.TreeIter* sibling);
         partial void CheckInsertAfterArgs(GISharp.Lib.Gtk.TreeIter? sibling);
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.InsertAfter(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)']/*" />
@@ -265,16 +267,17 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public void InsertAfter(out GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? sibling)
         {
-            CheckInsertAfterArgs(sibling);
-            var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            var sibling_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)(sibling?.UnsafeHandle ?? System.IntPtr.Zero);
-            gtk_list_store_insert_after(listStore_, iter_, sibling_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(sibling);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckInsertAfterArgs(sibling);
+                var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                var siblingValue_ = sibling.GetValueOrDefault();
+                var sibling_ = sibling.HasValue ? &siblingValue_ : null;
+                gtk_list_store_insert_after(listStore_, iter_, sibling_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>
@@ -303,10 +306,10 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* listStore,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* sibling);
+        GISharp.Lib.Gtk.TreeIter* sibling);
         partial void CheckInsertBeforeArgs(GISharp.Lib.Gtk.TreeIter? sibling);
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.InsertBefore(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)']/*" />
@@ -314,16 +317,17 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public void InsertBefore(out GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? sibling)
         {
-            CheckInsertBeforeArgs(sibling);
-            var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            var sibling_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)(sibling?.UnsafeHandle ?? System.IntPtr.Zero);
-            gtk_list_store_insert_before(listStore_, iter_, sibling_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(sibling);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckInsertBeforeArgs(sibling);
+                var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                var siblingValue_ = sibling.GetValueOrDefault();
+                var sibling_ = sibling.HasValue ? &siblingValue_ : null;
+                gtk_list_store_insert_before(listStore_, iter_, sibling_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>
@@ -365,7 +369,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* listStore,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int position,
@@ -393,19 +397,20 @@ namespace GISharp.Lib.Gtk
             {
                 fixed (int* columnsData_ = columns)
                 {
-                    CheckInsertWithValuesArgs(position, columns, values);
-                    var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-                    var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-                    var iter_ = &iterStruct_;
-                    var position_ = (int)position;
-                    var columns_ = (int*)columnsData_;
-                    var nValues_ = (int)columns.Length;
-                    var values_ = (GISharp.Lib.GObject.Value*)valuesData_;
-                    nValues_ = nValues_ == (int)values.Length ? nValues_ : throw new System.ArgumentException("Length length of values must be the same as columns", nameof(values));
-                    gtk_list_store_insert_with_valuesv(listStore_, iter_, position_, columns_, values_, nValues_);
-                    GISharp.Runtime.GMarshal.PopUnhandledException();
-                    iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-                    System.GC.KeepAlive(this);
+                    fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+                    {
+                        CheckInsertWithValuesArgs(position, columns, values);
+                        var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                        System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                        var position_ = (int)position;
+                        var columns_ = (int*)columnsData_;
+                        var nValues_ = (int)columns.Length;
+                        var values_ = (GISharp.Lib.GObject.Value*)valuesData_;
+                        nValues_ = nValues_ == (int)values.Length ? nValues_ : throw new System.ArgumentException("Length length of values must be the same as columns", nameof(values));
+                        gtk_list_store_insert_with_valuesv(listStore_, iter_, position_, columns_, values_, nValues_);
+                        GISharp.Runtime.GMarshal.PopUnhandledException();
+                        System.GC.KeepAlive(this);
+                    }
                 }
             }
         }
@@ -439,23 +444,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* listStore,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        partial void CheckIterIsValidArgs(GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        partial void CheckIterIsValidArgs(in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.IterIsValid(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute("Use list models")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public bool IterIsValid(GISharp.Lib.Gtk.TreeIter iter)
+        public bool IterIsValid(in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckIterIsValidArgs(iter);
-            var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var ret_ = gtk_list_store_iter_is_valid(listStore_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckIterIsValidArgs(iter);
+                var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                var ret_ = gtk_list_store_iter_is_valid(listStore_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -483,26 +489,27 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* store,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* position);
-        partial void CheckMoveAfterArgs(GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? position);
+        GISharp.Lib.Gtk.TreeIter* position);
+        partial void CheckMoveAfterArgs(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? position);
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.MoveAfter(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)']/*" />
         [System.ObsoleteAttribute("Use list models")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public void MoveAfter(GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? position)
+        public void MoveAfter(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? position)
         {
-            CheckMoveAfterArgs(iter, position);
-            var store_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var position_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)(position?.UnsafeHandle ?? System.IntPtr.Zero);
-            gtk_list_store_move_after(store_, iter_, position_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
-            System.GC.KeepAlive(position);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckMoveAfterArgs(iter, position);
+                var store_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                var positionValue_ = position.GetValueOrDefault();
+                var position_ = position.HasValue ? &positionValue_ : null;
+                gtk_list_store_move_after(store_, iter_, position_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>
@@ -530,26 +537,27 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* store,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* position);
-        partial void CheckMoveBeforeArgs(GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? position);
+        GISharp.Lib.Gtk.TreeIter* position);
+        partial void CheckMoveBeforeArgs(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? position);
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.MoveBefore(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)']/*" />
         [System.ObsoleteAttribute("Use list models")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public void MoveBefore(GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? position)
+        public void MoveBefore(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? position)
         {
-            CheckMoveBeforeArgs(iter, position);
-            var store_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var position_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)(position?.UnsafeHandle ?? System.IntPtr.Zero);
-            gtk_list_store_move_before(store_, iter_, position_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
-            System.GC.KeepAlive(position);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckMoveBeforeArgs(iter, position);
+                var store_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                var positionValue_ = position.GetValueOrDefault();
+                var position_ = position.HasValue ? &positionValue_ : null;
+                gtk_list_store_move_before(store_, iter_, position_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>
@@ -574,7 +582,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* listStore,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
         partial void CheckPrependArgs();
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.Prepend(GISharp.Lib.Gtk.TreeIter)']/*" />
@@ -582,14 +590,15 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public void Prepend(out GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckPrependArgs();
-            var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            gtk_list_store_prepend(listStore_, iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            System.GC.KeepAlive(this);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckPrependArgs();
+                var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                gtk_list_store_prepend(listStore_, iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>
@@ -617,23 +626,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* listStore,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        partial void CheckRemoveArgs(GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        partial void CheckRemoveArgs(ref GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.Remove(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute("Use list models")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public bool Remove(GISharp.Lib.Gtk.TreeIter iter)
+        public bool Remove(ref GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckRemoveArgs(iter);
-            var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var ret_ = gtk_list_store_remove(listStore_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckRemoveArgs(ref iter);
+                var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                var ret_ = gtk_list_store_remove(listStore_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -723,30 +733,31 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* listStore,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int column,
         /* <type name="GObject.Value" type="GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckSetValueArgs(GISharp.Lib.Gtk.TreeIter iter, int column, ref GISharp.Lib.GObject.Value value);
+        partial void CheckSetValueArgs(in GISharp.Lib.Gtk.TreeIter iter, int column, ref GISharp.Lib.GObject.Value value);
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,GISharp.Lib.GObject.Value)']/*" />
         [System.ObsoleteAttribute("Use list models")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public void SetValue(GISharp.Lib.Gtk.TreeIter iter, int column, ref GISharp.Lib.GObject.Value value)
+        public void SetValue(in GISharp.Lib.Gtk.TreeIter iter, int column, ref GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
-                CheckSetValueArgs(iter, column, ref value);
-                var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-                var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-                var column_ = (int)column;
-                gtk_list_store_set_value(listStore_, iter_, column_, value_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
-                System.GC.KeepAlive(iter);
+                fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+                {
+                    CheckSetValueArgs(iter, column, ref value);
+                    var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                    var column_ = (int)column;
+                    gtk_list_store_set_value(listStore_, iter_, column_, value_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
             }
         }
 
@@ -783,7 +794,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* listStore,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <array length="3" zero-terminated="0" type="int*" is-pointer="1">
 *   <type name="gint" type="int" />
 * </array> */
@@ -797,28 +808,29 @@ namespace GISharp.Lib.Gtk
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int nValues);
-        partial void CheckSetArgs(GISharp.Lib.Gtk.TreeIter iter, System.ReadOnlySpan<int> columns, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values);
+        partial void CheckSetArgs(in GISharp.Lib.Gtk.TreeIter iter, System.ReadOnlySpan<int> columns, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values);
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.Set(GISharp.Lib.Gtk.TreeIter,System.ReadOnlySpan&lt;int&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)']/*" />
         [System.ObsoleteAttribute("Use list models")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public void Set(GISharp.Lib.Gtk.TreeIter iter, System.ReadOnlySpan<int> columns, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values)
+        public void Set(in GISharp.Lib.Gtk.TreeIter iter, System.ReadOnlySpan<int> columns, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values)
         {
             fixed (GISharp.Lib.GObject.Value* valuesData_ = values)
             {
                 fixed (int* columnsData_ = columns)
                 {
-                    CheckSetArgs(iter, columns, values);
-                    var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-                    var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-                    var columns_ = (int*)columnsData_;
-                    var nValues_ = (int)columns.Length;
-                    var values_ = (GISharp.Lib.GObject.Value*)valuesData_;
-                    nValues_ = nValues_ == (int)values.Length ? nValues_ : throw new System.ArgumentException("Length length of values must be the same as columns", nameof(values));
-                    gtk_list_store_set_valuesv(listStore_, iter_, columns_, values_, nValues_);
-                    GISharp.Runtime.GMarshal.PopUnhandledException();
-                    System.GC.KeepAlive(this);
-                    System.GC.KeepAlive(iter);
+                    fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+                    {
+                        CheckSetArgs(iter, columns, values);
+                        var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                        var columns_ = (int*)columnsData_;
+                        var nValues_ = (int)columns.Length;
+                        var values_ = (GISharp.Lib.GObject.Value*)valuesData_;
+                        nValues_ = nValues_ == (int)values.Length ? nValues_ : throw new System.ArgumentException("Length length of values must be the same as columns", nameof(values));
+                        gtk_list_store_set_valuesv(listStore_, iter_, columns_, values_, nValues_);
+                        GISharp.Runtime.GMarshal.PopUnhandledException();
+                        System.GC.KeepAlive(this);
+                    }
                 }
             }
         }
@@ -847,26 +859,28 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ListStore.UnmanagedStruct* store,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* a,
+        GISharp.Lib.Gtk.TreeIter* a,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* b);
-        partial void CheckSwapArgs(GISharp.Lib.Gtk.TreeIter a, GISharp.Lib.Gtk.TreeIter b);
+        GISharp.Lib.Gtk.TreeIter* b);
+        partial void CheckSwapArgs(in GISharp.Lib.Gtk.TreeIter a, in GISharp.Lib.Gtk.TreeIter b);
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.Swap(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute("Use list models")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public void Swap(GISharp.Lib.Gtk.TreeIter a, GISharp.Lib.Gtk.TreeIter b)
+        public void Swap(in GISharp.Lib.Gtk.TreeIter a, in GISharp.Lib.Gtk.TreeIter b)
         {
-            CheckSwapArgs(a, b);
-            var store_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
-            var a_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)a.UnsafeHandle;
-            var b_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)b.UnsafeHandle;
-            gtk_list_store_swap(store_, a_, b_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(a);
-            System.GC.KeepAlive(b);
+            fixed (GISharp.Lib.Gtk.TreeIter* b_ = &b)
+            {
+                fixed (GISharp.Lib.Gtk.TreeIter* a_ = &a)
+                {
+                    CheckSwapArgs(a, b);
+                    var store_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
+                    gtk_list_store_swap(store_, a_, b_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
+            }
         }
     }
 }

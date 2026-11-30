@@ -182,7 +182,7 @@ namespace GISharp.Test.Gtk
             Assert.That(buffer.CharCount, Is.EqualTo(5));
             buffer.GetEndIter(out var end);
             // UTF-8 bytes, which don't have to be NUL-terminated
-            buffer.Insert(end, " wörld!"u8[..7]);
+            buffer.Insert(ref end, " wörld!"u8[..7]);
             // an empty one is "", not NULL
             buffer.InsertAtCursor(""u8);
             buffer.InsertAtCursor(default(System.ReadOnlySpan<byte>));
@@ -192,7 +192,7 @@ namespace GISharp.Test.Gtk
             // markup
             buffer.SetText("");
             buffer.GetStartIter(out start);
-            buffer.InsertMarkup(start, "<b>bold</b>XX"u8[..11]);
+            buffer.InsertMarkup(ref start, "<b>bold</b>XX"u8[..11]);
             buffer.GetBounds(out start, out end);
             Assert.That(buffer.GetText(start, end, false), Is.EqualTo("bold"));
         }
@@ -202,11 +202,11 @@ namespace GISharp.Test.Gtk
         {
             var buffer = new TextBuffer(null);
             var texts = new System.Collections.Generic.List<string>();
-            buffer.InsertTextSignal += (_, _, text) => texts.Add(text);
+            buffer.InsertTextSignal += (_, ref _, text) => texts.Add(text);
             buffer.GetEndIter(out var end);
             // (the handler gets the text without the length, also of a slice,
             // which is NUL-terminated when managed code inserts it)
-            buffer.Insert(end, "abcXYZ"u8[..3]);
+            buffer.Insert(ref end, "abcXYZ"u8[..3]);
             var bytes = System.Text.Encoding.UTF8.GetBytes("défTAIL");
             buffer.InsertAtCursor(bytes.AsSpan(0, 4));
             // (a long one, which is not copied on the stack)
@@ -217,7 +217,7 @@ namespace GISharp.Test.Gtk
             // (of markup, GTK inserts each run, which is not NUL-terminated,
             // with its length, which the handler gets the text with)
             buffer.GetEndIter(out end);
-            buffer.InsertMarkup(end, "<b>a</b>bc"u8);
+            buffer.InsertMarkup(ref end, "<b>a</b>bc"u8);
             Assert.That(texts, Is.EqualTo(new[] { "abc", "déf", longText, "a", "bc" }));
         }
 

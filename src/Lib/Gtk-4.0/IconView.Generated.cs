@@ -1611,7 +1611,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreePath.UnmanagedStruct** path,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
         partial void CheckTryGetTooltipContextArgs(int x, int y, bool keyboardTip);
 
         /// <include file="IconView.xmldoc" path="declaration/member[@name='IconView.TryGetTooltipContext(int,int,bool,GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)']/*" />
@@ -1619,23 +1619,24 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public bool TryGetTooltipContext(int x, int y, bool keyboardTip, out GISharp.Lib.Gtk.ITreeModel model, out GISharp.Lib.Gtk.TreePath path, out GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckTryGetTooltipContextArgs(x, y, keyboardTip);
-            var iconView_ = (GISharp.Lib.Gtk.IconView.UnmanagedStruct*)UnsafeHandle;
-            var x_ = (int)x;
-            var y_ = (int)y;
-            var keyboardTip_ = GISharp.Runtime.BooleanExtensions.ToBoolean(keyboardTip);
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_;
-            GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_;
-            var ret_ = gtk_icon_view_get_tooltip_context(iconView_,x_,y_,keyboardTip_,&model_,&path_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-            path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.Full)!;
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckTryGetTooltipContextArgs(x, y, keyboardTip);
+                var iconView_ = (GISharp.Lib.Gtk.IconView.UnmanagedStruct*)UnsafeHandle;
+                var x_ = (int)x;
+                var y_ = (int)y;
+                var keyboardTip_ = GISharp.Runtime.BooleanExtensions.ToBoolean(keyboardTip);
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_;
+                GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_;
+                var ret_ = gtk_icon_view_get_tooltip_context(iconView_,x_,y_,keyboardTip_,&model_,&path_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
+                path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.Full)!;
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
         }
 
         /// <summary>

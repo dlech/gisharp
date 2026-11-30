@@ -8,105 +8,25 @@ namespace GISharp.Lib.Gtk
     [System.ObsoleteAttribute]
     [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
     [GISharp.Runtime.GTypeAttribute("GtkTreeIter", IsProxyForUnmanagedType = true)]
-    public sealed unsafe partial class TreeIter : GISharp.Runtime.Boxed
+    public unsafe partial struct TreeIter
     {
         internal static readonly GISharp.Runtime.GType _GType = gtk_tree_iter_get_type();
-
-        /// <summary>
-        /// The unmanaged data structure.
-        /// </summary>
-        public struct UnmanagedStruct
-        {
 #pragma warning disable CS0169, CS0414, CS0649
-            /// <include file="TreeIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.Stamp']/*" />
-            public int Stamp;
+        /// <include file="TreeIter.xmldoc" path="declaration/member[@name='TreeIter.stamp']/*" />
+        private int stamp;
 
-            /// <include file="TreeIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.UserData']/*" />
-            public System.IntPtr UserData;
+        /// <include file="TreeIter.xmldoc" path="declaration/member[@name='TreeIter.userData']/*" />
+        private System.IntPtr userData;
 
-            /// <include file="TreeIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.UserData2']/*" />
-            public System.IntPtr UserData2;
+        /// <include file="TreeIter.xmldoc" path="declaration/member[@name='TreeIter.userData2']/*" />
+        private System.IntPtr userData2;
 
-            /// <include file="TreeIter.xmldoc" path="declaration/member[@name='UnmanagedStruct.UserData3']/*" />
-            public System.IntPtr UserData3;
+        /// <include file="TreeIter.xmldoc" path="declaration/member[@name='TreeIter.userData3']/*" />
+        private System.IntPtr userData3;
 #pragma warning restore CS0169, CS0414, CS0649
-        }
-
-        /// <summary>
-        /// For internal runtime use only.
-        /// </summary>
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        public TreeIter(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle)
-        {
-            if (ownership == GISharp.Runtime.Transfer.None)
-            {
-                this.handle = (System.IntPtr)gtk_tree_iter_copy((UnmanagedStruct*)handle);
-            }
-        }
-
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_tree_iter_get_type();
-
-        /// <summary>
-        /// Creates a dynamically allocated tree iterator as a copy of @iter.
-        /// </summary>
-        /// <remarks>
-        /// <para>
-        /// This function is not intended for use in applications,
-        /// because you can just copy the structs by value
-        /// (`GtkTreeIter new_iter = iter;`).
-        /// You must free this iter with gtk_tree_iter_free().
-        /// </para>
-        /// </remarks>
-        /// <param name="iter">
-        /// a `GtkTreeIter`
-        /// </param>
-        /// <returns>
-        /// a newly-allocated copy of @iter
-        /// </returns>
-        [System.ObsoleteAttribute]
-        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
-        private static extern GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* gtk_tree_iter_copy(
-        /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-
-        /// <summary>
-        /// Frees an iterator that has been allocated by gtk_tree_iter_copy().
-        /// </summary>
-        /// <remarks>
-        /// <para>
-        /// This function is mainly used for language bindings.
-        /// </para>
-        /// </remarks>
-        /// <param name="iter">
-        /// a dynamically allocated tree iterator
-        /// </param>
-        [System.ObsoleteAttribute]
-        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="none" type="void" /> */
-        /* transfer-ownership:none direction:in */
-        private static extern void gtk_tree_iter_free(
-        /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-
-        /// <inheritdoc/>
-        protected override void Dispose(bool disposing)
-        {
-            if (handle != System.IntPtr.Zero)
-            {
-                gtk_tree_iter_free((UnmanagedStruct*)handle);
-            }
-
-            base.Dispose(disposing);
-            GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
-        }
     }
 }

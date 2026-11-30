@@ -26,7 +26,7 @@ namespace GISharp.Lib.Gtk
     GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
     /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
     /* transfer-ownership:none direction:in */
-    GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+    GISharp.Lib.Gtk.TreeIter* iter,
     /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
     /* transfer-ownership:none nullable:1 allow-none:1 closure:4 direction:in */
     System.IntPtr data);
@@ -34,7 +34,7 @@ namespace GISharp.Lib.Gtk
     /// <include file="CellLayoutDataFunc.xmldoc" path="declaration/member[@name='CellLayoutDataFunc']/*" />
     [System.ObsoleteAttribute("There is no replacement")]
     [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
-    public delegate void CellLayoutDataFunc(GISharp.Lib.Gtk.ICellLayout cellLayout, GISharp.Lib.Gtk.CellRenderer cell, GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter);
+    public delegate void CellLayoutDataFunc(GISharp.Lib.Gtk.ICellLayout cellLayout, GISharp.Lib.Gtk.CellRenderer cell, GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter);
 
     /// <summary>
     /// Class for marshalling <see cref="CellLayoutDataFunc"/> methods.
@@ -44,21 +44,22 @@ namespace GISharp.Lib.Gtk
         /// <summary>
         /// Marshals an unmanaged pointer to a <see cref="CellLayoutDataFunc"/>.
         /// </summary>
-        public static GISharp.Lib.Gtk.CellLayoutDataFunc FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
+        public static GISharp.Lib.Gtk.CellLayoutDataFunc FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void> callback_, System.IntPtr userData_)
         {
             var data_ = userData_;
-            void managedCallback(GISharp.Lib.Gtk.ICellLayout cellLayout, GISharp.Lib.Gtk.CellRenderer cell, GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter)
+            void managedCallback(GISharp.Lib.Gtk.ICellLayout cellLayout, GISharp.Lib.Gtk.CellRenderer cell, GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter)
             {
-                var cellLayout_ = (GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*)cellLayout.UnsafeHandle;
-                var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)cell.UnsafeHandle;
-                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-                var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-                callback_(cellLayout_, cell_, treeModel_, iter_, data_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(cellLayout);
-                System.GC.KeepAlive(cell);
-                System.GC.KeepAlive(treeModel);
-                System.GC.KeepAlive(iter);
+                fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+                {
+                    var cellLayout_ = (GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*)cellLayout.UnsafeHandle;
+                    var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)cell.UnsafeHandle;
+                    var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                    callback_(cellLayout_, cell_, treeModel_, iter_, data_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(cellLayout);
+                    System.GC.KeepAlive(cell);
+                    System.GC.KeepAlive(treeModel);
+                }
             }
 
             return managedCallback;
@@ -68,7 +69,7 @@ namespace GISharp.Lib.Gtk
         /// For runtime use only.
         /// </summary>
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        public static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, System.IntPtr data_)
+        public static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr data_)
         {
             try
             {
@@ -79,7 +80,7 @@ namespace GISharp.Lib.Gtk
                     var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
                     var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
                     var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
-                    var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                     data.Invoke(cellLayout, cell, treeModel, iter);
                 }
                 finally

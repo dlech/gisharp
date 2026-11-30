@@ -516,31 +516,32 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean isExpander,
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean isExpanded);
-        partial void CheckCellSetCellDataArgs(GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter, bool isExpander, bool isExpanded);
+        partial void CheckCellSetCellDataArgs(GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter, bool isExpander, bool isExpanded);
 
         /// <include file="TreeViewColumn.xmldoc" path="declaration/member[@name='TreeViewColumn.CellSetCellData(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,bool,bool)']/*" />
         [System.ObsoleteAttribute("Use GtkColumnView instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public void CellSetCellData(GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter, bool isExpander, bool isExpanded)
+        public void CellSetCellData(GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter, bool isExpander, bool isExpanded)
         {
-            CheckCellSetCellDataArgs(treeModel, iter, isExpander, isExpanded);
-            var treeColumn_ = (GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*)UnsafeHandle;
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var isExpander_ = GISharp.Runtime.BooleanExtensions.ToBoolean(isExpander);
-            var isExpanded_ = GISharp.Runtime.BooleanExtensions.ToBoolean(isExpanded);
-            gtk_tree_view_column_cell_set_cell_data(treeColumn_, treeModel_, iter_, isExpander_, isExpanded_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(iter);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckCellSetCellDataArgs(treeModel, iter, isExpander, isExpanded);
+                var treeColumn_ = (GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*)UnsafeHandle;
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                var isExpander_ = GISharp.Runtime.BooleanExtensions.ToBoolean(isExpander);
+                var isExpanded_ = GISharp.Runtime.BooleanExtensions.ToBoolean(isExpanded);
+                gtk_tree_view_column_cell_set_cell_data(treeColumn_, treeModel_, iter_, isExpander_, isExpanded_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(treeModel);
+            }
         }
 
         /// <summary>
@@ -1559,7 +1560,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cellRenderer,
         /* <type name="TreeCellDataFunc" type="GtkTreeCellDataFunc" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:2 destroy:3 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void> func,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr funcData,
@@ -1576,7 +1577,7 @@ namespace GISharp.Lib.Gtk
             CheckSetCellDataFuncArgs(cellRenderer, func);
             var treeColumn_ = (GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*)UnsafeHandle;
             var cellRenderer_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)cellRenderer.UnsafeHandle;
-            var func_ = func is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gtk.TreeCellDataFuncMarshal.Callback;
+            var func_ = func is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void>)&GISharp.Lib.Gtk.TreeCellDataFuncMarshal.Callback;
             var funcHandle = func is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Notified));
             var funcData_ = (System.IntPtr)funcHandle;
             var destroy_ = func is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;

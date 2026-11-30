@@ -25,7 +25,7 @@ The text content of the buffer.
 <remarks>
 <para>
 Without child widgets and images,
-see <see cref="TextBuffer.GetText(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/> for more information.
+see <see cref="TextBuffer.GetText(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/> for more information.
 </para>
 </remarks>
 </member>
@@ -160,9 +160,9 @@ revalidate them).
 </para>
 <para>
 See also:
-<see cref="TextBuffer.ApplyTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>,
+<see cref="TextBuffer.ApplyTag(GISharp.Lib.Gtk.TextTag,in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter)"/>,
 <c>Gtk.TextBuffer.insert_with_tags</c>,
-<see cref="TextBuffer.InsertRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+<see cref="TextBuffer.InsertRange(ref GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter)"/>.
 </para>
 </remarks>
 <param name="textBuffer">
@@ -192,10 +192,10 @@ operation on a `GtkTextBuffer`.
 <para>
 See also:
 <see cref="TextBuffer.BeginUserAction()"/>,
-<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>,
-<see cref="TextBuffer.InsertRangeInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
-<see cref="TextBuffer.DeleteInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
-<see cref="TextBuffer.Backspace(GISharp.Lib.Gtk.TextIter,bool,bool)"/>,
+<see cref="TextBuffer.InsertInteractive(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>,
+<see cref="TextBuffer.InsertRangeInteractive(ref GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/>,
+<see cref="TextBuffer.DeleteInteractive(ref GISharp.Lib.Gtk.TextIter,ref GISharp.Lib.Gtk.TextIter,bool)"/>,
+<see cref="TextBuffer.Backspace(ref GISharp.Lib.Gtk.TextIter,bool,bool)"/>,
 <see cref="TextBuffer.DeleteSelection(bool,bool)"/>.
 </para>
 </remarks>
@@ -236,7 +236,7 @@ handler (see g_signal_connect_after()) do not have access to
 the deleted text.
 </para>
 <para>
-See also: <see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+See also: <see cref="TextBuffer.Delete(ref GISharp.Lib.Gtk.TextIter,ref GISharp.Lib.Gtk.TextIter)"/>.
 </para>
 </remarks>
 <param name="textBuffer">
@@ -263,12 +263,12 @@ operation on the `GtkTextBuffer`.
 <para>
 See also:
 <see cref="TextBuffer.EndUserAction()"/>,
-<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>,
-<see cref="TextBuffer.InsertRangeInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
-<see cref="TextBuffer.DeleteInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
-<see cref="TextBuffer.Backspace(GISharp.Lib.Gtk.TextIter,bool,bool)"/>,
+<see cref="TextBuffer.InsertInteractive(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>,
+<see cref="TextBuffer.InsertRangeInteractive(ref GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/>,
+<see cref="TextBuffer.DeleteInteractive(ref GISharp.Lib.Gtk.TextIter,ref GISharp.Lib.Gtk.TextIter,bool)"/>,
+<see cref="TextBuffer.Backspace(ref GISharp.Lib.Gtk.TextIter,bool,bool)"/>,
 <see cref="TextBuffer.DeleteSelection(bool,bool)"/>,
-<see cref="TextBuffer.Backspace(GISharp.Lib.Gtk.TextIter,bool,bool)"/>.
+<see cref="TextBuffer.Backspace(ref GISharp.Lib.Gtk.TextIter,bool,bool)"/>.
 </para>
 </remarks>
 <param name="textBuffer">
@@ -295,7 +295,7 @@ revalidate it). The default signal handler revalidates
 it to be placed after the inserted <paramref name="paintable"/>.
 </para>
 <para>
-See also: <see cref="TextBuffer.InsertPaintable(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gdk.IPaintable)"/>.
+See also: <see cref="TextBuffer.InsertPaintable(ref GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gdk.IPaintable)"/>.
 </para>
 </remarks>
 <param name="textBuffer">
@@ -328,8 +328,8 @@ revalidate it). The default signal handler revalidates
 it to point to the end of the inserted text.
 </para>
 <para>
-See also: <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>,
-<see cref="TextBuffer.InsertRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+See also: <see cref="TextBuffer.Insert(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>,
+<see cref="TextBuffer.InsertRange(ref GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter)"/>.
 </para>
 </remarks>
 <param name="textBuffer">
@@ -372,7 +372,7 @@ Emitted after paste operation has been completed.
 <remarks>
 <para>
 This is useful to properly scroll the view to the end
-of the pasted text. See <see cref="TextBuffer.PasteClipboard(GISharp.Lib.Gdk.Clipboard,GISharp.Lib.Gtk.TextIter,bool)"/>
+of the pasted text. See <see cref="TextBuffer.PasteClipboard(GISharp.Lib.Gdk.Clipboard,System.Nullable{GISharp.Lib.Gtk.TextIter},bool)"/>
 for more details.
 </para>
 </remarks>
@@ -417,7 +417,7 @@ it must not invalidate the <paramref name="start"/> and <paramref name="end"/> i
 to revalidate them).
 </para>
 <para>
-See also: <see cref="TextBuffer.RemoveTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+See also: <see cref="TextBuffer.RemoveTag(GISharp.Lib.Gtk.TextTag,in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter)"/>.
 </para>
 </remarks>
 <param name="textBuffer">
@@ -499,7 +499,7 @@ Emits the “apply-tag” signal on this instance.
 <para>
 Calls <see cref="TextTagTable.Lookup(string)"/> on the buffer’s
 tag table to get a `GtkTextTag`, then calls
-<see cref="TextBuffer.ApplyTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+<see cref="TextBuffer.ApplyTag(GISharp.Lib.Gtk.TextTag,in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter)"/>.
 </para>
 </remarks>
 <param name="name">
@@ -585,7 +585,7 @@ from other user actions.
 </para>
 <para>
 The “interactive” buffer mutation functions, such as
-<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>, automatically call
+<see cref="TextBuffer.InsertInteractive(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>, automatically call
 begin/end user action around the buffer operations they perform,
 so there's no need to add extra calls if you user action consists
 solely of a single call to one of those functions.
@@ -622,7 +622,7 @@ Deletes text between <paramref name="start"/> and <paramref name="end"/>.
 <remarks>
 <para>
 The order of <paramref name="start"/> and <paramref name="end"/> is not actually relevant;
-<see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/> will reorder them.
+<see cref="TextBuffer.Delete(ref GISharp.Lib.Gtk.TextIter,ref GISharp.Lib.Gtk.TextIter)"/> will reorder them.
 </para>
 <para>
 This function actually emits the “delete-range” signal, and
@@ -646,7 +646,7 @@ Deletes all editable text in the given range.
 </summary>
 <remarks>
 <para>
-Calls <see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/> for each editable
+Calls <see cref="TextBuffer.Delete(ref GISharp.Lib.Gtk.TextIter,ref GISharp.Lib.Gtk.TextIter)"/> for each editable
 sub-range of [<c>start</c>,<c>end</c>). <c>start</c> and <c>end</c> are revalidated
 to point to the location of the last deleted range, or left
 untouched if no text was deleted.
@@ -902,7 +902,7 @@ invisibility attribute) if <paramref name="includeHiddenChars"/> is <c>false</c>
 The returned string includes a 0xFFFC character whenever the
 buffer contains embedded images, so byte and character indexes
 into the returned string do correspond to byte and character
-indexes into the buffer. Contrast with <see cref="TextBuffer.GetText(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>.
+indexes into the buffer. Contrast with <see cref="TextBuffer.GetText(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/>.
 Note that 0xFFFC can occur in normal text as well, so it is not a
 reliable indicator that a paintable or widget is in the buffer.
 </para>
@@ -947,7 +947,7 @@ invisibility attribute) if <paramref name="includeHiddenChars"/> is <c>false</c>
 Does not include characters representing embedded images, so
 byte and character indexes into the returned string do not
 correspond to byte and character indexes into the buffer.
-Contrast with <see cref="TextBuffer.GetSlice(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>.
+Contrast with <see cref="TextBuffer.GetSlice(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/>.
 </para>
 </remarks>
 <param name="start">
@@ -1012,7 +1012,7 @@ Inserts <paramref name="text"/> in this instance.
 </summary>
 <remarks>
 <para>
-Simply calls <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>,
+Simply calls <see cref="TextBuffer.Insert(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>,
 using the current cursor position as the insertion point.
 </para>
 </remarks>
@@ -1027,7 +1027,7 @@ Inserts <paramref name="text"/> in this instance.
 </summary>
 <remarks>
 <para>
-Simply calls <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>,
+Simply calls <see cref="TextBuffer.Insert(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>,
 using the current cursor position as the insertion point.
 </para>
 </remarks>
@@ -1042,7 +1042,7 @@ Inserts <paramref name="text"/> in this instance.
 </summary>
 <remarks>
 <para>
-Like <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>, but the insertion will not occur
+Like <see cref="TextBuffer.Insert(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>, but the insertion will not occur
 if <paramref name="iter"/> is at a non-editable location in the buffer. Usually you
 want to prevent insertions at ineditable locations if the insertion
 results from a user action (is interactive).
@@ -1073,7 +1073,7 @@ Inserts <paramref name="text"/> in this instance.
 </summary>
 <remarks>
 <para>
-Like <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>, but the insertion will not occur
+Like <see cref="TextBuffer.Insert(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>, but the insertion will not occur
 if <paramref name="iter"/> is at a non-editable location in the buffer. Usually you
 want to prevent insertions at ineditable locations if the insertion
 results from a user action (is interactive).
@@ -1104,7 +1104,7 @@ Inserts <paramref name="text"/> in this instance.
 </summary>
 <remarks>
 <para>
-Calls <see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>
+Calls <see cref="TextBuffer.InsertInteractive(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>
 at the cursor position.
 </para>
 <para>
@@ -1130,7 +1130,7 @@ Inserts <paramref name="text"/> in this instance.
 </summary>
 <remarks>
 <para>
-Calls <see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>
+Calls <see cref="TextBuffer.InsertInteractive(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>
 at the cursor position.
 </para>
 <para>
@@ -1201,8 +1201,8 @@ and when obtaining the buffer contents as a string, will be
 represented by the Unicode “object replacement character” 0xFFFC.
 Note that the “slice” variants for obtaining portions of the buffer
 as a string include this character for paintable, but the “text”
-variants do not. e.g. see <see cref="TextBuffer.GetSlice(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/> and
-<see cref="TextBuffer.GetText(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>.
+variants do not. e.g. see <see cref="TextBuffer.GetSlice(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/> and
+<see cref="TextBuffer.GetText(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/>.
 </para>
 </remarks>
 <param name="iter">
@@ -1250,7 +1250,7 @@ and inserts the copy at <paramref name="iter"/>.
 </summary>
 <remarks>
 <para>
-Same as <see cref="TextBuffer.InsertRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>, but does nothing
+Same as <see cref="TextBuffer.InsertRange(ref GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter)"/>, but does nothing
 if the insertion point isn’t editable. The <paramref name="defaultEditable"/>
 parameter indicates whether the text is editable at <paramref name="iter"/> if
 no tags enclosing <paramref name="iter"/> affect editability. Typically the result
@@ -1422,7 +1422,7 @@ Emits the “remove-tag” signal.
 <para>
 Calls <see cref="TextTagTable.Lookup(string)"/> on the buffer’s
 tag table to get a `GtkTextTag`, then calls
-<see cref="TextBuffer.RemoveTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+<see cref="TextBuffer.RemoveTag(GISharp.Lib.Gtk.TextTag,in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter)"/>.
 </para>
 </remarks>
 <param name="name">
@@ -1464,7 +1464,7 @@ where to put the “selection_bound” mark
 Deletes current contents of this instance, and inserts <paramref name="text"/> instead. This is
 automatically marked as an irreversible action in the undo stack. If you
 wish to mark this action as part of a larger undo operation, call
-<see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/> and <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/> directly instead.
+<see cref="TextBuffer.Delete(ref GISharp.Lib.Gtk.TextIter,ref GISharp.Lib.Gtk.TextIter)"/> and <see cref="TextBuffer.Insert(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/> directly instead.
 </summary>
 <remarks>
 <para>
@@ -1481,7 +1481,7 @@ UTF-8 text to insert
 Deletes current contents of this instance, and inserts <paramref name="text"/> instead. This is
 automatically marked as an irreversible action in the undo stack. If you
 wish to mark this action as part of a larger undo operation, call
-<see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/> and <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/> directly instead.
+<see cref="TextBuffer.Delete(ref GISharp.Lib.Gtk.TextIter,ref GISharp.Lib.Gtk.TextIter)"/> and <see cref="TextBuffer.Insert(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/> directly instead.
 </summary>
 <remarks>
 <para>
@@ -1540,7 +1540,7 @@ from other user actions.
 </para>
 <para>
 The “interactive” buffer mutation functions, such as
-<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>, automatically call
+<see cref="TextBuffer.InsertInteractive(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>, automatically call
 begin/end user action around the buffer operations they perform,
 so there's no need to add extra calls if you user action consists
 solely of a single call to one of those functions.
@@ -1584,8 +1584,8 @@ and when obtaining the buffer contents as a string, will be
 represented by the Unicode “object replacement character” 0xFFFC.
 Note that the “slice” variants for obtaining portions of the buffer
 as a string include this character for paintable, but the “text”
-variants do not. e.g. see <see cref="TextBuffer.GetSlice(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/> and
-<see cref="TextBuffer.GetText(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>.
+variants do not. e.g. see <see cref="TextBuffer.GetSlice(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/> and
+<see cref="TextBuffer.GetText(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/>.
 </para>
 </remarks>
 <param name="iter">

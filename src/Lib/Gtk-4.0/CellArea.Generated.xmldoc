@@ -7,7 +7,7 @@
 <summary>
 Gets the current `GtkTreePath` string for the currently
 applied `GtkTreeIter`, this is implicitly updated when
-<see cref="CellArea.ApplyAttributes(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,bool,bool)"/> is called and can be
+<see cref="CellArea.ApplyAttributes(GISharp.Lib.Gtk.ITreeModel,in GISharp.Lib.Gtk.TreeIter,bool,bool)"/> is called and can be
 used to interact with renderers from `GtkCellArea`
 subclasses.
 </summary>

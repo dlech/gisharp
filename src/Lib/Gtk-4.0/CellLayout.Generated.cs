@@ -521,7 +521,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell,
         /* <type name="CellLayoutDataFunc" type="GtkCellLayoutDataFunc" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:2 destroy:3 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void> func,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr funcData,
@@ -538,7 +538,7 @@ namespace GISharp.Lib.Gtk
             CheckSetCellDataFuncArgs(cellLayout, cell, func);
             var cellLayout_ = (GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*)cellLayout.UnsafeHandle;
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)cell.UnsafeHandle;
-            var func_ = func is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gtk.CellLayoutDataFuncMarshal.Callback;
+            var func_ = func is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void>)&GISharp.Lib.Gtk.CellLayoutDataFuncMarshal.Callback;
             var funcHandle = func is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Notified));
             var funcData_ = (System.IntPtr)funcHandle;
             var destroy_ = func is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;

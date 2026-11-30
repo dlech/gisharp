@@ -516,7 +516,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
         partial void CheckTryGetActiveIterArgs();
 
         /// <include file="ComboBox.xmldoc" path="declaration/member[@name='ComboBox.TryGetActiveIter(GISharp.Lib.Gtk.TreeIter)']/*" />
@@ -524,16 +524,17 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public bool TryGetActiveIter(out GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckTryGetActiveIterArgs();
-            var comboBox_ = (GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*)UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            var ret_ = gtk_combo_box_get_active_iter(comboBox_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckTryGetActiveIterArgs();
+                var comboBox_ = (GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                var ret_ = gtk_combo_box_get_active_iter(comboBox_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -973,7 +974,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
         partial void CheckSetActiveIterArgs(GISharp.Lib.Gtk.TreeIter? iter);
 
         /// <include file="ComboBox.xmldoc" path="declaration/member[@name='ComboBox.SetActiveIter(GISharp.Lib.Gtk.TreeIter?)']/*" />
@@ -983,11 +984,11 @@ namespace GISharp.Lib.Gtk
         {
             CheckSetActiveIterArgs(iter);
             var comboBox_ = (GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)(iter?.UnsafeHandle ?? System.IntPtr.Zero);
+            var iterValue_ = iter.GetValueOrDefault();
+            var iter_ = iter.HasValue ? &iterValue_ : null;
             gtk_combo_box_set_active_iter(comboBox_, iter_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
         }
 
         /// <summary>
@@ -1276,7 +1277,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox,
         /* <type name="TreeViewRowSeparatorFunc" type="GtkTreeViewRowSeparatorFunc" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:1 destroy:2 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean> func,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr data,
@@ -1292,7 +1293,7 @@ namespace GISharp.Lib.Gtk
         {
             CheckSetRowSeparatorFuncArgs(func);
             var comboBox_ = (GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*)UnsafeHandle;
-            var func_ = func is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TreeViewRowSeparatorFuncMarshal.Callback;
+            var func_ = func is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TreeViewRowSeparatorFuncMarshal.Callback;
             var funcHandle = func is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Notified));
             var data_ = (System.IntPtr)funcHandle;
             var destroy_ = func is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;

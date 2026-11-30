@@ -1,45 +1,45 @@
 <declaration>
 
-<member name='UnmanagedStruct.Dummy1'>
+<member name='TextIter.dummy1'>
 </member>
 
-<member name='UnmanagedStruct.Dummy2'>
+<member name='TextIter.dummy2'>
 </member>
 
-<member name='UnmanagedStruct.Dummy3'>
+<member name='TextIter.dummy3'>
 </member>
 
-<member name='UnmanagedStruct.Dummy4'>
+<member name='TextIter.dummy4'>
 </member>
 
-<member name='UnmanagedStruct.Dummy5'>
+<member name='TextIter.dummy5'>
 </member>
 
-<member name='UnmanagedStruct.Dummy6'>
+<member name='TextIter.dummy6'>
 </member>
 
-<member name='UnmanagedStruct.Dummy7'>
+<member name='TextIter.dummy7'>
 </member>
 
-<member name='UnmanagedStruct.Dummy8'>
+<member name='TextIter.dummy8'>
 </member>
 
-<member name='UnmanagedStruct.Dummy9'>
+<member name='TextIter.dummy9'>
 </member>
 
-<member name='UnmanagedStruct.Dummy10'>
+<member name='TextIter.dummy10'>
 </member>
 
-<member name='UnmanagedStruct.Dummy11'>
+<member name='TextIter.dummy11'>
 </member>
 
-<member name='UnmanagedStruct.Dummy12'>
+<member name='TextIter.dummy12'>
 </member>
 
-<member name='UnmanagedStruct.Dummy13'>
+<member name='TextIter.dummy13'>
 </member>
 
-<member name='UnmanagedStruct.Dummy14'>
+<member name='TextIter.dummy14'>
 </member>
 
 <member name='TextIter.Buffer'>
@@ -231,24 +231,6 @@ another `GtkTextIter`
 </returns>
 </member>
 
-<member name='TextIter.Assign(GISharp.Lib.Gtk.TextIter)'>
-<summary>
-Assigns the value of <paramref name="other"/> to this instance.
-</summary>
-<remarks>
-<para>
-This function is not useful in applications, because
-iterators can be assigned with `GtkTextIter i = j;`.
-</para>
-<para>
-The function is used by language bindings.
-</para>
-</remarks>
-<param name="other">
-another `GtkTextIter`
-</param>
-</member>
-
 <member name='TextIter.BackwardChar()'>
 <summary>
 Moves backward by one character offset.
@@ -362,7 +344,7 @@ whether this instance moved and is dereferenceable
 
 <member name='TextIter.TryBackwardSearch(string,GISharp.Lib.Gtk.TextSearchFlags,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter?)'>
 <summary>
-Same as <see cref="TextIter.TryForwardSearch(string,GISharp.Lib.Gtk.TextSearchFlags,out GISharp.Lib.Gtk.TextIter,out GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>, but moves backward.
+Same as <see cref="TextIter.TryForwardSearch(string,GISharp.Lib.Gtk.TextSearchFlags,out GISharp.Lib.Gtk.TextIter,out GISharp.Lib.Gtk.TextIter,System.Nullable{GISharp.Lib.Gtk.TextIter})"/>, but moves backward.
 </summary>
 <remarks>
 <para>
@@ -597,7 +579,7 @@ be editable.
 <para>
 If text inserted at this instance would be editable then the
 user should be allowed to insert text at this instance.
-<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/> uses this function
+<see cref="TextBuffer.InsertInteractive(ref GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/> uses this function
 to decide whether insertions are allowed at a given position.
 </para>
 </remarks>
@@ -725,7 +707,7 @@ mechanism.
 This function is very fast; you can expect it to perform
 better than e.g. getting the character offset for each
 iterator and comparing the offsets yourself. Also, it’s a
-bit faster than <see cref="TextIter.Compare(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
+bit faster than <see cref="TextIter.Compare(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter)"/>.
 </para>
 </remarks>
 <param name="rhs">
@@ -1166,7 +1148,7 @@ If the range
 contains non-text elements such as images, the character and byte
 offsets in the returned string will not correspond to character and
 byte offsets in the buffer. If you want offsets to correspond, see
-<see cref="TextIter.GetSlice(GISharp.Lib.Gtk.TextIter)"/>.
+<see cref="TextIter.GetSlice(in GISharp.Lib.Gtk.TextIter)"/>.
 </para>
 </remarks>
 <param name="end">
@@ -1206,7 +1188,7 @@ Returns visible text in the given range.
 </summary>
 <remarks>
 <para>
-Like <see cref="TextIter.GetSlice(GISharp.Lib.Gtk.TextIter)"/>, but invisible text
+Like <see cref="TextIter.GetSlice(in GISharp.Lib.Gtk.TextIter)"/>, but invisible text
 is not included. Invisible text is usually invisible because
 a `GtkTextTag` with the “invisible” attribute turned on has
 been applied to it.
@@ -1226,7 +1208,7 @@ Returns visible text in the given range.
 </summary>
 <remarks>
 <para>
-Like <see cref="TextIter.GetText(GISharp.Lib.Gtk.TextIter)"/>, but invisible text
+Like <see cref="TextIter.GetText(in GISharp.Lib.Gtk.TextIter)"/>, but invisible text
 is not included. Invisible text is usually invisible because
 a `GtkTextTag` with the “invisible” attribute turned on has
 been applied to it.
@@ -1329,7 +1311,7 @@ That is, ensures that this instance and <paramref name="second"/> are in sequenc
 Most text buffer functions that take a range call this
 automatically on your behalf, so there’s no real reason to
 call it yourself in those cases. There are some exceptions,
-such as <see cref="TextIter.InRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>, that expect a
+such as <see cref="TextIter.InRange(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter)"/>, that expect a
 pre-sorted range.
 </para>
 </remarks>

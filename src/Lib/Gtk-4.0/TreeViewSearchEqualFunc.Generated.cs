@@ -28,7 +28,7 @@ namespace GISharp.Lib.Gtk
     byte* key,
     /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
     /* transfer-ownership:none direction:in */
-    GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+    GISharp.Lib.Gtk.TreeIter* iter,
     /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
     /* transfer-ownership:none nullable:1 allow-none:1 closure:4 direction:in */
     System.IntPtr searchData);
@@ -36,7 +36,7 @@ namespace GISharp.Lib.Gtk
     /// <include file="TreeViewSearchEqualFunc.xmldoc" path="declaration/member[@name='TreeViewSearchEqualFunc']/*" />
     [System.ObsoleteAttribute("There is no replacement.")]
     [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
-    public delegate bool TreeViewSearchEqualFunc(GISharp.Lib.Gtk.ITreeModel model, int column, string key, GISharp.Lib.Gtk.TreeIter iter);
+    public delegate bool TreeViewSearchEqualFunc(GISharp.Lib.Gtk.ITreeModel model, int column, string key, in GISharp.Lib.Gtk.TreeIter iter);
 
     /// <summary>
     /// Class for marshalling <see cref="TreeViewSearchEqualFunc"/> methods.
@@ -46,30 +46,31 @@ namespace GISharp.Lib.Gtk
         /// <summary>
         /// Marshals an unmanaged pointer to a <see cref="TreeViewSearchEqualFunc"/>.
         /// </summary>
-        public static GISharp.Lib.Gtk.TreeViewSearchEqualFunc FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, int, byte*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean> callback_, System.IntPtr userData_)
+        public static GISharp.Lib.Gtk.TreeViewSearchEqualFunc FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, int, byte*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean> callback_, System.IntPtr userData_)
         {
             var searchData_ = userData_;
-            bool managedCallback(GISharp.Lib.Gtk.ITreeModel model, int column, string key, GISharp.Lib.Gtk.TreeIter iter)
+            bool managedCallback(GISharp.Lib.Gtk.ITreeModel model, int column, string key, in GISharp.Lib.Gtk.TreeIter iter)
             {
-                System.ArgumentNullException.ThrowIfNull(key, nameof(key));
-                var model_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)model.UnsafeHandle;
-                var column_ = (int)column;
-                var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
-                keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-                var key_ = (byte*)keyMarshaller_.ToUnmanaged();
-                try
+                fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
                 {
-                    var ret_ = callback_(model_,column_,key_,iter_,searchData_);
-                    GISharp.Runtime.GMarshal.PopUnhandledException();
-                    var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-                    System.GC.KeepAlive(model);
-                    System.GC.KeepAlive(iter);
-                    return ret;
-                }
-                finally
-                {
-                    keyMarshaller_.Free();
+                    System.ArgumentNullException.ThrowIfNull(key, nameof(key));
+                    var model_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)model.UnsafeHandle;
+                    var column_ = (int)column;
+                    scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn keyMarshaller_ = new();
+                    keyMarshaller_.FromManaged(key, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                    var key_ = (byte*)keyMarshaller_.ToUnmanaged();
+                    try
+                    {
+                        var ret_ = callback_(model_,column_,key_,iter_,searchData_);
+                        GISharp.Runtime.GMarshal.PopUnhandledException();
+                        var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                        System.GC.KeepAlive(model);
+                        return ret;
+                    }
+                    finally
+                    {
+                        keyMarshaller_.Free();
+                    }
                 }
             }
 
@@ -80,7 +81,7 @@ namespace GISharp.Lib.Gtk
         /// For runtime use only.
         /// </summary>
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        public static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, int column_, byte* key_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, System.IntPtr searchData_)
+        public static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, int column_, byte* key_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr searchData_)
         {
             try
             {
@@ -91,7 +92,7 @@ namespace GISharp.Lib.Gtk
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
                     var column = (int)column_;
                     var key = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)key_)!;
-                    var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                     var ret = searchData.Invoke(model, column, key, iter);
                     var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
                     return ret_;

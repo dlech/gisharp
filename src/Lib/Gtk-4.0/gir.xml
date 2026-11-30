@@ -11998,7 +11998,7 @@ can also activate a widget if it currently has the focus.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2321">the `GtkTreeModel` to pull values from</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2322">the `GtkTreeIter` in @tree_model to apply values for</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -12017,7 +12017,7 @@ can also activate a widget if it currently has the focus.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2321">the `GtkTreeModel` to pull values from</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2322">the `GtkTreeIter` in @tree_model to apply values for</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -12903,7 +12903,7 @@ focusable @renderer.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2321">the `GtkTreeModel` to pull values from</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2322">the `GtkTreeIter` in @tree_model to apply values for</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -12922,7 +12922,7 @@ focusable @renderer.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2321">the `GtkTreeModel` to pull values from</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2322">the `GtkTreeIter` in @tree_model to apply values for</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -14420,7 +14420,7 @@ should be added to the owning cell-layouting widget at @cell_area.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="678">the `GtkTreeModel` to apply the attributes from</doc>
             <type name="TreeModel" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="679">the `GtkTreeIter` indicating which row to apply the attributes of</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -14445,7 +14445,7 @@ should be added to the owning cell-layouting widget at @cell_area.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="678">the `GtkTreeModel` to apply the attributes from</doc>
             <type name="TreeModel" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="679">the `GtkTreeIter` indicating which row to apply the attributes of</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -14874,7 +14874,7 @@ should be removed from the owning cell-layouting widget.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2321">the `GtkTreeModel` to pull values from</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2322">the `GtkTreeIter` in @tree_model to apply values for</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -14897,7 +14897,7 @@ should be removed from the owning cell-layouting widget.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2321">the `GtkTreeModel` to pull values from</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2322">the `GtkTreeIter` in @tree_model to apply values for</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -17475,7 +17475,7 @@ as appropriate.</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtkcelllayout.h" line="44">the model</doc>
           <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtkcelllayout.h" line="45">a `GtkTreeIter` indicating the row to set the value for</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -17497,7 +17497,7 @@ as appropriate.</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtkcelllayout.h" line="44">the model</doc>
           <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtkcelllayout.h" line="45">a `GtkTreeIter` indicating the row to set the value for</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -23017,13 +23017,13 @@ If @iter is %NULL, the active item is unset.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcombobox.c" line="2090">A `GtkComboBox`</doc>
             <type name="ComboBox" c:type="GtkComboBox*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcombobox.c" line="2091">The `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcombobox.c" line="2091">The `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -26596,7 +26596,7 @@ and performing the drop operation.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="DropTarget" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="value" transfer-ownership="none" gs:managed-name="value" direction="in">
+          <parameter name="value" transfer-ownership="none" gs:const="1" gs:managed-name="value" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkdroptarget.c" line="881">the `GValue` being dropped</doc>
             <type name="GObject.Value" gs:is-pointer="1" />
           </parameter>
@@ -26617,7 +26617,7 @@ and performing the drop operation.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="DropTarget" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="value" transfer-ownership="none" gs:managed-name="value" direction="in">
+          <parameter name="value" transfer-ownership="none" gs:const="1" gs:managed-name="value" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkdroptarget.c" line="881">the `GValue` being dropped</doc>
             <type name="GObject.Value" gs:is-pointer="1" />
           </parameter>
@@ -31748,7 +31748,7 @@ Note that @model is the model that was passed to
             <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.c" line="257">the `GtkTreeModel` containing the matches</doc>
             <type name="TreeModel" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.c" line="258">a `GtkTreeIter` positioned at the selected match</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -31765,7 +31765,7 @@ Note that @model is the model that was passed to
             <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.c" line="257">the `GtkTreeModel` containing the matches</doc>
             <type name="TreeModel" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.c" line="258">a `GtkTreeIter` positioned at the selected match</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -31831,7 +31831,7 @@ Note that @model is the model that was passed to
             <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.c" line="229">the `GtkTreeModel` containing the matches</doc>
             <type name="TreeModel" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.c" line="230">a `GtkTreeIter` positioned at the selected match</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -31848,7 +31848,7 @@ Note that @model is the model that was passed to
             <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.c" line="229">the `GtkTreeModel` containing the matches</doc>
             <type name="TreeModel" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.c" line="230">a `GtkTreeIter` positioned at the selected match</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -31910,7 +31910,7 @@ have access to the unmodified key via
           <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.h" line="42">the string to match, normalized and case-folded</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.h" line="43">a `GtkTreeIter` indicating the row to match</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -31928,7 +31928,7 @@ have access to the unmodified key via
           <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.h" line="42">the string to match, normalized and case-folded</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtkentrycompletion.h" line="43">a `GtkTreeIter` indicating the row to match</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -48722,7 +48722,7 @@ in values, you need to call gtk_list_store_set() or gtk_list_store_set_value().<
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1362">An unset `GtkTreeIter` to set to the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="sibling" direction="in">
+          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="sibling" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1363">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -48732,7 +48732,7 @@ in values, you need to call gtk_list_store_set() or gtk_list_store_set_value().<
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1362">An unset `GtkTreeIter` to set to the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="sibling" direction="in">
+          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="sibling" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1363">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -48757,7 +48757,7 @@ values, you need to call gtk_list_store_set() or gtk_list_store_set_value().</do
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1325">An unset `GtkTreeIter` to set to the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="sibling" direction="in">
+          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="sibling" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1326">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -48767,7 +48767,7 @@ values, you need to call gtk_list_store_set() or gtk_list_store_set_value().</do
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1325">An unset `GtkTreeIter` to set to the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="sibling" direction="in">
+          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="sibling" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1326">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -48853,13 +48853,13 @@ purposes.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1480">a list store</doc>
             <type name="ListStore" c:type="GtkListStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1481">the iterator to check</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1481">the iterator to check</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -48879,21 +48879,21 @@ will be moved to the start of the list.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1924">A `GtkListStore`.</doc>
             <type name="ListStore" c:type="GtkListStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1925">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="position" direction="in">
+          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="position" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1926">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1925">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="position" direction="in">
+          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="position" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1926">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -48913,21 +48913,21 @@ will be moved to the end of the list.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1891">A `GtkListStore`.</doc>
             <type name="ListStore" c:type="GtkListStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1892">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="position" direction="in">
+          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="position" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1893">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1892">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="position" direction="in">
+          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="position" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1893">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -49039,7 +49039,7 @@ column.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="943">A `GtkListStore`</doc>
             <type name="ListStore" c:type="GtkListStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="944">A valid `GtkTreeIter` for the row being modified</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -49053,7 +49053,7 @@ column.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="944">A valid `GtkTreeIter` for the row being modified</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -49083,7 +49083,7 @@ change is not known until run-time.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1095">A `GtkListStore`</doc>
             <type name="ListStore" c:type="GtkListStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1096">A valid `GtkTreeIter` for the row being modified</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -49105,7 +49105,7 @@ change is not known until run-time.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1096">A valid `GtkTreeIter` for the row being modified</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -49136,21 +49136,21 @@ unsorted stores.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1823">A `GtkListStore`.</doc>
             <type name="ListStore" c:type="GtkListStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="a" transfer-ownership="none" gs:managed-name="a" direction="in">
+          <parameter name="a" transfer-ownership="none" gs:const="1" gs:managed-name="a" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1824">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="b" transfer-ownership="none" gs:managed-name="b" direction="in">
+          <parameter name="b" transfer-ownership="none" gs:const="1" gs:managed-name="b" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1825">Another `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="a" transfer-ownership="none" gs:managed-name="a" direction="in">
+          <parameter name="a" transfer-ownership="none" gs:const="1" gs:managed-name="a" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1824">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="b" transfer-ownership="none" gs:managed-name="b" direction="in">
+          <parameter name="b" transfer-ownership="none" gs:const="1" gs:managed-name="b" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="1825">Another `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -78306,7 +78306,7 @@ data will be inserted.</doc>
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4052">the `GdkClipboard` to paste from</doc>
             <type name="Gdk.Clipboard" c:type="GdkClipboard*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="override_location" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="overrideLocation" direction="in">
+          <parameter name="override_location" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="overrideLocation" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4053">location to insert pasted text</doc>
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
@@ -78320,7 +78320,7 @@ data will be inserted.</doc>
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4052">the `GdkClipboard` to paste from</doc>
             <type name="Gdk.Clipboard" c:type="GdkClipboard*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="override_location" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="overrideLocation" direction="in">
+          <parameter name="override_location" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="overrideLocation" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4053">location to insert pasted text</doc>
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
@@ -79825,7 +79825,7 @@ been grouped together.</doc>
         <gs:managed-parameters />
       </function>
     </enumeration>
-    <glib:boxed name="TextIter" c:type="GtkTextIter" glib:type-name="GtkTextIter" glib:get-type="gtk_text_iter_get_type" c:symbol-prefix="text_iter" gs:managed-name="TextIter">
+    <record name="TextIter" c:type="GtkTextIter" glib:type-name="GtkTextIter" glib:get-type="gtk_text_iter_get_type" c:symbol-prefix="text_iter" gs:check-valid="1" gs:managed-name="TextIter">
       <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="35">Iterates over the contents of a `GtkTextBuffer`.
 
 You may wish to begin by reading the
@@ -79875,34 +79875,6 @@ related to the text widget and how they work together.</doc>
       <field name="dummy14" readable="0" private="1" gs:managed-name="Dummy14">
         <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
       </field>
-      <method name="assign" c:identifier="gtk_text_iter_assign" gs:dll-name="gtk-4" gs:managed-name="Assign">
-        <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="449">Assigns the value of @other to @iter.
-
-This function is not useful in applications, because
-iterators can be assigned with `GtkTextIter i = j;`.
-
-The function is used by language bindings.</doc>
-        <source-position filename="gtk/gtktextiter.h" line="106" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <type name="none" c:type="void" />
-        </return-value>
-        <parameters>
-          <instance-parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="451">a `GtkTextIter`</doc>
-            <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
-          </instance-parameter>
-          <parameter name="other" transfer-ownership="none" gs:managed-name="other" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="452">another `GtkTextIter`</doc>
-            <type name="TextIter" c:type="const GtkTextIter*" gs:is-pointer="1" />
-          </parameter>
-        </parameters>
-        <gs:managed-parameters>
-          <parameter name="other" transfer-ownership="none" gs:managed-name="other" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="452">another `GtkTextIter`</doc>
-            <type name="TextIter" c:type="const GtkTextIter*" gs:is-pointer="1" />
-          </parameter>
-        </gs:managed-parameters>
-      </method>
       <method name="backward_char" c:identifier="gtk_text_iter_backward_char" gs:dll-name="gtk-4" gs:managed-name="BackwardChar">
         <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="2262">Moves backward by one character offset.
 
@@ -80478,27 +80450,6 @@ in the buffer is less than the second character in the buffer.</doc>
           </parameter>
         </gs:managed-parameters>
       </function>
-      <method name="copy" c:identifier="gtk_text_iter_copy" gs:dll-name="gtk-4" gs:managed-name="Copy" gs:special-func="copy" gs:pinvoke-only="1">
-        <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="403">Creates a dynamically-allocated copy of an iterator.
-
-This function is not useful in applications, because
-iterators can be copied with a simple assignment
-(`GtkTextIter i = j;`).
-
-The function is used by language bindings.</doc>
-        <source-position filename="gtk/gtktextiter.h" line="102" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="415">a copy of the @iter, free with [method@Gtk.TextIter.free]</doc>
-          <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
-        </return-value>
-        <parameters>
-          <instance-parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="405">an iterator</doc>
-            <type name="TextIter" c:type="const GtkTextIter*" gs:is-pointer="1" />
-          </instance-parameter>
-        </parameters>
-        <gs:managed-parameters />
-      </method>
       <method name="editable" c:identifier="gtk_text_iter_editable" gs:dll-name="gtk-4" gs:managed-name="Editable">
         <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="1414">Returns whether the character at @iter is within an editable region
 of text.
@@ -81232,24 +81183,6 @@ for nearly any language.</doc>
             <type name="gint" c:type="int" />
           </parameter>
         </gs:managed-parameters>
-      </method>
-      <method name="free" c:identifier="gtk_text_iter_free" gs:dll-name="gtk-4" gs:managed-name="Free" gs:special-func="free" gs:pinvoke-only="1">
-        <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="431">Free an iterator allocated on the heap.
-
-This function is intended for use in language bindings,
-and is not especially useful for applications, because
-iterators can simply be allocated on the stack.</doc>
-        <source-position filename="gtk/gtktextiter.h" line="104" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <type name="none" c:type="void" />
-        </return-value>
-        <parameters>
-          <instance-parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="433">a dynamically-allocated iterator</doc>
-            <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
-          </instance-parameter>
-        </parameters>
-        <gs:managed-parameters />
       </method>
       <gs:managed-property name="get_buffer" gs:dll-name="gtk-4" gs:managed-name="Buffer">
         <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="378">Returns the `GtkTextBuffer` this iterator is associated with.</doc>
@@ -82496,7 +82429,7 @@ gtk_text_iter_ends_tag())</doc>
         <parameters />
         <gs:managed-parameters />
       </function>
-    </glib:boxed>
+    </record>
     <bitfield name="TextSearchFlags" glib:type-name="GtkTextSearchFlags" glib:get-type="gtk_text_search_flags_get_type" c:type="GtkTextSearchFlags" gs:managed-name="TextSearchFlags">
       <doc xml:space="preserve" filename="gtk/gtktextiter.h" line="36">Flags affecting how a search is done.
 
@@ -85426,7 +85359,7 @@ scrolled to after line validation.</doc>
             <doc xml:space="preserve" filename="gtk/gtktextview.c" line="2903">a `GtkTextView`</doc>
             <type name="TextView" c:type="GtkTextView*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextview.c" line="2904">a `GtkTextIter`</doc>
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
@@ -85449,7 +85382,7 @@ scrolled to after line validation.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextview.c" line="2904">a `GtkTextIter`</doc>
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
@@ -87631,7 +87564,7 @@ See also: gtk_tree_view_column_set_cell_data_func()</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeviewcolumn.h" line="62">The `GtkTreeModel` being rendered</doc>
           <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeviewcolumn.h" line="63">A `GtkTreeIter` of the current row rendered</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -87653,7 +87586,7 @@ See also: gtk_tree_view_column_set_cell_data_func()</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeviewcolumn.h" line="62">The `GtkTreeModel` being rendered</doc>
           <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeviewcolumn.h" line="63">A `GtkTreeIter` of the current row rendered</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -88208,7 +88141,7 @@ this interface, the row is assumed draggable.</doc>
         </callback>
       </field>
     </record>
-    <glib:boxed name="TreeIter" c:type="GtkTreeIter" deprecated="1" deprecated-version="4.10" glib:type-name="GtkTreeIter" glib:get-type="gtk_tree_iter_get_type" c:symbol-prefix="tree_iter" gs:managed-name="TreeIter">
+    <record name="TreeIter" c:type="GtkTreeIter" deprecated="1" deprecated-version="4.10" glib:type-name="GtkTreeIter" glib:get-type="gtk_tree_iter_get_type" c:symbol-prefix="tree_iter" gs:managed-name="TreeIter">
       <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.h" line="82">The `GtkTreeIter` is the primary structure
 for accessing a `GtkTreeModel`. Models are expected to put a unique
 integer in the @stamp member, and put
@@ -88231,42 +88164,6 @@ members.</doc>
         <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.h" line="87">model-specific data</doc>
         <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
       </field>
-      <method name="copy" c:identifier="gtk_tree_iter_copy" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="Copy" gs:special-func="copy" gs:pinvoke-only="1">
-        <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1178">Creates a dynamically allocated tree iterator as a copy of @iter.
-
-This function is not intended for use in applications,
-because you can just copy the structs by value
-(`GtkTreeIter new_iter = iter;`).
-You must free this iter with gtk_tree_iter_free().</doc>
-        <source-position filename="gtk/deprecated/gtktreemodel.h" line="298" />
-        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
-          <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1189">a newly-allocated copy of @iter</doc>
-          <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
-        </return-value>
-        <parameters>
-          <instance-parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
-            <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1180">a `GtkTreeIter`</doc>
-            <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
-          </instance-parameter>
-        </parameters>
-        <gs:managed-parameters />
-      </method>
-      <method name="free" c:identifier="gtk_tree_iter_free" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="Free" gs:special-func="free" gs:pinvoke-only="1">
-        <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1206">Frees an iterator that has been allocated by gtk_tree_iter_copy().
-
-This function is mainly used for language bindings.</doc>
-        <source-position filename="gtk/deprecated/gtktreemodel.h" line="300" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
-          <type name="none" c:type="void" />
-        </return-value>
-        <parameters>
-          <instance-parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
-            <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1208">a dynamically allocated tree iterator</doc>
-            <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
-          </instance-parameter>
-        </parameters>
-        <gs:managed-parameters />
-      </method>
       <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_tree_iter_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
           <type name="GType" c:type="GType" />
@@ -88274,7 +88171,7 @@ This function is mainly used for language bindings.</doc>
         <parameters />
         <gs:managed-parameters />
       </function>
-    </glib:boxed>
+    </record>
     <callback name="TreeIterCompareFunc" c:type="GtkTreeIterCompareFunc" deprecated="1" deprecated-version="4.20" gs:dll-name="gtk-4" gs:managed-name="TreeIterCompareFunc">
       <doc xml:space="preserve" filename="gtk/deprecated/gtktreesortable.h" line="61">A GtkTreeIterCompareFunc should return a negative integer, zero, or a positive
 integer if @a sorts before @b, @a sorts with @b, or @a sorts after @b
@@ -88300,11 +88197,11 @@ for the “price” column could be one which returns
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreesortable.h" line="63">The `GtkTreeModel` the comparison is within</doc>
           <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="a" transfer-ownership="none" gs:managed-name="a" direction="in">
+        <parameter name="a" transfer-ownership="none" gs:const="1" gs:managed-name="a" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreesortable.h" line="64">A `GtkTreeIter` in @model</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="b" transfer-ownership="none" gs:managed-name="b" direction="in">
+        <parameter name="b" transfer-ownership="none" gs:const="1" gs:managed-name="b" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreesortable.h" line="65">Another `GtkTreeIter` in @model</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -88319,11 +88216,11 @@ for the “price” column could be one which returns
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreesortable.h" line="63">The `GtkTreeModel` the comparison is within</doc>
           <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="a" transfer-ownership="none" gs:managed-name="a" direction="in">
+        <parameter name="a" transfer-ownership="none" gs:const="1" gs:managed-name="a" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreesortable.h" line="64">A `GtkTreeIter` in @model</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="b" transfer-ownership="none" gs:managed-name="b" direction="in">
+        <parameter name="b" transfer-ownership="none" gs:const="1" gs:managed-name="b" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreesortable.h" line="65">Another `GtkTreeIter` in @model</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -88635,13 +88532,13 @@ This path should be freed with gtk_tree_path_free().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1444">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1445">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1445">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88661,7 +88558,7 @@ to free any allocated memory.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1472">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1473">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88675,7 +88572,7 @@ to free any allocated memory.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1473">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88712,7 +88609,7 @@ If @parent is %NULL returns the first node, equivalent to
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1589">the new `GtkTreeIter` to be set to the child</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1590">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88722,7 +88619,7 @@ If @parent is %NULL returns the first node, equivalent to
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1589">the new `GtkTreeIter` to be set to the child</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1590">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88740,13 +88637,13 @@ If @parent is %NULL returns the first node, equivalent to
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1625">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1626">the `GtkTreeIter` to test for children</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1626">the `GtkTreeIter` to test for children</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88767,13 +88664,13 @@ of toplevel nodes is returned.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1651">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1652">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1652">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88828,7 +88725,7 @@ is set.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1680">the `GtkTreeIter` to set to the nth child</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1681">the `GtkTreeIter` to get the child from</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88842,7 +88739,7 @@ is set.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1680">the `GtkTreeIter` to set to the nth child</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1681">the `GtkTreeIter` to get the child from</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88876,7 +88773,7 @@ and @iter cannot point to the same memory location.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1719">the new `GtkTreeIter` to set to the parent</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+          <parameter name="child" transfer-ownership="none" gs:const="1" gs:managed-name="child" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1720">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88886,7 +88783,7 @@ and @iter cannot point to the same memory location.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1719">the new `GtkTreeIter` to set to the parent</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+          <parameter name="child" transfer-ownership="none" gs:const="1" gs:managed-name="child" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1720">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88946,13 +88843,13 @@ of its reffed state.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1757">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1758">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1758">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88975,7 +88872,7 @@ See [signal@Gtk.TreeModel::row-changed].</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1920">a `GtkTreePath` pointing to the changed row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1921">a valid `GtkTreeIter` pointing to the changed row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -88985,7 +88882,7 @@ See [signal@Gtk.TreeModel::row-changed].</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1920">a `GtkTreePath` pointing to the changed row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1921">a valid `GtkTreeIter` pointing to the changed row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89045,7 +88942,7 @@ state of a node changes.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1968">a `GtkTreePath` pointing to the changed row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1969">a valid `GtkTreeIter` pointing to the changed row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89055,7 +88952,7 @@ state of a node changes.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1968">a `GtkTreePath` pointing to the changed row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1969">a valid `GtkTreeIter` pointing to the changed row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89078,7 +88975,7 @@ See [signal@Gtk.TreeModel::row-inserted].</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1944">a `GtkTreePath` pointing to the inserted row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1945">a valid `GtkTreeIter` pointing to the inserted row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89088,7 +88985,7 @@ See [signal@Gtk.TreeModel::row-inserted].</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1944">a `GtkTreePath` pointing to the inserted row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1945">a valid `GtkTreeIter` pointing to the inserted row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89112,13 +89009,13 @@ Please note that nodes that are deleted are not unreffed.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1795">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1796">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1796">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89426,7 +89323,7 @@ This path should be freed with gtk_tree_path_free().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1444">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1445">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89436,7 +89333,7 @@ This path should be freed with gtk_tree_path_free().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1444">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1445">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89458,7 +89355,7 @@ return value for this string.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1378">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1379">a `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89468,7 +89365,7 @@ return value for this string.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1378">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1379">a `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89488,7 +89385,7 @@ to free any allocated memory.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1472">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1473">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89506,7 +89403,7 @@ to free any allocated memory.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1472">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1473">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89543,7 +89440,7 @@ If @parent is %NULL returns the first node, equivalent to
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1589">the new `GtkTreeIter` to be set to the child</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1590">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89557,7 +89454,7 @@ If @parent is %NULL returns the first node, equivalent to
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1589">the new `GtkTreeIter` to be set to the child</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1590">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89575,7 +89472,7 @@ If @parent is %NULL returns the first node, equivalent to
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1625">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1626">the `GtkTreeIter` to test for children</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89585,7 +89482,7 @@ If @parent is %NULL returns the first node, equivalent to
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1625">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1626">the `GtkTreeIter` to test for children</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89606,7 +89503,7 @@ of toplevel nodes is returned.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1651">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1652">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89616,7 +89513,7 @@ of toplevel nodes is returned.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1651">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1652">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89675,7 +89572,7 @@ is set.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1680">the `GtkTreeIter` to set to the nth child</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1681">the `GtkTreeIter` to get the child from</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89693,7 +89590,7 @@ is set.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1680">the `GtkTreeIter` to set to the nth child</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1681">the `GtkTreeIter` to get the child from</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89727,7 +89624,7 @@ and @iter cannot point to the same memory location.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1719">the new `GtkTreeIter` to set to the parent</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+          <parameter name="child" transfer-ownership="none" gs:const="1" gs:managed-name="child" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1720">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89741,7 +89638,7 @@ and @iter cannot point to the same memory location.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1719">the new `GtkTreeIter` to set to the parent</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+          <parameter name="child" transfer-ownership="none" gs:const="1" gs:managed-name="child" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1720">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89805,7 +89702,7 @@ of its reffed state.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1757">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1758">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89815,7 +89712,7 @@ of its reffed state.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1757">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1758">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89838,7 +89735,7 @@ See [signal@Gtk.TreeModel::row-changed].</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1920">a `GtkTreePath` pointing to the changed row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1921">a valid `GtkTreeIter` pointing to the changed row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89852,7 +89749,7 @@ See [signal@Gtk.TreeModel::row-changed].</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1920">a `GtkTreePath` pointing to the changed row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1921">a valid `GtkTreeIter` pointing to the changed row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89916,7 +89813,7 @@ state of a node changes.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1968">a `GtkTreePath` pointing to the changed row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1969">a valid `GtkTreeIter` pointing to the changed row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89930,7 +89827,7 @@ state of a node changes.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1968">a `GtkTreePath` pointing to the changed row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1969">a valid `GtkTreeIter` pointing to the changed row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89953,7 +89850,7 @@ See [signal@Gtk.TreeModel::row-inserted].</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1944">a `GtkTreePath` pointing to the inserted row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1945">a valid `GtkTreeIter` pointing to the inserted row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89967,7 +89864,7 @@ See [signal@Gtk.TreeModel::row-inserted].</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1944">a `GtkTreePath` pointing to the inserted row</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1945">a valid `GtkTreeIter` pointing to the inserted row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -89994,7 +89891,7 @@ reordered.</doc>
   have been reordered</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="2058">a valid `GtkTreeIter` pointing to the node
   whose children have been reordered, or %NULL if the depth
   of @path is 0</doc>
@@ -90024,7 +89921,7 @@ reordered.</doc>
   have been reordered</doc>
             <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="2058">a valid `GtkTreeIter` pointing to the node
   whose children have been reordered, or %NULL if the depth
   of @path is 0</doc>
@@ -90059,7 +89956,7 @@ Please note that nodes that are deleted are not unreffed.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1795">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1796">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -90069,7 +89966,7 @@ Please note that nodes that are deleted are not unreffed.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1795">a `GtkTreeModel`</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1796">the `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -90089,7 +89986,7 @@ Please note that nodes that are deleted are not unreffed.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="361">a `GtkTreePath` identifying the changed row</doc>
             <type name="TreePath" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="362">a valid `GtkTreeIter` pointing to the changed row</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -90106,7 +90003,7 @@ Please note that nodes that are deleted are not unreffed.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="361">a `GtkTreePath` identifying the changed row</doc>
             <type name="TreePath" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="362">a valid `GtkTreeIter` pointing to the changed row</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -90163,7 +90060,7 @@ row or lost its last child row.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="424">a `GtkTreePath` identifying the row</doc>
             <type name="TreePath" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="425">a valid `GtkTreeIter` pointing to the row</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -90180,7 +90077,7 @@ row or lost its last child row.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="424">a `GtkTreePath` identifying the row</doc>
             <type name="TreePath" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="425">a valid `GtkTreeIter` pointing to the row</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -90205,7 +90102,7 @@ then fill it with the desired values.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="396">a `GtkTreePath` identifying the new row</doc>
             <type name="TreePath" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="397">a valid `GtkTreeIter` pointing to the new row</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -90222,7 +90119,7 @@ then fill it with the desired values.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="396">a `GtkTreePath` identifying the new row</doc>
             <type name="TreePath" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="397">a valid `GtkTreeIter` pointing to the new row</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -90278,7 +90175,7 @@ iterate over the rows in a tree model.</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.h" line="47">the current `GtkTreePath`</doc>
           <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.h" line="48">the current `GtkTreeIter`</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -90296,7 +90193,7 @@ iterate over the rows in a tree model.</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.h" line="47">the current `GtkTreePath`</doc>
           <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.h" line="48">the current `GtkTreeIter`</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -90323,7 +90220,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1920">a `GtkTreePath` pointing to the changed row</doc>
               <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1921">a valid `GtkTreeIter` pointing to the changed row</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90337,7 +90234,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1920">a `GtkTreePath` pointing to the changed row</doc>
               <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1921">a valid `GtkTreeIter` pointing to the changed row</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90361,7 +90258,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1944">a `GtkTreePath` pointing to the inserted row</doc>
               <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1945">a valid `GtkTreeIter` pointing to the inserted row</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90375,7 +90272,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1944">a `GtkTreePath` pointing to the inserted row</doc>
               <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1945">a valid `GtkTreeIter` pointing to the inserted row</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90399,7 +90296,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1968">a `GtkTreePath` pointing to the changed row</doc>
               <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1969">a valid `GtkTreeIter` pointing to the changed row</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90413,7 +90310,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1968">a `GtkTreePath` pointing to the changed row</doc>
               <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1969">a valid `GtkTreeIter` pointing to the changed row</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90469,7 +90366,7 @@ iterate over the rows in a tree model.</doc>
   have been reordered</doc>
               <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" nullable="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="2026">a valid `GtkTreeIter` pointing to the node whose children
   have been reordered, or %NULL if the depth of @path is 0</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
@@ -90491,7 +90388,7 @@ iterate over the rows in a tree model.</doc>
   have been reordered</doc>
               <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" nullable="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="2026">a valid `GtkTreeIter` pointing to the node whose children
   have been reordered, or %NULL if the depth of @path is 0</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
@@ -90630,7 +90527,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1444">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1445">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90640,7 +90537,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1444">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1445">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90659,7 +90556,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1472">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1473">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90677,7 +90574,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1472">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1473">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90771,7 +90668,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1589">the new `GtkTreeIter` to be set to the child</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" />
             </parameter>
-            <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+            <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1590">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90785,7 +90682,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1589">the new `GtkTreeIter` to be set to the child</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" />
             </parameter>
-            <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+            <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1590">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90805,7 +90702,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1625">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1626">the `GtkTreeIter` to test for children</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90815,7 +90712,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1625">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1626">the `GtkTreeIter` to test for children</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90835,7 +90732,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1651">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1652">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90845,7 +90742,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1651">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1652">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90870,7 +90767,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1680">the `GtkTreeIter` to set to the nth child</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" />
             </parameter>
-            <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+            <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1681">the `GtkTreeIter` to get the child from</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90888,7 +90785,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1680">the `GtkTreeIter` to set to the nth child</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" />
             </parameter>
-            <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+            <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1681">the `GtkTreeIter` to get the child from</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90916,7 +90813,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1719">the new `GtkTreeIter` to set to the parent</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" />
             </parameter>
-            <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+            <parameter name="child" transfer-ownership="none" gs:const="1" gs:managed-name="child" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1720">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90930,7 +90827,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1719">the new `GtkTreeIter` to set to the parent</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" />
             </parameter>
-            <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+            <parameter name="child" transfer-ownership="none" gs:const="1" gs:managed-name="child" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1720">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90949,7 +90846,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1757">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1758">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90959,7 +90856,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1757">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1758">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90978,7 +90875,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1795">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1796">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -90988,7 +90885,7 @@ iterate over the rows in a tree model.</doc>
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1795">a `GtkTreeModel`</doc>
               <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <doc xml:space="preserve" filename="gtk/deprecated/gtktreemodel.c" line="1796">the `GtkTreeIter`</doc>
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
@@ -91602,13 +91499,13 @@ g_list_free_full (list, (GDestroyNotify) gtk_tree_path_free);
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.c" line="1044">A `GtkTreeSelection`</doc>
             <type name="TreeSelection" c:type="GtkTreeSelection*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.c" line="1045">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.c" line="1045">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -91668,13 +91565,13 @@ mode.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.c" line="940">A `GtkTreeSelection`.</doc>
             <type name="TreeSelection" c:type="GtkTreeSelection*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.c" line="941">The `GtkTreeIter` to be selected.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.c" line="941">The `GtkTreeIter` to be selected.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -91857,13 +91754,13 @@ if the state of the node should be left unchanged.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.c" line="973">A `GtkTreeSelection`.</doc>
             <type name="TreeSelection" c:type="GtkTreeSelection*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.c" line="974">The `GtkTreeIter` to be unselected.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.c" line="974">The `GtkTreeIter` to be unselected.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -91980,7 +91877,7 @@ selected rows.  It will be called on every selected row in the view.</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.h" line="61">The `GtkTreePath` of a selected row</doc>
           <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.h" line="62">A `GtkTreeIter` pointing to a selected row</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -91998,7 +91895,7 @@ selected rows.  It will be called on every selected row in the view.</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.h" line="61">The `GtkTreePath` of a selected row</doc>
           <type name="TreePath" c:type="GtkTreePath*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeselection.h" line="62">A `GtkTreeIter` pointing to a selected row</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -92803,7 +92700,7 @@ gtk_tree_store_set() or gtk_tree_store_set_value().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1806">An unset `GtkTreeIter` to set to the appended row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1807">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -92813,7 +92710,7 @@ gtk_tree_store_set() or gtk_tree_store_set_value().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1806">An unset `GtkTreeIter` to set to the appended row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1807">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -92860,7 +92757,7 @@ need to call gtk_tree_store_set() or gtk_tree_store_set_value().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1324">An unset `GtkTreeIter` to set to the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1325">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -92874,7 +92771,7 @@ need to call gtk_tree_store_set() or gtk_tree_store_set_value().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1324">An unset `GtkTreeIter` to set to the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1325">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -92912,11 +92809,11 @@ gtk_tree_store_set() or gtk_tree_store_set_value().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1477">An unset `GtkTreeIter` to set to the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1478">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="sibling" direction="in">
+          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="sibling" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1479">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -92926,11 +92823,11 @@ gtk_tree_store_set() or gtk_tree_store_set_value().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1477">An unset `GtkTreeIter` to set to the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1478">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="sibling" direction="in">
+          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="sibling" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1479">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -92964,11 +92861,11 @@ gtk_tree_store_set() or gtk_tree_store_set_value().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1391">An unset `GtkTreeIter` to set to the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1392">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="sibling" direction="in">
+          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="sibling" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1393">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -92978,11 +92875,11 @@ gtk_tree_store_set() or gtk_tree_store_set_value().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1391">An unset `GtkTreeIter` to set to the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1392">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="sibling" direction="in">
+          <parameter name="sibling" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="sibling" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1393">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93007,7 +92904,7 @@ This function is mainly intended for language bindings.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1664">An unset `GtkTreeIter` to set the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1665">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93037,7 +92934,7 @@ This function is mainly intended for language bindings.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1664">An unset `GtkTreeIter` to set the new row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1665">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93072,21 +92969,21 @@ This function is mainly intended for language bindings.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1869">A `GtkTreeStore`</doc>
             <type name="TreeStore" c:type="GtkTreeStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1870">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="descendant" transfer-ownership="none" gs:managed-name="descendant" direction="in">
+          <parameter name="descendant" transfer-ownership="none" gs:const="1" gs:managed-name="descendant" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1871">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1870">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="descendant" transfer-ownership="none" gs:managed-name="descendant" direction="in">
+          <parameter name="descendant" transfer-ownership="none" gs:const="1" gs:managed-name="descendant" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1871">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93108,13 +93005,13 @@ a level, etc.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1895">A `GtkTreeStore`</doc>
             <type name="TreeStore" c:type="GtkTreeStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1896">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1896">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93136,13 +93033,13 @@ purposes.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2012">a tree store</doc>
             <type name="TreeStore" c:type="GtkTreeStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2013">the iterator to check</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2013">the iterator to check</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93166,21 +93063,21 @@ If @position is %NULL, @iter will be moved to the start of the level.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2920">A `GtkTreeStore`</doc>
             <type name="TreeStore" c:type="GtkTreeStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2921">A `GtkTreeIter`.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="position" direction="in">
+          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="position" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2922">A `GtkTreeIter`.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2921">A `GtkTreeIter`.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="position" direction="in">
+          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="position" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2922">A `GtkTreeIter`.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93204,21 +93101,21 @@ If @position is %NULL, @iter will be moved to the end of the level.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2896">A `GtkTreeStore`</doc>
             <type name="TreeStore" c:type="GtkTreeStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2897">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="position" direction="in">
+          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="position" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2898">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2897">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="position" direction="in">
+          <parameter name="position" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="position" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2898">A `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93246,7 +93143,7 @@ call gtk_tree_store_set() or gtk_tree_store_set_value().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1743">An unset `GtkTreeIter` to set to the prepended row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1744">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93256,7 +93153,7 @@ call gtk_tree_store_set() or gtk_tree_store_set_value().</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1743">An unset `GtkTreeIter` to set to the prepended row</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" />
           </parameter>
-          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="parent" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1744">A valid `GtkTreeIter`</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93345,7 +93242,7 @@ column.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="979">a `GtkTreeStore`</doc>
             <type name="TreeStore" c:type="GtkTreeStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="980">A valid `GtkTreeIter` for the row being modified</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93359,7 +93256,7 @@ column.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="980">A valid `GtkTreeIter` for the row being modified</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93390,7 +93287,7 @@ the number of columns to change is not known until run-time.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1126">A `GtkTreeStore`</doc>
             <type name="TreeStore" c:type="GtkTreeStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1127">A valid `GtkTreeIter` for the row being modified</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93412,7 +93309,7 @@ the number of columns to change is not known until run-time.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="1127">A valid `GtkTreeIter` for the row being modified</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93444,21 +93341,21 @@ Note that this function only works with unsorted stores.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2429">A `GtkTreeStore`.</doc>
             <type name="TreeStore" c:type="GtkTreeStore*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="a" transfer-ownership="none" gs:managed-name="a" direction="in">
+          <parameter name="a" transfer-ownership="none" gs:const="1" gs:managed-name="a" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2430">A `GtkTreeIter`.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="b" transfer-ownership="none" gs:managed-name="b" direction="in">
+          <parameter name="b" transfer-ownership="none" gs:const="1" gs:managed-name="b" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2431">Another `GtkTreeIter`.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="a" transfer-ownership="none" gs:managed-name="a" direction="in">
+          <parameter name="a" transfer-ownership="none" gs:const="1" gs:managed-name="a" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2430">A `GtkTreeIter`.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="b" transfer-ownership="none" gs:managed-name="b" direction="in">
+          <parameter name="b" transfer-ownership="none" gs:const="1" gs:managed-name="b" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="2431">Another `GtkTreeIter`.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -93772,7 +93669,7 @@ For the drop target location during DND, a subnode with name `dndtarget` is used
           <instance-parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
             <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
           <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -93780,7 +93677,7 @@ For the drop target location during DND, a subnode with name `dndtarget` is used
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
           <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -93797,7 +93694,7 @@ For the drop target location during DND, a subnode with name `dndtarget` is used
           <instance-parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
             <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
           <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -93805,7 +93702,7 @@ For the drop target location during DND, a subnode with name `dndtarget` is used
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
           <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -93877,7 +93774,7 @@ For the drop target location during DND, a subnode with name `dndtarget` is used
           <instance-parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
             <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
           <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -93885,7 +93782,7 @@ For the drop target location during DND, a subnode with name `dndtarget` is used
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
           <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -93902,7 +93799,7 @@ For the drop target location during DND, a subnode with name `dndtarget` is used
           <instance-parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
             <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
           <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -93910,7 +93807,7 @@ For the drop target location during DND, a subnode with name `dndtarget` is used
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
           <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -97337,7 +97234,7 @@ as well as `GtkTreeSelection`.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="TreeView" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="1251">the tree iter of the collapsed row</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -97354,7 +97251,7 @@ as well as `GtkTreeSelection`.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="TreeView" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="1251">the tree iter of the collapsed row</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -97374,7 +97271,7 @@ as well as `GtkTreeSelection`.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="TreeView" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="1229">the tree iter of the expanded row</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -97391,7 +97288,7 @@ as well as `GtkTreeSelection`.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="TreeView" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="1229">the tree iter of the expanded row</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -97501,7 +97398,7 @@ signal if you need to control the collapsibility of individual rows.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="TreeView" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="1204">the tree iter of the row to collapse</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -97518,7 +97415,7 @@ signal if you need to control the collapsibility of individual rows.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="TreeView" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="1204">the tree iter of the row to collapse</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -97540,7 +97437,7 @@ signal if you need to control the expandability of individual rows.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="TreeView" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="1179">the tree iter of the row to expand</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -97557,7 +97454,7 @@ signal if you need to control the expandability of individual rows.</doc>
             <doc>the instance on which the signal was invoked</doc>
             <type name="TreeView" c:name="gpointer" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="1179">the tree iter of the row to expand</doc>
             <type name="TreeIter" gs:is-pointer="1" />
           </parameter>
@@ -97666,7 +97563,7 @@ signal if you need to control the expandability of individual rows.</doc>
             <parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
               <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
             <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -97677,7 +97574,7 @@ signal if you need to control the expandability of individual rows.</doc>
             <parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
               <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
             <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -97696,7 +97593,7 @@ signal if you need to control the expandability of individual rows.</doc>
             <parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
               <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
             <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -97707,7 +97604,7 @@ signal if you need to control the expandability of individual rows.</doc>
             <parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
               <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
             <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -97726,7 +97623,7 @@ signal if you need to control the expandability of individual rows.</doc>
             <parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
               <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
             <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -97737,7 +97634,7 @@ signal if you need to control the expandability of individual rows.</doc>
             <parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
               <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
             <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -97756,7 +97653,7 @@ signal if you need to control the expandability of individual rows.</doc>
             <parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
               <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
             <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -97767,7 +97664,7 @@ signal if you need to control the expandability of individual rows.</doc>
             <parameter name="tree_view" transfer-ownership="none" gs:managed-name="treeView" direction="in">
               <type name="TreeView" c:type="GtkTreeView*" gs:is-pointer="1" />
             </parameter>
-            <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+            <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
               <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
             </parameter>
             <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
@@ -98279,7 +98176,7 @@ renderer.  This is used primarily by the `GtkTreeView`.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeviewcolumn.c" line="2769">The `GtkTreeModel` to get the cell renderers attributes from.</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeviewcolumn.c" line="2770">The `GtkTreeIter` to get the cell renderer’s attributes from.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -98297,7 +98194,7 @@ renderer.  This is used primarily by the `GtkTreeView`.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeviewcolumn.c" line="2769">The `GtkTreeModel` to get the cell renderers attributes from.</doc>
             <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+          <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreeviewcolumn.c" line="2770">The `GtkTreeIter` to get the cell renderer’s attributes from.</doc>
             <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
           </parameter>
@@ -99886,7 +99783,7 @@ returns.</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.h" line="132">the `GtkTreeModel`</doc>
           <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.h" line="133">a `GtkTreeIter` pointing at a row in @model</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -99900,7 +99797,7 @@ returns.</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.h" line="132">the `GtkTreeModel`</doc>
           <type name="TreeModel" c:type="GtkTreeModel*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.h" line="133">a `GtkTreeIter` pointing at a row in @model</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
         </parameter>
@@ -99930,7 +99827,7 @@ has some similarity to strcmp() returning 0 for equal strings.</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.h" line="110">the key string to compare with</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.h" line="111">a `GtkTreeIter` pointing the row of @model that should be compared
  with @key.</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />
@@ -99953,7 +99850,7 @@ has some similarity to strcmp() returning 0 for equal strings.</doc>
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.h" line="110">the key string to compare with</doc>
           <type name="utf8" c:type="const char*" gs:is-pointer="1" />
         </parameter>
-        <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
+        <parameter name="iter" transfer-ownership="none" gs:const="1" gs:managed-name="iter" direction="in">
           <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.h" line="111">a `GtkTreeIter` pointing the row of @model that should be compared
  with @key.</doc>
           <type name="TreeIter" c:type="GtkTreeIter*" gs:is-pointer="1" />

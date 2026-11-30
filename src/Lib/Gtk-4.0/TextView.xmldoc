@@ -1090,7 +1090,7 @@ Determines whether <paramref name="iter"/> is at the start of a display line.
 </summary>
 <remarks>
 <para>
-See <see cref="TextView.ForwardDisplayLine(GISharp.Lib.Gtk.TextIter)"/> for an
+See <see cref="TextView.ForwardDisplayLine(ref GISharp.Lib.Gtk.TextIter)"/> for an
 explanation of display lines vs. paragraphs.
 </para>
 </remarks>

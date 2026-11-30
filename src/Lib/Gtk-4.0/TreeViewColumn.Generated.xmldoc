@@ -273,7 +273,7 @@ location to return height needed to render a cell
 <summary>
 Returns <c>true</c> if any of the cells packed into this instance are visible.
 For this to be meaningful, you must first initialize the cells with
-<see cref="TreeViewColumn.CellSetCellData(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,bool,bool)"/>
+<see cref="TreeViewColumn.CellSetCellData(GISharp.Lib.Gtk.ITreeModel,in GISharp.Lib.Gtk.TreeIter,bool,bool)"/>
 </summary>
 <returns>
 <c>true</c>, if any of the cells packed into this instance are currently visible

@@ -291,7 +291,7 @@ while (valid)
 </para>
 <para>
 The `GtkTreeModel` interface contains two methods for reference
-counting: <see cref="TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)"/> and <see cref="TreeModel.UnrefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)"/>.
+counting: <see cref="TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,in GISharp.Lib.Gtk.TreeIter)"/> and <see cref="TreeModel.UnrefNode(GISharp.Lib.Gtk.ITreeModel,in GISharp.Lib.Gtk.TreeIter)"/>.
 These two methods are optional to implement. The reference counting
 is meant as a way for views to let models know when nodes are being
 displayed. `GtkTreeView` will take a reference on a node when it is
@@ -565,7 +565,7 @@ Lets the tree unref the node.
 This is an optional method for models to implement.
 To be more specific, models may ignore this call as it exists
 primarily for performance reasons. For more information on what
-this means, see <see cref="TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)"/>.
+this means, see <see cref="TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,in GISharp.Lib.Gtk.TreeIter)"/>.
 </para>
 <para>
 Please note that nodes that are deleted are not unreffed.
@@ -1112,7 +1112,7 @@ Lets the tree unref the node.
 This is an optional method for models to implement.
 To be more specific, models may ignore this call as it exists
 primarily for performance reasons. For more information on what
-this means, see <see cref="TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)"/>.
+this means, see <see cref="TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,in GISharp.Lib.Gtk.TreeIter)"/>.
 </para>
 <para>
 Please note that nodes that are deleted are not unreffed.

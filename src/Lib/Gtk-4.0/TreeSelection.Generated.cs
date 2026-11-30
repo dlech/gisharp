@@ -167,7 +167,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct** model,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
         partial void CheckTryGetSelectedArgs();
 
         /// <include file="TreeSelection.xmldoc" path="declaration/member[@name='TreeSelection.TryGetSelected(GISharp.Lib.Gtk.ITreeModel?,GISharp.Lib.Gtk.TreeIter)']/*" />
@@ -175,18 +175,19 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public bool TryGetSelected(out GISharp.Lib.Gtk.ITreeModel? model, out GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckTryGetSelectedArgs();
-            var selection_ = (GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct*)UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_;
-            var ret_ = gtk_tree_selection_get_selected(selection_,&model_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel?>((System.IntPtr)model_, GISharp.Runtime.Transfer.None);
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckTryGetSelectedArgs();
+                var selection_ = (GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_;
+                var ret_ = gtk_tree_selection_get_selected(selection_,&model_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel?>((System.IntPtr)model_, GISharp.Runtime.Transfer.None);
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -302,23 +303,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct* selection,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        partial void CheckIterIsSelectedArgs(GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        partial void CheckIterIsSelectedArgs(in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeSelection.xmldoc" path="declaration/member[@name='TreeSelection.IterIsSelected(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute("Use GtkListView or GtkColumnView")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public bool IterIsSelected(GISharp.Lib.Gtk.TreeIter iter)
+        public bool IterIsSelected(in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckIterIsSelectedArgs(iter);
-            var selection_ = (GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var ret_ = gtk_tree_selection_iter_is_selected(selection_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckIterIsSelectedArgs(iter);
+                var selection_ = (GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct*)UnsafeHandle;
+                var ret_ = gtk_tree_selection_iter_is_selected(selection_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -414,21 +416,22 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct* selection,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        partial void CheckSelectIterArgs(GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        partial void CheckSelectIterArgs(in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeSelection.xmldoc" path="declaration/member[@name='TreeSelection.SelectIter(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute("Use GtkListView or GtkColumnView")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public void SelectIter(GISharp.Lib.Gtk.TreeIter iter)
+        public void SelectIter(in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckSelectIterArgs(iter);
-            var selection_ = (GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            gtk_tree_selection_select_iter(selection_, iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckSelectIterArgs(iter);
+                var selection_ = (GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct*)UnsafeHandle;
+                gtk_tree_selection_select_iter(selection_, iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>
@@ -539,7 +542,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct* selection,
         /* <type name="TreeSelectionForeachFunc" type="GtkTreeSelectionForeachFunc" /> */
         /* transfer-ownership:none scope:call closure:1 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void> func,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr data);
@@ -552,7 +555,7 @@ namespace GISharp.Lib.Gtk
         {
             CheckSelectedForeachArgs(func);
             var selection_ = (GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct*)UnsafeHandle;
-            var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gtk.TreeSelectionForeachFuncMarshal.Callback;
+            var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void>)&GISharp.Lib.Gtk.TreeSelectionForeachFuncMarshal.Callback;
             var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Call));
             var data_ = (System.IntPtr)funcHandle;
             gtk_tree_selection_selected_foreach(selection_, func_, data_);
@@ -706,21 +709,22 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct* selection,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        partial void CheckUnselectIterArgs(GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        partial void CheckUnselectIterArgs(in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeSelection.xmldoc" path="declaration/member[@name='TreeSelection.UnselectIter(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute("Use GtkListView or GtkColumnView")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public void UnselectIter(GISharp.Lib.Gtk.TreeIter iter)
+        public void UnselectIter(in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckUnselectIterArgs(iter);
-            var selection_ = (GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            gtk_tree_selection_unselect_iter(selection_, iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckUnselectIterArgs(iter);
+                var selection_ = (GISharp.Lib.Gtk.TreeSelection.UnmanagedStruct*)UnsafeHandle;
+                gtk_tree_selection_unselect_iter(selection_, iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>

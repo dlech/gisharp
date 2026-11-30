@@ -15,20 +15,20 @@ namespace GISharp.Lib.Gtk
         internal static readonly GISharp.Runtime.GType _GType = gtk_tree_model_get_type();
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='RowChangedSignalHandler']/*" />
-        public delegate void RowChangedSignalHandler(GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter);
+        public delegate void RowChangedSignalHandler(GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModel.RowChangedSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("row-changed", When = GISharp.Runtime.EmissionStage.Last)]
         event RowChangedSignalHandler RowChangedSignal { add => ((GISharp.Lib.GObject.Object)this).AddEventSignalHandler("row-changed", value); remove => ((GISharp.Lib.GObject.Object)this).RemoveEventSignalHandler("row-changed", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        private static void ManagedRowChangedSignalHandler(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, System.IntPtr userData_)
+        private static void ManagedRowChangedSignalHandler(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr userData_)
         {
             try
             {
                 var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
                 var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
                 ((RowChangedSignalHandler)userData.Callback)(treeModel, path, iter);
@@ -64,20 +64,20 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='RowHasChildToggledSignalHandler']/*" />
-        public delegate void RowHasChildToggledSignalHandler(GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter);
+        public delegate void RowHasChildToggledSignalHandler(GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModel.RowHasChildToggledSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("row-has-child-toggled", When = GISharp.Runtime.EmissionStage.Last)]
         event RowHasChildToggledSignalHandler RowHasChildToggledSignal { add => ((GISharp.Lib.GObject.Object)this).AddEventSignalHandler("row-has-child-toggled", value); remove => ((GISharp.Lib.GObject.Object)this).RemoveEventSignalHandler("row-has-child-toggled", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        private static void ManagedRowHasChildToggledSignalHandler(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, System.IntPtr userData_)
+        private static void ManagedRowHasChildToggledSignalHandler(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr userData_)
         {
             try
             {
                 var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
                 var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
                 ((RowHasChildToggledSignalHandler)userData.Callback)(treeModel, path, iter);
@@ -89,20 +89,20 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='RowInsertedSignalHandler']/*" />
-        public delegate void RowInsertedSignalHandler(GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter);
+        public delegate void RowInsertedSignalHandler(GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModel.RowInsertedSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("row-inserted", When = GISharp.Runtime.EmissionStage.First)]
         event RowInsertedSignalHandler RowInsertedSignal { add => ((GISharp.Lib.GObject.Object)this).AddEventSignalHandler("row-inserted", value); remove => ((GISharp.Lib.GObject.Object)this).RemoveEventSignalHandler("row-inserted", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        private static void ManagedRowInsertedSignalHandler(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, System.IntPtr userData_)
+        private static void ManagedRowInsertedSignalHandler(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr userData_)
         {
             try
             {
                 var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
                 var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
                 ((RowInsertedSignalHandler)userData.Callback)(treeModel, path, iter);
@@ -158,13 +158,13 @@ namespace GISharp.Lib.Gtk
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedGetPath))]
-        GISharp.Lib.Gtk.TreePath DoGetPath(GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreePath DoGetPath(in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoIterHasChild(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterHasChild))]
-        bool DoIterHasChild(GISharp.Lib.Gtk.TreeIter iter);
+        bool DoIterHasChild(in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoIterNChildren(GISharp.Lib.Gtk.TreeIter?)']/*" />
         [System.ObsoleteAttribute]
@@ -176,25 +176,25 @@ namespace GISharp.Lib.Gtk
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterNext))]
-        bool DoIterNext(GISharp.Lib.Gtk.TreeIter iter);
+        bool DoIterNext(ref GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoIterPrevious(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterPrevious))]
-        bool DoIterPrevious(GISharp.Lib.Gtk.TreeIter iter);
+        bool DoIterPrevious(ref GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoRefNode(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRefNode))]
-        void DoRefNode(GISharp.Lib.Gtk.TreeIter iter);
+        void DoRefNode(in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoRowChanged(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowChanged))]
-        void DoRowChanged(GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter);
+        void DoRowChanged(GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoRowDeleted(GISharp.Lib.Gtk.TreePath)']/*" />
         [System.ObsoleteAttribute]
@@ -206,19 +206,19 @@ namespace GISharp.Lib.Gtk
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowHasChildToggled))]
-        void DoRowHasChildToggled(GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter);
+        void DoRowHasChildToggled(GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoRowInserted(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowInserted))]
-        void DoRowInserted(GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter);
+        void DoRowInserted(GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoUnrefNode(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedUnrefNode))]
-        void DoUnrefNode(GISharp.Lib.Gtk.TreeIter iter);
+        void DoUnrefNode(in GISharp.Lib.Gtk.TreeIter iter);
     }
 
     /// <summary>
@@ -317,7 +317,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model,
         /* <type name="TreeModelForeachFunc" type="GtkTreeModelForeachFunc" /> */
         /* transfer-ownership:none scope:call closure:1 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean> func,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr userData);
@@ -330,7 +330,7 @@ namespace GISharp.Lib.Gtk
         {
             CheckForeachArgs(model, func);
             var model_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)model.UnsafeHandle;
-            var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TreeModelForeachFuncMarshal.Callback;
+            var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TreeModelForeachFuncMarshal.Callback;
             var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Call));
             var userData_ = (System.IntPtr)funcHandle;
             gtk_tree_model_foreach(model_, func_, userData_);
@@ -452,7 +452,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="TreePath" type="GtkTreePath*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
@@ -463,18 +463,19 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public static bool TryGetIter(this GISharp.Lib.Gtk.ITreeModel treeModel, out GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
         {
-            CheckTryGetIterArgs(treeModel, path);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-            var ret_ = gtk_tree_model_get_iter(treeModel_,iter_,path_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(path);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckTryGetIterArgs(treeModel, path);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+                var ret_ = gtk_tree_model_get_iter(treeModel_,iter_,path_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(treeModel);
+                System.GC.KeepAlive(path);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -506,7 +507,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
         static partial void CheckTryGetIterFirstArgs(this GISharp.Lib.Gtk.ITreeModel treeModel);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.TryGetIterFirst(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)']/*" />
@@ -514,16 +515,17 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public static bool TryGetIterFirst(this GISharp.Lib.Gtk.ITreeModel treeModel, out GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckTryGetIterFirstArgs(treeModel);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            var ret_ = gtk_tree_model_get_iter_first(treeModel_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(treeModel);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckTryGetIterFirstArgs(treeModel);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                var ret_ = gtk_tree_model_get_iter_first(treeModel_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(treeModel);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -558,7 +560,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="utf8" type="const char*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* pathString);
@@ -569,26 +571,27 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public static bool TryGetIterFromString(this GISharp.Lib.Gtk.ITreeModel treeModel, out GISharp.Lib.Gtk.TreeIter iter, string pathString)
         {
-            System.ArgumentNullException.ThrowIfNull(pathString, nameof(pathString));
-            CheckTryGetIterFromStringArgs(treeModel, pathString);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn pathStringMarshaller_ = new();
-            pathStringMarshaller_.FromManaged(pathString, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var pathString_ = (byte*)pathStringMarshaller_.ToUnmanaged();
-            try
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
             {
-                var ret_ = gtk_tree_model_get_iter_from_string(treeModel_,iter_,pathString_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-                System.GC.KeepAlive(treeModel);
-                return ret;
-            }
-            finally
-            {
-                pathStringMarshaller_.Free();
+                System.ArgumentNullException.ThrowIfNull(pathString, nameof(pathString));
+                CheckTryGetIterFromStringArgs(treeModel, pathString);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn pathStringMarshaller_ = new();
+                pathStringMarshaller_.FromManaged(pathString, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var pathString_ = (byte*)pathStringMarshaller_.ToUnmanaged();
+                try
+                {
+                    var ret_ = gtk_tree_model_get_iter_from_string(treeModel_,iter_,pathString_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                    System.GC.KeepAlive(treeModel);
+                    return ret;
+                }
+                finally
+                {
+                    pathStringMarshaller_.Free();
+                }
             }
         }
 
@@ -653,23 +656,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        static partial void CheckGetPathArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        static partial void CheckGetPathArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.GetPath(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static GISharp.Lib.Gtk.TreePath GetPath(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter)
+        public static GISharp.Lib.Gtk.TreePath GetPath(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckGetPathArgs(treeModel, iter);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var ret_ = gtk_tree_model_get_path(treeModel_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(iter);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckGetPathArgs(treeModel, iter);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                var ret_ = gtk_tree_model_get_path(treeModel_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(treeModel);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -702,23 +706,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        static partial void CheckGetStringFromIterArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        static partial void CheckGetStringFromIterArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.GetStringFromIter(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static string? GetStringFromIter(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter)
+        public static string? GetStringFromIter(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckGetStringFromIterArgs(treeModel, iter);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var ret_ = gtk_tree_model_get_string_from_iter(treeModel_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(iter);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckGetStringFromIterArgs(treeModel, iter);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                var ret_ = gtk_tree_model_get_string_from_iter(treeModel_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
+                System.GC.KeepAlive(treeModel);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -753,31 +758,32 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int column,
         /* <type name="GObject.Value" type="GValue*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
         GISharp.Lib.GObject.Value* value);
-        static partial void CheckGetValueArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter, int column);
+        static partial void CheckGetValueArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter, int column);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.GetValue(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,int,GISharp.Lib.GObject.Value)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static void GetValue(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter, int column, out GISharp.Lib.GObject.Value value)
+        public static void GetValue(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter, int column, out GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
-                CheckGetValueArgs(treeModel, iter, column);
-                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-                var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-                var column_ = (int)column;
-                value = default;
-                gtk_tree_model_get_value(treeModel_, iter_, column_, value_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(treeModel);
-                System.GC.KeepAlive(iter);
+                fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+                {
+                    CheckGetValueArgs(treeModel, iter, column);
+                    var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                    var column_ = (int)column;
+                    value = default;
+                    gtk_tree_model_get_value(treeModel_, iter_, column_, value_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(treeModel);
+                }
             }
         }
 
@@ -818,10 +824,10 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* parent);
+        GISharp.Lib.Gtk.TreeIter* parent);
         static partial void CheckTryIterChildrenArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter? parent);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.TryIterChildren(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?)']/*" />
@@ -829,18 +835,19 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public static bool TryIterChildren(this GISharp.Lib.Gtk.ITreeModel treeModel, out GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? parent)
         {
-            CheckTryIterChildrenArgs(treeModel, parent);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            var parent_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)(parent?.UnsafeHandle ?? System.IntPtr.Zero);
-            var ret_ = gtk_tree_model_iter_children(treeModel_,iter_,parent_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(parent);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckTryIterChildrenArgs(treeModel, parent);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                var parentValue_ = parent.GetValueOrDefault();
+                var parent_ = parent.HasValue ? &parentValue_ : null;
+                var ret_ = gtk_tree_model_iter_children(treeModel_,iter_,parent_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(treeModel);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -866,23 +873,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        static partial void CheckIterHasChildArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        static partial void CheckIterHasChildArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.IterHasChild(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static bool IterHasChild(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter)
+        public static bool IterHasChild(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckIterHasChildArgs(treeModel, iter);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var ret_ = gtk_tree_model_iter_has_child(treeModel_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(iter);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckIterHasChildArgs(treeModel, iter);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                var ret_ = gtk_tree_model_iter_has_child(treeModel_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(treeModel);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -914,7 +922,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
         static partial void CheckIterNChildrenArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter? iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.IterNChildren(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter?)']/*" />
@@ -924,12 +932,12 @@ namespace GISharp.Lib.Gtk
         {
             CheckIterNChildrenArgs(treeModel, iter);
             var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)(iter?.UnsafeHandle ?? System.IntPtr.Zero);
+            var iterValue_ = iter.GetValueOrDefault();
+            var iter_ = iter.HasValue ? &iterValue_ : null;
             var ret_ = gtk_tree_model_iter_n_children(treeModel_,iter_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
             System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(iter);
             return ret;
         }
 
@@ -962,23 +970,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        static partial void CheckIterNextArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        static partial void CheckIterNextArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, ref GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.IterNext(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static bool IterNext(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter)
+        public static bool IterNext(this GISharp.Lib.Gtk.ITreeModel treeModel, ref GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckIterNextArgs(treeModel, iter);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var ret_ = gtk_tree_model_iter_next(treeModel_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(iter);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckIterNextArgs(treeModel, ref iter);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                var ret_ = gtk_tree_model_iter_next(treeModel_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(treeModel);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1019,10 +1028,10 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* parent,
+        GISharp.Lib.Gtk.TreeIter* parent,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int n);
@@ -1033,19 +1042,20 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public static bool TryIterNthChild(this GISharp.Lib.Gtk.ITreeModel treeModel, out GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? parent, int n)
         {
-            CheckTryIterNthChildArgs(treeModel, parent, n);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            var parent_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)(parent?.UnsafeHandle ?? System.IntPtr.Zero);
-            var n_ = (int)n;
-            var ret_ = gtk_tree_model_iter_nth_child(treeModel_,iter_,parent_,n_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(parent);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckTryIterNthChildArgs(treeModel, parent, n);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                var parentValue_ = parent.GetValueOrDefault();
+                var parent_ = parent.HasValue ? &parentValue_ : null;
+                var n_ = (int)n;
+                var ret_ = gtk_tree_model_iter_nth_child(treeModel_,iter_,parent_,n_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(treeModel);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1086,29 +1096,31 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* child);
-        static partial void CheckTryIterParentArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter child);
+        GISharp.Lib.Gtk.TreeIter* child);
+        static partial void CheckTryIterParentArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter child);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.TryIterParent(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static bool TryIterParent(this GISharp.Lib.Gtk.ITreeModel treeModel, out GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter child)
+        public static bool TryIterParent(this GISharp.Lib.Gtk.ITreeModel treeModel, out GISharp.Lib.Gtk.TreeIter iter, in GISharp.Lib.Gtk.TreeIter child)
         {
-            CheckTryIterParentArgs(treeModel, child);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            var child_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)child.UnsafeHandle;
-            var ret_ = gtk_tree_model_iter_parent(treeModel_,iter_,child_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(child);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* child_ = &child)
+            {
+                fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+                {
+                    CheckTryIterParentArgs(treeModel, child);
+                    var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                    System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                    var ret_ = gtk_tree_model_iter_parent(treeModel_,iter_,child_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                    System.GC.KeepAlive(treeModel);
+                    return ret;
+                }
+            }
         }
 
         /// <summary>
@@ -1140,23 +1152,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        static partial void CheckIterPreviousArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        static partial void CheckIterPreviousArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, ref GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.IterPrevious(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static bool IterPrevious(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter)
+        public static bool IterPrevious(this GISharp.Lib.Gtk.ITreeModel treeModel, ref GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckIterPreviousArgs(treeModel, iter);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var ret_ = gtk_tree_model_iter_previous(treeModel_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(iter);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckIterPreviousArgs(treeModel, ref iter);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                var ret_ = gtk_tree_model_iter_previous(treeModel_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(treeModel);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1200,21 +1213,22 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        static partial void CheckRefNodeArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        static partial void CheckRefNodeArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.RefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static void RefNode(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter)
+        public static void RefNode(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckRefNodeArgs(treeModel, iter);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            gtk_tree_model_ref_node(treeModel_, iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(iter);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckRefNodeArgs(treeModel, iter);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                gtk_tree_model_ref_node(treeModel_, iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(treeModel);
+            }
         }
 
         /// <summary>
@@ -1248,23 +1262,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        static partial void CheckRowChangedArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        static partial void CheckRowChangedArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.RowChanged(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static void RowChanged(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter)
+        public static void RowChanged(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckRowChangedArgs(treeModel, path, iter);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            gtk_tree_model_row_changed(treeModel_, path_, iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(path);
-            System.GC.KeepAlive(iter);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckRowChangedArgs(treeModel, path, iter);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+                gtk_tree_model_row_changed(treeModel_, path_, iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(treeModel);
+                System.GC.KeepAlive(path);
+            }
         }
 
         /// <summary>
@@ -1354,23 +1369,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        static partial void CheckRowHasChildToggledArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        static partial void CheckRowHasChildToggledArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.RowHasChildToggled(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static void RowHasChildToggled(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter)
+        public static void RowHasChildToggled(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckRowHasChildToggledArgs(treeModel, path, iter);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            gtk_tree_model_row_has_child_toggled(treeModel_, path_, iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(path);
-            System.GC.KeepAlive(iter);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckRowHasChildToggledArgs(treeModel, path, iter);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+                gtk_tree_model_row_has_child_toggled(treeModel_, path_, iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(treeModel);
+                System.GC.KeepAlive(path);
+            }
         }
 
         /// <summary>
@@ -1404,23 +1420,24 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        static partial void CheckRowInsertedArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        static partial void CheckRowInsertedArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.RowInserted(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static void RowInserted(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeIter iter)
+        public static void RowInserted(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckRowInsertedArgs(treeModel, path, iter);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            gtk_tree_model_row_inserted(treeModel_, path_, iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(path);
-            System.GC.KeepAlive(iter);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckRowInsertedArgs(treeModel, path, iter);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+                gtk_tree_model_row_inserted(treeModel_, path_, iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(treeModel);
+                System.GC.KeepAlive(path);
+            }
         }
 
         /// <summary>
@@ -1470,7 +1487,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+        GISharp.Lib.Gtk.TreeIter* iter,
         /* <array length="3" zero-terminated="0" type="int*" is-pointer="1">
 *   <type name="gint" type="int" />
 * </array> */
@@ -1491,14 +1508,14 @@ namespace GISharp.Lib.Gtk
                 CheckRowsReorderedArgs(treeModel, path, iter, newOrder);
                 var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
                 var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-                var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)(iter?.UnsafeHandle ?? System.IntPtr.Zero);
+                var iterValue_ = iter.GetValueOrDefault();
+                var iter_ = iter.HasValue ? &iterValue_ : null;
                 var newOrder_ = (int*)newOrderData_;
                 var length_ = (int)newOrder.Length;
                 gtk_tree_model_rows_reordered_with_length(treeModel_, path_, iter_, newOrder_, length_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(treeModel);
                 System.GC.KeepAlive(path);
-                System.GC.KeepAlive(iter);
             }
         }
 
@@ -1533,21 +1550,22 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
         /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
-        static partial void CheckUnrefNodeArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
+        static partial void CheckUnrefNodeArgs(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='TreeModel.UnrefNode(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public static void UnrefNode(this GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter)
+        public static void UnrefNode(this GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckUnrefNodeArgs(treeModel, iter);
-            var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            gtk_tree_model_unref_node(treeModel_, iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(treeModel);
-            System.GC.KeepAlive(iter);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckUnrefNodeArgs(treeModel, iter);
+                var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
+                gtk_tree_model_unref_node(treeModel_, iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(treeModel);
+            }
         }
     }
 }

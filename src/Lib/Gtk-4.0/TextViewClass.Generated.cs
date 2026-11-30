@@ -50,7 +50,7 @@ namespace GISharp.Lib.Gtk
             public readonly System.IntPtr SnapshotLayer;
 
             /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.ExtendSelection']/*" />
-            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.TextExtendSelection, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, GISharp.Runtime.Boolean> ExtendSelection;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.TextExtendSelection, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, GISharp.Runtime.Boolean> ExtendSelection;
 
             /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.InsertEmoji']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, void> InsertEmoji;
@@ -520,7 +520,7 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
         }
 
         /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_ExtendSelection']/*" />
-        public delegate bool _ExtendSelection(GISharp.Lib.Gtk.TextExtendSelection granularity, GISharp.Lib.Gtk.TextIter location, GISharp.Lib.Gtk.TextIter start, GISharp.Lib.Gtk.TextIter end);
+        public delegate bool _ExtendSelection(GISharp.Lib.Gtk.TextExtendSelection granularity, in GISharp.Lib.Gtk.TextIter location, ref GISharp.Lib.Gtk.TextIter start, ref GISharp.Lib.Gtk.TextIter end);
 
         /// <summary>
         /// Unmanaged callback
@@ -538,13 +538,13 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
 GISharp.Lib.Gtk.TextExtendSelection granularity,
 /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* location,
+GISharp.Lib.Gtk.TextIter* location,
 /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start,
+GISharp.Lib.Gtk.TextIter* start,
 /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
+GISharp.Lib.Gtk.TextIter* end);
 
         /// <summary>
         /// Class for marshalling <see cref="_ExtendSelection"/> methods.
@@ -556,17 +556,17 @@ GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
             /// </summary>
             public static UnmanagedExtendSelection Create(System.Reflection.MethodInfo methodInfo)
             {
-                GISharp.Runtime.Boolean unmanagedExtendSelection(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextExtendSelection granularity_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* location_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end_)
+                GISharp.Runtime.Boolean unmanagedExtendSelection(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextExtendSelection granularity_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
                 {
                     try
                     {
                         var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
                         var granularity = (GISharp.Lib.Gtk.TextExtendSelection)granularity_;
-                        var location = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)location_, GISharp.Runtime.Transfer.None)!;
-                        var start = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)start_, GISharp.Runtime.Transfer.None)!;
-                        var end = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)end_, GISharp.Runtime.Transfer.None)!;
+                        ref var location = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(location_);
+                        ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
+                        ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
                         var doExtendSelection = (_ExtendSelection)methodInfo.CreateDelegate(typeof(_ExtendSelection), textView);
-                        var ret = doExtendSelection(granularity, location, start, end);
+                        var ret = doExtendSelection(granularity, location, ref start, ref end);
                         var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
                         return ret_;
                     }

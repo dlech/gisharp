@@ -22,7 +22,7 @@ namespace GISharp.Lib.Gtk
     GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model,
     /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
     /* transfer-ownership:none direction:in */
-    GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+    GISharp.Lib.Gtk.TreeIter* iter,
     /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
     /* transfer-ownership:none nullable:1 allow-none:1 closure:2 direction:in */
     System.IntPtr data);
@@ -30,7 +30,7 @@ namespace GISharp.Lib.Gtk
     /// <include file="TreeViewRowSeparatorFunc.xmldoc" path="declaration/member[@name='TreeViewRowSeparatorFunc']/*" />
     [System.ObsoleteAttribute("There is no replacement.")]
     [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
-    public delegate bool TreeViewRowSeparatorFunc(GISharp.Lib.Gtk.ITreeModel model, GISharp.Lib.Gtk.TreeIter iter);
+    public delegate bool TreeViewRowSeparatorFunc(GISharp.Lib.Gtk.ITreeModel model, in GISharp.Lib.Gtk.TreeIter iter);
 
     /// <summary>
     /// Class for marshalling <see cref="TreeViewRowSeparatorFunc"/> methods.
@@ -40,19 +40,20 @@ namespace GISharp.Lib.Gtk
         /// <summary>
         /// Marshals an unmanaged pointer to a <see cref="TreeViewRowSeparatorFunc"/>.
         /// </summary>
-        public static GISharp.Lib.Gtk.TreeViewRowSeparatorFunc FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean> callback_, System.IntPtr userData_)
+        public static GISharp.Lib.Gtk.TreeViewRowSeparatorFunc FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean> callback_, System.IntPtr userData_)
         {
             var data_ = userData_;
-            bool managedCallback(GISharp.Lib.Gtk.ITreeModel model, GISharp.Lib.Gtk.TreeIter iter)
+            bool managedCallback(GISharp.Lib.Gtk.ITreeModel model, in GISharp.Lib.Gtk.TreeIter iter)
             {
-                var model_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)model.UnsafeHandle;
-                var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-                var ret_ = callback_(model_,iter_,data_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-                System.GC.KeepAlive(model);
-                System.GC.KeepAlive(iter);
-                return ret;
+                fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+                {
+                    var model_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)model.UnsafeHandle;
+                    var ret_ = callback_(model_,iter_,data_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                    System.GC.KeepAlive(model);
+                    return ret;
+                }
             }
 
             return managedCallback;
@@ -62,7 +63,7 @@ namespace GISharp.Lib.Gtk
         /// For runtime use only.
         /// </summary>
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        public static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, System.IntPtr data_)
+        public static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr data_)
         {
             try
             {
@@ -71,7 +72,7 @@ namespace GISharp.Lib.Gtk
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                    var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                     var ret = data.Invoke(model, iter);
                     var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
                     return ret_;

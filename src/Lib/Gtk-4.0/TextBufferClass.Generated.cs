@@ -17,16 +17,16 @@ namespace GISharp.Lib.Gtk
             public readonly GISharp.Lib.GObject.ObjectClass.UnmanagedStruct ParentClass;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.InsertText']/*" />
-            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, byte*, int, void> InsertText;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, byte*, int, void> InsertText;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.InsertPaintable']/*" />
-            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, void> InsertPaintable;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, void> InsertPaintable;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.InsertChildAnchor']/*" />
             public readonly System.IntPtr InsertChildAnchor;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.DeleteRange']/*" />
-            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, void> DeleteRange;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, void> DeleteRange;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Changed']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, void> Changed;
@@ -41,10 +41,10 @@ namespace GISharp.Lib.Gtk
             public readonly System.IntPtr MarkDeleted;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.ApplyTag']/*" />
-            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, void> ApplyTag;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, void> ApplyTag;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.RemoveTag']/*" />
-            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter.UnmanagedStruct*, void> RemoveTag;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, void> RemoveTag;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.BeginUserAction']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, void> BeginUserAction;
@@ -105,7 +105,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_InsertText']/*" />
-        public delegate void _InsertText(GISharp.Lib.Gtk.TextIter pos, string newText);
+        public delegate void _InsertText(ref GISharp.Lib.Gtk.TextIter pos, string newText);
 
         /// <summary>
         /// Unmanaged callback
@@ -120,7 +120,7 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
 /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* pos,
+GISharp.Lib.Gtk.TextIter* pos,
 /* <type name="utf8" type="const char*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
 byte* newText,
@@ -138,15 +138,15 @@ int newTextLength);
             /// </summary>
             public static UnmanagedInsertText Create(System.Reflection.MethodInfo methodInfo)
             {
-                void unmanagedInsertText(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* pos_, byte* newText_, int newTextLength_)
+                void unmanagedInsertText(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* pos_, byte* newText_, int newTextLength_)
                 {
                     try
                     {
                         var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var pos = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)pos_, GISharp.Runtime.Transfer.None)!;
+                        ref var pos = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(pos_);
                         var newText = (newTextLength_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_) : newTextLength_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_, checked((int)newTextLength_)))!;
                         var doInsertText = (_InsertText)methodInfo.CreateDelegate(typeof(_InsertText), buffer);
-                        doInsertText(pos, newText);
+                        doInsertText(ref pos, newText);
                     }
                     catch (System.Exception ex)
                     {
@@ -159,7 +159,7 @@ int newTextLength);
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_InsertPaintable']/*" />
-        public delegate void _InsertPaintable(GISharp.Lib.Gtk.TextIter iter, GISharp.Lib.Gdk.IPaintable paintable);
+        public delegate void _InsertPaintable(ref GISharp.Lib.Gtk.TextIter iter, GISharp.Lib.Gdk.IPaintable paintable);
 
         /// <summary>
         /// Unmanaged callback
@@ -174,7 +174,7 @@ int newTextLength);
 GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
 /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
+GISharp.Lib.Gtk.TextIter* iter,
 /* <type name="Gdk.Paintable" type="GdkPaintable*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
 GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
@@ -189,15 +189,15 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             /// </summary>
             public static UnmanagedInsertPaintable Create(System.Reflection.MethodInfo methodInfo)
             {
-                void unmanagedInsertPaintable(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter_, GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
+                void unmanagedInsertPaintable(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* iter_, GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
                 {
                     try
                     {
                         var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var iter = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                        ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(iter_);
                         var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
                         var doInsertPaintable = (_InsertPaintable)methodInfo.CreateDelegate(typeof(_InsertPaintable), buffer);
-                        doInsertPaintable(iter, paintable);
+                        doInsertPaintable(ref iter, paintable);
                     }
                     catch (System.Exception ex)
                     {
@@ -210,7 +210,7 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_DeleteRange']/*" />
-        public delegate void _DeleteRange(GISharp.Lib.Gtk.TextIter start, GISharp.Lib.Gtk.TextIter end);
+        public delegate void _DeleteRange(ref GISharp.Lib.Gtk.TextIter start, ref GISharp.Lib.Gtk.TextIter end);
 
         /// <summary>
         /// Unmanaged callback
@@ -225,10 +225,10 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
 /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start,
+GISharp.Lib.Gtk.TextIter* start,
 /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
+GISharp.Lib.Gtk.TextIter* end);
 
         /// <summary>
         /// Class for marshalling <see cref="_DeleteRange"/> methods.
@@ -240,15 +240,15 @@ GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
             /// </summary>
             public static UnmanagedDeleteRange Create(System.Reflection.MethodInfo methodInfo)
             {
-                void unmanagedDeleteRange(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end_)
+                void unmanagedDeleteRange(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
                 {
                     try
                     {
                         var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var start = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)start_, GISharp.Runtime.Transfer.None)!;
-                        var end = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)end_, GISharp.Runtime.Transfer.None)!;
+                        ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
+                        ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
                         var doDeleteRange = (_DeleteRange)methodInfo.CreateDelegate(typeof(_DeleteRange), buffer);
-                        doDeleteRange(start, end);
+                        doDeleteRange(ref start, ref end);
                     }
                     catch (System.Exception ex)
                     {
@@ -347,7 +347,7 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_ApplyTag']/*" />
-        public delegate void _ApplyTag(GISharp.Lib.Gtk.TextTag tag, GISharp.Lib.Gtk.TextIter start, GISharp.Lib.Gtk.TextIter end);
+        public delegate void _ApplyTag(GISharp.Lib.Gtk.TextTag tag, in GISharp.Lib.Gtk.TextIter start, in GISharp.Lib.Gtk.TextIter end);
 
         /// <summary>
         /// Unmanaged callback
@@ -365,10 +365,10 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
 GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag,
 /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start,
+GISharp.Lib.Gtk.TextIter* start,
 /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
+GISharp.Lib.Gtk.TextIter* end);
 
         /// <summary>
         /// Class for marshalling <see cref="_ApplyTag"/> methods.
@@ -380,14 +380,14 @@ GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
             /// </summary>
             public static UnmanagedApplyTag Create(System.Reflection.MethodInfo methodInfo)
             {
-                void unmanagedApplyTag(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end_)
+                void unmanagedApplyTag(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
                 {
                     try
                     {
                         var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
                         var tag = GISharp.Lib.Gtk.TextTag.GetInstance<GISharp.Lib.Gtk.TextTag>((System.IntPtr)tag_, GISharp.Runtime.Transfer.None)!;
-                        var start = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)start_, GISharp.Runtime.Transfer.None)!;
-                        var end = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)end_, GISharp.Runtime.Transfer.None)!;
+                        ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
+                        ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
                         var doApplyTag = (_ApplyTag)methodInfo.CreateDelegate(typeof(_ApplyTag), buffer);
                         doApplyTag(tag, start, end);
                     }
@@ -402,7 +402,7 @@ GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_RemoveTag']/*" />
-        public delegate void _RemoveTag(GISharp.Lib.Gtk.TextTag tag, GISharp.Lib.Gtk.TextIter start, GISharp.Lib.Gtk.TextIter end);
+        public delegate void _RemoveTag(GISharp.Lib.Gtk.TextTag tag, in GISharp.Lib.Gtk.TextIter start, in GISharp.Lib.Gtk.TextIter end);
 
         /// <summary>
         /// Unmanaged callback
@@ -420,10 +420,10 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
 GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag,
 /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start,
+GISharp.Lib.Gtk.TextIter* start,
 /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
+GISharp.Lib.Gtk.TextIter* end);
 
         /// <summary>
         /// Class for marshalling <see cref="_RemoveTag"/> methods.
@@ -435,14 +435,14 @@ GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end);
             /// </summary>
             public static UnmanagedRemoveTag Create(System.Reflection.MethodInfo methodInfo)
             {
-                void unmanagedRemoveTag(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* start_, GISharp.Lib.Gtk.TextIter.UnmanagedStruct* end_)
+                void unmanagedRemoveTag(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
                 {
                     try
                     {
                         var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
                         var tag = GISharp.Lib.Gtk.TextTag.GetInstance<GISharp.Lib.Gtk.TextTag>((System.IntPtr)tag_, GISharp.Runtime.Transfer.None)!;
-                        var start = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)start_, GISharp.Runtime.Transfer.None)!;
-                        var end = GISharp.Lib.Gtk.TextIter.GetInstance<GISharp.Lib.Gtk.TextIter>((System.IntPtr)end_, GISharp.Runtime.Transfer.None)!;
+                        ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
+                        ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
                         var doRemoveTag = (_RemoveTag)methodInfo.CreateDelegate(typeof(_RemoveTag), buffer);
                         doRemoveTag(tag, start, end);
                     }

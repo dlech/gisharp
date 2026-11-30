@@ -365,19 +365,19 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='RowCollapsedSignalHandler']/*" />
-        public delegate void RowCollapsedSignalHandler(GISharp.Lib.Gtk.TreeView treeView, GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
+        public delegate void RowCollapsedSignalHandler(GISharp.Lib.Gtk.TreeView treeView, in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.RowCollapsedSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("row-collapsed", When = GISharp.Runtime.EmissionStage.Last)]
         public event RowCollapsedSignalHandler RowCollapsedSignal { add => AddEventSignalHandler("row-collapsed", value); remove => RemoveEventSignalHandler("row-collapsed", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        private static void ManagedRowCollapsedSignalHandler(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, System.IntPtr userData_)
+        private static void ManagedRowCollapsedSignalHandler(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, System.IntPtr userData_)
         {
             try
             {
                 var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                 var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
@@ -390,19 +390,19 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='RowExpandedSignalHandler']/*" />
-        public delegate void RowExpandedSignalHandler(GISharp.Lib.Gtk.TreeView treeView, GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
+        public delegate void RowExpandedSignalHandler(GISharp.Lib.Gtk.TreeView treeView, in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.RowExpandedSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("row-expanded", When = GISharp.Runtime.EmissionStage.Last)]
         public event RowExpandedSignalHandler RowExpandedSignal { add => AddEventSignalHandler("row-expanded", value); remove => RemoveEventSignalHandler("row-expanded", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        private static void ManagedRowExpandedSignalHandler(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, System.IntPtr userData_)
+        private static void ManagedRowExpandedSignalHandler(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, System.IntPtr userData_)
         {
             try
             {
                 var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                 var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
@@ -524,19 +524,19 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TestCollapseRowSignalHandler']/*" />
-        public delegate bool TestCollapseRowSignalHandler(GISharp.Lib.Gtk.TreeView treeView, GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
+        public delegate bool TestCollapseRowSignalHandler(GISharp.Lib.Gtk.TreeView treeView, in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.TestCollapseRowSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("test-collapse-row", When = GISharp.Runtime.EmissionStage.Last)]
         public event TestCollapseRowSignalHandler TestCollapseRowSignal { add => AddEventSignalHandler("test-collapse-row", value); remove => RemoveEventSignalHandler("test-collapse-row", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        private static GISharp.Runtime.Boolean ManagedTestCollapseRowSignalHandler(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, System.IntPtr userData_)
+        private static GISharp.Runtime.Boolean ManagedTestCollapseRowSignalHandler(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, System.IntPtr userData_)
         {
             try
             {
                 var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                 var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
@@ -553,19 +553,19 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TestExpandRowSignalHandler']/*" />
-        public delegate bool TestExpandRowSignalHandler(GISharp.Lib.Gtk.TreeView treeView, GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
+        public delegate bool TestExpandRowSignalHandler(GISharp.Lib.Gtk.TreeView treeView, in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.TestExpandRowSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("test-expand-row", When = GISharp.Runtime.EmissionStage.Last)]
         public event TestExpandRowSignalHandler TestExpandRowSignal { add => AddEventSignalHandler("test-expand-row", value); remove => RemoveEventSignalHandler("test-expand-row", value); }
 
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
-        private static GISharp.Runtime.Boolean ManagedTestExpandRowSignalHandler(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, System.IntPtr userData_)
+        private static GISharp.Runtime.Boolean ManagedTestExpandRowSignalHandler(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, System.IntPtr userData_)
         {
             try
             {
                 var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                 var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
@@ -2494,7 +2494,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreePath.UnmanagedStruct** path,
         /* <type name="TreeIter" type="GtkTreeIter*" /> */
         /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
-        GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter);
+        GISharp.Lib.Gtk.TreeIter* iter);
         partial void CheckTryGetTooltipContextArgs(int x, int y, bool keyboardTip);
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.TryGetTooltipContext(int,int,bool,GISharp.Lib.Gtk.ITreeModel?,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)']/*" />
@@ -2502,23 +2502,24 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         public bool TryGetTooltipContext(int x, int y, bool keyboardTip, out GISharp.Lib.Gtk.ITreeModel? model, out GISharp.Lib.Gtk.TreePath path, out GISharp.Lib.Gtk.TreeIter iter)
         {
-            CheckTryGetTooltipContextArgs(x, y, keyboardTip);
-            var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var x_ = (int)x;
-            var y_ = (int)y;
-            var keyboardTip_ = GISharp.Runtime.BooleanExtensions.ToBoolean(keyboardTip);
-            var iterStruct_ = default(GISharp.Lib.Gtk.TreeIter.UnmanagedStruct);
-            var iter_ = &iterStruct_;
-            GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_;
-            GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_;
-            var ret_ = gtk_tree_view_get_tooltip_context(treeView_,x_,y_,keyboardTip_,&model_,&path_,iter_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel?>((System.IntPtr)model_, GISharp.Runtime.Transfer.None);
-            path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.Full)!;
-            iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                CheckTryGetTooltipContextArgs(x, y, keyboardTip);
+                var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
+                var x_ = (int)x;
+                var y_ = (int)y;
+                var keyboardTip_ = GISharp.Runtime.BooleanExtensions.ToBoolean(keyboardTip);
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_;
+                GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_;
+                var ret_ = gtk_tree_view_get_tooltip_context(treeView_,x_,y_,keyboardTip_,&model_,&path_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel?>((System.IntPtr)model_, GISharp.Runtime.Transfer.None);
+                path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.Full)!;
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -2681,7 +2682,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell,
         /* <type name="TreeCellDataFunc" type="GtkTreeCellDataFunc" /> */
         /* transfer-ownership:none scope:notified closure:4 destroy:5 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void> func,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr data,
@@ -2703,7 +2704,7 @@ namespace GISharp.Lib.Gtk
             scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn titleMarshaller_ = new();
             titleMarshaller_.FromManaged(title, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
             var title_ = (byte*)titleMarshaller_.ToUnmanaged();
-            var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gtk.TreeCellDataFuncMarshal.Callback;
+            var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void>)&GISharp.Lib.Gtk.TreeCellDataFuncMarshal.Callback;
             var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Notified));
             var data_ = (System.IntPtr)funcHandle;
             var dnotify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
@@ -3999,7 +4000,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView,
         /* <type name="TreeViewRowSeparatorFunc" type="GtkTreeViewRowSeparatorFunc" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:1 destroy:2 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean> func,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean> func,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr data,
@@ -4015,7 +4016,7 @@ namespace GISharp.Lib.Gtk
         {
             CheckSetRowSeparatorFuncArgs(func);
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var func_ = func is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TreeViewRowSeparatorFuncMarshal.Callback;
+            var func_ = func is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TreeViewRowSeparatorFuncMarshal.Callback;
             var funcHandle = func is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Notified));
             var data_ = (System.IntPtr)funcHandle;
             var destroy_ = func is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
@@ -4176,7 +4177,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView,
         /* <type name="TreeViewSearchEqualFunc" type="GtkTreeViewSearchEqualFunc" /> */
         /* transfer-ownership:none scope:notified closure:1 destroy:2 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, int, byte*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean> searchEqualFunc,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, int, byte*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean> searchEqualFunc,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr searchUserData,
@@ -4192,7 +4193,7 @@ namespace GISharp.Lib.Gtk
         {
             CheckSetSearchEqualFuncArgs(searchEqualFunc);
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var searchEqualFunc_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, int, byte*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TreeViewSearchEqualFuncMarshal.Callback;
+            var searchEqualFunc_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, int, byte*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TreeViewSearchEqualFuncMarshal.Callback;
             var searchEqualFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((searchEqualFunc, GISharp.Runtime.CallbackScope.Notified));
             var searchUserData_ = (System.IntPtr)searchEqualFuncHandle;
             var searchDestroy_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
@@ -4421,30 +4422,32 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoRowCollapsed(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedRowCollapsed))]
-        protected virtual void DoRowCollapsed(GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
+        protected virtual void DoRowCollapsed(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
         {
-            var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedRowCollapsed>(_GType)!(treeView_, iter_, path_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
-            System.GC.KeepAlive(path);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedRowCollapsed>(_GType)!(treeView_, iter_, path_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(path);
+            }
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoRowExpanded(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedRowExpanded))]
-        protected virtual void DoRowExpanded(GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
+        protected virtual void DoRowExpanded(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
         {
-            var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedRowExpanded>(_GType)!(treeView_, iter_, path_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
-            System.GC.KeepAlive(path);
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedRowExpanded>(_GType)!(treeView_, iter_, path_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(path);
+            }
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoSelectAll()']/*" />
@@ -4498,34 +4501,36 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoTestCollapseRow(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedTestCollapseRow))]
-        protected virtual bool DoTestCollapseRow(GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
+        protected virtual bool DoTestCollapseRow(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
         {
-            var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedTestCollapseRow>(_GType)!(treeView_,iter_,path_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
-            System.GC.KeepAlive(path);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedTestCollapseRow>(_GType)!(treeView_,iter_,path_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(path);
+                return ret;
+            }
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoTestExpandRow(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedTestExpandRow))]
-        protected virtual bool DoTestExpandRow(GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
+        protected virtual bool DoTestExpandRow(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
         {
-            var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var iter_ = (GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedTestExpandRow>(_GType)!(treeView_,iter_,path_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-            System.GC.KeepAlive(this);
-            System.GC.KeepAlive(iter);
-            System.GC.KeepAlive(path);
-            return ret;
+            fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
+            {
+                var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedTestExpandRow>(_GType)!(treeView_,iter_,path_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(path);
+                return ret;
+            }
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoToggleCursorRow()']/*" />

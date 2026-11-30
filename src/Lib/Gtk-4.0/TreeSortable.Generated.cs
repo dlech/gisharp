@@ -236,7 +236,7 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable,
         /* <type name="TreeIterCompareFunc" type="GtkTreeIterCompareFunc" /> */
         /* transfer-ownership:none scope:notified closure:1 destroy:2 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, int> sortFunc,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> sortFunc,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr userData,
@@ -252,7 +252,7 @@ namespace GISharp.Lib.Gtk
         {
             CheckSetDefaultSortFuncArgs(sortable, sortFunc);
             var sortable_ = (GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct*)sortable.UnsafeHandle;
-            var sortFunc_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, int>)&GISharp.Lib.Gtk.TreeIterCompareFuncMarshal.Callback;
+            var sortFunc_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int>)&GISharp.Lib.Gtk.TreeIterCompareFuncMarshal.Callback;
             var sortFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((sortFunc, GISharp.Runtime.CallbackScope.Notified));
             var userData_ = (System.IntPtr)sortFuncHandle;
             var destroy_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
@@ -350,7 +350,7 @@ namespace GISharp.Lib.Gtk
         int sortColumnId,
         /* <type name="TreeIterCompareFunc" type="GtkTreeIterCompareFunc" /> */
         /* transfer-ownership:none scope:notified closure:2 destroy:3 direction:in */
-        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, int> sortFunc,
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> sortFunc,
         /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         System.IntPtr userData,
@@ -367,7 +367,7 @@ namespace GISharp.Lib.Gtk
             CheckSetSortFuncArgs(sortable, sortColumnId, sortFunc);
             var sortable_ = (GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct*)sortable.UnsafeHandle;
             var sortColumnId_ = (int)sortColumnId;
-            var sortFunc_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, System.IntPtr, int>)&GISharp.Lib.Gtk.TreeIterCompareFuncMarshal.Callback;
+            var sortFunc_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int>)&GISharp.Lib.Gtk.TreeIterCompareFuncMarshal.Callback;
             var sortFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((sortFunc, GISharp.Runtime.CallbackScope.Notified));
             var userData_ = (System.IntPtr)sortFuncHandle;
             var destroy_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;

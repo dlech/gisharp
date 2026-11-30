@@ -93,7 +93,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropSignalHandler']/*" />
-        public delegate bool DropSignalHandler(GISharp.Lib.Gtk.DropTarget dropTarget, ref GISharp.Lib.GObject.Value value, double x, double y);
+        public delegate bool DropSignalHandler(GISharp.Lib.Gtk.DropTarget dropTarget, in GISharp.Lib.GObject.Value value, double x, double y);
 
         /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropTarget.DropSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("drop", When = GISharp.Runtime.EmissionStage.Last)]
@@ -110,7 +110,7 @@ namespace GISharp.Lib.Gtk
                 var y = (double)y_;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
                 var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
-                var ret = ((DropSignalHandler)userData.Callback)(dropTarget, ref value, x, y);
+                var ret = ((DropSignalHandler)userData.Callback)(dropTarget, value, x, y);
                 var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
                 return ret_;
             }

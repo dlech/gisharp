@@ -24,7 +24,7 @@ an array of `GType` types for the columns, from first to last
 <summary>
 Appends a new row to this instance.  <paramref name="iter"/> will be changed to point to this new
 row.  The row will be empty after this function is called.  To fill in
-values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
 </summary>
 <param name="iter">
 An unset `GtkTreeIter` to set to the appended row
@@ -43,7 +43,7 @@ Creates a new row at <paramref name="position"/>.  <paramref name="iter"/> will 
 row.  If <paramref name="position"/> is -1 or is larger than the number of rows on the list,
 then the new row will be appended to the list. The row will be empty after
 this function is called.  To fill in values, you need to call
-gtk_list_store_set() or <see cref="ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+gtk_list_store_set() or <see cref="ListStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
 </summary>
 <param name="iter">
 An unset `GtkTreeIter` to set to the new row
@@ -58,7 +58,7 @@ position to insert the new row, or -1 for last
 Inserts a new row after <paramref name="sibling"/>. If <paramref name="sibling"/> is <c>null</c>, then the row will be
 prepended to the beginning of the list. <paramref name="iter"/> will be changed to point to
 this new row. The row will be empty after this function is called. To fill
-in values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+in values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
 </summary>
 <param name="iter">
 An unset `GtkTreeIter` to set to the new row
@@ -73,7 +73,7 @@ A valid `GtkTreeIter`
 Inserts a new row before <paramref name="sibling"/>. If <paramref name="sibling"/> is <c>null</c>, then the row will
 be appended to the end of the list. <paramref name="iter"/> will be changed to point to this
 new row. The row will be empty after this function is called. To fill in
-values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
 </summary>
 <param name="iter">
 An unset `GtkTreeIter` to set to the new row
@@ -158,7 +158,7 @@ A `GtkTreeIter`
 <summary>
 Prepends a new row to this instance. <paramref name="iter"/> will be changed to point to this new
 row. The row will be empty after this function is called. To fill in
-values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+values, you need to call gtk_list_store_set() or <see cref="ListStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
 </summary>
 <param name="iter">
 An unset `GtkTreeIter` to set to the prepend row
@@ -269,7 +269,7 @@ data passed in (such as a string or a boxed pointer).  Columns that
 accept `GObject`s are handled a little differently.  The
 `GtkListStore` will keep a reference to the object instead of copying the
 value.  As a result, if the object is modified, it is up to the
-application writer to call <see cref="TreeModel.RowChanged(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)"/> to emit the
+application writer to call <see cref="TreeModel.RowChanged(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreePath,in GISharp.Lib.Gtk.TreeIter)"/> to emit the
 <c>Gtk.TreeModel::row_changed</c> signal. This most commonly affects lists
 with <see cref="Gdk.Texture"/>s stored.
 </para>

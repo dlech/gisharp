@@ -35,7 +35,7 @@ namespace GISharp.Lib.Gtk
             public readonly System.IntPtr Snapshot;
 
             /// <include file="CellAreaClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.ApplyAttributes']/*" />
-            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct*, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, void> ApplyAttributes;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, void> ApplyAttributes;
 
             /// <include file="CellAreaClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.CreateContext']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*> CreateContext;
@@ -279,7 +279,7 @@ System.IntPtr callbackData);
         }
 
         /// <include file="CellAreaClass.xmldoc" path="declaration/member[@name='_ApplyAttributes']/*" />
-        public delegate void _ApplyAttributes(GISharp.Lib.Gtk.ITreeModel treeModel, GISharp.Lib.Gtk.TreeIter iter, bool isExpander, bool isExpanded);
+        public delegate void _ApplyAttributes(GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter, bool isExpander, bool isExpanded);
 
         /// <summary>
         /// Unmanaged callback
@@ -297,7 +297,7 @@ GISharp.Lib.Gtk.CellArea.UnmanagedStruct* area,
 GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel,
 /* <type name="TreeIter" type="GtkTreeIter*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
-GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter,
+GISharp.Lib.Gtk.TreeIter* iter,
 /* <type name="gboolean" type="gboolean" /> */
 /* transfer-ownership:none direction:in */
 GISharp.Runtime.Boolean isExpander,
@@ -315,13 +315,13 @@ GISharp.Runtime.Boolean isExpanded);
             /// </summary>
             public static UnmanagedApplyAttributes Create(System.Reflection.MethodInfo methodInfo)
             {
-                void unmanagedApplyAttributes(GISharp.Lib.Gtk.CellArea.UnmanagedStruct* area_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter.UnmanagedStruct* iter_, GISharp.Runtime.Boolean isExpander_, GISharp.Runtime.Boolean isExpanded_)
+                void unmanagedApplyAttributes(GISharp.Lib.Gtk.CellArea.UnmanagedStruct* area_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Runtime.Boolean isExpander_, GISharp.Runtime.Boolean isExpanded_)
                 {
                     try
                     {
                         var area = GISharp.Lib.Gtk.CellArea.GetInstance<GISharp.Lib.Gtk.CellArea>((System.IntPtr)area_, GISharp.Runtime.Transfer.None)!;
                         var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
-                        var iter = GISharp.Lib.Gtk.TreeIter.GetInstance<GISharp.Lib.Gtk.TreeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                        ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
                         var isExpander = GISharp.Runtime.BooleanExtensions.IsTrue(isExpander_);
                         var isExpanded = GISharp.Runtime.BooleanExtensions.IsTrue(isExpanded_);
                         var doApplyAttributes = (_ApplyAttributes)methodInfo.CreateDelegate(typeof(_ApplyAttributes), area);
