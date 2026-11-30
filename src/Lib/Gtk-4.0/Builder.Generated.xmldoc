@@ -38,7 +38,7 @@ Creates a new empty builder object.
 <para>
 This function is only useful if you intend to make multiple calls
 to <see cref="Builder.AddFromFile(GISharp.Runtime.Filename)"/>, <see cref="Builder.AddFromResource(string)"/>
-or <see cref="Builder.AddFromString(string,int)"/> in order to merge multiple UI
+or <see cref="Builder.AddFromString(System.ReadOnlySpan{byte})"/> in order to merge multiple UI
 descriptions into a single builder.
 </para>
 </remarks>
@@ -60,29 +60,6 @@ filename of user interface description file
 </param>
 </member>
 
-<member name='Builder.Builder(string,int)'>
-<summary>
-Parses the UI definition in <paramref name="string"/>.
-</summary>
-<remarks>
-<para>
-If <paramref name="string"/> is <c>null</c>-terminated, then <paramref name="length"/> should be -1.
-If <paramref name="length"/> is not -1, then it is the length of <paramref name="string"/>.
-</para>
-<para>
-If there is an error parsing <paramref name="string"/> then the program will be
-aborted. You should not attempt to parse user interface description
-from untrusted sources.
-</para>
-</remarks>
-<param name="string">
-a user interface (XML) description
-</param>
-<param name="length">
-the length of <paramref name="string"/>, or -1
-</param>
-</member>
-
 <member name='Builder.NewFromResource(string)'>
 <summary>
 Parses the UI definition at <paramref name="resourcePath"/>.
@@ -98,6 +75,44 @@ a `GResource` resource path
 </param>
 <returns>
 a `GtkBuilder` containing the described interface
+</returns>
+</member>
+
+<member name='Builder.NewFromString(System.ReadOnlySpan&lt;byte&gt;)'>
+<summary>
+Parses the UI definition in <paramref name="string"/>.
+</summary>
+<remarks>
+<para>
+If there is an error parsing <paramref name="string"/> then the program will be
+aborted. You should not attempt to parse user interface description
+from untrusted sources.
+</para>
+</remarks>
+<param name="string">
+a user interface (XML) description
+</param>
+<returns>
+a `GtkBuilder` containing the interface described by <paramref name="string"/>
+</returns>
+</member>
+
+<member name='Builder.NewFromString(string)'>
+<summary>
+Parses the UI definition in <paramref name="string"/>.
+</summary>
+<remarks>
+<para>
+If there is an error parsing <paramref name="string"/> then the program will be
+aborted. You should not attempt to parse user interface description
+from untrusted sources.
+</para>
+</remarks>
+<param name="string">
+a user interface (XML) description
+</param>
+<returns>
+a `GtkBuilder` containing the interface described by <paramref name="string"/>
 </returns>
 </member>
 
@@ -166,7 +181,7 @@ On error
 </exception>
 </member>
 
-<member name='Builder.AddFromString(string,int)'>
+<member name='Builder.AddFromString(System.ReadOnlySpan&lt;byte&gt;)'>
 <summary>
 Parses a string containing a UI definition and merges it
 with the current contents of this instance.
@@ -176,7 +191,7 @@ with the current contents of this instance.
 This function is useful if you need to call
 <see cref="Builder.CurrentObject"/> to add user data to
 callbacks before loading `GtkBuilder` UI. Otherwise, you probably
-want <see cref="Builder.Builder(string,int)"/> instead.
+want <see cref="Builder.NewFromString(System.ReadOnlySpan{byte})"/> instead.
 </para>
 <para>
 Upon errors <c>false</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
@@ -192,8 +207,36 @@ to call g_error().
 <param name="buffer">
 the string to parse
 </param>
-<param name="length">
-the length of <paramref name="buffer"/> (may be -1 if <paramref name="buffer"/> is nul-terminated)
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.AddFromString(string)'>
+<summary>
+Parses a string containing a UI definition and merges it
+with the current contents of this instance.
+</summary>
+<remarks>
+<para>
+This function is useful if you need to call
+<see cref="Builder.CurrentObject"/> to add user data to
+callbacks before loading `GtkBuilder` UI. Otherwise, you probably
+want <see cref="Builder.NewFromString(System.ReadOnlySpan{byte})"/> instead.
+</para>
+<para>
+Upon errors <c>false</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR, %G_MARKUP_ERROR or
+%G_VARIANT_PARSE_ERROR domain.
+</para>
+<para>
+It’s not really reasonable to attempt to handle failures of this
+call.  The only reasonable thing to do when an error is detected is
+to call g_error().
+</para>
+</remarks>
+<param name="buffer">
+the string to parse
 </param>
 <exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -258,7 +301,7 @@ On error
 </exception>
 </member>
 
-<member name='Builder.AddObjectsFromString(string,int,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<member name='Builder.AddObjectsFromString(System.ReadOnlySpan&lt;byte&gt;,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
 <summary>
 Parses a string containing a UI definition, building only the
 requested objects and merges them with the current contents of
@@ -278,8 +321,33 @@ its child (for instance a `GtkTreeView` that depends on its
 <param name="buffer">
 the string to parse
 </param>
-<param name="length">
-the length of <paramref name="buffer"/> (may be -1 if <paramref name="buffer"/> is nul-terminated)
+<param name="objectIds">
+nul-terminated array of objects to build
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.AddObjectsFromString(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Parses a string containing a UI definition, building only the
+requested objects and merges them with the current contents of
+this instance.
+</summary>
+<remarks>
+<para>
+Upon errors <c>false</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR or %G_MARKUP_ERROR domain.
+</para>
+<para>
+If you are adding an object that depends on an object that is not
+its child (for instance a `GtkTreeView` that depends on its
+`GtkTreeModel`), you have to explicitly list all of them in <paramref name="objectIds"/>.
+</para>
+</remarks>
+<param name="buffer">
+the string to parse
 </param>
 <param name="objectIds">
 nul-terminated array of objects to build
@@ -341,7 +409,7 @@ the object to expose
 </param>
 </member>
 
-<member name='Builder.ExtendWithTemplate(GISharp.Lib.GObject.Object,GISharp.Runtime.GType,string,int)'>
+<member name='Builder.ExtendWithTemplate(GISharp.Lib.GObject.Object,GISharp.Runtime.GType,System.ReadOnlySpan&lt;byte&gt;)'>
 <summary>
 Main private entry point for building composite components
 from template XML.
@@ -361,8 +429,30 @@ the type that the template is for
 <param name="buffer">
 the string to parse
 </param>
-<param name="length">
-the length of <paramref name="buffer"/> (may be -1 if <paramref name="buffer"/> is nul-terminated)
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.ExtendWithTemplate(GISharp.Lib.GObject.Object,GISharp.Runtime.GType,string)'>
+<summary>
+Main private entry point for building composite components
+from template XML.
+</summary>
+<remarks>
+<para>
+Most likely you do not need to call this function in applications as
+templates are handled by `GtkWidget`.
+</para>
+</remarks>
+<param name="object">
+the object that is being extended
+</param>
+<param name="templateType">
+the type that the template is for
+</param>
+<param name="buffer">
+the string to parse
 </param>
 <exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
@@ -480,7 +570,7 @@ Reads XML descriptions of a user interface and instantiates the described object
 <para>
 To create a `GtkBuilder` from a user interface description, call
 <see cref="Builder.Builder(GISharp.Runtime.Filename)"/>, <see cref="Builder.NewFromResource(string)"/>
-or <see cref="Builder.Builder(string,int)"/>.
+or <see cref="Builder.NewFromString(System.ReadOnlySpan{byte})"/>.
 </para>
 <para>
 In the (unusual) case that you want to add user interface
@@ -488,7 +578,7 @@ descriptions from multiple sources to the same `GtkBuilder` you can
 call <see cref="Builder.Builder()"/> to get an empty builder and populate it by
 (multiple) calls to <see cref="Builder.AddFromFile(GISharp.Runtime.Filename)"/>,
 <see cref="Builder.AddFromResource(string)"/> or
-<see cref="Builder.AddFromString(string,int)"/>.
+<see cref="Builder.AddFromString(System.ReadOnlySpan{byte})"/>.
 </para>
 <para>
 A `GtkBuilder` holds a reference to all objects that it has constructed
@@ -650,8 +740,8 @@ property types:
 - Pango tab arrays (in the format understood by <c>Pango.TabArray.to_string</c>)
 - Pango font descriptions (in the format understood by <c>Pango.FontDescription.from_string</c>)
 - `GVariant` (in the format understood by <c>GLib.Variant.parse</c>)
-- textures (can be specified as an object id, a resource path or a filename of an image file to load relative to the Builder file or the CWD if <see cref="Builder.AddFromString(string,int)"/> was used)
-- GFile (like textures, can be specified as an object id, a URI or a filename of a file to load relative to the Builder file or the CWD if <see cref="Builder.AddFromString(string,int)"/> was used)
+- textures (can be specified as an object id, a resource path or a filename of an image file to load relative to the Builder file or the CWD if <see cref="Builder.AddFromString(System.ReadOnlySpan{byte})"/> was used)
+- GFile (like textures, can be specified as an object id, a URI or a filename of a file to load relative to the Builder file or the CWD if <see cref="Builder.AddFromString(System.ReadOnlySpan{byte})"/> was used)
 </para>
 <para>
 Objects can be referred to by their name and by default refer to

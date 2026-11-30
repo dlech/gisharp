@@ -36,7 +36,7 @@ namespace GISharp.Test.Gtk
             entry.SetText("ab");
             // inout
             var position = 1;
-            entry.InsertText("X", -1, ref position);
+            entry.InsertText("X", ref position);
             Assert.That(position, Is.EqualTo(2));
             Assert.That(entry.GetText(), Is.EqualTo("aXb"));
             // an extension property of the interface
@@ -98,7 +98,7 @@ namespace GISharp.Test.Gtk
                   </object>
                 </interface>
                 """;
-            var builder = new Builder(ui, -1);
+            var builder = Builder.NewFromString(ui);
             var label = builder.GetObject("label");
             Assert.That(label, Is.TypeOf<Label>());
             Assert.That(((Label)label!).LabelText, Is.EqualTo("text"));

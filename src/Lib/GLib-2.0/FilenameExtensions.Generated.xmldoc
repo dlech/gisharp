@@ -55,7 +55,7 @@ On error
 </exception>
 </member>
 
-<member name='FilenameExtensions.FromUtf8(string,int,int,int)'>
+<member name='FilenameExtensions.FromUtf8(System.ReadOnlySpan&lt;byte&gt;,int,int)'>
 <summary>
 Converts a string from UTF-8 to the encoding GLib uses for
 filenames. Note that on Windows GLib uses UTF-8 for filenames;
@@ -64,29 +64,67 @@ on other platforms, this function indirectly depends on the
 </summary>
 <remarks>
 <para>
-The input string shall not contain nul characters even if the <paramref name="len"/>
-argument is positive. A nul character found inside the string will result
-in error <see cref="ConvertError.IllegalSequence"/>. If the filename encoding is
-not UTF-8 and the conversion output contains a nul character, the error
-<see cref="ConvertError.EmbeddedNul"/> is set and the function returns <c>null</c>.
+The input string shall not contain nul characters. A nul character found
+inside the string will result in error <see cref="ConvertError.IllegalSequence"/>.
+If the filename encoding is not UTF-8 and the conversion output contains a
+nul character, the error <see cref="ConvertError.EmbeddedNul"/> is set and the
+function returns <c>null</c>.
 </para>
 </remarks>
 <param name="utf8string">
 a UTF-8 encoded string.
 </param>
-<param name="len">
-the length of the string, or -1 if the string is
-                nul-terminated.
+<param name="bytesRead">
+location to store the number of bytes in the
+input string that were successfully converted, or <c>null</c>.
+Even if the conversion was successful, this may be
+less than the length in bytes of <paramref name="utf8string"/> if there were partial
+characters at the end of the input. If the error
+<see cref="ConvertError.IllegalSequence"/> occurs, the value
+stored will be the byte offset after the last valid
+input sequence.
+</param>
+<param name="bytesWritten">
+the number of bytes stored in
+                the output buffer (not including the terminating nul).
+</param>
+<returns>
+
+              The converted string, or <c>null</c> on an error.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='FilenameExtensions.FromUtf8(string,int,int)'>
+<summary>
+Converts a string from UTF-8 to the encoding GLib uses for
+filenames. Note that on Windows GLib uses UTF-8 for filenames;
+on other platforms, this function indirectly depends on the
+[current locale](running.html#locale).
+</summary>
+<remarks>
+<para>
+The input string shall not contain nul characters. A nul character found
+inside the string will result in error <see cref="ConvertError.IllegalSequence"/>.
+If the filename encoding is not UTF-8 and the conversion output contains a
+nul character, the error <see cref="ConvertError.EmbeddedNul"/> is set and the
+function returns <c>null</c>.
+</para>
+</remarks>
+<param name="utf8string">
+a UTF-8 encoded string.
 </param>
 <param name="bytesRead">
-location to store the number of bytes in
-                the input string that were successfully converted, or <c>null</c>.
-                Even if the conversion was successful, this may be
-                less than <paramref name="len"/> if there were partial characters
-                at the end of the input. If the error
-                <see cref="ConvertError.IllegalSequence"/> occurs, the value
-                stored will be the byte offset after the last valid
-                input sequence.
+location to store the number of bytes in the
+input string that were successfully converted, or <c>null</c>.
+Even if the conversion was successful, this may be
+less than the length in bytes of <paramref name="utf8string"/> if there were partial
+characters at the end of the input. If the error
+<see cref="ConvertError.IllegalSequence"/> occurs, the value
+stored will be the byte offset after the last valid
+input sequence.
 </param>
 <param name="bytesWritten">
 the number of bytes stored in

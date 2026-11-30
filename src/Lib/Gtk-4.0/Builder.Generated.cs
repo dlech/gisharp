@@ -115,66 +115,6 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
-        /// Parses the UI definition in @string.
-        /// </summary>
-        /// <remarks>
-        /// <para>
-        /// If @string is %NULL-terminated, then @length should be -1.
-        /// If @length is not -1, then it is the length of @string.
-        /// </para>
-        /// <para>
-        /// If there is an error parsing @string then the program will be
-        /// aborted. You should not attempt to parse user interface description
-        /// from untrusted sources.
-        /// </para>
-        /// </remarks>
-        /// <param name="string">
-        /// a user interface (XML) description
-        /// </param>
-        /// <param name="length">
-        /// the length of @string, or -1
-        /// </param>
-        /// <returns>
-        /// a `GtkBuilder` containing the interface described by @string
-        /// </returns>
-        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
-        /* <type name="Builder" type="GtkBuilder*" is-pointer="1" /> */
-        /* transfer-ownership:full direction:in */
-        private static extern GISharp.Lib.Gtk.Builder.UnmanagedStruct* gtk_builder_new_from_string(
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
-        byte* @string,
-        /* <type name="gssize" type="gssize" /> */
-        /* transfer-ownership:none direction:in */
-        nint length);
-        static partial void CheckNewFromStringArgs(string @string, int length);
-
-        static GISharp.Lib.Gtk.Builder.UnmanagedStruct* NewFromString(string @string, int length)
-        {
-            System.ArgumentNullException.ThrowIfNull(@string, nameof(@string));
-            CheckNewFromStringArgs(@string, length);
-            var length_ = (nint)length;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn @stringMarshaller_ = new();
-            @stringMarshaller_.FromManaged(@string, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var @string_ = (byte*)@stringMarshaller_.ToUnmanaged();
-            try
-            {
-                var ret_ = gtk_builder_new_from_string(@string_,length_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                return ret_;
-            }
-            finally
-            {
-                @stringMarshaller_.Free();
-            }
-        }
-
-        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.Builder(string,int)']/*" />
-        public Builder(string @string, int length) : this((System.IntPtr)NewFromString(@string, length), GISharp.Runtime.Transfer.Full)
-        {
-        }
-
-        /// <summary>
         /// Parses the UI definition at @resource_path.
         /// </summary>
         /// <remarks>
@@ -217,6 +157,65 @@ namespace GISharp.Lib.Gtk
             {
                 resourcePathMarshaller_.Free();
             }
+        }
+
+        /// <summary>
+        /// Parses the UI definition in @string.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If there is an error parsing @string then the program will be
+        /// aborted. You should not attempt to parse user interface description
+        /// from untrusted sources.
+        /// </para>
+        /// </remarks>
+        /// <param name="string">
+        /// a user interface (XML) description
+        /// </param>
+        /// <param name="length">
+        /// the length of @string, or -1
+        /// </param>
+        /// <returns>
+        /// a `GtkBuilder` containing the interface described by @string
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Builder" type="GtkBuilder*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.Gtk.Builder.UnmanagedStruct* gtk_builder_new_from_string(
+        /* <array length="1" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
+        /* transfer-ownership:none direction:in */
+        byte* @string,
+        /* <type name="gssize" type="gssize" /> */
+        /* transfer-ownership:none direction:in */
+        nint length);
+        static partial void CheckNewFromStringArgs(System.ReadOnlySpan<byte> @string);
+
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.NewFromString(System.ReadOnlySpan&lt;byte&gt;)']/*" />
+        public static GISharp.Lib.Gtk.Builder NewFromString(System.ReadOnlySpan<byte> @string)
+        {
+            CheckNewFromStringArgs(@string);
+            scoped GISharp.Runtime.TemporaryUtf8Bytes @stringCopy_ = new(@string, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var @string_ = (byte*)@stringCopy_.Pointer;
+            var length_ = (nint)@string.Length;
+            try
+            {
+                var ret_ = gtk_builder_new_from_string(@string_,length_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                return ret;
+            }
+            finally
+            {
+                @stringCopy_.Dispose();
+            }
+        }
+
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.NewFromString(string)']/*" />
+        public static GISharp.Lib.Gtk.Builder NewFromString(string @string)
+        {
+            return NewFromString(System.Text.Encoding.UTF8.GetBytes(@string ?? throw new System.ArgumentNullException(nameof(@string))));
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -415,7 +414,9 @@ namespace GISharp.Lib.Gtk
         /* <type name="Builder" type="GtkBuilder*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="1" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* buffer,
         /* <type name="gssize" type="gssize" /> */
@@ -424,18 +425,16 @@ namespace GISharp.Lib.Gtk
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckAddFromStringArgs(string buffer, int length);
+        partial void CheckAddFromStringArgs(System.ReadOnlySpan<byte> buffer);
 
-        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddFromString(string,int)']/*" />
-        public void AddFromString(string buffer, int length)
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddFromString(System.ReadOnlySpan&lt;byte&gt;)']/*" />
+        public void AddFromString(System.ReadOnlySpan<byte> buffer)
         {
-            System.ArgumentNullException.ThrowIfNull(buffer, nameof(buffer));
-            CheckAddFromStringArgs(buffer, length);
+            CheckAddFromStringArgs(buffer);
             var builder_ = (GISharp.Lib.Gtk.Builder.UnmanagedStruct*)UnsafeHandle;
-            var length_ = (nint)length;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn bufferMarshaller_ = new();
-            bufferMarshaller_.FromManaged(buffer, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var buffer_ = (byte*)bufferMarshaller_.ToUnmanaged();
+            scoped GISharp.Runtime.TemporaryUtf8Bytes bufferCopy_ = new(buffer, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var buffer_ = (byte*)bufferCopy_.Pointer;
+            var length_ = (nint)buffer.Length;
             try
             {
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
@@ -451,8 +450,14 @@ namespace GISharp.Lib.Gtk
             }
             finally
             {
-                bufferMarshaller_.Free();
+                bufferCopy_.Dispose();
             }
+        }
+
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddFromString(string)']/*" />
+        public void AddFromString(string buffer)
+        {
+            AddFromString(System.Text.Encoding.UTF8.GetBytes(buffer ?? throw new System.ArgumentNullException(nameof(buffer))));
         }
 
         /// <summary>
@@ -654,7 +659,9 @@ namespace GISharp.Lib.Gtk
         /* <type name="Builder" type="GtkBuilder*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="1" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* buffer,
         /* <type name="gssize" type="gssize" /> */
@@ -668,21 +675,19 @@ namespace GISharp.Lib.Gtk
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckAddObjectsFromStringArgs(string buffer, int length, GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> objectIds);
+        partial void CheckAddObjectsFromStringArgs(System.ReadOnlySpan<byte> buffer, GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> objectIds);
 
-        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddObjectsFromString(string,int,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)']/*" />
-        public void AddObjectsFromString(string buffer, int length, GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> objectIds)
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddObjectsFromString(System.ReadOnlySpan&lt;byte&gt;,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)']/*" />
+        public void AddObjectsFromString(System.ReadOnlySpan<byte> buffer, GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> objectIds)
         {
             fixed (System.IntPtr* objectIdsData_ = objectIds)
             {
-                System.ArgumentNullException.ThrowIfNull(buffer, nameof(buffer));
-                CheckAddObjectsFromStringArgs(buffer, length, objectIds);
+                CheckAddObjectsFromStringArgs(buffer, objectIds);
                 var builder_ = (GISharp.Lib.Gtk.Builder.UnmanagedStruct*)UnsafeHandle;
-                var length_ = (nint)length;
                 var objectIds_ = (byte**)objectIdsData_;
-                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn bufferMarshaller_ = new();
-                bufferMarshaller_.FromManaged(buffer, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-                var buffer_ = (byte*)bufferMarshaller_.ToUnmanaged();
+                scoped GISharp.Runtime.TemporaryUtf8Bytes bufferCopy_ = new(buffer, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+                var buffer_ = (byte*)bufferCopy_.Pointer;
+                var length_ = (nint)buffer.Length;
                 try
                 {
                     var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
@@ -698,9 +703,15 @@ namespace GISharp.Lib.Gtk
                 }
                 finally
                 {
-                    bufferMarshaller_.Free();
+                    bufferCopy_.Dispose();
                 }
             }
+        }
+
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddObjectsFromString(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)']/*" />
+        public void AddObjectsFromString(string buffer, GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> objectIds)
+        {
+            AddObjectsFromString(System.Text.Encoding.UTF8.GetBytes(buffer ?? throw new System.ArgumentNullException(nameof(buffer))), objectIds);
         }
 
         /// <summary>
@@ -891,7 +902,9 @@ namespace GISharp.Lib.Gtk
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.GType templateType,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="3" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* buffer,
         /* <type name="gssize" type="gssize" /> */
@@ -900,20 +913,18 @@ namespace GISharp.Lib.Gtk
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckExtendWithTemplateArgs(GISharp.Lib.GObject.Object @object, GISharp.Runtime.GType templateType, string buffer, int length);
+        partial void CheckExtendWithTemplateArgs(GISharp.Lib.GObject.Object @object, GISharp.Runtime.GType templateType, System.ReadOnlySpan<byte> buffer);
 
-        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.ExtendWithTemplate(GISharp.Lib.GObject.Object,GISharp.Runtime.GType,string,int)']/*" />
-        public void ExtendWithTemplate(GISharp.Lib.GObject.Object @object, GISharp.Runtime.GType templateType, string buffer, int length)
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.ExtendWithTemplate(GISharp.Lib.GObject.Object,GISharp.Runtime.GType,System.ReadOnlySpan&lt;byte&gt;)']/*" />
+        public void ExtendWithTemplate(GISharp.Lib.GObject.Object @object, GISharp.Runtime.GType templateType, System.ReadOnlySpan<byte> buffer)
         {
-            System.ArgumentNullException.ThrowIfNull(buffer, nameof(buffer));
-            CheckExtendWithTemplateArgs(@object, templateType, buffer, length);
+            CheckExtendWithTemplateArgs(@object, templateType, buffer);
             var builder_ = (GISharp.Lib.Gtk.Builder.UnmanagedStruct*)UnsafeHandle;
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)@object.UnsafeHandle;
             var templateType_ = (GISharp.Runtime.GType)templateType;
-            var length_ = (nint)length;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn bufferMarshaller_ = new();
-            bufferMarshaller_.FromManaged(buffer, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var buffer_ = (byte*)bufferMarshaller_.ToUnmanaged();
+            scoped GISharp.Runtime.TemporaryUtf8Bytes bufferCopy_ = new(buffer, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var buffer_ = (byte*)bufferCopy_.Pointer;
+            var length_ = (nint)buffer.Length;
             try
             {
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
@@ -930,8 +941,14 @@ namespace GISharp.Lib.Gtk
             }
             finally
             {
-                bufferMarshaller_.Free();
+                bufferCopy_.Dispose();
             }
+        }
+
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.ExtendWithTemplate(GISharp.Lib.GObject.Object,GISharp.Runtime.GType,string)']/*" />
+        public void ExtendWithTemplate(GISharp.Lib.GObject.Object @object, GISharp.Runtime.GType templateType, string buffer)
+        {
+            ExtendWithTemplate(@object, templateType, System.Text.Encoding.UTF8.GetBytes(buffer ?? throw new System.ArgumentNullException(nameof(buffer))));
         }
 
         /// <summary>

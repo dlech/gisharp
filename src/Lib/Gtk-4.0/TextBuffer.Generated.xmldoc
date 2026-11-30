@@ -192,7 +192,7 @@ operation on a `GtkTextBuffer`.
 <para>
 See also:
 <see cref="TextBuffer.BeginUserAction()"/>,
-<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/>,
+<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>,
 <see cref="TextBuffer.InsertRangeInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
 <see cref="TextBuffer.DeleteInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
 <see cref="TextBuffer.Backspace(GISharp.Lib.Gtk.TextIter,bool,bool)"/>,
@@ -263,7 +263,7 @@ operation on the `GtkTextBuffer`.
 <para>
 See also:
 <see cref="TextBuffer.EndUserAction()"/>,
-<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/>,
+<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>,
 <see cref="TextBuffer.InsertRangeInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
 <see cref="TextBuffer.DeleteInteractive(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,bool)"/>,
 <see cref="TextBuffer.Backspace(GISharp.Lib.Gtk.TextIter,bool,bool)"/>,
@@ -328,7 +328,7 @@ revalidate it). The default signal handler revalidates
 it to point to the end of the inserted text.
 </para>
 <para>
-See also: <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)"/>,
+See also: <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>,
 <see cref="TextBuffer.InsertRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/>.
 </para>
 </remarks>
@@ -588,7 +588,7 @@ from other user actions.
 </para>
 <para>
 The “interactive” buffer mutation functions, such as
-<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/>, automatically call
+<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>, automatically call
 begin/end user action around the buffer operations they perform,
 so there's no need to add extra calls if you user action consists
 solely of a single call to one of those functions.
@@ -967,14 +967,13 @@ an allocated UTF-8 string
 </returns>
 </member>
 
-<member name='TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)'>
+<member name='TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan&lt;byte&gt;)'>
 <summary>
-Inserts <paramref name="len"/> bytes of <paramref name="text"/> at position <paramref name="iter"/>.
+Inserts <paramref name="text"/> at position <paramref name="iter"/>.
 </summary>
 <remarks>
 <para>
-If <paramref name="len"/> is -1, <paramref name="text"/> must be nul-terminated and will be inserted in its
-entirety. Emits the “insert-text” signal; insertion actually occurs
+Emits the “insert-text” signal; insertion actually occurs
 in the default handler for the signal. <paramref name="iter"/> is invalidated when
 insertion occurs (because the buffer contents change), but the
 default signal handler revalidates it to point to the end of the
@@ -987,36 +986,66 @@ a position in the buffer
 <param name="text">
 text in UTF-8 format
 </param>
-<param name="len">
-length of text in bytes, or -1
+</member>
+
+<member name='TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string)'>
+<summary>
+Inserts <paramref name="text"/> at position <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+Emits the “insert-text” signal; insertion actually occurs
+in the default handler for the signal. <paramref name="iter"/> is invalidated when
+insertion occurs (because the buffer contents change), but the
+default signal handler revalidates it to point to the end of the
+inserted text.
+</para>
+</remarks>
+<param name="iter">
+a position in the buffer
+</param>
+<param name="text">
+text in UTF-8 format
 </param>
 </member>
 
-<member name='TextBuffer.InsertAtCursor(string,int)'>
+<member name='TextBuffer.InsertAtCursor(System.ReadOnlySpan&lt;byte&gt;)'>
 <summary>
 Inserts <paramref name="text"/> in this instance.
 </summary>
 <remarks>
 <para>
-Simply calls <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)"/>,
+Simply calls <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>,
 using the current cursor position as the insertion point.
 </para>
 </remarks>
 <param name="text">
 text in UTF-8 format
 </param>
-<param name="len">
-length of text, in bytes
-</param>
 </member>
 
-<member name='TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)'>
+<member name='TextBuffer.InsertAtCursor(string)'>
 <summary>
 Inserts <paramref name="text"/> in this instance.
 </summary>
 <remarks>
 <para>
-Like <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)"/>, but the insertion will not occur
+Simply calls <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>,
+using the current cursor position as the insertion point.
+</para>
+</remarks>
+<param name="text">
+text in UTF-8 format
+</param>
+</member>
+
+<member name='TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan&lt;byte&gt;,bool)'>
+<summary>
+Inserts <paramref name="text"/> in this instance.
+</summary>
+<remarks>
+<para>
+Like <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>, but the insertion will not occur
 if <paramref name="iter"/> is at a non-editable location in the buffer. Usually you
 want to prevent insertions at ineditable locations if the insertion
 results from a user action (is interactive).
@@ -1033,8 +1062,36 @@ a position in this instance
 <param name="text">
 some UTF-8 text
 </param>
-<param name="len">
-length of text in bytes, or -1
+<param name="defaultEditable">
+default editability of buffer
+</param>
+<returns>
+whether text was actually inserted
+</returns>
+</member>
+
+<member name='TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,bool)'>
+<summary>
+Inserts <paramref name="text"/> in this instance.
+</summary>
+<remarks>
+<para>
+Like <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/>, but the insertion will not occur
+if <paramref name="iter"/> is at a non-editable location in the buffer. Usually you
+want to prevent insertions at ineditable locations if the insertion
+results from a user action (is interactive).
+</para>
+<para>
+<paramref name="defaultEditable"/> indicates the editability of text that doesn't
+have a tag affecting editability applied to it. Typically the
+result of <see cref="TextView.Editable"/> is appropriate here.
+</para>
+</remarks>
+<param name="iter">
+a position in this instance
+</param>
+<param name="text">
+some UTF-8 text
 </param>
 <param name="defaultEditable">
 default editability of buffer
@@ -1044,13 +1101,13 @@ whether text was actually inserted
 </returns>
 </member>
 
-<member name='TextBuffer.InsertInteractiveAtCursor(string,int,bool)'>
+<member name='TextBuffer.InsertInteractiveAtCursor(System.ReadOnlySpan&lt;byte&gt;,bool)'>
 <summary>
 Inserts <paramref name="text"/> in this instance.
 </summary>
 <remarks>
 <para>
-Calls <see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/>
+Calls <see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>
 at the cursor position.
 </para>
 <para>
@@ -1062,8 +1119,31 @@ result of <see cref="TextView.Editable"/> is appropriate here.
 <param name="text">
 text in UTF-8 format
 </param>
-<param name="len">
-length of text in bytes, or -1
+<param name="defaultEditable">
+default editability of buffer
+</param>
+<returns>
+whether text was actually inserted
+</returns>
+</member>
+
+<member name='TextBuffer.InsertInteractiveAtCursor(string,bool)'>
+<summary>
+Inserts <paramref name="text"/> in this instance.
+</summary>
+<remarks>
+<para>
+Calls <see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>
+at the cursor position.
+</para>
+<para>
+<paramref name="defaultEditable"/> indicates the editability of text that doesn't
+have a tag affecting editability applied to it. Typically the
+result of <see cref="TextView.Editable"/> is appropriate here.
+</para>
+</remarks>
+<param name="text">
+text in UTF-8 format
 </param>
 <param name="defaultEditable">
 default editability of buffer
@@ -1073,14 +1153,14 @@ whether text was actually inserted
 </returns>
 </member>
 
-<member name='TextBuffer.InsertMarkup(GISharp.Lib.Gtk.TextIter,string,int)'>
+<member name='TextBuffer.InsertMarkup(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan&lt;byte&gt;)'>
 <summary>
 Inserts the text in <paramref name="markup"/> at position <paramref name="iter"/>.
 </summary>
 <remarks>
 <para>
-<paramref name="markup"/> will be inserted in its entirety and must be nul-terminated
-and valid UTF-8. Emits the <see cref="TextBuffer.InsertTextSignal"/> signal,
+<paramref name="markup"/> will be inserted in its entirety and must be valid UTF-8.
+Emits the <see cref="TextBuffer.InsertTextSignal"/> signal,
 possibly multiple times; insertion actually occurs in the default handler
 for the signal. <paramref name="iter"/> will point to the end of the inserted text on return.
 </para>
@@ -1089,10 +1169,27 @@ for the signal. <paramref name="iter"/> will point to the end of the inserted te
 location to insert the markup
 </param>
 <param name="markup">
-a nul-terminated UTF-8 string containing Pango markup
+a UTF-8 string containing Pango markup
 </param>
-<param name="len">
-length of <paramref name="markup"/> in bytes, or -1
+</member>
+
+<member name='TextBuffer.InsertMarkup(GISharp.Lib.Gtk.TextIter,string)'>
+<summary>
+Inserts the text in <paramref name="markup"/> at position <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+<paramref name="markup"/> will be inserted in its entirety and must be valid UTF-8.
+Emits the <see cref="TextBuffer.InsertTextSignal"/> signal,
+possibly multiple times; insertion actually occurs in the default handler
+for the signal. <paramref name="iter"/> will point to the end of the inserted text on return.
+</para>
+</remarks>
+<param name="iter">
+location to insert the markup
+</param>
+<param name="markup">
+a UTF-8 string containing Pango markup
 </param>
 </member>
 
@@ -1365,24 +1462,37 @@ where to put the “selection_bound” mark
 </param>
 </member>
 
-<member name='TextBuffer.SetText(string,int)'>
+<member name='TextBuffer.SetText(System.ReadOnlySpan&lt;byte&gt;)'>
 <summary>
 Deletes current contents of this instance, and inserts <paramref name="text"/> instead. This is
 automatically marked as an irreversible action in the undo stack. If you
 wish to mark this action as part of a larger undo operation, call
-<see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/> and <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)"/> directly instead.
+<see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/> and <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/> directly instead.
 </summary>
 <remarks>
 <para>
-If <paramref name="len"/> is -1, <paramref name="text"/> must be nul-terminated.
 <paramref name="text"/> must be valid UTF-8.
 </para>
 </remarks>
 <param name="text">
 UTF-8 text to insert
 </param>
-<param name="len">
-length of <paramref name="text"/> in bytes
+</member>
+
+<member name='TextBuffer.SetText(string)'>
+<summary>
+Deletes current contents of this instance, and inserts <paramref name="text"/> instead. This is
+automatically marked as an irreversible action in the undo stack. If you
+wish to mark this action as part of a larger undo operation, call
+<see cref="TextBuffer.Delete(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)"/> and <see cref="TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte})"/> directly instead.
+</summary>
+<remarks>
+<para>
+<paramref name="text"/> must be valid UTF-8.
+</para>
+</remarks>
+<param name="text">
+UTF-8 text to insert
 </param>
 </member>
 
@@ -1433,7 +1543,7 @@ from other user actions.
 </para>
 <para>
 The “interactive” buffer mutation functions, such as
-<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/>, automatically call
+<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/>, automatically call
 begin/end user action around the buffer operations they perform,
 so there's no need to add extra calls if you user action consists
 solely of a single call to one of those functions.

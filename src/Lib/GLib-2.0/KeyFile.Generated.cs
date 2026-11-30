@@ -1821,7 +1821,9 @@ namespace GISharp.Lib.GLib
         /* <type name="KeyFile" type="GKeyFile*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.KeyFile.UnmanagedStruct* keyFile,
-        /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
+        /* <array length="1" type="const gchar*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* data,
         /* <type name="gsize" type="gsize" /> */
@@ -1833,20 +1835,18 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckLoadFromDataArgs(string data, int length, GISharp.Lib.GLib.KeyFileFlags flags);
+        partial void CheckLoadFromDataArgs(System.ReadOnlySpan<byte> data, GISharp.Lib.GLib.KeyFileFlags flags);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.LoadFromData(string,int,GISharp.Lib.GLib.KeyFileFlags)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.LoadFromData(System.ReadOnlySpan&lt;byte&gt;,GISharp.Lib.GLib.KeyFileFlags)']/*" />
         [GISharp.Runtime.SinceAttribute("2.6")]
-        public void LoadFromData(string data, int length, GISharp.Lib.GLib.KeyFileFlags flags)
+        public void LoadFromData(System.ReadOnlySpan<byte> data, GISharp.Lib.GLib.KeyFileFlags flags)
         {
-            System.ArgumentNullException.ThrowIfNull(data, nameof(data));
-            CheckLoadFromDataArgs(data, length, flags);
+            CheckLoadFromDataArgs(data, flags);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            var length_ = (nuint)length;
             var flags_ = (GISharp.Lib.GLib.KeyFileFlags)flags;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn dataMarshaller_ = new();
-            dataMarshaller_.FromManaged(data, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var data_ = (byte*)dataMarshaller_.ToUnmanaged();
+            scoped GISharp.Runtime.TemporaryUtf8Bytes dataCopy_ = new(data, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var data_ = (byte*)dataCopy_.Pointer;
+            var length_ = (nuint)data.Length;
             try
             {
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
@@ -1862,8 +1862,15 @@ namespace GISharp.Lib.GLib
             }
             finally
             {
-                dataMarshaller_.Free();
+                dataCopy_.Dispose();
             }
+        }
+
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.LoadFromData(string,GISharp.Lib.GLib.KeyFileFlags)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.6")]
+        public void LoadFromData(string data, GISharp.Lib.GLib.KeyFileFlags flags)
+        {
+            LoadFromData(System.Text.Encoding.UTF8.GetBytes(data ?? throw new System.ArgumentNullException(nameof(data))), flags);
         }
 
         /// <summary>

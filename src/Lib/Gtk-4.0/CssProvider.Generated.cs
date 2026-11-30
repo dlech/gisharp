@@ -129,26 +129,26 @@ namespace GISharp.Lib.Gtk
         /* <type name="CssProvider" type="GtkCssProvider*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.CssProvider.UnmanagedStruct* cssProvider,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="1" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* data,
         /* <type name="gssize" type="gssize" /> */
         /* transfer-ownership:none direction:in */
         nint length);
-        partial void CheckLoadFromDataArgs(string data, int length);
+        partial void CheckLoadFromDataArgs(System.ReadOnlySpan<byte> data);
 
-        /// <include file="CssProvider.xmldoc" path="declaration/member[@name='CssProvider.LoadFromData(string,int)']/*" />
+        /// <include file="CssProvider.xmldoc" path="declaration/member[@name='CssProvider.LoadFromData(System.ReadOnlySpan&lt;byte&gt;)']/*" />
         [System.ObsoleteAttribute("Use [method@Gtk.CssProvider.load_from_string]\n  or [method@Gtk.CssProvider.load_from_bytes] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.12")]
-        public void LoadFromData(string data, int length)
+        public void LoadFromData(System.ReadOnlySpan<byte> data)
         {
-            System.ArgumentNullException.ThrowIfNull(data, nameof(data));
-            CheckLoadFromDataArgs(data, length);
+            CheckLoadFromDataArgs(data);
             var cssProvider_ = (GISharp.Lib.Gtk.CssProvider.UnmanagedStruct*)UnsafeHandle;
-            var length_ = (nint)length;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn dataMarshaller_ = new();
-            dataMarshaller_.FromManaged(data, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var data_ = (byte*)dataMarshaller_.ToUnmanaged();
+            scoped GISharp.Runtime.TemporaryUtf8Bytes dataCopy_ = new(data, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var data_ = (byte*)dataCopy_.Pointer;
+            var length_ = (nint)data.Length;
             try
             {
                 gtk_css_provider_load_from_data(cssProvider_, data_, length_);
@@ -157,8 +157,16 @@ namespace GISharp.Lib.Gtk
             }
             finally
             {
-                dataMarshaller_.Free();
+                dataCopy_.Dispose();
             }
+        }
+
+        /// <include file="CssProvider.xmldoc" path="declaration/member[@name='CssProvider.LoadFromData(string)']/*" />
+        [System.ObsoleteAttribute("Use [method@Gtk.CssProvider.load_from_string]\n  or [method@Gtk.CssProvider.load_from_bytes] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.12")]
+        public void LoadFromData(string data)
+        {
+            LoadFromData(System.Text.Encoding.UTF8.GetBytes(data ?? throw new System.ArgumentNullException(nameof(data))));
         }
 
         /// <summary>

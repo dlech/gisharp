@@ -248,7 +248,7 @@ Creates a new empty <see cref="KeyFile"/> object.
 <remarks>
 <para>
 Use <see cref="KeyFile.LoadFromFile(GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)"/>,
-<see cref="KeyFile.LoadFromData(string,int,GISharp.Lib.GLib.KeyFileFlags)"/>, <see cref="KeyFile.LoadFromDirs(GISharp.Runtime.Filename,GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Filename},out GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)"/> or
+<see cref="KeyFile.LoadFromData(System.ReadOnlySpan{byte},GISharp.Lib.GLib.KeyFileFlags)"/>, <see cref="KeyFile.LoadFromDirs(GISharp.Runtime.Filename,GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Filename},out GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)"/> or
 <see cref="KeyFile.LoadFromDataDirs(GISharp.Runtime.Filename,out GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)"/> to
 read an existing key file.
 </para>
@@ -767,7 +767,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.LoadFromData(string,int,GISharp.Lib.GLib.KeyFileFlags)'>
+<member name='KeyFile.LoadFromData(System.ReadOnlySpan&lt;byte&gt;,GISharp.Lib.GLib.KeyFileFlags)'>
 <summary>
 Loads a key file from memory into an empty <see cref="KeyFile"/> structure.
 </summary>
@@ -779,8 +779,25 @@ If the object cannot be created then a <see cref="KeyFileError"/> is returned.
 <param name="data">
 key file loaded in memory
 </param>
-<param name="length">
-the length of <paramref name="data"/> in bytes (or `(gsize)-1` if data is nul-terminated)
+<param name="flags">
+flags from <see cref="KeyFileFlags"/>
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='KeyFile.LoadFromData(string,GISharp.Lib.GLib.KeyFileFlags)'>
+<summary>
+Loads a key file from memory into an empty <see cref="KeyFile"/> structure.
+</summary>
+<remarks>
+<para>
+If the object cannot be created then a <see cref="KeyFileError"/> is returned.
+</para>
+</remarks>
+<param name="data">
+key file loaded in memory
 </param>
 <param name="flags">
 flags from <see cref="KeyFileFlags"/>

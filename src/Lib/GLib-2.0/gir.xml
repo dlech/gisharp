@@ -7442,9 +7442,11 @@ If the object cannot be created then a [error@GLib.KeyFileError is returned.</do
             <doc xml:space="preserve" filename="glib/gkeyfile.c" line="986">an empty key file</doc>
             <type name="KeyFile" c:type="GKeyFile*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="data" transfer-ownership="none" gs:managed-name="data" direction="in">
+          <parameter name="data" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="data" direction="in">
             <doc xml:space="preserve" filename="glib/gkeyfile.c" line="987">key file loaded in memory</doc>
-            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+            <array length="1" c:type="const gchar*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
             <doc xml:space="preserve" filename="glib/gkeyfile.c" line="988">the length of @data in bytes (or `(gsize)-1` if data is nul-terminated)</doc>
@@ -7460,13 +7462,11 @@ If the object cannot be created then a [error@GLib.KeyFileError is returned.</do
           </gs:error-parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="data" transfer-ownership="none" gs:managed-name="data" direction="in">
+          <parameter name="data" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="data" direction="in">
             <doc xml:space="preserve" filename="glib/gkeyfile.c" line="987">key file loaded in memory</doc>
-            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-            <doc xml:space="preserve" filename="glib/gkeyfile.c" line="988">the length of @data in bytes (or `(gsize)-1` if data is nul-terminated)</doc>
-            <type name="gsize" c:type="gsize" />
+            <array length="1" c:type="const gchar*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
             <doc xml:space="preserve" filename="glib/gkeyfile.c" line="989">flags from [flags@GLib.KeyFileFlags]</doc>
@@ -24620,16 +24620,6 @@ but we don't support the entire standard.</doc>
         </gs:managed-parameters>
       </function>
       <function name="from_utf8" c:identifier="g_filename_from_utf8" throws="1" introspectable="1" gs:dll-name="glib-2.0" gs:managed-name="FromUtf8">
-        <doc xml:space="preserve" filename="glib/gconvert.c" line="1238">Converts a string from UTF-8 to the encoding GLib uses for
-filenames. Note that on Windows GLib uses UTF-8 for filenames;
-on other platforms, this function indirectly depends on the
-[current locale](running.html#locale).
-
-The input string shall not contain nul characters even if the @len
-argument is positive. A nul character found inside the string will result
-in error %G_CONVERT_ERROR_ILLEGAL_SEQUENCE. If the filename encoding is
-not UTF-8 and the conversion output contains a nul character, the error
-%G_CONVERT_ERROR_EMBEDDED_NUL is set and the function returns %NULL.</doc>
         <source-position filename="glib/gconvert.h" line="151" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="glib/gconvert.c" line="1267">
@@ -24637,9 +24627,11 @@ not UTF-8 and the conversion output contains a nul character, the error
           <type name="filename" c:type="gchar*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <parameter name="utf8string" transfer-ownership="none" gs:managed-name="utf8string" direction="in">
+          <parameter name="utf8string" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="utf8string" direction="in">
             <doc xml:space="preserve" filename="glib/gconvert.c" line="1240">a UTF-8 encoded string.</doc>
-            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+            <array length="1" c:type="const gchar*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
             <doc xml:space="preserve" filename="glib/gconvert.c" line="1241">the length of the string, or -1 if the string is
@@ -24647,15 +24639,15 @@ not UTF-8 and the conversion output contains a nul character, the error
             <type name="gssize" c:type="gssize" />
           </parameter>
           <parameter name="bytes_read" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="bytesRead">
-            <doc xml:space="preserve" filename="glib/gconvert.c" line="1243">location to store the number of bytes in
-                the input string that were successfully converted, or %NULL.
-                Even if the conversion was successful, this may be
-                less than @len if there were partial characters
-                at the end of the input. If the error
-                %G_CONVERT_ERROR_ILLEGAL_SEQUENCE occurs, the value
-                stored will be the byte offset after the last valid
-                input sequence.</doc>
             <type name="gsize" c:type="gsize*" />
+            <doc xml:space="preserve">location to store the number of bytes in the
+input string that were successfully converted, or %NULL.
+Even if the conversion was successful, this may be
+less than the length in bytes of @utf8string if there were partial
+characters at the end of the input. If the error
+%G_CONVERT_ERROR_ILLEGAL_SEQUENCE occurs, the value
+stored will be the byte offset after the last valid
+input sequence.</doc>
           </parameter>
           <parameter name="bytes_written" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="bytesWritten">
             <doc xml:space="preserve" filename="glib/gconvert.c" line="1251">the number of bytes stored in
@@ -24667,26 +24659,33 @@ not UTF-8 and the conversion output contains a nul character, the error
             <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
           </gs:error-parameter>
         </parameters>
+        <doc xml:space="preserve">Converts a string from UTF-8 to the encoding GLib uses for
+filenames. Note that on Windows GLib uses UTF-8 for filenames;
+on other platforms, this function indirectly depends on the
+[current locale](running.html#locale).
+
+The input string shall not contain nul characters. A nul character found
+inside the string will result in error %G_CONVERT_ERROR_ILLEGAL_SEQUENCE.
+If the filename encoding is not UTF-8 and the conversion output contains a
+nul character, the error %G_CONVERT_ERROR_EMBEDDED_NUL is set and the
+function returns %NULL.</doc>
         <gs:managed-parameters>
-          <parameter name="utf8string" transfer-ownership="none" gs:managed-name="utf8string" direction="in">
+          <parameter name="utf8string" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="utf8string" direction="in">
             <doc xml:space="preserve" filename="glib/gconvert.c" line="1240">a UTF-8 encoded string.</doc>
-            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
-            <doc xml:space="preserve" filename="glib/gconvert.c" line="1241">the length of the string, or -1 if the string is
-                nul-terminated.</doc>
-            <type name="gssize" c:type="gssize" />
+            <array length="1" c:type="const gchar*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="bytes_read" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="bytesRead">
-            <doc xml:space="preserve" filename="glib/gconvert.c" line="1243">location to store the number of bytes in
-                the input string that were successfully converted, or %NULL.
-                Even if the conversion was successful, this may be
-                less than @len if there were partial characters
-                at the end of the input. If the error
-                %G_CONVERT_ERROR_ILLEGAL_SEQUENCE occurs, the value
-                stored will be the byte offset after the last valid
-                input sequence.</doc>
             <type name="gsize" c:type="gsize*" />
+            <doc xml:space="preserve">location to store the number of bytes in the
+input string that were successfully converted, or %NULL.
+Even if the conversion was successful, this may be
+less than the length in bytes of @utf8string if there were partial
+characters at the end of the input. If the error
+%G_CONVERT_ERROR_ILLEGAL_SEQUENCE occurs, the value
+stored will be the byte offset after the last valid
+input sequence.</doc>
           </parameter>
           <parameter name="bytes_written" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="bytesWritten">
             <doc xml:space="preserve" filename="glib/gconvert.c" line="1251">the number of bytes stored in

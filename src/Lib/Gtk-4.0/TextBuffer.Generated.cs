@@ -1952,12 +1952,11 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
-        /// Inserts @len bytes of @text at position @iter.
+        /// Inserts @text at position @iter.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @len is -1, @text must be nul-terminated and will be inserted in its
-        /// entirety. Emits the “insert-text” signal; insertion actually occurs
+        /// Emits the “insert-text” signal; insertion actually occurs
         /// in the default handler for the signal. @iter is invalidated when
         /// insertion occurs (because the buffer contents change), but the
         /// default signal handler revalidates it to point to the end of the
@@ -1986,25 +1985,25 @@ namespace GISharp.Lib.Gtk
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="2" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* text,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int len);
-        partial void CheckInsertArgs(GISharp.Lib.Gtk.TextIter iter, string text, int len);
+        partial void CheckInsertArgs(GISharp.Lib.Gtk.TextIter iter, System.ReadOnlySpan<byte> text);
 
-        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string,int)']/*" />
-        public void Insert(GISharp.Lib.Gtk.TextIter iter, string text, int len)
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan&lt;byte&gt;)']/*" />
+        public void Insert(GISharp.Lib.Gtk.TextIter iter, System.ReadOnlySpan<byte> text)
         {
-            System.ArgumentNullException.ThrowIfNull(text, nameof(text));
-            CheckInsertArgs(iter, text, len);
+            CheckInsertArgs(iter, text);
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var len_ = (int)len;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn textMarshaller_ = new();
-            textMarshaller_.FromManaged(text, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var text_ = (byte*)textMarshaller_.ToUnmanaged();
+            scoped GISharp.Runtime.TemporaryUtf8Bytes textCopy_ = new(text, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var text_ = (byte*)textCopy_.Pointer;
+            var len_ = (int)text.Length;
             try
             {
                 gtk_text_buffer_insert(buffer_, iter_, text_, len_);
@@ -2014,8 +2013,14 @@ namespace GISharp.Lib.Gtk
             }
             finally
             {
-                textMarshaller_.Free();
+                textCopy_.Dispose();
             }
+        }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.Insert(GISharp.Lib.Gtk.TextIter,string)']/*" />
+        public void Insert(GISharp.Lib.Gtk.TextIter iter, string text)
+        {
+            Insert(iter, System.Text.Encoding.UTF8.GetBytes(text ?? throw new System.ArgumentNullException(nameof(text))));
         }
 
         /// <summary>
@@ -2043,24 +2048,24 @@ namespace GISharp.Lib.Gtk
         /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="1" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* text,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int len);
-        partial void CheckInsertAtCursorArgs(string text, int len);
+        partial void CheckInsertAtCursorArgs(System.ReadOnlySpan<byte> text);
 
-        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertAtCursor(string,int)']/*" />
-        public void InsertAtCursor(string text, int len)
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertAtCursor(System.ReadOnlySpan&lt;byte&gt;)']/*" />
+        public void InsertAtCursor(System.ReadOnlySpan<byte> text)
         {
-            System.ArgumentNullException.ThrowIfNull(text, nameof(text));
-            CheckInsertAtCursorArgs(text, len);
+            CheckInsertAtCursorArgs(text);
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
-            var len_ = (int)len;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn textMarshaller_ = new();
-            textMarshaller_.FromManaged(text, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var text_ = (byte*)textMarshaller_.ToUnmanaged();
+            scoped GISharp.Runtime.TemporaryUtf8Bytes textCopy_ = new(text, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var text_ = (byte*)textCopy_.Pointer;
+            var len_ = (int)text.Length;
             try
             {
                 gtk_text_buffer_insert_at_cursor(buffer_, text_, len_);
@@ -2069,8 +2074,14 @@ namespace GISharp.Lib.Gtk
             }
             finally
             {
-                textMarshaller_.Free();
+                textCopy_.Dispose();
             }
+        }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertAtCursor(string)']/*" />
+        public void InsertAtCursor(string text)
+        {
+            InsertAtCursor(System.Text.Encoding.UTF8.GetBytes(text ?? throw new System.ArgumentNullException(nameof(text))));
         }
 
         /// <summary>
@@ -2117,7 +2128,9 @@ namespace GISharp.Lib.Gtk
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="2" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* text,
         /* <type name="gint" type="int" /> */
@@ -2126,20 +2139,18 @@ namespace GISharp.Lib.Gtk
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean defaultEditable);
-        partial void CheckInsertInteractiveArgs(GISharp.Lib.Gtk.TextIter iter, string text, int len, bool defaultEditable);
+        partial void CheckInsertInteractiveArgs(GISharp.Lib.Gtk.TextIter iter, System.ReadOnlySpan<byte> text, bool defaultEditable);
 
-        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)']/*" />
-        public bool InsertInteractive(GISharp.Lib.Gtk.TextIter iter, string text, int len, bool defaultEditable)
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan&lt;byte&gt;,bool)']/*" />
+        public bool InsertInteractive(GISharp.Lib.Gtk.TextIter iter, System.ReadOnlySpan<byte> text, bool defaultEditable)
         {
-            System.ArgumentNullException.ThrowIfNull(text, nameof(text));
-            CheckInsertInteractiveArgs(iter, text, len, defaultEditable);
+            CheckInsertInteractiveArgs(iter, text, defaultEditable);
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var len_ = (int)len;
             var defaultEditable_ = GISharp.Runtime.BooleanExtensions.ToBoolean(defaultEditable);
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn textMarshaller_ = new();
-            textMarshaller_.FromManaged(text, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var text_ = (byte*)textMarshaller_.ToUnmanaged();
+            scoped GISharp.Runtime.TemporaryUtf8Bytes textCopy_ = new(text, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var text_ = (byte*)textCopy_.Pointer;
+            var len_ = (int)text.Length;
             try
             {
                 var ret_ = gtk_text_buffer_insert_interactive(buffer_,iter_,text_,len_,defaultEditable_);
@@ -2151,8 +2162,14 @@ namespace GISharp.Lib.Gtk
             }
             finally
             {
-                textMarshaller_.Free();
+                textCopy_.Dispose();
             }
+        }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,bool)']/*" />
+        public bool InsertInteractive(GISharp.Lib.Gtk.TextIter iter, string text, bool defaultEditable)
+        {
+            return InsertInteractive(iter, System.Text.Encoding.UTF8.GetBytes(text ?? throw new System.ArgumentNullException(nameof(text))), defaultEditable);
         }
 
         /// <summary>
@@ -2191,7 +2208,9 @@ namespace GISharp.Lib.Gtk
         /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="1" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* text,
         /* <type name="gint" type="int" /> */
@@ -2200,19 +2219,17 @@ namespace GISharp.Lib.Gtk
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Runtime.Boolean defaultEditable);
-        partial void CheckInsertInteractiveAtCursorArgs(string text, int len, bool defaultEditable);
+        partial void CheckInsertInteractiveAtCursorArgs(System.ReadOnlySpan<byte> text, bool defaultEditable);
 
-        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertInteractiveAtCursor(string,int,bool)']/*" />
-        public bool InsertInteractiveAtCursor(string text, int len, bool defaultEditable)
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertInteractiveAtCursor(System.ReadOnlySpan&lt;byte&gt;,bool)']/*" />
+        public bool InsertInteractiveAtCursor(System.ReadOnlySpan<byte> text, bool defaultEditable)
         {
-            System.ArgumentNullException.ThrowIfNull(text, nameof(text));
-            CheckInsertInteractiveAtCursorArgs(text, len, defaultEditable);
+            CheckInsertInteractiveAtCursorArgs(text, defaultEditable);
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
-            var len_ = (int)len;
             var defaultEditable_ = GISharp.Runtime.BooleanExtensions.ToBoolean(defaultEditable);
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn textMarshaller_ = new();
-            textMarshaller_.FromManaged(text, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var text_ = (byte*)textMarshaller_.ToUnmanaged();
+            scoped GISharp.Runtime.TemporaryUtf8Bytes textCopy_ = new(text, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var text_ = (byte*)textCopy_.Pointer;
+            var len_ = (int)text.Length;
             try
             {
                 var ret_ = gtk_text_buffer_insert_interactive_at_cursor(buffer_,text_,len_,defaultEditable_);
@@ -2223,8 +2240,14 @@ namespace GISharp.Lib.Gtk
             }
             finally
             {
-                textMarshaller_.Free();
+                textCopy_.Dispose();
             }
+        }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertInteractiveAtCursor(string,bool)']/*" />
+        public bool InsertInteractiveAtCursor(string text, bool defaultEditable)
+        {
+            return InsertInteractiveAtCursor(System.Text.Encoding.UTF8.GetBytes(text ?? throw new System.ArgumentNullException(nameof(text))), defaultEditable);
         }
 
         /// <summary>
@@ -2232,8 +2255,8 @@ namespace GISharp.Lib.Gtk
         /// </summary>
         /// <remarks>
         /// <para>
-        /// @markup will be inserted in its entirety and must be nul-terminated
-        /// and valid UTF-8. Emits the [signal@Gtk.TextBuffer::insert-text] signal,
+        /// @markup will be inserted in its entirety and must be valid UTF-8.
+        /// Emits the [signal@Gtk.TextBuffer::insert-text] signal,
         /// possibly multiple times; insertion actually occurs in the default handler
         /// for the signal. @iter will point to the end of the inserted text on return.
         /// </para>
@@ -2245,7 +2268,7 @@ namespace GISharp.Lib.Gtk
         /// location to insert the markup
         /// </param>
         /// <param name="markup">
-        /// a nul-terminated UTF-8 string containing Pango markup
+        /// a UTF-8 string containing Pango markup
         /// </param>
         /// <param name="len">
         /// length of @markup in bytes, or -1
@@ -2260,25 +2283,25 @@ namespace GISharp.Lib.Gtk
         /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.TextIter.UnmanagedStruct* iter,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="2" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* markup,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int len);
-        partial void CheckInsertMarkupArgs(GISharp.Lib.Gtk.TextIter iter, string markup, int len);
+        partial void CheckInsertMarkupArgs(GISharp.Lib.Gtk.TextIter iter, System.ReadOnlySpan<byte> markup);
 
-        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertMarkup(GISharp.Lib.Gtk.TextIter,string,int)']/*" />
-        public void InsertMarkup(GISharp.Lib.Gtk.TextIter iter, string markup, int len)
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertMarkup(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan&lt;byte&gt;)']/*" />
+        public void InsertMarkup(GISharp.Lib.Gtk.TextIter iter, System.ReadOnlySpan<byte> markup)
         {
-            System.ArgumentNullException.ThrowIfNull(markup, nameof(markup));
-            CheckInsertMarkupArgs(iter, markup, len);
+            CheckInsertMarkupArgs(iter, markup);
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             var iter_ = (GISharp.Lib.Gtk.TextIter.UnmanagedStruct*)iter.UnsafeHandle;
-            var len_ = (int)len;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn markupMarshaller_ = new();
-            markupMarshaller_.FromManaged(markup, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var markup_ = (byte*)markupMarshaller_.ToUnmanaged();
+            scoped GISharp.Runtime.TemporaryUtf8Bytes markupCopy_ = new(markup, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var markup_ = (byte*)markupCopy_.Pointer;
+            var len_ = (int)markup.Length;
             try
             {
                 gtk_text_buffer_insert_markup(buffer_, iter_, markup_, len_);
@@ -2288,8 +2311,14 @@ namespace GISharp.Lib.Gtk
             }
             finally
             {
-                markupMarshaller_.Free();
+                markupCopy_.Dispose();
             }
+        }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertMarkup(GISharp.Lib.Gtk.TextIter,string)']/*" />
+        public void InsertMarkup(GISharp.Lib.Gtk.TextIter iter, string markup)
+        {
+            InsertMarkup(iter, System.Text.Encoding.UTF8.GetBytes(markup ?? throw new System.ArgumentNullException(nameof(markup))));
         }
 
         /// <summary>
@@ -3096,7 +3125,6 @@ namespace GISharp.Lib.Gtk
         /// </summary>
         /// <remarks>
         /// <para>
-        /// If @len is -1, @text must be nul-terminated.
         /// @text must be valid UTF-8.
         /// </para>
         /// </remarks>
@@ -3116,24 +3144,24 @@ namespace GISharp.Lib.Gtk
         /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="1" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* text,
         /* <type name="gint" type="int" /> */
         /* transfer-ownership:none direction:in */
         int len);
-        partial void CheckSetTextArgs(string text, int len);
+        partial void CheckSetTextArgs(System.ReadOnlySpan<byte> text);
 
-        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.SetText(string,int)']/*" />
-        public void SetText(string text, int len)
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.SetText(System.ReadOnlySpan&lt;byte&gt;)']/*" />
+        public void SetText(System.ReadOnlySpan<byte> text)
         {
-            System.ArgumentNullException.ThrowIfNull(text, nameof(text));
-            CheckSetTextArgs(text, len);
+            CheckSetTextArgs(text);
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
-            var len_ = (int)len;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn textMarshaller_ = new();
-            textMarshaller_.FromManaged(text, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var text_ = (byte*)textMarshaller_.ToUnmanaged();
+            scoped GISharp.Runtime.TemporaryUtf8Bytes textCopy_ = new(text, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var text_ = (byte*)textCopy_.Pointer;
+            var len_ = (int)text.Length;
             try
             {
                 gtk_text_buffer_set_text(buffer_, text_, len_);
@@ -3142,8 +3170,14 @@ namespace GISharp.Lib.Gtk
             }
             finally
             {
-                textMarshaller_.Free();
+                textCopy_.Dispose();
             }
+        }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.SetText(string)']/*" />
+        public void SetText(string text)
+        {
+            SetText(System.Text.Encoding.UTF8.GetBytes(text ?? throw new System.ArgumentNullException(nameof(text))));
         }
 
         /// <summary>

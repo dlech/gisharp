@@ -8831,41 +8831,38 @@ description, then the program will be aborted.</doc>
           </parameter>
         </gs:managed-parameters>
       </function>
-      <constructor name="new_from_string" c:identifier="gtk_builder_new_from_string" gs:dll-name="gtk-4" gs:managed-name="NewFromString">
-        <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="3214">Parses the UI definition in @string.
-
-If @string is %NULL-terminated, then @length should be -1.
-If @length is not -1, then it is the length of @string.
-
-If there is an error parsing @string then the program will be
-aborted. You should not attempt to parse user interface description
-from untrusted sources.</doc>
+      <function name="new_from_string" c:identifier="gtk_builder_new_from_string" gs:dll-name="gtk-4" gs:managed-name="NewFromString">
         <source-position filename="gtk/gtkbuilder.h" line="174" />
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="3228">a `GtkBuilder` containing the interface described by @string</doc>
           <type name="Builder" c:type="GtkBuilder*" gs:is-pointer="1" />
         </return-value>
         <parameters>
-          <parameter name="string" transfer-ownership="none" gs:managed-name="@string" direction="in">
+          <parameter name="string" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="@string" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="3216">a user interface (XML) description</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="3217">the length of @string, or -1</doc>
             <type name="gssize" c:type="gssize" />
           </parameter>
         </parameters>
+        <doc xml:space="preserve">Parses the UI definition in @string.
+
+If there is an error parsing @string then the program will be
+aborted. You should not attempt to parse user interface description
+from untrusted sources.</doc>
         <gs:managed-parameters>
-          <parameter name="string" transfer-ownership="none" gs:managed-name="@string" direction="in">
+          <parameter name="string" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="@string" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="3216">a user interface (XML) description</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="3217">the length of @string, or -1</doc>
-            <type name="gssize" c:type="gssize" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
         </gs:managed-parameters>
-      </constructor>
+      </function>
       <method name="add_from_file" c:identifier="gtk_builder_add_from_file" throws="1" gs:dll-name="gtk-4" gs:managed-name="AddFromFile">
         <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1373">Parses a file containing a UI definition and merges it with
 the current contents of @builder.
@@ -8979,9 +8976,11 @@ to call g_error().</doc>
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1752">a `GtkBuilder`</doc>
             <type name="Builder" c:type="GtkBuilder*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="buffer" transfer-ownership="none" gs:managed-name="buffer" direction="in">
+          <parameter name="buffer" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="buffer" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1753">the string to parse</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1754">the length of @buffer (may be -1 if @buffer is nul-terminated)</doc>
@@ -8993,13 +8992,11 @@ to call g_error().</doc>
           </gs:error-parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="buffer" transfer-ownership="none" gs:managed-name="buffer" direction="in">
+          <parameter name="buffer" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="buffer" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1753">the string to parse</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1754">the length of @buffer (may be -1 if @buffer is nul-terminated)</doc>
-            <type name="gssize" c:type="gssize" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
         </gs:managed-parameters>
       </method>
@@ -9124,9 +9121,11 @@ its child (for instance a `GtkTreeView` that depends on its
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1810">a `GtkBuilder`</doc>
             <type name="Builder" c:type="GtkBuilder*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="buffer" transfer-ownership="none" gs:managed-name="buffer" direction="in">
+          <parameter name="buffer" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="buffer" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1811">the string to parse</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1812">the length of @buffer (may be -1 if @buffer is nul-terminated)</doc>
@@ -9144,13 +9143,11 @@ its child (for instance a `GtkTreeView` that depends on its
           </gs:error-parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="buffer" transfer-ownership="none" gs:managed-name="buffer" direction="in">
+          <parameter name="buffer" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="buffer" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1811">the string to parse</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1812">the length of @buffer (may be -1 if @buffer is nul-terminated)</doc>
-            <type name="gssize" c:type="gssize" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="object_ids" transfer-ownership="none" gs:managed-name="objectIds" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1813">nul-terminated array of objects to build</doc>
@@ -9271,9 +9268,11 @@ templates are handled by `GtkWidget`.</doc>
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1522">the type that the template is for</doc>
             <type name="GType" c:type="GType" />
           </parameter>
-          <parameter name="buffer" transfer-ownership="none" gs:managed-name="buffer" direction="in">
+          <parameter name="buffer" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="buffer" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1523">the string to parse</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="3" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1524">the length of @buffer (may be -1 if @buffer is nul-terminated)</doc>
@@ -9293,13 +9292,11 @@ templates are handled by `GtkWidget`.</doc>
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1522">the type that the template is for</doc>
             <type name="GType" c:type="GType" />
           </parameter>
-          <parameter name="buffer" transfer-ownership="none" gs:managed-name="buffer" direction="in">
+          <parameter name="buffer" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="buffer" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1523">the string to parse</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtkbuilder.c" line="1524">the length of @buffer (may be -1 if @buffer is nul-terminated)</doc>
-            <type name="gssize" c:type="gssize" />
+            <array length="3" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
         </gs:managed-parameters>
       </method>
@@ -24328,9 +24325,11 @@ This clears any previously loaded information.</doc>
             <doc xml:space="preserve" filename="gtk/gtkcssprovider.c" line="1650">a `GtkCssProvider`</doc>
             <type name="CssProvider" c:type="GtkCssProvider*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="data" transfer-ownership="none" gs:managed-name="data" direction="in">
+          <parameter name="data" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="data" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkcssprovider.c" line="1651">CSS data to be parsed</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkcssprovider.c" line="1652">the length of @data in bytes, or -1 for NUL terminated strings</doc>
@@ -24338,13 +24337,11 @@ This clears any previously loaded information.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="data" transfer-ownership="none" gs:managed-name="data" direction="in">
+          <parameter name="data" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="data" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkcssprovider.c" line="1651">CSS data to be parsed</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtkcssprovider.c" line="1652">the length of @data in bytes, or -1 for NUL terminated strings</doc>
-            <type name="gssize" c:type="gssize" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
         </gs:managed-parameters>
       </method>
@@ -27797,12 +27794,6 @@ after creating the delegate object.</doc>
         </gs:managed-parameters>
       </method>
       <method name="insert_text" c:identifier="gtk_editable_insert_text" gs:dll-name="gtk-4" gs:managed-name="InsertText" gs:extension-method="1">
-        <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="464">Inserts @length bytes of @text into the contents of the
-widget, at position @position.
-
-Note that the position is in characters, not in bytes.
-The function updates @position to point after the newly
-inserted text.</doc>
         <source-position filename="gtk/gtkeditable.h" line="91" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <type name="none" c:type="void" />
@@ -27812,9 +27803,11 @@ inserted text.</doc>
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="466">a `GtkEditable`</doc>
             <type name="Editable" c:type="GtkEditable*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="467">the text to insert</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="468">the length of the text in bytes, or -1</doc>
@@ -27825,18 +27818,21 @@ inserted text.</doc>
             <type name="gint" c:type="int*" />
           </parameter>
         </parameters>
+        <doc xml:space="preserve">Inserts @text into the contents of the widget, at position @position.
+
+Note that the position is in characters, not in bytes.
+The function updates @position to point after the newly
+inserted text.</doc>
         <gs:managed-parameters>
           <instance-parameter name="editable" transfer-ownership="none" gs:managed-name="editable" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="466">a `GtkEditable`</doc>
             <type name="Editable" c:type="GtkEditable*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="length" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="467">the text to insert</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="length" transfer-ownership="none" gs:managed-name="length" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="468">the length of the text in bytes, or -1</doc>
-            <type name="gint" c:type="int" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="position" direction="inout" caller-allocates="0" transfer-ownership="full" gs:managed-name="position">
             <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="469">location of the position text will be inserted at</doc>
@@ -77834,14 +77830,6 @@ Contrast with [method@Gtk.TextBuffer.get_slice].</doc>
         </gs:managed-parameters>
       </method>
       <method name="insert" c:identifier="gtk_text_buffer_insert" gs:dll-name="gtk-4" gs:managed-name="Insert">
-        <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1319">Inserts @len bytes of @text at position @iter.
-
-If @len is -1, @text must be nul-terminated and will be inserted in its
-entirety. Emits the “insert-text” signal; insertion actually occurs
-in the default handler for the signal. @iter is invalidated when
-insertion occurs (because the buffer contents change), but the
-default signal handler revalidates it to point to the end of the
-inserted text.</doc>
         <source-position filename="gtk/gtktextbuffer.h" line="211" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <type name="none" c:type="void" />
@@ -77855,27 +77843,34 @@ inserted text.</doc>
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1322">a position in the buffer</doc>
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1323">text in UTF-8 format</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="2" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1324">length of text in bytes, or -1</doc>
             <type name="gint" c:type="int" />
           </parameter>
         </parameters>
+        <doc xml:space="preserve">Inserts @text at position @iter.
+
+Emits the “insert-text” signal; insertion actually occurs
+in the default handler for the signal. @iter is invalidated when
+insertion occurs (because the buffer contents change), but the
+default signal handler revalidates it to point to the end of the
+inserted text.</doc>
         <gs:managed-parameters>
           <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1322">a position in the buffer</doc>
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1323">text in UTF-8 format</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1324">length of text in bytes, or -1</doc>
-            <type name="gint" c:type="int" />
+            <array length="2" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
         </gs:managed-parameters>
       </method>
@@ -77893,9 +77888,11 @@ using the current cursor position as the insertion point.</doc>
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1351">a `GtkTextBuffer`</doc>
             <type name="TextBuffer" c:type="GtkTextBuffer*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1352">text in UTF-8 format</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1353">length of text, in bytes</doc>
@@ -77903,13 +77900,11 @@ using the current cursor position as the insertion point.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1352">text in UTF-8 format</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1353">length of text, in bytes</doc>
-            <type name="gint" c:type="int" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
         </gs:managed-parameters>
       </method>
@@ -77981,9 +77976,11 @@ result of [method@Gtk.TextView.get_editable] is appropriate here.</doc>
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1379">a position in @buffer</doc>
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1380">some UTF-8 text</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="2" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1381">length of text in bytes, or -1</doc>
@@ -77999,13 +77996,11 @@ result of [method@Gtk.TextView.get_editable] is appropriate here.</doc>
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1379">a position in @buffer</doc>
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1380">some UTF-8 text</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1381">length of text in bytes, or -1</doc>
-            <type name="gint" c:type="int" />
+            <array length="2" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="default_editable" transfer-ownership="none" gs:managed-name="defaultEditable" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1382">default editability of buffer</doc>
@@ -78032,9 +78027,11 @@ result of [method@Gtk.TextView.get_editable] is appropriate here.</doc>
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1421">a `GtkTextBuffer`</doc>
             <type name="TextBuffer" c:type="GtkTextBuffer*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1422">text in UTF-8 format</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1423">length of text in bytes, or -1</doc>
@@ -78046,13 +78043,11 @@ result of [method@Gtk.TextView.get_editable] is appropriate here.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1422">text in UTF-8 format</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1423">length of text in bytes, or -1</doc>
-            <type name="gint" c:type="int" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="default_editable" transfer-ownership="none" gs:managed-name="defaultEditable" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1424">default editability of buffer</doc>
@@ -78061,12 +78056,6 @@ result of [method@Gtk.TextView.get_editable] is appropriate here.</doc>
         </gs:managed-parameters>
       </method>
       <method name="insert_markup" c:identifier="gtk_text_buffer_insert_markup" gs:dll-name="gtk-4" gs:managed-name="InsertMarkup">
-        <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4941">Inserts the text in @markup at position @iter.
-
-@markup will be inserted in its entirety and must be nul-terminated
-and valid UTF-8. Emits the [signal@Gtk.TextBuffer::insert-text] signal,
-possibly multiple times; insertion actually occurs in the default handler
-for the signal. @iter will point to the end of the inserted text on return.</doc>
         <source-position filename="gtk/gtktextbuffer.h" line="261" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <type name="none" c:type="void" />
@@ -78080,27 +78069,33 @@ for the signal. @iter will point to the end of the inserted text on return.</doc
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4944">location to insert the markup</doc>
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="markup" transfer-ownership="none" gs:managed-name="markup" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4945">a nul-terminated UTF-8 string containing Pango markup</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          <parameter name="markup" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="markup" direction="in">
+            <array length="2" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
+            <doc xml:space="preserve">a UTF-8 string containing Pango markup</doc>
           </parameter>
           <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4946">length of @markup in bytes, or -1</doc>
             <type name="gint" c:type="int" />
           </parameter>
         </parameters>
+        <doc xml:space="preserve">Inserts the text in @markup at position @iter.
+
+@markup will be inserted in its entirety and must be valid UTF-8.
+Emits the [signal@Gtk.TextBuffer::insert-text] signal,
+possibly multiple times; insertion actually occurs in the default handler
+for the signal. @iter will point to the end of the inserted text on return.</doc>
         <gs:managed-parameters>
           <parameter name="iter" transfer-ownership="none" gs:managed-name="iter" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4944">location to insert the markup</doc>
             <type name="TextIter" c:type="GtkTextIter*" gs:is-pointer="1" />
           </parameter>
-          <parameter name="markup" transfer-ownership="none" gs:managed-name="markup" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4945">a nul-terminated UTF-8 string containing Pango markup</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="4946">length of @markup in bytes, or -1</doc>
-            <type name="gint" c:type="int" />
+          <parameter name="markup" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="markup" direction="in">
+            <array length="2" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
+            <doc xml:space="preserve">a UTF-8 string containing Pango markup</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
@@ -78714,13 +78709,6 @@ bit flips, the buffer emits the
         </gs:managed-parameters>
       </method>
       <method name="set_text" c:identifier="gtk_text_buffer_set_text" glib:set-property="text" gs:dll-name="gtk-4" gs:managed-name="SetText">
-        <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1208">Deletes current contents of @buffer, and inserts @text instead. This is
-automatically marked as an irreversible action in the undo stack. If you
-wish to mark this action as part of a larger undo operation, call
-[method@TextBuffer.delete] and [method@TextBuffer.insert] directly instead.
-
-If @len is -1, @text must be nul-terminated.
-@text must be valid UTF-8.</doc>
         <source-position filename="gtk/gtktextbuffer.h" line="205" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <type name="none" c:type="void" />
@@ -78730,23 +78718,29 @@ If @len is -1, @text must be nul-terminated.
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1210">a `GtkTextBuffer`</doc>
             <type name="TextBuffer" c:type="GtkTextBuffer*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1211">UTF-8 text to insert</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
           <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1212">length of @text in bytes</doc>
             <type name="gint" c:type="int" />
           </parameter>
         </parameters>
+        <doc xml:space="preserve">Deletes current contents of @buffer, and inserts @text instead. This is
+automatically marked as an irreversible action in the undo stack. If you
+wish to mark this action as part of a larger undo operation, call
+[method@TextBuffer.delete] and [method@TextBuffer.insert] directly instead.
+
+@text must be valid UTF-8.</doc>
         <gs:managed-parameters>
-          <parameter name="text" transfer-ownership="none" gs:managed-name="text" direction="in">
+          <parameter name="text" transfer-ownership="none" gs:utf8-length="len" gs:managed-name="text" direction="in">
             <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1211">UTF-8 text to insert</doc>
-            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
-          </parameter>
-          <parameter name="len" transfer-ownership="none" gs:managed-name="len" direction="in">
-            <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="1212">length of @text in bytes</doc>
-            <type name="gint" c:type="int" />
+            <array length="1" c:type="const char*" gs:is-pointer="1">
+              <type name="guint8" c:type="guint8" />
+            </array>
           </parameter>
         </gs:managed-parameters>
       </method>

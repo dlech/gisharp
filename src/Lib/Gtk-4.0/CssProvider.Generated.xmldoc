@@ -23,7 +23,7 @@ This clears any previously loaded information.
 </param>
 </member>
 
-<member name='CssProvider.LoadFromData(string,int)'>
+<member name='CssProvider.LoadFromData(System.ReadOnlySpan&lt;byte&gt;)'>
 <summary>
 Loads <paramref name="data"/> into this instance.
 </summary>
@@ -35,8 +35,19 @@ This clears any previously loaded information.
 <param name="data">
 CSS data to be parsed
 </param>
-<param name="length">
-the length of <paramref name="data"/> in bytes, or -1 for NUL terminated strings
+</member>
+
+<member name='CssProvider.LoadFromData(string)'>
+<summary>
+Loads <paramref name="data"/> into this instance.
+</summary>
+<remarks>
+<para>
+This clears any previously loaded information.
+</para>
+</remarks>
+<param name="data">
+CSS data to be parsed
 </param>
 </member>
 

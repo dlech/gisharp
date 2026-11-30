@@ -976,8 +976,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
-        /// Inserts @length bytes of @text into the contents of the
-        /// widget, at position @position.
+        /// Inserts @text into the contents of the widget, at position @position.
         /// </summary>
         /// <remarks>
         /// <para>
@@ -1005,7 +1004,9 @@ namespace GISharp.Lib.Gtk
         /* <type name="Editable" type="GtkEditable*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable,
-        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* <array length="1" type="const char*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* text,
         /* <type name="gint" type="int" /> */
@@ -1014,20 +1015,18 @@ namespace GISharp.Lib.Gtk
         /* <type name="gint" type="int*" /> */
         /* direction:inout caller-allocates:0 transfer-ownership:full */
         int* position);
-        static partial void CheckInsertTextArgs(this GISharp.Lib.Gtk.IEditable editable, string text, int length, ref int position);
+        static partial void CheckInsertTextArgs(this GISharp.Lib.Gtk.IEditable editable, System.ReadOnlySpan<byte> text, ref int position);
 
-        /// <include file="Editable.xmldoc" path="declaration/member[@name='Editable.InsertText(GISharp.Lib.Gtk.IEditable,string,int,int)']/*" />
-        public static void InsertText(this GISharp.Lib.Gtk.IEditable editable, string text, int length, ref int position)
+        /// <include file="Editable.xmldoc" path="declaration/member[@name='Editable.InsertText(GISharp.Lib.Gtk.IEditable,System.ReadOnlySpan&lt;byte&gt;,int)']/*" />
+        public static void InsertText(this GISharp.Lib.Gtk.IEditable editable, System.ReadOnlySpan<byte> text, ref int position)
         {
             fixed (int* position_ = &position)
             {
-                System.ArgumentNullException.ThrowIfNull(text, nameof(text));
-                CheckInsertTextArgs(editable, text, length, ref position);
+                CheckInsertTextArgs(editable, text, ref position);
                 var editable_ = (GISharp.Lib.Gtk.Editable.UnmanagedStruct*)editable.UnsafeHandle;
-                var length_ = (int)length;
-                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn textMarshaller_ = new();
-                textMarshaller_.FromManaged(text, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-                var text_ = (byte*)textMarshaller_.ToUnmanaged();
+                scoped GISharp.Runtime.TemporaryUtf8Bytes textCopy_ = new(text, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+                var text_ = (byte*)textCopy_.Pointer;
+                var length_ = (int)text.Length;
                 try
                 {
                     gtk_editable_insert_text(editable_, text_, length_, position_);
@@ -1036,9 +1035,15 @@ namespace GISharp.Lib.Gtk
                 }
                 finally
                 {
-                    textMarshaller_.Free();
+                    textCopy_.Dispose();
                 }
             }
+        }
+
+        /// <include file="Editable.xmldoc" path="declaration/member[@name='Editable.InsertText(GISharp.Lib.Gtk.IEditable,string,int)']/*" />
+        public static void InsertText(this GISharp.Lib.Gtk.IEditable editable, string text, ref int position)
+        {
+            InsertText(editable, System.Text.Encoding.UTF8.GetBytes(text ?? throw new System.ArgumentNullException(nameof(text))), ref position);
         }
 
         /// <summary>

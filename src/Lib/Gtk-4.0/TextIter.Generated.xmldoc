@@ -597,7 +597,7 @@ be editable.
 <para>
 If text inserted at this instance would be editable then the
 user should be allowed to insert text at this instance.
-<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,string,int,bool)"/> uses this function
+<see cref="TextBuffer.InsertInteractive(GISharp.Lib.Gtk.TextIter,System.ReadOnlySpan{byte},bool)"/> uses this function
 to decide whether insertions are allowed at a given position.
 </para>
 </remarks>

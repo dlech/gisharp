@@ -136,11 +136,11 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <remarks>
         /// <para>
-        /// The input string shall not contain nul characters even if the @len
-        /// argument is positive. A nul character found inside the string will result
-        /// in error %G_CONVERT_ERROR_ILLEGAL_SEQUENCE. If the filename encoding is
-        /// not UTF-8 and the conversion output contains a nul character, the error
-        /// %G_CONVERT_ERROR_EMBEDDED_NUL is set and the function returns %NULL.
+        /// The input string shall not contain nul characters. A nul character found
+        /// inside the string will result in error %G_CONVERT_ERROR_ILLEGAL_SEQUENCE.
+        /// If the filename encoding is not UTF-8 and the conversion output contains a
+        /// nul character, the error %G_CONVERT_ERROR_EMBEDDED_NUL is set and the
+        /// function returns %NULL.
         /// </para>
         /// </remarks>
         /// <param name="utf8string">
@@ -151,14 +151,14 @@ namespace GISharp.Lib.GLib
         ///                 nul-terminated.
         /// </param>
         /// <param name="bytesRead">
-        /// location to store the number of bytes in
-        ///                 the input string that were successfully converted, or %NULL.
-        ///                 Even if the conversion was successful, this may be
-        ///                 less than @len if there were partial characters
-        ///                 at the end of the input. If the error
-        ///                 %G_CONVERT_ERROR_ILLEGAL_SEQUENCE occurs, the value
-        ///                 stored will be the byte offset after the last valid
-        ///                 input sequence.
+        /// location to store the number of bytes in the
+        /// input string that were successfully converted, or %NULL.
+        /// Even if the conversion was successful, this may be
+        /// less than the length in bytes of @utf8string if there were partial
+        /// characters at the end of the input. If the error
+        /// %G_CONVERT_ERROR_ILLEGAL_SEQUENCE occurs, the value
+        /// stored will be the byte offset after the last valid
+        /// input sequence.
         /// </param>
         /// <param name="bytesWritten">
         /// the number of bytes stored in
@@ -175,7 +175,9 @@ namespace GISharp.Lib.GLib
         /* <type name="filename" type="gchar*" is-pointer="1" /> */
         /* transfer-ownership:full direction:in */
         private static extern byte* g_filename_from_utf8(
-        /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
+        /* <array length="1" type="const gchar*" is-pointer="1">
+*   <type name="guint8" type="guint8" />
+* </array> */
         /* transfer-ownership:none direction:in */
         byte* utf8string,
         /* <type name="gssize" type="gssize" /> */
@@ -190,17 +192,15 @@ namespace GISharp.Lib.GLib
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        static partial void CheckFromUtf8Args(string utf8string, int len);
+        static partial void CheckFromUtf8Args(System.ReadOnlySpan<byte> utf8string);
 
-        /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.FromUtf8(string,int,int,int)']/*" />
-        public static GISharp.Runtime.Filename FromUtf8(string utf8string, int len, out int bytesRead, out int bytesWritten)
+        /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.FromUtf8(System.ReadOnlySpan&lt;byte&gt;,int,int)']/*" />
+        public static GISharp.Runtime.Filename FromUtf8(System.ReadOnlySpan<byte> utf8string, out int bytesRead, out int bytesWritten)
         {
-            System.ArgumentNullException.ThrowIfNull(utf8string, nameof(utf8string));
-            CheckFromUtf8Args(utf8string, len);
-            var len_ = (nint)len;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn utf8stringMarshaller_ = new();
-            utf8stringMarshaller_.FromManaged(utf8string, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var utf8string_ = (byte*)utf8stringMarshaller_.ToUnmanaged();
+            CheckFromUtf8Args(utf8string);
+            scoped GISharp.Runtime.TemporaryUtf8Bytes utf8stringCopy_ = new(utf8string, stackalloc byte[GISharp.Runtime.TemporaryUtf8Bytes.BufferSize]);
+            var utf8string_ = (byte*)utf8stringCopy_.Pointer;
+            var len_ = (nint)utf8string.Length;
             try
             {
                 nuint bytesRead_;
@@ -221,8 +221,14 @@ namespace GISharp.Lib.GLib
             }
             finally
             {
-                utf8stringMarshaller_.Free();
+                utf8stringCopy_.Dispose();
             }
+        }
+
+        /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.FromUtf8(string,int,int)']/*" />
+        public static GISharp.Runtime.Filename FromUtf8(string utf8string, out int bytesRead, out int bytesWritten)
+        {
+            return FromUtf8(System.Text.Encoding.UTF8.GetBytes(utf8string ?? throw new System.ArgumentNullException(nameof(utf8string))), out bytesRead, out bytesWritten);
         }
 
         /// <summary>

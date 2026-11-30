@@ -848,10 +848,9 @@ a `GtkEditable`
 </param>
 </member>
 
-<member name='Editable.InsertText(GISharp.Lib.Gtk.IEditable,string,int,int)'>
+<member name='Editable.InsertText(GISharp.Lib.Gtk.IEditable,System.ReadOnlySpan&lt;byte&gt;,int)'>
 <summary>
-Inserts <paramref name="length"/> bytes of <paramref name="text"/> into the contents of the
-widget, at position <paramref name="position"/>.
+Inserts <paramref name="text"/> into the contents of the widget, at position <paramref name="position"/>.
 </summary>
 <remarks>
 <para>
@@ -866,8 +865,27 @@ a `GtkEditable`
 <param name="text">
 the text to insert
 </param>
-<param name="length">
-the length of the text in bytes, or -1
+<param name="position">
+location of the position text will be inserted at
+</param>
+</member>
+
+<member name='Editable.InsertText(GISharp.Lib.Gtk.IEditable,string,int)'>
+<summary>
+Inserts <paramref name="text"/> into the contents of the widget, at position <paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+Note that the position is in characters, not in bytes.
+The function updates <paramref name="position"/> to point after the newly
+inserted text.
+</para>
+</remarks>
+<param name="editable">
+a `GtkEditable`
+</param>
+<param name="text">
+the text to insert
 </param>
 <param name="position">
 location of the position text will be inserted at
