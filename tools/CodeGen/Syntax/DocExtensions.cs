@@ -199,25 +199,26 @@ namespace GISharp.CodeGen.Syntax
                             continue;
                         }
 
-                        // if this is an array length parameter
-                        foreach (
-                            var (arrayArg, type) in callable
-                                .Parameters.Select(x => (x, x.Type as Array))
-                                .Where(x => x.Item2?.LengthIndex >= 0)
+                        // if this is an array length parameter (the name of
+                        // the array without @, which would be replaced as a
+                        // parameter, e.g. @string)
+                        if (
+                            callable
+                                .Parameters.Where(x =>
+                                    x.Type is Array { LengthIndex: >= 0 } array
+                                    && callable
+                                        .Parameters.RegularParameters.ElementAt(array.LengthIndex)
+                                        .GirName == p.Value[1..]
+                                )
+                                .FirstOrDefault()
+                            is GIArg arrayArg
                         )
                         {
-                            if (
-                                callable
-                                    .Parameters.RegularParameters.ElementAt(type.LengthIndex)
-                                    .GirName == p.Value[1..]
-                            )
-                            {
-                                builder.Replace(
-                                    p.Value,
-                                    $"the length of <paramref name=\"{arrayArg.ManagedName}\"/>"
-                                );
-                                continue;
-                            }
+                            builder.Replace(
+                                p.Value,
+                                $"the length of <paramref name=\"{arrayArg.ManagedName.Replace("@", "")}\"/>"
+                            );
+                            continue;
                         }
 
                         // this is a regular parameter

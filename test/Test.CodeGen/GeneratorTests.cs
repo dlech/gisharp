@@ -418,6 +418,17 @@ namespace GISharp.Test.CodeGen
                           <parameter name="missing" transfer-ownership="none"><type name="Missing" c:type="TestMissing*"/></parameter>
                         </parameters>
                       </function>
+                      <!-- the length of an array whose name is a keyword in docs -->
+                      <function name="load" c:identifier="test_canvas_load">
+                        <doc xml:space="preserve">Loads @length bytes of @string.</doc>
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="string" transfer-ownership="none">
+                            <array length="1" c:type="const guint8*"><type name="guint8" c:type="guint8"/></array>
+                          </parameter>
+                          <parameter name="length" transfer-ownership="none"><type name="gsize" c:type="gsize"/></parameter>
+                        </parameters>
+                      </function>
                       <function name="parse" c:identifier="test_canvas_parse">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
@@ -518,6 +529,24 @@ namespace GISharp.Test.CodeGen
             Assert.That(
                 method.ReturnValue.GetSpecializedManagedType(),
                 Is.EqualTo("System.ReadOnlySpan<int>")
+            );
+        }
+
+        [Test]
+        public void TestDocOfLengthOfArrayNamedWithKeyword()
+        {
+            var ns = NewNamespace();
+            var canvas = ns.Classes.Single(x => x.GirName == "Canvas");
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var members = strip(Normalize(canvas.GetClassMembers())).Replace("///", "");
+            // (not <paramref name="<paramref name="string"/>"/>)
+            Assert.That(
+                members,
+                Does.Contain(
+                    strip(
+                        "Loads the length of <paramref name=\"string\"/> bytes of <paramref name=\"string\"/>."
+                    )
+                )
             );
         }
 
