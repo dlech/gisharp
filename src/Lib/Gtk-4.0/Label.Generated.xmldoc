@@ -12,7 +12,7 @@ positioned.
 </para>
 <para>
 This function is intended for use in a <see cref="Label.ActivateLinkSignal"/>
-handler or for use in a <c>Gtk.Widget::query-tooltip</c> handler.
+handler or for use in a <see cref="Widget.QueryTooltipSignal"/> handler.
 </para>
 </remarks>
 </member>

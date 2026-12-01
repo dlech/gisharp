@@ -230,7 +230,7 @@ Used to advertise and negotiate the format of content.
 <para>
 You will encounter `GdkContentFormats` when interacting with objects
 controlling operations that pass data between different widgets, window
-or application, like <c>Gdk.Drag</c>, <c>Gdk.Drop</c>,
+or application, like <see cref="Drag"/>, <see cref="Drop"/>,
 <see cref="Clipboard"/> or <see cref="ContentProvider"/>.
 </para>
 <para>

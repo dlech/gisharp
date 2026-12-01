@@ -11,6 +11,28 @@ The default value is %GDK_ACTION_NONE.
 </remarks>
 </member>
 
+<member name='DropTarget.CurrentDrop'>
+<summary>
+Gets the currently handled drop operation.
+</summary>
+<remarks>
+<para>
+If no drop operation is going on, <c>null</c> is returned.
+</para>
+</remarks>
+</member>
+
+<member name='DropTarget.Drop'>
+<summary>
+Gets the currently handled drop operation.
+</summary>
+<remarks>
+<para>
+If no drop operation is going on, <c>null</c> is returned.
+</para>
+</remarks>
+</member>
+
 <member name='DropTarget.Formats'>
 <summary>
 Gets the data formats that this drop target accepts.
@@ -62,6 +84,45 @@ The supported type or %G_TYPE_INVALID
 <param name="actions">
 the supported actions
 </param>
+</member>
+
+<member name='AcceptSignalHandler'>
+<summary>
+Emitted on the drop site when a drop operation is about to begin.
+</summary>
+<remarks>
+<para>
+If the drop is not accepted, <c>false</c> will be returned and the drop target
+will ignore the drop. If <c>true</c> is returned, the drop is accepted for now
+but may be rejected later via a call to <see cref="DropTarget.Reject()"/>
+or ultimately by returning <c>false</c> from a <see cref="DropTarget.DropSignal"/>
+handler.
+</para>
+<para>
+The default handler for this signal decides whether to accept the drop
+based on the formats provided by the <paramref name="drop"/>.
+</para>
+<para>
+If the decision whether the drop will be accepted or rejected depends
+on the data, this function should return <c>true</c>, the
+<see cref="DropTarget.Preload"/> property should be set and the value
+should be inspected via the ::notify:value signal, calling
+<see cref="DropTarget.Reject()"/> if required.
+</para>
+</remarks>
+<param name="dropTarget">
+the instance on which the signal was invoked
+</param>
+<param name="drop">
+the `GdkDrop`
+</param>
+<returns>
+<c>true</c> if <paramref name="drop"/> is accepted
+</returns>
+</member>
+
+<member name='DropTarget.AcceptSignal'>
+<seealso cref="AcceptSignalHandler"/>
 </member>
 
 <member name='DropSignalHandler'>
@@ -177,7 +238,7 @@ Rejects the ongoing drop operation.
 </summary>
 <remarks>
 <para>
-If no drop operation is ongoing, i.e when <c>Gtk.DropTarget:current-drop</c>
+If no drop operation is ongoing, i.e when <see cref="DropTarget.CurrentDrop"/>
 is <c>null</c>, this function does nothing.
 </para>
 <para>
@@ -249,7 +310,7 @@ my_widget_init (MyWidget *self)
 `GtkDropTarget` supports more options, such as:
 </para>
 <para>
- * rejecting potential drops via the <c>Gtk.DropTarget::accept</c> signal
+ * rejecting potential drops via the <see cref="DropTarget.AcceptSignal"/> signal
    and the <see cref="DropTarget.Reject()"/> function to let other drop
    targets handle the drop
  * tracking an ongoing drag operation before the drop via the

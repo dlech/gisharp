@@ -35,10 +35,10 @@ namespace GISharp.Lib.Gtk
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, void> ModifiedChanged;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.MarkSet']/*" />
-            public readonly System.IntPtr MarkSet;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextMark.UnmanagedStruct*, void> MarkSet;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.MarkDeleted']/*" />
-            public readonly System.IntPtr MarkDeleted;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextMark.UnmanagedStruct*, void> MarkDeleted;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.ApplyTag']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, void> ApplyTag;
@@ -88,6 +88,10 @@ namespace GISharp.Lib.Gtk
             RegisterVirtualMethod(changedOffset, ChangedMarshal.Create);
             int modifiedChangedOffset = (int)((byte*)&layout.ModifiedChanged - (byte*)&layout);
             RegisterVirtualMethod(modifiedChangedOffset, ModifiedChangedMarshal.Create);
+            int markSetOffset = (int)((byte*)&layout.MarkSet - (byte*)&layout);
+            RegisterVirtualMethod(markSetOffset, MarkSetMarshal.Create);
+            int markDeletedOffset = (int)((byte*)&layout.MarkDeleted - (byte*)&layout);
+            RegisterVirtualMethod(markDeletedOffset, MarkDeletedMarshal.Create);
             int applyTagOffset = (int)((byte*)&layout.ApplyTag - (byte*)&layout);
             RegisterVirtualMethod(applyTagOffset, ApplyTagMarshal.Create);
             int removeTagOffset = (int)((byte*)&layout.RemoveTag - (byte*)&layout);
@@ -343,6 +347,104 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
                 }
 
                 return unmanagedModifiedChanged;
+            }
+        }
+
+        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_MarkSet']/*" />
+        public delegate void _MarkSet(in GISharp.Lib.Gtk.TextIter location, GISharp.Lib.Gtk.TextMark mark);
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate void UnmanagedMarkSet(
+/* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+/* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.TextIter* location,
+/* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
+
+        /// <summary>
+        /// Class for marshalling <see cref="_MarkSet"/> methods.
+        /// </summary>
+        public static unsafe class MarkSetMarshal
+        {
+            /// <summary>
+            /// Creates an unmanaged delegate from a managed delegate.
+            /// </summary>
+            public static UnmanagedMarkSet Create(System.Reflection.MethodInfo methodInfo)
+            {
+                void unmanagedMarkSet(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark_)
+                {
+                    try
+                    {
+                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                        ref var location = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(location_);
+                        var mark = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)mark_, GISharp.Runtime.Transfer.None)!;
+                        var doMarkSet = (_MarkSet)methodInfo.CreateDelegate(typeof(_MarkSet), buffer);
+                        doMarkSet(location, mark);
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                    }
+                }
+
+                return unmanagedMarkSet;
+            }
+        }
+
+        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_MarkDeleted']/*" />
+        public delegate void _MarkDeleted(GISharp.Lib.Gtk.TextMark mark);
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate void UnmanagedMarkDeleted(
+/* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+/* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
+
+        /// <summary>
+        /// Class for marshalling <see cref="_MarkDeleted"/> methods.
+        /// </summary>
+        public static unsafe class MarkDeletedMarshal
+        {
+            /// <summary>
+            /// Creates an unmanaged delegate from a managed delegate.
+            /// </summary>
+            public static UnmanagedMarkDeleted Create(System.Reflection.MethodInfo methodInfo)
+            {
+                void unmanagedMarkDeleted(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark_)
+                {
+                    try
+                    {
+                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                        var mark = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)mark_, GISharp.Runtime.Transfer.None)!;
+                        var doMarkDeleted = (_MarkDeleted)methodInfo.CreateDelegate(typeof(_MarkDeleted), buffer);
+                        doMarkDeleted(mark);
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                    }
+                }
+
+                return unmanagedMarkDeleted;
             }
         }
 

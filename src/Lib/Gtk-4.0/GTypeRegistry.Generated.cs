@@ -227,6 +227,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkTextDirection", typeof(GISharp.Lib.Gtk.TextDirection), static () => GISharp.Lib.Gtk.TextDirectionExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTextExtendSelection", typeof(GISharp.Lib.Gtk.TextExtendSelection), static () => GISharp.Lib.Gtk.TextExtendSelectionExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTextIter", typeof(GISharp.Lib.Gtk.TextIter), static () => GISharp.Lib.Gtk.TextIter._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GtkTextMark", typeof(GISharp.Lib.Gtk.TextMark), static () => GISharp.Lib.Gtk.TextMark._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TextMark(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTextSearchFlags", typeof(GISharp.Lib.Gtk.TextSearchFlags), static () => GISharp.Lib.Gtk.TextSearchFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTextTag", typeof(GISharp.Lib.Gtk.TextTag), static () => GISharp.Lib.Gtk.TextTag._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TextTag(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTextTagTable", typeof(GISharp.Lib.Gtk.TextTagTable), static () => GISharp.Lib.Gtk.TextTagTable._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TextTagTable(handle, ownership));
@@ -234,6 +235,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkTextViewLayer", typeof(GISharp.Lib.Gtk.TextViewLayer), static () => GISharp.Lib.Gtk.TextViewLayerExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTextWindowType", typeof(GISharp.Lib.Gtk.TextWindowType), static () => GISharp.Lib.Gtk.TextWindowTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkToggleButton", typeof(GISharp.Lib.Gtk.ToggleButton), static () => GISharp.Lib.Gtk.ToggleButton._GType, static (handle, ownership) => new GISharp.Lib.Gtk.ToggleButton(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GtkTooltip", typeof(GISharp.Lib.Gtk.Tooltip), static () => GISharp.Lib.Gtk.Tooltip._GType, static (handle, ownership) => new GISharp.Lib.Gtk.Tooltip(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTreeDragDest", typeof(GISharp.Lib.Gtk.ITreeDragDest), static () => GISharp.Lib.Gtk.ITreeDragDest._GType, static (handle, ownership) => new GISharp.Lib.Gtk.ITreeDragDest.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTreeDragSource", typeof(GISharp.Lib.Gtk.ITreeDragSource), static () => GISharp.Lib.Gtk.ITreeDragSource._GType, static (handle, ownership) => new GISharp.Lib.Gtk.ITreeDragSource.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTreeIter", typeof(GISharp.Lib.Gtk.TreeIter), static () => GISharp.Lib.Gtk.TreeIter._GType, null);

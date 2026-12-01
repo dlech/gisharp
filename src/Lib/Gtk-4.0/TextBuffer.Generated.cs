@@ -52,6 +52,9 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("has-selection")]
         public bool HasSelection { get => GetHasSelection(); }
 
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertMark']/*" />
+        public GISharp.Lib.Gtk.TextMark InsertMark { get => GetInsertMark(); }
+
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.LineCount']/*" />
         public int LineCount { get => GetLineCount(); }
 
@@ -60,6 +63,9 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.Modified']/*" />
         public bool Modified { get => GetModified(); set => SetModified(value); }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.SelectionBound']/*" />
+        public GISharp.Lib.Gtk.TextMark SelectionBound { get => GetSelectionBound(); }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.SelectionContent']/*" />
         public GISharp.Lib.Gdk.ContentProvider SelectionContent { get => GetSelectionContent(); }
@@ -279,6 +285,55 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='MarkDeletedSignalHandler']/*" />
+        public delegate void MarkDeletedSignalHandler(GISharp.Lib.Gtk.TextBuffer textBuffer, GISharp.Lib.Gtk.TextMark mark);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.MarkDeletedSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("mark-deleted", When = GISharp.Runtime.EmissionStage.Last)]
+        public event MarkDeletedSignalHandler MarkDeletedSignal { add => AddEventSignalHandler("mark-deleted", value); remove => RemoveEventSignalHandler("mark-deleted", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedMarkDeletedSignalHandler(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* textBuffer_, GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark_, System.IntPtr userData_)
+        {
+            try
+            {
+                var textBuffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)textBuffer_, GISharp.Runtime.Transfer.None)!;
+                var mark = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)mark_, GISharp.Runtime.Transfer.None)!;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((MarkDeletedSignalHandler)userData.Callback)(textBuffer, mark);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='MarkSetSignalHandler']/*" />
+        public delegate void MarkSetSignalHandler(GISharp.Lib.Gtk.TextBuffer textBuffer, in GISharp.Lib.Gtk.TextIter location, GISharp.Lib.Gtk.TextMark mark);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.MarkSetSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("mark-set", When = GISharp.Runtime.EmissionStage.Last)]
+        public event MarkSetSignalHandler MarkSetSignal { add => AddEventSignalHandler("mark-set", value); remove => RemoveEventSignalHandler("mark-set", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedMarkSetSignalHandler(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* textBuffer_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark_, System.IntPtr userData_)
+        {
+            try
+            {
+                var textBuffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)textBuffer_, GISharp.Runtime.Transfer.None)!;
+                ref var location = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(location_);
+                var mark = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)mark_, GISharp.Runtime.Transfer.None)!;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((MarkSetSignalHandler)userData.Callback)(textBuffer, location, mark);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='ModifiedChangedSignalHandler']/*" />
         public delegate void ModifiedChangedSignalHandler(GISharp.Lib.Gtk.TextBuffer textBuffer);
 
@@ -402,6 +457,60 @@ namespace GISharp.Lib.Gtk
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_text_buffer_get_type();
+
+        /// <summary>
+        /// Adds the mark at position @where.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The mark must not be added to another buffer, and if its name
+        /// is not %NULL then there must not be another mark in the buffer
+        /// with the same name.
+        /// </para>
+        /// <para>
+        /// Emits the [signal@Gtk.TextBuffer::mark-set] signal as notification
+        /// of the mark's initial placement.
+        /// </para>
+        /// </remarks>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <param name="mark">
+        /// the mark to add
+        /// </param>
+        /// <param name="where">
+        /// location to place mark
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_buffer_add_mark(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark,
+        /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextIter* where);
+        partial void CheckAddMarkArgs(GISharp.Lib.Gtk.TextMark mark, in GISharp.Lib.Gtk.TextIter where);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.AddMark(GISharp.Lib.Gtk.TextMark,GISharp.Lib.Gtk.TextIter)']/*" />
+        public void AddMark(GISharp.Lib.Gtk.TextMark mark, in GISharp.Lib.Gtk.TextIter where)
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* where_ = &where)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in where, nameof(where));
+                CheckAddMarkArgs(mark, where);
+                var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+                var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
+                gtk_text_buffer_add_mark(buffer_, mark_, where_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(mark);
+            }
+        }
 
         /// <summary>
         /// Adds @clipboard to the list of clipboards in which the selection
@@ -760,6 +869,92 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Creates a mark at position @where.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @mark_name is %NULL, the mark is anonymous; otherwise, the mark
+        /// can be retrieved by name using [method@Gtk.TextBuffer.get_mark].
+        /// If a mark has left gravity, and text is inserted at the mark’s
+        /// current location, the mark will be moved to the left of the
+        /// newly-inserted text. If the mark has right gravity
+        /// (@left_gravity = %FALSE), the mark will end up on the right of
+        /// newly-inserted text. The standard left-to-right cursor is a mark
+        /// with right gravity (when you type, the cursor stays on the right
+        /// side of the text you’re typing).
+        /// </para>
+        /// <para>
+        /// The caller of this function does not own a
+        /// reference to the returned `GtkTextMark`, so you can ignore the
+        /// return value if you like. Marks are owned by the buffer and go
+        /// away when the buffer does.
+        /// </para>
+        /// <para>
+        /// Emits the [signal@Gtk.TextBuffer::mark-set] signal as notification
+        /// of the mark's initial placement.
+        /// </para>
+        /// </remarks>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <param name="markName">
+        /// name for mark
+        /// </param>
+        /// <param name="where">
+        /// location to place mark
+        /// </param>
+        /// <param name="leftGravity">
+        /// whether the mark has left gravity
+        /// </param>
+        /// <returns>
+        /// the new `GtkTextMark` object
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.TextMark.UnmanagedStruct* gtk_text_buffer_create_mark(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        byte* markName,
+        /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextIter* where,
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Runtime.Boolean leftGravity);
+        partial void CheckCreateMarkArgs(string? markName, in GISharp.Lib.Gtk.TextIter where, bool leftGravity);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.CreateMark(string?,GISharp.Lib.Gtk.TextIter,bool)']/*" />
+        public GISharp.Lib.Gtk.TextMark CreateMark(string? markName, in GISharp.Lib.Gtk.TextIter where, bool leftGravity)
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* where_ = &where)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in where, nameof(where));
+                CheckCreateMarkArgs(markName, where, leftGravity);
+                var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+                var leftGravity_ = GISharp.Runtime.BooleanExtensions.ToBoolean(leftGravity);
+                scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn markNameMarshaller_ = new();
+                markNameMarshaller_.FromManaged(markName, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                var markName_ = (byte*)markNameMarshaller_.ToUnmanaged();
+                try
+                {
+                    var ret_ = gtk_text_buffer_create_mark(buffer_,markName_,where_,leftGravity_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    var ret = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+                    System.GC.KeepAlive(this);
+                    return ret;
+                }
+                finally
+                {
+                    markNameMarshaller_.Free();
+                }
+            }
+        }
+
+        /// <summary>
         /// Copies the currently-selected text to a clipboard,
         /// then deletes said text if it’s editable.
         /// </summary>
@@ -921,6 +1116,54 @@ namespace GISharp.Lib.Gtk
                     return ret;
                 }
             }
+        }
+
+        /// <summary>
+        /// Deletes @mark, so that it’s no longer located anywhere in the
+        /// buffer.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Removes the reference the buffer holds to the mark, so if
+        /// you haven’t called g_object_ref() on the mark, it will be freed.
+        /// Even if the mark isn’t freed, most operations on @mark become
+        /// invalid, until it gets added to a buffer again with
+        /// [method@Gtk.TextBuffer.add_mark]. Use [method@Gtk.TextMark.get_deleted]
+        /// to find out if a mark has been removed from its buffer.
+        /// </para>
+        /// <para>
+        /// The [signal@Gtk.TextBuffer::mark-deleted] signal will be emitted as
+        /// notification after the mark is deleted.
+        /// </para>
+        /// </remarks>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <param name="mark">
+        /// a `GtkTextMark` in @buffer
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_buffer_delete_mark(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
+        partial void CheckDeleteMarkArgs(GISharp.Lib.Gtk.TextMark mark);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DeleteMark(GISharp.Lib.Gtk.TextMark)']/*" />
+        public void DeleteMark(GISharp.Lib.Gtk.TextMark mark)
+        {
+            CheckDeleteMarkArgs(mark);
+            var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+            var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
+            gtk_text_buffer_delete_mark(buffer_, mark_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(mark);
         }
 
         /// <summary>
@@ -1348,6 +1591,42 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Returns the mark that represents the cursor (insertion point).
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Equivalent to calling [method@Gtk.TextBuffer.get_mark]
+        /// to get the mark named “insert”, but very slightly more
+        /// efficient, and involves less typing.
+        /// </para>
+        /// </remarks>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <returns>
+        /// insertion point mark
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.TextMark.UnmanagedStruct* gtk_text_buffer_get_insert(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
+        partial void CheckGetInsertMarkArgs();
+
+        private GISharp.Lib.Gtk.TextMark GetInsertMark()
+        {
+            CheckGetInsertMarkArgs();
+            var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_text_buffer_get_insert(buffer_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Initializes @iter to the start of the given line.
         /// </summary>
         /// <remarks>
@@ -1531,6 +1810,49 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Initializes @iter with the current position of @mark.
+        /// </summary>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <param name="iter">
+        /// iterator to initialize
+        /// </param>
+        /// <param name="mark">
+        /// a `GtkTextMark` in @buffer
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_buffer_get_iter_at_mark(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+        /* <type name="TextIter" type="GtkTextIter*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gtk.TextIter* iter,
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
+        partial void CheckGetIterAtMarkArgs(GISharp.Lib.Gtk.TextMark mark);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.GetIterAtMark(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextMark)']/*" />
+        public void GetIterAtMark(out GISharp.Lib.Gtk.TextIter iter, GISharp.Lib.Gtk.TextMark mark)
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* iter_ = &iter)
+            {
+                CheckGetIterAtMarkArgs(mark);
+                var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
+                gtk_text_buffer_get_iter_at_mark(buffer_, iter_, mark_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(mark);
+            }
+        }
+
+        /// <summary>
         /// Initializes @iter to a position @char_offset chars from the start
         /// of the entire buffer.
         /// </summary>
@@ -1615,6 +1937,54 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Returns the mark named @name in buffer @buffer, or %NULL if no such
+        /// mark exists in the buffer.
+        /// </summary>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <param name="name">
+        /// a mark name
+        /// </param>
+        /// <returns>
+        /// a `GtkTextMark`
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gtk.TextMark.UnmanagedStruct* gtk_text_buffer_get_mark(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* name);
+        partial void CheckGetMarkArgs(string name);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.GetMark(string)']/*" />
+        public GISharp.Lib.Gtk.TextMark? GetMark(string name)
+        {
+            System.ArgumentNullException.ThrowIfNull(name, nameof(name));
+            CheckGetMarkArgs(name);
+            var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn nameMarshaller_ = new();
+            nameMarshaller_.FromManaged(name, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var name_ = (byte*)nameMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = gtk_text_buffer_get_mark(buffer_,name_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                nameMarshaller_.Free();
+            }
+        }
+
+        /// <summary>
         /// Gets the maximum number of undo levels to perform.
         /// </summary>
         /// <remarks>
@@ -1682,6 +2052,50 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_text_buffer_get_modified(buffer_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Returns the mark that represents the selection bound.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Equivalent to calling [method@Gtk.TextBuffer.get_mark]
+        /// to get the mark named “selection_bound”, but very slightly
+        /// more efficient, and involves less typing.
+        /// </para>
+        /// <para>
+        /// The currently-selected text in @buffer is the region between the
+        /// “selection_bound” and “insert” marks. If “selection_bound” and
+        /// “insert” are in the same place, then there is no current selection.
+        /// [method@Gtk.TextBuffer.get_selection_bounds] is another convenient
+        /// function for handling the selection, if you just want to know whether
+        /// there’s a selection and what its bounds are.
+        /// </para>
+        /// </remarks>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <returns>
+        /// selection bound mark
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.TextMark.UnmanagedStruct* gtk_text_buffer_get_selection_bound(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
+        partial void CheckGetSelectionBoundArgs();
+
+        private GISharp.Lib.Gtk.TextMark GetSelectionBound()
+        {
+            CheckGetSelectionBoundArgs();
+            var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_text_buffer_get_selection_bound(buffer_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -2564,6 +2978,55 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Moves @mark to the new location @where.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Emits the [signal@Gtk.TextBuffer::mark-set] signal
+        /// as notification of the move.
+        /// </para>
+        /// </remarks>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <param name="mark">
+        /// a `GtkTextMark`
+        /// </param>
+        /// <param name="where">
+        /// new location for @mark in @buffer
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_buffer_move_mark(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark,
+        /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextIter* where);
+        partial void CheckMoveMarkArgs(GISharp.Lib.Gtk.TextMark mark, in GISharp.Lib.Gtk.TextIter where);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.MoveMark(GISharp.Lib.Gtk.TextMark,GISharp.Lib.Gtk.TextIter)']/*" />
+        public void MoveMark(GISharp.Lib.Gtk.TextMark mark, in GISharp.Lib.Gtk.TextIter where)
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* where_ = &where)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in where, nameof(where));
+                CheckMoveMarkArgs(mark, where);
+                var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+                var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
+                gtk_text_buffer_move_mark(buffer_, mark_, where_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(mark);
+            }
+        }
+
+        /// <summary>
         /// Moves the mark named @name (which must exist) to location @where.
         /// </summary>
         /// <remarks>
@@ -3388,6 +3851,34 @@ namespace GISharp.Lib.Gtk
                 {
                     newTextMarshaller_.Free();
                 }
+            }
+        }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoMarkDeleted(GISharp.Lib.Gtk.TextMark)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedMarkDeleted))]
+        protected virtual void DoMarkDeleted(GISharp.Lib.Gtk.TextMark mark)
+        {
+            var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+            var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
+            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedMarkDeleted>(_GType)!(buffer_, mark_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(mark);
+        }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoMarkSet(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextMark)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedMarkSet))]
+        protected virtual void DoMarkSet(in GISharp.Lib.Gtk.TextIter location, GISharp.Lib.Gtk.TextMark mark)
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* location_ = &location)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in location, nameof(location));
+                var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+                var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
+                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedMarkSet>(_GType)!(buffer_, location_, mark_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(mark);
             }
         }
 

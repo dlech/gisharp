@@ -118,6 +118,22 @@ The first character on the line has offset 0.
 </remarks>
 </member>
 
+<member name='TextIter.Marks'>
+<summary>
+Returns a list of all `GtkTextMark` at this location.
+</summary>
+<remarks>
+<para>
+Because marks are not iterable (they don’t take up any "space"
+in the buffer, they are just marks in between iterable locations),
+multiple marks can exist in the same place.
+</para>
+<para>
+The returned list is not in any meaningful order.
+</para>
+</remarks>
+</member>
+
 <member name='TextIter.Offset'>
 <summary>
 Returns the character offset of an iterator.

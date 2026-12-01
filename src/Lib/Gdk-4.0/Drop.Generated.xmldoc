@@ -1,0 +1,154 @@
+<declaration>
+
+<member name='Drop.Actions'>
+<summary>
+Returns the possible actions for this `GdkDrop`.
+</summary>
+<remarks>
+<para>
+If this value contains multiple actions - i.e.
+<c>Gdk.DragAction.is_unique</c> returns false for the result -
+<see cref="Drop.Finish(GISharp.Lib.Gdk.DragAction)"/> must choose the action to use when
+accepting the drop. This will only happen if you passed
+`GDK_ACTION_ASK` as one of the possible actions in
+<see cref="Drop.Status(GISharp.Lib.Gdk.DragAction,GISharp.Lib.Gdk.DragAction)"/>. `GDK_ACTION_ASK` itself will not
+be included in the actions returned by this function.
+</para>
+<para>
+This value may change over the lifetime of the <see cref="Drop"/>
+both as a response to source side actions as well as to calls to
+<see cref="Drop.Status(GISharp.Lib.Gdk.DragAction,GISharp.Lib.Gdk.DragAction)"/> or <see cref="Drop.Finish(GISharp.Lib.Gdk.DragAction)"/>. The source
+side will not change this value anymore once a drop has started.
+</para>
+<para>
+The default value is <see cref="DragAction.Copy"/> | <see cref="DragAction.Move"/> | <see cref="DragAction.Link"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Drop.Display'>
+<summary>
+Gets the `GdkDisplay` that this instance was created for.
+</summary>
+</member>
+
+<member name='Drop.Drag'>
+<summary>
+If this is an in-app drag-and-drop operation, returns the `GdkDrag`
+that corresponds to this drop.
+</summary>
+<remarks>
+<para>
+If it is not, `NULL` is returned.
+</para>
+</remarks>
+</member>
+
+<member name='Drop.Formats'>
+<summary>
+Returns the `GdkContentFormats` that the drop offers the data
+to be read in.
+</summary>
+</member>
+
+<member name='Drop.Surface'>
+<summary>
+Returns the `GdkSurface` performing the drop.
+</summary>
+</member>
+
+<member name='Drop.Finish(GISharp.Lib.Gdk.DragAction)'>
+<summary>
+Ends the drag operation after a drop.
+</summary>
+<remarks>
+<para>
+The <paramref name="action"/> must be a single action selected from the actions
+available via <see cref="Drop.Actions"/>.
+</para>
+</remarks>
+<param name="action">
+the action performed by the destination or `GDK_ACTION_NONE` if the
+  drop failed
+</param>
+</member>
+
+<member name='Drop.ReadValueAsync(GISharp.Runtime.GType,int,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Asynchronously request the drag operation's contents converted
+to the given <paramref name="type"/>.
+</summary>
+<remarks>
+<para>
+For local drag-and-drop operations that are available in the given
+`GType`, the value will be copied directly. Otherwise, GDK will
+try to use <c>Gdk.content_deserialize_async</c> to convert the data.
+</para>
+</remarks>
+<param name="type">
+a `GType` to read
+</param>
+<param name="ioPriority">
+the I/O priority of the request.
+</param>
+<param name="cancellable">
+optional `GCancellable` object, <c>null</c> to ignore.
+</param>
+</member>
+
+<member name='Drop.Status(GISharp.Lib.Gdk.DragAction,GISharp.Lib.Gdk.DragAction)'>
+<summary>
+Selects all actions that are potentially supported by the destination.
+</summary>
+<remarks>
+<para>
+When calling this function, do not restrict the passed in actions to
+the ones provided by <see cref="Drop.Actions"/>. Those actions may
+change in the future, even depending on the actions you provide here.
+</para>
+<para>
+The <paramref name="preferred"/> action is a hint to the drag-and-drop mechanism about which
+action to use when multiple actions are possible.
+</para>
+<para>
+This function should be called by drag destinations in response to
+`GDK_DRAG_ENTER` or `GDK_DRAG_MOTION` events. If the destination does
+not yet know the exact actions it supports, it should set any possible
+actions first and then later call this function again.
+</para>
+</remarks>
+<param name="actions">
+Supported actions of the destination, or `GDK_ACTION_NONE` to
+   indicate that a drop will not be accepted
+</param>
+<param name="preferred">
+A unique action that's a member of <paramref name="actions"/> indicating the
+   preferred action
+</param>
+</member>
+
+<member name='Drop'>
+<summary>
+Represents the target of an ongoing DND operation.
+</summary>
+<remarks>
+<para>
+Possible drop sites get informed about the status of the ongoing drag
+operation with events of type `GDK_DRAG_ENTER`, `GDK_DRAG_LEAVE`,
+`GDK_DRAG_MOTION` and `GDK_DROP_START`. The `GdkDrop` object can be obtained
+from these <c>Gdk.Event</c> types using <c>Gdk.DNDEvent.get_drop</c>.
+</para>
+<para>
+The actual data transfer is initiated from the target side via an async
+read, using one of the `GdkDrop` methods for this purpose:
+<c>Gdk.Drop.read_async</c> or <see cref="Drop.ReadValueAsync(GISharp.Runtime.GType,int,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+<para>
+GTK provides a higher level abstraction based on top of these functions,
+and so they are not normally needed in GTK applications. See the
+"Drag and Drop" section of the GTK documentation for more information.
+</para>
+</remarks>
+</member>
+
+</declaration>

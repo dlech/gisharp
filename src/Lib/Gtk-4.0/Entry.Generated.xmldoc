@@ -477,7 +477,7 @@ Finds the icon at the given position and return its index.
 The position’s coordinates are relative to this instance’s
 top left corner. If <paramref name="x"/>, <paramref name="y"/> doesn’t lie inside an icon,
 -1 is returned. This function is intended for use in a
-<c>Gtk.Widget::query-tooltip</c> signal handler.
+<see cref="Widget.QueryTooltipSignal"/> signal handler.
 </para>
 </remarks>
 <param name="x">

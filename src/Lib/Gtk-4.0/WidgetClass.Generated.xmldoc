@@ -284,6 +284,9 @@ Vfunc for <see cref="Widget.Contains(double,double)"/>.
 <member name='_KeynavFailed'>
 </member>
 
+<member name='_QueryTooltip'>
+</member>
+
 <member name='_SystemSettingChanged'>
 </member>
 

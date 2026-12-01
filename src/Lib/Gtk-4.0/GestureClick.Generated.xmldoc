@@ -72,6 +72,39 @@ the instance on which the signal was invoked
 <seealso cref="StoppedSignalHandler"/>
 </member>
 
+<member name='UnpairedReleaseSignalHandler'>
+<summary>
+Emitted whenever the gesture receives a release
+event that had no previous corresponding press.
+</summary>
+<remarks>
+<para>
+Due to implicit grabs, this can only happen on situations
+where input is grabbed elsewhere mid-press or the pressed
+widget voluntarily relinquishes its implicit grab.
+</para>
+</remarks>
+<param name="gestureClick">
+the instance on which the signal was invoked
+</param>
+<param name="x">
+X coordinate of the event
+</param>
+<param name="y">
+Y coordinate of the event
+</param>
+<param name="button">
+Button being released
+</param>
+<param name="sequence">
+Sequence being released
+</param>
+</member>
+
+<member name='GestureClick.UnpairedReleaseSignal'>
+<seealso cref="UnpairedReleaseSignalHandler"/>
+</member>
+
 <member name='GestureClick'>
 <summary>
 Recognizes click gestures.

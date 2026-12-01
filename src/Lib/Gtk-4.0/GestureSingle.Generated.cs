@@ -25,6 +25,9 @@ namespace GISharp.Lib.Gtk
         /// <include file="GestureSingle.xmldoc" path="declaration/member[@name='GestureSingle.CurrentButton']/*" />
         public uint CurrentButton { get => GetCurrentButton(); }
 
+        /// <include file="GestureSingle.xmldoc" path="declaration/member[@name='GestureSingle.CurrentSequence']/*" />
+        public GISharp.Lib.Gdk.EventSequence? CurrentSequence { get => GetCurrentSequence(); }
+
         /// <include file="GestureSingle.xmldoc" path="declaration/member[@name='GestureSingle.Exclusive']/*" />
         [GISharp.Runtime.GPropertyAttribute("exclusive")]
         public bool Exclusive { get => GetExclusive(); set => SetExclusive(value); }
@@ -106,6 +109,41 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_gesture_single_get_current_button(gesture_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (uint)ret_;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Returns the event sequence currently interacting with @gesture.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is only meaningful if [method@Gtk.Gesture.is_active]
+        /// returns %TRUE.
+        /// </para>
+        /// </remarks>
+        /// <param name="gesture">
+        /// a `GtkGestureSingle`
+        /// </param>
+        /// <returns>
+        /// the current sequence
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gdk.EventSequence" type="GdkEventSequence*" is-pointer="1" /> */
+        /* transfer-ownership:full nullable:1 direction:in */
+        private static extern GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* gtk_gesture_single_get_current_sequence(
+        /* <type name="GestureSingle" type="GtkGestureSingle*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.GestureSingle.UnmanagedStruct* gesture);
+        partial void CheckGetCurrentSequenceArgs();
+
+        private GISharp.Lib.Gdk.EventSequence? GetCurrentSequence()
+        {
+            CheckGetCurrentSequenceArgs();
+            var gesture_ = (GISharp.Lib.Gtk.GestureSingle.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_gesture_single_get_current_sequence(gesture_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gdk.EventSequence.GetInstance<GISharp.Lib.Gdk.EventSequence>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
             System.GC.KeepAlive(this);
             return ret;
         }

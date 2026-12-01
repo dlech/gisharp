@@ -127,6 +127,33 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <include file="GestureClick.xmldoc" path="declaration/member[@name='UnpairedReleaseSignalHandler']/*" />
+        public delegate void UnpairedReleaseSignalHandler(GISharp.Lib.Gtk.GestureClick gestureClick, double x, double y, uint button, GISharp.Lib.Gdk.EventSequence? sequence);
+
+        /// <include file="GestureClick.xmldoc" path="declaration/member[@name='GestureClick.UnpairedReleaseSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("unpaired-release", When = GISharp.Runtime.EmissionStage.Last)]
+        public event UnpairedReleaseSignalHandler UnpairedReleaseSignal { add => AddEventSignalHandler("unpaired-release", value); remove => RemoveEventSignalHandler("unpaired-release", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedUnpairedReleaseSignalHandler(GISharp.Lib.Gtk.GestureClick.UnmanagedStruct* gestureClick_, double x_, double y_, uint button_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, System.IntPtr userData_)
+        {
+            try
+            {
+                var gestureClick = GISharp.Lib.Gtk.GestureClick.GetInstance<GISharp.Lib.Gtk.GestureClick>((System.IntPtr)gestureClick_, GISharp.Runtime.Transfer.None)!;
+                var x = (double)x_;
+                var y = (double)y_;
+                var button = (uint)button_;
+                var sequence = GISharp.Lib.Gdk.EventSequence.GetInstance<GISharp.Lib.Gdk.EventSequence>((System.IntPtr)sequence_, GISharp.Runtime.Transfer.None);
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((UnpairedReleaseSignalHandler)userData.Callback)(gestureClick, x, y, button, sequence);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

@@ -81,6 +81,19 @@ Indicates whether the buffer has some text currently selected.
 </summary>
 </member>
 
+<member name='TextBuffer.InsertMark'>
+<summary>
+Returns the mark that represents the cursor (insertion point).
+</summary>
+<remarks>
+<para>
+Equivalent to calling <see cref="TextBuffer.GetMark(string)"/>
+to get the mark named “insert”, but very slightly more
+efficient, and involves less typing.
+</para>
+</remarks>
+</member>
+
 <member name='TextBuffer.LineCount'>
 <summary>
 Obtains the number of lines in the buffer.
@@ -114,6 +127,27 @@ to <see cref="TextBuffer.Modified"/> set the modification flag to
 <remarks>
 <para>
 Used for example to enable a “save” function in a text editor.
+</para>
+</remarks>
+</member>
+
+<member name='TextBuffer.SelectionBound'>
+<summary>
+Returns the mark that represents the selection bound.
+</summary>
+<remarks>
+<para>
+Equivalent to calling <see cref="TextBuffer.GetMark(string)"/>
+to get the mark named “selection_bound”, but very slightly
+more efficient, and involves less typing.
+</para>
+<para>
+The currently-selected text in this instance is the region between the
+“selection_bound” and “insert” marks. If “selection_bound” and
+“insert” are in the same place, then there is no current selection.
+<see cref="TextBuffer.TryGetSelectionBounds(out GISharp.Lib.Gtk.TextIter,out GISharp.Lib.Gtk.TextIter)"/> is another convenient
+function for handling the selection, if you just want to know whether
+there’s a selection and what its bounds are.
 </para>
 </remarks>
 </member>
@@ -347,6 +381,53 @@ the UTF-8 text to be inserted
 <seealso cref="InsertTextSignalHandler"/>
 </member>
 
+<member name='MarkDeletedSignalHandler'>
+<summary>
+Emitted as notification after a `GtkTextMark` is deleted.
+</summary>
+<remarks>
+<para>
+See also: <see cref="TextBuffer.DeleteMark(GISharp.Lib.Gtk.TextMark)"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="mark">
+The mark that was deleted
+</param>
+</member>
+
+<member name='TextBuffer.MarkDeletedSignal'>
+<seealso cref="MarkDeletedSignalHandler"/>
+</member>
+
+<member name='MarkSetSignalHandler'>
+<summary>
+Emitted as notification after a `GtkTextMark` is set.
+</summary>
+<remarks>
+<para>
+See also:
+<see cref="TextBuffer.CreateMark(string,in GISharp.Lib.Gtk.TextIter,bool)"/>,
+<see cref="TextBuffer.MoveMark(GISharp.Lib.Gtk.TextMark,in GISharp.Lib.Gtk.TextIter)"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="location">
+The location of <paramref name="mark"/> in <c>textbuffer</c>
+</param>
+<param name="mark">
+The mark that is set
+</param>
+</member>
+
+<member name='TextBuffer.MarkSetSignal'>
+<seealso cref="MarkSetSignalHandler"/>
+</member>
+
 <member name='ModifiedChangedSignalHandler'>
 <summary>
 Emitted when the modified bit of a `GtkTextBuffer` flips.
@@ -451,6 +532,29 @@ the instance on which the signal was invoked
 
 <member name='TextBuffer.UndoSignal'>
 <seealso cref="UndoSignalHandler"/>
+</member>
+
+<member name='TextBuffer.AddMark(GISharp.Lib.Gtk.TextMark,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Adds the mark at position <paramref name="where"/>.
+</summary>
+<remarks>
+<para>
+The mark must not be added to another buffer, and if its name
+is not <c>null</c> then there must not be another mark in the buffer
+with the same name.
+</para>
+<para>
+Emits the <see cref="TextBuffer.MarkSetSignal"/> signal as notification
+of the mark's initial placement.
+</para>
+</remarks>
+<param name="mark">
+the mark to add
+</param>
+<param name="where">
+location to place mark
+</param>
 </member>
 
 <member name='TextBuffer.AddSelectionClipboard(GISharp.Lib.Gdk.Clipboard)'>
@@ -602,6 +706,47 @@ the `GdkClipboard` object to copy to
 </param>
 </member>
 
+<member name='TextBuffer.CreateMark(string?,GISharp.Lib.Gtk.TextIter,bool)'>
+<summary>
+Creates a mark at position <paramref name="where"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="markName"/> is <c>null</c>, the mark is anonymous; otherwise, the mark
+can be retrieved by name using <see cref="TextBuffer.GetMark(string)"/>.
+If a mark has left gravity, and text is inserted at the mark’s
+current location, the mark will be moved to the left of the
+newly-inserted text. If the mark has right gravity
+(<paramref name="leftGravity"/> = <c>false</c>), the mark will end up on the right of
+newly-inserted text. The standard left-to-right cursor is a mark
+with right gravity (when you type, the cursor stays on the right
+side of the text you’re typing).
+</para>
+<para>
+The caller of this function does not own a
+reference to the returned `GtkTextMark`, so you can ignore the
+return value if you like. Marks are owned by the buffer and go
+away when the buffer does.
+</para>
+<para>
+Emits the <see cref="TextBuffer.MarkSetSignal"/> signal as notification
+of the mark's initial placement.
+</para>
+</remarks>
+<param name="markName">
+name for mark
+</param>
+<param name="where">
+location to place mark
+</param>
+<param name="leftGravity">
+whether the mark has left gravity
+</param>
+<returns>
+the new `GtkTextMark` object
+</returns>
+</member>
+
 <member name='TextBuffer.CutClipboard(GISharp.Lib.Gdk.Clipboard,bool)'>
 <summary>
 Copies the currently-selected text to a clipboard,
@@ -666,13 +811,37 @@ whether some text was actually deleted
 </returns>
 </member>
 
+<member name='TextBuffer.DeleteMark(GISharp.Lib.Gtk.TextMark)'>
+<summary>
+Deletes <paramref name="mark"/>, so that it’s no longer located anywhere in the
+buffer.
+</summary>
+<remarks>
+<para>
+Removes the reference the buffer holds to the mark, so if
+you haven’t called g_object_ref() on the mark, it will be freed.
+Even if the mark isn’t freed, most operations on <paramref name="mark"/> become
+invalid, until it gets added to a buffer again with
+<see cref="TextBuffer.AddMark(GISharp.Lib.Gtk.TextMark,in GISharp.Lib.Gtk.TextIter)"/>. Use <see cref="TextMark.Deleted"/>
+to find out if a mark has been removed from its buffer.
+</para>
+<para>
+The <see cref="TextBuffer.MarkDeletedSignal"/> signal will be emitted as
+notification after the mark is deleted.
+</para>
+</remarks>
+<param name="mark">
+a `GtkTextMark` in this instance
+</param>
+</member>
+
 <member name='TextBuffer.DeleteMarkByName(string)'>
 <summary>
 Deletes the mark named <paramref name="name"/>; the mark must exist.
 </summary>
 <remarks>
 <para>
-See <c>Gtk.TextBuffer.delete_mark</c> for details.
+See <see cref="TextBuffer.DeleteMark(GISharp.Lib.Gtk.TextMark)"/> for details.
 </para>
 </remarks>
 <param name="name">
@@ -847,6 +1016,18 @@ whether the exact position has been found
 </returns>
 </member>
 
+<member name='TextBuffer.GetIterAtMark(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextMark)'>
+<summary>
+Initializes <paramref name="iter"/> with the current position of <paramref name="mark"/>.
+</summary>
+<param name="iter">
+iterator to initialize
+</param>
+<param name="mark">
+a `GtkTextMark` in this instance
+</param>
+</member>
+
 <member name='TextBuffer.GetIterAtOffset(GISharp.Lib.Gtk.TextIter,int)'>
 <summary>
 Initializes <paramref name="iter"/> to a position <paramref name="charOffset"/> chars from the start
@@ -865,6 +1046,19 @@ iterator to initialize
 <param name="charOffset">
 char offset from start of buffer, counting from 0, or -1
 </param>
+</member>
+
+<member name='TextBuffer.GetMark(string)'>
+<summary>
+Returns the mark named <paramref name="name"/> in buffer this instance, or <c>null</c> if no such
+mark exists in the buffer.
+</summary>
+<param name="name">
+a mark name
+</param>
+<returns>
+a `GtkTextMark`
+</returns>
 </member>
 
 <member name='TextBuffer.TryGetSelectionBounds(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)'>
@@ -1274,13 +1468,31 @@ whether an insertion was possible at <paramref name="iter"/>
 </returns>
 </member>
 
+<member name='TextBuffer.MoveMark(GISharp.Lib.Gtk.TextMark,GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Moves <paramref name="mark"/> to the new location <paramref name="where"/>.
+</summary>
+<remarks>
+<para>
+Emits the <see cref="TextBuffer.MarkSetSignal"/> signal
+as notification of the move.
+</para>
+</remarks>
+<param name="mark">
+a `GtkTextMark`
+</param>
+<param name="where">
+new location for <paramref name="mark"/> in this instance
+</param>
+</member>
+
 <member name='TextBuffer.MoveMarkByName(string,GISharp.Lib.Gtk.TextIter)'>
 <summary>
 Moves the mark named <paramref name="name"/> (which must exist) to location <paramref name="where"/>.
 </summary>
 <remarks>
 <para>
-See <c>Gtk.TextBuffer.move_mark</c> for details.
+See <see cref="TextBuffer.MoveMark(GISharp.Lib.Gtk.TextMark,in GISharp.Lib.Gtk.TextIter)"/> for details.
 </para>
 </remarks>
 <param name="name">
@@ -1326,7 +1538,7 @@ simultaneously.
 <remarks>
 <para>
 If you move them to the same place in two steps with
-<c>Gtk.TextBuffer.move_mark</c>, you will temporarily select a
+<see cref="TextBuffer.MoveMark(GISharp.Lib.Gtk.TextMark,in GISharp.Lib.Gtk.TextIter)"/>, you will temporarily select a
 region in between their old and new locations, which can be pretty
 inefficient since the temporarily-selected region will force stuff
 to be recalculated. This function moves them as a unit, which can
@@ -1444,7 +1656,7 @@ simultaneously.
 <remarks>
 <para>
 If you move them in two steps with
-<c>Gtk.TextBuffer.move_mark</c>, you will temporarily select a
+<see cref="TextBuffer.MoveMark(GISharp.Lib.Gtk.TextMark,in GISharp.Lib.Gtk.TextIter)"/>, you will temporarily select a
 region in between their old and new locations, which can be pretty
 inefficient since the temporarily-selected region will force stuff
 to be recalculated. This function moves them as a unit, which can
@@ -1599,6 +1811,18 @@ a `GdkPaintable`
 <member name='TextBuffer.DoInsertText(GISharp.Lib.Gtk.TextIter,string)'>
 <summary>
 The class handler for the `GtkTextBuffer::insert-text` signal.
+</summary>
+</member>
+
+<member name='TextBuffer.DoMarkDeleted(GISharp.Lib.Gtk.TextMark)'>
+<summary>
+The class handler for the `GtkTextBuffer::mark-deleted` signal.
+</summary>
+</member>
+
+<member name='TextBuffer.DoMarkSet(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextMark)'>
+<summary>
+The class handler for the `GtkTextBuffer::mark-set` signal.
 </summary>
 </member>
 

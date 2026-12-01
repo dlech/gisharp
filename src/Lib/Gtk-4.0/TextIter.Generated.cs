@@ -73,6 +73,9 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.LineOffset']/*" />
         public int LineOffset { readonly get => GetLineOffset(); set => SetLineOffset(value); }
 
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Marks']/*" />
+        public readonly GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextMark> Marks { get => GetMarks(); }
+
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Offset']/*" />
         public int Offset { readonly get => GetOffset(); set => SetOffset(value); }
 
@@ -2567,6 +2570,51 @@ namespace GISharp.Lib.Gtk
                 var ret_ = gtk_text_iter_get_line_offset(iter_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = (int)ret_;
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// Returns a list of all `GtkTextMark` at this location.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Because marks are not iterable (they don’t take up any "space"
+        /// in the buffer, they are just marks in between iterable locations),
+        /// multiple marks can exist in the same place.
+        /// </para>
+        /// <para>
+        /// The returned list is not in any meaningful order.
+        /// </para>
+        /// </remarks>
+        /// <param name="iter">
+        /// an iterator
+        /// </param>
+        /// <returns>
+        /// 
+        ///   list of `GtkTextMark`
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="GLib.SList" type="GSList*" is-pointer="1">
+*   <type name="TextMark" />
+* </type> */
+        /* transfer-ownership:container direction:in */
+        private static extern GISharp.Lib.GLib.SList.UnmanagedStruct* gtk_text_iter_get_marks(
+        /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetMarksArgs();
+
+        private readonly GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextMark> GetMarks()
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetMarksArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_marks(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextMark>.GetInstance<GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextMark>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
                 return ret;
             }
         }

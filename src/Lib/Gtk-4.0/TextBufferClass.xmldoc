@@ -123,6 +123,12 @@ The class handler for the `GtkTextBuffer::redo` signal
 <member name='_ModifiedChanged'>
 </member>
 
+<member name='_MarkSet'>
+</member>
+
+<member name='_MarkDeleted'>
+</member>
+
 <member name='_ApplyTag'>
 </member>
 

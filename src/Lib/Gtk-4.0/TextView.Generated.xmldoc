@@ -924,6 +924,19 @@ a location for the Y offset
 </param>
 </member>
 
+<member name='TextView.MoveMarkOnscreen(GISharp.Lib.Gtk.TextMark)'>
+<summary>
+Moves a mark within the buffer so that it's
+located within the currently-visible text area.
+</summary>
+<param name="mark">
+a `GtkTextMark`
+</param>
+<returns>
+<c>true</c> if the mark moved (wasn’t already onscreen)
+</returns>
+</member>
+
 <member name='TextView.MoveOverlay(GISharp.Lib.Gtk.Widget,int,int)'>
 <summary>
 Updates the position of a child.
@@ -1023,6 +1036,16 @@ would confuse on-going input method behavior.
 </remarks>
 </member>
 
+<member name='TextView.ScrollMarkOnscreen(GISharp.Lib.Gtk.TextMark)'>
+<summary>
+Scrolls this instance the minimum distance such that <paramref name="mark"/> is contained
+within the visible area of the widget.
+</summary>
+<param name="mark">
+a mark in the buffer for this instance
+</param>
+</member>
+
 <member name='TextView.ScrollToIter(GISharp.Lib.Gtk.TextIter,double,bool,double,double)'>
 <summary>
 Scrolls this instance so that <paramref name="iter"/> is on the screen in the position
@@ -1041,7 +1064,7 @@ Note that this function uses the currently-computed height of the
 lines in the text buffer. Line heights are computed in an idle
 handler; so this function may not have the desired effect if it’s
 called before the height computations. To avoid oddness, consider
-using <c>Gtk.TextView.scroll_to_mark</c> which saves a point to be
+using <see cref="TextView.ScrollToMark(GISharp.Lib.Gtk.TextMark,double,bool,double,double)"/> which saves a point to be
 scrolled to after line validation.
 </para>
 </remarks>
@@ -1064,6 +1087,38 @@ vertical alignment of mark within visible area
 <returns>
 <c>true</c> if scrolling occurred
 </returns>
+</member>
+
+<member name='TextView.ScrollToMark(GISharp.Lib.Gtk.TextMark,double,bool,double,double)'>
+<summary>
+Scrolls this instance so that <paramref name="mark"/> is on the screen in the position
+indicated by <paramref name="xalign"/> and <paramref name="yalign"/>.
+</summary>
+<remarks>
+<para>
+An alignment of 0.0 indicates left or top, 1.0 indicates right or
+bottom, 0.5 means center. If <paramref name="useAlign"/> is <c>false</c>, the text scrolls
+the minimal distance to get the mark onscreen, possibly not scrolling
+at all. The effective screen for purposes of this function is reduced
+by a margin of size <paramref name="withinMargin"/>.
+</para>
+</remarks>
+<param name="mark">
+a `GtkTextMark`
+</param>
+<param name="withinMargin">
+margin as a [0.0,0.5) fraction of screen size
+</param>
+<param name="useAlign">
+whether to use alignment arguments (if <c>false</c>, just
+   get the mark onscreen)
+</param>
+<param name="xalign">
+horizontal alignment of mark within visible area
+</param>
+<param name="yalign">
+vertical alignment of mark within visible area
+</param>
 </member>
 
 <member name='TextView.SetGutter(GISharp.Lib.Gtk.TextWindowType,GISharp.Lib.Gtk.Widget?)'>

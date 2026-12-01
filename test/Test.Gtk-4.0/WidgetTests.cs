@@ -113,6 +113,20 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestNewTypes()
+        {
+            // (types of the parameters of signals, e.g. GtkDropTarget::accept)
+            Assert.That(typeof(GISharp.Lib.Gdk.Drag).ToGType().Name, Is.EqualTo("GdkDrag"));
+            Assert.That(typeof(GISharp.Lib.Gdk.Drop).ToGType().Name, Is.EqualTo("GdkDrop"));
+            Assert.That(
+                typeof(GISharp.Lib.Gdk.EventSequence).ToGType().Name,
+                Is.EqualTo("GdkEventSequence")
+            );
+            Assert.That(typeof(TextMark).ToGType().Name, Is.EqualTo("GtkTextMark"));
+            Assert.That(typeof(Tooltip).ToGType().Name, Is.EqualTo("GtkTooltip"));
+        }
+
+        [Test]
         public void TestCssClassesProperty()
         {
             // (GtkWidget:css-classes is a GStrv)

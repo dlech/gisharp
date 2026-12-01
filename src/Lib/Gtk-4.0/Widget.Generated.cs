@@ -437,6 +437,37 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='QueryTooltipSignalHandler']/*" />
+        public delegate bool QueryTooltipSignalHandler(GISharp.Lib.Gtk.Widget widget, int x, int y, bool keyboardMode, GISharp.Lib.Gtk.Tooltip tooltip);
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.QueryTooltipSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("query-tooltip", When = GISharp.Runtime.EmissionStage.Last)]
+        public event QueryTooltipSignalHandler QueryTooltipSignal { add => AddEventSignalHandler("query-tooltip", value); remove => RemoveEventSignalHandler("query-tooltip", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static GISharp.Runtime.Boolean ManagedQueryTooltipSignalHandler(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int x_, int y_, GISharp.Runtime.Boolean keyboardMode_, GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip_, System.IntPtr userData_)
+        {
+            try
+            {
+                var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                var x = (int)x_;
+                var y = (int)y_;
+                var keyboardMode = GISharp.Runtime.BooleanExtensions.IsTrue(keyboardMode_);
+                var tooltip = GISharp.Lib.Gtk.Tooltip.GetInstance<GISharp.Lib.Gtk.Tooltip>((System.IntPtr)tooltip_, GISharp.Runtime.Transfer.None)!;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                var ret = ((QueryTooltipSignalHandler)userData.Callback)(widget, x, y, keyboardMode, tooltip);
+                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                return ret_;
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+
+            return default(GISharp.Runtime.Boolean);
+        }
+
         /// <include file="Widget.xmldoc" path="declaration/member[@name='RealizeSignalHandler']/*" />
         public delegate void RealizeSignalHandler(GISharp.Lib.Gtk.Widget widget);
 
@@ -6768,6 +6799,23 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedMoveFocus>(_GType)!(widget_, direction_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoQueryTooltip(int,int,bool,GISharp.Lib.Gtk.Tooltip)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedQueryTooltip))]
+        protected virtual bool DoQueryTooltip(int x, int y, bool keyboardTooltip, GISharp.Lib.Gtk.Tooltip tooltip)
+        {
+            var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
+            var x_ = (int)x;
+            var y_ = (int)y;
+            var keyboardTooltip_ = GISharp.Runtime.BooleanExtensions.ToBoolean(keyboardTooltip);
+            var tooltip_ = (GISharp.Lib.Gtk.Tooltip.UnmanagedStruct*)tooltip.UnsafeHandle;
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedQueryTooltip>(_GType)!(widget_,x_,y_,keyboardTooltip_,tooltip_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(tooltip);
+            return ret;
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoRealize()']/*" />

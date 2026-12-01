@@ -3985,6 +3985,518 @@ virtualized test environments.</doc>
         <gs:managed-parameters />
       </function>
     </enumeration>
+    <class name="Drag" c:symbol-prefix="drag" c:type="GdkDrag" parent="GObject.Object" abstract="1" glib:type-name="GdkDrag" glib:get-type="gdk_drag_get_type" gs:managed-name="Drag">
+      <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="25">Represents the source of an ongoing DND operation.
+
+A `GdkDrag` is created when a drag is started, and stays alive for duration of
+the DND operation. After a drag has been started with [func@Gdk.Drag.begin],
+the caller gets informed about the status of the ongoing drag operation
+with signals on the `GdkDrag` object.
+
+GTK provides a higher level abstraction based on top of these functions,
+and so they are not normally needed in GTK applications. See the
+"Drag and Drop" section of the GTK documentation for more information.</doc>
+      <function name="begin" c:identifier="gdk_drag_begin" gs:dll-name="gtk-4" gs:managed-name="Begin" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2339">Starts a drag and creates a new drag context for it.
+
+This function is called by the drag source. After this call, you
+probably want to set up the drag icon using the surface returned
+by [method@Gdk.Drag.get_drag_surface].
+
+This function returns a reference to the [class@Gdk.Drag] object,
+but GTK keeps its own reference as well, as long as the DND operation
+is going on.
+
+Note: if @actions include %GDK_ACTION_MOVE, you need to listen for
+the [signal@Gdk.Drag::dnd-finished] signal and delete the data at
+the source if [method@Gdk.Drag.get_selected_action] returns
+%GDK_ACTION_MOVE.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="74" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2363">a newly created `GdkDrag`</doc>
+          <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="surface" transfer-ownership="none" gs:managed-name="surface" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2341">the source surface for this drag</doc>
+            <type name="Surface" c:type="GdkSurface*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="device" transfer-ownership="none" gs:managed-name="device" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2342">the device that controls this drag</doc>
+            <type name="Device" c:type="GdkDevice*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="content" transfer-ownership="none" gs:managed-name="content" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2343">the offered content</doc>
+            <type name="ContentProvider" c:type="GdkContentProvider*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="actions" transfer-ownership="none" gs:managed-name="actions" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2344">the actions supported by this drag</doc>
+            <type name="DragAction" c:type="GdkDragAction" />
+          </parameter>
+          <parameter name="dx" transfer-ownership="none" gs:managed-name="dx" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2345">the x offset to @device's position where the drag nominally started</doc>
+            <type name="gdouble" c:type="double" />
+          </parameter>
+          <parameter name="dy" transfer-ownership="none" gs:managed-name="dy" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2346">the y offset to @device's position where the drag nominally started</doc>
+            <type name="gdouble" c:type="double" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="surface" transfer-ownership="none" gs:managed-name="surface" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2341">the source surface for this drag</doc>
+            <type name="Surface" c:type="GdkSurface*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="device" transfer-ownership="none" gs:managed-name="device" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2342">the device that controls this drag</doc>
+            <type name="Device" c:type="GdkDevice*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="content" transfer-ownership="none" gs:managed-name="content" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2343">the offered content</doc>
+            <type name="ContentProvider" c:type="GdkContentProvider*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="actions" transfer-ownership="none" gs:managed-name="actions" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2344">the actions supported by this drag</doc>
+            <type name="DragAction" c:type="GdkDragAction" />
+          </parameter>
+          <parameter name="dx" transfer-ownership="none" gs:managed-name="dx" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2345">the x offset to @device's position where the drag nominally started</doc>
+            <type name="gdouble" c:type="double" />
+          </parameter>
+          <parameter name="dy" transfer-ownership="none" gs:managed-name="dy" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdksurface.c" line="2346">the y offset to @device's position where the drag nominally started</doc>
+            <type name="gdouble" c:type="double" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <method name="drop_done" c:identifier="gdk_drag_drop_done" gs:dll-name="gtk-4" gs:managed-name="DropDone">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="702">Informs GDK that the drop ended.
+
+Passing %FALSE for @success may trigger a drag cancellation
+animation.
+
+This function is called by the drag source, and should be the
+last call before dropping the reference to the @drag.
+
+The `GdkDrag` will only take the first [method@Gdk.Drag.drop_done]
+call as effective, if this function is called multiple times,
+all subsequent calls will be ignored.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="82" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="704">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="success" transfer-ownership="none" gs:managed-name="success" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="705">whether the drag was ultimatively successful</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="success" transfer-ownership="none" gs:managed-name="success" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="705">whether the drag was ultimatively successful</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <gs:managed-property name="get_actions" glib:get-property="actions" gs:dll-name="gtk-4" gs:managed-name="Actions" gs:gobject-property="actions">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="130">Determines the bitmask of possible actions proposed by the source.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="66" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="136">the `GdkDragAction` flags</doc>
+          <type name="DragAction" c:type="GdkDragAction" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="132">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_actions" c:identifier="gdk_drag_get_actions" glib:get-property="actions" gs:dll-name="gtk-4" gs:managed-name="GetActions" gs:property-getter-for="Actions" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="130">Determines the bitmask of possible actions proposed by the source.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="66" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="136">the `GdkDragAction` flags</doc>
+          <type name="DragAction" c:type="GdkDragAction" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="132">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_content" glib:get-property="content" gs:dll-name="gtk-4" gs:managed-name="Content" gs:gobject-property="content">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="184">Returns the `GdkContentProvider` associated to the `GdkDrag` object.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="95" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="190">The `GdkContentProvider` associated to @drag.</doc>
+          <type name="ContentProvider" c:type="GdkContentProvider*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="186">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_content" c:identifier="gdk_drag_get_content" glib:get-property="content" gs:dll-name="gtk-4" gs:managed-name="GetContent" gs:property-getter-for="Content" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="184">Returns the `GdkContentProvider` associated to the `GdkDrag` object.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="95" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="190">The `GdkContentProvider` associated to @drag.</doc>
+          <type name="ContentProvider" c:type="GdkContentProvider*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="186">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_device" glib:get-property="device" gs:dll-name="gtk-4" gs:managed-name="Device" gs:gobject-property="device" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="166">Returns the `GdkDevice` associated to the `GdkDrag` object.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="61" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="172">The `GdkDevice` associated to @drag.</doc>
+          <type name="Device" c:type="GdkDevice*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="168">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_device" c:identifier="gdk_drag_get_device" glib:get-property="device" gs:dll-name="gtk-4" gs:managed-name="GetDevice" gs:property-getter-for="Device" gs:access-modifiers="private" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="166">Returns the `GdkDevice` associated to the `GdkDrag` object.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="61" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="172">The `GdkDevice` associated to @drag.</doc>
+          <type name="Device" c:type="GdkDevice*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="168">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_display" glib:get-property="display" gs:dll-name="gtk-4" gs:managed-name="Display" gs:gobject-property="display">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="94">Gets the `GdkDisplay` that the drag object was created for.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="59" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="100">a `GdkDisplay`</doc>
+          <type name="Display" c:type="GdkDisplay*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="96">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_display" c:identifier="gdk_drag_get_display" glib:get-property="display" gs:dll-name="gtk-4" gs:managed-name="GetDisplay" gs:property-getter-for="Display" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="94">Gets the `GdkDisplay` that the drag object was created for.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="59" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="100">a `GdkDisplay`</doc>
+          <type name="Display" c:type="GdkDisplay*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="96">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_drag_surface" gs:dll-name="gtk-4" gs:managed-name="DragSurface">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="655">Returns the surface on which the drag icon should be rendered
+during the drag operation.
+
+Note that the surface may not be available until the drag operation
+has begun. GDK will move the surface in accordance with the ongoing
+drag operation. The surface is owned by @drag and will be destroyed
+when the drag operation is over.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="86" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="667">the drag surface</doc>
+          <type name="Surface" c:type="GdkSurface*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="657">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_drag_surface" c:identifier="gdk_drag_get_drag_surface" gs:dll-name="gtk-4" gs:managed-name="GetDragSurface" gs:property-getter-for="DragSurface" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="655">Returns the surface on which the drag icon should be rendered
+during the drag operation.
+
+Note that the surface may not be available until the drag operation
+has begun. GDK will move the surface in accordance with the ongoing
+drag operation. The surface is owned by @drag and will be destroyed
+when the drag operation is over.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="86" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="667">the drag surface</doc>
+          <type name="Surface" c:type="GdkSurface*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="657">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_formats" glib:get-property="formats" gs:dll-name="gtk-4" gs:managed-name="Formats" gs:gobject-property="formats">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="112">Retrieves the formats supported by this `GdkDrag` object.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="64" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="118">a `GdkContentFormats`</doc>
+          <type name="ContentFormats" c:type="GdkContentFormats*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="114">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_formats" c:identifier="gdk_drag_get_formats" glib:get-property="formats" gs:dll-name="gtk-4" gs:managed-name="GetFormats" gs:property-getter-for="Formats" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="112">Retrieves the formats supported by this `GdkDrag` object.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="64" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="118">a `GdkContentFormats`</doc>
+          <type name="ContentFormats" c:type="GdkContentFormats*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="114">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_selected_action" glib:get-property="selected-action" gs:dll-name="gtk-4" gs:managed-name="SelectedAction" gs:gobject-property="selected-action">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="148">Determines the action chosen by the drag destination.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="68" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="154">a `GdkDragAction` value</doc>
+          <type name="DragAction" c:type="GdkDragAction" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="150">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_selected_action" c:identifier="gdk_drag_get_selected_action" glib:get-property="selected-action" gs:dll-name="gtk-4" gs:managed-name="GetSelectedAction" gs:property-getter-for="SelectedAction" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="148">Determines the action chosen by the drag destination.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="68" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="154">a `GdkDragAction` value</doc>
+          <type name="DragAction" c:type="GdkDragAction" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="150">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_surface" glib:get-property="surface" gs:dll-name="gtk-4" gs:managed-name="Surface" gs:gobject-property="surface">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="202">Returns the `GdkSurface` where the drag originates.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="98" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="208">The `GdkSurface` where the drag originates</doc>
+          <type name="Surface" c:type="GdkSurface*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="204">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_surface" c:identifier="gdk_drag_get_surface" glib:get-property="surface" gs:dll-name="gtk-4" gs:managed-name="GetSurface" gs:property-getter-for="Surface" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="202">Returns the `GdkSurface` where the drag originates.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="98" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="208">The `GdkSurface` where the drag originates</doc>
+          <type name="Surface" c:type="GdkSurface*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="204">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="set_hotspot" c:identifier="gdk_drag_set_hotspot" gs:dll-name="gtk-4" gs:managed-name="SetHotspot">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="680">Sets the position of the drag surface that will be kept
+under the cursor hotspot.
+
+Initially, the hotspot is at the top left corner of the drag surface.</doc>
+        <source-position filename="gdk/gdkdrag.h" line="89" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="682">a `GdkDrag`</doc>
+            <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="hot_x" transfer-ownership="none" gs:managed-name="hotX" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="683">x coordinate of the drag surface hotspot</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="hot_y" transfer-ownership="none" gs:managed-name="hotY" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="684">y coordinate of the drag surface hotspot</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="hot_x" transfer-ownership="none" gs:managed-name="hotX" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="683">x coordinate of the drag surface hotspot</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="hot_y" transfer-ownership="none" gs:managed-name="hotY" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="684">y coordinate of the drag surface hotspot</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="actions" writable="1" transfer-ownership="none" getter="get_actions" default-value="GDK_ACTION_NONE" gs:managed-name="Actions" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="428">The possible actions of this drag.</doc>
+        <type name="DragAction" />
+      </property>
+      <property name="content" writable="1" construct-only="1" transfer-ownership="none" getter="get_content" gs:managed-name="Content" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="364">The `GdkContentProvider`.</doc>
+        <type name="ContentProvider" />
+      </property>
+      <property name="device" writable="1" construct-only="1" transfer-ownership="none" getter="get_device" gs:managed-name="Device" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="377">The `GdkDevice` that is performing the drag.</doc>
+        <type name="Device" />
+      </property>
+      <property name="display" transfer-ownership="none" getter="get_display" gs:managed-name="Display" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="390">The `GdkDisplay` that the drag belongs to.</doc>
+        <type name="Display" />
+      </property>
+      <property name="formats" writable="1" construct-only="1" transfer-ownership="none" getter="get_formats" gs:managed-name="Formats" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="402">The possible formats that the drag can provide its data in.</doc>
+        <type name="ContentFormats" />
+      </property>
+      <property name="selected-action" writable="1" transfer-ownership="none" getter="get_selected_action" default-value="GDK_ACTION_NONE" gs:managed-name="SelectedAction" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="415">The currently selected action of the drag.</doc>
+        <type name="DragAction" />
+      </property>
+      <property name="surface" writable="1" construct-only="1" transfer-ownership="none" getter="get_surface" gs:managed-name="Surface" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="441">The surface where the drag originates.</doc>
+        <type name="Surface" />
+      </property>
+      <glib:signal name="cancel" when="last" gs:dll-name="gtk-4" gs:managed-name="CancelSignal">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="454">Emitted when the drag operation is cancelled.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="Drag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="reason" transfer-ownership="none" gs:managed-name="reason" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="457">The reason the drag was cancelled</doc>
+            <type name="DragCancelReason" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="1" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="Drag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="reason" transfer-ownership="none" gs:managed-name="reason" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="457">The reason the drag was cancelled</doc>
+            <type name="DragCancelReason" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="dnd-finished" when="last" gs:dll-name="gtk-4" gs:managed-name="DndFinishedSignal">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="485">Emitted when the destination side has finished reading all data.
+
+The drag object can now free all miscellaneous data.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="Drag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="Drag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="drop-performed" when="last" gs:dll-name="gtk-4" gs:managed-name="DropPerformedSignal">
+        <doc xml:space="preserve" filename="gdk/gdkdrag.c" line="470">Emitted when the drop operation is performed on an accepting client.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="Drag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="drag" transfer-ownership="none" gs:managed-name="drag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="Drag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gdk_drag_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
     <bitfield name="DragAction" glib:type-name="GdkDragAction" glib:get-type="gdk_drag_action_get_type" c:type="GdkDragAction" gs:managed-name="DragAction">
       <doc xml:space="preserve" filename="gdk/gdkenums.h" line="295">Used in `GdkDrop` and `GdkDrag` to indicate the actions that the
 destination can and should do with the dropped data.</doc>
@@ -4057,6 +4569,533 @@ is returned.</doc>
         <gs:managed-parameters />
       </function>
     </enumeration>
+    <class name="Drop" c:symbol-prefix="drop" c:type="GdkDrop" parent="GObject.Object" abstract="1" glib:type-name="GdkDrop" glib:get-type="gdk_drop_get_type" gs:managed-name="Drop">
+      <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="20">Represents the target of an ongoing DND operation.
+
+Possible drop sites get informed about the status of the ongoing drag
+operation with events of type `GDK_DRAG_ENTER`, `GDK_DRAG_LEAVE`,
+`GDK_DRAG_MOTION` and `GDK_DROP_START`. The `GdkDrop` object can be obtained
+from these [class@Gdk.Event] types using [method@Gdk.DNDEvent.get_drop].
+
+The actual data transfer is initiated from the target side via an async
+read, using one of the `GdkDrop` methods for this purpose:
+[method@Gdk.Drop.read_async] or [method@Gdk.Drop.read_value_async].
+
+GTK provides a higher level abstraction based on top of these functions,
+and so they are not normally needed in GTK applications. See the
+"Drag and Drop" section of the GTK documentation for more information.</doc>
+      <method name="finish" c:identifier="gdk_drop_finish" gs:dll-name="gtk-4" gs:managed-name="Finish">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="590">Ends the drag operation after a drop.
+
+The @action must be a single action selected from the actions
+available via [method@Gdk.Drop.get_actions].</doc>
+        <source-position filename="gdk/gdkdrop.h" line="56" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="592">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="action" transfer-ownership="none" gs:managed-name="action" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="593">the action performed by the destination or `GDK_ACTION_NONE` if the
+  drop failed</doc>
+            <type name="DragAction" c:type="GdkDragAction" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="action" transfer-ownership="none" gs:managed-name="action" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="593">the action performed by the destination or `GDK_ACTION_NONE` if the
+  drop failed</doc>
+            <type name="DragAction" c:type="GdkDragAction" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <gs:managed-property name="get_actions" glib:get-property="actions" gs:dll-name="gtk-4" gs:managed-name="Actions" gs:gobject-property="actions">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="481">Returns the possible actions for this `GdkDrop`.
+
+If this value contains multiple actions - i.e.
+[func@Gdk.DragAction.is_unique] returns false for the result -
+[method@Gdk.Drop.finish] must choose the action to use when
+accepting the drop. This will only happen if you passed
+`GDK_ACTION_ASK` as one of the possible actions in
+[method@Gdk.Drop.status]. `GDK_ACTION_ASK` itself will not
+be included in the actions returned by this function.
+
+This value may change over the lifetime of the [class@Gdk.Drop]
+both as a response to source side actions as well as to calls to
+[method@Gdk.Drop.status] or [method@Gdk.Drop.finish]. The source
+side will not change this value anymore once a drop has started.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="47" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="500">The possible `GdkDragActions`</doc>
+          <type name="DragAction" c:type="GdkDragAction" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="483">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_actions" c:identifier="gdk_drop_get_actions" glib:get-property="actions" gs:dll-name="gtk-4" gs:managed-name="GetActions" gs:property-getter-for="Actions" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="481">Returns the possible actions for this `GdkDrop`.
+
+If this value contains multiple actions - i.e.
+[func@Gdk.DragAction.is_unique] returns false for the result -
+[method@Gdk.Drop.finish] must choose the action to use when
+accepting the drop. This will only happen if you passed
+`GDK_ACTION_ASK` as one of the possible actions in
+[method@Gdk.Drop.status]. `GDK_ACTION_ASK` itself will not
+be included in the actions returned by this function.
+
+This value may change over the lifetime of the [class@Gdk.Drop]
+both as a response to source side actions as well as to calls to
+[method@Gdk.Drop.status] or [method@Gdk.Drop.finish]. The source
+side will not change this value anymore once a drop has started.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="47" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="500">The possible `GdkDragActions`</doc>
+          <type name="DragAction" c:type="GdkDragAction" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="483">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_device" glib:get-property="device" gs:dll-name="gtk-4" gs:managed-name="Device" gs:gobject-property="device" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="426">Returns the `GdkDevice` performing the drop.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="41" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="432">The `GdkDevice` performing the drop.</doc>
+          <type name="Device" c:type="GdkDevice*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="428">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_device" c:identifier="gdk_drop_get_device" glib:get-property="device" gs:dll-name="gtk-4" gs:managed-name="GetDevice" gs:property-getter-for="Device" gs:access-modifiers="private" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="426">Returns the `GdkDevice` performing the drop.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="41" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="432">The `GdkDevice` performing the drop.</doc>
+          <type name="Device" c:type="GdkDevice*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="428">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_display" glib:get-property="display" gs:dll-name="gtk-4" gs:managed-name="Display" gs:gobject-property="display">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="408">Gets the `GdkDisplay` that @self was created for.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="39" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="414">a `GdkDisplay`</doc>
+          <type name="Display" c:type="GdkDisplay*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="410">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_display" c:identifier="gdk_drop_get_display" glib:get-property="display" gs:dll-name="gtk-4" gs:managed-name="GetDisplay" gs:property-getter-for="Display" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="408">Gets the `GdkDisplay` that @self was created for.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="39" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="414">a `GdkDisplay`</doc>
+          <type name="Display" c:type="GdkDisplay*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="410">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_drag" glib:get-property="drag" gs:dll-name="gtk-4" gs:managed-name="Drag" gs:gobject-property="drag">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="530">If this is an in-app drag-and-drop operation, returns the `GdkDrag`
+that corresponds to this drop.
+
+If it is not, `NULL` is returned.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="49" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="539">the corresponding `GdkDrag`</doc>
+          <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="532">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_drag" c:identifier="gdk_drop_get_drag" glib:get-property="drag" gs:dll-name="gtk-4" gs:managed-name="GetDrag" gs:property-getter-for="Drag" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="530">If this is an in-app drag-and-drop operation, returns the `GdkDrag`
+that corresponds to this drop.
+
+If it is not, `NULL` is returned.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="49" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="539">the corresponding `GdkDrag`</doc>
+          <type name="Drag" c:type="GdkDrag*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="532">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_formats" glib:get-property="formats" gs:dll-name="gtk-4" gs:managed-name="Formats" gs:gobject-property="formats">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="444">Returns the `GdkContentFormats` that the drop offers the data
+to be read in.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="45" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="451">The possible `GdkContentFormats`</doc>
+          <type name="ContentFormats" c:type="GdkContentFormats*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="446">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_formats" c:identifier="gdk_drop_get_formats" glib:get-property="formats" gs:dll-name="gtk-4" gs:managed-name="GetFormats" gs:property-getter-for="Formats" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="444">Returns the `GdkContentFormats` that the drop offers the data
+to be read in.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="45" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="451">The possible `GdkContentFormats`</doc>
+          <type name="ContentFormats" c:type="GdkContentFormats*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="446">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_surface" glib:get-property="surface" gs:dll-name="gtk-4" gs:managed-name="Surface" gs:gobject-property="surface">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="463">Returns the `GdkSurface` performing the drop.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="43" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="469">The `GdkSurface` performing the drop.</doc>
+          <type name="Surface" c:type="GdkSurface*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="465">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_surface" c:identifier="gdk_drop_get_surface" glib:get-property="surface" gs:dll-name="gtk-4" gs:managed-name="GetSurface" gs:property-getter-for="Surface" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="463">Returns the `GdkSurface` performing the drop.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="43" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="469">The `GdkSurface` performing the drop.</doc>
+          <type name="Surface" c:type="GdkSurface*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="465">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="read_async" c:identifier="gdk_drop_read_async" glib:finish-func="read_finish" gs:dll-name="gtk-4" gs:managed-name="ReadAsync" gs:async="1" gs:async-finish="ReadFinish" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="658">Asynchronously read the dropped data from a `GdkDrop`
+in a format that complies with one of the mime types.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="60" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="660">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="mime_types" transfer-ownership="none" gs:managed-name="mimeTypes" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="661">
+  pointer to an array of mime types</doc>
+            <array c:type="const char**" zero-terminated="1" gs:is-pointer="1">
+              <type name="utf8" gs:is-pointer="1" />
+            </array>
+          </parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="663">the I/O priority for the read operation</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="664">optional `GCancellable` object</doc>
+            <type name="Gio.Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="4" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="665">a `GAsyncReadyCallback` to call when
+  the request is satisfied</doc>
+            <type name="Gio.AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="667">the data to pass to @callback</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="mime_types" transfer-ownership="none" gs:managed-name="mimeTypes" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="661">
+  pointer to an array of mime types</doc>
+            <array c:type="const char**" zero-terminated="1" gs:is-pointer="1">
+              <type name="utf8" gs:is-pointer="1" />
+            </array>
+          </parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="663">the I/O priority for the read operation</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="664">optional `GCancellable` object</doc>
+            <type name="Gio.Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="read_finish" c:identifier="gdk_drop_read_finish" throws="1" gs:dll-name="gtk-4" gs:managed-name="ReadFinish" gs:pinvoke-only="1" gs:finish="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="694">Finishes an async drop read operation.
+
+Note that you must not use blocking read calls on the returned stream
+in the GTK thread, since some platforms might require communication with
+GTK to complete the data transfer. You can use async APIs such as
+g_input_stream_read_bytes_async().
+
+See [method@Gdk.Drop.read_async].</doc>
+        <source-position filename="gdk/gdkdrop.h" line="67" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="710">the `GInputStream`</doc>
+          <type name="Gio.InputStream" c:type="GInputStream*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="696">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="697">a `GAsyncResult`</doc>
+            <type name="Gio.AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="out_mime_type" direction="out" caller-allocates="0" transfer-ownership="none" gs:managed-name="outMimeType">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="698">return location for the used mime type</doc>
+            <type name="utf8" c:type="const char**" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="697">a `GAsyncResult`</doc>
+            <type name="Gio.AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="out_mime_type" direction="out" caller-allocates="0" transfer-ownership="none" gs:managed-name="outMimeType">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="698">return location for the used mime type</doc>
+            <type name="utf8" c:type="const char**" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="read_value_async" c:identifier="gdk_drop_read_value_async" glib:finish-func="read_value_finish" gs:dll-name="gtk-4" gs:managed-name="ReadValueAsync" gs:async="1" gs:async-finish="ReadValueFinish">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="852">Asynchronously request the drag operation's contents converted
+to the given @type.
+
+For local drag-and-drop operations that are available in the given
+`GType`, the value will be copied directly. Otherwise, GDK will
+try to use [func@Gdk.content_deserialize_async] to convert the data.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="72" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="854">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="855">a `GType` to read</doc>
+            <type name="GType" c:type="GType" />
+          </parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="856">the I/O priority of the request.</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="857">optional `GCancellable` object, %NULL to ignore.</doc>
+            <type name="Gio.Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="4" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="858">callback to call when the request is satisfied</doc>
+            <type name="Gio.AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="859">the data to pass to callback function</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="855">a `GType` to read</doc>
+            <type name="GType" c:type="GType" />
+          </parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="856">the I/O priority of the request.</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="857">optional `GCancellable` object, %NULL to ignore.</doc>
+            <type name="Gio.Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="read_value_finish" c:identifier="gdk_drop_read_value_finish" throws="1" gs:dll-name="gtk-4" gs:managed-name="ReadValueFinish" gs:pinvoke-only="1" gs:finish="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="889">Finishes an async drop read.
+
+See [method@Gdk.Drop.read_value_async].</doc>
+        <source-position filename="gdk/gdkdrop.h" line="79" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="899">a `GValue` containing the result.</doc>
+          <type name="GObject.Value" c:type="const GValue*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="891">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="892">a `GAsyncResult`</doc>
+            <type name="Gio.AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="892">a `GAsyncResult`</doc>
+            <type name="Gio.AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="status" c:identifier="gdk_drop_status" gs:dll-name="gtk-4" gs:managed-name="Status">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="551">Selects all actions that are potentially supported by the destination.
+
+When calling this function, do not restrict the passed in actions to
+the ones provided by [method@Gdk.Drop.get_actions]. Those actions may
+change in the future, even depending on the actions you provide here.
+
+The @preferred action is a hint to the drag-and-drop mechanism about which
+action to use when multiple actions are possible.
+
+This function should be called by drag destinations in response to
+`GDK_DRAG_ENTER` or `GDK_DRAG_MOTION` events. If the destination does
+not yet know the exact actions it supports, it should set any possible
+actions first and then later call this function again.</doc>
+        <source-position filename="gdk/gdkdrop.h" line="52" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="553">a `GdkDrop`</doc>
+            <type name="Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="actions" transfer-ownership="none" gs:managed-name="actions" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="554">Supported actions of the destination, or `GDK_ACTION_NONE` to
+   indicate that a drop will not be accepted</doc>
+            <type name="DragAction" c:type="GdkDragAction" />
+          </parameter>
+          <parameter name="preferred" transfer-ownership="none" gs:managed-name="preferred" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="556">A unique action that's a member of @actions indicating the
+   preferred action</doc>
+            <type name="DragAction" c:type="GdkDragAction" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="actions" transfer-ownership="none" gs:managed-name="actions" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="554">Supported actions of the destination, or `GDK_ACTION_NONE` to
+   indicate that a drop will not be accepted</doc>
+            <type name="DragAction" c:type="GdkDragAction" />
+          </parameter>
+          <parameter name="preferred" transfer-ownership="none" gs:managed-name="preferred" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="556">A unique action that's a member of @actions indicating the
+   preferred action</doc>
+            <type name="DragAction" c:type="GdkDragAction" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="actions" writable="1" construct-only="1" transfer-ownership="none" getter="get_actions" default-value="GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_LINK" gs:managed-name="Actions" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="322">The possible actions for this drop</doc>
+        <type name="DragAction" />
+      </property>
+      <property name="device" writable="1" construct-only="1" transfer-ownership="none" getter="get_device" gs:managed-name="Device" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="336">The `GdkDevice` performing the drop</doc>
+        <type name="Device" />
+      </property>
+      <property name="display" transfer-ownership="none" getter="get_display" gs:managed-name="Display" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="349">The `GdkDisplay` that the drop belongs to.</doc>
+        <type name="Display" />
+      </property>
+      <property name="drag" writable="1" construct-only="1" transfer-ownership="none" getter="get_drag" gs:managed-name="Drag" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="361">The `GdkDrag` that initiated this drop</doc>
+        <type name="Drag" />
+      </property>
+      <property name="formats" writable="1" construct-only="1" transfer-ownership="none" getter="get_formats" gs:managed-name="Formats" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="374">The possible formats that the drop can provide its data in.</doc>
+        <type name="ContentFormats" />
+      </property>
+      <property name="surface" writable="1" construct-only="1" transfer-ownership="none" getter="get_surface" gs:managed-name="Surface" gs:merged="1">
+        <doc xml:space="preserve" filename="gdk/gdkdrop.c" line="387">The `GdkSurface` the drop happens on</doc>
+        <type name="Surface" />
+      </property>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gdk_drop_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <glib:boxed name="EventSequence" c:type="GdkEventSequence" opaque="1" glib:type-name="GdkEventSequence" glib:get-type="gdk_event_sequence_get_type" c:symbol-prefix="event_sequence" gs:managed-name="EventSequence">
+      <doc xml:space="preserve" filename="gdk/gdkevents.c" line="53">An opaque type representing a sequence of related events.</doc>
+      <source-position filename="gdk/gdkevents.h" line="100" />
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gdk_event_sequence_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </glib:boxed>
     <enumeration name="EventType" glib:type-name="GdkEventType" glib:get-type="gdk_event_type_get_type" c:type="GdkEventType" gs:managed-name="EventType">
       <doc xml:space="preserve" filename="gdk/gdkevents.h" line="131">Specifies the type of the event.</doc>
       <member name="delete" value="0" c:identifier="GDK_DELETE" glib:nick="delete" glib:name="GDK_DELETE" gs:managed-name="Delete">

@@ -1811,6 +1811,45 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Moves a mark within the buffer so that it's
+        /// located within the currently-visible text area.
+        /// </summary>
+        /// <param name="textView">
+        /// a `GtkTextView`
+        /// </param>
+        /// <param name="mark">
+        /// a `GtkTextMark`
+        /// </param>
+        /// <returns>
+        /// %TRUE if the mark moved (wasn’t already onscreen)
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Runtime.Boolean gtk_text_view_move_mark_onscreen(
+        /* <type name="TextView" type="GtkTextView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
+        partial void CheckMoveMarkOnscreenArgs(GISharp.Lib.Gtk.TextMark mark);
+
+        /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.MoveMarkOnscreen(GISharp.Lib.Gtk.TextMark)']/*" />
+        public bool MoveMarkOnscreen(GISharp.Lib.Gtk.TextMark mark)
+        {
+            CheckMoveMarkOnscreenArgs(mark);
+            var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
+            var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
+            var ret_ = gtk_text_view_move_mark_onscreen(textView_,mark_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(mark);
+            return ret;
+        }
+
+        /// <summary>
         /// Updates the position of a child.
         /// </summary>
         /// <remarks>
@@ -2057,6 +2096,40 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Scrolls @text_view the minimum distance such that @mark is contained
+        /// within the visible area of the widget.
+        /// </summary>
+        /// <param name="textView">
+        /// a `GtkTextView`
+        /// </param>
+        /// <param name="mark">
+        /// a mark in the buffer for @text_view
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_view_scroll_mark_onscreen(
+        /* <type name="TextView" type="GtkTextView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
+        partial void CheckScrollMarkOnscreenArgs(GISharp.Lib.Gtk.TextMark mark);
+
+        /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.ScrollMarkOnscreen(GISharp.Lib.Gtk.TextMark)']/*" />
+        public void ScrollMarkOnscreen(GISharp.Lib.Gtk.TextMark mark)
+        {
+            CheckScrollMarkOnscreenArgs(mark);
+            var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
+            var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
+            gtk_text_view_scroll_mark_onscreen(textView_, mark_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(mark);
+        }
+
+        /// <summary>
         /// Scrolls @text_view so that @iter is on the screen in the position
         /// indicated by @xalign and @yalign.
         /// </summary>
@@ -2141,6 +2214,78 @@ namespace GISharp.Lib.Gtk
                 System.GC.KeepAlive(this);
                 return ret;
             }
+        }
+
+        /// <summary>
+        /// Scrolls @text_view so that @mark is on the screen in the position
+        /// indicated by @xalign and @yalign.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// An alignment of 0.0 indicates left or top, 1.0 indicates right or
+        /// bottom, 0.5 means center. If @use_align is %FALSE, the text scrolls
+        /// the minimal distance to get the mark onscreen, possibly not scrolling
+        /// at all. The effective screen for purposes of this function is reduced
+        /// by a margin of size @within_margin.
+        /// </para>
+        /// </remarks>
+        /// <param name="textView">
+        /// a `GtkTextView`
+        /// </param>
+        /// <param name="mark">
+        /// a `GtkTextMark`
+        /// </param>
+        /// <param name="withinMargin">
+        /// margin as a [0.0,0.5) fraction of screen size
+        /// </param>
+        /// <param name="useAlign">
+        /// whether to use alignment arguments (if %FALSE, just
+        ///    get the mark onscreen)
+        /// </param>
+        /// <param name="xalign">
+        /// horizontal alignment of mark within visible area
+        /// </param>
+        /// <param name="yalign">
+        /// vertical alignment of mark within visible area
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_view_scroll_to_mark(
+        /* <type name="TextView" type="GtkTextView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
+        /* <type name="TextMark" type="GtkTextMark*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark,
+        /* <type name="gdouble" type="double" /> */
+        /* transfer-ownership:none direction:in */
+        double withinMargin,
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Runtime.Boolean useAlign,
+        /* <type name="gdouble" type="double" /> */
+        /* transfer-ownership:none direction:in */
+        double xalign,
+        /* <type name="gdouble" type="double" /> */
+        /* transfer-ownership:none direction:in */
+        double yalign);
+        partial void CheckScrollToMarkArgs(GISharp.Lib.Gtk.TextMark mark, double withinMargin, bool useAlign, double xalign, double yalign);
+
+        /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.ScrollToMark(GISharp.Lib.Gtk.TextMark,double,bool,double,double)']/*" />
+        public void ScrollToMark(GISharp.Lib.Gtk.TextMark mark, double withinMargin, bool useAlign, double xalign, double yalign)
+        {
+            CheckScrollToMarkArgs(mark, withinMargin, useAlign, xalign, yalign);
+            var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
+            var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
+            var withinMargin_ = (double)withinMargin;
+            var useAlign_ = GISharp.Runtime.BooleanExtensions.ToBoolean(useAlign);
+            var xalign_ = (double)xalign;
+            var yalign_ = (double)yalign;
+            gtk_text_view_scroll_to_mark(textView_, mark_, withinMargin_, useAlign_, xalign_, yalign_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(mark);
         }
 
         /// <summary>

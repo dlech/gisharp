@@ -1,0 +1,9 @@
+<declaration>
+
+<member name='EventSequence'>
+<summary>
+An opaque type representing a sequence of related events.
+</summary>
+</member>
+
+</declaration>

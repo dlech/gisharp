@@ -17,10 +17,94 @@ Gets the current content provider of a `GtkDragSource`.
 </summary>
 </member>
 
+<member name='DragSource.Drag'>
+<summary>
+Returns the underlying `GdkDrag` object for an ongoing drag.
+</summary>
+</member>
+
 <member name='DragSource.DragSource()'>
 <summary>
 Creates a new `GtkDragSource` object.
 </summary>
+</member>
+
+<member name='DragBeginSignalHandler'>
+<summary>
+Emitted on the drag source when a drag is started.
+</summary>
+<remarks>
+<para>
+It can be used to e.g. set a custom drag icon with
+<see cref="DragSource.SetIcon(GISharp.Lib.Gdk.IPaintable,int,int)"/>.
+</para>
+</remarks>
+<param name="dragSource">
+the instance on which the signal was invoked
+</param>
+<param name="drag">
+the `GdkDrag` object
+</param>
+</member>
+
+<member name='DragSource.DragBeginSignal'>
+<seealso cref="DragBeginSignalHandler"/>
+</member>
+
+<member name='DragCancelSignalHandler'>
+<summary>
+Emitted on the drag source when a drag has failed.
+</summary>
+<remarks>
+<para>
+The signal handler may handle a failed drag operation based on
+the type of error. It should return <c>true</c> if the failure has been handled
+and the default "drag operation failed" animation should not be shown.
+</para>
+</remarks>
+<param name="dragSource">
+the instance on which the signal was invoked
+</param>
+<param name="drag">
+the `GdkDrag` object
+</param>
+<param name="reason">
+information on why the drag failed
+</param>
+<returns>
+<c>true</c> if the failed drag operation has been already handled
+</returns>
+</member>
+
+<member name='DragSource.DragCancelSignal'>
+<seealso cref="DragCancelSignalHandler"/>
+</member>
+
+<member name='DragEndSignalHandler'>
+<summary>
+Emitted on the drag source when a drag is finished.
+</summary>
+<remarks>
+<para>
+A typical reason to connect to this signal is to undo
+things done in <see cref="DragSource.PrepareSignal"/> or
+<see cref="DragSource.DragBeginSignal"/> handlers.
+</para>
+</remarks>
+<param name="dragSource">
+the instance on which the signal was invoked
+</param>
+<param name="drag">
+the `GdkDrag` object
+</param>
+<param name="deleteData">
+<c>true</c> if the drag was performing %GDK_ACTION_MOVE,
+   and the data should be deleted
+</param>
+</member>
+
+<member name='DragSource.DragEndSignal'>
+<seealso cref="DragEndSignalHandler"/>
 </member>
 
 <member name='PrepareSignalHandler'>
@@ -74,7 +158,7 @@ If <paramref name="paintable"/> is <c>null</c>, a default icon is used.
 <para>
 This function can be called before a drag is started, or in
 a <see cref="DragSource.PrepareSignal"/> or
-<c>Gtk.DragSource::drag-begin</c> signal handler.
+<see cref="DragSource.DragBeginSignal"/> signal handler.
 </para>
 </remarks>
 <param name="paintable">
@@ -122,7 +206,7 @@ my_widget_init (MyWidget *self)
 Setting up the content provider and icon ahead of time only makes
 sense when the data does not change. More commonly, you will want
 to set them up just in time. To do so, `GtkDragSource` has
-<see cref="DragSource.PrepareSignal"/> and <c>Gtk.DragSource::drag-begin</c>
+<see cref="DragSource.PrepareSignal"/> and <see cref="DragSource.DragBeginSignal"/>
 signals.
 </para>
 <para>
@@ -176,7 +260,7 @@ can be used to obtain updates about the status of the operation,
 but it is not normally necessary to connect to any signals,
 except for one case: when the supported actions include
 %GDK_ACTION_MOVE, you need to listen for the
-<c>Gtk.DragSource::drag-end</c> signal and delete the
+<see cref="DragSource.DragEndSignal"/> signal and delete the
 data after it has been transferred.
 </para>
 </remarks>

@@ -1,0 +1,131 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Segment'>
+</member>
+
+<member name='TextMark.Buffer'>
+<summary>
+Gets the buffer this mark is located inside.
+</summary>
+<remarks>
+<para>
+Returns <c>null</c> if the mark is deleted.
+</para>
+</remarks>
+</member>
+
+<member name='TextMark.Deleted'>
+<summary>
+Returns <c>true</c> if the mark has been removed from its buffer.
+</summary>
+<remarks>
+<para>
+See <see cref="TextBuffer.AddMark(GISharp.Lib.Gtk.TextMark,in GISharp.Lib.Gtk.TextIter)"/> for a way to add it
+to a buffer again.
+</para>
+</remarks>
+</member>
+
+<member name='TextMark.LeftGravity'>
+<summary>
+Determines whether the mark has left gravity.
+</summary>
+</member>
+
+<member name='TextMark.Name'>
+<summary>
+Returns the mark name.
+</summary>
+<remarks>
+<para>
+Returns <c>null</c> for anonymous marks.
+</para>
+</remarks>
+</member>
+
+<member name='TextMark.Visible'>
+<summary>
+Returns <c>true</c> if the mark is visible.
+</summary>
+<remarks>
+<para>
+A cursor is displayed for visible marks.
+</para>
+</remarks>
+</member>
+
+<member name='TextMark.TextMark(string?,bool)'>
+<summary>
+Creates a text mark.
+</summary>
+<remarks>
+<para>
+Add it to a buffer using <see cref="TextBuffer.AddMark(GISharp.Lib.Gtk.TextMark,in GISharp.Lib.Gtk.TextIter)"/>.
+If <paramref name="name"/> is <c>null</c>, the mark is anonymous; otherwise, the mark can be
+retrieved by name using <see cref="TextBuffer.GetMark(string)"/>. If a mark
+has left gravity, and text is inserted at the mark’s current location,
+the mark will be moved to the left of the newly-inserted text. If the
+mark has right gravity (<paramref name="leftGravity"/> = <c>false</c>), the mark will end up
+on the right of newly-inserted text. The standard left-to-right cursor
+is a mark with right gravity (when you type, the cursor stays on the
+right side of the text you’re typing).
+</para>
+</remarks>
+<param name="name">
+mark name
+</param>
+<param name="leftGravity">
+whether the mark should have left gravity
+</param>
+</member>
+
+<member name='TextMark'>
+<summary>
+Marks a position in a `GtkTextbuffer` that is preserved
+across modifications.
+</summary>
+<remarks>
+<para>
+You may wish to begin by reading the
+[text widget conceptual overview](section-text-widget.html),
+which gives an overview of all the objects and data types
+related to the text widget and how they work together.
+</para>
+<para>
+A `GtkTextMark` is like a bookmark in a text buffer; it preserves
+a position in the text. You can convert the mark to an iterator using
+<see cref="TextBuffer.GetIterAtMark(out GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextMark)"/>. Unlike iterators, marks remain
+valid across buffer mutations, because their behavior is defined when
+text is inserted or deleted. When text containing a mark is deleted,
+the mark remains in the position originally occupied by the deleted
+text. When text is inserted at a mark, a mark with “left gravity” will
+be moved to the beginning of the newly-inserted text, and a mark with
+“right gravity” will be moved to the end.
+</para>
+<para>
+Note that “left” and “right” here refer to logical direction (left
+is the toward the start of the buffer); in some languages such as
+Hebrew the logically-leftmost text is not actually on the left when
+displayed.
+</para>
+<para>
+Marks are reference counted, but the reference count only controls
+the validity of the memory; marks can be deleted from the buffer at
+any time with <see cref="TextBuffer.DeleteMark(GISharp.Lib.Gtk.TextMark)"/>. Once deleted from
+the buffer, a mark is essentially useless.
+</para>
+<para>
+Marks optionally have names; these can be convenient to avoid passing
+the `GtkTextMark` object around.
+</para>
+<para>
+Marks are typically created using the <see cref="TextBuffer.CreateMark(string,in GISharp.Lib.Gtk.TextIter,bool)"/>
+function.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1211,6 +1211,52 @@ the compare function to use during the search
 </param>
 </member>
 
+<member name='TreeView.SetTooltipCell(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewColumn?,GISharp.Lib.Gtk.CellRenderer?)'>
+<summary>
+Sets the tip area of <paramref name="tooltip"/> to the area <paramref name="path"/>, <paramref name="column"/> and <paramref name="cell"/> have
+in common.  For example if <paramref name="path"/> is <c>null</c> and <paramref name="column"/> is set, the tip
+area will be set to the full area covered by <paramref name="column"/>.  See also
+gtk_tooltip_set_tip_area().
+</summary>
+<remarks>
+<para>
+Note that if <paramref name="path"/> is not specified and <paramref name="cell"/> is set and part of a column
+containing the expander, the tooltip might not show and hide at the correct
+position.  In such cases <paramref name="path"/> must be set to the current node under the
+mouse cursor for this function to operate correctly.
+</para>
+<para>
+See also <see cref="TreeView.TooltipColumn"/> for a simpler alternative.
+</para>
+</remarks>
+<param name="tooltip">
+a `GtkTooltip`
+</param>
+<param name="path">
+a `GtkTreePath`
+</param>
+<param name="column">
+a `GtkTreeViewColumn`
+</param>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+</member>
+
+<member name='TreeView.SetTooltipRow(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Sets the tip area of <paramref name="tooltip"/> to be the area covered by the row at <paramref name="path"/>.
+See also <see cref="TreeView.TooltipColumn"/> for a simpler alternative.
+See also gtk_tooltip_set_tip_area().
+</summary>
+<param name="tooltip">
+a `GtkTooltip`
+</param>
+<param name="path">
+a `GtkTreePath`
+</param>
+</member>
+
 <member name='TreeView.UnsetRowsDragDest()'>
 <summary>
 Undoes the effect of

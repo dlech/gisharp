@@ -74,7 +74,7 @@ namespace GISharp.Lib.Gtk
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.DirectionType, GISharp.Runtime.Boolean> KeynavFailed;
 
             /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.QueryTooltip']/*" />
-            public readonly System.IntPtr QueryTooltip;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, int, int, GISharp.Runtime.Boolean, GISharp.Lib.Gtk.Tooltip.UnmanagedStruct*, GISharp.Runtime.Boolean> QueryTooltip;
 
             /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.ComputeExpand']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Runtime.Boolean*, GISharp.Runtime.Boolean*, void> ComputeExpand;
@@ -161,6 +161,8 @@ namespace GISharp.Lib.Gtk
             RegisterVirtualMethod(moveFocusOffset, MoveFocusMarshal.Create);
             int keynavFailedOffset = (int)((byte*)&layout.KeynavFailed - (byte*)&layout);
             RegisterVirtualMethod(keynavFailedOffset, KeynavFailedMarshal.Create);
+            int queryTooltipOffset = (int)((byte*)&layout.QueryTooltip - (byte*)&layout);
+            RegisterVirtualMethod(queryTooltipOffset, QueryTooltipMarshal.Create);
             int systemSettingChangedOffset = (int)((byte*)&layout.SystemSettingChanged - (byte*)&layout);
             RegisterVirtualMethod(systemSettingChangedOffset, SystemSettingChangedMarshal.Create);
             int containsOffset = (int)((byte*)&layout.Contains - (byte*)&layout);
@@ -1080,6 +1082,69 @@ GISharp.Lib.Gtk.DirectionType direction);
                 }
 
                 return unmanagedKeynavFailed;
+            }
+        }
+
+        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_QueryTooltip']/*" />
+        public delegate bool _QueryTooltip(int x, int y, bool keyboardTooltip, GISharp.Lib.Gtk.Tooltip tooltip);
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate GISharp.Runtime.Boolean UnmanagedQueryTooltip(
+/* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+/* <type name="gint" type="int" /> */
+/* transfer-ownership:none direction:in */
+int x,
+/* <type name="gint" type="int" /> */
+/* transfer-ownership:none direction:in */
+int y,
+/* <type name="gboolean" type="gboolean" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Runtime.Boolean keyboardTooltip,
+/* <type name="Tooltip" type="GtkTooltip*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip);
+
+        /// <summary>
+        /// Class for marshalling <see cref="_QueryTooltip"/> methods.
+        /// </summary>
+        public static unsafe class QueryTooltipMarshal
+        {
+            /// <summary>
+            /// Creates an unmanaged delegate from a managed delegate.
+            /// </summary>
+            public static UnmanagedQueryTooltip Create(System.Reflection.MethodInfo methodInfo)
+            {
+                GISharp.Runtime.Boolean unmanagedQueryTooltip(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int x_, int y_, GISharp.Runtime.Boolean keyboardTooltip_, GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip_)
+                {
+                    try
+                    {
+                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                        var x = (int)x_;
+                        var y = (int)y_;
+                        var keyboardTooltip = GISharp.Runtime.BooleanExtensions.IsTrue(keyboardTooltip_);
+                        var tooltip = GISharp.Lib.Gtk.Tooltip.GetInstance<GISharp.Lib.Gtk.Tooltip>((System.IntPtr)tooltip_, GISharp.Runtime.Transfer.None)!;
+                        var doQueryTooltip = (_QueryTooltip)methodInfo.CreateDelegate(typeof(_QueryTooltip), widget);
+                        var ret = doQueryTooltip(x, y, keyboardTooltip, tooltip);
+                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                        return ret_;
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                    }
+
+                    return default(GISharp.Runtime.Boolean);
+                }
+
+                return unmanagedQueryTooltip;
             }
         }
 

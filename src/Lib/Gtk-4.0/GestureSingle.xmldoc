@@ -21,6 +21,18 @@ with this instance, or 0 if there is none.
 </summary>
 </member>
 
+<member name='GestureSingle.CurrentSequence'>
+<summary>
+Returns the event sequence currently interacting with this instance.
+</summary>
+<remarks>
+<para>
+This is only meaningful if <see cref="Gesture.IsActive"/>
+returns <c>true</c>.
+</para>
+</remarks>
+</member>
+
 <member name='GestureSingle.Exclusive'>
 <summary>
 Gets whether a gesture is exclusive.
@@ -45,7 +57,7 @@ A `GtkGesture` subclass optimized for singe-touch and mouse gestures.
 <remarks>
 <para>
 Under interaction, these gestures stick to the first interacting sequence,
-which is accessible through <c>Gtk.GestureSingle.get_current_sequence</c>
+which is accessible through <see cref="GestureSingle.CurrentSequence"/>
 while the gesture is being interacted with.
 </para>
 <para>

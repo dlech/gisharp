@@ -59,6 +59,30 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestMarks()
+        {
+            var buffer = new TextBuffer(null);
+            buffer.SetText("abc");
+            // (the insert mark, a property that is not Insert(), a method)
+            buffer.GetIterAtMark(out var insert, buffer.InsertMark);
+            Assert.That(insert.Offset, Is.EqualTo(3));
+            // (GtkTextBuffer::mark-set, which has a GtkTextMark)
+            TextMark? setMark = null;
+            var setOffset = -1;
+            buffer.MarkSetSignal += (_, in location, mark) =>
+            {
+                setMark = mark;
+                setOffset = location.Offset;
+            };
+            buffer.GetIterAtOffset(out var iter, 1);
+            var created = buffer.CreateMark("m", iter, true);
+            Assert.That(setMark, Is.EqualTo(created));
+            Assert.That(setOffset, Is.EqualTo(1));
+            Assert.That(created.Name, Is.EqualTo("m"));
+            Assert.That(created.Buffer, Is.EqualTo(buffer));
+        }
+
+        [Test]
         public void TestValue()
         {
             var buffer = new TextBuffer(null);

@@ -25,6 +25,12 @@ namespace GISharp.Lib.Gtk
         /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.Group']/*" />
         public GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Gesture> Group { get => GetGroup(); }
 
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.LastUpdatedSequence']/*" />
+        public GISharp.Lib.Gdk.EventSequence? LastUpdatedSequence { get => GetLastUpdatedSequence(); }
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.Sequences']/*" />
+        public GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence> Sequences { get => GetSequences(); }
+
         /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.IsActive']/*" />
         public bool IsActive { get => GetIsActive(); }
 
@@ -37,6 +43,127 @@ namespace GISharp.Lib.Gtk
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
         protected Gesture(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
         {
+        }
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='BeginSignalHandler']/*" />
+        public delegate void BeginSignalHandler(GISharp.Lib.Gtk.Gesture gesture, GISharp.Lib.Gdk.EventSequence? sequence);
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.BeginSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("begin", When = GISharp.Runtime.EmissionStage.Last)]
+        public event BeginSignalHandler BeginSignal { add => AddEventSignalHandler("begin", value); remove => RemoveEventSignalHandler("begin", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedBeginSignalHandler(GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, System.IntPtr userData_)
+        {
+            try
+            {
+                var gesture = GISharp.Lib.Gtk.Gesture.GetInstance<GISharp.Lib.Gtk.Gesture>((System.IntPtr)gesture_, GISharp.Runtime.Transfer.None)!;
+                var sequence = GISharp.Lib.Gdk.EventSequence.GetInstance<GISharp.Lib.Gdk.EventSequence>((System.IntPtr)sequence_, GISharp.Runtime.Transfer.None);
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((BeginSignalHandler)userData.Callback)(gesture, sequence);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='CancelSignalHandler']/*" />
+        public delegate void CancelSignalHandler(GISharp.Lib.Gtk.Gesture gesture, GISharp.Lib.Gdk.EventSequence? sequence);
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.CancelSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("cancel", When = GISharp.Runtime.EmissionStage.Last)]
+        public event CancelSignalHandler CancelSignal { add => AddEventSignalHandler("cancel", value); remove => RemoveEventSignalHandler("cancel", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedCancelSignalHandler(GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, System.IntPtr userData_)
+        {
+            try
+            {
+                var gesture = GISharp.Lib.Gtk.Gesture.GetInstance<GISharp.Lib.Gtk.Gesture>((System.IntPtr)gesture_, GISharp.Runtime.Transfer.None)!;
+                var sequence = GISharp.Lib.Gdk.EventSequence.GetInstance<GISharp.Lib.Gdk.EventSequence>((System.IntPtr)sequence_, GISharp.Runtime.Transfer.None);
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((CancelSignalHandler)userData.Callback)(gesture, sequence);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='EndSignalHandler']/*" />
+        public delegate void EndSignalHandler(GISharp.Lib.Gtk.Gesture gesture, GISharp.Lib.Gdk.EventSequence? sequence);
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.EndSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("end", When = GISharp.Runtime.EmissionStage.Last)]
+        public event EndSignalHandler EndSignal { add => AddEventSignalHandler("end", value); remove => RemoveEventSignalHandler("end", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedEndSignalHandler(GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, System.IntPtr userData_)
+        {
+            try
+            {
+                var gesture = GISharp.Lib.Gtk.Gesture.GetInstance<GISharp.Lib.Gtk.Gesture>((System.IntPtr)gesture_, GISharp.Runtime.Transfer.None)!;
+                var sequence = GISharp.Lib.Gdk.EventSequence.GetInstance<GISharp.Lib.Gdk.EventSequence>((System.IntPtr)sequence_, GISharp.Runtime.Transfer.None);
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((EndSignalHandler)userData.Callback)(gesture, sequence);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='SequenceStateChangedSignalHandler']/*" />
+        public delegate void SequenceStateChangedSignalHandler(GISharp.Lib.Gtk.Gesture gesture, GISharp.Lib.Gdk.EventSequence? sequence, GISharp.Lib.Gtk.EventSequenceState state);
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.SequenceStateChangedSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("sequence-state-changed", When = GISharp.Runtime.EmissionStage.Last)]
+        public event SequenceStateChangedSignalHandler SequenceStateChangedSignal { add => AddEventSignalHandler("sequence-state-changed", value); remove => RemoveEventSignalHandler("sequence-state-changed", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedSequenceStateChangedSignalHandler(GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, GISharp.Lib.Gtk.EventSequenceState state_, System.IntPtr userData_)
+        {
+            try
+            {
+                var gesture = GISharp.Lib.Gtk.Gesture.GetInstance<GISharp.Lib.Gtk.Gesture>((System.IntPtr)gesture_, GISharp.Runtime.Transfer.None)!;
+                var sequence = GISharp.Lib.Gdk.EventSequence.GetInstance<GISharp.Lib.Gdk.EventSequence>((System.IntPtr)sequence_, GISharp.Runtime.Transfer.None);
+                var state = (GISharp.Lib.Gtk.EventSequenceState)state_;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((SequenceStateChangedSignalHandler)userData.Callback)(gesture, sequence, state);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='UpdateSignalHandler']/*" />
+        public delegate void UpdateSignalHandler(GISharp.Lib.Gtk.Gesture gesture, GISharp.Lib.Gdk.EventSequence? sequence);
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.UpdateSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("update", When = GISharp.Runtime.EmissionStage.Last)]
+        public event UpdateSignalHandler UpdateSignal { add => AddEventSignalHandler("update", value); remove => RemoveEventSignalHandler("update", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedUpdateSignalHandler(GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, System.IntPtr userData_)
+        {
+            try
+            {
+                var gesture = GISharp.Lib.Gtk.Gesture.GetInstance<GISharp.Lib.Gtk.Gesture>((System.IntPtr)gesture_, GISharp.Runtime.Transfer.None)!;
+                var sequence = GISharp.Lib.Gdk.EventSequence.GetInstance<GISharp.Lib.Gdk.EventSequence>((System.IntPtr)sequence_, GISharp.Runtime.Transfer.None);
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((UpdateSignalHandler)userData.Callback)(gesture, sequence);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -130,6 +257,169 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Returns the `GdkEventSequence` that was last updated on @gesture.
+        /// </summary>
+        /// <param name="gesture">
+        /// a `GtkGesture`
+        /// </param>
+        /// <returns>
+        /// The last updated sequence
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gdk.EventSequence" type="GdkEventSequence*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* gtk_gesture_get_last_updated_sequence(
+        /* <type name="Gesture" type="GtkGesture*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture);
+        partial void CheckGetLastUpdatedSequenceArgs();
+
+        private GISharp.Lib.Gdk.EventSequence? GetLastUpdatedSequence()
+        {
+            CheckGetLastUpdatedSequenceArgs();
+            var gesture_ = (GISharp.Lib.Gtk.Gesture.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_gesture_get_last_updated_sequence(gesture_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gdk.EventSequence.GetInstance<GISharp.Lib.Gdk.EventSequence>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// If @sequence is currently being interpreted by @gesture,
+        /// returns %TRUE and fills in @x and @y with the last coordinates
+        /// stored for that event sequence.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The coordinates are always relative to the widget allocation.
+        /// </para>
+        /// </remarks>
+        /// <param name="gesture">
+        /// a `GtkGesture`
+        /// </param>
+        /// <param name="sequence">
+        /// a `GdkEventSequence`, or %NULL for pointer events
+        /// </param>
+        /// <param name="x">
+        /// return location for X axis of the sequence coordinates
+        /// </param>
+        /// <param name="y">
+        /// return location for Y axis of the sequence coordinates
+        /// </param>
+        /// <returns>
+        /// %TRUE if @sequence is currently interpreted
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Runtime.Boolean gtk_gesture_get_point(
+        /* <type name="Gesture" type="GtkGesture*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture,
+        /* <type name="Gdk.EventSequence" type="GdkEventSequence*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence,
+        /* <type name="gdouble" type="double*" /> */
+        /* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
+        double* x,
+        /* <type name="gdouble" type="double*" /> */
+        /* direction:out caller-allocates:0 transfer-ownership:full optional:1 allow-none:1 */
+        double* y);
+        partial void CheckTryGetPointArgs(GISharp.Lib.Gdk.EventSequence? sequence);
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.TryGetPoint(GISharp.Lib.Gdk.EventSequence?,double,double)']/*" />
+        public bool TryGetPoint(GISharp.Lib.Gdk.EventSequence? sequence, out double x, out double y)
+        {
+            CheckTryGetPointArgs(sequence);
+            var gesture_ = (GISharp.Lib.Gtk.Gesture.UnmanagedStruct*)UnsafeHandle;
+            var sequence_ = (GISharp.Lib.Gdk.EventSequence.UnmanagedStruct*)(sequence?.UnsafeHandle ?? System.IntPtr.Zero);
+            double x_;
+            double y_;
+            var ret_ = gtk_gesture_get_point(gesture_,sequence_,&x_,&y_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            x = (double)x_;
+            y = (double)y_;
+            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(sequence);
+            return ret;
+        }
+
+        /// <summary>
+        /// Returns the @sequence state, as seen by @gesture.
+        /// </summary>
+        /// <param name="gesture">
+        /// a `GtkGesture`
+        /// </param>
+        /// <param name="sequence">
+        /// a `GdkEventSequence`
+        /// </param>
+        /// <returns>
+        /// The sequence state in @gesture
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="EventSequenceState" type="GtkEventSequenceState" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.EventSequenceState gtk_gesture_get_sequence_state(
+        /* <type name="Gesture" type="GtkGesture*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture,
+        /* <type name="Gdk.EventSequence" type="GdkEventSequence*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence);
+        partial void CheckGetSequenceStateArgs(GISharp.Lib.Gdk.EventSequence sequence);
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.GetSequenceState(GISharp.Lib.Gdk.EventSequence)']/*" />
+        public GISharp.Lib.Gtk.EventSequenceState GetSequenceState(GISharp.Lib.Gdk.EventSequence sequence)
+        {
+            CheckGetSequenceStateArgs(sequence);
+            var gesture_ = (GISharp.Lib.Gtk.Gesture.UnmanagedStruct*)UnsafeHandle;
+            var sequence_ = (GISharp.Lib.Gdk.EventSequence.UnmanagedStruct*)sequence.UnsafeHandle;
+            var ret_ = gtk_gesture_get_sequence_state(gesture_,sequence_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = (GISharp.Lib.Gtk.EventSequenceState)ret_;
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(sequence);
+            return ret;
+        }
+
+        /// <summary>
+        /// Returns the list of `GdkEventSequences` currently being interpreted
+        /// by @gesture.
+        /// </summary>
+        /// <param name="gesture">
+        /// a `GtkGesture`
+        /// </param>
+        /// <returns>
+        /// A list
+        ///   of `GdkEventSequence`, the list elements are owned by GTK and must
+        ///   not be freed or modified, the list itself must be deleted
+        ///   through g_list_free()
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="GLib.List" type="GList*" is-pointer="1">
+*   <type name="Gdk.EventSequence" />
+* </type> */
+        /* transfer-ownership:container direction:in */
+        private static extern GISharp.Lib.GLib.List.UnmanagedStruct* gtk_gesture_get_sequences(
+        /* <type name="Gesture" type="GtkGesture*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture);
+        partial void CheckGetSequencesArgs();
+
+        private GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence> GetSequences()
+        {
+            CheckGetSequencesArgs();
+            var gesture_ = (GISharp.Lib.Gtk.Gesture.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_gesture_get_sequences(gesture_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Adds @gesture to the same group than @group_gesture.
         /// </summary>
         /// <remarks>
@@ -182,6 +472,45 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(gesture);
+        }
+
+        /// <summary>
+        /// Returns %TRUE if @gesture is currently handling events
+        /// corresponding to @sequence.
+        /// </summary>
+        /// <param name="gesture">
+        /// a `GtkGesture`
+        /// </param>
+        /// <param name="sequence">
+        /// a `GdkEventSequence`
+        /// </param>
+        /// <returns>
+        /// %TRUE if @gesture is handling @sequence, %FALSE otherwise
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Runtime.Boolean gtk_gesture_handles_sequence(
+        /* <type name="Gesture" type="GtkGesture*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture,
+        /* <type name="Gdk.EventSequence" type="GdkEventSequence*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence);
+        partial void CheckHandlesSequenceArgs(GISharp.Lib.Gdk.EventSequence? sequence);
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.HandlesSequence(GISharp.Lib.Gdk.EventSequence?)']/*" />
+        public bool HandlesSequence(GISharp.Lib.Gdk.EventSequence? sequence)
+        {
+            CheckHandlesSequenceArgs(sequence);
+            var gesture_ = (GISharp.Lib.Gtk.Gesture.UnmanagedStruct*)UnsafeHandle;
+            var sequence_ = (GISharp.Lib.Gdk.EventSequence.UnmanagedStruct*)(sequence?.UnsafeHandle ?? System.IntPtr.Zero);
+            var ret_ = gtk_gesture_handles_sequence(gesture_,sequence_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(sequence);
+            return ret;
         }
 
         /// <summary>
@@ -289,6 +618,105 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Sets the state of @sequence in @gesture.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Sequences start in state %GTK_EVENT_SEQUENCE_NONE, and whenever
+        /// they change state, they can never go back to that state. Likewise,
+        /// sequences in state %GTK_EVENT_SEQUENCE_DENIED cannot turn back to
+        /// a not denied state. With these rules, the lifetime of an event
+        /// sequence is constrained to the next four:
+        /// </para>
+        /// <para>
+        /// * None
+        /// * None → Denied
+        /// * None → Claimed
+        /// * None → Claimed → Denied
+        /// </para>
+        /// <para>
+        /// Note: Due to event handling ordering, it may be unsafe to set the
+        /// state on another gesture within a [signal@Gtk.Gesture::begin] signal
+        /// handler, as the callback might be executed before the other gesture
+        /// knows about the sequence. A safe way to perform this could be:
+        /// </para>
+        /// <para>
+        /// ```c
+        /// static void
+        /// first_gesture_begin_cb (GtkGesture       *first_gesture,
+        ///                         GdkEventSequence *sequence,
+        ///                         gpointer          user_data)
+        /// {
+        ///   gtk_gesture_set_sequence_state (first_gesture, sequence, GTK_EVENT_SEQUENCE_CLAIMED);
+        ///   gtk_gesture_set_sequence_state (second_gesture, sequence, GTK_EVENT_SEQUENCE_DENIED);
+        /// }
+        /// </para>
+        /// <para>
+        /// static void
+        /// second_gesture_begin_cb (GtkGesture       *second_gesture,
+        ///                          GdkEventSequence *sequence,
+        ///                          gpointer          user_data)
+        /// {
+        ///   if (gtk_gesture_get_sequence_state (first_gesture, sequence) == GTK_EVENT_SEQUENCE_CLAIMED)
+        ///     gtk_gesture_set_sequence_state (second_gesture, sequence, GTK_EVENT_SEQUENCE_DENIED);
+        /// }
+        /// ```
+        /// </para>
+        /// <para>
+        /// If both gestures are in the same group, just set the state on
+        /// the gesture emitting the event, the sequence will be already
+        /// be initialized to the group's global state when the second
+        /// gesture processes the event.
+        /// </para>
+        /// </remarks>
+        /// <param name="gesture">
+        /// a `GtkGesture`
+        /// </param>
+        /// <param name="sequence">
+        /// a `GdkEventSequence`
+        /// </param>
+        /// <param name="state">
+        /// the sequence state
+        /// </param>
+        /// <returns>
+        /// %TRUE if @sequence is handled by @gesture,
+        ///   and the state is changed successfully
+        /// </returns>
+        [System.ObsoleteAttribute("Use [method@Gtk.Gesture.set_state]")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10.")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Runtime.Boolean gtk_gesture_set_sequence_state(
+        /* <type name="Gesture" type="GtkGesture*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture,
+        /* <type name="Gdk.EventSequence" type="GdkEventSequence*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence,
+        /* <type name="EventSequenceState" type="GtkEventSequenceState" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.EventSequenceState state);
+        partial void CheckSetSequenceStateArgs(GISharp.Lib.Gdk.EventSequence sequence, GISharp.Lib.Gtk.EventSequenceState state);
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.SetSequenceState(GISharp.Lib.Gdk.EventSequence,GISharp.Lib.Gtk.EventSequenceState)']/*" />
+        [System.ObsoleteAttribute("Use [method@Gtk.Gesture.set_state]")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10.")]
+        public bool SetSequenceState(GISharp.Lib.Gdk.EventSequence sequence, GISharp.Lib.Gtk.EventSequenceState state)
+        {
+            CheckSetSequenceStateArgs(sequence, state);
+            var gesture_ = (GISharp.Lib.Gtk.Gesture.UnmanagedStruct*)UnsafeHandle;
+            var sequence_ = (GISharp.Lib.Gdk.EventSequence.UnmanagedStruct*)sequence.UnsafeHandle;
+            var state_ = (GISharp.Lib.Gtk.EventSequenceState)state;
+            var ret_ = gtk_gesture_set_sequence_state(gesture_,sequence_,state_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(sequence);
             return ret;
         }
 

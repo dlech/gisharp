@@ -24,8 +24,11 @@ namespace GISharp.Lib.Gdk
             GISharp.Runtime.GTypeRegistry.Register("GdkDeviceToolType", typeof(GISharp.Lib.Gdk.DeviceToolType), static () => GISharp.Lib.Gdk.DeviceToolTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkDisplay", typeof(GISharp.Lib.Gdk.Display), static () => GISharp.Lib.Gdk.Display._GType, static (handle, ownership) => new GISharp.Lib.Gdk.Display(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GdkDmabufError", typeof(GISharp.Lib.Gdk.DmabufError), static () => GISharp.Lib.Gdk.DmabufErrorDomain._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GdkDrag", typeof(GISharp.Lib.Gdk.Drag), static () => GISharp.Lib.Gdk.Drag._GType, static (handle, ownership) => new GISharp.Lib.Gdk.Drag.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GdkDragAction", typeof(GISharp.Lib.Gdk.DragAction), static () => GISharp.Lib.Gdk.DragActionExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkDragCancelReason", typeof(GISharp.Lib.Gdk.DragCancelReason), static () => GISharp.Lib.Gdk.DragCancelReasonExtensions._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GdkDrop", typeof(GISharp.Lib.Gdk.Drop), static () => GISharp.Lib.Gdk.Drop._GType, static (handle, ownership) => new GISharp.Lib.Gdk.Drop.Proxy(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GdkEventSequence", typeof(GISharp.Lib.Gdk.EventSequence), static () => GISharp.Lib.Gdk.EventSequence._GType, static (handle, ownership) => new GISharp.Lib.Gdk.EventSequence(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GdkEventType", typeof(GISharp.Lib.Gdk.EventType), static () => GISharp.Lib.Gdk.EventTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkFrameClockPhase", typeof(GISharp.Lib.Gdk.FrameClockPhase), static () => GISharp.Lib.Gdk.FrameClockPhaseExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkFullscreenMode", typeof(GISharp.Lib.Gdk.FullscreenMode), static () => GISharp.Lib.Gdk.FullscreenModeExtensions._GType, null);

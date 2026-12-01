@@ -2633,6 +2633,65 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Sets the tip area of @tooltip to the area which @cell occupies in
+        /// the item pointed to by @path. See also gtk_tooltip_set_tip_area().
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// See also gtk_icon_view_set_tooltip_column() for a simpler alternative.
+        /// </para>
+        /// </remarks>
+        /// <param name="iconView">
+        /// a `GtkIconView`
+        /// </param>
+        /// <param name="tooltip">
+        /// a `GtkTooltip`
+        /// </param>
+        /// <param name="path">
+        /// a `GtkTreePath`
+        /// </param>
+        /// <param name="cell">
+        /// a `GtkCellRenderer`
+        /// </param>
+        [System.ObsoleteAttribute("Use [class@Gtk.GridView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_icon_view_set_tooltip_cell(
+        /* <type name="IconView" type="GtkIconView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView,
+        /* <type name="Tooltip" type="GtkTooltip*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip,
+        /* <type name="TreePath" type="GtkTreePath*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path,
+        /* <type name="CellRenderer" type="GtkCellRenderer*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
+        partial void CheckSetTooltipCellArgs(GISharp.Lib.Gtk.Tooltip tooltip, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.CellRenderer? cell);
+
+        /// <include file="IconView.xmldoc" path="declaration/member[@name='IconView.SetTooltipCell(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.CellRenderer?)']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.GridView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public void SetTooltipCell(GISharp.Lib.Gtk.Tooltip tooltip, GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.CellRenderer? cell)
+        {
+            CheckSetTooltipCellArgs(tooltip, path, cell);
+            var iconView_ = (GISharp.Lib.Gtk.IconView.UnmanagedStruct*)UnsafeHandle;
+            var tooltip_ = (GISharp.Lib.Gtk.Tooltip.UnmanagedStruct*)tooltip.UnsafeHandle;
+            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+            var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)(cell?.UnsafeHandle ?? System.IntPtr.Zero);
+            gtk_icon_view_set_tooltip_cell(iconView_, tooltip_, path_, cell_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(tooltip);
+            System.GC.KeepAlive(path);
+            System.GC.KeepAlive(cell);
+        }
+
+        /// <summary>
         /// If you only plan to have simple (text-only) tooltips on full items, you
         /// can use this function to have `GtkIconView` handle these automatically
         /// for you. @column should be set to the column in @icon_view’s model
@@ -2678,6 +2737,53 @@ namespace GISharp.Lib.Gtk
             gtk_icon_view_set_tooltip_column(iconView_, column_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets the tip area of @tooltip to be the area covered by the item at @path.
+        /// See also gtk_icon_view_set_tooltip_column() for a simpler alternative.
+        /// See also gtk_tooltip_set_tip_area().
+        /// </summary>
+        /// <param name="iconView">
+        /// a `GtkIconView`
+        /// </param>
+        /// <param name="tooltip">
+        /// a `GtkTooltip`
+        /// </param>
+        /// <param name="path">
+        /// a `GtkTreePath`
+        /// </param>
+        [System.ObsoleteAttribute("Use [class@Gtk.GridView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_icon_view_set_tooltip_item(
+        /* <type name="IconView" type="GtkIconView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView,
+        /* <type name="Tooltip" type="GtkTooltip*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip,
+        /* <type name="TreePath" type="GtkTreePath*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
+        partial void CheckSetTooltipItemArgs(GISharp.Lib.Gtk.Tooltip tooltip, GISharp.Lib.Gtk.TreePath path);
+
+        /// <include file="IconView.xmldoc" path="declaration/member[@name='IconView.SetTooltipItem(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath)']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.GridView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public void SetTooltipItem(GISharp.Lib.Gtk.Tooltip tooltip, GISharp.Lib.Gtk.TreePath path)
+        {
+            CheckSetTooltipItemArgs(tooltip, path);
+            var iconView_ = (GISharp.Lib.Gtk.IconView.UnmanagedStruct*)UnsafeHandle;
+            var tooltip_ = (GISharp.Lib.Gtk.Tooltip.UnmanagedStruct*)tooltip.UnsafeHandle;
+            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+            gtk_icon_view_set_tooltip_item(iconView_, tooltip_, path_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(tooltip);
+            System.GC.KeepAlive(path);
         }
 
         /// <summary>

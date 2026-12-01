@@ -22,6 +22,17 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("actions")]
         public GISharp.Lib.Gdk.DragAction Actions { get => GetActions(); set => SetActions(value); }
 
+        /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropTarget.CurrentDrop']/*" />
+        [GISharp.Runtime.SinceAttribute("4.4")]
+        [GISharp.Runtime.GPropertyAttribute("current-drop")]
+        public GISharp.Lib.Gdk.Drop? CurrentDrop { get => GetCurrentDrop(); }
+
+        /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropTarget.Drop']/*" />
+        [System.ObsoleteAttribute("Use [method@Gtk.DropTarget.get_current_drop] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.4")]
+        [GISharp.Runtime.GPropertyAttribute("drop")]
+        public GISharp.Lib.Gdk.Drop? Drop { get => GetDrop(); }
+
         /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropTarget.Formats']/*" />
         [GISharp.Runtime.GPropertyAttribute("formats", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public GISharp.Lib.Gdk.ContentFormats? Formats { get => GetFormats(); }
@@ -90,6 +101,34 @@ namespace GISharp.Lib.Gtk
         /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropTarget.DropTarget(GISharp.Runtime.GType,GISharp.Lib.Gdk.DragAction)']/*" />
         public DropTarget(GISharp.Runtime.GType type, GISharp.Lib.Gdk.DragAction actions) : this((System.IntPtr)New(type, actions), GISharp.Runtime.Transfer.Full)
         {
+        }
+
+        /// <include file="DropTarget.xmldoc" path="declaration/member[@name='AcceptSignalHandler']/*" />
+        public delegate bool AcceptSignalHandler(GISharp.Lib.Gtk.DropTarget dropTarget, GISharp.Lib.Gdk.Drop drop);
+
+        /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropTarget.AcceptSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("accept", When = GISharp.Runtime.EmissionStage.Last)]
+        public event AcceptSignalHandler AcceptSignal { add => AddEventSignalHandler("accept", value); remove => RemoveEventSignalHandler("accept", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static GISharp.Runtime.Boolean ManagedAcceptSignalHandler(GISharp.Lib.Gtk.DropTarget.UnmanagedStruct* dropTarget_, GISharp.Lib.Gdk.Drop.UnmanagedStruct* drop_, System.IntPtr userData_)
+        {
+            try
+            {
+                var dropTarget = GISharp.Lib.Gtk.DropTarget.GetInstance<GISharp.Lib.Gtk.DropTarget>((System.IntPtr)dropTarget_, GISharp.Runtime.Transfer.None)!;
+                var drop = GISharp.Lib.Gdk.Drop.GetInstance<GISharp.Lib.Gdk.Drop>((System.IntPtr)drop_, GISharp.Runtime.Transfer.None)!;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                var ret = ((AcceptSignalHandler)userData.Callback)(dropTarget, drop);
+                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                return ret_;
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+
+            return default(GISharp.Runtime.Boolean);
         }
 
         /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropSignalHandler']/*" />
@@ -233,6 +272,80 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_drop_target_get_actions(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gdk.DragAction)ret_;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the currently handled drop operation.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If no drop operation is going on, %NULL is returned.
+        /// </para>
+        /// </remarks>
+        /// <param name="self">
+        /// a `GtkDropTarget`
+        /// </param>
+        /// <returns>
+        /// The current drop
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("4.4")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gdk.Drop" type="GdkDrop*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gdk.Drop.UnmanagedStruct* gtk_drop_target_get_current_drop(
+        /* <type name="DropTarget" type="GtkDropTarget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.DropTarget.UnmanagedStruct* self);
+        partial void CheckGetCurrentDropArgs();
+
+        [GISharp.Runtime.SinceAttribute("4.4")]
+        private GISharp.Lib.Gdk.Drop? GetCurrentDrop()
+        {
+            CheckGetCurrentDropArgs();
+            var self_ = (GISharp.Lib.Gtk.DropTarget.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_drop_target_get_current_drop(self_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gdk.Drop.GetInstance<GISharp.Lib.Gdk.Drop>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the currently handled drop operation.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If no drop operation is going on, %NULL is returned.
+        /// </para>
+        /// </remarks>
+        /// <param name="self">
+        /// a `GtkDropTarget`
+        /// </param>
+        /// <returns>
+        /// The current drop
+        /// </returns>
+        [System.ObsoleteAttribute("Use [method@Gtk.DropTarget.get_current_drop] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.4")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gdk.Drop" type="GdkDrop*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gdk.Drop.UnmanagedStruct* gtk_drop_target_get_drop(
+        /* <type name="DropTarget" type="GtkDropTarget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.DropTarget.UnmanagedStruct* self);
+        partial void CheckGetDropArgs();
+
+        [System.ObsoleteAttribute("Use [method@Gtk.DropTarget.get_current_drop] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.4")]
+        private GISharp.Lib.Gdk.Drop? GetDrop()
+        {
+            CheckGetDropArgs();
+            var self_ = (GISharp.Lib.Gtk.DropTarget.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_drop_target_get_drop(self_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gdk.Drop.GetInstance<GISharp.Lib.Gdk.Drop>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(this);
             return ret;
         }

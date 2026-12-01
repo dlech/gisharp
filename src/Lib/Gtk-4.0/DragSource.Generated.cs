@@ -26,6 +26,9 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("content")]
         public GISharp.Lib.Gdk.ContentProvider? Content { get => GetContent(); set => SetContent(value); }
 
+        /// <include file="DragSource.xmldoc" path="declaration/member[@name='DragSource.Drag']/*" />
+        public GISharp.Lib.Gdk.Drag? Drag { get => GetDrag(); }
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>
@@ -57,6 +60,84 @@ namespace GISharp.Lib.Gtk
         /// <include file="DragSource.xmldoc" path="declaration/member[@name='DragSource.DragSource()']/*" />
         public DragSource() : this((System.IntPtr)New(), GISharp.Runtime.Transfer.Full)
         {
+        }
+
+        /// <include file="DragSource.xmldoc" path="declaration/member[@name='DragBeginSignalHandler']/*" />
+        public delegate void DragBeginSignalHandler(GISharp.Lib.Gtk.DragSource dragSource, GISharp.Lib.Gdk.Drag drag);
+
+        /// <include file="DragSource.xmldoc" path="declaration/member[@name='DragSource.DragBeginSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("drag-begin", When = GISharp.Runtime.EmissionStage.Last)]
+        public event DragBeginSignalHandler DragBeginSignal { add => AddEventSignalHandler("drag-begin", value); remove => RemoveEventSignalHandler("drag-begin", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedDragBeginSignalHandler(GISharp.Lib.Gtk.DragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gdk.Drag.UnmanagedStruct* drag_, System.IntPtr userData_)
+        {
+            try
+            {
+                var dragSource = GISharp.Lib.Gtk.DragSource.GetInstance<GISharp.Lib.Gtk.DragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
+                var drag = GISharp.Lib.Gdk.Drag.GetInstance<GISharp.Lib.Gdk.Drag>((System.IntPtr)drag_, GISharp.Runtime.Transfer.None)!;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((DragBeginSignalHandler)userData.Callback)(dragSource, drag);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
+        /// <include file="DragSource.xmldoc" path="declaration/member[@name='DragCancelSignalHandler']/*" />
+        public delegate bool DragCancelSignalHandler(GISharp.Lib.Gtk.DragSource dragSource, GISharp.Lib.Gdk.Drag drag, GISharp.Lib.Gdk.DragCancelReason reason);
+
+        /// <include file="DragSource.xmldoc" path="declaration/member[@name='DragSource.DragCancelSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("drag-cancel", When = GISharp.Runtime.EmissionStage.Last)]
+        public event DragCancelSignalHandler DragCancelSignal { add => AddEventSignalHandler("drag-cancel", value); remove => RemoveEventSignalHandler("drag-cancel", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static GISharp.Runtime.Boolean ManagedDragCancelSignalHandler(GISharp.Lib.Gtk.DragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gdk.Drag.UnmanagedStruct* drag_, GISharp.Lib.Gdk.DragCancelReason reason_, System.IntPtr userData_)
+        {
+            try
+            {
+                var dragSource = GISharp.Lib.Gtk.DragSource.GetInstance<GISharp.Lib.Gtk.DragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
+                var drag = GISharp.Lib.Gdk.Drag.GetInstance<GISharp.Lib.Gdk.Drag>((System.IntPtr)drag_, GISharp.Runtime.Transfer.None)!;
+                var reason = (GISharp.Lib.Gdk.DragCancelReason)reason_;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                var ret = ((DragCancelSignalHandler)userData.Callback)(dragSource, drag, reason);
+                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                return ret_;
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+
+            return default(GISharp.Runtime.Boolean);
+        }
+
+        /// <include file="DragSource.xmldoc" path="declaration/member[@name='DragEndSignalHandler']/*" />
+        public delegate void DragEndSignalHandler(GISharp.Lib.Gtk.DragSource dragSource, GISharp.Lib.Gdk.Drag drag, bool deleteData);
+
+        /// <include file="DragSource.xmldoc" path="declaration/member[@name='DragSource.DragEndSignal']/*" />
+        [GISharp.Runtime.GSignalAttribute("drag-end", When = GISharp.Runtime.EmissionStage.Last)]
+        public event DragEndSignalHandler DragEndSignal { add => AddEventSignalHandler("drag-end", value); remove => RemoveEventSignalHandler("drag-end", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedDragEndSignalHandler(GISharp.Lib.Gtk.DragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gdk.Drag.UnmanagedStruct* drag_, GISharp.Runtime.Boolean deleteData_, System.IntPtr userData_)
+        {
+            try
+            {
+                var dragSource = GISharp.Lib.Gtk.DragSource.GetInstance<GISharp.Lib.Gtk.DragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
+                var drag = GISharp.Lib.Gdk.Drag.GetInstance<GISharp.Lib.Gdk.Drag>((System.IntPtr)drag_, GISharp.Runtime.Transfer.None)!;
+                var deleteData = GISharp.Runtime.BooleanExtensions.IsTrue(deleteData_);
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((DragEndSignalHandler)userData.Callback)(dragSource, drag, deleteData);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
         }
 
         /// <include file="DragSource.xmldoc" path="declaration/member[@name='PrepareSignalHandler']/*" />
@@ -172,6 +253,36 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_drag_source_get_content(source_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Returns the underlying `GdkDrag` object for an ongoing drag.
+        /// </summary>
+        /// <param name="source">
+        /// a `GtkDragSource`
+        /// </param>
+        /// <returns>
+        /// the `GdkDrag` of the current
+        ///   drag operation
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gdk.Drag" type="GdkDrag*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gdk.Drag.UnmanagedStruct* gtk_drag_source_get_drag(
+        /* <type name="DragSource" type="GtkDragSource*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.DragSource.UnmanagedStruct* source);
+        partial void CheckGetDragArgs();
+
+        private GISharp.Lib.Gdk.Drag? GetDrag()
+        {
+            CheckGetDragArgs();
+            var source_ = (GISharp.Lib.Gtk.DragSource.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_drag_source_get_drag(source_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gdk.Drag.GetInstance<GISharp.Lib.Gdk.Drag>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(this);
             return ret;
         }

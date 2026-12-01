@@ -18,6 +18,19 @@ Returns all gestures in the group of this instance
 </summary>
 </member>
 
+<member name='Gesture.LastUpdatedSequence'>
+<summary>
+Returns the `GdkEventSequence` that was last updated on this instance.
+</summary>
+</member>
+
+<member name='Gesture.Sequences'>
+<summary>
+Returns the list of `GdkEventSequences` currently being interpreted
+by this instance.
+</summary>
+</member>
+
 <member name='Gesture.IsActive'>
 <summary>
 Returns <c>true</c> if the gesture is currently active.
@@ -42,6 +55,138 @@ touch sequences as required by this instance.
 </remarks>
 </member>
 
+<member name='BeginSignalHandler'>
+<summary>
+Emitted when the gesture is recognized.
+</summary>
+<remarks>
+<para>
+This means the number of touch sequences matches
+<see cref="Gesture.NPoints"/>.
+</para>
+<para>
+Note: These conditions may also happen when an extra touch
+(eg. a third touch on a 2-touches gesture) is lifted, in that
+situation <paramref name="sequence"/> won't pertain to the current set of active
+touches, so don't rely on this being true.
+</para>
+</remarks>
+<param name="gesture">
+the instance on which the signal was invoked
+</param>
+<param name="sequence">
+the `GdkEventSequence` that made the gesture
+  to be recognized
+</param>
+</member>
+
+<member name='Gesture.BeginSignal'>
+<seealso cref="BeginSignalHandler"/>
+</member>
+
+<member name='CancelSignalHandler'>
+<summary>
+Emitted whenever a sequence is cancelled.
+</summary>
+<remarks>
+<para>
+This usually happens on active touches when
+<see cref="EventController.Reset()"/> is called on this instance
+(manually, due to grabs...), or the individual <paramref name="sequence"/>
+was claimed by parent widgets' controllers (see
+<see cref="Gesture.SetSequenceState(GISharp.Lib.Gdk.EventSequence,GISharp.Lib.Gtk.EventSequenceState)"/>).
+</para>
+<para>
+this instance must forget everything about <paramref name="sequence"/> as in
+response to this signal.
+</para>
+</remarks>
+<param name="gesture">
+the instance on which the signal was invoked
+</param>
+<param name="sequence">
+the `GdkEventSequence` that was cancelled
+</param>
+</member>
+
+<member name='Gesture.CancelSignal'>
+<seealso cref="CancelSignalHandler"/>
+</member>
+
+<member name='EndSignalHandler'>
+<summary>
+Emitted when this instance either stopped recognizing the event
+sequences as something to be handled, or the number of touch
+sequences became higher or lower than <see cref="Gesture.NPoints"/>.
+</summary>
+<remarks>
+<para>
+Note: <paramref name="sequence"/> might not pertain to the group of sequences that
+were previously triggering recognition on this instance (ie. a just
+pressed touch sequence that exceeds <see cref="Gesture.NPoints"/>).
+This situation may be detected by checking through
+<see cref="Gesture.HandlesSequence(GISharp.Lib.Gdk.EventSequence)"/>.
+</para>
+</remarks>
+<param name="gesture">
+the instance on which the signal was invoked
+</param>
+<param name="sequence">
+the `GdkEventSequence` that made gesture
+  recognition to finish
+</param>
+</member>
+
+<member name='Gesture.EndSignal'>
+<seealso cref="EndSignalHandler"/>
+</member>
+
+<member name='SequenceStateChangedSignalHandler'>
+<summary>
+Emitted whenever a sequence state changes.
+</summary>
+<remarks>
+<para>
+See <see cref="Gesture.SetSequenceState(GISharp.Lib.Gdk.EventSequence,GISharp.Lib.Gtk.EventSequenceState)"/> to know
+more about the expectable sequence lifetimes.
+</para>
+</remarks>
+<param name="gesture">
+the instance on which the signal was invoked
+</param>
+<param name="sequence">
+the `GdkEventSequence` that was cancelled
+</param>
+<param name="state">
+the new sequence state
+</param>
+</member>
+
+<member name='Gesture.SequenceStateChangedSignal'>
+<seealso cref="SequenceStateChangedSignalHandler"/>
+</member>
+
+<member name='UpdateSignalHandler'>
+<summary>
+Emitted whenever an event is handled while the gesture is recognized.
+</summary>
+<remarks>
+<para>
+<paramref name="sequence"/> is guaranteed to pertain to the set of active touches.
+</para>
+</remarks>
+<param name="gesture">
+the instance on which the signal was invoked
+</param>
+<param name="sequence">
+the `GdkEventSequence` that was updated
+</param>
+</member>
+
+<member name='Gesture.UpdateSignal'>
+<seealso cref="UpdateSignalHandler"/>
+</member>
+
 <member name='Gesture.TryGetBoundingBoxCenter(double,double)'>
 <summary>
 If there are touch sequences being currently handled by this instance,
@@ -64,6 +209,43 @@ Y coordinate for the bounding box center
 </returns>
 </member>
 
+<member name='Gesture.TryGetPoint(GISharp.Lib.Gdk.EventSequence?,double,double)'>
+<summary>
+If <paramref name="sequence"/> is currently being interpreted by this instance,
+returns <c>true</c> and fills in <paramref name="x"/> and <paramref name="y"/> with the last coordinates
+stored for that event sequence.
+</summary>
+<remarks>
+<para>
+The coordinates are always relative to the widget allocation.
+</para>
+</remarks>
+<param name="sequence">
+a `GdkEventSequence`, or <c>null</c> for pointer events
+</param>
+<param name="x">
+return location for X axis of the sequence coordinates
+</param>
+<param name="y">
+return location for Y axis of the sequence coordinates
+</param>
+<returns>
+<c>true</c> if <paramref name="sequence"/> is currently interpreted
+</returns>
+</member>
+
+<member name='Gesture.GetSequenceState(GISharp.Lib.Gdk.EventSequence)'>
+<summary>
+Returns the <paramref name="sequence"/> state, as seen by this instance.
+</summary>
+<param name="sequence">
+a `GdkEventSequence`
+</param>
+<returns>
+The sequence state in this instance
+</returns>
+</member>
+
 <member name='Gesture.GroupWith(GISharp.Lib.Gtk.Gesture)'>
 <summary>
 Adds <paramref name="gesture"/> to the same group than this instance.
@@ -79,7 +261,7 @@ they can be grouped.
 <para>
 When gestures are grouped, the state of `GdkEventSequences`
 is kept in sync for all of those, so calling
-<c>Gtk.Gesture.set_sequence_state</c>, on one will transfer
+<see cref="Gesture.SetSequenceState(GISharp.Lib.Gdk.EventSequence,GISharp.Lib.Gtk.EventSequenceState)"/>, on one will transfer
 the same value to the others.
 </para>
 <para>
@@ -95,6 +277,19 @@ a `GtkGesture`
 </param>
 </member>
 
+<member name='Gesture.HandlesSequence(GISharp.Lib.Gdk.EventSequence?)'>
+<summary>
+Returns <c>true</c> if this instance is currently handling events
+corresponding to <paramref name="sequence"/>.
+</summary>
+<param name="sequence">
+a `GdkEventSequence`
+</param>
+<returns>
+<c>true</c> if this instance is handling <paramref name="sequence"/>, <c>false</c> otherwise
+</returns>
+</member>
+
 <member name='Gesture.IsGroupedWith(GISharp.Lib.Gtk.Gesture)'>
 <summary>
 Returns <c>true</c> if both gestures pertain to the same group.
@@ -104,6 +299,71 @@ another `GtkGesture`
 </param>
 <returns>
 whether the gestures are grouped
+</returns>
+</member>
+
+<member name='Gesture.SetSequenceState(GISharp.Lib.Gdk.EventSequence,GISharp.Lib.Gtk.EventSequenceState)'>
+<summary>
+Sets the state of <paramref name="sequence"/> in this instance.
+</summary>
+<remarks>
+<para>
+Sequences start in state <see cref="EventSequenceState.None"/>, and whenever
+they change state, they can never go back to that state. Likewise,
+sequences in state <see cref="EventSequenceState.Denied"/> cannot turn back to
+a not denied state. With these rules, the lifetime of an event
+sequence is constrained to the next four:
+</para>
+<para>
+* None
+* None → Denied
+* None → Claimed
+* None → Claimed → Denied
+</para>
+<para>
+Note: Due to event handling ordering, it may be unsafe to set the
+state on another gesture within a <see cref="Gesture.BeginSignal"/> signal
+handler, as the callback might be executed before the other gesture
+knows about the sequence. A safe way to perform this could be:
+</para>
+<para>
+```c
+static void
+first_gesture_begin_cb (GtkGesture       *first_gesture,
+                        GdkEventSequence *sequence,
+                        gpointer          user_data)
+{
+  gtk_gesture_set_sequence_state (first_gesture, sequence, GTK_EVENT_SEQUENCE_CLAIMED);
+  gtk_gesture_set_sequence_state (second_gesture, sequence, GTK_EVENT_SEQUENCE_DENIED);
+}
+</para>
+<para>
+static void
+second_gesture_begin_cb (GtkGesture       *second_gesture,
+                         GdkEventSequence *sequence,
+                         gpointer          user_data)
+{
+  if (gtk_gesture_get_sequence_state (first_gesture, sequence) == GTK_EVENT_SEQUENCE_CLAIMED)
+    gtk_gesture_set_sequence_state (second_gesture, sequence, GTK_EVENT_SEQUENCE_DENIED);
+}
+```
+</para>
+<para>
+If both gestures are in the same group, just set the state on
+the gesture emitting the event, the sequence will be already
+be initialized to the group's global state when the second
+gesture processes the event.
+</para>
+</remarks>
+<param name="sequence">
+a `GdkEventSequence`
+</param>
+<param name="state">
+the sequence state
+</param>
+<returns>
+<c>true</c> if <paramref name="sequence"/> is handled by this instance,
+  and the state is changed successfully
 </returns>
 </member>
 
@@ -128,7 +388,7 @@ sequence is constrained to the next four:
 </para>
 <para>
 Note: Due to event handling ordering, it may be unsafe to set the
-state on another gesture within a <c>Gtk.Gesture::begin</c> signal
+state on another gesture within a <see cref="Gesture.BeginSignal"/> signal
 handler, as the callback might be executed before the other gesture
 knows about the sequence. A safe way to perform this could be:
 </para>
@@ -202,9 +462,9 @@ regularly if it is recognized, the criteria to consider a gesture as
 A recognized gesture will then emit the following signals:
 </para>
 <para>
-- <c>Gtk.Gesture::begin</c> when the gesture is recognized.
-- <c>Gtk.Gesture::update</c>, whenever an input event is processed.
-- <c>Gtk.Gesture::end</c> when the gesture is no longer recognized.
+- <see cref="Gesture.BeginSignal"/> when the gesture is recognized.
+- <see cref="Gesture.UpdateSignal"/>, whenever an input event is processed.
+- <see cref="Gesture.EndSignal"/> when the gesture is no longer recognized.
 </para>
 <para>
 ## Event propagation
@@ -261,7 +521,7 @@ group will grab all interaction on the sequence, by:
 - Setting the same sequence to <see cref="EventSequenceState.Denied"/> on every other
   gesture group within the widget, and every gesture on parent widgets
   in the propagation chain.
-- Emitting <c>Gtk.Gesture::cancel</c> on every gesture in widgets
+- Emitting <see cref="Gesture.CancelSignal"/> on every gesture in widgets
   underneath in the propagation chain.
 - Stopping event propagation after the gesture group handles the event.
 </para>

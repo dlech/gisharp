@@ -4244,6 +4244,81 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Sets the tip area of @tooltip to the area @path, @column and @cell have
+        /// in common.  For example if @path is %NULL and @column is set, the tip
+        /// area will be set to the full area covered by @column.  See also
+        /// gtk_tooltip_set_tip_area().
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Note that if @path is not specified and @cell is set and part of a column
+        /// containing the expander, the tooltip might not show and hide at the correct
+        /// position.  In such cases @path must be set to the current node under the
+        /// mouse cursor for this function to operate correctly.
+        /// </para>
+        /// <para>
+        /// See also gtk_tree_view_set_tooltip_column() for a simpler alternative.
+        /// </para>
+        /// </remarks>
+        /// <param name="treeView">
+        /// a `GtkTreeView`
+        /// </param>
+        /// <param name="tooltip">
+        /// a `GtkTooltip`
+        /// </param>
+        /// <param name="path">
+        /// a `GtkTreePath`
+        /// </param>
+        /// <param name="column">
+        /// a `GtkTreeViewColumn`
+        /// </param>
+        /// <param name="cell">
+        /// a `GtkCellRenderer`
+        /// </param>
+        [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_tree_view_set_tooltip_cell(
+        /* <type name="TreeView" type="GtkTreeView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView,
+        /* <type name="Tooltip" type="GtkTooltip*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip,
+        /* <type name="TreePath" type="GtkTreePath*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path,
+        /* <type name="TreeViewColumn" type="GtkTreeViewColumn*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column,
+        /* <type name="CellRenderer" type="GtkCellRenderer*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
+        partial void CheckSetTooltipCellArgs(GISharp.Lib.Gtk.Tooltip tooltip, GISharp.Lib.Gtk.TreePath? path, GISharp.Lib.Gtk.TreeViewColumn? column, GISharp.Lib.Gtk.CellRenderer? cell);
+
+        /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.SetTooltipCell(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewColumn?,GISharp.Lib.Gtk.CellRenderer?)']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public void SetTooltipCell(GISharp.Lib.Gtk.Tooltip tooltip, GISharp.Lib.Gtk.TreePath? path, GISharp.Lib.Gtk.TreeViewColumn? column, GISharp.Lib.Gtk.CellRenderer? cell)
+        {
+            CheckSetTooltipCellArgs(tooltip, path, column, cell);
+            var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
+            var tooltip_ = (GISharp.Lib.Gtk.Tooltip.UnmanagedStruct*)tooltip.UnsafeHandle;
+            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)(path?.UnsafeHandle ?? System.IntPtr.Zero);
+            var column_ = (GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*)(column?.UnsafeHandle ?? System.IntPtr.Zero);
+            var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)(cell?.UnsafeHandle ?? System.IntPtr.Zero);
+            gtk_tree_view_set_tooltip_cell(treeView_, tooltip_, path_, column_, cell_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(tooltip);
+            System.GC.KeepAlive(path);
+            System.GC.KeepAlive(column);
+            System.GC.KeepAlive(cell);
+        }
+
+        /// <summary>
         /// If you only plan to have simple (text-only) tooltips on full rows, you
         /// can use this function to have `GtkTreeView` handle these automatically
         /// for you. @column should be set to the column in @tree_view’s model
@@ -4289,6 +4364,53 @@ namespace GISharp.Lib.Gtk
             gtk_tree_view_set_tooltip_column(treeView_, column_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets the tip area of @tooltip to be the area covered by the row at @path.
+        /// See also gtk_tree_view_set_tooltip_column() for a simpler alternative.
+        /// See also gtk_tooltip_set_tip_area().
+        /// </summary>
+        /// <param name="treeView">
+        /// a `GtkTreeView`
+        /// </param>
+        /// <param name="tooltip">
+        /// a `GtkTooltip`
+        /// </param>
+        /// <param name="path">
+        /// a `GtkTreePath`
+        /// </param>
+        [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_tree_view_set_tooltip_row(
+        /* <type name="TreeView" type="GtkTreeView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView,
+        /* <type name="Tooltip" type="GtkTooltip*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip,
+        /* <type name="TreePath" type="GtkTreePath*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
+        partial void CheckSetTooltipRowArgs(GISharp.Lib.Gtk.Tooltip tooltip, GISharp.Lib.Gtk.TreePath path);
+
+        /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.SetTooltipRow(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath)']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public void SetTooltipRow(GISharp.Lib.Gtk.Tooltip tooltip, GISharp.Lib.Gtk.TreePath path)
+        {
+            CheckSetTooltipRowArgs(tooltip, path);
+            var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
+            var tooltip_ = (GISharp.Lib.Gtk.Tooltip.UnmanagedStruct*)tooltip.UnsafeHandle;
+            var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+            gtk_tree_view_set_tooltip_row(treeView_, tooltip_, path_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(tooltip);
+            System.GC.KeepAlive(path);
         }
 
         /// <summary>

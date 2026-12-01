@@ -25706,7 +25706,7 @@ data after it has been transferred.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_drag" gs:dll-name="gtk-4" gs:managed-name="Drag" gs:failed-to-generate="1">
+      <gs:managed-property name="get_drag" gs:dll-name="gtk-4" gs:managed-name="Drag">
         <doc xml:space="preserve" filename="gtk/gtkdragsource.c" line="766">Returns the underlying `GdkDrag` object for an ongoing drag.</doc>
         <source-position filename="gtk/gtkdragsource.h" line="75" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
@@ -25722,7 +25722,7 @@ data after it has been transferred.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_drag" c:identifier="gtk_drag_source_get_drag" gs:dll-name="gtk-4" gs:managed-name="GetDrag" gs:property-getter-for="Drag" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_drag" c:identifier="gtk_drag_source_get_drag" gs:dll-name="gtk-4" gs:managed-name="GetDrag" gs:property-getter-for="Drag" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtkdragsource.c" line="766">Returns the underlying `GdkDrag` object for an ongoing drag.</doc>
         <source-position filename="gtk/gtkdragsource.h" line="75" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
@@ -25860,7 +25860,7 @@ if the actions include %GDK_ACTION_MOVE.</doc>
         <doc xml:space="preserve" filename="gtk/gtkdragsource.c" line="336">The data that is offered by drag operations from this source.</doc>
         <type name="Gdk.ContentProvider" />
       </property>
-      <glib:signal name="drag-begin" when="last" gs:dll-name="gtk-4" gs:managed-name="DragBeginSignal" gs:failed-to-generate="1">
+      <glib:signal name="drag-begin" when="last" gs:dll-name="gtk-4" gs:managed-name="DragBeginSignal">
         <doc xml:space="preserve" filename="gtk/gtkdragsource.c" line="389">Emitted on the drag source when a drag is started.
 
 It can be used to e.g. set a custom drag icon with
@@ -25892,7 +25892,7 @@ It can be used to e.g. set a custom drag icon with
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="drag-cancel" when="last" gs:dll-name="gtk-4" gs:managed-name="DragCancelSignal" gs:failed-to-generate="1">
+      <glib:signal name="drag-cancel" when="last" gs:dll-name="gtk-4" gs:managed-name="DragCancelSignal">
         <doc xml:space="preserve" filename="gtk/gtkdragsource.c" line="436">Emitted on the drag source when a drag has failed.
 
 The signal handler may handle a failed drag operation based on
@@ -25934,7 +25934,7 @@ and the default "drag operation failed" animation should not be shown.</doc>
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="drag-end" when="last" gs:dll-name="gtk-4" gs:managed-name="DragEndSignal" gs:failed-to-generate="1">
+      <glib:signal name="drag-end" when="last" gs:dll-name="gtk-4" gs:managed-name="DragEndSignal">
         <doc xml:space="preserve" filename="gtk/gtkdragsource.c" line="409">Emitted on the drag source when a drag is finished.
 
 A typical reason to connect to this signal is to undo
@@ -26166,7 +26166,7 @@ If the drop target should support more than 1 type, pass
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_current_drop" glib:get-property="current-drop" version="4.4" gs:dll-name="gtk-4" gs:managed-name="CurrentDrop" gs:gobject-property="current-drop" gs:failed-to-generate="1">
+      <gs:managed-property name="get_current_drop" glib:get-property="current-drop" version="4.4" gs:dll-name="gtk-4" gs:managed-name="CurrentDrop" gs:gobject-property="current-drop">
         <doc xml:space="preserve" filename="gtk/gtkdroptarget.c" line="1117">Gets the currently handled drop operation.
 
 If no drop operation is going on, %NULL is returned.</doc>
@@ -26183,7 +26183,7 @@ If no drop operation is going on, %NULL is returned.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_current_drop" c:identifier="gtk_drop_target_get_current_drop" glib:get-property="current-drop" version="4.4" gs:dll-name="gtk-4" gs:managed-name="GetCurrentDrop" gs:property-getter-for="CurrentDrop" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_current_drop" c:identifier="gtk_drop_target_get_current_drop" glib:get-property="current-drop" version="4.4" gs:dll-name="gtk-4" gs:managed-name="GetCurrentDrop" gs:property-getter-for="CurrentDrop" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtkdroptarget.c" line="1117">Gets the currently handled drop operation.
 
 If no drop operation is going on, %NULL is returned.</doc>
@@ -26200,7 +26200,7 @@ If no drop operation is going on, %NULL is returned.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_drop" glib:get-property="drop" deprecated="1" deprecated-version="4.4" gs:dll-name="gtk-4" gs:managed-name="Drop" gs:gobject-property="drop" gs:failed-to-generate="1">
+      <gs:managed-property name="get_drop" glib:get-property="drop" deprecated="1" deprecated-version="4.4" gs:dll-name="gtk-4" gs:managed-name="Drop" gs:gobject-property="drop">
         <doc xml:space="preserve" filename="gtk/gtkdroptarget.c" line="1097">Gets the currently handled drop operation.
 
 If no drop operation is going on, %NULL is returned.</doc>
@@ -26218,7 +26218,7 @@ If no drop operation is going on, %NULL is returned.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_drop" c:identifier="gtk_drop_target_get_drop" glib:get-property="drop" deprecated="1" deprecated-version="4.4" gs:dll-name="gtk-4" gs:managed-name="GetDrop" gs:property-getter-for="Drop" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_drop" c:identifier="gtk_drop_target_get_drop" glib:get-property="drop" deprecated="1" deprecated-version="4.4" gs:dll-name="gtk-4" gs:managed-name="GetDrop" gs:property-getter-for="Drop" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtkdroptarget.c" line="1097">Gets the currently handled drop operation.
 
 If no drop operation is going on, %NULL is returned.</doc>
@@ -26532,7 +26532,7 @@ property is set. You can use the ::notify signal to be notified
 of available data.</doc>
         <type name="GObject.Value" />
       </property>
-      <glib:signal name="accept" when="last" gs:dll-name="gtk-4" gs:managed-name="AcceptSignal" gs:failed-to-generate="1">
+      <glib:signal name="accept" when="last" gs:dll-name="gtk-4" gs:managed-name="AcceptSignal">
         <doc xml:space="preserve" filename="gtk/gtkdroptarget.c" line="773">Emitted on the drop site when a drop operation is about to begin.
 
 If the drop is not accepted, %FALSE will be returned and the drop target
@@ -36708,7 +36708,7 @@ you should make a copy of the event.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <gs:managed-property name="get_last_updated_sequence" gs:dll-name="gtk-4" gs:managed-name="LastUpdatedSequence" gs:failed-to-generate="1">
+      <gs:managed-property name="get_last_updated_sequence" gs:dll-name="gtk-4" gs:managed-name="LastUpdatedSequence">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="1190">Returns the `GdkEventSequence` that was last updated on @gesture.</doc>
         <source-position filename="gtk/gtkgesture.h" line="61" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
@@ -36723,7 +36723,7 @@ you should make a copy of the event.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_last_updated_sequence" c:identifier="gtk_gesture_get_last_updated_sequence" gs:dll-name="gtk-4" gs:managed-name="GetLastUpdatedSequence" gs:property-getter-for="LastUpdatedSequence" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_last_updated_sequence" c:identifier="gtk_gesture_get_last_updated_sequence" gs:dll-name="gtk-4" gs:managed-name="GetLastUpdatedSequence" gs:property-getter-for="LastUpdatedSequence" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="1190">Returns the `GdkEventSequence` that was last updated on @gesture.</doc>
         <source-position filename="gtk/gtkgesture.h" line="61" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
@@ -36738,7 +36738,7 @@ you should make a copy of the event.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="get_point" c:identifier="gtk_gesture_get_point" gs:dll-name="gtk-4" gs:managed-name="TryGetPoint" gs:failed-to-generate="1">
+      <method name="get_point" c:identifier="gtk_gesture_get_point" gs:dll-name="gtk-4" gs:managed-name="TryGetPoint">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="1270">If @sequence is currently being interpreted by @gesture,
 returns %TRUE and fills in @x and @y with the last coordinates
 stored for that event sequence.
@@ -36782,7 +36782,7 @@ The coordinates are always relative to the widget allocation.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_sequence_state" c:identifier="gtk_gesture_get_sequence_state" gs:dll-name="gtk-4" gs:managed-name="GetSequenceState" gs:failed-to-generate="1">
+      <method name="get_sequence_state" c:identifier="gtk_gesture_get_sequence_state" gs:dll-name="gtk-4" gs:managed-name="GetSequenceState">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="943">Returns the @sequence state, as seen by @gesture.</doc>
         <source-position filename="gtk/gtkgesture.h" line="51" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -36806,7 +36806,7 @@ The coordinates are always relative to the widget allocation.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <gs:managed-property name="get_sequences" gs:dll-name="gtk-4" gs:managed-name="Sequences" gs:failed-to-generate="1">
+      <gs:managed-property name="get_sequences" gs:dll-name="gtk-4" gs:managed-name="Sequences">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="1146">Returns the list of `GdkEventSequences` currently being interpreted
 by @gesture.</doc>
         <source-position filename="gtk/gtkgesture.h" line="58" />
@@ -36827,7 +36827,7 @@ by @gesture.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_sequences" c:identifier="gtk_gesture_get_sequences" gs:dll-name="gtk-4" gs:managed-name="GetSequences" gs:property-getter-for="Sequences" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_sequences" c:identifier="gtk_gesture_get_sequences" gs:dll-name="gtk-4" gs:managed-name="GetSequences" gs:property-getter-for="Sequences" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="1146">Returns the list of `GdkEventSequences` currently being interpreted
 by @gesture.</doc>
         <source-position filename="gtk/gtkgesture.h" line="58" />
@@ -36887,7 +36887,7 @@ on one group, every other gesture group attached to the same
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="handles_sequence" c:identifier="gtk_gesture_handles_sequence" gs:dll-name="gtk-4" gs:managed-name="HandlesSequence" gs:failed-to-generate="1">
+      <method name="handles_sequence" c:identifier="gtk_gesture_handles_sequence" gs:dll-name="gtk-4" gs:managed-name="HandlesSequence">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="1494">Returns %TRUE if @gesture is currently handling events
 corresponding to @sequence.</doc>
         <source-position filename="gtk/gtkgesture.h" line="65" />
@@ -37008,7 +37008,7 @@ touch sequences as required by @gesture.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="set_sequence_state" c:identifier="gtk_gesture_set_sequence_state" deprecated="1" deprecated-version="4.10." gs:dll-name="gtk-4" gs:managed-name="SetSequenceState" gs:failed-to-generate="1">
+      <method name="set_sequence_state" c:identifier="gtk_gesture_set_sequence_state" deprecated="1" deprecated-version="4.10." gs:dll-name="gtk-4" gs:managed-name="SetSequenceState">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="971">Sets the state of @sequence in @gesture.
 
 Sequences start in state %GTK_EVENT_SEQUENCE_NONE, and whenever
@@ -37169,7 +37169,7 @@ gesture processes the event.</doc>
 recognition on this gesture.</doc>
         <type name="guint" c:type="guint" />
       </property>
-      <glib:signal name="begin" when="last" gs:dll-name="gtk-4" gs:managed-name="BeginSignal" gs:failed-to-generate="1">
+      <glib:signal name="begin" when="last" gs:dll-name="gtk-4" gs:managed-name="BeginSignal">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="781">Emitted when the gesture is recognized.
 
 This means the number of touch sequences matches
@@ -37208,7 +37208,7 @@ touches, so don't rely on this being true.</doc>
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="cancel" when="last" gs:dll-name="gtk-4" gs:managed-name="CancelSignal" gs:failed-to-generate="1">
+      <glib:signal name="cancel" when="last" gs:dll-name="gtk-4" gs:managed-name="CancelSignal">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="846">Emitted whenever a sequence is cancelled.
 
 This usually happens on active touches when
@@ -37246,7 +37246,7 @@ response to this signal.</doc>
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="end" when="last" gs:dll-name="gtk-4" gs:managed-name="EndSignal" gs:failed-to-generate="1">
+      <glib:signal name="end" when="last" gs:dll-name="gtk-4" gs:managed-name="EndSignal">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="805">Emitted when @gesture either stopped recognizing the event
 sequences as something to be handled, or the number of touch
 sequences became higher or lower than [property@Gtk.Gesture:n-points].
@@ -37285,7 +37285,7 @@ This situation may be detected by checking through
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="sequence-state-changed" when="last" gs:dll-name="gtk-4" gs:managed-name="SequenceStateChangedSignal" gs:failed-to-generate="1">
+      <glib:signal name="sequence-state-changed" when="last" gs:dll-name="gtk-4" gs:managed-name="SequenceStateChangedSignal">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="870">Emitted whenever a sequence state changes.
 
 See [method@Gtk.Gesture.set_sequence_state] to know
@@ -37325,7 +37325,7 @@ more about the expectable sequence lifetimes.</doc>
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="update" when="last" gs:dll-name="gtk-4" gs:managed-name="UpdateSignal" gs:failed-to-generate="1">
+      <glib:signal name="update" when="last" gs:dll-name="gtk-4" gs:managed-name="UpdateSignal">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="829">Emitted whenever an event is handled while the gesture is recognized.
 
 @sequence is guaranteed to pertain to the set of active touches.</doc>
@@ -37503,7 +37503,7 @@ will only start over at the next press.</doc>
           </instance-parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="unpaired-release" when="last" gs:dll-name="gtk-4" gs:managed-name="UnpairedReleaseSignal" gs:failed-to-generate="1">
+      <glib:signal name="unpaired-release" when="last" gs:dll-name="gtk-4" gs:managed-name="UnpairedReleaseSignal">
         <doc xml:space="preserve" filename="gtk/gtkgestureclick.c" line="407">Emitted whenever the gesture receives a release
 event that had no previous corresponding press.
 
@@ -37653,7 +37653,7 @@ with @gesture, or 0 if there is none.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_current_sequence" gs:dll-name="gtk-4" gs:managed-name="CurrentSequence" gs:failed-to-generate="1">
+      <gs:managed-property name="get_current_sequence" gs:dll-name="gtk-4" gs:managed-name="CurrentSequence">
         <doc xml:space="preserve" filename="gtk/gtkgesturesingle.c" line="474">Returns the event sequence currently interacting with @gesture.
 
 This is only meaningful if [method@Gtk.Gesture.is_active]
@@ -37671,7 +37671,7 @@ returns %TRUE.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_current_sequence" c:identifier="gtk_gesture_single_get_current_sequence" gs:dll-name="gtk-4" gs:managed-name="GetCurrentSequence" gs:property-getter-for="CurrentSequence" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_current_sequence" c:identifier="gtk_gesture_single_get_current_sequence" gs:dll-name="gtk-4" gs:managed-name="GetCurrentSequence" gs:property-getter-for="CurrentSequence" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtkgesturesingle.c" line="474">Returns the event sequence currently interacting with @gesture.
 
 This is only meaningful if [method@Gtk.Gesture.is_active]
@@ -41325,7 +41325,7 @@ column must be of type `G_TYPE_STRING`.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_tooltip_cell" c:identifier="gtk_icon_view_set_tooltip_cell" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetTooltipCell" gs:failed-to-generate="1">
+      <method name="set_tooltip_cell" c:identifier="gtk_icon_view_set_tooltip_cell" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetTooltipCell">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkiconview.c" line="4253">Sets the tip area of @tooltip to the area which @cell occupies in
 the item pointed to by @path. See also gtk_tooltip_set_tip_area().
 
@@ -41401,7 +41401,7 @@ so &amp;, &lt;, etc have to be escaped in the text.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_tooltip_item" c:identifier="gtk_icon_view_set_tooltip_item" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetTooltipItem" gs:failed-to-generate="1">
+      <method name="set_tooltip_item" c:identifier="gtk_icon_view_set_tooltip_item" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetTooltipItem">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkiconview.c" line="4230">Sets the tip area of @tooltip to be the area covered by the item at @path.
 See also gtk_icon_view_set_tooltip_column() for a simpler alternative.
 See also gtk_tooltip_set_tip_area().</doc>
@@ -76066,7 +76066,7 @@ variants do not. e.g. see [method@Gtk.TextBuffer.get_slice] and
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
-      <virtual-method name="mark_deleted" gs:dll-name="gtk-4" gs:managed-name="DoMarkDeleted" gs:failed-to-generate="1">
+      <virtual-method name="mark_deleted" gs:dll-name="gtk-4" gs:managed-name="DoMarkDeleted">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.h" line="115">The class handler for the `GtkTextBuffer::mark-deleted` signal.</doc>
         <source-position filename="gtk/gtktextbuffer.h" line="155" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -76086,7 +76086,7 @@ variants do not. e.g. see [method@Gtk.TextBuffer.get_slice] and
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
-      <virtual-method name="mark_set" gs:dll-name="gtk-4" gs:managed-name="DoMarkSet" gs:failed-to-generate="1">
+      <virtual-method name="mark_set" gs:dll-name="gtk-4" gs:managed-name="DoMarkSet">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.h" line="114">The class handler for the `GtkTextBuffer::mark-set` signal.</doc>
         <source-position filename="gtk/gtktextbuffer.h" line="151" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -76269,7 +76269,7 @@ other signal handlers which may further modify the [type@Gtk.TextBuffer].</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="add_mark" c:identifier="gtk_text_buffer_add_mark" gs:dll-name="gtk-4" gs:managed-name="AddMark" gs:failed-to-generate="1">
+      <method name="add_mark" c:identifier="gtk_text_buffer_add_mark" gs:dll-name="gtk-4" gs:managed-name="AddMark">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2608">Adds the mark at position @where.
 
 The mark must not be added to another buffer, and if its name
@@ -76579,7 +76579,7 @@ returned to the caller of this function.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="create_mark" c:identifier="gtk_text_buffer_create_mark" gs:dll-name="gtk-4" gs:managed-name="CreateMark" gs:failed-to-generate="1">
+      <method name="create_mark" c:identifier="gtk_text_buffer_create_mark" gs:dll-name="gtk-4" gs:managed-name="CreateMark">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2567">Creates a mark at position @where.
 
 If @mark_name is %NULL, the mark is anonymous; otherwise, the mark
@@ -76754,7 +76754,7 @@ untouched if no text was deleted.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="delete_mark" c:identifier="gtk_text_buffer_delete_mark" gs:dll-name="gtk-4" gs:managed-name="DeleteMark" gs:failed-to-generate="1">
+      <method name="delete_mark" c:identifier="gtk_text_buffer_delete_mark" gs:dll-name="gtk-4" gs:managed-name="DeleteMark">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2691">Deletes @mark, so that it’s no longer located anywhere in the
 buffer.
 
@@ -77125,7 +77125,7 @@ character position 0) to the end iterator.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_insert" gs:dll-name="gtk-4" gs:managed-name="Insert" gs:failed-to-generate="1">
+      <gs:managed-property name="get_insert" gs:managed-name="InsertMark" gs:dll-name="gtk-4">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2816">Returns the mark that represents the cursor (insertion point).
 
 Equivalent to calling [method@Gtk.TextBuffer.get_mark]
@@ -77144,7 +77144,7 @@ efficient, and involves less typing.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_insert" c:identifier="gtk_text_buffer_get_insert" gs:dll-name="gtk-4" gs:managed-name="GetInsert" gs:property-getter-for="Insert" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_insert" c:identifier="gtk_text_buffer_get_insert" gs:managed-name="GetInsertMark" gs:dll-name="gtk-4" gs:property-getter-for="InsertMark" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2816">Returns the mark that represents the cursor (insertion point).
 
 Equivalent to calling [method@Gtk.TextBuffer.get_mark]
@@ -77323,7 +77323,7 @@ end of the line, the iterator at the end of the line is returned.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_iter_at_mark" c:identifier="gtk_text_buffer_get_iter_at_mark" gs:dll-name="gtk-4" gs:managed-name="GetIterAtMark" gs:failed-to-generate="1">
+      <method name="get_iter_at_mark" c:identifier="gtk_text_buffer_get_iter_at_mark" gs:dll-name="gtk-4" gs:managed-name="GetIterAtMark">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2669">Initializes @iter with the current position of @mark.</doc>
         <source-position filename="gtk/gtktextbuffer.h" line="425" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -77424,7 +77424,7 @@ This value is cached, so the function is very fast.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="get_mark" c:identifier="gtk_text_buffer_get_mark" gs:dll-name="gtk-4" gs:managed-name="GetMark" gs:failed-to-generate="1">
+      <method name="get_mark" c:identifier="gtk_text_buffer_get_mark" gs:dll-name="gtk-4" gs:managed-name="GetMark">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2732">Returns the mark named @name in buffer @buffer, or %NULL if no such
 mark exists in the buffer.</doc>
         <source-position filename="gtk/gtktextbuffer.h" line="330" />
@@ -77525,7 +77525,7 @@ Used for example to enable a “save” function in a text editor.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_selection_bound" gs:dll-name="gtk-4" gs:managed-name="SelectionBound" gs:failed-to-generate="1">
+      <gs:managed-property name="get_selection_bound" gs:dll-name="gtk-4" gs:managed-name="SelectionBound">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2836">Returns the mark that represents the selection bound.
 
 Equivalent to calling [method@Gtk.TextBuffer.get_mark]
@@ -77551,7 +77551,7 @@ there’s a selection and what its bounds are.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_selection_bound" c:identifier="gtk_text_buffer_get_selection_bound" gs:dll-name="gtk-4" gs:managed-name="GetSelectionBound" gs:property-getter-for="SelectionBound" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_selection_bound" c:identifier="gtk_text_buffer_get_selection_bound" gs:dll-name="gtk-4" gs:managed-name="GetSelectionBound" gs:property-getter-for="SelectionBound" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2836">Returns the mark that represents the selection bound.
 
 Equivalent to calling [method@Gtk.TextBuffer.get_mark]
@@ -78216,7 +78216,7 @@ of [method@Gtk.TextView.get_editable] is appropriate here.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="move_mark" c:identifier="gtk_text_buffer_move_mark" gs:dll-name="gtk-4" gs:managed-name="MoveMark" gs:failed-to-generate="1">
+      <method name="move_mark" c:identifier="gtk_text_buffer_move_mark" gs:dll-name="gtk-4" gs:managed-name="MoveMark">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2646">Moves @mark to the new location @where.
 
 Emits the [signal@Gtk.TextBuffer::mark-set] signal
@@ -79100,7 +79100,7 @@ See also: [method@Gtk.TextBuffer.insert],
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="mark-deleted" when="last" gs:dll-name="gtk-4" gs:managed-name="MarkDeletedSignal" gs:failed-to-generate="1">
+      <glib:signal name="mark-deleted" when="last" gs:dll-name="gtk-4" gs:managed-name="MarkDeletedSignal">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="797">Emitted as notification after a `GtkTextMark` is deleted.
 
 See also: [method@Gtk.TextBuffer.delete_mark].</doc>
@@ -79131,7 +79131,7 @@ See also: [method@Gtk.TextBuffer.delete_mark].</doc>
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="mark-set" when="last" gs:dll-name="gtk-4" gs:managed-name="MarkSetSignal" gs:failed-to-generate="1">
+      <glib:signal name="mark-set" when="last" gs:dll-name="gtk-4" gs:managed-name="MarkSetSignal">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="770">Emitted as notification after a `GtkTextMark` is set.
 
 See also:
@@ -79519,7 +79519,7 @@ been grouped together.</doc>
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="mark_set" gs:managed-name="MarkSet" gs:failed-to-generate="1">
+      <field name="mark_set" gs:managed-name="MarkSet">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.h" line="114">The class handler for the `GtkTextBuffer::mark-set` signal.</doc>
         <callback name="mark_set" gs:dll-name="gtk-4" gs:managed-name="MarkSet">
           <source-position filename="gtk/gtktextbuffer.h" line="151" />
@@ -79550,7 +79550,7 @@ been grouped together.</doc>
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="mark_deleted" gs:managed-name="MarkDeleted" gs:failed-to-generate="1">
+      <field name="mark_deleted" gs:managed-name="MarkDeleted">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.h" line="115">The class handler for the `GtkTextBuffer::mark-deleted` signal.</doc>
         <callback name="mark_deleted" gs:dll-name="gtk-4" gs:managed-name="MarkDeleted">
           <source-position filename="gtk/gtktextbuffer.h" line="155" />
@@ -81508,7 +81508,7 @@ The first character on the line has offset 0.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_marks" gs:dll-name="gtk-4" gs:managed-name="Marks" gs:failed-to-generate="1">
+      <gs:managed-property name="get_marks" gs:dll-name="gtk-4" gs:managed-name="Marks">
         <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="1076">Returns a list of all `GtkTextMark` at this location.
 
 Because marks are not iterable (they don’t take up any "space"
@@ -81532,7 +81532,7 @@ The returned list is not in any meaningful order.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_marks" c:identifier="gtk_text_iter_get_marks" gs:dll-name="gtk-4" gs:managed-name="GetMarks" gs:property-getter-for="Marks" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_marks" c:identifier="gtk_text_iter_get_marks" gs:dll-name="gtk-4" gs:managed-name="GetMarks" gs:property-getter-for="Marks" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="1076">Returns a list of all `GtkTextMark` at this location.
 
 Because marks are not iterable (they don’t take up any "space"
@@ -82429,6 +82429,333 @@ gtk_text_iter_ends_tag())</doc>
         <parameters />
         <gs:managed-parameters />
       </function>
+    </record>
+    <class name="TextMark" c:symbol-prefix="text_mark" c:type="GtkTextMark" parent="GObject.Object" glib:type-name="GtkTextMark" glib:get-type="gtk_text_mark_get_type" glib:type-struct="TextMarkClass" gs:managed-name="TextMark">
+      <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="55">Marks a position in a `GtkTextbuffer` that is preserved
+across modifications.
+
+You may wish to begin by reading the
+[text widget conceptual overview](section-text-widget.html),
+which gives an overview of all the objects and data types
+related to the text widget and how they work together.
+
+A `GtkTextMark` is like a bookmark in a text buffer; it preserves
+a position in the text. You can convert the mark to an iterator using
+[method@Gtk.TextBuffer.get_iter_at_mark]. Unlike iterators, marks remain
+valid across buffer mutations, because their behavior is defined when
+text is inserted or deleted. When text containing a mark is deleted,
+the mark remains in the position originally occupied by the deleted
+text. When text is inserted at a mark, a mark with “left gravity” will
+be moved to the beginning of the newly-inserted text, and a mark with
+“right gravity” will be moved to the end.
+
+Note that “left” and “right” here refer to logical direction (left
+is the toward the start of the buffer); in some languages such as
+Hebrew the logically-leftmost text is not actually on the left when
+displayed.
+
+Marks are reference counted, but the reference count only controls
+the validity of the memory; marks can be deleted from the buffer at
+any time with [method@Gtk.TextBuffer.delete_mark]. Once deleted from
+the buffer, a mark is essentially useless.
+
+Marks optionally have names; these can be convenient to avoid passing
+the `GtkTextMark` object around.
+
+Marks are typically created using the [method@Gtk.TextBuffer.create_mark]
+function.</doc>
+      <source-position filename="gtk/gtktextmark.h" line="83" />
+      <constructor name="new" c:identifier="gtk_text_mark_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="241">Creates a text mark.
+
+Add it to a buffer using [method@Gtk.TextBuffer.add_mark].
+If @name is %NULL, the mark is anonymous; otherwise, the mark can be
+retrieved by name using [method@Gtk.TextBuffer.get_mark]. If a mark
+has left gravity, and text is inserted at the mark’s current location,
+the mark will be moved to the left of the newly-inserted text. If the
+mark has right gravity (@left_gravity = %FALSE), the mark will end up
+on the right of newly-inserted text. The standard left-to-right cursor
+is a mark with right gravity (when you type, the cursor stays on the
+right side of the text you’re typing).</doc>
+        <source-position filename="gtk/gtktextmark.h" line="89" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="258">new `GtkTextMark`</doc>
+          <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="name" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="name" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="243">mark name</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="left_gravity" transfer-ownership="none" gs:managed-name="leftGravity" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="244">whether the mark should have left gravity</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="name" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="name" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="243">mark name</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="left_gravity" transfer-ownership="none" gs:managed-name="leftGravity" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="244">whether the mark should have left gravity</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </gs:managed-parameters>
+      </constructor>
+      <gs:managed-property name="get_buffer" gs:dll-name="gtk-4" gs:managed-name="Buffer">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="336">Gets the buffer this mark is located inside.
+
+Returns %NULL if the mark is deleted.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="102" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="344">the mark’s `GtkTextBuffer`</doc>
+          <type name="TextBuffer" c:type="GtkTextBuffer*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="338">a `GtkTextMark`</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_buffer" c:identifier="gtk_text_mark_get_buffer" gs:dll-name="gtk-4" gs:managed-name="GetBuffer" gs:property-getter-for="Buffer" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="336">Gets the buffer this mark is located inside.
+
+Returns %NULL if the mark is deleted.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="102" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="344">the mark’s `GtkTextBuffer`</doc>
+          <type name="TextBuffer" c:type="GtkTextBuffer*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="338">a `GtkTextMark`</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_deleted" gs:dll-name="gtk-4" gs:managed-name="Deleted">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="310">Returns %TRUE if the mark has been removed from its buffer.
+
+See [method@Gtk.TextBuffer.add_mark] for a way to add it
+to a buffer again.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="100" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="319">whether the mark is deleted</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="312">a `GtkTextMark`</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_deleted" c:identifier="gtk_text_mark_get_deleted" gs:dll-name="gtk-4" gs:managed-name="GetDeleted" gs:property-getter-for="Deleted" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="310">Returns %TRUE if the mark has been removed from its buffer.
+
+See [method@Gtk.TextBuffer.add_mark] for a way to add it
+to a buffer again.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="100" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="319">whether the mark is deleted</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="312">a `GtkTextMark`</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_left_gravity" glib:get-property="left-gravity" gs:dll-name="gtk-4" gs:managed-name="LeftGravity" gs:gobject-property="left-gravity">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="361">Determines whether the mark has left gravity.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="104" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="367">%TRUE if the mark has left gravity, %FALSE otherwise</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="363">a `GtkTextMark`</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_left_gravity" c:identifier="gtk_text_mark_get_left_gravity" glib:get-property="left-gravity" gs:dll-name="gtk-4" gs:managed-name="GetLeftGravity" gs:property-getter-for="LeftGravity" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="361">Determines whether the mark has left gravity.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="104" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="367">%TRUE if the mark has left gravity, %FALSE otherwise</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="363">a `GtkTextMark`</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_name" glib:get-property="name" gs:dll-name="gtk-4" gs:managed-name="Name" gs:gobject-property="name">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="290">Returns the mark name.
+
+Returns %NULL for anonymous marks.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="98" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="298">mark name</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="292">a `GtkTextMark`</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_name" c:identifier="gtk_text_mark_get_name" glib:get-property="name" gs:dll-name="gtk-4" gs:managed-name="GetName" gs:property-getter-for="Name" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="290">Returns the mark name.
+
+Returns %NULL for anonymous marks.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="98" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="298">mark name</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="292">a `GtkTextMark`</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_visible" gs:dll-name="gtk-4" gs:managed-name="Visible">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="270">Returns %TRUE if the mark is visible.
+
+A cursor is displayed for visible marks.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="95" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="278">%TRUE if visible</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="272">a `GtkTextMark`</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_visible" c:identifier="gtk_text_mark_get_visible" gs:dll-name="gtk-4" gs:managed-name="GetVisible" gs:property-getter-for="Visible" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="270">Returns %TRUE if the mark is visible.
+
+A cursor is displayed for visible marks.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="95" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="278">%TRUE if visible</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="272">a `GtkTextMark`</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="set_visible" c:identifier="gtk_text_mark_set_visible" gs:dll-name="gtk-4" gs:managed-name="SetVisible" gs:property-setter-for="Visible" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtktextbtree.c" line="3002">Sets the visibility of @mark.
+
+The insertion point is normally visible, i.e. you can see it as
+a vertical bar. Also, the text widget uses a visible mark to
+indicate where a drop will occur when dragging-and-dropping text.
+Most other marks are not visible.
+
+Marks are not visible by default.</doc>
+        <source-position filename="gtk/gtktextmark.h" line="92" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="mark" transfer-ownership="none" gs:managed-name="mark" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextbtree.c" line="3004">a GtkTextMark</doc>
+            <type name="TextMark" c:type="GtkTextMark*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="setting" transfer-ownership="none" gs:managed-name="setting" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextbtree.c" line="3005">visibility of mark</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="setting" transfer-ownership="none" gs:managed-name="setting" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextbtree.c" line="3005">visibility of mark</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="left-gravity" writable="1" construct-only="1" transfer-ownership="none" getter="get_left_gravity" default-value="FALSE" gs:managed-name="LeftGravity" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="139">Whether the mark has left gravity.
+
+When text is inserted at the mark’s current location, if the mark
+has left gravity it will be moved to the left of the newly-inserted
+text, otherwise to the right.</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </property>
+      <property name="name" writable="1" construct-only="1" transfer-ownership="none" getter="get_name" default-value="NULL" gs:managed-name="Name" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtktextmark.c" line="128">The name of the mark or %NULL if the mark is anonymous.</doc>
+        <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
+      </property>
+      <field name="parent_instance" gs:managed-name="ParentInstance">
+        <type name="GObject.Object" c:type="GObject" />
+      </field>
+      <field name="segment" readable="0" private="1" gs:managed-name="Segment">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_text_mark_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="TextMarkClass" c:type="GtkTextMarkClass" glib:is-gtype-struct-for="TextMark" gs:managed-name="TextMarkClass">
+      <source-position filename="gtk/gtktextmark.h" line="83" />
+      <field name="parent_class" gs:managed-name="ParentClass">
+        <type name="GObject.ObjectClass" c:type="GObjectClass" />
+      </field>
+      <field name="padding0" readable="0" private="1" gs:managed-name="Padding0">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding1" readable="0" private="1" gs:managed-name="Padding1">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding2" readable="0" private="1" gs:managed-name="Padding2">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding3" readable="0" private="1" gs:managed-name="Padding3">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding4" readable="0" private="1" gs:managed-name="Padding4">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding5" readable="0" private="1" gs:managed-name="Padding5">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding6" readable="0" private="1" gs:managed-name="Padding6">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding7" readable="0" private="1" gs:managed-name="Padding7">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
     </record>
     <bitfield name="TextSearchFlags" glib:type-name="GtkTextSearchFlags" glib:get-type="gtk_text_search_flags_get_type" c:type="GtkTextSearchFlags" gs:managed-name="TextSearchFlags">
       <doc xml:space="preserve" filename="gtk/gtktextiter.h" line="36">Flags affecting how a search is done.
@@ -85121,7 +85448,7 @@ gtk_foo_bar_key_press_event (GtkWidget *widget,
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="move_mark_onscreen" c:identifier="gtk_text_view_move_mark_onscreen" gs:dll-name="gtk-4" gs:managed-name="MoveMarkOnscreen" gs:failed-to-generate="1">
+      <method name="move_mark_onscreen" c:identifier="gtk_text_view_move_mark_onscreen" gs:dll-name="gtk-4" gs:managed-name="MoveMarkOnscreen">
         <doc xml:space="preserve" filename="gtk/gtktextview.c" line="3293">Moves a mark within the buffer so that it's
 located within the currently-visible text area.</doc>
         <source-position filename="gtk/gtktextview.h" line="214" />
@@ -85309,7 +85636,7 @@ would confuse on-going input method behavior.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="scroll_mark_onscreen" c:identifier="gtk_text_view_scroll_mark_onscreen" gs:dll-name="gtk-4" gs:managed-name="ScrollMarkOnscreen" gs:failed-to-generate="1">
+      <method name="scroll_mark_onscreen" c:identifier="gtk_text_view_scroll_mark_onscreen" gs:dll-name="gtk-4" gs:managed-name="ScrollMarkOnscreen">
         <doc xml:space="preserve" filename="gtk/gtktextview.c" line="3259">Scrolls @text_view the minimum distance such that @mark is contained
 within the visible area of the widget.</doc>
         <source-position filename="gtk/gtktextview.h" line="211" />
@@ -85405,7 +85732,7 @@ scrolled to after line validation.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="scroll_to_mark" c:identifier="gtk_text_view_scroll_to_mark" gs:dll-name="gtk-4" gs:managed-name="ScrollToMark" gs:failed-to-generate="1">
+      <method name="scroll_to_mark" c:identifier="gtk_text_view_scroll_to_mark" gs:dll-name="gtk-4" gs:managed-name="ScrollToMark">
         <doc xml:space="preserve" filename="gtk/gtktextview.c" line="3207">Scrolls @text_view so that @mark is on the screen in the position
 indicated by @xalign and @yalign.
 
@@ -87537,6 +87864,226 @@ value.</doc>
         <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
       </field>
     </record>
+    <class name="Tooltip" c:symbol-prefix="tooltip" c:type="GtkTooltip" parent="GObject.Object" glib:type-name="GtkTooltip" glib:get-type="gtk_tooltip_get_type" gs:managed-name="Tooltip">
+      <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="38">Represents a widget tooltip.
+
+Basic tooltips can be realized simply by using
+[method@Gtk.Widget.set_tooltip_text] or
+[method@Gtk.Widget.set_tooltip_markup] without
+any explicit tooltip object.
+
+When you need a tooltip with a little more fancy contents,
+like adding an image, or you want the tooltip to have different
+contents per `GtkTreeView` row or cell, you will have to do a
+little more work:
+
+- Set the [property@Gtk.Widget:has-tooltip] property to %TRUE.
+  This will make GTK monitor the widget for motion and related events
+  which are needed to determine when and where to show a tooltip.
+
+- Connect to the [signal@Gtk.Widget::query-tooltip] signal.
+  This signal will be emitted when a tooltip is supposed to be shown.
+  One of the arguments passed to the signal handler is a `GtkTooltip`
+  object. This is the object that we are about to display as a tooltip,
+  and can be manipulated in your callback using functions like
+  [method@Gtk.Tooltip.set_icon]. There are functions for setting
+  the tooltip’s markup, setting an image from a named icon, or even
+  putting in a custom widget.
+
+- Return %TRUE from your ::query-tooltip handler. This causes the tooltip
+  to be show. If you return %FALSE, it will not be shown.</doc>
+      <method name="set_custom" c:identifier="gtk_tooltip_set_custom" gs:dll-name="gtk-4" gs:managed-name="SetCustom">
+        <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="297">Replaces the widget packed into the tooltip with
+@custom_widget. @custom_widget does not get destroyed when the tooltip goes
+away.
+By default a box with a `GtkImage` and `GtkLabel` is embedded in
+the tooltip, which can be configured using gtk_tooltip_set_markup()
+and gtk_tooltip_set_icon().</doc>
+        <source-position filename="gtk/gtktooltip.h" line="53" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="tooltip" transfer-ownership="none" gs:managed-name="tooltip" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="299">a `GtkTooltip`</doc>
+            <type name="Tooltip" c:type="GtkTooltip*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="custom_widget" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="customWidget" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="300">a `GtkWidget`, or %NULL to unset the old custom widget.</doc>
+            <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="custom_widget" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="customWidget" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="300">a `GtkWidget`, or %NULL to unset the old custom widget.</doc>
+            <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_icon" c:identifier="gtk_tooltip_set_icon" gs:dll-name="gtk-4" gs:managed-name="SetIcon">
+        <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="241">Sets the icon of the tooltip (which is in front of the text) to be
+@paintable.  If @paintable is %NULL, the image will be hidden.</doc>
+        <source-position filename="gtk/gtktooltip.h" line="44" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="tooltip" transfer-ownership="none" gs:managed-name="tooltip" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="243">a `GtkTooltip`</doc>
+            <type name="Tooltip" c:type="GtkTooltip*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="paintable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="paintable" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="244">a `GdkPaintable`</doc>
+            <type name="Gdk.Paintable" c:type="GdkPaintable*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="paintable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="paintable" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="244">a `GdkPaintable`</doc>
+            <type name="Gdk.Paintable" c:type="GdkPaintable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_icon_from_gicon" c:identifier="gtk_tooltip_set_icon_from_gicon" gs:dll-name="gtk-4" gs:managed-name="SetIconFromGicon">
+        <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="278">Sets the icon of the tooltip (which is in front of the text)
+to be the icon indicated by @gicon with the size indicated
+by @size. If @gicon is %NULL, the image will be hidden.</doc>
+        <source-position filename="gtk/gtktooltip.h" line="50" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="tooltip" transfer-ownership="none" gs:managed-name="tooltip" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="280">a `GtkTooltip`</doc>
+            <type name="Tooltip" c:type="GtkTooltip*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="gicon" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="gicon" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="281">a `GIcon` representing the icon</doc>
+            <type name="Gio.Icon" c:type="GIcon*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="gicon" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="gicon" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="281">a `GIcon` representing the icon</doc>
+            <type name="Gio.Icon" c:type="GIcon*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_icon_from_icon_name" c:identifier="gtk_tooltip_set_icon_from_icon_name" gs:dll-name="gtk-4" gs:managed-name="SetIconFromIconName">
+        <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="259">Sets the icon of the tooltip (which is in front of the text) to be
+the icon indicated by @icon_name with the size indicated
+by @size.  If @icon_name is %NULL, the image will be hidden.</doc>
+        <source-position filename="gtk/gtktooltip.h" line="47" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="tooltip" transfer-ownership="none" gs:managed-name="tooltip" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="261">a `GtkTooltip`</doc>
+            <type name="Tooltip" c:type="GtkTooltip*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="icon_name" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iconName" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="262">an icon name</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="icon_name" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="iconName" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="262">an icon name</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_markup" c:identifier="gtk_tooltip_set_markup" gs:dll-name="gtk-4" gs:managed-name="SetMarkup">
+        <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="203">Sets the text of the tooltip to be @markup.
+
+The string must be marked up with Pango markup.
+If @markup is %NULL, the label will be hidden.</doc>
+        <source-position filename="gtk/gtktooltip.h" line="38" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="tooltip" transfer-ownership="none" gs:managed-name="tooltip" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="205">a `GtkTooltip`</doc>
+            <type name="Tooltip" c:type="GtkTooltip*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="markup" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="markup" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="206">a string with Pango markup or %NLL</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="markup" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="markup" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="206">a string with Pango markup or %NLL</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_text" c:identifier="gtk_tooltip_set_text" gs:dll-name="gtk-4" gs:managed-name="SetText">
+        <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="222">Sets the text of the tooltip to be @text.
+
+If @text is %NULL, the label will be hidden.
+See also [method@Gtk.Tooltip.set_markup].</doc>
+        <source-position filename="gtk/gtktooltip.h" line="41" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="tooltip" transfer-ownership="none" gs:managed-name="tooltip" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="224">a `GtkTooltip`</doc>
+            <type name="Tooltip" c:type="GtkTooltip*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="text" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="text" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="225">a text string</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="text" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="text" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="225">a text string</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_tip_area" c:identifier="gtk_tooltip_set_tip_area" gs:dll-name="gtk-4" gs:managed-name="SetTipArea" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="324">Sets the area of the widget, where the contents of this tooltip apply,
+to be @rect (in widget coordinates).  This is especially useful for
+properly setting tooltips on `GtkTreeView` rows and cells, `GtkIconViews`,
+etc.
+
+For setting tooltips on `GtkTreeView`, please refer to the convenience
+functions for this: gtk_tree_view_set_tooltip_row() and
+gtk_tree_view_set_tooltip_cell().</doc>
+        <source-position filename="gtk/gtktooltip.h" line="57" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="tooltip" transfer-ownership="none" gs:managed-name="tooltip" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="326">a `GtkTooltip`</doc>
+            <type name="Tooltip" c:type="GtkTooltip*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="rect" transfer-ownership="none" gs:managed-name="rect" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="327">a `GdkRectangle`</doc>
+            <type name="Gdk.Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="rect" transfer-ownership="none" gs:managed-name="rect" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="327">a `GdkRectangle`</doc>
+            <type name="Gdk.Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_tooltip_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
     <callback name="TreeCellDataFunc" c:type="GtkTreeCellDataFunc" deprecated="1" deprecated-version="4.20" gs:dll-name="gtk-4" gs:managed-name="TreeCellDataFunc">
       <doc xml:space="preserve" filename="gtk/deprecated/gtktreeviewcolumn.h" line="58">A function to set the properties of a cell instead of just using the
 straight mapping between the cell and the model.
@@ -96779,7 +97326,7 @@ This does not have any visible effects for lists.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_tooltip_cell" c:identifier="gtk_tree_view_set_tooltip_cell" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetTooltipCell" gs:failed-to-generate="1">
+      <method name="set_tooltip_cell" c:identifier="gtk_tree_view_set_tooltip_cell" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetTooltipCell">
         <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="14759">Sets the tip area of @tooltip to the area @path, @column and @cell have
 in common.  For example if @path is %NULL and @column is set, the tip
 area will be set to the full area covered by @column.  See also
@@ -96870,7 +97417,7 @@ so &amp;, &lt;, etc have to be escaped in the text.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_tooltip_row" c:identifier="gtk_tree_view_set_tooltip_row" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetTooltipRow" gs:failed-to-generate="1">
+      <method name="set_tooltip_row" c:identifier="gtk_tree_view_set_tooltip_row" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetTooltipRow">
         <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="14736">Sets the tip area of @tooltip to be the area covered by the row at @path.
 See also gtk_tree_view_set_tooltip_column() for a simpler alternative.
 See also gtk_tooltip_set_tip_area().</doc>
@@ -101236,7 +101783,7 @@ a more details on implementing `GtkWidgetClass.measure()`.</doc>
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
-      <virtual-method name="query_tooltip" gs:dll-name="gtk-4" gs:managed-name="DoQueryTooltip" gs:failed-to-generate="1">
+      <virtual-method name="query_tooltip" gs:dll-name="gtk-4" gs:managed-name="DoQueryTooltip">
         <doc xml:space="preserve" filename="gtk/gtkwidget.h" line="174">Signal emitted when “has-tooltip” is %TRUE and the
   hover timeout has expired with the cursor hovering “above”
   widget; or emitted when widget got focus in keyboard mode.</doc>
@@ -107577,7 +108124,7 @@ and &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Tab&lt;/kbd&gt; to move backward.</d
           </parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="query-tooltip" when="last" gs:dll-name="gtk-4" gs:managed-name="QueryTooltipSignal" gs:failed-to-generate="1">
+      <glib:signal name="query-tooltip" when="last" gs:dll-name="gtk-4" gs:managed-name="QueryTooltipSignal">
         <doc xml:space="preserve" filename="gtk/gtkwidget.c" line="1919">Emitted when the widget’s tooltip is about to be shown.
 
 This happens when the [property@Gtk.Widget:has-tooltip] property
@@ -108341,7 +108888,7 @@ or the widget has been unmapped (that is, it is going to be hidden).</doc>
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="query_tooltip" gs:managed-name="QueryTooltip" gs:failed-to-generate="1">
+      <field name="query_tooltip" gs:managed-name="QueryTooltip">
         <doc xml:space="preserve" filename="gtk/gtkwidget.h" line="174">Signal emitted when “has-tooltip” is %TRUE and the
   hover timeout has expired with the cursor hovering “above”
   widget; or emitted when widget got focus in keyboard mode.</doc>

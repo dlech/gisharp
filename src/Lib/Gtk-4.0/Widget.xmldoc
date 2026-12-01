@@ -933,6 +933,51 @@ the direction of the focus move
 <seealso cref="MoveFocusSignalHandler"/>
 </member>
 
+<member name='QueryTooltipSignalHandler'>
+<summary>
+Emitted when the widget’s tooltip is about to be shown.
+</summary>
+<remarks>
+<para>
+This happens when the <see cref="Widget.HasTooltip"/> property
+is true and the hover timeout has expired with the cursor hovering
+above this instance; or emitted when this instance got focus in keyboard mode.
+</para>
+<para>
+Using the given coordinates, the signal handler should determine
+whether a tooltip should be shown for this instance. If this is the case
+true should be returned, false otherwise. Note that if <paramref name="keyboardMode"/>
+is true, the values of <paramref name="x"/> and <paramref name="y"/> are undefined and should not be used.
+</para>
+<para>
+The signal handler is free to manipulate <paramref name="tooltip"/> with the therefore
+destined function calls.
+</para>
+</remarks>
+<param name="widget">
+the instance on which the signal was invoked
+</param>
+<param name="x">
+the x coordinate of the cursor position in widget coordinates
+</param>
+<param name="y">
+the y coordinate of the cursor position in widget coordinates
+</param>
+<param name="keyboardMode">
+true if the tooltip was triggered using the keyboard
+</param>
+<param name="tooltip">
+a `GtkTooltip`
+</param>
+<returns>
+true if <paramref name="tooltip"/> should be shown right now, false otherwise
+</returns>
+</member>
+
+<member name='Widget.QueryTooltipSignal'>
+<seealso cref="QueryTooltipSignalHandler"/>
+</member>
+
 <member name='RealizeSignalHandler'>
 <summary>
 Emitted when this instance is associated with a `GdkSurface`.
@@ -2474,6 +2519,14 @@ true if the signal has been handled
 <member name='Widget.DoMoveFocus(GISharp.Lib.Gtk.DirectionType)'>
 <summary>
 Signal emitted when a change of focus is requested
+</summary>
+</member>
+
+<member name='Widget.DoQueryTooltip(int,int,bool,GISharp.Lib.Gtk.Tooltip)'>
+<summary>
+Signal emitted when “has-tooltip” is <c>true</c> and the
+  hover timeout has expired with the cursor hovering “above”
+  widget; or emitted when widget got focus in keyboard mode.
 </summary>
 </member>
 

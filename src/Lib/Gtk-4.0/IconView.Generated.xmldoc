@@ -781,6 +781,41 @@ Specifies where to drop, relative to the item
 </param>
 </member>
 
+<member name='IconView.SetTooltipCell(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.CellRenderer?)'>
+<summary>
+Sets the tip area of <paramref name="tooltip"/> to the area which <paramref name="cell"/> occupies in
+the item pointed to by <paramref name="path"/>. See also gtk_tooltip_set_tip_area().
+</summary>
+<remarks>
+<para>
+See also <see cref="IconView.TooltipColumn"/> for a simpler alternative.
+</para>
+</remarks>
+<param name="tooltip">
+a `GtkTooltip`
+</param>
+<param name="path">
+a `GtkTreePath`
+</param>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+</member>
+
+<member name='IconView.SetTooltipItem(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath)'>
+<summary>
+Sets the tip area of <paramref name="tooltip"/> to be the area covered by the item at <paramref name="path"/>.
+See also <see cref="IconView.TooltipColumn"/> for a simpler alternative.
+See also gtk_tooltip_set_tip_area().
+</summary>
+<param name="tooltip">
+a `GtkTooltip`
+</param>
+<param name="path">
+a `GtkTreePath`
+</param>
+</member>
+
 <member name='IconView.UnselectAll()'>
 <summary>
 Unselects all the icons.
