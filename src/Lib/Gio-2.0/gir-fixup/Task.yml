@@ -13,3 +13,10 @@
   name: gs:pinvoke-only
   value: 1
   xpath: gi:repository/gi:namespace/gi:class[@name='Task']/gi:method[@name='set_static_name']
+
+# the result of g_task_return_value() is a GValue* (not const), which it
+# only reads (copies), so it is in, not ref
+- !set-attribute
+  name: gs:const
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='Task']/gi:method[@name='return_value']/gi:parameters/gi:parameter[@name='result']
