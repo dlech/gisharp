@@ -247,45 +247,56 @@ namespace GISharp.Lib.GObject
                 throw new ArgumentException(message);
             }
 
+            // (zeroed, so the ones not initialized yet are not unset)
             var instanceAndParams = stackalloc Value[parameters.Length + 1];
-
-            instanceAndParams[0].Init(instance);
-
-            for (var i = 0; i < parameters.Length; i++)
-            {
-                var paramGType = parameters[i]?.GetGType() ?? query.ParamTypes[i];
-                instanceAndParams[i + 1].Init(paramGType);
-                instanceAndParams[i + 1].Set(parameters[i]);
-            }
+            var returnValue = default(Value);
 
             try
             {
-                var ret = default(object);
+                instanceAndParams[0].Init(instance);
+
+                // (of the declared types, not of the arguments, e.g. an int
+                // literal for a guint)
+                for (var i = 0; i < parameters.Length; i++)
+                {
+                    instanceAndParams[i + 1].Init(WithoutStaticScope(query.ParamTypes[i]));
+                    instanceAndParams[i + 1].Set(parameters[i]);
+                }
 
                 if (query.ReturnType == GType.None)
                 {
                     g_signal_emitv(instanceAndParams, signalId, detail, null);
                     GMarshal.PopUnhandledException();
-                }
-                else
-                {
-                    var returnValue = new Value(type.ToGType());
-                    g_signal_emitv(instanceAndParams, signalId, detail, &returnValue);
-                    GMarshal.PopUnhandledException();
-                    ret = returnValue.Get(type);
-                    returnValue.Unset();
+                    return null;
                 }
 
-                return ret;
+                returnValue.Init(WithoutStaticScope(query.ReturnType));
+                g_signal_emitv(instanceAndParams, signalId, detail, &returnValue);
+                GMarshal.PopUnhandledException();
+                return type == typeof(void) ? null : returnValue.Get(type);
             }
             finally
             {
+                if (returnValue.ValueGType != GType.Invalid)
+                {
+                    returnValue.Unset();
+                }
                 for (int i = 0; i < parameters.Length + 1; i++)
                 {
-                    instanceAndParams[i].Unset();
+                    if (instanceAndParams[i].ValueGType != GType.Invalid)
+                    {
+                        instanceAndParams[i].Unset();
+                    }
                 }
             }
         }
+
+        /// <summary>
+        /// Gets a type of a signal parameter (or return value) without the
+        /// G_SIGNAL_TYPE_STATIC_SCOPE flag (the lowest bit).
+        /// </summary>
+        static GType WithoutStaticScope(GType type) =>
+            Unsafe.BitCast<nuint, GType>(Unsafe.BitCast<GType, nuint>(type) & ~(nuint)1);
 
         /// <summary>
         /// Given the name of the signal and the type of object it connects to, gets

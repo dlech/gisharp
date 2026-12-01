@@ -13,6 +13,25 @@ namespace GISharp.Test.Gtk
         public void SetUp() => GtkDisplay.InitOrIgnore();
 
         [Test]
+        public void TestEmitWithDeclaredTypes()
+        {
+            var label = new Label(null);
+            var directionChanged = Signal.Lookup<Widget>("direction-changed");
+            TextDirection? previous = null;
+            label.DirectionChangedSignal += (_, d) => previous = d;
+            // (an int for a GtkTextDirection parameter, of the declared type)
+            label.Emit(directionChanged, default, 1);
+            Assert.That(previous, Is.EqualTo(TextDirection.Ltr));
+            // (a wrong argument, after which the values are freed)
+            Assert.That(() => label.Emit(directionChanged, default, "x"), Throws.ArgumentException);
+            // (the return value is of the declared type, gboolean; of a
+            // button, which a label without a mnemonic would warn of)
+            var mnemonicActivate = Signal.Lookup<Widget>("mnemonic-activate");
+            var button = new Button();
+            Assert.That(button.Emit<object>(mnemonicActivate, default, false), Is.TypeOf<bool>());
+        }
+
+        [Test]
         public void TestCssClassesProperty()
         {
             // (GtkWidget:css-classes is a GStrv)

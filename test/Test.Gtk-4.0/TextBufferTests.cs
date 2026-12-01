@@ -46,6 +46,19 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestEmitInsertText()
+        {
+            // (the type of the iter of GtkTextBuffer::insert-text has the
+            // static scope flag, which the GValue is made without)
+            var buffer = new TextBuffer(null);
+            buffer.SetText("ac");
+            buffer.GetIterAtOffset(out var iter, 1);
+            var insertText = Signal.Lookup<TextBuffer>("insert-text");
+            buffer.Emit(insertText, default, iter, "b", 1);
+            Assert.That(buffer.Text, Is.EqualTo("abc"));
+        }
+
+        [Test]
         public void TestValue()
         {
             var buffer = new TextBuffer(null);
