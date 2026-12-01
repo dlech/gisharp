@@ -55,6 +55,15 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestNullString()
+        {
+            var v = new Value(GType.String, "s");
+            v.Set((object?)null);
+            Assert.That(v.Get(), Is.Null);
+            v.Unset();
+        }
+
+        [Test]
         public void TestStrv()
         {
             // (a GStrv is a string array, since Strv is abstract)

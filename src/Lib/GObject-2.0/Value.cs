@@ -250,9 +250,9 @@ namespace GISharp.Lib.GObject
                 }
                 else if (fundamentalType == GType.String)
                 {
-                    if (obj is string str)
+                    if (obj is null or string)
                     {
-                        String = str;
+                        String = (string?)obj;
                     }
                     else if (obj is Utf8 utf8)
                     {
