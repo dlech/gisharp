@@ -127,7 +127,7 @@ namespace GISharp.Lib.GObject
             {
                 return ULong;
             }
-            if (gtype == GType.Object)
+            if (gtype == GType.Object || IsObjectInterface)
             {
                 return Object;
             }
@@ -156,6 +156,14 @@ namespace GISharp.Lib.GObject
             }
             throw new GTypeException($"unhandled GType: {ValueGType}");
         }
+
+        /// <summary>
+        /// Tests if the value holds an interface whose instances are objects
+        /// (it has GObject as a prerequisite, e.g. GIcon), which is held as an
+        /// object (g_value_get_object()).
+        /// </summary>
+        readonly bool IsObjectInterface =>
+            gType.Fundamental == GType.Interface && gType.IsA(GType.Object);
 
         /// <summary>
         /// Sets the value.
@@ -222,7 +230,7 @@ namespace GISharp.Lib.GObject
                 {
                     ULong = (CULong)obj!;
                 }
-                else if (fundamentalType == GType.Object)
+                else if (fundamentalType == GType.Object || IsObjectInterface)
                 {
                     Object = (Object?)obj;
                 }
