@@ -111,3 +111,10 @@
   name: gs:pinvoke-only
   value: 1
   xpath: gi:repository/gi:namespace/gi:record[@name='Value']/gi:method[@name='set_static_string' or @name='set_interned_string']
+
+# g_value_init() and g_value_reset() return the value itself (for chaining
+# calls in C), which is no use in C#
+- !set-attribute
+  name: skip
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='Value']/gi:method[@name='init' or @name='reset']/gi:return-value
