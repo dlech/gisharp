@@ -92,7 +92,10 @@ namespace GISharp.CodeGen.Syntax
                         .WithBody(Block(method.GetFinishMethodStatements()));
                 }
 
-                if (method.IsRef)
+                if (
+                    method.IsRef
+                    && !method.Ancestors.OfType<GIRegisteredType>().Single().IsCustomTake
+                )
                 {
                     // if there is an unmanaged ref method, use it to override the
                     // managed Take() method

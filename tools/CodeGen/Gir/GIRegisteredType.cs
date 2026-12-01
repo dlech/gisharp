@@ -48,6 +48,12 @@ namespace GISharp.CodeGen.Gir
         public bool IsCustomDispose { get; }
 
         /// <summary>
+        /// Gets if the Take() method (of a ref method) should not be emitted
+        /// so that a custom one can be used instead.
+        /// </summary>
+        public bool IsCustomTake { get; }
+
+        /// <summary>
         /// Gets the GIR node for the GType struct, if any
         /// </summary>
         public Record GTypeStructNode => _GTypeStructNode.Value;
@@ -119,6 +125,7 @@ namespace GISharp.CodeGen.Gir
                 .Attribute(gs + "custom-default-constructor")
                 .AsBool();
             IsCustomDispose = element.Attribute(gs + "custom-dispose").AsBool();
+            IsCustomTake = element.Attribute(gs + "custom-take").AsBool();
             _GTypeStructNode = new(LazyGetGTypeStructNode, false);
             _Constants = new(() => LazyGetConstants().ToList(), false);
             _Fields = new(() => LazyGetFields().ToList(), false);

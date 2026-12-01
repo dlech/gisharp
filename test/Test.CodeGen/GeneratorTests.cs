@@ -132,6 +132,23 @@ namespace GISharp.Test.CodeGen
                         <parameter name="size" transfer-ownership="none"><type name="gsize" c:type="gsize"/></parameter>
                       </parameters>
                     </callback>
+                    <!-- records with a ref method, which is Take(), unless custom -->
+                    <record name="Counted" c:type="TestCounted">
+                      <method name="ref" c:identifier="test_counted_ref" gs:special-func="ref">
+                        <return-value transfer-ownership="full"><type name="Counted" c:type="TestCounted*"/></return-value>
+                        <parameters>
+                          <instance-parameter name="counted" transfer-ownership="none"><type name="Counted" c:type="TestCounted*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                    </record>
+                    <record name="CustomCounted" c:type="TestCustomCounted" gs:custom-take="1">
+                      <method name="ref" c:identifier="test_custom_counted_ref" gs:special-func="ref">
+                        <return-value transfer-ownership="full"><type name="CustomCounted" c:type="TestCustomCounted*"/></return-value>
+                        <parameters>
+                          <instance-parameter name="counted" transfer-ownership="none"><type name="CustomCounted" c:type="TestCustomCounted*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                    </record>
                     <!-- a plain struct -->
                     <record name="Point" c:type="TestPoint">
                       <doc xml:space="preserve">A point with an @x coordinate.</doc>
@@ -921,6 +938,22 @@ namespace GISharp.Test.CodeGen
                 method.ReturnValue.GetSpecializedManagedType(),
                 Is.EqualTo("System.ReadOnlySpan<int>")
             );
+        }
+
+        [Test]
+        public void TestCustomTake()
+        {
+            var ns = NewNamespace();
+            string members(string name) =>
+                Normalize(
+                    ns.AllTypes.OfType<Record>()
+                        .Single(x => x.GirName == name)
+                        .Methods.Single(x => x.GirName == "ref")
+                        .GetClassMembers()
+                );
+            Assert.That(members("Counted"), Does.Contain("public override System.IntPtr Take()"));
+            // (gs:custom-take, for a hand-written one)
+            Assert.That(members("CustomCounted"), Does.Not.Contain("Take()"));
         }
 
         [Test]
