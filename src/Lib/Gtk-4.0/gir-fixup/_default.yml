@@ -322,6 +322,8 @@
     - TextDirection
     - TextExtendSelection
     - TextIter
+    - TextMark
+    - TextMarkClass
     - TextSearchFlags
     - TextTag
     - TextTagClass
@@ -332,6 +334,7 @@
     - TextWindowType
     - ToggleButton
     - ToggleButtonClass
+    - Tooltip
     - TreeCellDataFunc
     - TreeDragDest
     - TreeDragDestIface

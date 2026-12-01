@@ -19,8 +19,11 @@
     - Display
     - dmabuf_error_quark
     - DmabufError
+    - Drag
     - DragAction
     - DragCancelReason
+    - Drop
+    - EventSequence
     - EventType
     - FrameClockPhase
     - FullscreenMode

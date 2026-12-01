@@ -66,3 +66,10 @@
   name: gs:utf8-length
   value: new_text_length
   xpath: gi:repository/gi:namespace/gi:record[@name='TextBufferClass']/gi:field[@name='insert_text']/gi:callback/gi:parameters/gi:parameter[@name='new_text']
+
+# gtk_text_buffer_get_insert() gets the insert mark, which as a property
+# Insert would be the name of the Insert() methods
+- !set-attribute
+  name: gs:managed-name
+  value: GetInsertMark
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='get_insert']
