@@ -125,6 +125,48 @@ namespace GISharp.Test.CodeGen
         }
 
         [Test]
+        public void TestOpaqueRecordWithGTypeIsBoxed()
+        {
+            // (e.g. GdkEventSequence, which has no copy or ref method)
+            var gir = XDocument.Parse(
+                """
+                <repository xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0">
+                  <namespace name="Test" shared-library="libtest.so.0">
+                    <record name="Sequence" c:type="TestSequence" opaque="1" glib:type-name="TestSequence" glib:get-type="test_sequence_get_type" />
+                    <record name="Point" c:type="TestPoint" glib:type-name="TestPoint" glib:get-type="test_point_get_type">
+                      <field name="x"><type name="gint" c:type="int"/></field>
+                    </record>
+                    <record name="Opaque" c:type="TestOpaque" opaque="1" />
+                    <!-- (one with a free function, but no copy function, e.g.
+                         GskRenderReplay, whose GType is a pointer type) -->
+                    <record name="Replay" c:type="TestReplay" opaque="1" glib:type-name="TestReplay" glib:get-type="test_replay_get_type">
+                      <method name="free" c:identifier="test_replay_free">
+                        <return-value transfer-ownership="none"><type name="none" c:type="void"/></return-value>
+                        <parameters>
+                          <instance-parameter name="replay" transfer-ownership="full"><type name="Replay" c:type="TestReplay*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                    </record>
+                  </namespace>
+                </repository>
+                """
+            );
+            gir.ApplyBuiltinFixup();
+            Assert.That(
+                gir.Descendants(glib + "boxed").Select(x => x.Attribute("name")!.Value),
+                Is.EqualTo(new[] { "Sequence" })
+            );
+            // (not a struct with fields, nor an opaque one without a GType,
+            // nor one with a free function but no copy function)
+            Assert.That(
+                gir.Descendants(gi + "record").Select(x => x.Attribute("name")!.Value),
+                Is.EqualTo(new[] { "Point", "Opaque", "Replay" })
+            );
+        }
+
+        [Test]
         public void TestAsyncFinishFunc()
         {
             var gir = XDocument.Parse(

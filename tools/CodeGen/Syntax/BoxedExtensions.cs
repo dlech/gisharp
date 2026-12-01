@@ -64,9 +64,37 @@ namespace GISharp.CodeGen.Syntax
                 .AddIf(!boxed.IsCustomDefaultConstructor, () => boxed.GetDefaultConstructor())
                 .AddRange(boxed.Constructors.GetMemberDeclarations())
                 .AddRange(boxed.Functions.GetMemberDeclarations())
-                .AddRange(boxed.Methods.GetMemberDeclarations());
+                .AddRange(boxed.Methods.GetMemberDeclarations())
+                .AddIf(boxed.IsCopiedByGType() && !boxed.IsCustomDispose, () =>
+                    boxed.GetDisposeByGTypeDeclaration()
+                );
 
             return members;
         }
+
+        /// <summary>
+        /// Tests if a boxed type has no copy, ref, free or unref function of
+        /// its own in its GIR (e.g. GdkEventSequence), so that it is copied
+        /// and freed by its GType (g_boxed_copy() and g_boxed_free()).
+        /// </summary>
+        internal static bool IsCopiedByGType(this Boxed boxed) =>
+            boxed.GTypeGetter != "intern"
+            && !boxed.Methods.Any(x => x.IsRef || x.IsCopy || x.IsFree || x.IsUnref);
+
+        static MemberDeclarationSyntax GetDisposeByGTypeDeclaration(this Boxed boxed) =>
+            ParseMemberDeclaration(
+                """
+                /// <inheritdoc/>
+                protected override void Dispose(bool disposing)
+                {
+                    if (handle != System.IntPtr.Zero)
+                    {
+                        BoxedFree(_GType, handle);
+                    }
+                    base.Dispose(disposing);
+                    GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
+                }
+                """
+            )!;
     }
 }

@@ -139,6 +139,21 @@ namespace GISharp.CodeGen.Syntax
                     )
                 );
             }
+            else if (type is Gir.Boxed boxed && boxed.IsCopiedByGType())
+            {
+                // (copied by its GType, see BoxedExtensions.IsCopiedByGType())
+                initializer = initializer.WithArgumentList(ParseArgumentList("(handle)"));
+                body = body.AddStatements(
+                    IfStatement(
+                        ParseExpression($"ownership == {typeof(Transfer)}.{nameof(Transfer.None)}"),
+                        Block(
+                            ExpressionStatement(
+                                ParseExpression("this.handle = BoxedCopy(_GType, handle)")
+                            )
+                        )
+                    )
+                );
+            }
             else if (type is Gir.Boxed)
             {
                 throw new ArgumentException("Boxed GType should have ref or copy function.");

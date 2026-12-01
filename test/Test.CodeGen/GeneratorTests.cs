@@ -322,6 +322,8 @@ namespace GISharp.Test.CodeGen
                         </callback>
                       </field>
                     </record>
+                    <!-- an opaque record with a GType, but no copy or free function -->
+                    <record name="Sequence" c:type="TestSequence" opaque="1" glib:type-name="TestSequence" glib:get-type="test_sequence_get_type" />
                     <class name="Texture" c:symbol-prefix="texture" c:type="TestTexture" abstract="1" glib:type-name="TestTexture" glib:get-type="test_texture_get_type">
                       <doc xml:space="preserve">See [method@Gen.Texture.download].</doc>
                       <implements name="Paintable"/>
@@ -820,6 +822,21 @@ namespace GISharp.Test.CodeGen
             ((GICallable)ns.FindNodeByCIdentifier(identifier)).Parameters.Single(x =>
                 x.GirName == name
             );
+
+        [Test]
+        public void TestBoxedCopiedByGType()
+        {
+            // (copied and freed by its GType, since it has no functions of its
+            // own, e.g. GdkEventSequence)
+            var ns = NewNamespace();
+            var sequence = ns
+                .AllTypes.OfType<GISharp.CodeGen.Gir.Boxed>()
+                .Single(x => x.GirName == "Sequence");
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var members = strip(Normalize(sequence.GetClassMembers()));
+            Assert.That(members, Does.Contain(strip("this.handle = BoxedCopy(_GType, handle);")));
+            Assert.That(members, Does.Contain(strip("BoxedFree(_GType, handle);")));
+        }
 
         [Test]
         public void TestAbstractClassWithoutTypeStruct()

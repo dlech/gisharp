@@ -66,6 +66,34 @@ namespace GISharp.Runtime
             IntPtr boxed
         );
 
+        /// <summary>
+        /// Copies a boxed value by its GType (g_boxed_copy()), for a boxed
+        /// type that has no copy (or ref) function of its own in its GIR,
+        /// e.g. GdkEventSequence.
+        /// </summary>
+        /// <remarks>
+        /// A value of a GType that is not boxed, e.g. a pointer type (such as
+        /// GdkToplevelSize, which its GIR says is an opaque record), which has
+        /// no copy function, is not copied (the wrapper doesn't own it).
+        /// </remarks>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        protected static IntPtr BoxedCopy(GType type, IntPtr handle) =>
+            type.Fundamental == GType.Boxed ? g_boxed_copy(type, handle) : handle;
+
+        /// <summary>
+        /// Frees a boxed value by its GType (g_boxed_free()), for a boxed
+        /// type that has no free (or unref) function of its own in its GIR
+        /// (not of a GType that is not boxed, see <see cref="BoxedCopy"/>).
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        protected static void BoxedFree(GType type, IntPtr handle)
+        {
+            if (type.Fundamental == GType.Boxed)
+            {
+                g_boxed_free(type, handle);
+            }
+        }
+
         [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
         private protected static extern GType g_boxed_type_register_static(
             byte* name,

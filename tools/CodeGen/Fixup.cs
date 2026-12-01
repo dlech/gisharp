@@ -1530,6 +1530,40 @@ namespace GISharp.CodeGen
                 }
             }
 
+            // an opaque record with a GType, but without copy, ref, free or
+            // unref functions (e.g. GdkEventSequence, an identifier), is
+            // boxed too (copied and freed by its GType), not a struct, whose
+            // size is not known (not one with a free function but without a
+            // copy function, e.g. GskRenderReplay, whose GType is a pointer
+            // type, which a copy by its GType would not copy, so that its
+            // free function would free one that it doesn't own)
+
+            static bool hasLifetimeFunctions(XElement record) =>
+                record
+                    .Elements(gi + "method")
+                    .Any(m => (string)m.Attribute("name") is "copy" or "ref" or "free" or "unref")
+                || record.Attribute("copy-function") is not null
+                || record.Attribute("free-function") is not null
+                || record.Attribute(glib + "ref-func") is not null
+                || record.Attribute(glib + "unref-func") is not null;
+
+            foreach (
+                var recordElement in document
+                    .Descendants(gi + "record")
+                    .Where(x =>
+                        x.Attribute(glib + "type-name") is not null
+                        && (
+                            (string)x.Attribute("opaque") == "1"
+                            || (string)x.Attribute("disguised") == "1"
+                        )
+                        && !hasLifetimeFunctions(x)
+                    )
+                    .ToList()
+            )
+            {
+                recordElement.Name = glib + "boxed";
+            }
+
             // flag free methods
 
             var elementsWithFreeMethod = document
