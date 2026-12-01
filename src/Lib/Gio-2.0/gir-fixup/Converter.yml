@@ -1,0 +1,27 @@
+## Converter ##
+
+# outbuf is written to (an out array that the caller allocates), not read
+- !set-attribute
+  name: direction
+  value: "out"
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Converter']/gi:method[@name='convert']/gi:parameters/gi:parameter[@name='outbuf']
+- !set-attribute
+  name: caller-allocates
+  value: "1"
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Converter']/gi:method[@name='convert']/gi:parameters/gi:parameter[@name='outbuf']
+- !set-attribute
+  name: direction
+  value: "out"
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Converter']/gi:virtual-method[@name='convert']/gi:parameters/gi:parameter[@name='outbuf']
+- !set-attribute
+  name: caller-allocates
+  value: "1"
+  xpath: gi:repository/gi:namespace/gi:interface[@name='Converter']/gi:virtual-method[@name='convert']/gi:parameters/gi:parameter[@name='outbuf']
+- !set-attribute
+  name: direction
+  value: "out"
+  xpath: gi:repository/gi:namespace/gi:record[@name='ConverterIface']/gi:field[@name='convert']/gi:callback/gi:parameters/gi:parameter[@name='outbuf']
+- !set-attribute
+  name: caller-allocates
+  value: "1"
+  xpath: gi:repository/gi:namespace/gi:record[@name='ConverterIface']/gi:field[@name='convert']/gi:callback/gi:parameters/gi:parameter[@name='outbuf']

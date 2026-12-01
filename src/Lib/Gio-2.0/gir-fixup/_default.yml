@@ -26,6 +26,10 @@
     - Cancellable
     - CancellableClass
     - CancellableSourceFunc
+    - Converter
+    - ConverterFlags
+    - ConverterIface
+    - ConverterResult
     - DebugController
     - DebugControllerInterface
     - File
