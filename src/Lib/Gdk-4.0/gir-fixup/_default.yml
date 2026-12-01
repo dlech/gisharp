@@ -46,6 +46,8 @@
     - ScrollRelativeDirection
     - ScrollUnit
     - SeatCapabilities
+    - Snapshot
+    - SnapshotClass
     - SubpixelLayout
     - Surface
     - SurfaceClass

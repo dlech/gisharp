@@ -1,0 +1,8 @@
+### MenuItem ###
+
+# g_menu_item_new_section() and g_menu_item_new_submenu() both take a label
+# and a model, which as constructors would have the same signature, so they
+# are static methods, MenuItem.NewSection() and MenuItem.NewSubmenu()
+- !change-element
+  new-name: gi:function
+  xpath: gi:repository/gi:namespace/gi:class[@name='MenuItem']/gi:constructor[@name='new_section' or @name='new_submenu']

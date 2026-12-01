@@ -186,10 +186,21 @@
     - ListModelInterface
     - LoadableIcon
     - LoadableIconIface
+    - Menu
+    - MenuAttributeIter
+    - MenuAttributeIterClass
+    - MenuItem
+    - MenuLinkIter
+    - MenuLinkIterClass
+    - MenuModel
+    - MenuModelClass
     - OutputStream
     - OutputStreamClass
     - OutputStreamSpliceFlags
     - OutputVector
+    - Permission
+    - PermissionClass
+    - PropertyAction
     - Resource
     - resource_error_quark
     - resource_load
@@ -206,6 +217,8 @@
     - Seekable
     - SeekableIface
     - SimpleAction
+    - SimpleActionGroup
+    - SimpleActionGroupClass
     - Task
     - TaskClass
     - TaskThreadFunc

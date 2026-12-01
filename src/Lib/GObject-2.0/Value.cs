@@ -266,8 +266,8 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Gets the object of a value of an interface type, which implements
         /// the managed interface: its proxy, or a view of it (see
-        /// Object.GetView()), e.g. an IActionMap of a GSimpleActionGroup,
-        /// whose proxy is an IActionGroup.
+        /// Object.GetView()), e.g. an IInitable of a GCharsetConverter, whose
+        /// proxy is an IConverter.
         /// </summary>
         object? GetObjectOfInterface()
         {

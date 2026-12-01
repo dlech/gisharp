@@ -1,0 +1,15 @@
+### Accelerator ###
+
+# the accelerator functions, e.g. gtk_accelerator_parse() is
+# Accelerator.TryParse()
+- !add-element
+  xml: <gs:static-class name='Accelerator' />
+  xpath: gi:repository/gi:namespace
+- !move-element
+  xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'accelerator_')]
+  new-parent-xpath: gi:repository/gi:namespace/gs:static-class[@name='Accelerator']
+- !change-attribute
+  name: name
+  regex: accelerator_(.*)
+  replace: $1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Accelerator']/gi:function

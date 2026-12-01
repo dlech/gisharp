@@ -1,0 +1,7 @@
+## Permission ##
+
+# g_permission_impl_update() is for implementations of GPermission
+- !set-attribute
+  name: gs:access-modifiers
+  value: protected
+  xpath: gi:repository/gi:namespace/gi:class[@name='Permission']/gi:method[@name='impl_update']

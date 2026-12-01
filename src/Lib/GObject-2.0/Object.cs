@@ -1229,8 +1229,8 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Gets an additional proxy implementing an interface of the object
         /// that this proxy doesn't implement. An object gets one proxy, e.g. a
-        /// GSimpleActionGroup, whose class has no managed type, the proxy of
-        /// IActionGroup, which can't also implement the unrelated IActionMap.
+        /// GCharsetConverter, whose class has no managed type, the proxy of
+        /// IConverter, which can't also implement the unrelated IInitable.
         /// </summary>
         /// <remarks>
         /// A proxy has one view per interface. A view is equal to the proxy (but
