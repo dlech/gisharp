@@ -111,50 +111,105 @@ namespace GISharp.Test.Gio
             Assert.That(icon, Is.InstanceOf<ILoadableIcon>());
         }
 
+        // a GCharsetConverter, whose class has no managed type, is a
+        // GConverter and a GInitable: unrelated interfaces, so it gets the
+        // proxy of one and a view for the other
+        static IntPtr NewCharsetConverter()
+        {
+            using var toCharset = new GISharp.Runtime.Utf8("ISO-8859-1");
+            using var fromCharset = new GISharp.Runtime.Utf8("UTF-8");
+            var handle = g_charset_converter_new(
+                toCharset.UnsafeHandle,
+                fromCharset.UnsafeHandle,
+                IntPtr.Zero
+            );
+            Assert.That(handle, Is.Not.EqualTo(IntPtr.Zero), "g_charset_converter_new()");
+            return handle;
+        }
+
+        [System.Runtime.InteropServices.DllImport("gio-2.0")]
+        static extern IntPtr g_charset_converter_new(
+            IntPtr toCharset,
+            IntPtr fromCharset,
+            IntPtr error
+        );
+
         [Test]
         public void TestValueOfInterfaceIsView()
         {
-            // (a GValue of GActionMap of a GSimpleActionGroup, whose proxy is
-            // an IActionGroup, gets the view that is an IActionMap)
-            var handle = g_simple_action_group_new();
-            using var group = Opaque.GetInstance<IActionGroup>(handle, Transfer.Full);
-            var value = new Value(typeof(IActionMap).ToGType());
-            value.Set(group);
-            Assert.That(value.Get(), Is.InstanceOf<IActionMap>().And.EqualTo(group));
+            // (a GValue of GInitable of a GCharsetConverter, whose proxy is
+            // an IConverter, gets the view that is an IInitable)
+            var handle = NewCharsetConverter();
+            using var converter = Opaque.GetInstance<IConverter>(handle, Transfer.Full);
+            Assert.That(IsProxy(converter), Is.True);
+            var value = new Value(typeof(IInitable).ToGType());
+            value.Set(converter);
+            Assert.That(value.Get(), Is.InstanceOf<IInitable>().And.EqualTo(converter));
             value.Unset();
         }
 
         [Test]
         public void TestProxyView()
         {
-            // a GSimpleActionGroup, whose class has no managed type, is a
-            // GActionGroup and a GActionMap: unrelated interfaces, so it gets
-            // the proxy of one and a view for the other
-            var handle = g_simple_action_group_new();
-            using var group = Opaque.GetInstance<IActionGroup>(handle, Transfer.Full);
-            Assert.That(group, Is.Not.InstanceOf<IActionMap>());
+            var handle = NewCharsetConverter();
+            using var converter = Opaque.GetInstance<IConverter>(handle, Transfer.Full);
+            Assert.That(IsProxy(converter), Is.True);
+            Assert.That(converter, Is.Not.InstanceOf<IInitable>());
             var refCount = RefCount(handle);
-            using var map = Opaque.GetInstance<IActionMap>(handle, Transfer.None);
-            Assert.That(IsProxy(map), Is.True);
-            Assert.That(map, Is.Not.SameAs(group));
-            Assert.That(map, Is.EqualTo(group));
+            using var initable = Opaque.GetInstance<IInitable>(handle, Transfer.None);
+            Assert.That(IsProxy(initable), Is.True);
+            Assert.That(initable, Is.Not.SameAs(converter));
+            Assert.That(initable, Is.EqualTo(converter));
             // one view per interface, which doesn't own a reference
-            Assert.That(Opaque.GetInstance<IActionMap>(handle, Transfer.None), Is.SameAs(map));
+            Assert.That(Opaque.GetInstance<IInitable>(handle, Transfer.None), Is.SameAs(initable));
             Assert.That(RefCount(handle), Is.EqualTo(refCount));
 
-            using var action = new SimpleAction("test", null);
-            map.AddAction(action);
-            Assert.That(group.HasAction("test"), Is.True);
+            // (no Init(): the converter is initialized, and GInitable need
+            // not support initializing again)
+            var output = new byte[8];
+            var result = converter.Convert(
+                "été"u8,
+                output,
+                ConverterFlags.InputAtEnd,
+                out var bytesRead,
+                out var bytesWritten
+            );
+            Assert.That(result, Is.AnyOf(ConverterResult.Converted, ConverterResult.Finished));
+            Assert.That(bytesRead, Is.EqualTo(5));
+            Assert.That(output[..bytesWritten], Is.EqualTo(new byte[] { 0xe9, (byte)'t', 0xe9 }));
 
             // disposing a view does nothing, disposing the proxy disposes it
-            map.Dispose();
-            Assert.That(map.LookupAction("test"), Is.Not.Null);
-            group.Dispose();
-            Assert.That(
-                () => map.LookupAction("test"),
-                Throws.InstanceOf<ObjectDisposedException>()
-            );
+            initable.Dispose();
+            Assert.That(ToCharset(initable), Is.EqualTo("ISO-8859-1"));
+            converter.Dispose();
+            Assert.That(() => ToCharset(initable), Throws.InstanceOf<ObjectDisposedException>());
         }
+
+        [Test]
+        public void TestProxyViewMethods()
+        {
+            // the methods of an interface, through a view: a GMemoryInputStream,
+            // whose class has no managed type, gets the proxy of GInputStream,
+            // and the GSeekable that it implements is a view
+            var handle = g_memory_input_stream_new();
+            using var stream = Opaque.GetInstance<InputStream>(handle, Transfer.Full);
+            Assert.That(IsProxy(stream), Is.True);
+            Assert.That(stream, Is.Not.InstanceOf<ISeekable>());
+            using var seekable = Opaque.GetInstance<ISeekable>(handle, Transfer.None);
+            Assert.That(IsProxy(seekable), Is.True);
+            Assert.That(seekable, Is.Not.SameAs(stream));
+            Assert.That(seekable.CanSeek(), Is.True);
+            Assert.That(seekable.Tell(), Is.Zero);
+
+            // disposing a view does nothing, disposing the proxy disposes it
+            seekable.Dispose();
+            Assert.That(seekable.Tell(), Is.Zero);
+            stream.Dispose();
+            Assert.That(() => seekable.Tell(), Throws.InstanceOf<ObjectDisposedException>());
+        }
+
+        static object? ToCharset(object obj) =>
+            ((GISharp.Lib.GObject.Object)obj).GetProperty("to-charset");
 
         // ref_count of a GObject, after the GTypeInstance
         static int RefCount(IntPtr handle) =>
@@ -163,84 +218,92 @@ namespace GISharp.Test.Gio
         [Test]
         public void TestProxyViewKeepsProxyAlive()
         {
-            var handle = g_simple_action_group_new();
-            using var map = GetViewOnly(handle);
+            var handle = NewCharsetConverter();
+            using var initable = GetViewOnly(handle);
             // only the view references the proxy, which owns the reference
             GC.Collect();
             GC.WaitForPendingFinalizers();
             GC.Collect();
-            using var action = new SimpleAction("test", null);
-            map.AddAction(action);
-            Assert.That(map.LookupAction("test"), Is.Not.Null);
+            Assert.That(ToCharset(initable), Is.EqualTo("ISO-8859-1"));
         }
 
         [System.Runtime.CompilerServices.MethodImpl(
             System.Runtime.CompilerServices.MethodImplOptions.NoInlining
         )]
-        static IActionMap GetViewOnly(IntPtr handle)
+        static IInitable GetViewOnly(IntPtr handle)
         {
-            Opaque.GetInstance<IActionGroup>(handle, Transfer.Full);
-            return Opaque.GetInstance<IActionMap>(handle, Transfer.None);
+            Opaque.GetInstance<IConverter>(handle, Transfer.Full);
+            return Opaque.GetInstance<IInitable>(handle, Transfer.None);
         }
-
-        [System.Runtime.InteropServices.DllImport("gio-2.0")]
-        static extern IntPtr g_simple_action_group_new();
 
         [System.Runtime.InteropServices.DllImport("gobject-2.0")]
         static extern IntPtr g_type_default_interface_ref(GType type);
 
         [System.Runtime.InteropServices.DllImport("gobject-2.0")]
+        static extern void g_type_default_interface_unref(IntPtr iface);
+
+        [System.Runtime.InteropServices.DllImport("gobject-2.0")]
         static extern IntPtr g_object_interface_find_property(IntPtr iface, IntPtr name);
+
+        // a property of an interface (e.g. of GAction, which a
+        // GCharsetConverter doesn't have)
+        static ParamSpec InterfaceProperty<T>(string name)
+        {
+            var iface = g_type_default_interface_ref(typeof(T).ToGType());
+            try
+            {
+                using var utf8 = new GISharp.Runtime.Utf8(name);
+                return ParamSpec.GetInstance(
+                    g_object_interface_find_property(iface, utf8.UnsafeHandle),
+                    Transfer.None
+                )!;
+            }
+            finally
+            {
+                g_type_default_interface_unref(iface);
+            }
+        }
 
         [Test]
         public void TestProxyPropertyChanged()
         {
-            // a GPropertyAction, whose class has no managed type
-            using var target = new SimpleAction("target", null);
-            using var name = new GISharp.Runtime.Utf8("test");
-            using var propertyName = new GISharp.Runtime.Utf8("enabled");
-            var handle = g_property_action_new(
-                name.UnsafeHandle,
-                target.UnsafeHandle,
-                propertyName.UnsafeHandle
-            );
-            using var action = Opaque.GetInstance<IAction>(handle, Transfer.Full);
-            Assert.That(IsProxy(action), Is.True);
+            var handle = NewCharsetConverter();
+            using var converter = Opaque.GetInstance<IConverter>(handle, Transfer.Full);
+            Assert.That(IsProxy(converter), Is.True);
             var names = new System.Collections.Generic.List<string?>();
-            ((System.ComponentModel.INotifyPropertyChanged)action).PropertyChanged += (_, e) =>
+            ((System.ComponentModel.INotifyPropertyChanged)converter).PropertyChanged += (_, e) =>
                 names.Add(e.PropertyName);
-            // a property that GPropertyAction installs itself (which IAction
-            // implements by default) and one without a managed property
-            ((GISharp.Lib.GObject.Object)action).Notify("enabled");
-            ((GISharp.Lib.GObject.Object)action).Notify("invert-boolean");
-            Assert.That(names, Is.EqualTo(new[] { "Enabled", "invert-boolean" }));
+            var obj = (GISharp.Lib.GObject.Object)converter;
+            // a property of the class, which has no managed property, and one
+            // of an interface, by its managed name
+            obj.Notify("use-fallback");
+            obj.Emit(
+                Signal.Lookup<GISharp.Lib.GObject.Object>("notify"),
+                default,
+                InterfaceProperty<IAction>("enabled")
+            );
+            Assert.That(names, Is.EqualTo(new[] { "use-fallback", "Enabled" }));
         }
-
-        [System.Runtime.InteropServices.DllImport("gio-2.0")]
-        static extern IntPtr g_property_action_new(
-            IntPtr name,
-            IntPtr @object,
-            IntPtr propertyName
-        );
 
         [Test]
         public void TestProxyViewSharesState()
         {
-            var handle = g_simple_action_group_new();
-            using var group = Opaque.GetInstance<IActionGroup>(handle, Transfer.Full);
-            using var map = Opaque.GetInstance<IActionMap>(handle, Transfer.None);
+            var handle = NewCharsetConverter();
+            using var converter = Opaque.GetInstance<IConverter>(handle, Transfer.Full);
+            using var initable = Opaque.GetInstance<IInitable>(handle, Transfer.None);
+            Assert.That(IsProxy(converter), Is.True);
+            Assert.That(initable, Is.Not.SameAs(converter));
+            var obj = (GISharp.Lib.GObject.Object)converter;
 
             var count = 0;
-            IActionGroup.ActionAddedSignalHandler handler = (_, _) => count++;
-            ((GISharp.Lib.GObject.Object)map).AddEventSignalHandler("action-added", handler);
-            using var action = new SimpleAction("a", null);
-            map.AddAction(action);
+            GISharp.Lib.GObject.Object.NotifySignalHandler handler = (_, _) => count++;
+            ((GISharp.Lib.GObject.Object)initable).AddEventSignalHandler("notify", handler);
+            obj.SetProperty("use-fallback", true);
             Assert.That(count, Is.EqualTo(1));
 
             // removed through the proxy
-            ((GISharp.Lib.GObject.Object)group).RemoveEventSignalHandler("action-added", handler);
-            using var action2 = new SimpleAction("b", null);
-            map.AddAction(action2);
+            obj.RemoveEventSignalHandler("notify", handler);
+            obj.SetProperty("use-fallback", false);
             Assert.That(count, Is.EqualTo(1));
 
             // PropertyChanged connects to notify of the proxy, with the view
@@ -249,21 +312,13 @@ namespace GISharp.Test.Gio
             var changes = new System.Collections.Generic.List<(object?, string?)>();
             System.ComponentModel.PropertyChangedEventHandler changed = (s, e) =>
                 changes.Add((s, e.PropertyName));
-            ((System.ComponentModel.INotifyPropertyChanged)map).PropertyChanged += changed;
-            var obj = (GISharp.Lib.GObject.Object)group;
+            ((System.ComponentModel.INotifyPropertyChanged)initable).PropertyChanged += changed;
             Assert.That(Signal.HasHandlerPending(obj, notify), Is.True);
-            // a property of GAction (which GSimpleActionGroup doesn't have)
-            var iface = g_type_default_interface_ref(typeof(IAction).ToGType());
-            using var enabled = new GISharp.Runtime.Utf8("enabled");
-            var pspec = ParamSpec.GetInstance(
-                g_object_interface_find_property(iface, enabled.UnsafeHandle),
-                Transfer.None
-            )!;
-            obj.Emit(notify, default, pspec);
+            obj.Emit(notify, default, InterfaceProperty<IAction>("enabled"));
             Assert.That(changes, Has.Count.EqualTo(1));
-            Assert.That(changes[0].Item1, Is.SameAs(map));
+            Assert.That(changes[0].Item1, Is.SameAs(initable));
             Assert.That(changes[0].Item2, Is.EqualTo("Enabled"));
-            ((System.ComponentModel.INotifyPropertyChanged)map).PropertyChanged -= changed;
+            ((System.ComponentModel.INotifyPropertyChanged)initable).PropertyChanged -= changed;
             Assert.That(Signal.HasHandlerPending(obj, notify), Is.False);
         }
 
