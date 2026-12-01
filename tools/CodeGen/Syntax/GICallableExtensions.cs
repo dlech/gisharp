@@ -371,6 +371,21 @@ namespace GISharp.CodeGen.Syntax
         }
 
         /// <summary>
+        /// Tests if (the declaration of) a callable hides a member of an
+        /// ancestor class with its signature (which needs new), e.g. a method
+        /// of a subclass with the name and the parameters of one of its parent.
+        /// </summary>
+        internal static bool HidesInheritedMember(this GICallable callable) =>
+            callable.TryGetSignature(false) is { } signature
+            && callable
+                .GetInheritedMembers()
+                .Any(x =>
+                    x.IsVisibleToSubclassOf(callable)
+                    && x.TryGetSignature(false) is { } s
+                    && s.SequenceEqual(signature)
+                );
+
+        /// <summary>
         /// Tests if (the declaration of) a callable hides the overload with
         /// strings of a member of an ancestor class (which needs new).
         /// </summary>

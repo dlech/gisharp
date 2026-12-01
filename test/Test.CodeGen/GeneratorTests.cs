@@ -536,6 +536,22 @@ namespace GISharp.Test.CodeGen
                     </class>
                     <!-- (only for TestStaticMethodOfParentThatIsNotGenerated) -->
                     <class name="Canvas" c:symbol-prefix="canvas" c:type="TestCanvas" glib:type-name="TestCanvas" glib:get-type="test_canvas_get_type">
+                      <!-- (Board has methods with the same signatures) -->
+                      <method name="tint" c:identifier="test_canvas_tint">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="canvas" transfer-ownership="none"><type name="Canvas" c:type="TestCanvas*"/></instance-parameter>
+                          <parameter name="level" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </method>
+                      <method name="shade" c:identifier="test_canvas_shade">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="canvas" transfer-ownership="none"><type name="Canvas" c:type="TestCanvas*"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </method>
                       <!-- a constructor whose return value is checked -->
                       <constructor name="new_from_spec" c:identifier="test_canvas_new_from_spec" gs:check-return="1">
                         <return-value transfer-ownership="full" nullable="1"><type name="Canvas" c:type="TestCanvas*"/></return-value>
@@ -685,6 +701,22 @@ namespace GISharp.Test.CodeGen
                       </function>
                     </class>
                     <class name="Board" c:symbol-prefix="board" c:type="TestBoard" parent="Canvas" glib:type-name="TestBoard" glib:get-type="test_board_get_type">
+                      <!-- (with the signatures of methods of Canvas) -->
+                      <method name="tint" c:identifier="test_board_tint">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="board" transfer-ownership="none"><type name="Board" c:type="TestBoard*"/></instance-parameter>
+                          <parameter name="level" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </method>
+                      <method name="shade" c:identifier="test_board_shade">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="board" transfer-ownership="none"><type name="Board" c:type="TestBoard*"/></instance-parameter>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
+                        </parameters>
+                      </method>
                       <function name="make" c:identifier="test_board_make">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
@@ -1004,6 +1036,14 @@ namespace GISharp.Test.CodeGen
             );
             // (an instance method that hides an overload)
             Assert.That(boardMembers, Does.Contain(strip("public new void Put(string text)")));
+            // (methods with the signatures of methods of the parent, and the
+            // overload with strings of one)
+            Assert.That(boardMembers, Does.Contain(strip("public new void Tint(int level)")));
+            Assert.That(
+                boardMembers,
+                Does.Contain(strip("public new void Shade(System.ReadOnlySpan<byte> text)"))
+            );
+            Assert.That(boardMembers, Does.Contain(strip("public new void Shade(string text)")));
             // (the overload, not the declaration, hides one)
             Assert.That(
                 boardMembers,
