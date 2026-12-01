@@ -63,7 +63,13 @@ namespace GISharp.Lib.GObject
         /// Gets the value.
         /// </summary>
         /// <remarks>
-        /// Strings are returned as <see cref="string"/>.
+        /// Strings are returned as <see cref="string"/>, numbers as the CLR
+        /// type of their GType (e.g. <see cref="uint"/> for a guint, see
+        /// <see cref="Get{T}()"/> to convert them), an enum or flags without
+        /// a managed type as its <see cref="int"/> or <see cref="uint"/>
+        /// value, a GStrv as a <see cref="string"/> array, and a value that
+        /// has no other managed representation (e.g. a boxed type without a
+        /// managed type) as an <see cref="OwnedValue"/> (a copy).
         /// </remarks>
         public object? Get()
         {
@@ -95,13 +101,16 @@ namespace GISharp.Lib.GObject
             }
             if (gtype == GType.Enum)
             {
-                var enumType = ValueGType.ToType();
-                return System.Enum.ToObject(enumType, Enum);
+                // (the value, of an enum without a managed type)
+                return TypeExtensions.TryToType(ValueGType, out var enumType)
+                    ? System.Enum.ToObject(enumType, Enum)
+                    : Enum;
             }
             if (gtype == GType.Flags)
             {
-                var enumType = ValueGType.ToType();
-                return System.Enum.ToObject(enumType, Flags);
+                return TypeExtensions.TryToType(ValueGType, out var flagsType)
+                    ? System.Enum.ToObject(flagsType, Flags)
+                    : Flags;
             }
             if (gtype == GType.Int)
             {
@@ -154,7 +163,100 @@ namespace GISharp.Lib.GObject
             {
                 return Variant;
             }
-            throw new GTypeException($"unhandled GType: {ValueGType}");
+            // (no other managed representation, e.g. a custom fundamental
+            // type: a copy that keeps the value and its GType)
+            return new OwnedValue(this);
+        }
+
+        /// <summary>
+        /// Gets the value converted to <typeparamref name="T"/>.
+        /// </summary>
+        /// <remarks>
+        /// Unlike a cast of the result of <see cref="Get()"/>, numbers are
+        /// converted (checked) to the requested numeric type, e.g.
+        /// <c>Get&lt;int&gt;()</c> of a guint, and enums and flags to and
+        /// from integers. A string is converted to <see cref="Utf8"/> or
+        /// <see cref="Filename"/> if <typeparamref name="T"/> is one.
+        /// </remarks>
+        /// <exception cref="InvalidCastException">
+        /// The value can't be converted to <typeparamref name="T"/>.
+        /// </exception>
+        /// <exception cref="OverflowException">
+        /// The number doesn't fit in <typeparamref name="T"/>.
+        /// </exception>
+        public T Get<T>() => ConvertTo<T>(Get(), gType);
+
+        /// <summary>
+        /// Converts a value as returned by <see cref="Get()"/> (e.g. of
+        /// <see cref="Object.GetProperty(string)"/>) to
+        /// <typeparamref name="T"/>, as <see cref="Get{T}()"/> does.
+        /// </summary>
+        /// <exception cref="InvalidCastException">
+        /// The value can't be converted to <typeparamref name="T"/>.
+        /// </exception>
+        /// <exception cref="OverflowException">
+        /// The number doesn't fit in <typeparamref name="T"/>.
+        /// </exception>
+        public static T ConvertTo<T>(object? value) => ConvertTo<T>(value, GType.Invalid);
+
+        static T ConvertTo<T>(object? value, GType gtype)
+        {
+            if (value is T t)
+            {
+                return t;
+            }
+            var target = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
+            var of = gtype == GType.Invalid ? "" : $" of GType {gtype.Name}";
+            if (value is null)
+            {
+                if (!typeof(T).IsValueType || target != typeof(T))
+                {
+                    return default!;
+                }
+                throw new InvalidCastException(
+                    $"The value{of} is null, which {typeof(T)} can't be; use {typeof(T)}? instead."
+                );
+            }
+            if (ConvertString(value, target) is T str)
+            {
+                return str;
+            }
+            try
+            {
+                object? converted = target switch
+                {
+                    _ when target == typeof(sbyte) => ToInteger<sbyte>(value),
+                    _ when target == typeof(byte) => ToInteger<byte>(value),
+                    _ when target == typeof(short) => ToInteger<short>(value),
+                    _ when target == typeof(ushort) => ToInteger<ushort>(value),
+                    _ when target == typeof(int) => ToInteger<int>(value),
+                    _ when target == typeof(uint) => ToInteger<uint>(value),
+                    _ when target == typeof(long) => ToInteger<long>(value),
+                    _ when target == typeof(ulong) => ToInteger<ulong>(value),
+                    _ when target == typeof(nint) => ToInteger<nint>(value),
+                    _ when target == typeof(nuint) => ToInteger<nuint>(value),
+                    _ when target == typeof(CLong) => new CLong(ToInteger<nint>(value)),
+                    _ when target == typeof(CULong) => new CULong(ToInteger<nuint>(value)),
+                    _ when target == typeof(double) => ToFloatingPoint<double>(value),
+                    _ when target == typeof(float) => ToFloatingPoint<float>(value),
+                    { IsEnum: true } when GetInteger(value) is { } bits => System.Enum.ToObject(
+                        target,
+                        ToEnumValue(target, bits)
+                    ),
+                    _ => null,
+                };
+                if (converted is T result)
+                {
+                    return result;
+                }
+            }
+            catch (InvalidCastException)
+            {
+                // (the message below says more)
+            }
+            throw new InvalidCastException(
+                $"The value{of} is a {value.GetType()}, which can't be converted to {typeof(T)}."
+            );
         }
 
         /// <summary>
@@ -171,6 +273,12 @@ namespace GISharp.Lib.GObject
         public void Set(object? obj)
         {
             AssertInitialized();
+            if (obj is OwnedValue owned)
+            {
+                // (e.g. a value that has no other managed representation)
+                owned.CopyTo(ref this);
+                return;
+            }
             var fundamentalType = gType.Fundamental;
             try
             {
@@ -309,7 +417,9 @@ namespace GISharp.Lib.GObject
                 }
                 else
                 {
-                    throw new GTypeException($"unhandled GType: {gType}");
+                    throw new GTypeException(
+                        $"There is no managed representation of GType {gType.Name}: set it from an {nameof(OwnedValue)}."
+                    );
                 }
             }
             catch (Exception ex) when (ex is InvalidCastException or OverflowException)
@@ -371,16 +481,38 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
+        /// Converts an integer to the underlying type of an enum (checked).
+        /// </summary>
+        static object ToEnumValue(Type enumType, Int128 bits) =>
+            Type.GetTypeCode(System.Enum.GetUnderlyingType(enumType)) switch
+            {
+                TypeCode.SByte => sbyte.CreateChecked(bits),
+                TypeCode.Byte => byte.CreateChecked(bits),
+                TypeCode.Int16 => short.CreateChecked(bits),
+                TypeCode.UInt16 => ushort.CreateChecked(bits),
+                TypeCode.Int32 => int.CreateChecked(bits),
+                TypeCode.UInt32 => uint.CreateChecked(bits),
+                TypeCode.Int64 => long.CreateChecked(bits),
+                _ => ulong.CreateChecked(bits),
+            };
+
+        /// <summary>
         /// Converts a floating point number or an integer to
         /// <typeparamref name="T"/>.
         /// </summary>
+        static T NotInfinite<T>(T result, bool isFinite)
+            where T : System.Numerics.IFloatingPoint<T> =>
+            isFinite && T.IsInfinity(result)
+                ? throw new OverflowException($"The number doesn't fit in {typeof(T)}.")
+                : result;
+
         static T ToFloatingPoint<T>(object? obj)
             where T : System.Numerics.IFloatingPoint<T>
         {
             return obj switch
             {
                 T t => t,
-                double x => T.CreateChecked(x),
+                double x => NotInfinite(T.CreateChecked(x), double.IsFinite(x)),
                 float x => T.CreateChecked(x),
                 _ when obj is not System.Enum && GetInteger(obj) is { } integer => T.CreateChecked(
                     integer
@@ -857,7 +989,16 @@ namespace GISharp.Lib.GObject
             get
             {
                 AssertType(GType.Boxed);
-                var managedType = ValueGType.ToType();
+                if (!TypeExtensions.TryToType(ValueGType, out var managedType))
+                {
+                    // (no managed type: a copy that keeps the value, or null)
+                    fixed (Value* value_ = &this)
+                    {
+                        var boxed_ = g_value_get_boxed(value_);
+                        GMarshal.PopUnhandledException();
+                        return boxed_ == IntPtr.Zero ? null : new OwnedValue(this);
+                    }
+                }
                 if (managedType == typeof(Strv))
                 {
                     return GetStrv();
@@ -1237,6 +1378,24 @@ namespace GISharp.Lib.GObject
             {
                 var message = $"A GValue can't hold GType '{gType.Name}'.";
                 throw new ArgumentException(message, nameof(gType));
+            }
+        }
+
+        readonly partial void CheckCopyArgs(ref Value destValue)
+        {
+            AssertInitialized();
+            if (destValue.gType == GType.Invalid)
+            {
+                throw new ArgumentException(
+                    "The destination value is not initialized.",
+                    nameof(destValue)
+                );
+            }
+            if (!TypeCompatible(gType, destValue.gType))
+            {
+                var message =
+                    $"Can't copy a value of {gType.Name} to a value of {destValue.gType.Name}.";
+                throw new ArgumentException(message, nameof(destValue));
             }
         }
 

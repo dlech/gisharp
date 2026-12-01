@@ -125,7 +125,7 @@ namespace GISharp.Lib.GObject
                 );
                 GMarshal.PopUnhandledException();
 
-                return (T)returnValue.Get(typeof(T))!;
+                return returnValue.Get<T>();
             }
             finally
             {

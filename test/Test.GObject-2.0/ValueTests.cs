@@ -54,6 +54,121 @@ namespace GISharp.Test.GObject
             v.Unset();
         }
 
+        [DllImport("gobject-2.0")]
+        static extern GType g_boxed_type_register_static(IntPtr name, IntPtr copy, IntPtr free);
+
+        [DllImport("gobject-2.0")]
+        static extern void g_value_set_boxed(ref Value value, IntPtr boxed);
+
+        [DllImport("gobject-2.0")]
+        static extern IntPtr g_value_get_boxed(in Value value);
+
+        static GType unmanagedBoxedType;
+
+        // a boxed type without a managed type (a string, copied by g_strdup())
+        static GType UnmanagedBoxedType
+        {
+            get
+            {
+                if (unmanagedBoxedType == GType.Invalid)
+                {
+                    var glib = NativeLibrary.Load("libglib-2.0.so.0");
+                    // (the name is not freed: GLib keeps it)
+                    unmanagedBoxedType = g_boxed_type_register_static(
+                        Marshal.StringToCoTaskMemUTF8("GISharpTestUnmanagedBoxed"),
+                        NativeLibrary.GetExport(glib, "g_strdup"),
+                        NativeLibrary.GetExport(glib, "g_free")
+                    );
+                }
+                return unmanagedBoxedType;
+            }
+        }
+
+        [Test]
+        public void TestOwnedValue()
+        {
+            // (a value without a managed representation is an OwnedValue)
+            var v = new Value(UnmanagedBoxedType);
+            Assert.That(v.Get(), Is.Null);
+            var str = Marshal.StringToCoTaskMemUTF8("abc");
+            g_value_set_boxed(ref v, str);
+            Marshal.FreeCoTaskMem(str);
+            var owned = (OwnedValue)v.Get()!;
+            v.Unset();
+            Assert.That(owned.ValueGType, Is.EqualTo(UnmanagedBoxedType));
+            Assert.That(owned.ToString(), Is.EqualTo("OwnedValue(GISharpTestUnmanagedBoxed)"));
+            // (which sets a value of its type, a copy)
+            var v2 = new Value(UnmanagedBoxedType);
+            v2.Set(owned);
+            Assert.That(Marshal.PtrToStringUTF8(g_value_get_boxed(v2)), Is.EqualTo("abc"));
+            v2.Unset();
+            // (but not one of another type)
+            var v3 = new Value(GType.String);
+            Assert.That(() => v3.Set(owned), Throws.ArgumentException);
+            v3.Unset();
+            owned.Dispose();
+            Assert.That(() => owned.Get(), Throws.InstanceOf<ObjectDisposedException>());
+            owned.Dispose();
+        }
+
+        [Test]
+        public void TestGetT()
+        {
+            var v = new Value(GType.UInt, 5u);
+            Assert.That(v.Get<int>(), Is.EqualTo(5));
+            Assert.That(v.Get<long?>(), Is.EqualTo(5L));
+            Assert.That(v.Get<double>(), Is.EqualTo(5.0));
+            Assert.That(v.Get<CULong>(), Is.EqualTo(new CULong(5)));
+            Assert.That(v.Get<BindingFlags>(), Is.EqualTo((BindingFlags)5));
+            Assert.That(() => v.Get<string>(), Throws.InstanceOf<InvalidCastException>());
+            v.Unset();
+            v = new Value(GType.Int, -1);
+            Assert.That(() => v.Get<uint>(), Throws.InstanceOf<OverflowException>());
+            v.Unset();
+            v = new Value(typeof(BindingFlags).ToGType(), BindingFlags.SyncCreate);
+            Assert.That(v.Get<uint>(), Is.EqualTo((uint)BindingFlags.SyncCreate));
+            v.Unset();
+            v = new Value(GType.String, "s");
+            Assert.That(v.Get<string>(), Is.EqualTo("s"));
+            using (var utf8 = v.Get<Utf8>())
+            {
+                Assert.That(utf8.ToString(), Is.EqualTo("s"));
+            }
+            v.Set((object?)null);
+            Assert.That(v.Get<string?>(), Is.Null);
+            v.Unset();
+            v = new Value(GType.Object);
+            Assert.That(() => v.Get<int>(), Throws.InstanceOf<InvalidCastException>());
+            Assert.That(v.Get<int?>(), Is.Null);
+            v.Unset();
+            Assert.That(Value.ConvertTo<int>(5u), Is.EqualTo(5));
+            // (checked for the underlying type of an enum, and for a float)
+            Assert.That(
+                () => Value.ConvertTo<BindingFlags>(-1),
+                Throws.InstanceOf<OverflowException>()
+            );
+            Assert.That(
+                () => Value.ConvertTo<float>(1e300),
+                Throws.InstanceOf<OverflowException>()
+            );
+            Assert.That(
+                Value.ConvertTo<float>(double.PositiveInfinity),
+                Is.EqualTo(float.PositiveInfinity)
+            );
+        }
+
+        [Test]
+        public void TestCopyOfAnotherType()
+        {
+            var v = new Value(GType.String, "s");
+            var v2 = new Value(GType.Int);
+            Assert.That(() => v.Copy(ref v2), Throws.ArgumentException);
+            var v3 = default(Value);
+            Assert.That(() => v.Copy(ref v3), Throws.ArgumentException);
+            v.Unset();
+            v2.Unset();
+        }
+
         [Test]
         public void TestNullString()
         {
