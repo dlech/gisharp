@@ -24,5 +24,7 @@ differently).
 
 ## Status
 
-The window loads. The signal handlers of the UI definition are stubs, and
-the actions, menus and pages are not ported yet; see the `TODO` comments.
+The window, its actions and accelerators (except printing, and the images
+of the background dialog), the dialogs and the lock button work. Most signal
+handlers of the UI definition are stubs, and parts of the pages are not
+ported yet; see the `TODO` comments.

@@ -7,6 +7,7 @@
 
 using System;
 using System.IO;
+using System.Reflection;
 using GISharp.Lib.Gio;
 using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
@@ -20,11 +21,19 @@ namespace GISharp.Samples.WidgetFactory
     {
         const string ResourcePrefix = "/org/gtk/WidgetFactory4";
 
+        // (the C program's is GTK's version, PACKAGE_VERSION)
+        static readonly string AppVersion = typeof(Program)
+            .Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+            ?.InformationalVersion.Split('+')[0]
+            ?? "";
+
         static int Main(string[] args)
         {
             RegisterResources();
 
             using var app = new Application("org.gtk.WidgetFactory4", ApplicationFlags.NonUnique);
+            app.Version = AppVersion;
+            AddApplicationActions(app);
             app.ActivateSignal += _ => Activate(app);
 
             // (for automated runs, as the C program)
@@ -85,6 +94,8 @@ namespace GISharp.Samples.WidgetFactory
 
             var window = (ApplicationWindow)builder.GetObject("window")!;
             app.AddWindow(window);
+            AddWindowActions(app, window);
+            SetUpWindow(builder, window);
             window.Present();
         }
 
