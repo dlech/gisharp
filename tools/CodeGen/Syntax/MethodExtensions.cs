@@ -243,13 +243,10 @@ namespace GISharp.CodeGen.Syntax
                 .AddRange(triviaParameters.SelectMany(x => x.Doc.GetDocCommentTrivia()))
                 .AddRange(method.GetGErrorExceptionDocCommentTrivia());
 
-            // only set "extern doc" if method is public
-            if (
-                syntax.Modifiers.Any(x =>
-                    x.IsEquivalentTo(Token(PublicKeyword))
-                    || x.IsEquivalentTo(Token(ProtectedKeyword))
-                )
-            )
+            // only set "extern doc" if method is public (or protected); by
+            // kind, since a modifier of gs:access-modifiers is parsed, with
+            // trivia, so not equivalent to Token()
+            if (syntax.Modifiers.Any(x => x.IsKind(PublicKeyword) || x.IsKind(ProtectedKeyword)))
             {
                 syntax = syntax
                     .WithLeadingTrivia(trivia)

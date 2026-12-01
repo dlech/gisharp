@@ -924,6 +924,20 @@ namespace GISharp.Test.CodeGen
         }
 
         [Test]
+        public void TestDocOfProtected()
+        {
+            // (a function made protected by gs:access-modifiers has its doc
+            // comments, as a public one, but not an internal one)
+            var ns = NewNamespace();
+            var canvas = ns.Classes.Single(x => x.GirName == "Canvas");
+            var methods = canvas.GetClassMembers().OfType<MethodDeclarationSyntax>().ToList();
+            var locate = methods.Single(x => x.Identifier.Text == "Locate");
+            Assert.That(locate.HasAnnotations("extern doc"), Is.True);
+            var inner = methods.Single(x => x.Identifier.Text == "Inner");
+            Assert.That(inner.HasAnnotations("extern doc"), Is.False);
+        }
+
+        [Test]
         public void TestDocOfLengthOfArrayNamedWithKeyword()
         {
             var ns = NewNamespace();
