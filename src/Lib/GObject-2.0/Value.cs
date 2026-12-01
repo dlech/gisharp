@@ -136,9 +136,13 @@ namespace GISharp.Lib.GObject
             {
                 return ULong;
             }
-            if (gtype == GType.Object || IsObjectInterface)
+            if (gtype == GType.Object)
             {
                 return Object;
+            }
+            if (IsObjectInterface)
+            {
+                return GetObjectOfInterface();
             }
             if (gtype == GType.Param)
             {
@@ -257,6 +261,29 @@ namespace GISharp.Lib.GObject
             throw new InvalidCastException(
                 $"The value{of} is a {value.GetType()}, which can't be converted to {typeof(T)}."
             );
+        }
+
+        /// <summary>
+        /// Gets the object of a value of an interface type, which implements
+        /// the managed interface: its proxy, or a view of it (see
+        /// Object.GetView()), e.g. an IActionMap of a GSimpleActionGroup,
+        /// whose proxy is an IActionGroup.
+        /// </summary>
+        object? GetObjectOfInterface()
+        {
+            if (
+                !TypeExtensions.TryToType(gType, out var interfaceType)
+                || !interfaceType.IsInterface
+            )
+            {
+                return Object;
+            }
+            fixed (Value* value_ = &this)
+            {
+                var ret_ = g_value_get_object(value_);
+                GMarshal.PopUnhandledException();
+                return Opaque.GetInstance(interfaceType, (IntPtr)ret_, Transfer.None);
+            }
         }
 
         /// <summary>

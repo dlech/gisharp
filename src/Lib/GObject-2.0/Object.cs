@@ -1239,7 +1239,8 @@ namespace GISharp.Lib.GObject
         /// through the view or the proxy; PropertyChanged handlers, which get
         /// the view as the sender, only through the view. Disposing a view does
         /// nothing; disposing the proxy invalidates its views. Views are made
-        /// when marshaling (Opaque.GetInstance()), not e.g. by Value.Get().
+        /// when marshaling (Opaque.GetInstance()), e.g. by Value.Get() of a
+        /// value of an interface type.
         /// </remarks>
         Object GetView(Type interfaceType)
         {

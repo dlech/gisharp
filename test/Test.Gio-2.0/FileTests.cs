@@ -112,6 +112,19 @@ namespace GISharp.Test.Gio
         }
 
         [Test]
+        public void TestValueOfInterfaceIsView()
+        {
+            // (a GValue of GActionMap of a GSimpleActionGroup, whose proxy is
+            // an IActionGroup, gets the view that is an IActionMap)
+            var handle = g_simple_action_group_new();
+            using var group = Opaque.GetInstance<IActionGroup>(handle, Transfer.Full);
+            var value = new Value(typeof(IActionMap).ToGType());
+            value.Set(group);
+            Assert.That(value.Get(), Is.InstanceOf<IActionMap>().And.EqualTo(group));
+            value.Unset();
+        }
+
+        [Test]
         public void TestProxyView()
         {
             // a GSimpleActionGroup, whose class has no managed type, is a
