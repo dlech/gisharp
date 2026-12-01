@@ -39,6 +39,11 @@ namespace GISharp.CodeGen.Syntax
                 return PredefinedType(Token(VoidKeyword));
             }
 
+            if (returnValue.IsConvertedGValue())
+            {
+                return NullableType(PredefinedType(Token(ObjectKeyword)));
+            }
+
             var managedType = returnValue.GetSpecializedManagedType();
             var syntax = ParseTypeName(managedType);
 
@@ -68,6 +73,11 @@ namespace GISharp.CodeGen.Syntax
 
         public static bool IsRefReturn(this ReturnValue returnValue)
         {
+            if (returnValue.IsConvertedGValue())
+            {
+                return false;
+            }
+
             if (!returnValue.Type.IsValueType())
             {
                 return false;
@@ -152,5 +162,21 @@ namespace GISharp.CodeGen.Syntax
         internal static bool IsGValuePointer(this ReturnValue returnValue) =>
             returnValue.Type.IsPointer
             && returnValue.Type.GetManagedType() == "GISharp.Lib.GObject.Value";
+
+        /// <summary>
+        /// Tests if a return value is a pointer to a GValue that is converted
+        /// to a managed value (<see cref="object"/>, null for NULL), e.g. the
+        /// one of gtk_drop_target_get_value(), since a reference to it (or a
+        /// copy of it) would point to freed data after its owner unsets it
+        /// (e.g. after the drop), and a reference can't be null.
+        /// </summary>
+        /// <remarks>
+        /// Not of a callback, virtual method or signal, which managed code
+        /// implements.
+        /// </remarks>
+        internal static bool IsConvertedGValue(this ReturnValue returnValue) =>
+            !returnValue.IsSkip
+            && returnValue.IsGValuePointer()
+            && returnValue.Callable is not (Callback or VirtualMethod or Signal);
     }
 }

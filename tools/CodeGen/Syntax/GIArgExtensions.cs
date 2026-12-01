@@ -998,6 +998,19 @@ namespace GISharp.CodeGen.Syntax
                     ParseExpression($"{@var}{arg.ManagedName} = new {type}({arg.ManagedName}_)")
                 );
             }
+            else if (arg is ReturnValue gvalueReturnValue && gvalueReturnValue.IsConvertedGValue())
+            {
+                // (converted while it is valid, see IsConvertedGValue())
+                if (gvalueReturnValue.TransferOwnership != "none")
+                {
+                    throw new NotSupportedException("GValue return that is not transfer none");
+                }
+                expressions.Add(
+                    ParseExpression(
+                        $"{@var}{arg.ManagedName} = {arg.ManagedName}_ is null ? null : {arg.ManagedName}_->Get()"
+                    )
+                );
+            }
             else if (arg.Type.IsValueType())
             {
                 // value types are used directly
