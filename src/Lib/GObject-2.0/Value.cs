@@ -311,7 +311,7 @@ namespace GISharp.Lib.GObject
             {
                 if (fundamentalType == GType.Boolean)
                 {
-                    Boolean = (bool)obj!;
+                    Boolean = Unbox<bool>(obj);
                 }
                 else if (fundamentalType == GType.Boxed)
                 {
@@ -377,11 +377,11 @@ namespace GISharp.Lib.GObject
                 {
                     // GType has fundamental type of void, so this check must
                     // be before Pointer and not check the fundamental GType
-                    GType = (GType)obj!;
+                    GType = Unbox<GType>(obj);
                 }
                 else if (fundamentalType == GType.Pointer)
                 {
-                    Pointer = (IntPtr)obj!;
+                    Pointer = obj is null ? IntPtr.Zero : Unbox<IntPtr>(obj);
                 }
                 else if (fundamentalType == GType.String)
                 {
@@ -459,6 +459,18 @@ namespace GISharp.Lib.GObject
                 );
             }
         }
+
+        /// <summary>
+        /// Unboxes a value of a value type, with an InvalidCastException (not a
+        /// NullReferenceException) for null.
+        /// </summary>
+        static T Unbox<T>(object? obj)
+            where T : struct =>
+            obj is T t
+                ? t
+                : throw new InvalidCastException(
+                    $"Expecting a {typeof(T)}, not {obj?.GetType().ToString() ?? "null"}."
+                );
 
         /// <summary>
         /// Gets the value of an integer (of any integer type, including

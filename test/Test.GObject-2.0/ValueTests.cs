@@ -170,6 +170,28 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestNullOfValueType()
+        {
+            // (an ArgumentException, not a NullReferenceException)
+            foreach (var type in new[] { GType.Boolean, GType.Type, GType.Int })
+            {
+                var v = new Value(type);
+                Assert.That(() => v.Set((object?)null), Throws.ArgumentException, type.Name);
+                v.Unset();
+            }
+        }
+
+        [Test]
+        public void TestNullPointer()
+        {
+            // (NULL, as a null string or object)
+            var v = new Value(GType.Pointer, (IntPtr)1);
+            v.Set((object?)null);
+            Assert.That(v.Get(), Is.EqualTo(IntPtr.Zero));
+            v.Unset();
+        }
+
+        [Test]
         public void TestNullString()
         {
             var v = new Value(GType.String, "s");
