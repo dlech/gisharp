@@ -249,6 +249,10 @@ namespace GISharp.CodeGen.Syntax
 
             var managed = arg.ParentNode is ManagedParameters;
             var type = managed ? arg.GetSpecializedManagedType() : arg.Type.GetUnmanagedType();
+            if (managed && arg.IsConvertedGValueParameter())
+            {
+                type = "object?";
+            }
 
             if (!managed && arg.Direction != "in" && !arg.IsCallerAllocatesBuffer())
             {
@@ -998,12 +1002,16 @@ namespace GISharp.CodeGen.Syntax
                     ParseExpression($"{@var}{arg.ManagedName} = new {type}({arg.ManagedName}_)")
                 );
             }
-            else if (arg is ReturnValue gvalueReturnValue && gvalueReturnValue.IsConvertedGValue())
+            else if (
+                (arg is ReturnValue gvalueReturnValue && gvalueReturnValue.IsConvertedGValue())
+                || arg.IsConvertedGValueParameter()
+            )
             {
-                // (converted while it is valid, see IsConvertedGValue())
-                if (gvalueReturnValue.TransferOwnership != "none")
+                // (converted while it is valid, see IsConvertedGValue() and
+                // IsConvertedGValueParameter())
+                if (arg.TransferOwnership != "none")
                 {
-                    throw new NotSupportedException("GValue return that is not transfer none");
+                    throw new NotSupportedException("converted GValue that is not transfer none");
                 }
                 expressions.Add(
                     ParseExpression(
@@ -1258,12 +1266,39 @@ namespace GISharp.CodeGen.Syntax
         }
 
         /// <summary>
+        /// Tests if an argument is a const GValue* in parameter of a signal
+        /// (e.g. the value of GtkDropTarget::drop), which the handler gets
+        /// as a managed value (<see cref="object"/>, converted with
+        /// Value.Get()), as the ones that functions return (see
+        /// ReturnValueExtensions.IsConvertedGValue()), since a handler (which
+        /// user code implements) could keep a copy of a Value, which would
+        /// point to freed data after the emission.
+        /// </summary>
+        /// <remarks>
+        /// Not one that the handler may set (not const, ref), and not of a
+        /// callback or virtual method (low level, in Value).
+        /// </remarks>
+        public static bool IsConvertedGValueParameter(this GIArg arg) =>
+            arg is not ReturnValue
+            && arg.Callable is Signal
+            && arg.Direction == "in"
+            && arg.Type.IsPointer
+            && arg.Type.GetManagedType() == "GISharp.Lib.GObject.Value"
+            && arg.IsConstPointer();
+
+        /// <summary>
         /// Tests if arg managed type is a value type and it is passed by reference
         /// to unmanaged code.
         /// </summary>
         public static bool IsByRefValueType(this GIArg arg)
         {
             if (!arg.Type.IsValueType())
+            {
+                return false;
+            }
+
+            // (a managed value, see IsConvertedGValueParameter())
+            if (arg.IsConvertedGValueParameter())
             {
                 return false;
             }
