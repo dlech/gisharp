@@ -33,6 +33,24 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestListStoreWithObjects()
+        {
+            // (an int for a guint column, converted to the column's type)
+            var store = new ListStore([GType.String, GType.UInt]);
+            store.Append(out var iter);
+            store.SetValue(iter, 0, "one");
+            store.SetValue(iter, 1, 5);
+            Assert.That(store.GetValue(iter, 0), Is.EqualTo("one"));
+            Assert.That(store.GetValue(iter, 1), Is.EqualTo(5u));
+            Assert.That(store.GetValue<int>(iter, 1), Is.EqualTo(5));
+            Assert.That(() => store.SetValue(iter, 1, -1), Throws.ArgumentException);
+            var tree = new TreeStore([GType.String]);
+            tree.Append(out var row, null);
+            tree.SetValue(row, 0, "a");
+            Assert.That(tree.GetValue<string>(row, 0), Is.EqualTo("a"));
+        }
+
+        [Test]
         public void TestListStore()
         {
             var store = NewListStore("one", "two");

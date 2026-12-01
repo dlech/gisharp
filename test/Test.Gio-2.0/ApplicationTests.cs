@@ -31,6 +31,7 @@ namespace GISharp.Test.Gio
             using var app = new Application((string?)null, ApplicationFlags.DefaultFlags);
             app.SetProperty("inactivity-timeout", 5);
             Assert.That(app.InactivityTimeout, Is.EqualTo(5u));
+            Assert.That(app.GetProperty<int>("inactivity-timeout"), Is.EqualTo(5));
             app.SetProperty("flags", ApplicationFlags.NonUnique);
             Assert.That(app.Flags, Is.EqualTo(ApplicationFlags.NonUnique));
             Assert.That(() => app.SetProperty("inactivity-timeout", -1), Throws.ArgumentException);

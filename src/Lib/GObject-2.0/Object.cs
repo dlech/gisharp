@@ -971,6 +971,23 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
+        /// Gets a property of an object, converted to
+        /// <typeparamref name="T"/> (see <see cref="Value.Get{T}()"/>), e.g.
+        /// <c>GetProperty&lt;int&gt;("n")</c> of a property of type guint.
+        /// </summary>
+        /// <param name="propertyName">
+        /// the GType system name of the property to get
+        /// </param>
+        /// <exception cref="ArgumentException">
+        /// Throw when <paramref name="propertyName"/> is not a valid property name
+        /// </exception>
+        /// <exception cref="InvalidCastException">
+        /// The value can't be converted to <typeparamref name="T"/>.
+        /// </exception>
+        public T GetProperty<T>(string propertyName) =>
+            Value.ConvertTo<T>(GetProperty(propertyName));
+
+        /// <summary>
         /// Gets a property of an object.
         /// </summary>
         /// <param name="propertyName">

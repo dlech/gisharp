@@ -5,6 +5,7 @@ using System;
 using System.Runtime.CompilerServices;
 using GISharp.Lib.Gio;
 using GISharp.Lib.GLib;
+using GISharp.Runtime;
 using NUnit.Framework;
 
 namespace GISharp.Test.Gio
@@ -54,6 +55,14 @@ namespace GISharp.Test.Gio
             task.SourceTag = expected;
             Assert.That(task.SourceTag, Is.EqualTo(expected));
             task.ReturnBoolean(true);
+        }
+
+        [Test]
+        public void TestReturnValue()
+        {
+            using var task = new Task(null, null);
+            task.ReturnValue(GType.Int, 5);
+            Assert.That(task.PropagateValue(), Is.EqualTo(5));
         }
 
         [Test]

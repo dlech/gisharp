@@ -18,9 +18,7 @@ namespace GISharp.Test.Gtk
         public void TestClipboardReadValueAsync()
         {
             var clipboard = GISharp.Lib.Gdk.Display.Default!.Clipboard;
-            var text = new Value(GType.String, "text");
-            clipboard.Set(text);
-            text.Unset();
+            clipboard.Set(GType.String, "text");
             // (converted in the callback, before GTK frees the GValue)
             var task = clipboard.ReadValueAsync(GType.String, 0);
             for (var i = 0; i < 1000 && !task.IsCompleted; i++)
@@ -28,6 +26,51 @@ namespace GISharp.Test.Gtk
                 MainContext.Default.Iteration(false);
             }
             Assert.That(task.Result, Is.EqualTo("text"));
+        }
+
+        [Test]
+        public void TestDisplaySetting()
+        {
+            var display = GISharp.Lib.Gdk.Display.Default!;
+            // (as the low level one, which the backend may not have)
+            var expected = new Value(GType.Int);
+            var hasSetting = display.GetSetting("gtk-double-click-time", ref expected);
+            Assert.That(
+                display.TryGetSetting<int>("gtk-double-click-time", out var time),
+                Is.EqualTo(hasSetting)
+            );
+            Assert.That(
+                display.TryGetSetting("gtk-double-click-time", GType.Int, out var value),
+                Is.EqualTo(hasSetting)
+            );
+            if (hasSetting)
+            {
+                Assert.That(time, Is.EqualTo(expected.Get<int>()));
+                Assert.That(value, Is.EqualTo(time));
+            }
+            expected.Unset();
+            Assert.That(display.TryGetSetting<int>("not-a-setting", out _), Is.False);
+            Assert.That(display.TryGetSetting<int?>("not-a-setting", out _), Is.False);
+            Assert.That(
+                () => display.TryGetSetting<object>("not-a-setting", out _),
+                Throws.ArgumentException
+            );
+            var uninitialized = default(Value);
+            Assert.That(
+                () => display.GetSetting("gtk-double-click-time", ref uninitialized),
+                Throws.ArgumentException
+            );
+        }
+
+        [Test]
+        public void TestBuilderValueFromString()
+        {
+            var builder = new Builder();
+            Assert.That(builder.ValueFromStringType(GType.Int, "5"), Is.EqualTo(5));
+            var label = new Label(null);
+            using var labelClass = TypeClass.GetInstance<ObjectClass>(label.GetGType());
+            var pspec = labelClass.FindProperty("selectable")!;
+            Assert.That(builder.ValueFromString(pspec, "true"), Is.EqualTo(true));
         }
 
         [Test]
