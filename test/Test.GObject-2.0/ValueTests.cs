@@ -175,6 +175,10 @@ namespace GISharp.Test.GObject
             var v = new Value(GType.String, "s");
             v.Set((object?)null);
             Assert.That(v.Get(), Is.Null);
+            // (null is Set(object?), not SetInstance(TypeInstance?))
+            v.Set("s");
+            v.Set(null);
+            Assert.That(v.Get(), Is.Null);
             v.Unset();
         }
 

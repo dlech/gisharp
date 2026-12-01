@@ -1464,14 +1464,14 @@ namespace GISharp.Lib.GObject
         /* <type name="TypeInstance" type="gpointer" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GObject.TypeInstance.UnmanagedStruct* instance);
-        partial void CheckSetArgs(GISharp.Lib.GObject.TypeInstance? instance);
+        partial void CheckSetInstanceArgs(GISharp.Lib.GObject.TypeInstance? instance);
 
-        /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Set(GISharp.Lib.GObject.TypeInstance?)']/*" />
-        public void Set(GISharp.Lib.GObject.TypeInstance? instance)
+        /// <include file="Value.xmldoc" path="declaration/member[@name='Value.SetInstance(GISharp.Lib.GObject.TypeInstance?)']/*" />
+        public void SetInstance(GISharp.Lib.GObject.TypeInstance? instance)
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
-                CheckSetArgs(instance);
+                CheckSetInstanceArgs(instance);
                 var value_ = this_;
                 var instance_ = (GISharp.Lib.GObject.TypeInstance.UnmanagedStruct*)(instance?.UnsafeHandle ?? System.IntPtr.Zero);
                 g_value_set_instance(value_, instance_);

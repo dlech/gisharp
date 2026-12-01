@@ -1287,7 +1287,7 @@ namespace GISharp.Lib.GObject
             AssertInitialized();
         }
 
-        partial void CheckSetArgs(TypeInstance? instance)
+        partial void CheckSetInstanceArgs(TypeInstance? instance)
         {
             AssertInitialized();
             if (

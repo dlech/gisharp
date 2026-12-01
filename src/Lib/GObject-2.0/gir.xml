@@ -9770,7 +9770,7 @@ This is an internal function introduced mainly for C marshallers.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set" c:identifier="g_value_set_instance" gs:dll-name="gobject-2.0" gs:managed-name="Set">
+      <method name="set" c:identifier="g_value_set_instance" gs:managed-name="SetInstance" gs:dll-name="gobject-2.0">
         <doc xml:space="preserve" filename="gobject/gvalue.c" line="272">Sets @value from an instantiatable type.
 
 This calls the [callback@GObject.TypeValueCollectFunc] function for the type

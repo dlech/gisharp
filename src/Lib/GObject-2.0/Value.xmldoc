@@ -227,7 +227,7 @@ value_table's collect_value() function.
 Note: This instance will be initialised with the exact type of
 <paramref name="instance"/>.  If you wish to set this instance's type to a different GType
 (such as a parent class GType), you need to manually call
-<see cref="Value.Init(GISharp.Runtime.GType)"/> and <see cref="Value.Set(GISharp.Lib.GObject.TypeInstance)"/>.
+<see cref="Value.Init(GISharp.Runtime.GType)"/> and <see cref="Value.SetInstance(GISharp.Lib.GObject.TypeInstance)"/>.
 </para>
 </remarks>
 <param name="instance">
@@ -242,7 +242,7 @@ Clears the current value in this instance and resets it to the default value
 </summary>
 </member>
 
-<member name='Value.Set(GISharp.Lib.GObject.TypeInstance?)'>
+<member name='Value.SetInstance(GISharp.Lib.GObject.TypeInstance?)'>
 <summary>
 Sets this instance from an instantiatable type via the
 value_table's collect_value() function.
