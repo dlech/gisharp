@@ -277,7 +277,7 @@ multiple frames, and will be used for a long time.
 <para>
 There are various ways to create `GdkTexture` objects from a
 <c>GdkPixbuf.Pixbuf</c>, or from bytes stored in memory, a file, or a
-<c>Gio.Resource</c>.
+<see cref="Gio.Resource"/>.
 </para>
 <para>
 The ownership of the pixel data is transferred to the `GdkTexture`

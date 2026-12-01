@@ -1,0 +1,22 @@
+<declaration>
+
+<member name='ResourceFlags.None'>
+<summary>
+No flags set.
+</summary>
+</member>
+
+<member name='ResourceFlags.Compressed'>
+<summary>
+The file is compressed.
+</summary>
+</member>
+
+<member name='ResourceFlags'>
+<summary>
+GResourceFlags give information about a particular file inside a resource
+bundle.
+</summary>
+</member>
+
+</declaration>

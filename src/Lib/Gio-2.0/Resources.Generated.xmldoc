@@ -1,0 +1,162 @@
+<declaration>
+
+<member name='Resources.EnumerateChildren(string,GISharp.Lib.Gio.ResourceLookupFlags)'>
+<summary>
+Returns all the names of children at the specified <paramref name="path"/> in the set of
+globally registered resources.
+</summary>
+<remarks>
+<para>
+The return result is a `NULL` terminated list of strings which should
+be released with <c>GLib.strfreev</c>.
+</para>
+<para>
+<paramref name="lookupFlags"/> controls the behaviour of the lookup.
+</para>
+</remarks>
+<param name="path">
+A path name inside the resource
+</param>
+<param name="lookupFlags">
+A <see cref="ResourceLookupFlags"/>
+</param>
+<returns>
+an array of constant strings
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Resources.GetInfo(string,GISharp.Lib.Gio.ResourceLookupFlags,int,GISharp.Lib.Gio.ResourceFlags)'>
+<summary>
+Looks for a file at the specified <paramref name="path"/> in the set of
+globally registered resources and if found returns information about it.
+</summary>
+<remarks>
+<para>
+<paramref name="lookupFlags"/> controls the behaviour of the lookup.
+</para>
+</remarks>
+<param name="path">
+A path name inside the resource
+</param>
+<param name="lookupFlags">
+A <see cref="ResourceLookupFlags"/>
+</param>
+<param name="size">
+a location to place the length of the contents of the file,
+   or `NULL` if the length is not needed
+</param>
+<param name="flags">
+a location to place the <see cref="ResourceFlags"/> about the file,
+   or `NULL` if the flags are not needed
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Resources.HasChildren(string)'>
+<summary>
+Returns whether the specified <paramref name="path"/> in the set of
+globally registered resources has children.
+</summary>
+<param name="path">
+A pathname
+</param>
+<returns>
+<c>true</c> if <c>patch</c> has children
+</returns>
+</member>
+
+<member name='Resources.LookupData(string,GISharp.Lib.Gio.ResourceLookupFlags)'>
+<summary>
+Looks for a file at the specified <paramref name="path"/> in the set of
+globally registered resources and returns a <see cref="GLib.Bytes"/> that
+lets you directly access the data in memory.
+</summary>
+<remarks>
+<para>
+The data is always followed by a zero byte, so you
+can safely use the data as a C string. However, that byte
+is not included in the size of the <see cref="GLib.Bytes"/>.
+</para>
+<para>
+For uncompressed resource files this is a pointer directly into
+the resource bundle, which is typically in some read-only data section
+in the program binary. For compressed files we allocate memory on
+the heap and automatically uncompress the data.
+</para>
+<para>
+<paramref name="lookupFlags"/> controls the behaviour of the lookup.
+</para>
+</remarks>
+<param name="path">
+A path name inside the resource
+</param>
+<param name="lookupFlags">
+A <see cref="ResourceLookupFlags"/>
+</param>
+<returns>
+<see cref="GLib.Bytes"/> or `NULL` on error
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Resources.OpenStream(string,GISharp.Lib.Gio.ResourceLookupFlags)'>
+<summary>
+Looks for a file at the specified <paramref name="path"/> in the set of
+globally registered resources and returns a <see cref="InputStream"/>
+that lets you read the data.
+</summary>
+<remarks>
+<para>
+<paramref name="lookupFlags"/> controls the behaviour of the lookup.
+</para>
+</remarks>
+<param name="path">
+A path name inside the resource
+</param>
+<param name="lookupFlags">
+A <see cref="ResourceLookupFlags"/>
+</param>
+<returns>
+<see cref="InputStream"/> or `NULL` on error
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Resources.Register(GISharp.Lib.Gio.Resource)'>
+<summary>
+Registers the resource with the process-global set of resources.
+</summary>
+<remarks>
+<para>
+Once a resource is registered the files in it can be accessed
+with the global resource lookup functions like
+<see cref="Resources.LookupData(string,GISharp.Lib.Gio.ResourceLookupFlags)"/>.
+</para>
+</remarks>
+<param name="resource">
+A <see cref="Resource"/>
+</param>
+</member>
+
+<member name='Resources.Unregister(GISharp.Lib.Gio.Resource)'>
+<summary>
+Unregisters the resource from the process-global set of resources.
+</summary>
+<param name="resource">
+A <see cref="Resource"/>
+</param>
+</member>
+
+<member name='Resources'>
+</member>
+
+</declaration>

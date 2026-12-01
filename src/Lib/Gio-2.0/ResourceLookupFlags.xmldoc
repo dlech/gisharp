@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='ResourceLookupFlags.None'>
+<summary>
+No flags set.
+</summary>
+</member>
+
+<member name='ResourceLookupFlags'>
+<summary>
+GResourceLookupFlags determine how resource path lookups are handled.
+</summary>
+</member>
+
+</declaration>

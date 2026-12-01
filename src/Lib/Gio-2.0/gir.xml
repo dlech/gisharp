@@ -34093,6 +34093,574 @@ one buffer.</doc>
         <type name="gsize" c:type="gsize" />
       </field>
     </record>
+    <glib:boxed name="Resource" c:type="GResource" opaque="1" version="2.32" glib:type-name="GResource" glib:get-type="g_resource_get_type" c:symbol-prefix="resource" gs:managed-name="Resource">
+      <doc xml:space="preserve" filename="gio/gresource.c" line="51">Applications and libraries often contain binary or textual data that is
+really part of the application, rather than user data. For instance
+[`GtkBuilder`](https://docs.gtk.org/gtk4/class.Builder.html) `.ui` files,
+splashscreen images, [class@Gio.Menu] markup XML, CSS files, icons, etc.
+These are often shipped as files in `$datadir/appname`, or manually
+included as literal strings in the code.
+
+The `GResource` API and the
+[`glib-compile-resources`](glib-compile-resources.html) program provide a
+convenient and efficient alternative to this which has some nice properties.
+You maintain the files as normal files, so it’s easy to edit them, but during
+the build the files are combined into a binary bundle that is linked into the
+executable. This means that loading the resource files are efficient (as they
+are already in memory, shared with other instances) and simple (no need to
+check for things like I/O errors or locate the files in the filesystem). It
+also makes it easier to create relocatable applications.
+
+Resource files can also be marked as compressed. Such files will be included
+in the resource bundle in a compressed form, but will be automatically
+uncompressed when the resource is used. This is very useful e.g. for larger
+text files that are parsed once (or rarely) and then thrown away.
+
+Resource files can also be marked to be preprocessed, by setting the value of the
+`preprocess` attribute to a comma-separated list of preprocessing options.
+The only options currently supported are:
+
+ - `xml-stripblanks` which will use the [`xmllint`](man:xmllint(1)) command
+   to strip ignorable whitespace from the XML file. For this to work,
+   the `XMLLINT` environment variable must be set to the full path to
+   the xmllint executable, or xmllint must be in the `PATH`; otherwise
+   the preprocessing step is skipped.
+
+ - `to-pixdata` (deprecated since gdk-pixbuf 2.32) which will use the
+   `gdk-pixbuf-pixdata` command to convert images to the [`GdkPixdata`](https://docs.gtk.org/gdk-pixbuf/class.Pixdata.html)
+   format, which allows you to create pixbufs directly using the data inside
+   the resource file, rather than an (uncompressed) copy of it. For this, the
+   `gdk-pixbuf-pixdata` program must be in the `PATH`, or the
+   `GDK_PIXBUF_PIXDATA` environment variable must be set to the full path to
+   the `gdk-pixbuf-pixdata` executable; otherwise the resource compiler will
+   abort. `to-pixdata` has been deprecated since gdk-pixbuf 2.32, as
+   `GResource` supports embedding modern image formats just as well. Instead
+   of using it, embed a PNG or SVG file in your `GResource`.
+
+ - `json-stripblanks` which will use the
+   [`json-glib-format`](man:json-glib-format(1)) command to strip ignorable
+   whitespace from the JSON file. For this to work, the `JSON_GLIB_FORMAT`
+   environment variable must be set to the full path to the
+   `json-glib-format` executable, or it must be in the `PATH`; otherwise the
+   preprocessing step is skipped. In addition, at least version 1.6 of
+   `json-glib-format` is required.
+
+Resource files will be exported in the `GResource` namespace using the
+combination of the given `prefix` and the filename from the `file` element.
+The `alias` attribute can be used to alter the filename to expose them at a
+different location in the resource namespace. Typically, this is used to
+include files from a different source directory without exposing the source
+directory in the resource namespace, as in the example below.
+
+Resource bundles are created by the
+[`glib-compile-resources`](glib-compile-resources.html) program
+which takes an XML file that describes the bundle, and a set of files that
+the XML references. These are combined into a binary resource bundle.
+
+An example resource description:
+```xml
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;gresources&gt;
+  &lt;gresource prefix="/org/gtk/Example"&gt;
+    &lt;file&gt;data/splashscreen.png&lt;/file&gt;
+    &lt;file compressed="true"&gt;dialog.ui&lt;/file&gt;
+    &lt;file preprocess="xml-stripblanks"&gt;menumarkup.xml&lt;/file&gt;
+    &lt;file alias="example.css"&gt;data/example.css&lt;/file&gt;
+  &lt;/gresource&gt;
+&lt;/gresources&gt;
+```
+
+This will create a resource bundle with the following files:
+```
+/org/gtk/Example/data/splashscreen.png
+/org/gtk/Example/dialog.ui
+/org/gtk/Example/menumarkup.xml
+/org/gtk/Example/example.css
+```
+
+Note that all resources in the process share the same namespace, so use
+Java-style path prefixes (like in the above example) to avoid conflicts.
+
+You can then use [`glib-compile-resources`](glib-compile-resources.html) to
+compile the XML to a binary bundle that you can load with
+[func@Gio.Resource.load]. However, it’s more common to use the
+`--generate-source` and `--generate-header` arguments to create a source file
+and header to link directly into your application.
+This will generate `get_resource()`, `register_resource()` and
+`unregister_resource()` functions, prefixed by the `--c-name` argument passed
+to [`glib-compile-resources`](glib-compile-resources.html). `get_resource()`
+returns the generated `GResource` object. The register and unregister
+functions register the resource so its files can be accessed using
+[func@Gio.resources_lookup_data].
+
+Once a `GResource` has been created and registered all the data in it can be
+accessed globally in the process by using API calls like
+[func@Gio.resources_open_stream] to stream the data or
+[func@Gio.resources_lookup_data] to get a direct pointer to the data. You can
+also use URIs like `resource:///org/gtk/Example/data/splashscreen.png` with
+[iface@Gio.File] to access the resource data.
+
+Some higher-level APIs, such as [`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html),
+will automatically load resources from certain well-known paths in the
+resource namespace as a convenience. See the documentation for those APIs
+for details.
+
+There are two forms of the generated source, the default version uses the
+compiler support for constructor and destructor functions (where available)
+to automatically create and register the `GResource` on startup or library
+load time. If you pass `--manual-register`, two functions to
+register/unregister the resource are created instead. This requires an
+explicit initialization call in your application/library, but it works on all
+platforms, even on the minor ones where constructors are not supported.
+(Constructor support is available for at least Win32, Mac OS and Linux.)
+
+Note that resource data can point directly into the data segment of e.g. a
+library, so if you are unloading libraries during runtime you need to be very
+careful with keeping around pointers to data from a resource, as this goes
+away when the library is unloaded. However, in practice this is not generally
+a problem, since most resource accesses are for your own resources, and
+resource data is often used once, during parsing, and then released.
+
+# Overlays
+
+When debugging a program or testing a change to an installed version, it is
+often useful to be able to replace resources in the program or library,
+without recompiling, for debugging or quick hacking and testing purposes.
+Since GLib 2.50, it is possible to use the `G_RESOURCE_OVERLAYS` environment
+variable to selectively overlay resources with replacements from the
+filesystem.  It is a `G_SEARCHPATH_SEPARATOR`-separated list of substitutions
+to perform during resource lookups. It is ignored when running in a setuid
+process.
+
+A substitution has the form
+
+```
+/org/gtk/libgtk=/home/desrt/gtk-overlay
+```
+
+The part before the `=` is the resource subpath for which the overlay
+applies.  The part after is a filesystem path which contains files and
+subdirectories as you would like to be loaded as resources with the
+equivalent names.
+
+In the example above, if an application tried to load a resource with the
+resource path `/org/gtk/libgtk/ui/gtkdialog.ui` then `GResource` would check
+the filesystem path `/home/desrt/gtk-overlay/ui/gtkdialog.ui`.  If a file was
+found there, it would be used instead.  This is an overlay, not an outright
+replacement, which means that if a file is not found at that path, the
+built-in version will be used instead.  Whiteouts are not currently
+supported.
+
+Substitutions must start with a slash, and must not contain a trailing slash
+before the `=`.  The filesystem path after the `=` should ideally be absolute,
+but this is not strictly required.  It is possible to overlay the location of
+a single resource with an individual file.</doc>
+      <source-position filename="gio/giotypes.h" line="130" />
+      <constructor name="new_from_data" c:identifier="g_resource_new_from_data" version="2.32" throws="1" gs:dll-name="gio-2.0" gs:managed-name="NewFromData">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="596">Creates a [struct@Gio.Resource] from a reference to the binary resource bundle.
+
+This will keep a reference to @data while the resource lives, so
+the data should not be modified or freed.
+
+If you want to use this resource in the global resource namespace you need
+to register it with [func@Gio.resources_register].
+
+Note: @data must be backed by memory that is at least pointer aligned.
+Otherwise this function will internally create a copy of the memory since
+GLib 2.56, or in older versions fail and exit the process.
+
+If @data is empty or corrupt, %G_RESOURCE_ERROR_INTERNAL will be returned.</doc>
+        <source-position filename="gio/gresource.h" line="67" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="615">a new [struct@Gio.Resource], or `NULL` on error</doc>
+          <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="data" transfer-ownership="none" gs:managed-name="data" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="598">A [struct@GLib.Bytes]</doc>
+            <type name="GLib.Bytes" c:type="GBytes*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="data" transfer-ownership="none" gs:managed-name="data" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="598">A [struct@GLib.Bytes]</doc>
+            <type name="GLib.Bytes" c:type="GBytes*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </constructor>
+      <method name="enumerate_children" c:identifier="g_resource_enumerate_children" version="2.32" throws="1" gs:dll-name="gio-2.0" gs:managed-name="EnumerateChildren">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="1009">Returns all the names of children at the specified @path in the resource.
+
+The return result is a `NULL` terminated list of strings which should
+be released with [func@GLib.strfreev].
+
+If @path is invalid or does not exist in the [struct@Gio.Resource],
+%G_RESOURCE_ERROR_NOT_FOUND will be returned.
+
+@lookup_flags controls the behaviour of the lookup.</doc>
+        <source-position filename="gio/gresource.h" line="87" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="1026">an array of constant strings</doc>
+          <array c:type="char**" zero-terminated="1" gs:is-pointer="1">
+            <type name="utf8" gs:is-pointer="1" />
+          </array>
+        </return-value>
+        <parameters>
+          <instance-parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1011">A [struct@Gio.Resource]</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1012">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1013">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1012">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1013">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="get_info" c:identifier="g_resource_get_info" version="2.32" throws="1" gs:dll-name="gio-2.0" gs:managed-name="GetInfo">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="937">Looks for a file at the specified @path in the resource and
+if found returns information about it.
+
+@lookup_flags controls the behaviour of the lookup.
+
+The only error this can return is %G_RESOURCE_ERROR_NOT_FOUND, if @path was
+not found in @resource.</doc>
+        <source-position filename="gio/gresource.h" line="92" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" skip="1" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="956">`TRUE` if the file was found, `FALSE` if there were errors</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="939">A [struct@Gio.Resource]</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="940">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="941">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+          <parameter name="size" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="size">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="942">a location to place the length of the contents of the file,
+   or `NULL` if the length is not needed</doc>
+            <type name="gsize" c:type="gsize*" />
+          </parameter>
+          <parameter name="flags" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="flags">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="944">a location to place the flags about the file,
+   or `NULL` if the length is not needed</doc>
+            <type name="ResourceFlags" c:type="guint32*" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="940">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="941">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+          <parameter name="size" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="size">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="942">a location to place the length of the contents of the file,
+   or `NULL` if the length is not needed</doc>
+            <type name="gsize" c:type="gsize*" />
+          </parameter>
+          <parameter name="flags" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="flags">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="944">a location to place the flags about the file,
+   or `NULL` if the length is not needed</doc>
+            <type name="ResourceFlags" c:type="guint32*" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="has_children" c:identifier="g_resource_has_children" version="2.84" gs:dll-name="gio-2.0" gs:managed-name="HasChildren">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="1066">Returns whether the specified @path in the resource
+has children.</doc>
+        <source-position filename="gio/gresource.h" line="123" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="1074">%TRUE if @path has children</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1068">A #GResource</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1069">A pathname inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1069">A pathname inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="lookup_data" c:identifier="g_resource_lookup_data" version="2.32" throws="1" gs:dll-name="gio-2.0" gs:managed-name="LookupData">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="823">Looks for a file at the specified @path in the resource and
+returns a [struct@GLib.Bytes] that lets you directly access the data in
+memory.
+
+The data is always followed by a zero byte, so you
+can safely use the data as a C string. However, that byte
+is not included in the size of the [struct@GLib.Bytes].
+
+For uncompressed resource files this is a pointer directly into
+the resource bundle, which is typically in some read-only data section
+in the program binary. For compressed files, memory is allocated on
+the heap and the data is automatically uncompressed.
+
+@lookup_flags controls the behaviour of the lookup.
+
+This can return error %G_RESOURCE_ERROR_NOT_FOUND if @path was not found in
+@resource, or %G_RESOURCE_ERROR_INTERNAL if decompression of a compressed
+resource failed.</doc>
+        <source-position filename="gio/gresource.h" line="82" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="849">[struct@GLib.Bytes] or `NULL` on error</doc>
+          <type name="GLib.Bytes" c:type="GBytes*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="825">A [struct@Gio.Resource]</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="826">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="827">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="826">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="827">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="open_stream" c:identifier="g_resource_open_stream" version="2.32" throws="1" gs:dll-name="gio-2.0" gs:managed-name="OpenStream">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="763">Looks for a file at the specified @path in the resource and
+returns a [class@Gio.InputStream] that lets you read the data.
+
+@lookup_flags controls the behaviour of the lookup.
+
+The only error this can return is %G_RESOURCE_ERROR_NOT_FOUND, if @path was
+not found in @resource.</doc>
+        <source-position filename="gio/gresource.h" line="77" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="778">[class@Gio.InputStream] or `NULL` on error</doc>
+          <type name="InputStream" c:type="GInputStream*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="765">A [struct@Gio.Resource]</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="766">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="767">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="766">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="767">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="ref" c:identifier="g_resource_ref" version="2.32" gs:dll-name="gio-2.0" gs:managed-name="Ref" gs:special-func="ref" gs:pinvoke-only="1">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="524">Atomically increments the reference count of @resource by one.
+
+This function is threadsafe and may be called from any thread.</doc>
+        <source-position filename="gio/gresource.h" line="70" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="532">The passed in [struct@Gio.Resource]</doc>
+          <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="526">A [struct@Gio.Resource]</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="unref" c:identifier="g_resource_unref" version="2.32" gs:dll-name="gio-2.0" gs:managed-name="Unref" gs:special-func="unref" gs:pinvoke-only="1">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="543">Atomically decrements the reference count of @resource by one.
+
+If the reference count drops to 0, all memory allocated by the resource is
+released. This function is threadsafe and may be called from any
+thread.</doc>
+        <source-position filename="gio/gresource.h" line="72" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="545">A [struct@Gio.Resource]</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <function name="load" c:identifier="g_resource_load" version="2.32" throws="1" gs:dll-name="gio-2.0" gs:managed-name="Load">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="648">Loads a binary resource bundle and creates a [struct@Gio.Resource]
+representation of it, allowing you to query it for data.
+
+If you want to use this resource in the global resource namespace you need
+to register it with [func@Gio.resources_register].
+
+If @filename is empty or the data in it is corrupt,
+%G_RESOURCE_ERROR_INTERNAL will be returned. If @filename doesn’t exist, or
+there is an error in reading it, an error from [ctor@GLib.MappedFile.new]
+will be returned.</doc>
+        <source-position filename="gio/gresource.h" line="74" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="664">a new [struct@Gio.Resource], or `NULL` on error</doc>
+          <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="filename" transfer-ownership="none" gs:managed-name="filename" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="650">the path of a filename to load, in the GLib filename encoding</doc>
+            <type name="filename" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="filename" transfer-ownership="none" gs:managed-name="filename" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="650">the path of a filename to load, in the GLib filename encoding</doc>
+            <type name="filename" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="g_resource_get_type" gs:access-modifiers="private" gs:dll-name="gio-2.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </glib:boxed>
+    <enumeration name="ResourceError" version="2.32" glib:type-name="GResourceError" glib:get-type="g_resource_error_get_type" c:type="GResourceError" glib:error-domain="g-resource-error-quark" gs:managed-name="ResourceError">
+      <doc xml:space="preserve" filename="gio/gioenums.h" line="780">An error code used with %G_RESOURCE_ERROR in a #GError returned
+from a #GResource routine.</doc>
+      <member name="not_found" value="0" c:identifier="G_RESOURCE_ERROR_NOT_FOUND" glib:nick="not-found" glib:name="G_RESOURCE_ERROR_NOT_FOUND" gs:managed-name="NotFound">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="782">no file was found at the requested path</doc>
+      </member>
+      <member name="internal" value="1" c:identifier="G_RESOURCE_ERROR_INTERNAL" glib:nick="internal" glib:name="G_RESOURCE_ERROR_INTERNAL" gs:managed-name="Internal">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="783">unknown error</doc>
+      </member>
+      <gs:managed-property name="get_quark" version="2.32" gs:dll-name="gio-2.0" gs:managed-name="Quark">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="513">Gets the [struct@Gio.Resource] Error Quark.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="518">a [type@GLib.Quark]</doc>
+          <type name="GLib.Quark" c:type="GQuark" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <function name="get_quark" c:identifier="g_resource_error_quark" version="2.32" gs:dll-name="gio-2.0" gs:managed-name="GetQuark" gs:property-getter-for="Quark" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="513">Gets the [struct@Gio.Resource] Error Quark.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="518">a [type@GLib.Quark]</doc>
+          <type name="GLib.Quark" c:type="GQuark" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="g_resource_error_get_type" gs:access-modifiers="private" gs:dll-name="gio-2.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <bitfield name="ResourceFlags" version="2.32" glib:type-name="GResourceFlags" glib:get-type="g_resource_flags_get_type" c:type="GResourceFlags" gs:managed-name="ResourceFlags">
+      <doc xml:space="preserve" filename="gio/gioenums.h" line="795">GResourceFlags give information about a particular file inside a resource
+bundle.</doc>
+      <member name="none" value="0" c:identifier="G_RESOURCE_FLAGS_NONE" glib:nick="none" glib:name="G_RESOURCE_FLAGS_NONE" gs:managed-name="None">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="797">No flags set.</doc>
+      </member>
+      <member name="compressed" value="1" c:identifier="G_RESOURCE_FLAGS_COMPRESSED" glib:nick="compressed" glib:name="G_RESOURCE_FLAGS_COMPRESSED" gs:managed-name="Compressed">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="798">The file is compressed.</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="g_resource_flags_get_type" gs:access-modifiers="private" gs:dll-name="gio-2.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </bitfield>
+    <bitfield name="ResourceLookupFlags" version="2.32" glib:type-name="GResourceLookupFlags" glib:get-type="g_resource_lookup_flags_get_type" c:type="GResourceLookupFlags" gs:managed-name="ResourceLookupFlags">
+      <doc xml:space="preserve" filename="gio/gioenums.h" line="810">GResourceLookupFlags determine how resource path lookups are handled.</doc>
+      <member name="none" value="0" c:identifier="G_RESOURCE_LOOKUP_FLAGS_NONE" glib:nick="none" glib:name="G_RESOURCE_LOOKUP_FLAGS_NONE" gs:managed-name="None">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="812">No flags set.</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="g_resource_lookup_flags_get_type" gs:access-modifiers="private" gs:dll-name="gio-2.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </bitfield>
     <interface name="Seekable" c:symbol-prefix="seekable" c:type="GSeekable" glib:type-name="GSeekable" glib:get-type="g_seekable_get_type" glib:type-struct="SeekableIface" gs:managed-name="ISeekable">
       <doc xml:space="preserve" filename="gio/gseekable.c" line="28">`GSeekable` is implemented by streams (implementations of
 [class@Gio.InputStream] or [class@Gio.OutputStream]) that support seeking.
@@ -37906,6 +38474,247 @@ Corresponding #GFileAttributeType is %G_FILE_ATTRIBUTE_TYPE_UINT32.</doc>
         <source-position filename="gio/gfileinfo.h" line="760" />
         <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
       </constant>
+    </gs:static-class>
+    <gs:static-class name="Resources" gs:managed-name="Resources">
+      <function name="enumerate_children" c:identifier="g_resources_enumerate_children" version="2.32" throws="1" gs:dll-name="gio-2.0" gs:managed-name="EnumerateChildren">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="1290">Returns all the names of children at the specified @path in the set of
+globally registered resources.
+
+The return result is a `NULL` terminated list of strings which should
+be released with [func@GLib.strfreev].
+
+@lookup_flags controls the behaviour of the lookup.</doc>
+        <source-position filename="gio/gresource.h" line="112" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="1304">an array of constant strings</doc>
+          <array c:type="char**" zero-terminated="1" gs:is-pointer="1">
+            <type name="utf8" gs:is-pointer="1" />
+          </array>
+        </return-value>
+        <parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1292">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1293">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1292">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1293">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="get_info" c:identifier="g_resources_get_info" version="2.32" throws="1" gs:dll-name="gio-2.0" gs:managed-name="GetInfo">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="1401">Looks for a file at the specified @path in the set of
+globally registered resources and if found returns information about it.
+
+@lookup_flags controls the behaviour of the lookup.</doc>
+        <source-position filename="gio/gresource.h" line="116" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" skip="1" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="1416">`TRUE` if the file was found, `FALSE` if there were errors</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1403">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1404">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+          <parameter name="size" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="size">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1405">a location to place the length of the contents of the file,
+   or `NULL` if the length is not needed</doc>
+            <type name="gsize" c:type="gsize*" />
+          </parameter>
+          <parameter name="flags" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="flags">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1407">a location to place the [flags@Gio.ResourceFlags] about the file,
+   or `NULL` if the flags are not needed</doc>
+            <type name="ResourceFlags" c:type="guint32*" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1403">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1404">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+          <parameter name="size" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="size">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1405">a location to place the length of the contents of the file,
+   or `NULL` if the length is not needed</doc>
+            <type name="gsize" c:type="gsize*" />
+          </parameter>
+          <parameter name="flags" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="flags">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1407">a location to place the [flags@Gio.ResourceFlags] about the file,
+   or `NULL` if the flags are not needed</doc>
+            <type name="ResourceFlags" c:type="guint32*" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="has_children" c:identifier="g_resources_has_children" version="2.84" gs:dll-name="gio-2.0" gs:managed-name="HasChildren">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="1368">Returns whether the specified @path in the set of
+globally registered resources has children.</doc>
+        <source-position filename="gio/gresource.h" line="126" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="1375">%TRUE if @patch has children</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1370">A pathname</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1370">A pathname</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="lookup_data" c:identifier="g_resources_lookup_data" version="2.32" throws="1" gs:dll-name="gio-2.0" gs:managed-name="LookupData">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="1225">Looks for a file at the specified @path in the set of
+globally registered resources and returns a [struct@GLib.Bytes] that
+lets you directly access the data in memory.
+
+The data is always followed by a zero byte, so you
+can safely use the data as a C string. However, that byte
+is not included in the size of the [struct@GLib.Bytes].
+
+For uncompressed resource files this is a pointer directly into
+the resource bundle, which is typically in some read-only data section
+in the program binary. For compressed files we allocate memory on
+the heap and automatically uncompress the data.
+
+@lookup_flags controls the behaviour of the lookup.</doc>
+        <source-position filename="gio/gresource.h" line="108" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="1246">[struct@GLib.Bytes] or `NULL` on error</doc>
+          <type name="GLib.Bytes" c:type="GBytes*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1227">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1228">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1227">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1228">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="open_stream" c:identifier="g_resources_open_stream" version="2.32" throws="1" gs:dll-name="gio-2.0" gs:managed-name="OpenStream">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="1168">Looks for a file at the specified @path in the set of
+globally registered resources and returns a [class@Gio.InputStream]
+that lets you read the data.
+
+@lookup_flags controls the behaviour of the lookup.</doc>
+        <source-position filename="gio/gresource.h" line="104" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gresource.c" line="1180">[class@Gio.InputStream] or `NULL` on error</doc>
+          <type name="InputStream" c:type="GInputStream*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1170">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1171">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1170">A path name inside the resource</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="lookup_flags" transfer-ownership="none" gs:managed-name="lookupFlags" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1171">A [flags@Gio.ResourceLookupFlags]</doc>
+            <type name="ResourceLookupFlags" c:type="GResourceLookupFlags" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="register" c:identifier="g_resources_register" version="2.32" gs:dll-name="gio-2.0" gs:managed-name="Register">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="1132">Registers the resource with the process-global set of resources.
+
+Once a resource is registered the files in it can be accessed
+with the global resource lookup functions like
+[func@Gio.resources_lookup_data].</doc>
+        <source-position filename="gio/gresource.h" line="100" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1134">A [struct@Gio.Resource]</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1134">A [struct@Gio.Resource]</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="unregister" c:identifier="g_resources_unregister" version="2.32" gs:dll-name="gio-2.0" gs:managed-name="Unregister">
+        <doc xml:space="preserve" filename="gio/gresource.c" line="1152">Unregisters the resource from the process-global set of resources.</doc>
+        <source-position filename="gio/gresource.h" line="102" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1154">A [struct@Gio.Resource]</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="resource" transfer-ownership="none" gs:managed-name="resource" direction="in">
+            <doc xml:space="preserve" filename="gio/gresource.c" line="1154">A [struct@Gio.Resource]</doc>
+            <type name="Resource" c:type="GResource*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
     </gs:static-class>
   </namespace>
 </repository>

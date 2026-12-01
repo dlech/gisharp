@@ -1,0 +1,28 @@
+<declaration>
+
+<member name='ResourceError.NotFound'>
+<summary>
+no file was found at the requested path
+</summary>
+</member>
+
+<member name='ResourceError.Internal'>
+<summary>
+unknown error
+</summary>
+</member>
+
+<member name='ResourceError'>
+<summary>
+An error code used with %G_RESOURCE_ERROR in a #GError returned
+from a <see cref="Resource"/> routine.
+</summary>
+</member>
+
+<member name='ResourceErrorDomain.Quark'>
+<summary>
+Gets the <see cref="Resource"/> Error Quark.
+</summary>
+</member>
+
+</declaration>
