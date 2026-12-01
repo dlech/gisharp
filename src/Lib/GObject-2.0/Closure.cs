@@ -85,37 +85,62 @@ namespace GISharp.Lib.GObject
         /// invoke the callback of this closure
         /// </param>
         /// <returns>The return value of the closure invocation</returns>
+        /// <exception cref="ArgumentException">
+        /// An argument is <c>null</c>, of which the GType is not known.
+        /// </exception>
         public T Invoke<T>(params object?[] paramValues)
         {
             ArgumentNullException.ThrowIfNull(paramValues);
 
             var this_ = (UnmanagedStruct*)UnsafeHandle;
-            var returnValue = new Value(typeof(T).ToGType());
+            // (zeroed, so the ones not initialized yet are not unset)
+            var returnValue = default(Value);
             var paramValues_ = stackalloc Value[paramValues.Length];
-            for (int i = 0; i < paramValues.Length; i++)
+            try
             {
-                var p = paramValues[i];
-                var gtype = p is string ? GType.String : p?.GetGType();
-                paramValues_[i].Init(gtype ?? throw new NotImplementedException());
-                paramValues_[i].Set(p);
-            }
+                returnValue.Init(typeof(T).ToGType());
+                for (int i = 0; i < paramValues.Length; i++)
+                {
+                    var p = paramValues[i];
+                    // (the GType of an argument is the one of its type)
+                    var gtype = p switch
+                    {
+                        null => throw new ArgumentException(
+                            $"Argument {i} is null, of which the GType is not known.",
+                            nameof(paramValues)
+                        ),
+                        string => GType.String,
+                        _ => p.GetGType(),
+                    };
+                    paramValues_[i].Init(gtype);
+                    paramValues_[i].Set(p);
+                }
 
-            g_closure_invoke(
-                this_,
-                &returnValue,
-                (uint)paramValues.Length,
-                paramValues_,
-                IntPtr.Zero
-            );
-            for (int i = 0; i < paramValues.Length; i++)
+                g_closure_invoke(
+                    this_,
+                    &returnValue,
+                    (uint)paramValues.Length,
+                    paramValues_,
+                    IntPtr.Zero
+                );
+                GMarshal.PopUnhandledException();
+
+                return (T)returnValue.Get(typeof(T))!;
+            }
+            finally
             {
-                paramValues_[i].Unset();
+                if (returnValue.ValueGType != GType.Invalid)
+                {
+                    returnValue.Unset();
+                }
+                for (int i = 0; i < paramValues.Length; i++)
+                {
+                    if (paramValues_[i].ValueGType != GType.Invalid)
+                    {
+                        paramValues_[i].Unset();
+                    }
+                }
             }
-
-            var ret = returnValue.Get(typeof(T));
-            returnValue.Unset();
-
-            return (T)ret!;
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]

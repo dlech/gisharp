@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2016-2021 David Lechner <david@lechnology.com>
 
+using System;
 using GISharp.Lib.GObject;
 using NUnit.Framework;
 
@@ -28,6 +29,25 @@ namespace GISharp.Test.GObject
 
             Assert.That(callbackInvoked, Is.True);
             Assert.That(ret, Is.True);
+        }
+
+        [Test]
+        public void TestInvokeThatThrows()
+        {
+            // (the exception of the callback is rethrown, as of a callback)
+            using var closure = new Closure(_ => throw new InvalidOperationException("test"));
+            Assert.That(
+                () => closure.Invoke<bool>(),
+                Throws.Exception.With.InnerException.TypeOf<InvalidOperationException>()
+            );
+        }
+
+        [Test]
+        public void TestInvokeWithNull()
+        {
+            // (the GType of null is not known)
+            using var closure = new Closure(_ => true);
+            Assert.That(() => closure.Invoke<bool>(1, null), Throws.ArgumentException);
         }
 
         [Test]
