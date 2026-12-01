@@ -14,6 +14,47 @@ namespace GISharp.Test.GObject
     public class ValueTests
     {
         [Test]
+        public void TestIntegers()
+        {
+            // (any integer that fits, e.g. an int literal for a guint or a glong)
+            var v = new Value(GType.UInt);
+            v.Set(5);
+            Assert.That(v.Get(), Is.EqualTo(5u));
+            v.Set(5L);
+            Assert.That(v.Get(), Is.EqualTo(5u));
+            Assert.That(() => v.Set(-1), Throws.ArgumentException);
+            Assert.That(() => v.Set("5"), Throws.ArgumentException);
+            Assert.That(() => v.Set(5.0), Throws.ArgumentException);
+            Assert.That(() => v.Set((object?)null), Throws.ArgumentException);
+            v.Unset();
+            v = new Value(GType.Long);
+            v.Set(5);
+            Assert.That(v.Get(), Is.EqualTo(new CLong(5)));
+            v.Unset();
+            v = new Value(GType.Char);
+            Assert.That(() => v.Set(200), Throws.ArgumentException);
+            v.Unset();
+            v = new Value(GType.Double);
+            v.Set(5);
+            Assert.That(v.Get(), Is.EqualTo(5.0));
+            v.Set(0.5f);
+            Assert.That(v.Get(), Is.EqualTo(0.5));
+            v.Unset();
+        }
+
+        [Test]
+        public void TestFlagsAndEnums()
+        {
+            // (BindingFlags is uint-based, which an int cast failed for)
+            var v = new Value(typeof(BindingFlags).ToGType());
+            v.Set(BindingFlags.Bidirectional | BindingFlags.SyncCreate);
+            Assert.That(v.Get(), Is.EqualTo(BindingFlags.Bidirectional | BindingFlags.SyncCreate));
+            v.Set(1);
+            Assert.That(v.Get(), Is.EqualTo(BindingFlags.Bidirectional));
+            v.Unset();
+        }
+
+        [Test]
         public void TestStrv()
         {
             // (a GStrv is a string array, since Strv is abstract)

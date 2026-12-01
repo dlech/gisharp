@@ -184,51 +184,51 @@ namespace GISharp.Lib.GObject
                 }
                 else if (fundamentalType == GType.Char)
                 {
-                    Char = (sbyte)obj!;
+                    Char = ToInteger<sbyte>(obj);
                 }
                 else if (fundamentalType == GType.UChar)
                 {
-                    UChar = (byte)obj!;
+                    UChar = ToInteger<byte>(obj);
                 }
                 else if (fundamentalType == GType.Double)
                 {
-                    Double = (double)obj!;
+                    Double = ToFloatingPoint<double>(obj);
                 }
                 else if (fundamentalType == GType.Float)
                 {
-                    Float = (float)obj!;
+                    Float = ToFloatingPoint<float>(obj);
                 }
                 else if (fundamentalType == GType.Enum)
                 {
-                    Enum = (int)obj!;
+                    Enum = ToInteger<int>(obj);
                 }
                 else if (fundamentalType == GType.Flags)
                 {
-                    Flags = (uint)(int)obj!;
+                    Flags = ToFlags(obj);
                 }
                 else if (fundamentalType == GType.Int)
                 {
-                    Int = (int)obj!;
+                    Int = ToInteger<int>(obj);
                 }
                 else if (fundamentalType == GType.UInt)
                 {
-                    UInt = (uint)obj!;
+                    UInt = ToInteger<uint>(obj);
                 }
                 else if (fundamentalType == GType.Int64)
                 {
-                    Int64 = (long)obj!;
+                    Int64 = ToInteger<long>(obj);
                 }
                 else if (fundamentalType == GType.UInt64)
                 {
-                    UInt64 = (ulong)obj!;
+                    UInt64 = ToInteger<ulong>(obj);
                 }
                 else if (fundamentalType == GType.Long)
                 {
-                    Long = (CLong)obj!;
+                    Long = new CLong(ToInteger<nint>(obj));
                 }
                 else if (fundamentalType == GType.ULong)
                 {
-                    ULong = (CULong)obj!;
+                    ULong = new CULong(ToInteger<nuint>(obj));
                 }
                 else if (fundamentalType == GType.Object || IsObjectInterface)
                 {
@@ -312,10 +312,102 @@ namespace GISharp.Lib.GObject
                     throw new GTypeException($"unhandled GType: {gType}");
                 }
             }
-            catch (InvalidCastException ex)
+            catch (Exception ex) when (ex is InvalidCastException or OverflowException)
             {
-                throw new ArgumentException("Wrong type", nameof(obj), ex);
+                var what = obj is null ? "null" : $"a {obj.GetType()}";
+                throw new ArgumentException(
+                    $"Can't set {what} to a value of {gType.Name}: {ex.Message}",
+                    nameof(obj),
+                    ex
+                );
             }
+        }
+
+        /// <summary>
+        /// Gets the value of an integer (of any integer type, including
+        /// <see cref="CLong"/> and <see cref="CULong"/>) or an enum, or
+        /// <c>null</c> if <paramref name="obj"/> is neither.
+        /// </summary>
+        static Int128? GetInteger(object? obj) =>
+            obj switch
+            {
+                sbyte x => x,
+                byte x => x,
+                short x => x,
+                ushort x => x,
+                int x => x,
+                uint x => x,
+                long x => x,
+                ulong x => x,
+                nint x => x,
+                nuint x => x,
+                CLong x => x.Value,
+                CULong x => x.Value,
+                System.Enum x => System.Enum.GetUnderlyingType(x.GetType()) == typeof(ulong)
+                    ? Convert.ToUInt64(x, System.Globalization.CultureInfo.InvariantCulture)
+                    : Convert.ToInt64(x, System.Globalization.CultureInfo.InvariantCulture),
+                _ => null,
+            };
+
+        /// <summary>
+        /// Converts an integer of any integer type, or an enum, to
+        /// <typeparamref name="T"/> (checked), e.g. an <see cref="int"/>
+        /// literal for a guint.
+        /// </summary>
+        static T ToInteger<T>(object? obj)
+            where T : System.Numerics.IBinaryInteger<T>
+        {
+            if (obj is T t)
+            {
+                return t;
+            }
+            if (GetInteger(obj) is { } integer)
+            {
+                return T.CreateChecked(integer);
+            }
+            throw new InvalidCastException(
+                $"Expecting an integer or an enum, not {obj?.GetType().ToString() ?? "null"}."
+            );
+        }
+
+        /// <summary>
+        /// Converts a floating point number or an integer to
+        /// <typeparamref name="T"/>.
+        /// </summary>
+        static T ToFloatingPoint<T>(object? obj)
+            where T : System.Numerics.IFloatingPoint<T>
+        {
+            return obj switch
+            {
+                T t => t,
+                double x => T.CreateChecked(x),
+                float x => T.CreateChecked(x),
+                _ when obj is not System.Enum && GetInteger(obj) is { } integer => T.CreateChecked(
+                    integer
+                ),
+                _ => throw new InvalidCastException(
+                    $"Expecting a number, not {obj?.GetType().ToString() ?? "null"}."
+                ),
+            };
+        }
+
+        /// <summary>
+        /// Converts flags (an enum of any underlying type) or an integer to
+        /// the bits of a GFlags value.
+        /// </summary>
+        static uint ToFlags(object? obj)
+        {
+            if (
+                obj is System.Enum
+                && GetInteger(obj) is { } bits
+                && bits < 0
+                && bits >= int.MinValue
+            )
+            {
+                // (a flag of an int-based enum that has the high bit)
+                return unchecked((uint)(int)bits);
+            }
+            return ToInteger<uint>(obj);
         }
 
         static readonly PropertyInfo unownedUtf8HandleProperty = typeof(UnownedUtf8).GetProperty(

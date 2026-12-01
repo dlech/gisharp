@@ -25,6 +25,18 @@ namespace GISharp.Test.Gio
         }
 
         [Test]
+        public void TestSetPropertyOfIntegerAndFlags()
+        {
+            // (an int literal for a guint, and a uint-based flags enum)
+            using var app = new Application((string?)null, ApplicationFlags.DefaultFlags);
+            app.SetProperty("inactivity-timeout", 5);
+            Assert.That(app.InactivityTimeout, Is.EqualTo(5u));
+            app.SetProperty("flags", ApplicationFlags.NonUnique);
+            Assert.That(app.Flags, Is.EqualTo(ApplicationFlags.NonUnique));
+            Assert.That(() => app.SetProperty("inactivity-timeout", -1), Throws.ArgumentException);
+        }
+
+        [Test]
         public void TestApplicationId()
         {
             // one property for the GObject property and its C accessors
