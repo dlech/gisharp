@@ -122,6 +122,16 @@ namespace GISharp.Test.CodeGen
                         <parameter name="user_data" transfer-ownership="none" closure="2"><type name="gpointer" c:type="gpointer"/></parameter>
                       </parameters>
                     </callback>
+                    <!-- a buffer that the caller allocates, which the callback fills -->
+                    <callback name="FillFunc" c:type="TestFillFunc">
+                      <return-value transfer-ownership="none"><type name="none"/></return-value>
+                      <parameters>
+                        <parameter name="buffer" direction="out" caller-allocates="1" transfer-ownership="none">
+                          <array length="1" zero-terminated="0" c:type="guint8*"><type name="guint8"/></array>
+                        </parameter>
+                        <parameter name="size" transfer-ownership="none"><type name="gsize" c:type="gsize"/></parameter>
+                      </parameters>
+                    </callback>
                     <!-- a plain struct -->
                     <record name="Point" c:type="TestPoint">
                       <doc xml:space="preserve">A point with an @x coordinate.</doc>
@@ -1693,6 +1703,19 @@ namespace GISharp.Test.CodeGen
             // (not a bool or a char, which are not converted with a cast)
             Assert.That(members, Does.Contain("ToBoolean(enabled)"));
             Assert.That(members, Does.Contain("(uint)ch.Value"));
+        }
+
+        [Test]
+        public void TestCallerAllocatedBufferOfCallbackPointer()
+        {
+            var ns = NewNamespace();
+            var fill = ns.AllTypes.OfType<Callback>().Single(x => x.GirName == "FillFunc");
+            // (the buffer itself, not a pointer to it, as for the parameters
+            // of the marshaller, e.g. of a function pointer field of a vtable)
+            Assert.That(
+                fill.GetUnmanagedType(),
+                Is.EqualTo("delegate* unmanaged[Cdecl]<byte*, nuint, void>")
+            );
         }
 
         [Test]

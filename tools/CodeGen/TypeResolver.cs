@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 using GISharp.CodeGen.Gir;
+using GISharp.CodeGen.Syntax;
 
 namespace GISharp.CodeGen
 {
@@ -47,7 +48,11 @@ namespace GISharp.CodeGen
         {
             var typeParameters = callback
                 .Parameters.Append(callback.ReturnValue)
-                .Select(x => $"{x.Type.GetUnmanagedType()}{(x.Direction != "in" ? "*" : "")}");
+                // (a buffer that the caller allocates is passed as itself,
+                // as for the parameters of the marshaller)
+                .Select(x =>
+                    $"{x.Type.GetUnmanagedType()}{(x.Direction != "in" && !x.IsCallerAllocatesBuffer() ? "*" : "")}"
+                );
             return $"delegate* unmanaged[Cdecl]<{string.Join(", ", typeParameters)}>";
         }
 
