@@ -5,6 +5,7 @@ using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Threading;
 using GISharp.Runtime;
 
 namespace GISharp.Lib.GObject
@@ -16,8 +17,9 @@ namespace GISharp.Lib.GObject
         uint RefCount => BitFields & 0x7FFF;
 
         // ref_count:15, meta_marshal_nouse:1, n_guards:1, n_fnotifiers:2,
-        // n_inotifiers:8, in_inotify:1, floating:1
-        bool IsFloating => ((BitFields >> 28) & 1) != 0;
+        // n_inotifiers:8, in_inotify:1, floating:1, derivative_flag:1,
+        // in_marshal:1, is_invalid:1
+        bool IsFloating => ((((UnmanagedStruct*)handle)->Bits0 >> 28) & 1) != 0;
 
         /// <summary>
         /// For internal runtime use only.
@@ -213,7 +215,73 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Creates a new closure.
         /// </summary>
+        /// <remarks>
+        /// As one of g_cclosure_new(), the closure is floating: its first
+        /// owner (e.g. g_signal_connect_closure(), or the caller of a virtual
+        /// method that returns it, see <see cref="Take"/>) sinks it.
+        /// </remarks>
         public Closure(Func<object?[], object?> callback)
-            : this((IntPtr)NewManaged(callback), Transfer.None) { }
+            : this(NewManaged(callback)) { }
+
+        // (the floating reference, for the first owner, and one of this proxy)
+        Closure(UnmanagedStruct* closure_)
+            : base((IntPtr)closure_)
+        {
+            g_closure_ref(closure_);
+            ownsFloatingReference = 1;
+        }
+
+        // the floating reference of a new closure, which Take() passes on (or
+        // Dispose() drops) unless something else sank it
+        // (an int, for Interlocked: only one Take() gets it)
+        int ownsFloatingReference;
+
+        /// <summary>
+        /// Gets a reference to the closure, for unmanaged code that takes
+        /// ownership of it.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The first Take() of a new closure, while it is floating, is its
+        /// floating reference, as of g_cclosure_new(). A virtual method that
+        /// returns a closure (e.g. create_closure of GtkBuilderScope) passes
+        /// it on, and the caller sinks it.
+        /// </para>
+        /// <para>
+        /// Any other Take() is a reference of its own: a second one, one of a
+        /// closure that was sunk, and one of a closure of unmanaged code. So,
+        /// as in C, such a virtual method must return a new closure each time.
+        /// </para>
+        /// <para>
+        /// The managed object can still be used.
+        /// </para>
+        /// </remarks>
+        public override IntPtr Take()
+        {
+            var closure_ = (UnmanagedStruct*)UnsafeHandle;
+            if (Interlocked.Exchange(ref ownsFloatingReference, 0) == 1 && IsFloating)
+            {
+                return (IntPtr)closure_;
+            }
+            return (IntPtr)g_closure_ref(closure_);
+        }
+
+        /// <inheritdoc/>
+        protected override void Dispose(bool disposing)
+        {
+            if (handle != IntPtr.Zero)
+            {
+                var closure_ = (UnmanagedStruct*)handle;
+                // (the floating reference, if nothing took or sank it)
+                if (Interlocked.Exchange(ref ownsFloatingReference, 0) == 1 && IsFloating)
+                {
+                    g_closure_sink(closure_);
+                }
+                g_closure_unref(closure_);
+            }
+
+            base.Dispose(disposing);
+            GMarshal.PopUnhandledException(disposing);
+        }
     }
 }

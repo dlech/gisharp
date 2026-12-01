@@ -1055,7 +1055,7 @@ time.</doc>
         </parameter>
       </gs:managed-parameters>
     </callback>
-    <glib:boxed name="Closure" c:type="GClosure" glib:type-name="GClosure" glib:get-type="g_closure_get_type" c:symbol-prefix="closure" gs:inheritance-modifiers="" gs:custom-default-constructor="1" gs:managed-name="Closure">
+    <glib:boxed name="Closure" c:type="GClosure" glib:type-name="GClosure" glib:get-type="g_closure_get_type" c:symbol-prefix="closure" gs:inheritance-modifiers="" gs:custom-take="1" gs:custom-dispose="1" gs:custom-default-constructor="1" gs:managed-name="Closure">
       <doc xml:space="preserve" filename="gobject/gclosure.c" line="41">A `GClosure` represents a callback supplied by the programmer.
 
 It will generally comprise a function of some kind and a marshaller

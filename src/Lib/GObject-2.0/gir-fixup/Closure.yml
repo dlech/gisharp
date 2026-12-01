@@ -7,6 +7,17 @@
   value: ""
   xpath: gi:repository/gi:namespace/gi:record[@name='Closure']
 
+# a new managed closure keeps its floating reference for its first owner
+# (see Closure.Take() and Dispose())
+- !set-attribute
+  name: gs:custom-take
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='Closure']
+- !set-attribute
+  name: gs:custom-dispose
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='Closure']
+
 # requires special handling for sink
 - !set-attribute
   name: gs:custom-default-constructor

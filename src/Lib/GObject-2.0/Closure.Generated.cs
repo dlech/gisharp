@@ -400,12 +400,6 @@ namespace GISharp.Lib.GObject
         GISharp.Lib.GObject.Closure.UnmanagedStruct* closure);
 
         /// <summary>
-        /// Takes ownership of the unmanaged pointer without freeing it.
-        /// The managed object can no longer be used (will throw disposed exception).
-        /// </summary>
-        public override System.IntPtr Take() => (System.IntPtr)g_closure_ref((GISharp.Lib.GObject.Closure.UnmanagedStruct*)UnsafeHandle);
-
-        /// <summary>
         /// Removes a finalization notifier.
         /// </summary>
         /// <remarks>
@@ -643,17 +637,5 @@ namespace GISharp.Lib.GObject
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
         /* transfer-ownership:full direction:in */
         GISharp.Lib.GObject.Closure.UnmanagedStruct* closure);
-
-        /// <inheritdoc/>
-        protected override void Dispose(bool disposing)
-        {
-            if (handle != System.IntPtr.Zero)
-            {
-                g_closure_unref((UnmanagedStruct*)handle);
-            }
-
-            base.Dispose(disposing);
-            GISharp.Runtime.GMarshal.PopUnhandledException(disposing);
-        }
     }
 }

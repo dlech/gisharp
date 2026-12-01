@@ -32,6 +32,85 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestFloating()
+        {
+            // a new closure is floating, as one of g_cclosure_new()
+            using var closure = new Closure(_ => null);
+            var handle = closure.UnsafeHandle;
+            Assert.That(IsFloating(handle), Is.True);
+            Assert.That(RefCount(handle), Is.EqualTo(2));
+            // its first Take() is the floating reference, which the owner
+            // (e.g. the caller of a virtual method that returns it) sinks
+            var first = closure.Take();
+            Assert.That(first, Is.EqualTo(handle));
+            g_closure_ref(first);
+            g_closure_sink(first);
+            Assert.That(IsFloating(handle), Is.False);
+            Assert.That(RefCount(handle), Is.EqualTo(2));
+            // others are references of their own
+            var second = closure.Take();
+            Assert.That(RefCount(handle), Is.EqualTo(3));
+            g_closure_unref(second);
+            g_closure_unref(first);
+            Assert.That(RefCount(handle), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void TestTakeAfterSink()
+        {
+            // (sunk by unmanaged code, e.g. g_signal_connect_closure(), before
+            // the first Take(), which is then a reference of its own)
+            using var closure = new Closure(_ => null);
+            var handle = closure.UnsafeHandle;
+            g_closure_ref(handle);
+            g_closure_sink(handle);
+            Assert.That(RefCount(handle), Is.EqualTo(2));
+            var taken = closure.Take();
+            Assert.That(RefCount(handle), Is.EqualTo(3));
+            g_closure_unref(taken);
+            g_closure_unref(handle);
+            Assert.That(RefCount(handle), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void TestDisposeFloating()
+        {
+            // (the floating reference, which nothing took, is dropped, so the
+            // closure and its callback are freed)
+            var weak = NewAndDispose();
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            Assert.That(weak.IsAlive, Is.False);
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(
+            System.Runtime.CompilerServices.MethodImplOptions.NoInlining
+        )]
+        static WeakReference NewAndDispose()
+        {
+            var target = new object();
+            var closure = new Closure(_ => target);
+            closure.Dispose();
+            return new WeakReference(target);
+        }
+
+        // ref_count:15 ... floating:1 (the first bits of a GClosure)
+        static int RefCount(IntPtr handle) =>
+            System.Runtime.InteropServices.Marshal.ReadInt32(handle) & 0x7FFF;
+
+        static bool IsFloating(IntPtr handle) =>
+            ((System.Runtime.InteropServices.Marshal.ReadInt32(handle) >> 28) & 1) != 0;
+
+        [System.Runtime.InteropServices.DllImport("gobject-2.0")]
+        static extern IntPtr g_closure_ref(IntPtr closure);
+
+        [System.Runtime.InteropServices.DllImport("gobject-2.0")]
+        static extern void g_closure_sink(IntPtr closure);
+
+        [System.Runtime.InteropServices.DllImport("gobject-2.0")]
+        static extern void g_closure_unref(IntPtr closure);
+
+        [Test]
         public void TestInvokeThatThrows()
         {
             // (the exception of the callback is rethrown, as of a callback)
