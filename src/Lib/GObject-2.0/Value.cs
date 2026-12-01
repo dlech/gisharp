@@ -1062,9 +1062,12 @@ namespace GISharp.Lib.GObject
                 var message = "Cannot initialize using GType.Invalid.";
                 throw new ArgumentException(message, nameof(gType));
             }
-            if (gType.IsAbstract)
+            // (an abstract type is fine, e.g. a GtkWidget, which a property
+            // can have, but not one that a GValue can't hold, e.g. an
+            // interface without a value table)
+            if (!gType.IsValueType)
             {
-                var message = $"Cannot initialize using abstract GType '{gType.Name}'.";
+                var message = $"A GValue can't hold GType '{gType.Name}'.";
                 throw new ArgumentException(message, nameof(gType));
             }
         }

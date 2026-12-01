@@ -14,6 +14,17 @@ namespace GISharp.Test.GObject
     public class ValueTests
     {
         [Test]
+        public void TestAbstractType()
+        {
+            // (GInitiallyUnowned is abstract, as the type of a property can be)
+            var v = new Value(typeof(InitiallyUnowned).ToGType());
+            Assert.That(v.Get(), Is.Null);
+            v.Unset();
+            // (but not a type that a GValue can't hold)
+            Assert.That(() => new Value(GType.Interface), Throws.ArgumentException);
+        }
+
+        [Test]
         public void TestBoolean()
         {
             var v = new Value(GType.Boolean);

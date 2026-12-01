@@ -17,6 +17,18 @@ namespace GISharp.Test.Gtk
         public void SetUp() => GtkDisplay.InitOrIgnore();
 
         [Test]
+        public void TestPropertyOfAbstractType()
+        {
+            // (the type of GtkLabel:mnemonic-widget is GtkWidget, which is
+            // abstract)
+            var label = new Label("_x");
+            Assert.That(label.GetProperty("mnemonic-widget"), Is.Null);
+            var button = new Button();
+            label.SetProperty("mnemonic-widget", button);
+            Assert.That(label.GetProperty("mnemonic-widget"), Is.SameAs(button));
+        }
+
+        [Test]
         public void TestAdjustment()
         {
             var adjustment = new Adjustment(5, 0, 10, 1, 2, 0);
