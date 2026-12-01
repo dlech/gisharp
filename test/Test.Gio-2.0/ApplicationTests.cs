@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using System;
+using System.Linq;
 using GISharp.Lib.Gio;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
@@ -35,6 +36,42 @@ namespace GISharp.Test.Gio
             app.SetProperty("flags", ApplicationFlags.NonUnique);
             Assert.That(app.Flags, Is.EqualTo(ApplicationFlags.NonUnique));
             Assert.That(() => app.SetProperty("inactivity-timeout", -1), Throws.ArgumentException);
+        }
+
+        [Test]
+        public void TestRun()
+        {
+            // (the arguments of Main(), without the name of the program)
+            using var app = new Application((string?)null, ApplicationFlags.DefaultFlags);
+            var activated = false;
+            app.ActivateSignal += a =>
+            {
+                activated = true;
+                a.Quit();
+            };
+            Assert.That(app.Run(), Is.Zero);
+            Assert.That(activated, Is.True);
+            // (an unknown option is an error, which g_application_run() prints)
+            using var app2 = new Application((string?)null, ApplicationFlags.DefaultFlags);
+            Assert.That(app2.Run("--not-an-option"), Is.Not.Zero);
+        }
+
+        [Test]
+        public void TestRunArguments()
+        {
+            // (the name of the program, without .dll, then the arguments)
+            using var app = new Application((string?)null, ApplicationFlags.HandlesCommandLine);
+            string[]? arguments = null;
+            app.CommandLineSignal += (_, commandLine) =>
+            {
+                using var args = commandLine.Arguments;
+                arguments = args.Select(x => x.ToString()).ToArray();
+                return 0;
+            };
+            Assert.That(app.Run("a", "b c"), Is.Zero);
+            Assert.That(arguments, Has.Length.EqualTo(3));
+            Assert.That(arguments![0], Does.Not.EndWith(".dll").And.Not.Empty);
+            Assert.That(arguments[1..], Is.EqualTo(new[] { "a", "b c" }));
         }
 
         [Test]
