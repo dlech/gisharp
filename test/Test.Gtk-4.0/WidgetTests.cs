@@ -31,6 +31,26 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestDropSignalValue()
+        {
+            // (the handler gets the value of the drop converted, not a Value
+            // that GTK unsets after the emission)
+            var target = new DropTarget(GType.String, GISharp.Lib.Gdk.DragAction.Copy);
+            object? dropped = null;
+            target.DropSignal += (_, value, _, _) =>
+            {
+                dropped = value;
+                return true;
+            };
+            var drop = Signal.Lookup<DropTarget>("drop");
+            var text = new Value(GType.String, "text");
+            var ret = target.Emit<bool>(drop, default, text, 1.0, 2.0);
+            text.Unset();
+            Assert.That(ret, Is.True);
+            Assert.That(dropped, Is.EqualTo("text"));
+        }
+
+        [Test]
         public void TestEmitWithDeclaredTypes()
         {
             var label = new Label(null);

@@ -12,11 +12,13 @@ using BindingFlags = System.Reflection.BindingFlags;
 namespace GISharp.Test.Gtk
 {
     /// <summary>
-    /// Tests of the rule that a <see cref="Value"/> is only lent to user
-    /// code for the length of a call (in, ref, a span): the public API
-    /// never hands one out (a return value, a property, a field, a task),
-    /// since it is a struct without a destructor, so a copy of one that
-    /// outlives its owner points to freed data.
+    /// Tests of the rule that the public API never hands a
+    /// <see cref="Value"/> out to user code (a return value, a property, a
+    /// field, a task, or a parameter of a signal handler, which user code
+    /// implements and could keep it), since it is a struct without a
+    /// destructor, so a copy of one that outlives its owner points to freed
+    /// data. (Low level members that lend one for the length of a call, in
+    /// or ref, are fine.)
     /// </summary>
     public class GValueApiTests
     {
@@ -43,13 +45,36 @@ namespace GISharp.Test.Gtk
                 {
                     continue;
                 }
+                // (a signal handler gets converted values, not a Value)
+                if (
+                    typeof(Delegate).IsAssignableFrom(type)
+                    && type.Name.EndsWith("SignalHandler", StringComparison.Ordinal)
+                    && type.GetMethod("Invoke")!.GetParameters().Any(x => IsValue(x.ParameterType))
+                )
+                {
+                    handedOut.Add(type.FullName!);
+                }
                 const BindingFlags flags =
                     BindingFlags.Public
+                    | BindingFlags.NonPublic
                     | BindingFlags.Instance
                     | BindingFlags.Static
                     | BindingFlags.DeclaredOnly;
                 foreach (var member in type.GetMembers(flags))
                 {
+                    // (public and protected members)
+                    var visible = member switch
+                    {
+                        MethodBase m => m.IsPublic || m.IsFamily || m.IsFamilyOrAssembly,
+                        FieldInfo f => f.IsPublic || f.IsFamily || f.IsFamilyOrAssembly,
+                        PropertyInfo p => p.GetAccessors(true)
+                            .Any(x => x.IsPublic || x.IsFamily || x.IsFamilyOrAssembly),
+                        _ => false,
+                    };
+                    if (!visible)
+                    {
+                        continue;
+                    }
                     var memberType = member switch
                     {
                         MethodInfo { IsSpecialName: false } m => m.ReturnType,

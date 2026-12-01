@@ -93,7 +93,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropSignalHandler']/*" />
-        public delegate bool DropSignalHandler(GISharp.Lib.Gtk.DropTarget dropTarget, in GISharp.Lib.GObject.Value value, double x, double y);
+        public delegate bool DropSignalHandler(GISharp.Lib.Gtk.DropTarget dropTarget, object? value, double x, double y);
 
         /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropTarget.DropSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("drop", When = GISharp.Runtime.EmissionStage.Last)]
@@ -105,7 +105,7 @@ namespace GISharp.Lib.Gtk
             try
             {
                 var dropTarget = GISharp.Lib.Gtk.DropTarget.GetInstance<GISharp.Lib.Gtk.DropTarget>((System.IntPtr)dropTarget_, GISharp.Runtime.Transfer.None)!;
-                ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
+                var value = value_ is null ? null : value_->Get();
                 var x = (double)x_;
                 var y = (double)y_;
                 var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
