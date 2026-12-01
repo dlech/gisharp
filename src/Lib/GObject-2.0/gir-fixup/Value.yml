@@ -40,7 +40,7 @@
 - !set-attribute
   name: name
   value: TypeInstance
-  xpath: gi:repository/gi:namespace/gi:record[@name='Value']/gi:method[@name='set_instance']/gi:parameters/gi:parameter[@name='instance']/gi:type
+  xpath: gi:repository/gi:namespace/gi:record[@name='Value']/gi:method[@c:identifier='g_value_set_instance']/gi:parameters/gi:parameter[@name='instance']/gi:type
 
 # fix U prefix
 - !change-attribute
@@ -64,7 +64,7 @@
 - !set-attribute
   name: name
   value: set
-  xpath: gi:repository/gi:namespace/gi:record[@name='Value']/gi:method[@name='set_instance']
+  xpath: gi:repository/gi:namespace/gi:record[@name='Value']/gi:method[@c:identifier='g_value_set_instance']
 
 # peeking is for unmanaged code only
 - !set-attribute
@@ -118,3 +118,10 @@
   name: skip
   value: 1
   xpath: gi:repository/gi:namespace/gi:record[@name='Value']/gi:method[@name='init' or @name='reset']/gi:return-value
+
+# g_value_set_instance() is Set(TypeInstance?), which Set(null) picked
+# instead of Set(object?), so it is SetInstance()
+- !set-attribute
+  name: gs:managed-name
+  value: SetInstance
+  xpath: gi:repository/gi:namespace/gi:record[@name='Value']/gi:method[@c:identifier='g_value_set_instance']
