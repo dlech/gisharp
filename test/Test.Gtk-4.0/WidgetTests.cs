@@ -9,6 +9,18 @@ namespace GISharp.Test.Gtk
 {
     public class WidgetTests
     {
+        [SetUp]
+        public void SetUp() => GtkDisplay.InitOrIgnore();
+
+        [Test]
+        public void TestCssClassesProperty()
+        {
+            // (GtkWidget:css-classes is a GStrv)
+            var label = new Label(null);
+            label.SetProperty("css-classes", new[] { "a", "b" });
+            Assert.That(label.GetProperty("css-classes"), Is.EqualTo(new[] { "a", "b" }));
+        }
+
         [Test]
         public void TextDirectionGType()
         {

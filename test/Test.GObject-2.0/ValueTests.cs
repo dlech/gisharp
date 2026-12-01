@@ -14,6 +14,26 @@ namespace GISharp.Test.GObject
     public class ValueTests
     {
         [Test]
+        public void TestStrv()
+        {
+            // (a GStrv is a string array, since Strv is abstract)
+            var v = new Value(typeof(Strv).ToGType());
+            Assert.That(v.Get(), Is.Null);
+            v.Set(new[] { "a", "b" });
+            Assert.That(v.Get(), Is.EqualTo(new[] { "a", "b" }));
+            v.Set(System.Array.Empty<string>());
+            Assert.That(v.Get(), Is.Empty);
+            v.Set(null);
+            Assert.That(v.Get(), Is.Null);
+            Assert.That(() => v.Set(new[] { "a", null! }), Throws.ArgumentException);
+            v.Unset();
+            // (not for another boxed type)
+            var v2 = new Value(typeof(Bytes).ToGType());
+            Assert.That(() => v2.Set(new[] { "a" }), Throws.ArgumentException);
+            v2.Unset();
+        }
+
+        [Test]
         public void TestAbstractType()
         {
             // (GInitiallyUnowned is abstract, as the type of a property can be)

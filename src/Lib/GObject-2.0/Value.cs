@@ -766,6 +766,10 @@ namespace GISharp.Lib.GObject
             {
                 AssertType(GType.Boxed);
                 var managedType = ValueGType.ToType();
+                if (managedType == typeof(Strv))
+                {
+                    return GetStrv();
+                }
                 if (!managedType.IsValueType)
                 {
                     return Boxed;
@@ -816,6 +820,11 @@ namespace GISharp.Lib.GObject
             }
             set
             {
+                if (value is string[] strings)
+                {
+                    SetStrv(strings);
+                    return;
+                }
                 if (value is null || !value.GetType().IsValueType)
                 {
                     Boxed = (Boxed?)value;
@@ -841,6 +850,73 @@ namespace GISharp.Lib.GObject
                 finally
                 {
                     handle.Free();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets the contents of a GStrv (a NULL-terminated array of strings)
+        /// #GValue, as a <see cref="string"/> array (a copy), since
+        /// <see cref="Strv"/> is abstract.
+        /// </summary>
+        string[]? GetStrv()
+        {
+            fixed (Value* value_ = &this)
+            {
+                var strv_ = (byte**)g_value_get_boxed(value_);
+                GMarshal.PopUnhandledException();
+                if (strv_ is null)
+                {
+                    return null;
+                }
+                var strings = new System.Collections.Generic.List<string>();
+                for (; *strv_ is not null; strv_++)
+                {
+                    strings.Add(Marshal.PtrToStringUTF8((IntPtr)(*strv_))!);
+                }
+                return [.. strings];
+            }
+        }
+
+        /// <summary>
+        /// Sets the contents of a GStrv #GValue to a copy of
+        /// <paramref name="strings"/>.
+        /// </summary>
+        void SetStrv(string[] strings)
+        {
+            AssertType(GType.Boxed);
+            if (ValueGType.ToType() != typeof(Strv))
+            {
+                throw new InvalidCastException(
+                    $"Cannot set a string array to a value of {ValueGType.Name}"
+                );
+            }
+            // (a NULL-terminated array, which g_value_set_boxed() copies)
+            var strv = new IntPtr[strings.Length + 1];
+            try
+            {
+                for (var i = 0; i < strings.Length; i++)
+                {
+                    strv[i] = Marshal.StringToCoTaskMemUTF8(
+                        strings[i]
+                            ?? throw new ArgumentException(
+                                "The strings of a GStrv can't be null.",
+                                nameof(strings)
+                            )
+                    );
+                }
+                fixed (IntPtr* strv_ = strv)
+                fixed (Value* value_ = &this)
+                {
+                    g_value_set_boxed(value_, (IntPtr)strv_);
+                    GMarshal.PopUnhandledException();
+                }
+            }
+            finally
+            {
+                foreach (var s in strv)
+                {
+                    Marshal.FreeCoTaskMem(s);
                 }
             }
         }
