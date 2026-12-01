@@ -35,10 +35,12 @@ namespace GISharp.CodeGen.Syntax
                 list = list.Add(Token(AbstractKeyword));
             }
 
-            if (@class.GTypeStruct is null)
+            if (@class.GTypeStruct is null && !@class.IsAbstract)
             {
                 // if there is no GType Struct, then we know this class cannot
-                // be inherited, so call it sealed
+                // be inherited, so call it sealed (but not an abstract one,
+                // e.g. GdkDrag, whose subclasses are private to its library,
+                // and which C# can't seal, and whose proxy derives from it)
                 list = list.Add(Token(SealedKeyword));
             }
 

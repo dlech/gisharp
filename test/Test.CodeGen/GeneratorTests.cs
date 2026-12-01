@@ -822,6 +822,17 @@ namespace GISharp.Test.CodeGen
             );
 
         [Test]
+        public void TestAbstractClassWithoutTypeStruct()
+        {
+            // (not sealed, which C# can't be with abstract, e.g. GdkDrag)
+            var ns = NewNamespace();
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            var modifiers = texture.GetClassDeclaration().Modifiers.Select(x => x.ValueText);
+            Assert.That(modifiers, Does.Contain("abstract"));
+            Assert.That(modifiers, Does.Not.Contain("sealed"));
+        }
+
+        [Test]
         public void TestTypeNames()
         {
             var ns = NewNamespace();
