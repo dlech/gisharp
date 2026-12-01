@@ -740,18 +740,18 @@ namespace GISharp.Lib.Gtk
         /* <type name="GObject.Value" type="GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Value* value);
-        partial void CheckSetValueArgs(in GISharp.Lib.Gtk.TreeIter iter, int column, ref GISharp.Lib.GObject.Value value);
+        partial void CheckSetValueArgs(in GISharp.Lib.Gtk.TreeIter iter, int column, in GISharp.Lib.GObject.Value value);
 
         /// <include file="ListStore.xmldoc" path="declaration/member[@name='ListStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,GISharp.Lib.GObject.Value)']/*" />
         [System.ObsoleteAttribute("Use list models")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public void SetValue(in GISharp.Lib.Gtk.TreeIter iter, int column, ref GISharp.Lib.GObject.Value value)
+        public void SetValue(in GISharp.Lib.Gtk.TreeIter iter, int column, in GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
                 fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
                 {
-                    CheckSetValueArgs(iter, column, ref value);
+                    CheckSetValueArgs(iter, column, value);
                     var listStore_ = (GISharp.Lib.Gtk.ListStore.UnmanagedStruct*)UnsafeHandle;
                     var column_ = (int)column;
                     gtk_list_store_set_value(listStore_, iter_, column_, value_);

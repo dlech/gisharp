@@ -36253,14 +36253,14 @@ like will normally be much easier to use.</doc>
             <doc xml:space="preserve" filename="gio/gtask.c" line="2231">a #GTask</doc>
             <type name="Task" c:type="GTask*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="result" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="result" direction="in">
+          <parameter name="result" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="result" direction="in">
             <doc xml:space="preserve" filename="gio/gtask.c" line="2232">the #GValue result of
                                      a task function</doc>
             <type name="GObject.Value" c:type="GValue*" gs:is-pointer="1" />
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="result" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="result" direction="in">
+          <parameter name="result" transfer-ownership="none" nullable="1" allow-none="1" gs:const="1" gs:managed-name="result" direction="in">
             <doc xml:space="preserve" filename="gio/gtask.c" line="2232">the #GValue result of
                                      a task function</doc>
             <type name="GObject.Value" c:type="GValue*" gs:is-pointer="1" />

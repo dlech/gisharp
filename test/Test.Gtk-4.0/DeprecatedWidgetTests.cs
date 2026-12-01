@@ -24,10 +24,10 @@ namespace GISharp.Test.Gtk
                 store.Append(out var iter);
                 var text = new Value(GType.String);
                 text.Set(rows[i]);
-                store.SetValue(iter, 0, ref text);
+                store.SetValue(iter, 0, in text);
                 text.Unset();
                 var number = (Value)i;
-                store.SetValue(iter, 1, ref number);
+                store.SetValue(iter, 1, in number);
             }
             return store;
         }

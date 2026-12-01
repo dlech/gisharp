@@ -32,7 +32,7 @@ child of <paramref name="parent"/>, otherwise it will append a row to the top le
 <para>
 The <paramref name="iter"/> parameter will be changed to point to this new row. The row will
 be empty after this function is called. To fill in values, you need to call
-gtk_tree_store_set() or <see cref="TreeStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+gtk_tree_store_set() or <see cref="TreeStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,in GISharp.Lib.GObject.Value)"/>.
 </para>
 </remarks>
 <param name="iter">
@@ -65,7 +65,7 @@ then the new row will be inserted to the end of the list.
 <para>
 The <paramref name="iter"/> parameter will be changed to point to this new row. The row
 will be empty after this function is called. To fill in values, you
-need to call gtk_tree_store_set() or <see cref="TreeStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+need to call gtk_tree_store_set() or <see cref="TreeStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,in GISharp.Lib.GObject.Value)"/>.
 </para>
 </remarks>
 <param name="iter">
@@ -98,7 +98,7 @@ of <paramref name="sibling"/>. When <paramref name="sibling"/> is set, <paramref
 <para>
 The <paramref name="iter"/> parameter will be changed to point to this new row. The row will
 be empty after this function is called. To fill in values, you need to call
-gtk_tree_store_set() or <see cref="TreeStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+gtk_tree_store_set() or <see cref="TreeStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,in GISharp.Lib.GObject.Value)"/>.
 </para>
 </remarks>
 <param name="iter">
@@ -131,7 +131,7 @@ of <paramref name="sibling"/>. When <paramref name="sibling"/> is set, <paramref
 <para>
 The <paramref name="iter"/> parameter will be changed to point to this new row. The row will
 be empty after this function is called. To fill in values, you need to call
-gtk_tree_store_set() or <see cref="TreeStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+gtk_tree_store_set() or <see cref="TreeStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,in GISharp.Lib.GObject.Value)"/>.
 </para>
 </remarks>
 <param name="iter">
@@ -279,7 +279,7 @@ If <paramref name="parent"/> is non-<c>null</c>, then it will prepend the new ro
 child of <paramref name="parent"/>, otherwise it will prepend a row to the top level. The
 `iter` parameter will be changed to point to this new row.  The row will
 be empty after this function is called. To fill in values, you need to
-call gtk_tree_store_set() or <see cref="TreeStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,ref GISharp.Lib.GObject.Value)"/>.
+call gtk_tree_store_set() or <see cref="TreeStore.SetValue(in GISharp.Lib.Gtk.TreeIter,int,in GISharp.Lib.GObject.Value)"/>.
 </para>
 </remarks>
 <param name="iter">

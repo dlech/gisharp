@@ -1149,15 +1149,15 @@ namespace GISharp.Lib.Gio
         /* <type name="GObject.Value" type="GValue*" is-pointer="1" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         GISharp.Lib.GObject.Value* result);
-        partial void CheckReturnValueArgs(ref GISharp.Lib.GObject.Value result);
+        partial void CheckReturnValueArgs(in GISharp.Lib.GObject.Value result);
 
         /// <include file="Task.xmldoc" path="declaration/member[@name='Task.ReturnValue(GISharp.Lib.GObject.Value)']/*" />
         [GISharp.Runtime.SinceAttribute("2.64")]
-        public void ReturnValue(ref GISharp.Lib.GObject.Value result)
+        public void ReturnValue(in GISharp.Lib.GObject.Value result)
         {
             fixed (GISharp.Lib.GObject.Value* result_ = &result)
             {
-                CheckReturnValueArgs(ref result);
+                CheckReturnValueArgs(result);
                 var task_ = (GISharp.Lib.Gio.Task.UnmanagedStruct*)UnsafeHandle;
                 g_task_return_value(task_, result_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();

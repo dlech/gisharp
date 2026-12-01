@@ -49047,7 +49047,7 @@ column.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="945">column number to modify</doc>
             <type name="gint" c:type="int" />
           </parameter>
-          <parameter name="value" transfer-ownership="none" gs:managed-name="value" direction="in">
+          <parameter name="value" transfer-ownership="none" gs:const="1" gs:managed-name="value" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="946">new value for the cell</doc>
             <type name="GObject.Value" c:type="GValue*" gs:is-pointer="1" />
           </parameter>
@@ -49061,7 +49061,7 @@ column.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="945">column number to modify</doc>
             <type name="gint" c:type="int" />
           </parameter>
-          <parameter name="value" transfer-ownership="none" gs:managed-name="value" direction="in">
+          <parameter name="value" transfer-ownership="none" gs:const="1" gs:managed-name="value" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkliststore.c" line="946">new value for the cell</doc>
             <type name="GObject.Value" c:type="GValue*" gs:is-pointer="1" />
           </parameter>
@@ -93250,7 +93250,7 @@ column.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="981">column number to modify</doc>
             <type name="gint" c:type="int" />
           </parameter>
-          <parameter name="value" transfer-ownership="none" gs:managed-name="value" direction="in">
+          <parameter name="value" transfer-ownership="none" gs:const="1" gs:managed-name="value" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="982">new value for the cell</doc>
             <type name="GObject.Value" c:type="GValue*" gs:is-pointer="1" />
           </parameter>
@@ -93264,7 +93264,7 @@ column.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="981">column number to modify</doc>
             <type name="gint" c:type="int" />
           </parameter>
-          <parameter name="value" transfer-ownership="none" gs:managed-name="value" direction="in">
+          <parameter name="value" transfer-ownership="none" gs:const="1" gs:managed-name="value" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtktreestore.c" line="982">new value for the cell</doc>
             <type name="GObject.Value" c:type="GValue*" gs:is-pointer="1" />
           </parameter>
