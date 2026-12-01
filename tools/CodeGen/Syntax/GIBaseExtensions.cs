@@ -74,8 +74,40 @@ namespace GISharp.CodeGen.Syntax
                 list = list.Add(AttributeList().AddAttributes(attr));
             }
 
+            // a member that takes a GValue (in, ref, out, a span) is low
+            // level: user code usually uses one that takes (or returns) an
+            // object, e.g. Object.SetProperty(string, object?), so it is
+            // hidden from IntelliSense (not of Value itself, which is low
+            // level anyway, or of a callback, virtual method or signal)
+            if (member.IsLowLevelGValueMember())
+            {
+                var attr = Attribute(
+                        ParseName(typeof(System.ComponentModel.EditorBrowsableAttribute).FullName!)
+                    )
+                    .AddArgumentListArguments(
+                        AttributeArgument(
+                            ParseExpression(
+                                $"{typeof(System.ComponentModel.EditorBrowsableState)}.{nameof(System.ComponentModel.EditorBrowsableState.Advanced)}"
+                            )
+                        )
+                    );
+                list = list.Add(AttributeList().AddAttributes(attr));
+            }
+
             return list;
         }
+
+        /// <summary>
+        /// Tests if a member is a function, method or constructor with a
+        /// GValue parameter (see <see cref="GetCommonAttributeLists"/>).
+        /// </summary>
+        internal static bool IsLowLevelGValueMember(this GIBase member) =>
+            member is GICallable callable and not (Callback or VirtualMethod or Signal)
+            && callable.ParentNode is not GIRegisteredType { CType: "GValue" }
+            && callable.ManagedParameters.Any(x =>
+                x.Type.TypeParameters.Prepend(x.Type)
+                    .Any(t => t.GetManagedType() == "GISharp.Lib.GObject.Value")
+            );
 
         internal static SyntaxTokenList GetCommonAccessModifiers(this GIBase member)
         {
