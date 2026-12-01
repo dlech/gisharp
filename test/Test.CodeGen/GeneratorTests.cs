@@ -18,7 +18,14 @@ namespace GISharp.Test.CodeGen
 
         // (one, since the type resolver keeps the first repository of a
         // namespace, and another name than the other tests)
-        static readonly System.Lazy<Namespace> @namespace = new(() =>
+        // (shared by the tests, since TypeResolver keeps the first repository
+        // of a namespace)
+        static readonly System.Lazy<Namespace> @namespace = new(CreateNamespace);
+
+        // a namespace of test GIR, which generating all of it changes (it
+        // marks what fails to generate, which is then not generated), so a
+        // test that does that uses its own one
+        static Namespace CreateNamespace()
         {
             var gir = XDocument.Parse(
                 """
@@ -805,7 +812,7 @@ namespace GISharp.Test.CodeGen
             var repository = new Repository(gir);
             TypeResolver.AddRepository(repository);
             return repository.Namespace;
-        });
+        }
 
         static Namespace NewNamespace() => @namespace.Value;
 
@@ -1255,9 +1262,7 @@ namespace GISharp.Test.CodeGen
         }
 
         [Test]
-        // (named to run before TestObsoleteWarningsInGeneratedCode, after
-        // which the members of a GTypeStruct have no virtual methods)
-        public void TestManagedImplementationOfUtf8StringWithLength()
+        public void TestUtf8StringWithLengthOfManagedImplementation()
         {
             var ns = NewNamespace();
             static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
@@ -1802,7 +1807,10 @@ namespace GISharp.Test.CodeGen
         [Test]
         public void TestObsoleteWarningsInGeneratedCode()
         {
-            var ns = NewNamespace();
+            // (its own one, see CreateNamespace(), after the shared one, which
+            // TypeResolver then keeps)
+            _ = NewNamespace();
+            var ns = CreateNamespace();
             var repository = (Repository)ns.ParentNode;
             foreach (var (_, unit) in repository.GetCompilationUnits())
             {
