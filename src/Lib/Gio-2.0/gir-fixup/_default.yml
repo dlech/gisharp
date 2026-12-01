@@ -186,6 +186,19 @@
     - OutputStreamClass
     - OutputStreamSpliceFlags
     - OutputVector
+    - Resource
+    - resource_error_quark
+    - resource_load
+    - ResourceError
+    - ResourceFlags
+    - ResourceLookupFlags
+    - resources_enumerate_children
+    - resources_get_info
+    - resources_has_children
+    - resources_lookup_data
+    - resources_open_stream
+    - resources_register
+    - resources_unregister
     - Seekable
     - SeekableIface
     - SimpleAction

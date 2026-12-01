@@ -1,0 +1,28 @@
+### Resources ###
+
+# the g_resources_*() functions, which act on all registered resources (e.g.
+# g_resources_register() of a GResource, and g_resources_lookup_data() of a
+# path in any of them), are the static class Resources (Resources.Register(),
+# Resources.LookupData()), as in C, not static methods of Resource, which has
+# instance methods of the same names (g_resource_lookup_data())
+- !add-element
+  xml: <gs:static-class name="Resources" />
+  xpath: gi:repository/gi:namespace
+- !move-element
+  xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'resources_')]
+  new-parent-xpath: gi:repository/gi:namespace/gs:static-class[@name='Resources']
+- !change-attribute
+  name: name
+  regex: resources_(.*)
+  replace: $1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Resources']/gi:function
+
+# the flags of a resource are GResourceFlags, not a guint32
+- !set-attribute
+  name: name
+  value: ResourceFlags
+  xpath: gi:repository/gi:namespace/gi:record[@name='Resource']/gi:method[@name='get_info']/gi:parameters/gi:parameter[@name='flags']/gi:type
+- !set-attribute
+  name: name
+  value: ResourceFlags
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Resources']/gi:function[@name='get_info']/gi:parameters/gi:parameter[@name='flags']/gi:type
