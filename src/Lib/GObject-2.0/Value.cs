@@ -571,14 +571,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Converts a <see cref="bool"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(bool value)
-        {
-            return new Value(GType.Boolean, value);
-        }
-
-        /// <summary>
         /// Converts a <see cref="Value"/> to a <see cref="sbyte"/>.
         /// </summary>
         public static explicit operator sbyte(Value value)
@@ -591,14 +583,6 @@ namespace GISharp.Lib.GObject
             {
                 throw new InvalidCastException("Cannot cast to sbyte", ex);
             }
-        }
-
-        /// <summary>
-        /// Converts a <see cref="sbyte"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(sbyte value)
-        {
-            return new Value(GType.Char, value);
         }
 
         /// <summary>
@@ -617,14 +601,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Converts a <see cref="byte"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(byte value)
-        {
-            return new Value(GType.UChar, value);
-        }
-
-        /// <summary>
         /// Converts a <see cref="Value"/> to a <see cref="int"/>.
         /// </summary>
         public static explicit operator int(Value value)
@@ -637,14 +613,6 @@ namespace GISharp.Lib.GObject
             {
                 throw new InvalidCastException("Cannot cast to int", ex);
             }
-        }
-
-        /// <summary>
-        /// Converts a <see cref="int"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(int value)
-        {
-            return new Value(GType.Int, value);
         }
 
         /// <summary>
@@ -663,14 +631,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Converts a <see cref="uint"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(uint value)
-        {
-            return new Value(GType.UInt, value);
-        }
-
-        /// <summary>
         /// Converts a <see cref="Value"/> to a <see cref="long"/>.
         /// </summary>
         public static explicit operator long(Value value)
@@ -683,14 +643,6 @@ namespace GISharp.Lib.GObject
             {
                 throw new InvalidCastException("Cannot cast to long", ex);
             }
-        }
-
-        /// <summary>
-        /// Converts a <see cref="long"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(long value)
-        {
-            return new Value(GType.Int64, value);
         }
 
         /// <summary>
@@ -709,14 +661,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Converts a <see cref="ulong"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(ulong value)
-        {
-            return new Value(GType.UInt64, value);
-        }
-
-        /// <summary>
         /// Converts a <see cref="Value"/> to a <see cref="CLong"/>.
         /// </summary>
         public static explicit operator CLong(Value value)
@@ -729,14 +673,6 @@ namespace GISharp.Lib.GObject
             {
                 throw new InvalidCastException("Cannot cast to CLong", ex);
             }
-        }
-
-        /// <summary>
-        /// Converts a <see cref="CLong"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(CLong value)
-        {
-            return new Value(GType.Long, value);
         }
 
         /// <summary>
@@ -755,14 +691,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Converts a <see cref="CULong"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(CULong value)
-        {
-            return new Value(GType.ULong, value);
-        }
-
-        /// <summary>
         /// Converts a <see cref="Value"/> to a <see cref="float"/>.
         /// </summary>
         public static explicit operator float(Value value)
@@ -775,14 +703,6 @@ namespace GISharp.Lib.GObject
             {
                 throw new InvalidCastException("Cannot cast to float", ex);
             }
-        }
-
-        /// <summary>
-        /// Converts a <see cref="float"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(float value)
-        {
-            return new Value(GType.Float, value);
         }
 
         /// <summary>
@@ -801,14 +721,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Converts a <see cref="double"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(double value)
-        {
-            return new Value(GType.Double, value);
-        }
-
-        /// <summary>
         /// Converts a <see cref="Value"/> to a <see cref="IntPtr"/>.
         /// </summary>
         public static explicit operator IntPtr(Value value)
@@ -821,14 +733,6 @@ namespace GISharp.Lib.GObject
             {
                 throw new InvalidCastException("Cannot cast to IntPtr", ex);
             }
-        }
-
-        /// <summary>
-        /// Converts a <see cref="IntPtr"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(IntPtr value)
-        {
-            return new Value(GType.Pointer, value);
         }
 
         /// <summary>
@@ -847,14 +751,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Converts a <see cref="Object"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(Object value)
-        {
-            return new Value(value.GetGType(), value);
-        }
-
-        /// <summary>
         /// Converts a <see cref="Value"/> to a <see cref="string"/>.
         /// </summary>
         public static explicit operator string?(Value value)
@@ -867,14 +763,6 @@ namespace GISharp.Lib.GObject
             {
                 throw new InvalidCastException("Cannot cast to string", ex);
             }
-        }
-
-        /// <summary>
-        /// Converts a <see cref="string"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(string? value)
-        {
-            return new Value(GType.String, value);
         }
 
         /// <summary>
@@ -893,14 +781,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Converts a <see cref="ParamSpec"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(ParamSpec value)
-        {
-            return new Value(value.GetGType(), value);
-        }
-
-        /// <summary>
         /// Converts a <see cref="Value"/> to a <see cref="Boxed"/>.
         /// </summary>
         public static explicit operator Boxed?(Value value)
@@ -913,14 +793,6 @@ namespace GISharp.Lib.GObject
             {
                 throw new InvalidCastException("Cannot cast to Boxed", ex);
             }
-        }
-
-        /// <summary>
-        /// Converts a <see cref="Boxed"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(Boxed value)
-        {
-            return new Value(value.GetGType(), value);
         }
 
         /// <summary>
@@ -939,14 +811,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Converts a <see cref="GType"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(GType value)
-        {
-            return new Value(GType.Type, value);
-        }
-
-        /// <summary>
         /// Converts a <see cref="Value"/> to a <see cref="Variant"/>.
         /// </summary>
         public static explicit operator Variant?(Value value)
@@ -959,14 +823,6 @@ namespace GISharp.Lib.GObject
             {
                 throw new InvalidCastException("Cannot cast to Variant", ex);
             }
-        }
-
-        /// <summary>
-        /// Converts a <see cref="Variant"/> to a <see cref="Value"/>.
-        /// </summary>
-        public static explicit operator Value(Variant? value)
-        {
-            return new Value(GType.Variant, value);
         }
 
         readonly partial void CheckGetBooleanArgs()
@@ -1446,6 +1302,10 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Creates a new <see cref="Value"/> instance.
         /// </summary>
+        /// <remarks>
+        /// The caller owns the value, which it must <see cref="Unset"/> (once,
+        /// not also a copy of it).
+        /// </remarks>
         /// <param name="type">
         /// A GObject type.
         /// </param>

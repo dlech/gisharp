@@ -26,8 +26,9 @@ namespace GISharp.Test.Gtk
                 text.Set(rows[i]);
                 store.SetValue(iter, 0, in text);
                 text.Unset();
-                var number = (Value)i;
+                var number = new Value(GType.Int, i);
                 store.SetValue(iter, 1, in number);
+                number.Unset();
             }
             return store;
         }
