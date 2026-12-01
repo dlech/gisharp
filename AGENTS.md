@@ -4,6 +4,8 @@
 
 - The .NET SDK matching `GISharpTargetFramework` in `Directory.Build.props`.
 - The GLib/GTK runtime libraries for running tests (installed with the `-dev` packages).
+- `glib-compile-resources` for building `samples/WidgetFactory` (in
+  `libglib2.0-dev-bin` on Debian/Ubuntu, which `libgtk-4-dev` pulls in).
 - The GIR XML files (`/usr/share/gir-1.0/*.gir`) of all libraries in `src/Lib` (and
   their includes) for regenerating bindings. They are in the `-dev` packages (e.g.
   `gir1.2-glib-2.0-dev`, `libgtk-4-dev` on Debian/Ubuntu); typelibs alone are not enough.
@@ -43,6 +45,16 @@
 - `GObject.Object` proxies use toggle references, qdata and GC handles across threads.
   Read the comments in `Object.cs` before changing its constructor, `Dispose` or
   `GetInstance`.
+
+## Samples (`samples/`)
+
+- `samples/WidgetFactory` is a C# port of GTK's widget-factory demo. It is
+  LGPL-2.0-or-later (its own `COPYING`), as the GTK code it is ported from,
+  unlike the rest of the repository (MIT); `data/` is GTK's, unchanged but
+  `widget-factory.gresource.xml` (no `xml-stripblanks`, which needs `xmllint`,
+  and wrapped differently).
+- Run it with `dotnet run --project samples/WidgetFactory`;
+  `GTK_DEBUG_AUTO_QUIT=1` quits after half a second.
 
 ## Conventions
 

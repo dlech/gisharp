@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    A C# port of GTK's widget-factory demo. It is LGPL-2.0-or-later (see
+    COPYING), as the GTK demo it is ported from, unlike the rest of GISharp.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(GISharpTargetFramework)</TargetFramework>
+    <RootNamespace>GISharp.Samples.WidgetFactory</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <!-- (the demo uses deprecated widgets on purpose, as GTK's does) -->
+    <NoWarn>$(NoWarn);CS0612;CS0618</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Runtime\Runtime.csproj" />
+    <ProjectReference Include="..\..\src\Lib\GLib-2.0\GLib-2.0.csproj" />
+    <ProjectReference Include="..\..\src\Lib\GObject-2.0\GObject-2.0.csproj" />
+    <ProjectReference Include="..\..\src\Lib\Gio-2.0\Gio-2.0.csproj" />
+    <ProjectReference Include="..\..\src\Lib\GdkPixbuf-2.0\GdkPixbuf-2.0.csproj" />
+    <ProjectReference Include="..\..\src\Lib\Gdk-4.0\Gdk-4.0.csproj" />
+    <ProjectReference Include="..\..\src\Lib\Gtk-4.0\Gtk-4.0.csproj" />
+  </ItemGroup>
+
+  <!-- the resources (data/), compiled into a GResource and embedded -->
+  <ItemGroup>
+    <GResourceInput Include="data\**\*" />
+  </ItemGroup>
+  <!-- (in a target: IntermediateOutputPath is set after the project's own
+       properties are evaluated, by the SDK's targets) -->
+  <Target Name="SetGResourceFile">
+    <PropertyGroup>
+      <GResourceFile>$(IntermediateOutputPath)widget-factory.gresource</GResourceFile>
+    </PropertyGroup>
+  </Target>
+  <Target
+    Name="CompileGResource"
+    BeforeTargets="BeforeBuild"
+    DependsOnTargets="SetGResourceFile"
+    Inputs="@(GResourceInput)"
+    Outputs="$(GResourceFile)"
+  >
+    <!-- (before PrepareForBuild, which makes it, on a clean build) -->
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <Exec Command="glib-compile-resources --sourcedir=data --target=&quot;$(GResourceFile)&quot; data/widget-factory.gresource.xml" />
+  </Target>
+  <Target
+    Name="EmbedGResource"
+    BeforeTargets="BeforeBuild"
+    AfterTargets="CompileGResource"
+    DependsOnTargets="SetGResourceFile"
+  >
+    <ItemGroup>
+      <EmbeddedResource Include="$(GResourceFile)" LogicalName="widget-factory.gresource" />
+      <!-- (so that a clean deletes it) -->
+      <FileWrites Include="$(GResourceFile)" />
+    </ItemGroup>
+  </Target>
+</Project>

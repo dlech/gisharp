@@ -2,6 +2,9 @@
   <Folder Name="/Solution Items/">
     <File Path="girfixup-file-format.md" />
   </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/WidgetFactory/WidgetFactory.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Analyzers/Analyzers.csproj" />
     <Project Path="src/Runtime/Runtime.csproj" />
