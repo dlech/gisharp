@@ -281,10 +281,6 @@ the value knows what type it’s meant to store.
 <param name="gType">
 type the <see cref="Value"/> should hold values of
 </param>
-<returns>
-the <see cref="Value"/> structure that has been
-  passed in
-</returns>
 </member>
 
 <member name='Value.Init(GISharp.Lib.GObject.TypeInstance)'>
@@ -314,9 +310,6 @@ Clears the current value in this instance and resets it to the initial value
 (as if the value had just been initialized using
 <see cref="Value.Init(GISharp.Runtime.GType)"/>).
 </summary>
-<returns>
-the <see cref="Value"/> structure that has been passed in
-</returns>
 </member>
 
 <member name='Value.Set(GISharp.Lib.GObject.TypeInstance?)'>

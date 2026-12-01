@@ -36,7 +36,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="DropTarget.xmldoc" path="declaration/member[@name='DropTarget.Value']/*" />
         [GISharp.Runtime.GPropertyAttribute("value")]
-        public ref readonly GISharp.Lib.GObject.Value Value { get => ref GetValue(); }
+        public object? Value { get => GetValue(); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -364,15 +364,15 @@ namespace GISharp.Lib.Gtk
         GISharp.Lib.Gtk.DropTarget.UnmanagedStruct* self);
         partial void CheckGetValueArgs();
 
-        private ref readonly GISharp.Lib.GObject.Value GetValue()
+        private object? GetValue()
         {
             CheckGetValueArgs();
             var self_ = (GISharp.Lib.Gtk.DropTarget.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gtk_drop_target_get_value(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(ret_);
+            var ret = ret_ is null ? null : ret_->Get();
             System.GC.KeepAlive(this);
-            return ref ret;
+            return ret;
         }
 
         /// <summary>

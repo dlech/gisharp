@@ -61,7 +61,7 @@ namespace GISharp.Lib.GObject
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.DefaultValue']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
-        public ref readonly GISharp.Lib.GObject.Value DefaultValue { get => ref GetDefaultValue(); }
+        public object? DefaultValue { get => GetDefaultValue(); }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.Name']/*" />
         public string Name { get => GetName(); }
@@ -180,15 +180,15 @@ namespace GISharp.Lib.GObject
         partial void CheckGetDefaultValueArgs();
 
         [GISharp.Runtime.SinceAttribute("2.38")]
-        private ref readonly GISharp.Lib.GObject.Value GetDefaultValue()
+        private object? GetDefaultValue()
         {
             CheckGetDefaultValueArgs();
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_param_spec_get_default_value(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(ret_);
+            var ret = ret_ is null ? null : ret_->Get();
             System.GC.KeepAlive(this);
-            return ref ret;
+            return ret;
         }
 
         /// <summary>

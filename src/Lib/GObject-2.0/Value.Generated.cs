@@ -1067,7 +1067,7 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Value" type="GValue*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none skip:1 direction:in */
         private static extern GISharp.Lib.GObject.Value* g_value_init(
         /* <type name="Value" type="GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -1078,17 +1078,15 @@ namespace GISharp.Lib.GObject
         partial void CheckInitArgs(GISharp.Runtime.GType gType);
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Init(GISharp.Runtime.GType)']/*" />
-        public ref readonly GISharp.Lib.GObject.Value Init(GISharp.Runtime.GType gType)
+        public void Init(GISharp.Runtime.GType gType)
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
                 CheckInitArgs(gType);
                 var value_ = this_;
                 var gType_ = (GISharp.Runtime.GType)gType;
-                var ret_ = g_value_init(value_,gType_);
+                g_value_init(value_, gType_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(ret_);
-                return ref ret;
             }
         }
 
@@ -1116,7 +1114,7 @@ namespace GISharp.Lib.GObject
         [GISharp.Runtime.SinceAttribute("2.42")]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none skip:1 direction:in */
         private static extern void g_value_init_from_instance(
         /* <type name="Value" type="GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -1180,7 +1178,7 @@ namespace GISharp.Lib.GObject
         /// </returns>
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="Value" type="GValue*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none skip:1 direction:in */
         private static extern GISharp.Lib.GObject.Value* g_value_reset(
         /* <type name="Value" type="GValue*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -1188,16 +1186,14 @@ namespace GISharp.Lib.GObject
         partial void CheckResetArgs();
 
         /// <include file="Value.xmldoc" path="declaration/member[@name='Value.Reset()']/*" />
-        public ref readonly GISharp.Lib.GObject.Value Reset()
+        public void Reset()
         {
             fixed (GISharp.Lib.GObject.Value* this_ = &this)
             {
                 CheckResetArgs();
                 var value_ = this_;
-                var ret_ = g_value_reset(value_);
+                g_value_reset(value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(ret_);
-                return ref ret;
             }
         }
 

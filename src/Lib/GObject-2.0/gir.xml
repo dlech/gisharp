@@ -9495,7 +9495,7 @@ the value knows what type it’s meant to store.
   g_value_unset (&amp;value);
 ```</doc>
         <source-position filename="gobject/gvalue.h" line="153" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" skip="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="gobject/gvalue.c" line="90">the [struct@GObject.Value] structure that has been
   passed in</doc>
           <type name="Value" c:type="GValue*" gs:is-pointer="1" />
@@ -9528,7 +9528,7 @@ Note: The @value will be initialised with the exact type of
 [type@GObject.Type] (such as a parent class type), you need to manually call
 [method@GObject.Value.init] and [method@GObject.Value.set_instance].</doc>
         <source-position filename="gobject/gvalue.h" line="166" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" skip="1" gs:managed-name="ret" direction="in">
           <type name="none" c:type="void" />
         </return-value>
         <parameters>
@@ -9573,7 +9573,7 @@ This is an internal function introduced mainly for C marshallers.</doc>
 (as if the value had just been initialized using
 [method@GObject.Value.init]).</doc>
         <source-position filename="gobject/gvalue.h" line="159" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" skip="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="gobject/gvalue.c" line="164">the [struct@GObject.Value] structure that has been passed in</doc>
           <type name="Value" c:type="GValue*" gs:is-pointer="1" />
         </return-value>

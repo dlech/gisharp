@@ -232,7 +232,7 @@ namespace GISharp.Test.GObject
                     Is.EqualTo(TestObjectPropertiesBase.BoolValuePropertyBlurb)
                 );
                 Assert.That(
-                    basePspec.DefaultValue.Get(),
+                    basePspec.DefaultValue,
                     Is.EqualTo(TestObjectPropertiesBase.BoolValuePropertyDefaultValue)
                 );
             }
@@ -256,7 +256,7 @@ namespace GISharp.Test.GObject
                 Is.EqualTo(TestObjectPropertiesBase.BoolValuePropertyBlurb)
             );
             Assert.That(
-                subPspec.DefaultValue.Get(),
+                subPspec.DefaultValue,
                 Is.EqualTo(TestObjectPropertiesBase.BoolValuePropertyDefaultValue)
             );
         }
