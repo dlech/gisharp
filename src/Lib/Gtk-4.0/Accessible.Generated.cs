@@ -635,6 +635,7 @@ namespace GISharp.Lib.Gtk
         /// <param name="values">
         /// an array of `GValues`, one for each property
         /// </param>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -658,6 +659,7 @@ namespace GISharp.Lib.Gtk
         static partial void CheckUpdatePropertyArgs(this GISharp.Lib.Gtk.IAccessible self, System.ReadOnlySpan<GISharp.Lib.Gtk.AccessibleProperty> properties, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values);
 
         /// <include file="Accessible.xmldoc" path="declaration/member[@name='Accessible.UpdateProperty(GISharp.Lib.Gtk.IAccessible,System.ReadOnlySpan&lt;GISharp.Lib.Gtk.AccessibleProperty&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public static void UpdateProperty(this GISharp.Lib.Gtk.IAccessible self, System.ReadOnlySpan<GISharp.Lib.Gtk.AccessibleProperty> properties, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values)
         {
             fixed (GISharp.Lib.GObject.Value* valuesData_ = values)
@@ -701,6 +703,7 @@ namespace GISharp.Lib.Gtk
         /// <param name="values">
         /// an array of `GValues`, one for each relation
         /// </param>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -724,6 +727,7 @@ namespace GISharp.Lib.Gtk
         static partial void CheckUpdateRelationArgs(this GISharp.Lib.Gtk.IAccessible self, System.ReadOnlySpan<GISharp.Lib.Gtk.AccessibleRelation> relations, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values);
 
         /// <include file="Accessible.xmldoc" path="declaration/member[@name='Accessible.UpdateRelation(GISharp.Lib.Gtk.IAccessible,System.ReadOnlySpan&lt;GISharp.Lib.Gtk.AccessibleRelation&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public static void UpdateRelation(this GISharp.Lib.Gtk.IAccessible self, System.ReadOnlySpan<GISharp.Lib.Gtk.AccessibleRelation> relations, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values)
         {
             fixed (GISharp.Lib.GObject.Value* valuesData_ = values)
@@ -767,6 +771,7 @@ namespace GISharp.Lib.Gtk
         /// <param name="values">
         /// an array of `GValues`, one for each state
         /// </param>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -790,6 +795,7 @@ namespace GISharp.Lib.Gtk
         static partial void CheckUpdateStateArgs(this GISharp.Lib.Gtk.IAccessible self, System.ReadOnlySpan<GISharp.Lib.Gtk.AccessibleState> states, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values);
 
         /// <include file="Accessible.xmldoc" path="declaration/member[@name='Accessible.UpdateState(GISharp.Lib.Gtk.IAccessible,System.ReadOnlySpan&lt;GISharp.Lib.Gtk.AccessibleState&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public static void UpdateState(this GISharp.Lib.Gtk.IAccessible self, System.ReadOnlySpan<GISharp.Lib.Gtk.AccessibleState> states, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values)
         {
             fixed (GISharp.Lib.GObject.Value* valuesData_ = values)

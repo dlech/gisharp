@@ -490,6 +490,7 @@ namespace GISharp.Lib.Gtk
         /// </param>
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -511,6 +512,7 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.CellGetProperty(GISharp.Lib.Gtk.CellRenderer,string,GISharp.Lib.GObject.Value)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void CellGetProperty(GISharp.Lib.Gtk.CellRenderer renderer, string propertyName, ref GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
@@ -553,6 +555,7 @@ namespace GISharp.Lib.Gtk
         /// </param>
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -574,6 +577,7 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.CellSetProperty(GISharp.Lib.Gtk.CellRenderer,string,GISharp.Lib.GObject.Value)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void CellSetProperty(GISharp.Lib.Gtk.CellRenderer renderer, string propertyName, in GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)

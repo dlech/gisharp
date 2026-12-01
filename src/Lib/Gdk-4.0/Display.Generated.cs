@@ -457,6 +457,7 @@ namespace GISharp.Lib.Gdk
         /// %TRUE if the setting existed and a value was stored
         ///   in @value, %FALSE otherwise
         /// </returns>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -473,6 +474,7 @@ namespace GISharp.Lib.Gdk
         partial void CheckGetSettingArgs(string name, ref GISharp.Lib.GObject.Value value);
 
         /// <include file="Display.xmldoc" path="declaration/member[@name='Display.GetSetting(string,GISharp.Lib.GObject.Value)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public bool GetSetting(string name, ref GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)

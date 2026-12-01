@@ -710,6 +710,7 @@ namespace GISharp.Lib.Gdk
         /// <param name="value">
         /// a `GValue` to set
         /// </param>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -723,6 +724,7 @@ namespace GISharp.Lib.Gdk
         partial void CheckSetArgs(in GISharp.Lib.GObject.Value value);
 
         /// <include file="Clipboard.xmldoc" path="declaration/member[@name='Clipboard.Set(GISharp.Lib.GObject.Value)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void Set(in GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)

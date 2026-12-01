@@ -337,6 +337,7 @@ namespace GISharp.Lib.GObject
         /// <param name="invocationHint">
         /// a context-dependent invocation hint
         /// </param>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -361,6 +362,7 @@ namespace GISharp.Lib.GObject
         partial void CheckInvokeArgs(ref GISharp.Lib.GObject.Value returnValue, System.ReadOnlySpan<GISharp.Lib.GObject.Value> paramValues, System.IntPtr invocationHint);
 
         /// <include file="Closure.xmldoc" path="declaration/member[@name='Closure.Invoke(GISharp.Lib.GObject.Value,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;,System.IntPtr)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void Invoke(ref GISharp.Lib.GObject.Value returnValue, System.ReadOnlySpan<GISharp.Lib.GObject.Value> paramValues, System.IntPtr invocationHint)
         {
             fixed (GISharp.Lib.GObject.Value* paramValuesData_ = paramValues)

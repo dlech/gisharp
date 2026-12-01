@@ -444,6 +444,7 @@ namespace GISharp.Lib.Gtk
         /// </param>
         [System.ObsoleteAttribute("Use [class@Gtk.TreeListModel] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -478,6 +479,7 @@ namespace GISharp.Lib.Gtk
         /// <include file="TreeStore.xmldoc" path="declaration/member[@name='TreeStore.InsertWithValues(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreeIter?,int,System.ReadOnlySpan&lt;int&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)']/*" />
         [System.ObsoleteAttribute("Use [class@Gtk.TreeListModel] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void InsertWithValues(out GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreeIter? parent, int position, System.ReadOnlySpan<int> columns, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values)
         {
             fixed (GISharp.Lib.GObject.Value* valuesData_ = values)
@@ -956,6 +958,7 @@ namespace GISharp.Lib.Gtk
         /// </param>
         [System.ObsoleteAttribute("Use [class@Gtk.TreeListModel] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -977,6 +980,7 @@ namespace GISharp.Lib.Gtk
         /// <include file="TreeStore.xmldoc" path="declaration/member[@name='TreeStore.SetValue(GISharp.Lib.Gtk.TreeIter,int,GISharp.Lib.GObject.Value)']/*" />
         [System.ObsoleteAttribute("Use [class@Gtk.TreeListModel] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void SetValue(in GISharp.Lib.Gtk.TreeIter iter, int column, in GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
@@ -1021,6 +1025,7 @@ namespace GISharp.Lib.Gtk
         /// </param>
         [System.ObsoleteAttribute("Use [class@Gtk.TreeListModel] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -1049,6 +1054,7 @@ namespace GISharp.Lib.Gtk
         /// <include file="TreeStore.xmldoc" path="declaration/member[@name='TreeStore.Set(GISharp.Lib.Gtk.TreeIter,System.ReadOnlySpan&lt;int&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)']/*" />
         [System.ObsoleteAttribute("Use [class@Gtk.TreeListModel] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void Set(in GISharp.Lib.Gtk.TreeIter iter, System.ReadOnlySpan<int> columns, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values)
         {
             fixed (GISharp.Lib.GObject.Value* valuesData_ = values)

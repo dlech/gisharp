@@ -56,6 +56,7 @@ namespace GISharp.Lib.Gtk
         /// <param name="value">
         /// an uninitialized `GValue`
         /// </param>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -69,6 +70,7 @@ namespace GISharp.Lib.Gtk
         static partial void CheckInitValueArgs(this GISharp.Lib.Gtk.AccessibleState state, ref GISharp.Lib.GObject.Value value);
 
         /// <include file="AccessibleState.xmldoc" path="declaration/member[@name='AccessibleStateExtensions.InitValue(GISharp.Lib.Gtk.AccessibleState,GISharp.Lib.GObject.Value)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public static void InitValue(this GISharp.Lib.Gtk.AccessibleState state, ref GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)

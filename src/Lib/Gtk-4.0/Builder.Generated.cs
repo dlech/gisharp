@@ -1343,6 +1343,7 @@ namespace GISharp.Lib.Gtk
         /// <returns>
         /// %TRUE on success
         /// </returns>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none skip:1 direction:in */
@@ -1365,6 +1366,7 @@ namespace GISharp.Lib.Gtk
         partial void CheckValueFromStringArgs(GISharp.Lib.GObject.ParamSpec pspec, string @string);
 
         /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.ValueFromString(GISharp.Lib.GObject.ParamSpec,string,GISharp.Lib.GObject.Value)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void ValueFromString(GISharp.Lib.GObject.ParamSpec pspec, string @string, out GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
@@ -1433,6 +1435,7 @@ namespace GISharp.Lib.Gtk
         /// <returns>
         /// %TRUE on success
         /// </returns>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none skip:1 direction:in */
@@ -1455,6 +1458,7 @@ namespace GISharp.Lib.Gtk
         partial void CheckValueFromStringTypeArgs(GISharp.Runtime.GType type, string @string);
 
         /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.ValueFromStringType(GISharp.Runtime.GType,string,GISharp.Lib.GObject.Value)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void ValueFromStringType(GISharp.Runtime.GType type, string @string, out GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)

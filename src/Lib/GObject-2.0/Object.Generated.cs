@@ -769,6 +769,7 @@ System.IntPtr data);
         /// <param name="value">
         /// return location for the property value
         /// </param>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -785,6 +786,7 @@ System.IntPtr data);
         partial void CheckGetPropertyArgs(string propertyName, ref GISharp.Lib.GObject.Value value);
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.GetProperty(string,GISharp.Lib.GObject.Value)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void GetProperty(string propertyName, ref GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
@@ -851,6 +853,7 @@ System.IntPtr data);
         /// the values of each property to get
         /// </param>
         [GISharp.Runtime.SinceAttribute("2.54")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -875,6 +878,7 @@ System.IntPtr data);
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.GetProperties(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Utf8&gt;,System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)']/*" />
         [GISharp.Runtime.SinceAttribute("2.54")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void GetProperties(GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8> names, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values)
         {
             fixed (GISharp.Lib.GObject.Value* valuesData_ = values)
@@ -1417,6 +1421,7 @@ System.IntPtr data);
         /// <param name="value">
         /// the value
         /// </param>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
@@ -1433,6 +1438,7 @@ System.IntPtr data);
         partial void CheckSetPropertyArgs(string propertyName, in GISharp.Lib.GObject.Value value);
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.SetProperty(string,GISharp.Lib.GObject.Value)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void SetProperty(string propertyName, in GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)

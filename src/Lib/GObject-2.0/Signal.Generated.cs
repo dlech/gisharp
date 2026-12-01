@@ -38,6 +38,7 @@ namespace GISharp.Lib.GObject
         /// standard #GSignalAccumulator result
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.28")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -80,6 +81,7 @@ namespace GISharp.Lib.GObject
         /// standard #GSignalAccumulator result
         /// </returns>
         [GISharp.Runtime.SinceAttribute("2.4")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -401,6 +403,7 @@ namespace GISharp.Lib.GObject
         /// store the return value of the signal emission. This must be provided if the
         /// specified signal returns a value, but may be ignored otherwise.
         /// </param>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */

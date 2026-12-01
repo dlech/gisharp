@@ -141,6 +141,7 @@ GISharp.Runtime.GType fundamentalType);
             return ret;
         }
 
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -151,6 +152,7 @@ GISharp.Lib.GObject.Value* value);
         static partial void CheckCheckValueArgs(in GISharp.Lib.GObject.Value value);
 
         /// <include file="TypeExtensions.xmldoc" path="declaration/member[@name='TypeExtensions.CheckValue(GISharp.Lib.GObject.Value)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public static bool CheckValue(in GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
@@ -163,6 +165,7 @@ GISharp.Lib.GObject.Value* value);
             }
         }
 
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -176,6 +179,7 @@ GISharp.Runtime.GType type);
         static partial void CheckCheckValueHoldsArgs(in GISharp.Lib.GObject.Value value, GISharp.Runtime.GType type);
 
         /// <include file="TypeExtensions.xmldoc" path="declaration/member[@name='TypeExtensions.CheckValueHolds(GISharp.Lib.GObject.Value,GISharp.Runtime.GType)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public static bool CheckValueHolds(in GISharp.Lib.GObject.Value value, GISharp.Runtime.GType type)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)

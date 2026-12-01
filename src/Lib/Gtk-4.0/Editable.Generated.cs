@@ -137,6 +137,7 @@ namespace GISharp.Lib.Gtk
         /// <returns>
         /// %TRUE if the property was found
         /// </returns>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -156,6 +157,7 @@ namespace GISharp.Lib.Gtk
         static partial void CheckDelegateGetPropertyArgs(GISharp.Lib.GObject.Object @object, uint propId, ref GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec);
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditable.DelegateGetProperty(GISharp.Lib.GObject.Object,uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public static bool DelegateGetProperty(GISharp.Lib.GObject.Object @object, uint propId, ref GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
@@ -198,6 +200,7 @@ namespace GISharp.Lib.Gtk
         /// <returns>
         /// %TRUE if the property was found
         /// </returns>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -217,6 +220,7 @@ namespace GISharp.Lib.Gtk
         static partial void CheckDelegateSetPropertyArgs(GISharp.Lib.GObject.Object @object, uint propId, in GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec);
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditable.DelegateSetProperty(GISharp.Lib.GObject.Object,uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public static bool DelegateSetProperty(GISharp.Lib.GObject.Object @object, uint propId, in GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)

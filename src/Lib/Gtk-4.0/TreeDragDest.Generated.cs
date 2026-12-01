@@ -84,6 +84,7 @@ namespace GISharp.Lib.Gtk
         /// </returns>
         [System.ObsoleteAttribute("Use list models instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -102,6 +103,7 @@ namespace GISharp.Lib.Gtk
         /// <include file="TreeDragDest.xmldoc" path="declaration/member[@name='TreeDragDest.DragDataReceived(GISharp.Lib.Gtk.ITreeDragDest,GISharp.Lib.Gtk.TreePath,GISharp.Lib.GObject.Value)']/*" />
         [System.ObsoleteAttribute("Use list models instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public static bool DragDataReceived(this GISharp.Lib.Gtk.ITreeDragDest dragDest, GISharp.Lib.Gtk.TreePath dest, in GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
@@ -139,6 +141,7 @@ namespace GISharp.Lib.Gtk
         /// </returns>
         [System.ObsoleteAttribute("Use list models instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
@@ -157,6 +160,7 @@ namespace GISharp.Lib.Gtk
         /// <include file="TreeDragDest.xmldoc" path="declaration/member[@name='TreeDragDest.RowDropPossible(GISharp.Lib.Gtk.ITreeDragDest,GISharp.Lib.Gtk.TreePath,GISharp.Lib.GObject.Value)']/*" />
         [System.ObsoleteAttribute("Use list models instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public static bool RowDropPossible(this GISharp.Lib.Gtk.ITreeDragDest dragDest, GISharp.Lib.Gtk.TreePath destPath, in GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)

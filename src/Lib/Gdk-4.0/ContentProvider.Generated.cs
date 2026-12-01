@@ -98,6 +98,7 @@ namespace GISharp.Lib.Gdk
         /// <returns>
         /// a new `GdkContentProvider`
         /// </returns>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="ContentProvider" type="GdkContentProvider*" is-pointer="1" /> */
         /* transfer-ownership:full direction:in */
@@ -107,6 +108,7 @@ namespace GISharp.Lib.Gdk
         GISharp.Lib.GObject.Value* value);
         static partial void CheckNewForValueArgs(in GISharp.Lib.GObject.Value value);
 
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         static GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* NewForValue(in GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
@@ -119,6 +121,7 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <include file="ContentProvider.xmldoc" path="declaration/member[@name='ContentProvider.ContentProvider(GISharp.Lib.GObject.Value)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public ContentProvider(in GISharp.Lib.GObject.Value value) : this((System.IntPtr)NewForValue(value), GISharp.Runtime.Transfer.Full)
         {
         }
@@ -262,6 +265,7 @@ namespace GISharp.Lib.Gdk
         /// %TRUE if the value was set successfully. Otherwise
         ///   @error will be set to describe the failure.
         /// </returns>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none skip:1 direction:in */
@@ -278,6 +282,7 @@ namespace GISharp.Lib.Gdk
         partial void CheckGetValueArgs(ref GISharp.Lib.GObject.Value value);
 
         /// <include file="ContentProvider.xmldoc" path="declaration/member[@name='ContentProvider.GetValue(GISharp.Lib.GObject.Value)']/*" />
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         public void GetValue(ref GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
