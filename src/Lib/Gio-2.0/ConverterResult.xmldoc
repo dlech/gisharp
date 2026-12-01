@@ -1,0 +1,33 @@
+<declaration>
+
+<member name='ConverterResult.Error'>
+<summary>
+There was an error during conversion.
+</summary>
+</member>
+
+<member name='ConverterResult.Converted'>
+<summary>
+Some data was consumed or produced
+</summary>
+</member>
+
+<member name='ConverterResult.Finished'>
+<summary>
+The conversion is finished
+</summary>
+</member>
+
+<member name='ConverterResult.Flushed'>
+<summary>
+Flushing is finished
+</summary>
+</member>
+
+<member name='ConverterResult'>
+<summary>
+Results returned from <see cref="Converter.Convert(GISharp.Lib.Gio.IConverter,System.ReadOnlySpan{byte},System.Span{byte},GISharp.Lib.Gio.ConverterFlags,out int,out int)"/>.
+</summary>
+</member>
+
+</declaration>

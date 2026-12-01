@@ -1,0 +1,315 @@
+<declaration>
+
+<member name='IConverter'>
+<summary>
+`GConverter` is an interface for streaming conversions.
+</summary>
+<remarks>
+<para>
+`GConverter` is implemented by objects that convert
+binary data in various ways. The conversion can be
+stateful and may fail at any place.
+</para>
+<para>
+Some example conversions are: character set conversion,
+compression, decompression and regular expression
+replace.
+</para>
+</remarks>
+</member>
+
+<member name='IConverterImplementation.DoConvert(System.ReadOnlySpan&lt;byte&gt;,System.Span&lt;byte&gt;,GISharp.Lib.Gio.ConverterFlags,int,int)'>
+<summary>
+This is the main operation used when converting data. It is to be called
+multiple times in a loop, and each time it will do some work, i.e.
+producing some output (in <paramref name="outbuf"/>) or consuming some input (from <paramref name="inbuf"/>) or
+both. If its not possible to do any work an error is returned.
+</summary>
+<remarks>
+<para>
+Note that a single call may not consume all input (or any input at all).
+Also a call may produce output even if given no input, due to state stored
+in the converter producing output.
+</para>
+<para>
+If any data was either produced or consumed, and then an error happens, then
+only the successful conversion is reported and the error is returned on the
+next call.
+</para>
+<para>
+A full conversion loop involves calling this method repeatedly, each time
+giving it new input and space output space. When there is no more input
+data after the data in <paramref name="inbuf"/>, the flag <see cref="ConverterFlags.InputAtEnd"/> must be set.
+The loop will be (unless some error happens) returning <see cref="ConverterResult.Converted"/>
+each time until all data is consumed and all output is produced, then
+<see cref="ConverterResult.Finished"/> is returned instead. Note, that <see cref="ConverterResult.Finished"/>
+may be returned even if <see cref="ConverterFlags.InputAtEnd"/> is not set, for instance
+in a decompression converter where the end of data is detectable from the
+data (and there might even be other data after the end of the compressed data).
+</para>
+<para>
+When some data has successfully been converted <paramref name="bytesRead"/> and is set to
+the number of bytes read from <paramref name="inbuf"/>, and <paramref name="bytesWritten"/> is set to indicate
+how many bytes was written to <paramref name="outbuf"/>. If there are more data to output
+or consume (i.e. unless the <see cref="ConverterFlags.InputAtEnd"/> is specified) then
+<see cref="ConverterResult.Converted"/> is returned, and if no more data is to be output
+then <see cref="ConverterResult.Finished"/> is returned.
+</para>
+<para>
+On error <see cref="ConverterResult.Error"/> is returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> is set accordingly.
+Some errors need special handling:
+</para>
+<para>
+<see cref="IOErrorEnum.NoSpace"/> is returned if there is not enough space
+to write the resulting converted data, the application should
+call the function again with a larger <paramref name="outbuf"/> to continue.
+</para>
+<para>
+<see cref="IOErrorEnum.PartialInput"/> is returned if there is not enough
+input to fully determine what the conversion should produce,
+and the <see cref="ConverterFlags.InputAtEnd"/> flag is not set. This happens for
+example with an incomplete multibyte sequence when converting text,
+or when a regexp matches up to the end of the input (and may match
+further input). It may also happen when the length of <paramref name="inbuf"/> is zero and
+there is no more data to produce.
+</para>
+<para>
+When this happens the application should read more input and then
+call the function again. If further input shows that there is no
+more data call the function again with the same data but with
+the <see cref="ConverterFlags.InputAtEnd"/> flag set. This may cause the conversion
+to finish as e.g. in the regexp match case (or, to fail again with
+<see cref="IOErrorEnum.PartialInput"/> in e.g. a charset conversion where the
+input is actually partial).
+</para>
+<para>
+After <see cref="Converter.Convert(GISharp.Lib.Gio.IConverter,System.ReadOnlySpan{byte},System.Span{byte},GISharp.Lib.Gio.ConverterFlags,out int,out int)"/> has returned <see cref="ConverterResult.Finished"/> the
+converter object is in an invalid state where its not allowed
+to call <see cref="Converter.Convert(GISharp.Lib.Gio.IConverter,System.ReadOnlySpan{byte},System.Span{byte},GISharp.Lib.Gio.ConverterFlags,out int,out int)"/> anymore. At this time you can only
+free the object or call <see cref="Converter.Reset(GISharp.Lib.Gio.IConverter)"/> to reset it to the
+initial state.
+</para>
+<para>
+If the flag <see cref="ConverterFlags.Flush"/> is set then conversion is modified
+to try to write out all internal state to the output. The application
+has to call the function multiple times with the flag set, and when
+the available input has been consumed and all internal state has
+been produced then <see cref="ConverterResult.Flushed"/> (or <see cref="ConverterResult.Finished"/> if
+really at the end) is returned instead of <see cref="ConverterResult.Converted"/>.
+This is somewhat similar to what happens at the end of the input stream,
+but done in the middle of the data.
+</para>
+<para>
+This has different meanings for different conversions. For instance
+in a compression converter it would mean that we flush all the
+compression state into output such that if you uncompress the
+compressed data you get back all the input data. Doing this may
+make the final file larger due to padding though. Another example
+is a regexp conversion, where if you at the end of the flushed data
+have a match, but there is also a potential longer match. In the
+non-flushed case we would ask for more input, but when flushing we
+treat this as the end of input and do the match.
+</para>
+<para>
+Flushing is not always possible (like if a charset converter flushes
+at a partial multibyte sequence). Converters are supposed to try
+to produce as much output as possible and then return an error
+(typically <see cref="IOErrorEnum.PartialInput"/>).
+</para>
+</remarks>
+<param name="inbuf">
+the buffer
+        containing the data to convert.
+</param>
+<param name="outbuf">
+a
+   buffer to write converted data in.
+</param>
+<param name="flags">
+a <see cref="ConverterFlags"/> controlling the conversion details
+</param>
+<param name="bytesRead">
+will be set to the number of bytes read
+   from <paramref name="inbuf"/> on success
+</param>
+<param name="bytesWritten">
+will be set to the number of bytes
+   written to <paramref name="outbuf"/> on success
+</param>
+<returns>
+a <see cref="ConverterResult"/>, <see cref="ConverterResult.Error"/> on error.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='IConverterImplementation.DoReset()'>
+<summary>
+Resets all internal state in the converter, making it behave
+as if it was just created. If the converter has any internal
+state that would produce output then that output is lost.
+</summary>
+</member>
+
+<member name='Converter.Convert(GISharp.Lib.Gio.IConverter,System.ReadOnlySpan&lt;byte&gt;,System.Span&lt;byte&gt;,GISharp.Lib.Gio.ConverterFlags,int,int)'>
+<summary>
+This is the main operation used when converting data. It is to be called
+multiple times in a loop, and each time it will do some work, i.e.
+producing some output (in <paramref name="outbuf"/>) or consuming some input (from <paramref name="inbuf"/>) or
+both. If its not possible to do any work an error is returned.
+</summary>
+<remarks>
+<para>
+Note that a single call may not consume all input (or any input at all).
+Also a call may produce output even if given no input, due to state stored
+in the converter producing output.
+</para>
+<para>
+If any data was either produced or consumed, and then an error happens, then
+only the successful conversion is reported and the error is returned on the
+next call.
+</para>
+<para>
+A full conversion loop involves calling this method repeatedly, each time
+giving it new input and space output space. When there is no more input
+data after the data in <paramref name="inbuf"/>, the flag <see cref="ConverterFlags.InputAtEnd"/> must be set.
+The loop will be (unless some error happens) returning <see cref="ConverterResult.Converted"/>
+each time until all data is consumed and all output is produced, then
+<see cref="ConverterResult.Finished"/> is returned instead. Note, that <see cref="ConverterResult.Finished"/>
+may be returned even if <see cref="ConverterFlags.InputAtEnd"/> is not set, for instance
+in a decompression converter where the end of data is detectable from the
+data (and there might even be other data after the end of the compressed data).
+</para>
+<para>
+When some data has successfully been converted <paramref name="bytesRead"/> and is set to
+the number of bytes read from <paramref name="inbuf"/>, and <paramref name="bytesWritten"/> is set to indicate
+how many bytes was written to <paramref name="outbuf"/>. If there are more data to output
+or consume (i.e. unless the <see cref="ConverterFlags.InputAtEnd"/> is specified) then
+<see cref="ConverterResult.Converted"/> is returned, and if no more data is to be output
+then <see cref="ConverterResult.Finished"/> is returned.
+</para>
+<para>
+On error <see cref="ConverterResult.Error"/> is returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> is set accordingly.
+Some errors need special handling:
+</para>
+<para>
+<see cref="IOErrorEnum.NoSpace"/> is returned if there is not enough space
+to write the resulting converted data, the application should
+call the function again with a larger <paramref name="outbuf"/> to continue.
+</para>
+<para>
+<see cref="IOErrorEnum.PartialInput"/> is returned if there is not enough
+input to fully determine what the conversion should produce,
+and the <see cref="ConverterFlags.InputAtEnd"/> flag is not set. This happens for
+example with an incomplete multibyte sequence when converting text,
+or when a regexp matches up to the end of the input (and may match
+further input). It may also happen when the length of <paramref name="inbuf"/> is zero and
+there is no more data to produce.
+</para>
+<para>
+When this happens the application should read more input and then
+call the function again. If further input shows that there is no
+more data call the function again with the same data but with
+the <see cref="ConverterFlags.InputAtEnd"/> flag set. This may cause the conversion
+to finish as e.g. in the regexp match case (or, to fail again with
+<see cref="IOErrorEnum.PartialInput"/> in e.g. a charset conversion where the
+input is actually partial).
+</para>
+<para>
+After <see cref="Converter.Convert(GISharp.Lib.Gio.IConverter,System.ReadOnlySpan{byte},System.Span{byte},GISharp.Lib.Gio.ConverterFlags,out int,out int)"/> has returned <see cref="ConverterResult.Finished"/> the
+converter object is in an invalid state where its not allowed
+to call <see cref="Converter.Convert(GISharp.Lib.Gio.IConverter,System.ReadOnlySpan{byte},System.Span{byte},GISharp.Lib.Gio.ConverterFlags,out int,out int)"/> anymore. At this time you can only
+free the object or call <see cref="Converter.Reset(GISharp.Lib.Gio.IConverter)"/> to reset it to the
+initial state.
+</para>
+<para>
+If the flag <see cref="ConverterFlags.Flush"/> is set then conversion is modified
+to try to write out all internal state to the output. The application
+has to call the function multiple times with the flag set, and when
+the available input has been consumed and all internal state has
+been produced then <see cref="ConverterResult.Flushed"/> (or <see cref="ConverterResult.Finished"/> if
+really at the end) is returned instead of <see cref="ConverterResult.Converted"/>.
+This is somewhat similar to what happens at the end of the input stream,
+but done in the middle of the data.
+</para>
+<para>
+This has different meanings for different conversions. For instance
+in a compression converter it would mean that we flush all the
+compression state into output such that if you uncompress the
+compressed data you get back all the input data. Doing this may
+make the final file larger due to padding though. Another example
+is a regexp conversion, where if you at the end of the flushed data
+have a match, but there is also a potential longer match. In the
+non-flushed case we would ask for more input, but when flushing we
+treat this as the end of input and do the match.
+</para>
+<para>
+Flushing is not always possible (like if a charset converter flushes
+at a partial multibyte sequence). Converters are supposed to try
+to produce as much output as possible and then return an error
+(typically <see cref="IOErrorEnum.PartialInput"/>).
+</para>
+</remarks>
+<param name="converter">
+a <see cref="IConverter"/>.
+</param>
+<param name="inbuf">
+the buffer
+        containing the data to convert.
+</param>
+<param name="outbuf">
+a
+   buffer to write converted data in.
+</param>
+<param name="flags">
+a <see cref="ConverterFlags"/> controlling the conversion details
+</param>
+<param name="bytesRead">
+will be set to the number of bytes read
+   from <paramref name="inbuf"/> on success
+</param>
+<param name="bytesWritten">
+will be set to the number of bytes
+   written to <paramref name="outbuf"/> on success
+</param>
+<returns>
+a <see cref="ConverterResult"/>, <see cref="ConverterResult.Error"/> on error.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Converter.ConvertBytes(GISharp.Lib.Gio.IConverter,GISharp.Lib.GLib.Bytes)'>
+<summary>
+Applies <paramref name="converter"/> to the data in <paramref name="bytes"/>.
+</summary>
+<param name="converter">
+the `GConverter` to use
+</param>
+<param name="bytes">
+the data to convert
+</param>
+<returns>
+A newly-allocated
+  `GBytes` with the converted data, or `NULL` if an error
+  occurred
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Converter.Reset(GISharp.Lib.Gio.IConverter)'>
+<summary>
+Resets all internal state in the converter, making it behave
+as if it was just created. If the converter has any internal
+state that would produce output then that output is lost.
+</summary>
+<param name="converter">
+a <see cref="IConverter"/>.
+</param>
+</member>
+
+</declaration>

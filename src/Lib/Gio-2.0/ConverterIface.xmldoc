@@ -1,0 +1,35 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+<summary>
+The parent interface.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Convert'>
+<summary>
+Converts data.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Reset'>
+<summary>
+Reverts the internal state of the converter to its initial state.
+</summary>
+</member>
+
+<member name='_Convert'>
+</member>
+
+<member name='_Reset'>
+</member>
+
+<member name='ConverterIface'>
+<summary>
+Provides an interface for converting data from one type
+to another type. The conversion can be stateful
+and may fail at any place.
+</summary>
+</member>
+
+</declaration>

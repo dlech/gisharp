@@ -1,0 +1,27 @@
+<declaration>
+
+<member name='ConverterFlags.None'>
+<summary>
+No flags.
+</summary>
+</member>
+
+<member name='ConverterFlags.InputAtEnd'>
+<summary>
+At end of input data
+</summary>
+</member>
+
+<member name='ConverterFlags.Flush'>
+<summary>
+Flush data
+</summary>
+</member>
+
+<member name='ConverterFlags'>
+<summary>
+Flags used when calling a <see cref="Converter.Convert(GISharp.Lib.Gio.IConverter,System.ReadOnlySpan{byte},System.Span{byte},GISharp.Lib.Gio.ConverterFlags,out int,out int)"/>.
+</summary>
+</member>
+
+</declaration>
