@@ -138,9 +138,19 @@ namespace GISharp.CodeGen.Syntax
             return returnTypes;
 
             static string GetAsyncReturnType(GIArg arg) =>
-                arg.IsManagedString()
-                    ? (arg.IsNullable ? "string?" : "string")
-                    : arg.Type.GetManagedType();
+                arg.IsManagedString() ? (arg.IsNullable ? "string?" : "string")
+                : arg is ReturnValue r && r.IsGValuePointer() ? "object?"
+                : arg.Type.GetManagedType();
         }
+
+        /// <summary>
+        /// Tests if a return value is a pointer to a GValue, e.g. the one of
+        /// gdk_clipboard_read_value_finish(), which is converted to a managed
+        /// value (<see cref="object"/>) while it is valid, since its owner
+        /// frees it (e.g. the GTask, after the callback).
+        /// </summary>
+        internal static bool IsGValuePointer(this ReturnValue returnValue) =>
+            returnValue.Type.IsPointer
+            && returnValue.Type.GetManagedType() == "GISharp.Lib.GObject.Value";
     }
 }

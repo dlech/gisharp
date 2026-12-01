@@ -1141,7 +1141,21 @@ namespace GISharp.CodeGen.Syntax
                 returnValues.Add(arg.ManagedName);
             }
 
-            if (!callable.ReturnValue.IsSkip && callable.ReturnValue.Type.GirName != "none")
+            if (!callable.ReturnValue.IsSkip && callable.ReturnValue.IsGValuePointer())
+            {
+                // (converted now, while it is valid: its owner, e.g. the
+                // GTask, frees it after the callback; or freed then, if it
+                // is transfer full, also if the conversion throws)
+                var convert = "var ret = ret_ is null ? null : ret_->Get();";
+                if (callable.ReturnValue.TransferOwnership == "full")
+                {
+                    convert =
+                        "object? ret; try { ret = ret_ is null ? null : ret_->Get(); } finally { if (ret_ is not null) { ret_->Unset(); GISharp.Runtime.GMarshal.Free((System.IntPtr)ret_); } }";
+                }
+                tryStatement = tryStatement.AddBlockStatements(ParseStatement(convert + "\n"));
+                returnValues.Insert(0, "ret");
+            }
+            else if (!callable.ReturnValue.IsSkip && callable.ReturnValue.Type.GirName != "none")
             {
                 var statements = callable.ReturnValue.GetMarshalUnmanagedToManagedStatements();
                 tryStatement = tryStatement.AddBlockStatements(statements);
