@@ -17,7 +17,7 @@ namespace GISharp.Lib.Gdk
             internal readonly GISharp.Lib.GObject.TypeInterface.UnmanagedStruct GIface;
 
             /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='UnmanagedStruct.Snapshot']/*" />
-            public readonly System.IntPtr Snapshot;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, GISharp.Lib.Gdk.Snapshot.UnmanagedStruct*, double, double, void> Snapshot;
 
             /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='UnmanagedStruct.GetCurrentImage']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, GISharp.Lib.Gdk.Paintable.UnmanagedStruct*> GetCurrentImage;
@@ -39,6 +39,8 @@ namespace GISharp.Lib.Gdk
         static PaintableInterface()
         {
             var layout = default(UnmanagedStruct);
+            int snapshotOffset = (int)((byte*)&layout.Snapshot - (byte*)&layout);
+            RegisterVirtualMethod(snapshotOffset, SnapshotMarshal.Create);
             int getCurrentImageOffset = (int)((byte*)&layout.GetCurrentImage - (byte*)&layout);
             RegisterVirtualMethod(getCurrentImageOffset, GetCurrentImageMarshal.Create);
             int getFlagsOffset = (int)((byte*)&layout.GetFlags - (byte*)&layout);
@@ -49,6 +51,61 @@ namespace GISharp.Lib.Gdk
             RegisterVirtualMethod(getIntrinsicHeightOffset, GetIntrinsicHeightMarshal.Create);
             int getIntrinsicAspectRatioOffset = (int)((byte*)&layout.GetIntrinsicAspectRatio - (byte*)&layout);
             RegisterVirtualMethod(getIntrinsicAspectRatioOffset, GetIntrinsicAspectRatioMarshal.Create);
+        }
+
+        /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_Snapshot']/*" />
+        public delegate void _Snapshot(GISharp.Lib.Gdk.Snapshot snapshot, double width, double height);
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate void UnmanagedSnapshot(
+/* <type name="Paintable" type="GdkPaintable*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable,
+/* <type name="Snapshot" type="GdkSnapshot*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gdk.Snapshot.UnmanagedStruct* snapshot,
+/* <type name="gdouble" type="double" /> */
+/* transfer-ownership:none direction:in */
+double width,
+/* <type name="gdouble" type="double" /> */
+/* transfer-ownership:none direction:in */
+double height);
+
+        /// <summary>
+        /// Class for marshalling <see cref="_Snapshot"/> methods.
+        /// </summary>
+        public static unsafe class SnapshotMarshal
+        {
+            /// <summary>
+            /// Creates an unmanaged delegate from a managed delegate.
+            /// </summary>
+            public static UnmanagedSnapshot Create(System.Reflection.MethodInfo methodInfo)
+            {
+                void unmanagedSnapshot(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_, GISharp.Lib.Gdk.Snapshot.UnmanagedStruct* snapshot_, double width_, double height_)
+                {
+                    try
+                    {
+                        var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
+                        var snapshot = GISharp.Lib.Gdk.Snapshot.GetInstance<GISharp.Lib.Gdk.Snapshot>((System.IntPtr)snapshot_, GISharp.Runtime.Transfer.None)!;
+                        var width = (double)width_;
+                        var height = (double)height_;
+                        var doSnapshot = (_Snapshot)methodInfo.CreateDelegate(typeof(_Snapshot), paintable);
+                        doSnapshot(snapshot, width, height);
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                    }
+                }
+
+                return unmanagedSnapshot;
+            }
         }
 
         /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_GetCurrentImage']/*" />

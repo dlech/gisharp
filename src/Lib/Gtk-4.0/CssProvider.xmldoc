@@ -3,6 +3,68 @@
 <member name='UnmanagedStruct.ParentInstance'>
 </member>
 
+<member name='CssProvider.PrefersColorScheme'>
+<summary>
+Define the color scheme used for rendering the user interface.
+</summary>
+<remarks>
+<para>
+The UI can be set to either <see cref="InterfaceColorScheme.Light"/>,
+or <see cref="InterfaceColorScheme.Dark"/> mode. Other values will
+be interpreted the same as <see cref="InterfaceColorScheme.Light"/>.
+</para>
+<para>
+This setting is be available for media queries in CSS:
+</para>
+<para>
+```css
+<c>media</c> (prefers-color-scheme: dark) {
+  // some dark mode styling
+}
+```
+</para>
+<para>
+Changing this setting will reload the style sheet.
+</para>
+<para>
+The default value is <see cref="InterfaceColorScheme.Default"/>.
+</para>
+</remarks>
+</member>
+
+<member name='CssProvider.PrefersContrast'>
+<summary>
+Define the contrast mode to use for the user interface.
+</summary>
+<remarks>
+<para>
+When set to <see cref="InterfaceContrast.More"/> or
+<see cref="InterfaceContrast.Less"/>, the UI is rendered in
+high or low contrast.
+</para>
+<para>
+When set to <see cref="InterfaceContrast.NoPreference"/> (the default),
+the user interface will be rendered in default mode.
+</para>
+<para>
+This setting is be available for media queries in CSS:
+</para>
+<para>
+```css
+<c>media</c> (prefers-contrast: more) {
+  // some style with high contrast
+}
+```
+</para>
+<para>
+Changing this setting will reload the style sheet.
+</para>
+<para>
+The default value is <see cref="InterfaceContrast.NoPreference"/>.
+</para>
+</remarks>
+</member>
+
 <member name='CssProvider.CssProvider()'>
 <summary>
 Returns a newly created `GtkCssProvider`.

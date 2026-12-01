@@ -1,0 +1,124 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='MenuLinkIter.Name'>
+<summary>
+Gets the name of the link at the current iterator position.
+</summary>
+<remarks>
+<para>
+The iterator is not advanced.
+</para>
+</remarks>
+</member>
+
+<member name='MenuLinkIter.Value'>
+<summary>
+Gets the linked <see cref="MenuModel"/> at the current iterator position.
+</summary>
+<remarks>
+<para>
+The iterator is not advanced.
+</para>
+</remarks>
+</member>
+
+<member name='MenuLinkIter.TryGetNext(string,GISharp.Lib.Gio.MenuModel)'>
+<summary>
+This function combines <see cref="MenuLinkIter.Next()"/> with
+<see cref="MenuLinkIter.Name"/> and <see cref="MenuLinkIter.Value"/>.
+</summary>
+<remarks>
+<para>
+First the iterator is advanced to the next (possibly first) link.
+If that fails, then <c>false</c> is returned and there are no other effects.
+</para>
+<para>
+If successful, <paramref name="outLink"/> and <paramref name="value"/> are set to the name and <see cref="MenuModel"/>
+of the link that has just been advanced to.  At this point,
+<see cref="MenuLinkIter.Name"/> and <see cref="MenuLinkIter.Value"/> will return the
+same values again.
+</para>
+<para>
+The value returned in <paramref name="outLink"/> remains valid for as long as the iterator
+remains at the current position.  The value returned in <paramref name="value"/> must
+be unreffed using g_object_unref() when it is no longer in use.
+</para>
+</remarks>
+<param name="outLink">
+the name of the link
+</param>
+<param name="value">
+the linked <see cref="MenuModel"/>
+</param>
+<returns>
+<c>true</c> on success, or <c>false</c> if there is no additional link
+</returns>
+</member>
+
+<member name='MenuLinkIter.Next()'>
+<summary>
+Attempts to advance the iterator to the next (possibly first)
+link.
+</summary>
+<remarks>
+<para>
+<c>true</c> is returned on success, or <c>false</c> if there are no more links.
+</para>
+<para>
+You must call this function when you first acquire the iterator to
+advance it to the first link (and determine if the first link exists
+at all).
+</para>
+</remarks>
+<returns>
+<c>true</c> on success, or <c>false</c> when there are no more links
+</returns>
+</member>
+
+<member name='MenuLinkIter.DoTryGetNext(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.MenuModel)'>
+<summary>
+This function combines <see cref="MenuLinkIter.Next()"/> with
+<see cref="MenuLinkIter.Name"/> and <see cref="MenuLinkIter.Value"/>.
+</summary>
+<remarks>
+<para>
+First the iterator is advanced to the next (possibly first) link.
+If that fails, then <c>false</c> is returned and there are no other effects.
+</para>
+<para>
+If successful, <paramref name="outLink"/> and <paramref name="value"/> are set to the name and <see cref="MenuModel"/>
+of the link that has just been advanced to.  At this point,
+<see cref="MenuLinkIter.Name"/> and <see cref="MenuLinkIter.Value"/> will return the
+same values again.
+</para>
+<para>
+The value returned in <paramref name="outLink"/> remains valid for as long as the iterator
+remains at the current position.  The value returned in <paramref name="value"/> must
+be unreffed using g_object_unref() when it is no longer in use.
+</para>
+</remarks>
+<param name="outLink">
+the name of the link
+</param>
+<param name="value">
+the linked <see cref="MenuModel"/>
+</param>
+<returns>
+<c>true</c> on success, or <c>false</c> if there is no additional link
+</returns>
+</member>
+
+<member name='MenuLinkIter'>
+<summary>
+<see cref="MenuLinkIter"/> is an opaque structure type.  You must access it using
+the functions below.
+</summary>
+</member>
+
+</declaration>

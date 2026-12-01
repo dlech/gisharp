@@ -233,7 +233,7 @@ tweak its behavior.
 <para>
 `GtkPopover` is often used to replace menus. The best way to do this
 is to use the <see cref="PopoverMenu"/> subclass which supports being
-populated from a `GMenuModel` with <c>Gtk.PopoverMenu.new_from_model</c>.
+populated from a `GMenuModel` with <see cref="PopoverMenu.PopoverMenu(GISharp.Lib.Gio.MenuModel)"/>.
 </para>
 <para>
 ```xml

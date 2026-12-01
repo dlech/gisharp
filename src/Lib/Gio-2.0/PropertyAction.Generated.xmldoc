@@ -1,0 +1,173 @@
+<declaration>
+
+<member name='PropertyAction.Enabled'>
+<summary>
+If <c>action</c> is currently enabled.
+</summary>
+<remarks>
+<para>
+If the action is disabled then calls to <see cref="Action.Activate(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/> and
+<see cref="Action.ChangeState(GISharp.Lib.Gio.IAction,GISharp.Lib.GLib.Variant)"/> have no effect.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='PropertyAction.InvertBoolean'>
+<summary>
+If <c>true</c>, the state of the action will be the negation of the
+property value, provided the property is boolean.
+</summary>
+</member>
+
+<member name='PropertyAction.Name'>
+<summary>
+The name of the action.  This is mostly meaningful for identifying
+the action once it has been added to a <see cref="IActionMap"/>.
+</summary>
+</member>
+
+<member name='PropertyAction.Object'>
+<summary>
+The object to wrap a property on.
+</summary>
+<remarks>
+<para>
+The object must be a non-<c>null</c> #GObject with properties.
+</para>
+</remarks>
+</member>
+
+<member name='PropertyAction.ParameterType'>
+<summary>
+The type of the parameter that must be given when activating the
+action.
+</summary>
+</member>
+
+<member name='PropertyAction.PropertyName'>
+<summary>
+The name of the property to wrap on the object.
+</summary>
+<remarks>
+<para>
+The property must exist on the passed-in object and it must be
+readable and writable (and not construct-only).
+</para>
+</remarks>
+</member>
+
+<member name='PropertyAction.State'>
+<summary>
+The state of the action, or <c>null</c> if the action is stateless.
+</summary>
+</member>
+
+<member name='PropertyAction.StateType'>
+<summary>
+The #GVariantType of the state that the action has, or <c>null</c> if the
+action is stateless.
+</summary>
+</member>
+
+<member name='PropertyAction.PropertyAction(string,GISharp.Lib.GObject.Object,string)'>
+<summary>
+Creates a <see cref="IAction"/> corresponding to the value of property
+<paramref name="propertyName"/> on <paramref name="object"/>.
+</summary>
+<remarks>
+<para>
+The property must be existent and readable and writable (and not
+construct-only).
+</para>
+<para>
+This function takes a reference on <paramref name="object"/> and doesn't release it
+until the action is destroyed.
+</para>
+</remarks>
+<param name="name">
+the name of the action to create
+</param>
+<param name="object">
+the object that has the property
+  to wrap
+</param>
+<param name="propertyName">
+the name of the property
+</param>
+</member>
+
+<member name='PropertyAction'>
+<summary>
+A `GPropertyAction` is a way to get a <see cref="IAction"/> with a state value
+reflecting and controlling the value of a <see cref="GObject.Object"/> property.
+</summary>
+<remarks>
+<para>
+The state of the action will correspond to the value of the property.
+Changing it will change the property (assuming the requested value
+matches the requirements as specified in the <see cref="GObject.ParamSpec"/>).
+</para>
+<para>
+Only the most common types are presently supported.  Booleans are
+mapped to booleans, strings to strings, signed/unsigned integers to
+int32/uint32 and floats and doubles to doubles.
+</para>
+<para>
+If the property is an enum then the state will be string-typed and
+conversion will automatically be performed between the enum value and
+‘nick’ string as per the <see cref="GObject.EnumValue"/> table.
+</para>
+<para>
+Flags types are not currently supported.
+</para>
+<para>
+Properties of object types, boxed types and pointer types are not
+supported and probably never will be.
+</para>
+<para>
+Properties of <see cref="GLib.Variant"/> types are not currently supported.
+</para>
+<para>
+If the property is boolean-valued then the action will have a `NULL`
+parameter type, and activating the action (with no parameter) will
+toggle the value of the property.
+</para>
+<para>
+In all other cases, the parameter type will correspond to the type of
+the property.
+</para>
+<para>
+The general idea here is to reduce the number of locations where a
+particular piece of state is kept (and therefore has to be synchronised
+between). `GPropertyAction` does not have a separate state that is kept
+in sync with the property value — its state is the property value.
+</para>
+<para>
+For example, it might be useful to create a <see cref="IAction"/> corresponding
+to the `visible-child-name` property of a [`GtkStack`](https://docs.gtk.org/gtk4/class.Stack.html)
+so that the current page can be switched from a menu.  The active radio
+indication in the menu is then directly determined from the active page of
+the `GtkStack`.
+</para>
+<para>
+An anti-example would be binding the `active-id` property on a
+[`GtkComboBox`](https://docs.gtk.org/gtk4/class.ComboBox.html). This is
+because the state of the combo box itself is probably uninteresting and is
+actually being used to control something else.
+</para>
+<para>
+Another anti-example would be to bind to the `visible-child-name`
+property of a [`GtkStack`](https://docs.gtk.org/gtk4/class.Stack.html) if
+this value is actually stored in <c>Gio.Settings</c>.  In that case, the
+real source of the value is* <c>Gio.Settings</c>.  If you want
+a <see cref="IAction"/> to control a setting stored in <c>Gio.Settings</c>,
+see <c>Gio.Settings.create_action</c> instead, and possibly combine its
+use with <c>Gio.Settings.bind</c>.
+</para>
+</remarks>
+</member>
+
+</declaration>

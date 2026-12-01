@@ -969,7 +969,7 @@ documented in each type that implements the interface.
 <para>
 In addition to objects with properties that are created with `&lt;object&gt;` and
 `&lt;property&gt;` elements, `GtkBuilder` also allows to parse XML menu definitions
-as used by <c>Gio.Menu</c> when exporting menu models over D-Bus, and as
+as used by <see cref="Gio.Menu"/> when exporting menu models over D-Bus, and as
 described in the <see cref="PopoverMenu"/> documentation. Menus can be defined
 as toplevel elements, or as property values for properties of type `GMenuModel`.
 </para>

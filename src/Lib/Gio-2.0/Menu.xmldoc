@@ -1,0 +1,273 @@
+<declaration>
+
+<member name='Menu.Menu()'>
+<summary>
+Creates a new <see cref="Menu"/>.
+</summary>
+<remarks>
+<para>
+The new menu has no items.
+</para>
+</remarks>
+</member>
+
+<member name='Menu.Append(string?,string?)'>
+<summary>
+Convenience function for appending a normal menu item to the end of
+this instance.  Combine <see cref="MenuItem.MenuItem(string,string)"/> and <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for a more
+flexible alternative.
+</summary>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="detailedAction">
+the detailed action string, or <c>null</c>
+</param>
+</member>
+
+<member name='Menu.AppendItem(GISharp.Lib.Gio.MenuItem)'>
+<summary>
+Appends <paramref name="item"/> to the end of this instance.
+</summary>
+<remarks>
+<para>
+See <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for more information.
+</para>
+</remarks>
+<param name="item">
+a <see cref="MenuItem"/> to append
+</param>
+</member>
+
+<member name='Menu.AppendSection(string?,GISharp.Lib.Gio.MenuModel)'>
+<summary>
+Convenience function for appending a section menu item to the end of
+this instance.  Combine <see cref="MenuItem.NewSection(string,GISharp.Lib.Gio.MenuModel)"/> and <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for a
+more flexible alternative.
+</summary>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="section">
+a <see cref="MenuModel"/> with the items of the section
+</param>
+</member>
+
+<member name='Menu.AppendSubmenu(string?,GISharp.Lib.Gio.MenuModel)'>
+<summary>
+Convenience function for appending a submenu menu item to the end of
+this instance.  Combine <see cref="MenuItem.NewSubmenu(string,GISharp.Lib.Gio.MenuModel)"/> and <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for a
+more flexible alternative.
+</summary>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="submenu">
+a <see cref="MenuModel"/> with the items of the submenu
+</param>
+</member>
+
+<member name='Menu.Freeze()'>
+<summary>
+Marks this instance as frozen.
+</summary>
+<remarks>
+<para>
+After the menu is frozen, it is an error to attempt to make any
+changes to it.  In effect this means that the <see cref="Menu"/> API must no
+longer be used.
+</para>
+<para>
+This function causes <see cref="MenuModel.IsMutable"/> to begin returning
+<c>false</c>, which has some positive performance implications.
+</para>
+</remarks>
+</member>
+
+<member name='Menu.Insert(int,string?,string?)'>
+<summary>
+Convenience function for inserting a normal menu item into this instance.
+Combine <see cref="MenuItem.MenuItem(string,string)"/> and <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for a more flexible
+alternative.
+</summary>
+<param name="position">
+the position at which to insert the item
+</param>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="detailedAction">
+the detailed action string, or <c>null</c>
+</param>
+</member>
+
+<member name='Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)'>
+<summary>
+Inserts <paramref name="item"/> into this instance.
+</summary>
+<remarks>
+<para>
+The "insertion" is actually done by copying all of the attribute and
+link values of <paramref name="item"/> and using them to form a new item within this instance.
+As such, <paramref name="item"/> itself is not really inserted, but rather, a menu item
+that is exactly the same as the one presently described by <paramref name="item"/>.
+</para>
+<para>
+This means that <paramref name="item"/> is essentially useless after the insertion
+occurs.  Any changes you make to it are ignored unless it is inserted
+again (at which point its updated values will be copied).
+</para>
+<para>
+You should probably just free <paramref name="item"/> once you're done.
+</para>
+<para>
+There are many convenience functions to take care of common cases.
+See <see cref="Menu.Insert(int,string,string)"/>, <see cref="Menu.InsertSection(int,string,GISharp.Lib.Gio.MenuModel)"/> and
+<see cref="Menu.InsertSubmenu(int,string,GISharp.Lib.Gio.MenuModel)"/> as well as "prepend" and "append" variants of
+each of these functions.
+</para>
+</remarks>
+<param name="position">
+the position at which to insert the item
+</param>
+<param name="item">
+the <see cref="MenuItem"/> to insert
+</param>
+</member>
+
+<member name='Menu.InsertSection(int,string?,GISharp.Lib.Gio.MenuModel)'>
+<summary>
+Convenience function for inserting a section menu item into this instance.
+Combine <see cref="MenuItem.NewSection(string,GISharp.Lib.Gio.MenuModel)"/> and <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for a more
+flexible alternative.
+</summary>
+<param name="position">
+the position at which to insert the item
+</param>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="section">
+a <see cref="MenuModel"/> with the items of the section
+</param>
+</member>
+
+<member name='Menu.InsertSubmenu(int,string?,GISharp.Lib.Gio.MenuModel)'>
+<summary>
+Convenience function for inserting a submenu menu item into this instance.
+Combine <see cref="MenuItem.NewSubmenu(string,GISharp.Lib.Gio.MenuModel)"/> and <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for a more
+flexible alternative.
+</summary>
+<param name="position">
+the position at which to insert the item
+</param>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="submenu">
+a <see cref="MenuModel"/> with the items of the submenu
+</param>
+</member>
+
+<member name='Menu.Prepend(string?,string?)'>
+<summary>
+Convenience function for prepending a normal menu item to the start
+of this instance.  Combine <see cref="MenuItem.MenuItem(string,string)"/> and <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for a more
+flexible alternative.
+</summary>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="detailedAction">
+the detailed action string, or <c>null</c>
+</param>
+</member>
+
+<member name='Menu.PrependItem(GISharp.Lib.Gio.MenuItem)'>
+<summary>
+Prepends <paramref name="item"/> to the start of this instance.
+</summary>
+<remarks>
+<para>
+See <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for more information.
+</para>
+</remarks>
+<param name="item">
+a <see cref="MenuItem"/> to prepend
+</param>
+</member>
+
+<member name='Menu.PrependSection(string?,GISharp.Lib.Gio.MenuModel)'>
+<summary>
+Convenience function for prepending a section menu item to the start
+of this instance.  Combine <see cref="MenuItem.NewSection(string,GISharp.Lib.Gio.MenuModel)"/> and <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for
+a more flexible alternative.
+</summary>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="section">
+a <see cref="MenuModel"/> with the items of the section
+</param>
+</member>
+
+<member name='Menu.PrependSubmenu(string?,GISharp.Lib.Gio.MenuModel)'>
+<summary>
+Convenience function for prepending a submenu menu item to the start
+of this instance.  Combine <see cref="MenuItem.NewSubmenu(string,GISharp.Lib.Gio.MenuModel)"/> and <see cref="Menu.InsertItem(int,GISharp.Lib.Gio.MenuItem)"/> for
+a more flexible alternative.
+</summary>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="submenu">
+a <see cref="MenuModel"/> with the items of the submenu
+</param>
+</member>
+
+<member name='Menu.Remove(int)'>
+<summary>
+Removes an item from the menu.
+</summary>
+<remarks>
+<para>
+<paramref name="position"/> gives the index of the item to remove.
+</para>
+<para>
+It is an error if position is not in range the range from 0 to one
+less than the number of items in the menu.
+</para>
+<para>
+It is not possible to remove items by identity since items are added
+to the menu simply by copying their links and attributes (ie:
+identity of the item itself is not preserved).
+</para>
+</remarks>
+<param name="position">
+the position of the item to remove
+</param>
+</member>
+
+<member name='Menu.RemoveAll()'>
+<summary>
+Removes all items in the menu.
+</summary>
+</member>
+
+<member name='Menu'>
+<summary>
+`GMenu` is a simple implementation of <see cref="MenuModel"/>.
+You populate a `GMenu` by adding <see cref="MenuItem"/> instances to it.
+</summary>
+<remarks>
+<para>
+There are some convenience functions to allow you to directly
+add items (avoiding <see cref="MenuItem"/>) for the common cases. To add
+a regular item, use <see cref="Menu.Insert(int,string,string)"/>. To add a section, use
+<see cref="Menu.InsertSection(int,string,GISharp.Lib.Gio.MenuModel)"/>. To add a submenu, use
+<see cref="Menu.InsertSubmenu(int,string,GISharp.Lib.Gio.MenuModel)"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

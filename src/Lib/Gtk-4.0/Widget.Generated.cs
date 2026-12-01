@@ -6421,6 +6421,67 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Snapshots a child of the widget.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// When a widget receives a call to the snapshot function,
+        /// it must send synthetic [vfunc@Gtk.Widget.snapshot] calls
+        /// to all children. This function provides a convenient way
+        /// of doing this. A widget, when it receives a call to its
+        /// [vfunc@Gtk.Widget.snapshot] function, calls
+        /// gtk_widget_snapshot_child() once for each child, passing in
+        /// the @snapshot the widget received.
+        /// </para>
+        /// <para>
+        /// This function takes care of translating the origin of @snapshot,
+        /// and deciding whether the child needs to be snapshot.
+        /// </para>
+        /// <para>
+        /// It does nothing for children that implement `GtkNative`.
+        /// </para>
+        /// </remarks>
+        /// <param name="widget">
+        /// a widget
+        /// </param>
+        /// <param name="child">
+        /// a child of @widget
+        /// </param>
+        /// <param name="snapshot">
+        /// snapshot as passed to the widget. In particular, no
+        ///   calls to [method@Gtk.Snapshot.translate] or other transform calls
+        ///   should have been made
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_widget_snapshot_child(
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* child,
+        /* <type name="Snapshot" type="GtkSnapshot*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot);
+        partial void CheckSnapshotChildArgs(GISharp.Lib.Gtk.Widget child, GISharp.Lib.Gtk.Snapshot snapshot);
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.SnapshotChild(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Snapshot)']/*" />
+        public void SnapshotChild(GISharp.Lib.Gtk.Widget child, GISharp.Lib.Gtk.Snapshot snapshot)
+        {
+            CheckSnapshotChildArgs(child, snapshot);
+            var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
+            var child_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)child.UnsafeHandle;
+            var snapshot_ = (GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*)snapshot.UnsafeHandle;
+            gtk_widget_snapshot_child(widget_, child_, snapshot_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(child);
+            System.GC.KeepAlive(snapshot);
+        }
+
+        /// <summary>
         /// Translates coordinates relative to @src_widget’s allocation
         /// to coordinates relative to @dest_widget’s allocations.
         /// </summary>
@@ -6873,6 +6934,18 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedSizeAllocate>(_GType)!(widget_, width_, height_, baseline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoSnapshot(GISharp.Lib.Gtk.Snapshot)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSnapshot))]
+        protected virtual void DoSnapshot(GISharp.Lib.Gtk.Snapshot snapshot)
+        {
+            var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
+            var snapshot_ = (GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*)snapshot.UnsafeHandle;
+            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedSnapshot>(_GType)!(widget_, snapshot_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(snapshot);
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoStateFlagsChanged(GISharp.Lib.Gtk.StateFlags)']/*" />

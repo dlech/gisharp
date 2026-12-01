@@ -78,6 +78,13 @@ The default value is <c>true</c>.
 </remarks>
 </member>
 
+<member name='TextView.ExtraMenu'>
+<summary>
+Gets the menu model that gets added to the context menu
+or <c>null</c> if none has been set.
+</summary>
+</member>
+
 <member name='TextView.Indent'>
 <summary>
 Gets the default indentation of paragraphs in this instance.
@@ -1244,6 +1251,16 @@ The class handler for the `GtkTextView::paste-clipboard`
 <summary>
 The class handler for the `GtkTextView::set-anchor`
   keybinding signal.
+</summary>
+</member>
+
+<member name='TextView.DoSnapshotLayer(GISharp.Lib.Gtk.TextViewLayer,GISharp.Lib.Gtk.Snapshot)'>
+<summary>
+The snapshot_layer vfunc is called before and after the text
+  view is drawing its own text. Applications can override this vfunc
+  in a subclass to draw customized content underneath or above the
+  text. In the <see cref="TextViewLayer.BelowText"/> and <see cref="TextViewLayer.AboveText"/>
+  layers the drawing is done in the buffer coordinate space.
 </summary>
 </member>
 

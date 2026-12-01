@@ -17,6 +17,17 @@ handler or for use in a <see cref="Widget.QueryTooltipSignal"/> handler.
 </remarks>
 </member>
 
+<member name='Label.ExtraMenu'>
+<summary>
+Gets the extra menu model of the label.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.ExtraMenu"/>.
+</para>
+</remarks>
+</member>
+
 <member name='Label.Justify'>
 <summary>
 Returns the justification of the label.

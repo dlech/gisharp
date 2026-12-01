@@ -1,0 +1,324 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='Permission.Allowed'>
+<summary>
+Gets the value of the 'allowed' property.  This property is <c>true</c> if
+the caller currently has permission to perform the action that
+this instance represents the permission to perform.
+</summary>
+</member>
+
+<member name='Permission.CanAcquire'>
+<summary>
+Gets the value of the 'can-acquire' property.  This property is <c>true</c>
+if it is generally possible to acquire the permission by calling
+<see cref="Permission.Acquire(GISharp.Lib.Gio.Cancellable)"/>.
+</summary>
+</member>
+
+<member name='Permission.CanRelease'>
+<summary>
+Gets the value of the 'can-release' property.  This property is <c>true</c>
+if it is generally possible to release the permission by calling
+<see cref="Permission.Release(GISharp.Lib.Gio.Cancellable)"/>.
+</summary>
+</member>
+
+<member name='Permission.Acquire(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Attempts to acquire the permission represented by this instance.
+</summary>
+<remarks>
+<para>
+The precise method by which this happens depends on the permission
+and the underlying authentication mechanism.  A simple example is
+that a dialog may appear asking the user to enter their password.
+</para>
+<para>
+You should check with <see cref="Permission.CanAcquire"/> before calling
+this function.
+</para>
+<para>
+If the permission is acquired then <c>true</c> is returned.  Otherwise,
+<c>false</c> is returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> is set appropriately.
+</para>
+<para>
+This call is blocking, likely for a very long time (in the case that
+user interaction is required).  See <see cref="Permission.AcquireAsync(GISharp.Lib.Gio.Cancellable)"/> for
+the non-blocking version.
+</para>
+</remarks>
+<param name="cancellable">
+a <see cref="Cancellable"/>, or <c>null</c>
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Permission.AcquireAsync(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Attempts to acquire the permission represented by this instance.
+</summary>
+<remarks>
+<para>
+This is the first half of the asynchronous version of
+<see cref="Permission.Acquire(GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+</remarks>
+<param name="cancellable">
+a <see cref="Cancellable"/>, or <c>null</c>
+</param>
+</member>
+
+<member name='Permission.ImplUpdate(bool,bool,bool)'>
+<summary>
+This function is called by the <see cref="Permission"/> implementation to update
+the properties of the permission.  You should never call this
+function except from a <see cref="Permission"/> implementation.
+</summary>
+<remarks>
+<para>
+GObject notify signals are generated, as appropriate.
+</para>
+</remarks>
+<param name="allowed">
+the new value for the 'allowed' property
+</param>
+<param name="canAcquire">
+the new value for the 'can-acquire' property
+</param>
+<param name="canRelease">
+the new value for the 'can-release' property
+</param>
+</member>
+
+<member name='Permission.Release(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Attempts to release the permission represented by this instance.
+</summary>
+<remarks>
+<para>
+The precise method by which this happens depends on the permission
+and the underlying authentication mechanism.  In most cases the
+permission will be dropped immediately without further action.
+</para>
+<para>
+You should check with <see cref="Permission.CanRelease"/> before calling
+this function.
+</para>
+<para>
+If the permission is released then <c>true</c> is returned.  Otherwise,
+<c>false</c> is returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> is set appropriately.
+</para>
+<para>
+This call is blocking, likely for a very long time (in the case that
+user interaction is required).  See <see cref="Permission.ReleaseAsync(GISharp.Lib.Gio.Cancellable)"/> for
+the non-blocking version.
+</para>
+</remarks>
+<param name="cancellable">
+a <see cref="Cancellable"/>, or <c>null</c>
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Permission.ReleaseAsync(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Attempts to release the permission represented by this instance.
+</summary>
+<remarks>
+<para>
+This is the first half of the asynchronous version of
+<see cref="Permission.Release(GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+</remarks>
+<param name="cancellable">
+a <see cref="Cancellable"/>, or <c>null</c>
+</param>
+</member>
+
+<member name='Permission.DoAcquire(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Attempts to acquire the permission represented by this instance.
+</summary>
+<remarks>
+<para>
+The precise method by which this happens depends on the permission
+and the underlying authentication mechanism.  A simple example is
+that a dialog may appear asking the user to enter their password.
+</para>
+<para>
+You should check with <see cref="Permission.CanAcquire"/> before calling
+this function.
+</para>
+<para>
+If the permission is acquired then <c>true</c> is returned.  Otherwise,
+<c>false</c> is returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> is set appropriately.
+</para>
+<para>
+This call is blocking, likely for a very long time (in the case that
+user interaction is required).  See <see cref="Permission.AcquireAsync(GISharp.Lib.Gio.Cancellable)"/> for
+the non-blocking version.
+</para>
+</remarks>
+<param name="cancellable">
+a <see cref="Cancellable"/>, or <c>null</c>
+</param>
+<returns>
+<c>true</c> if the permission was successfully acquired
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Permission.DoAcquireAsync(GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Attempts to acquire the permission represented by this instance.
+</summary>
+<remarks>
+<para>
+This is the first half of the asynchronous version of
+<see cref="Permission.Acquire(GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+</remarks>
+<param name="callback">
+the <see cref="AsyncReadyCallback"/> to call when done
+</param>
+<param name="cancellable">
+a <see cref="Cancellable"/>, or <c>null</c>
+</param>
+</member>
+
+<member name='Permission.DoAcquireFinish(GISharp.Lib.Gio.IAsyncResult)'>
+<summary>
+Collects the result of attempting to acquire the permission
+represented by this instance.
+</summary>
+<remarks>
+<para>
+This is the second half of the asynchronous version of
+<see cref="Permission.Acquire(GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+</remarks>
+<param name="result">
+the <see cref="IAsyncResult"/> given to the <see cref="AsyncReadyCallback"/>
+</param>
+<returns>
+<c>true</c> if the permission was successfully acquired
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Permission.DoRelease(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Attempts to release the permission represented by this instance.
+</summary>
+<remarks>
+<para>
+The precise method by which this happens depends on the permission
+and the underlying authentication mechanism.  In most cases the
+permission will be dropped immediately without further action.
+</para>
+<para>
+You should check with <see cref="Permission.CanRelease"/> before calling
+this function.
+</para>
+<para>
+If the permission is released then <c>true</c> is returned.  Otherwise,
+<c>false</c> is returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> is set appropriately.
+</para>
+<para>
+This call is blocking, likely for a very long time (in the case that
+user interaction is required).  See <see cref="Permission.ReleaseAsync(GISharp.Lib.Gio.Cancellable)"/> for
+the non-blocking version.
+</para>
+</remarks>
+<param name="cancellable">
+a <see cref="Cancellable"/>, or <c>null</c>
+</param>
+<returns>
+<c>true</c> if the permission was successfully released
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Permission.DoReleaseAsync(GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Attempts to release the permission represented by this instance.
+</summary>
+<remarks>
+<para>
+This is the first half of the asynchronous version of
+<see cref="Permission.Release(GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+</remarks>
+<param name="callback">
+the <see cref="AsyncReadyCallback"/> to call when done
+</param>
+<param name="cancellable">
+a <see cref="Cancellable"/>, or <c>null</c>
+</param>
+</member>
+
+<member name='Permission.DoReleaseFinish(GISharp.Lib.Gio.IAsyncResult)'>
+<summary>
+Collects the result of attempting to release the permission
+represented by this instance.
+</summary>
+<remarks>
+<para>
+This is the second half of the asynchronous version of
+<see cref="Permission.Release(GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+</remarks>
+<param name="result">
+the <see cref="IAsyncResult"/> given to the <see cref="AsyncReadyCallback"/>
+</param>
+<returns>
+<c>true</c> if the permission was successfully released
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Permission'>
+<summary>
+A `GPermission` represents the status of the caller’s permission to
+perform a certain action.
+</summary>
+<remarks>
+<para>
+You can query if the action is currently allowed and if it is
+possible to acquire the permission so that the action will be allowed
+in the future.
+</para>
+<para>
+There is also an API to actually acquire the permission and one to
+release it.
+</para>
+<para>
+As an example, a `GPermission` might represent the ability for the
+user to write to a <c>Gio.Settings</c> object.  This `GPermission` object
+could then be used to decide if it is appropriate to show a “Click here to
+unlock” button in a dialog and to provide the mechanism to invoke
+when that button is clicked.
+</para>
+</remarks>
+</member>
+
+</declaration>

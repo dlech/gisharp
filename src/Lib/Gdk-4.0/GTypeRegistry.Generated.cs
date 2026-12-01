@@ -48,6 +48,7 @@ namespace GISharp.Lib.Gdk
             GISharp.Runtime.GTypeRegistry.Register("GdkScrollRelativeDirection", typeof(GISharp.Lib.Gdk.ScrollRelativeDirection), static () => GISharp.Lib.Gdk.ScrollRelativeDirectionExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkScrollUnit", typeof(GISharp.Lib.Gdk.ScrollUnit), static () => GISharp.Lib.Gdk.ScrollUnitExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkSeatCapabilities", typeof(GISharp.Lib.Gdk.SeatCapabilities), static () => GISharp.Lib.Gdk.SeatCapabilitiesExtensions._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GdkSnapshot", typeof(GISharp.Lib.Gdk.Snapshot), static () => GISharp.Lib.Gdk.Snapshot._GType, static (handle, ownership) => new GISharp.Lib.Gdk.Snapshot.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GdkSubpixelLayout", typeof(GISharp.Lib.Gdk.SubpixelLayout), static () => GISharp.Lib.Gdk.SubpixelLayoutExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkSurface", typeof(GISharp.Lib.Gdk.Surface), static () => GISharp.Lib.Gdk.Surface._GType, static (handle, ownership) => new GISharp.Lib.Gdk.Surface.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GdkSurfaceEdge", typeof(GISharp.Lib.Gdk.SurfaceEdge), static () => GISharp.Lib.Gdk.SurfaceEdgeExtensions._GType, null);

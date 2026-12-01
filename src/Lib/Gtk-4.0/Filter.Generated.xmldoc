@@ -1,0 +1,154 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Filter.Strictness'>
+<summary>
+Gets the known strictness of a filter.
+</summary>
+<remarks>
+<para>
+If the strictness is not known, <see cref="FilterMatch.Some"/> is returned.
+</para>
+<para>
+This value may change after emission of the <see cref="Filter.ChangedSignal"/>
+signal.
+</para>
+<para>
+This function is meant purely for optimization purposes. Filters can
+choose to omit implementing it, but `GtkFilterListModel` uses it.
+</para>
+</remarks>
+</member>
+
+<member name='ChangedSignalHandler'>
+<summary>
+Emitted whenever the filter changed.
+</summary>
+<remarks>
+<para>
+Users of the filter should then check items again via
+<see cref="Filter.Match(GISharp.Lib.GObject.Object)"/>.
+</para>
+<para>
+`GtkFilterListModel` handles this signal automatically.
+</para>
+<para>
+Depending on the <paramref name="change"/> parameter, not all items need
+to be checked, but only some. Refer to the <see cref="FilterChange"/>
+documentation for details.
+</para>
+</remarks>
+<param name="filter">
+the instance on which the signal was invoked
+</param>
+<param name="change">
+how the filter changed
+</param>
+</member>
+
+<member name='Filter.ChangedSignal'>
+<seealso cref="ChangedSignalHandler"/>
+</member>
+
+<member name='Filter.Changed(GISharp.Lib.Gtk.FilterChange)'>
+<summary>
+Notifies all users of the filter that it has changed.
+</summary>
+<remarks>
+<para>
+This emits the <see cref="Filter.ChangedSignal"/> signal. Users
+of the filter should then check items again via
+<see cref="Filter.Match(GISharp.Lib.GObject.Object)"/>.
+</para>
+<para>
+Depending on the <paramref name="change"/> parameter, not all items need to
+be changed, but only some. Refer to the <see cref="FilterChange"/>
+documentation for details.
+</para>
+<para>
+This function is intended for implementers of `GtkFilter`
+subclasses and should not be called from other functions.
+</para>
+</remarks>
+<param name="change">
+how the filter changed
+</param>
+</member>
+
+<member name='Filter.Match(GISharp.Lib.GObject.Object)'>
+<summary>
+Checks if the given <paramref name="item"/> is matched by the filter or not.
+</summary>
+<param name="item">
+The item to check
+</param>
+<returns>
+true if the filter matches the item
+</returns>
+</member>
+
+<member name='Filter.DoGetStrictness()'>
+<summary>
+Gets the known strictness of a filter.
+</summary>
+<remarks>
+<para>
+If the strictness is not known, <see cref="FilterMatch.Some"/> is returned.
+</para>
+<para>
+This value may change after emission of the <see cref="Filter.ChangedSignal"/>
+signal.
+</para>
+<para>
+This function is meant purely for optimization purposes. Filters can
+choose to omit implementing it, but `GtkFilterListModel` uses it.
+</para>
+</remarks>
+<returns>
+the strictness of this instance
+</returns>
+</member>
+
+<member name='Filter.DoMatch(GISharp.Lib.GObject.Object?)'>
+<summary>
+Checks if the given <paramref name="item"/> is matched by the filter or not.
+</summary>
+<param name="item">
+The item to check
+</param>
+<returns>
+true if the filter matches the item
+</returns>
+</member>
+
+<member name='Filter'>
+<summary>
+Describes the filtering to be performed by a <c>Gtk.FilterListModel</c>.
+</summary>
+<remarks>
+<para>
+The model will use the filter to determine if it should include items
+or not by calling <see cref="Filter.Match(GISharp.Lib.GObject.Object)"/> for each item and only
+keeping the ones that the function returns true for.
+</para>
+<para>
+Filters may change what items they match through their lifetime. In that
+case, they will emit the <see cref="Filter.ChangedSignal"/> signal to notify
+that previous filter results are no longer valid and that items should
+be checked again via <see cref="Filter.Match(GISharp.Lib.GObject.Object)"/>.
+</para>
+<para>
+GTK provides various pre-made filter implementations for common filtering
+operations. These filters often include properties that can be linked to
+various widgets to easily allow searches.
+</para>
+<para>
+However, in particular for large lists or complex search methods, it is
+also possible to subclass `GtkFilter` and provide one's own filter.
+</para>
+</remarks>
+</member>
+
+</declaration>

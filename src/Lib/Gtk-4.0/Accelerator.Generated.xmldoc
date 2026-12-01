@@ -1,0 +1,55 @@
+<declaration>
+
+<member name='Accelerator.TryParse(string,uint,GISharp.Lib.Gdk.ModifierType)'>
+<summary>
+Parses a string representing an accelerator.
+</summary>
+<remarks>
+<para>
+The format looks like “`&lt;Control&gt;a`” or “`&lt;Shift&gt;&lt;Alt&gt;F1`”.
+</para>
+<para>
+The parser is fairly liberal and allows lower or upper case, and also
+abbreviations such as “`&lt;Ctl&gt;`” and “`&lt;Ctrl&gt;`”.
+</para>
+<para>
+Key names are parsed using <c>Gdk.keyval_from_name</c>. For character keys
+the name is not the symbol, but the lowercase name, e.g. one would use
+“`&lt;Ctrl&gt;minus`” instead of “`&lt;Ctrl&gt;-`”.
+</para>
+<para>
+Modifiers are enclosed in angular brackets `&lt;&gt;`, and match the
+<see cref="Gdk.ModifierType"/> mask:
+</para>
+<para>
+- `&lt;Shift&gt;` for `GDK_SHIFT_MASK`
+- `&lt;Ctrl&gt;` for `GDK_CONTROL_MASK`
+- `&lt;Alt&gt;` for `GDK_ALT_MASK`
+- `&lt;Meta&gt;` for `GDK_META_MASK`
+- `&lt;Super&gt;` for `GDK_SUPER_MASK`
+- `&lt;Hyper&gt;` for `GDK_HYPER_MASK`
+</para>
+<para>
+If the parse operation fails, <paramref name="acceleratorKey"/> and <paramref name="acceleratorMods"/> will
+be set to 0 (zero).
+</para>
+</remarks>
+<param name="accelerator">
+string representing an accelerator
+</param>
+<param name="acceleratorKey">
+return location for accelerator keyval
+</param>
+<param name="acceleratorMods">
+return location for accelerator
+  modifier mask
+</param>
+<returns>
+whether parsing succeeded
+</returns>
+</member>
+
+<member name='Accelerator'>
+</member>
+
+</declaration>

@@ -20,6 +20,10 @@ namespace GISharp.Lib.Gtk
         /// <include file="Label.xmldoc" path="declaration/member[@name='Label.CurrentUri']/*" />
         public string? CurrentUri { get => GetCurrentUri(); }
 
+        /// <include file="Label.xmldoc" path="declaration/member[@name='Label.ExtraMenu']/*" />
+        [GISharp.Runtime.GPropertyAttribute("extra-menu")]
+        public GISharp.Lib.Gio.MenuModel? ExtraMenu { get => GetExtraMenu(); set => SetExtraMenu(value); }
+
         /// <include file="Label.xmldoc" path="declaration/member[@name='Label.Justify']/*" />
         [GISharp.Runtime.GPropertyAttribute("justify")]
         public GISharp.Lib.Gtk.Justification Justify { get => GetJustify(); set => SetJustify(value); }
@@ -330,6 +334,40 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_label_get_current_uri(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)ret_);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the extra menu model of the label.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// See [method@Gtk.Label.set_extra_menu].
+        /// </para>
+        /// </remarks>
+        /// <param name="self">
+        /// a label
+        /// </param>
+        /// <returns>
+        /// the menu model
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gio.MenuModel.UnmanagedStruct* gtk_label_get_extra_menu(
+        /* <type name="Label" type="GtkLabel*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Label.UnmanagedStruct* self);
+        partial void CheckGetExtraMenuArgs();
+
+        private GISharp.Lib.Gio.MenuModel? GetExtraMenu()
+        {
+            CheckGetExtraMenuArgs();
+            var self_ = (GISharp.Lib.Gtk.Label.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_label_get_extra_menu(self_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -986,6 +1024,38 @@ namespace GISharp.Lib.Gtk
             gtk_label_select_region(self_, startOffset_, endOffset_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets a menu model to add to the context menu of the label.
+        /// </summary>
+        /// <param name="self">
+        /// a label
+        /// </param>
+        /// <param name="model">
+        /// a menu model
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_label_set_extra_menu(
+        /* <type name="Label" type="GtkLabel*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Label.UnmanagedStruct* self,
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
+        partial void CheckSetExtraMenuArgs(GISharp.Lib.Gio.MenuModel? model);
+
+        private void SetExtraMenu(GISharp.Lib.Gio.MenuModel? model)
+        {
+            CheckSetExtraMenuArgs(model);
+            var self_ = (GISharp.Lib.Gtk.Label.UnmanagedStruct*)UnsafeHandle;
+            var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)(model?.UnsafeHandle ?? System.IntPtr.Zero);
+            gtk_label_set_extra_menu(self_, model_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(model);
         }
 
         /// <summary>

@@ -89,6 +89,9 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkExpander", typeof(GISharp.Lib.Gtk.Expander), static () => GISharp.Lib.Gtk.Expander._GType, static (handle, ownership) => new GISharp.Lib.Gtk.Expander(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkFileChooserAction", typeof(GISharp.Lib.Gtk.FileChooserAction), static () => GISharp.Lib.Gtk.FileChooserActionExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkFileChooserError", typeof(GISharp.Lib.Gtk.FileChooserError), static () => GISharp.Lib.Gtk.FileChooserErrorDomain._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GtkFileDialog", typeof(GISharp.Lib.Gtk.FileDialog), static () => GISharp.Lib.Gtk.FileDialog._GType, static (handle, ownership) => new GISharp.Lib.Gtk.FileDialog(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GtkFileFilter", typeof(GISharp.Lib.Gtk.FileFilter), static () => GISharp.Lib.Gtk.FileFilter._GType, static (handle, ownership) => new GISharp.Lib.Gtk.FileFilter(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GtkFilter", typeof(GISharp.Lib.Gtk.Filter), static () => GISharp.Lib.Gtk.Filter._GType, static (handle, ownership) => new GISharp.Lib.Gtk.Filter(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkFilterChange", typeof(GISharp.Lib.Gtk.FilterChange), static () => GISharp.Lib.Gtk.FilterChangeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkFilterMatch", typeof(GISharp.Lib.Gtk.FilterMatch), static () => GISharp.Lib.Gtk.FilterMatchExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkFlowBox", typeof(GISharp.Lib.Gtk.FlowBox), static () => GISharp.Lib.Gtk.FlowBox._GType, static (handle, ownership) => new GISharp.Lib.Gtk.FlowBox(handle, ownership));
@@ -114,6 +117,8 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkInputHints", typeof(GISharp.Lib.Gtk.InputHints), static () => GISharp.Lib.Gtk.InputHintsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkInputPurpose", typeof(GISharp.Lib.Gtk.InputPurpose), static () => GISharp.Lib.Gtk.InputPurposeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkInscriptionOverflow", typeof(GISharp.Lib.Gtk.InscriptionOverflow), static () => GISharp.Lib.Gtk.InscriptionOverflowExtensions._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GtkInterfaceColorScheme", typeof(GISharp.Lib.Gtk.InterfaceColorScheme), static () => GISharp.Lib.Gtk.InterfaceColorSchemeExtensions._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GtkInterfaceContrast", typeof(GISharp.Lib.Gtk.InterfaceContrast), static () => GISharp.Lib.Gtk.InterfaceContrastExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkJustification", typeof(GISharp.Lib.Gtk.Justification), static () => GISharp.Lib.Gtk.JustificationExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkKeyvalTrigger", typeof(GISharp.Lib.Gtk.KeyvalTrigger), static () => GISharp.Lib.Gtk.KeyvalTrigger._GType, static (handle, ownership) => new GISharp.Lib.Gtk.KeyvalTrigger(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkLabel", typeof(GISharp.Lib.Gtk.Label), static () => GISharp.Lib.Gtk.Label._GType, static (handle, ownership) => new GISharp.Lib.Gtk.Label(handle, ownership));
@@ -201,6 +206,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkSizeGroup", typeof(GISharp.Lib.Gtk.SizeGroup), static () => GISharp.Lib.Gtk.SizeGroup._GType, static (handle, ownership) => new GISharp.Lib.Gtk.SizeGroup(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkSizeGroupMode", typeof(GISharp.Lib.Gtk.SizeGroupMode), static () => GISharp.Lib.Gtk.SizeGroupModeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkSizeRequestMode", typeof(GISharp.Lib.Gtk.SizeRequestMode), static () => GISharp.Lib.Gtk.SizeRequestModeExtensions._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GtkSnapshot", typeof(GISharp.Lib.Gtk.Snapshot), static () => GISharp.Lib.Gtk.Snapshot._GType, static (handle, ownership) => new GISharp.Lib.Gtk.Snapshot(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkSortType", typeof(GISharp.Lib.Gtk.SortType), static () => GISharp.Lib.Gtk.SortTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkSorterChange", typeof(GISharp.Lib.Gtk.SorterChange), static () => GISharp.Lib.Gtk.SorterChangeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkSorterOrder", typeof(GISharp.Lib.Gtk.SorterOrder), static () => GISharp.Lib.Gtk.SorterOrderExtensions._GType, null);

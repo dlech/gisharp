@@ -52,6 +52,9 @@ The preferred aspect ratio for this object
 </summary>
 </member>
 
+<member name='_Snapshot'>
+</member>
+
 <member name='_GetCurrentImage'>
 </member>
 

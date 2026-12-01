@@ -1,0 +1,130 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='MenuAttributeIter.Name'>
+<summary>
+Gets the name of the attribute at the current iterator position, as
+a string.
+</summary>
+<remarks>
+<para>
+The iterator is not advanced.
+</para>
+</remarks>
+</member>
+
+<member name='MenuAttributeIter.Value'>
+<summary>
+Gets the value of the attribute at the current iterator position.
+</summary>
+<remarks>
+<para>
+The iterator is not advanced.
+</para>
+</remarks>
+</member>
+
+<member name='MenuAttributeIter.TryGetNext(string,GISharp.Lib.GLib.Variant)'>
+<summary>
+This function combines <see cref="MenuAttributeIter.Next()"/> with
+<see cref="MenuAttributeIter.Name"/> and <see cref="MenuAttributeIter.Value"/>.
+</summary>
+<remarks>
+<para>
+First the iterator is advanced to the next (possibly first) attribute.
+If that fails, then <c>false</c> is returned and there are no other
+effects.
+</para>
+<para>
+If successful, <c>name</c> and <paramref name="value"/> are set to the name and value of the
+attribute that has just been advanced to.  At this point,
+<see cref="MenuAttributeIter.Name"/> and <see cref="MenuAttributeIter.Value"/> will
+return the same values again.
+</para>
+<para>
+The value returned in <c>name</c> remains valid for as long as the iterator
+remains at the current position.  The value returned in <paramref name="value"/> must
+be unreffed using g_variant_unref() when it is no longer in use.
+</para>
+</remarks>
+<param name="outName">
+the type of the attribute
+</param>
+<param name="value">
+the attribute value
+</param>
+<returns>
+<c>true</c> on success, or <c>false</c> if there is no additional
+    attribute
+</returns>
+</member>
+
+<member name='MenuAttributeIter.Next()'>
+<summary>
+Attempts to advance the iterator to the next (possibly first)
+attribute.
+</summary>
+<remarks>
+<para>
+<c>true</c> is returned on success, or <c>false</c> if there are no more
+attributes.
+</para>
+<para>
+You must call this function when you first acquire the iterator
+to advance it to the first attribute (and determine if the first
+attribute exists at all).
+</para>
+</remarks>
+<returns>
+<c>true</c> on success, or <c>false</c> when there are no more attributes
+</returns>
+</member>
+
+<member name='MenuAttributeIter.DoTryGetNext(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)'>
+<summary>
+This function combines <see cref="MenuAttributeIter.Next()"/> with
+<see cref="MenuAttributeIter.Name"/> and <see cref="MenuAttributeIter.Value"/>.
+</summary>
+<remarks>
+<para>
+First the iterator is advanced to the next (possibly first) attribute.
+If that fails, then <c>false</c> is returned and there are no other
+effects.
+</para>
+<para>
+If successful, <c>name</c> and <paramref name="value"/> are set to the name and value of the
+attribute that has just been advanced to.  At this point,
+<see cref="MenuAttributeIter.Name"/> and <see cref="MenuAttributeIter.Value"/> will
+return the same values again.
+</para>
+<para>
+The value returned in <c>name</c> remains valid for as long as the iterator
+remains at the current position.  The value returned in <paramref name="value"/> must
+be unreffed using g_variant_unref() when it is no longer in use.
+</para>
+</remarks>
+<param name="outName">
+the type of the attribute
+</param>
+<param name="value">
+the attribute value
+</param>
+<returns>
+<c>true</c> on success, or <c>false</c> if there is no additional
+    attribute
+</returns>
+</member>
+
+<member name='MenuAttributeIter'>
+<summary>
+<see cref="MenuAttributeIter"/> is an opaque structure type.  You must access it
+using the functions below.
+</summary>
+</member>
+
+</declaration>

@@ -26,6 +26,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("placeholder-text")]
         public string? PlaceholderText { get => (string?)GetProperty("placeholder-text")!; set => SetProperty("placeholder-text", value); }
 
+        /// <include file="PasswordEntry.xmldoc" path="declaration/member[@name='PasswordEntry.ExtraMenu']/*" />
+        [GISharp.Runtime.GPropertyAttribute("extra-menu")]
+        public GISharp.Lib.Gio.MenuModel? ExtraMenu { get => GetExtraMenu(); set => SetExtraMenu(value); }
+
         /// <include file="PasswordEntry.xmldoc" path="declaration/member[@name='PasswordEntry.ShowPeekIcon']/*" />
         [GISharp.Runtime.GPropertyAttribute("show-peek-icon")]
         public bool ShowPeekIcon { get => GetShowPeekIcon(); set => SetShowPeekIcon(value); }
@@ -101,6 +105,35 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.GType gtk_password_entry_get_type();
 
         /// <summary>
+        /// Gets the menu model set with gtk_password_entry_set_extra_menu().
+        /// </summary>
+        /// <param name="entry">
+        /// a `GtkPasswordEntry`
+        /// </param>
+        /// <returns>
+        /// the menu model
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gio.MenuModel.UnmanagedStruct* gtk_password_entry_get_extra_menu(
+        /* <type name="PasswordEntry" type="GtkPasswordEntry*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.PasswordEntry.UnmanagedStruct* entry);
+        partial void CheckGetExtraMenuArgs();
+
+        private GISharp.Lib.Gio.MenuModel? GetExtraMenu()
+        {
+            CheckGetExtraMenuArgs();
+            var entry_ = (GISharp.Lib.Gtk.PasswordEntry.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_password_entry_get_extra_menu(entry_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Returns whether the entry is showing an icon to
         /// reveal the contents.
         /// </summary>
@@ -128,6 +161,39 @@ namespace GISharp.Lib.Gtk
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
             return ret;
+        }
+
+        /// <summary>
+        /// Sets a menu model to add when constructing
+        /// the context menu for @entry.
+        /// </summary>
+        /// <param name="entry">
+        /// a `GtkPasswordEntry`
+        /// </param>
+        /// <param name="model">
+        /// a `GMenuModel`
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_password_entry_set_extra_menu(
+        /* <type name="PasswordEntry" type="GtkPasswordEntry*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.PasswordEntry.UnmanagedStruct* entry,
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
+        partial void CheckSetExtraMenuArgs(GISharp.Lib.Gio.MenuModel? model);
+
+        private void SetExtraMenu(GISharp.Lib.Gio.MenuModel? model)
+        {
+            CheckSetExtraMenuArgs(model);
+            var entry_ = (GISharp.Lib.Gtk.PasswordEntry.UnmanagedStruct*)UnsafeHandle;
+            var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)(model?.UnsafeHandle ?? System.IntPtr.Zero);
+            gtk_password_entry_set_extra_menu(entry_, model_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(model);
         }
 
         /// <summary>

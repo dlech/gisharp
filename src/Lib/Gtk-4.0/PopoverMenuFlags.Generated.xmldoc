@@ -16,7 +16,7 @@ Submenus are presented as traditional, nested
 <member name='PopoverMenuFlags'>
 <summary>
 Flags that affect how <see cref="PopoverMenu"/> widgets built from
-a <c>Gio.MenuModel</c> are created and displayed.
+a <see cref="Gio.MenuModel"/> are created and displayed.
 </summary>
 </member>
 

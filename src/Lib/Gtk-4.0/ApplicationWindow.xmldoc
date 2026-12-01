@@ -73,7 +73,7 @@ See <see cref="PopoverMenu"/> for information about the XML language
 used by `GtkBuilder` for menu models.
 </para>
 <para>
-See also: <c>Gtk.Application.set_menubar</c>.
+See also: <see cref="Application.Menubar"/>.
 </para>
 <para>
 ## A GtkApplicationWindow with a menubar

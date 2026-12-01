@@ -3,21 +3,21 @@
 <member name='FilterMatch.Some'>
 <summary>
 The filter matches some items,
-  <c>Gtk.Filter.match</c> may return true or false
+  <see cref="Filter.Match(GISharp.Lib.GObject.Object)"/> may return true or false
 </summary>
 </member>
 
 <member name='FilterMatch.None'>
 <summary>
 The filter does not match any item,
-  <c>Gtk.Filter.match</c> will always return false
+  <see cref="Filter.Match(GISharp.Lib.GObject.Object)"/> will always return false
 </summary>
 </member>
 
 <member name='FilterMatch.All'>
 <summary>
 The filter matches all items,
-  <c>Gtk.Filter.match</c> will alays return true
+  <see cref="Filter.Match(GISharp.Lib.GObject.Object)"/> will alays return true
 </summary>
 </member>
 

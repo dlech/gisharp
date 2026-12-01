@@ -36,6 +36,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("active-window")]
         public GISharp.Lib.Gtk.Window? ActiveWindow { get => GetActiveWindow(); }
 
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Menubar']/*" />
+        [GISharp.Runtime.GPropertyAttribute("menubar")]
+        public GISharp.Lib.Gio.MenuModel? Menubar { get => GetMenubar(); set => SetMenubar(value); }
+
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Windows']/*" />
         public GISharp.Lib.GLib.UnownedList<GISharp.Lib.Gtk.Window> Windows { get => GetWindows(); }
 
@@ -409,6 +413,89 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Gets a menu from automatically loaded resources.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// See [the section on Automatic resources](class.Application.html#automatic-resources)
+        /// for more information.
+        /// </para>
+        /// </remarks>
+        /// <param name="application">
+        /// an application
+        /// </param>
+        /// <param name="id">
+        /// the ID of the menu to look up
+        /// </param>
+        /// <returns>
+        /// Gets the menu with the
+        ///   given ID from the automatically loaded resources
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.Menu" type="GMenu*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gio.Menu.UnmanagedStruct* gtk_application_get_menu_by_id(
+        /* <type name="Application" type="GtkApplication*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Application.UnmanagedStruct* application,
+        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* id);
+        partial void CheckGetMenuByIdArgs(string id);
+
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.GetMenuById(string)']/*" />
+        public GISharp.Lib.Gio.Menu? GetMenuById(string id)
+        {
+            System.ArgumentNullException.ThrowIfNull(id, nameof(id));
+            CheckGetMenuByIdArgs(id);
+            var application_ = (GISharp.Lib.Gtk.Application.UnmanagedStruct*)UnsafeHandle;
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn idMarshaller_ = new();
+            idMarshaller_.FromManaged(id, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var id_ = (byte*)idMarshaller_.ToUnmanaged();
+            try
+            {
+                var ret_ = gtk_application_get_menu_by_id(application_,id_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.Gio.Menu.GetInstance<GISharp.Lib.Gio.Menu>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+            finally
+            {
+                idMarshaller_.Free();
+            }
+        }
+
+        /// <summary>
+        /// Returns the menu model for the menu bar of the application.
+        /// </summary>
+        /// <param name="application">
+        /// an application
+        /// </param>
+        /// <returns>
+        /// the menubar for windows of the application
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gio.MenuModel.UnmanagedStruct* gtk_application_get_menubar(
+        /* <type name="Application" type="GtkApplication*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Application.UnmanagedStruct* application);
+        partial void CheckGetMenubarArgs();
+
+        private GISharp.Lib.Gio.MenuModel? GetMenubar()
+        {
+            CheckGetMenubarArgs();
+            var application_ = (GISharp.Lib.Gtk.Application.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_application_get_menubar(application_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Returns the window with the given ID.
         /// </summary>
         /// <remarks>
@@ -742,6 +829,61 @@ namespace GISharp.Lib.Gtk
                     detailedActionNameMarshaller_.Free();
                 }
             }
+        }
+
+        /// <summary>
+        /// Sets or unsets the menubar for windows of the application.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is a menubar in the traditional sense.
+        /// </para>
+        /// <para>
+        /// This can only be done in the primary instance of the application,
+        /// after it has been registered. [vfunc@GIO.Application.startup] is
+        /// a good place to call this.
+        /// </para>
+        /// <para>
+        /// Depending on the desktop environment, this may appear at the top of
+        /// each window, or at the top of the screen. In some environments, if
+        /// both the application menu and the menubar are set, the application
+        /// menu will be presented as if it were the first item of the menubar.
+        /// Other environments treat the two as completely separate — for example,
+        /// the application menu may be rendered by the desktop shell while the
+        /// menubar (if set) remains in each individual window.
+        /// </para>
+        /// <para>
+        /// Use the base `GActionMap` interface to add actions, to respond to the
+        /// user selecting these menu items.
+        /// </para>
+        /// </remarks>
+        /// <param name="application">
+        /// an application
+        /// </param>
+        /// <param name="menubar">
+        /// a menu model
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_application_set_menubar(
+        /* <type name="Application" type="GtkApplication*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Application.UnmanagedStruct* application,
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.MenuModel.UnmanagedStruct* menubar);
+        partial void CheckSetMenubarArgs(GISharp.Lib.Gio.MenuModel? menubar);
+
+        private void SetMenubar(GISharp.Lib.Gio.MenuModel? menubar)
+        {
+            CheckSetMenubarArgs(menubar);
+            var application_ = (GISharp.Lib.Gtk.Application.UnmanagedStruct*)UnsafeHandle;
+            var menubar_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)(menubar?.UnsafeHandle ?? System.IntPtr.Zero);
+            gtk_application_set_menubar(application_, menubar_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(menubar);
         }
 
         /// <summary>

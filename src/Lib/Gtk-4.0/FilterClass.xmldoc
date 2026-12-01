@@ -1,0 +1,45 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.Match'>
+</member>
+
+<member name='UnmanagedStruct.GetStrictness'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved1'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved2'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved3'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved4'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved5'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved6'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved7'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved8'>
+</member>
+
+<member name='_Match'>
+</member>
+
+<member name='_GetStrictness'>
+</member>
+
+<member name='FilterClass'>
+</member>
+
+</declaration>

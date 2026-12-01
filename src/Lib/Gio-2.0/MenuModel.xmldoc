@@ -1,0 +1,490 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='MenuModel.NItems'>
+<summary>
+Query the number of items in this instance.
+</summary>
+</member>
+
+<member name='MenuModel.IsMutable'>
+<summary>
+Queries if this instance is mutable.
+</summary>
+<remarks>
+<para>
+An immutable <see cref="MenuModel"/> will never emit the <see cref="MenuModel"/>::items-changed
+signal. Consumers of the model may make optimisations accordingly.
+</para>
+</remarks>
+</member>
+
+<member name='ItemsChangedSignalHandler'>
+<summary>
+Emitted when a change has occurred to the menu.
+</summary>
+<remarks>
+<para>
+The only changes that can occur to a menu is that items are removed
+or added.  Items may not change (except by being removed and added
+back in the same location).  This signal is capable of describing
+both of those changes (at the same time).
+</para>
+<para>
+The signal means that starting at the index <paramref name="position"/>, <paramref name="removed"/>
+items were removed and <paramref name="added"/> items were added in their place.  If
+<paramref name="removed"/> is zero then only items were added.  If <paramref name="added"/> is zero
+then only items were removed.
+</para>
+<para>
+As an example, if the menu contains items a, b, c, d (in that
+order) and the signal (2, 1, 3) occurs then the new composition of
+the menu will be a, b, \_, \_, \_, d (with each _ representing some
+new item).
+</para>
+<para>
+Signal handlers may query the model (particularly the added items)
+and expect to see the results of the modification that is being
+reported.  The signal is emitted after the modification.
+</para>
+</remarks>
+<param name="menuModel">
+the instance on which the signal was invoked
+</param>
+<param name="position">
+the position of the change
+</param>
+<param name="removed">
+the number of items removed
+</param>
+<param name="added">
+the number of items added
+</param>
+</member>
+
+<member name='MenuModel.ItemsChangedSignal'>
+<seealso cref="ItemsChangedSignalHandler"/>
+</member>
+
+<member name='MenuModel.GetItemAttributeValue(int,string,GISharp.Lib.GLib.VariantType?)'>
+<summary>
+Queries the item at position <paramref name="itemIndex"/> in this instance for the attribute
+specified by <paramref name="attribute"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="expectedType"/> is non-<c>null</c> then it specifies the expected type of
+the attribute.  If it is <c>null</c> then any type will be accepted.
+</para>
+<para>
+If the attribute exists and matches <paramref name="expectedType"/> (or if the
+expected type is unspecified) then the value is returned.
+</para>
+<para>
+If the attribute does not exist, or does not match the expected type
+then <c>null</c> is returned.
+</para>
+</remarks>
+<param name="itemIndex">
+the index of the item
+</param>
+<param name="attribute">
+the attribute to query
+</param>
+<param name="expectedType">
+the expected type of the attribute, or
+    <c>null</c>
+</param>
+<returns>
+the value of the attribute
+</returns>
+</member>
+
+<member name='MenuModel.GetItemLink(int,string)'>
+<summary>
+Queries the item at position <paramref name="itemIndex"/> in this instance for the link
+specified by <paramref name="link"/>.
+</summary>
+<remarks>
+<para>
+If the link exists, the linked <see cref="MenuModel"/> is returned.  If the link
+does not exist, <c>null</c> is returned.
+</para>
+</remarks>
+<param name="itemIndex">
+the index of the item
+</param>
+<param name="link">
+the link to query
+</param>
+<returns>
+the linked <see cref="MenuModel"/>, or <c>null</c>
+</returns>
+</member>
+
+<member name='MenuModel.ItemsChanged(int,int,int)'>
+<summary>
+Requests emission of the <see cref="MenuModel"/>::items-changed signal on this instance.
+</summary>
+<remarks>
+<para>
+This function should never be called except by <see cref="MenuModel"/>
+subclasses.  Any other calls to this function will very likely lead
+to a violation of the interface of the model.
+</para>
+<para>
+The implementation should update its internal representation of the
+menu before emitting the signal.  The implementation should further
+expect to receive queries about the new state of the menu (and
+particularly added menu items) while signal handlers are running.
+</para>
+<para>
+The implementation must dispatch this call directly from a mainloop
+entry and not in response to calls -- particularly those from the
+<see cref="MenuModel"/> API.  Said another way: the menu must not change while
+user code is running without returning to the mainloop.
+</para>
+</remarks>
+<param name="position">
+the position of the change
+</param>
+<param name="removed">
+the number of items removed
+</param>
+<param name="added">
+the number of items added
+</param>
+</member>
+
+<member name='MenuModel.IterateItemAttributes(int)'>
+<summary>
+Creates a <see cref="MenuAttributeIter"/> to iterate over the attributes of
+the item at position <paramref name="itemIndex"/> in this instance.
+</summary>
+<remarks>
+<para>
+You must free the iterator with g_object_unref() when you are done.
+</para>
+</remarks>
+<param name="itemIndex">
+the index of the item
+</param>
+<returns>
+a new <see cref="MenuAttributeIter"/>
+</returns>
+</member>
+
+<member name='MenuModel.IterateItemLinks(int)'>
+<summary>
+Creates a <see cref="MenuLinkIter"/> to iterate over the links of the item at
+position <paramref name="itemIndex"/> in this instance.
+</summary>
+<remarks>
+<para>
+You must free the iterator with g_object_unref() when you are done.
+</para>
+</remarks>
+<param name="itemIndex">
+the index of the item
+</param>
+<returns>
+a new <see cref="MenuLinkIter"/>
+</returns>
+</member>
+
+<member name='MenuModel.DoGetItemAttributeValue(int,string,GISharp.Lib.GLib.VariantType?)'>
+<summary>
+Queries the item at position <paramref name="itemIndex"/> in this instance for the attribute
+specified by <paramref name="attribute"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="expectedType"/> is non-<c>null</c> then it specifies the expected type of
+the attribute.  If it is <c>null</c> then any type will be accepted.
+</para>
+<para>
+If the attribute exists and matches <paramref name="expectedType"/> (or if the
+expected type is unspecified) then the value is returned.
+</para>
+<para>
+If the attribute does not exist, or does not match the expected type
+then <c>null</c> is returned.
+</para>
+</remarks>
+<param name="itemIndex">
+the index of the item
+</param>
+<param name="attribute">
+the attribute to query
+</param>
+<param name="expectedType">
+the expected type of the attribute, or
+    <c>null</c>
+</param>
+<returns>
+the value of the attribute
+</returns>
+</member>
+
+<member name='MenuModel.DoGetItemAttributes(int,GISharp.Lib.GLib.HashTable&lt;GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant&gt;)'>
+<summary>
+Gets all the attributes associated with the item in the menu model.
+</summary>
+<param name="itemIndex">
+The <see cref="MenuItem"/> to query
+</param>
+<param name="attributes">
+Attributes on the item
+</param>
+</member>
+
+<member name='MenuModel.DoGetItemLink(int,string)'>
+<summary>
+Queries the item at position <paramref name="itemIndex"/> in this instance for the link
+specified by <paramref name="link"/>.
+</summary>
+<remarks>
+<para>
+If the link exists, the linked <see cref="MenuModel"/> is returned.  If the link
+does not exist, <c>null</c> is returned.
+</para>
+</remarks>
+<param name="itemIndex">
+the index of the item
+</param>
+<param name="link">
+the link to query
+</param>
+<returns>
+the linked <see cref="MenuModel"/>, or <c>null</c>
+</returns>
+</member>
+
+<member name='MenuModel.DoGetItemLinks(int,GISharp.Lib.GLib.HashTable&lt;GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel&gt;)'>
+<summary>
+Gets all the links associated with the item in the menu model.
+</summary>
+<param name="itemIndex">
+The <see cref="MenuItem"/> to query
+</param>
+<param name="links">
+Links from the item
+</param>
+</member>
+
+<member name='MenuModel.DoGetNItems()'>
+<summary>
+Query the number of items in this instance.
+</summary>
+<returns>
+the number of items
+</returns>
+</member>
+
+<member name='MenuModel.DoIsMutable()'>
+<summary>
+Queries if this instance is mutable.
+</summary>
+<remarks>
+<para>
+An immutable <see cref="MenuModel"/> will never emit the <see cref="MenuModel"/>::items-changed
+signal. Consumers of the model may make optimisations accordingly.
+</para>
+</remarks>
+<returns>
+<c>true</c> if the model is mutable (ie: "items-changed" may be
+    emitted).
+</returns>
+</member>
+
+<member name='MenuModel.DoIterateItemAttributes(int)'>
+<summary>
+Creates a <see cref="MenuAttributeIter"/> to iterate over the attributes of
+the item at position <paramref name="itemIndex"/> in this instance.
+</summary>
+<remarks>
+<para>
+You must free the iterator with g_object_unref() when you are done.
+</para>
+</remarks>
+<param name="itemIndex">
+the index of the item
+</param>
+<returns>
+a new <see cref="MenuAttributeIter"/>
+</returns>
+</member>
+
+<member name='MenuModel.DoIterateItemLinks(int)'>
+<summary>
+Creates a <see cref="MenuLinkIter"/> to iterate over the links of the item at
+position <paramref name="itemIndex"/> in this instance.
+</summary>
+<remarks>
+<para>
+You must free the iterator with g_object_unref() when you are done.
+</para>
+</remarks>
+<param name="itemIndex">
+the index of the item
+</param>
+<returns>
+a new <see cref="MenuLinkIter"/>
+</returns>
+</member>
+
+<member name='MenuModel'>
+<summary>
+`GMenuModel` represents the contents of a menu — an ordered list of
+menu items. The items are associated with actions, which can be
+activated through them. Items can be grouped in sections, and may
+have submenus associated with them. Both items and sections usually
+have some representation data, such as labels or icons. The type of
+the associated action (ie whether it is stateful, and what kind of
+state it has) can influence the representation of the item.
+</summary>
+<remarks>
+<para>
+The conceptual model of menus in `GMenuModel` is hierarchical:
+sections and submenus are again represented by `GMenuModel`s.
+Menus themselves do not define their own roles. Rather, the role
+of a particular `GMenuModel` is defined by the item that references
+it (or, in the case of the ‘root’ menu, is defined by the context
+in which it is used).
+</para>
+<para>
+As an example, consider the visible portions of this menu:
+</para>
+<para>
+## An example menu
+</para>
+<para>
+![](menu-example.png)
+</para>
+<para>
+While this kind of deeply nested menu is no longer considered good UI
+practice, it serves as a good example of the concepts in `GMenuModel`.
+There are 8 ‘menus’ visible in the screenshot: one menubar, two
+submenus and 5 sections:
+</para>
+<para>
+- the toplevel menubar (containing 4 items)
+- the View submenu (containing 3 sections)
+- the first section of the View submenu (containing 2 items)
+- the second section of the View submenu (containing 1 item)
+- the final section of the View submenu (containing 1 item)
+- the Highlight Mode submenu (containing 2 sections)
+- the Sources section (containing 2 items)
+- the Markup section (containing 2 items)
+</para>
+<para>
+The [example](#a-menu-example) illustrates the conceptual connection between
+these 8 menus. Each large block in the figure represents a menu and the
+smaller blocks within the large block represent items in that menu. Some
+items contain references to other menus.
+</para>
+<para>
+## A menu example
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="menu-model-dark.svg" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="menu-model-light.svg" alt="menu model"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Notice that the separators visible in the [example](#an-example-menu)
+appear nowhere in the [menu model](#a-menu-example). This is because
+separators are not explicitly represented in the menu model. Instead,
+a separator is inserted between any two non-empty sections of a menu.
+Section items can have labels just like any other item. In that case,
+a display system may show a section header instead of a separator.
+</para>
+<para>
+The motivation for this abstract model of application controls is
+that modern user interfaces tend to make these controls available
+outside the application. Examples include global menus, jumplists,
+dash boards, etc. To support such uses, it is necessary to ‘export’
+information about actions and their representation in menus, which
+is exactly what the action group exporter and the menu model exporter do for
+<see cref="IActionGroup"/> and <see cref="MenuModel"/>. The client-side
+counterparts to make use of the exported information are
+<c>Gio.DBusActionGroup</c> and <c>Gio.DBusMenuModel</c>.
+</para>
+<para>
+The API of `GMenuModel` is very generic, with iterators for the
+attributes and links of an item, see
+<see cref="MenuModel.IterateItemAttributes(int)"/> and
+<see cref="MenuModel.IterateItemLinks(int)"/>. The ‘standard’ attributes and
+link types have predefined names: `G_MENU_ATTRIBUTE_LABEL`,
+`G_MENU_ATTRIBUTE_ACTION`, `G_MENU_ATTRIBUTE_TARGET`, `G_MENU_LINK_SECTION`
+and `G_MENU_LINK_SUBMENU`.
+</para>
+<para>
+Items in a `GMenuModel` represent active controls if they refer to
+an action that can get activated when the user interacts with the
+menu item. The reference to the action is encoded by the string ID
+in the `G_MENU_ATTRIBUTE_ACTION` attribute. An action ID uniquely
+identifies an action in an action group. Which action group(s) provide
+actions depends on the context in which the menu model is used.
+E.g. when the model is exported as the application menu of a
+[`GtkApplication`](https://docs.gtk.org/gtk4/class.Application.html),
+actions can be application-wide or window-specific (and thus come from
+two different action groups). By convention, the application-wide actions
+have names that start with `app.`, while the names of window-specific
+actions start with `win.`.
+</para>
+<para>
+While a wide variety of stateful actions is possible, the following
+is the minimum that is expected to be supported by all users of exported
+menu information:
+- an action with no parameter type and no state
+- an action with no parameter type and boolean state
+- an action with string parameter type and string state
+</para>
+<para>
+## Stateless
+</para>
+<para>
+A stateless action typically corresponds to an ordinary menu item.
+</para>
+<para>
+Selecting such a menu item will activate the action (with no parameter).
+</para>
+<para>
+## Boolean State
+</para>
+<para>
+An action with a boolean state will most typically be used with a ‘toggle’
+or ‘switch’ menu item. The state can be set directly, but activating the
+action (with no parameter) results in the state being toggled.
+</para>
+<para>
+Selecting a toggle menu item will activate the action. The menu item should
+be rendered as ‘checked’ when the state is true.
+</para>
+<para>
+## String Parameter and State
+</para>
+<para>
+Actions with string parameters and state will most typically be used to
+represent an enumerated choice over the items available for a group of
+radio menu items. Activating the action with a string parameter is
+equivalent to setting that parameter as the state.
+</para>
+<para>
+Radio menu items, in addition to being associated with the action, will
+have a target value. Selecting that menu item will result in activation
+of the action with the target value as the parameter. The menu item should
+be rendered as ‘selected’ when the state of the action is equal to the
+target value of the menu item.
+</para>
+</remarks>
+</member>
+
+</declaration>

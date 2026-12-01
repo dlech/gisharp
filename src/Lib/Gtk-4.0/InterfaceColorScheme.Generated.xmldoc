@@ -1,0 +1,44 @@
+<declaration>
+
+<member name='InterfaceColorScheme.Unsupported'>
+<summary>
+The system doesn't support color schemes
+</summary>
+</member>
+
+<member name='InterfaceColorScheme.Default'>
+<summary>
+The default color scheme is used
+</summary>
+</member>
+
+<member name='InterfaceColorScheme.Dark'>
+<summary>
+A dark color scheme is used
+</summary>
+</member>
+
+<member name='InterfaceColorScheme.Light'>
+<summary>
+A light color scheme is used
+</summary>
+</member>
+
+<member name='InterfaceColorScheme'>
+<summary>
+Values for the <see cref="Settings.GtkInterfaceColorScheme"/>
+and <see cref="CssProvider.PrefersColorScheme"/> properties
+that indicates what color scheme is used.
+</summary>
+<remarks>
+<para>
+This information can be used inside CSS via media queries.
+</para>
+<para>
+More values may be added to this enumeration. Unknown values
+should be treated the same as `GTK_INTERFACE_COLOR_SCHEME_DEFAULT`.
+</para>
+</remarks>
+</member>
+
+</declaration>

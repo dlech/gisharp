@@ -1,5 +1,20 @@
 <declaration>
 
+<member name='PopoverMenuBar.MenuModel'>
+<summary>
+Returns the model from which the contents of this instance are taken.
+</summary>
+</member>
+
+<member name='PopoverMenuBar.PopoverMenuBar(GISharp.Lib.Gio.MenuModel?)'>
+<summary>
+Creates a `GtkPopoverMenuBar` from a `GMenuModel`.
+</summary>
+<param name="model">
+a `GMenuModel`
+</param>
+</member>
+
 <member name='PopoverMenuBar.AddChild(GISharp.Lib.Gtk.Widget,string)'>
 <summary>
 Adds a custom widget to a generated menubar.

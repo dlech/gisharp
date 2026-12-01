@@ -68,7 +68,7 @@ located) within the hierarchy of a `GtkApplicationWindow`.
 <para>
 Names are of the form “win.save” or “app.quit” for actions on the
 containing <see cref="ApplicationWindow"/> or its associated <see cref="Application"/>,
-respectively. This is the same form used for actions in the <c>Gio.Menu</c>
+respectively. This is the same form used for actions in the <see cref="Gio.Menu"/>
 associated with the window.
 </para>
 </remarks>
@@ -143,7 +143,7 @@ located) within the hierarchy of a `GtkApplicationWindow`.
 <para>
 Names are of the form “win.save” or “app.quit” for actions on the
 containing <see cref="ApplicationWindow"/> or its associated <see cref="Application"/>,
-respectively. This is the same form used for actions in the <c>Gio.Menu</c>
+respectively. This is the same form used for actions in the <see cref="Gio.Menu"/>
 associated with the window.
 </para>
 </remarks>

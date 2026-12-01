@@ -18,7 +18,7 @@ The default value is <c>true</c>.
 <member name='SimpleAction.Name'>
 <summary>
 The name of the action. This is mostly meaningful for identifying
-the action once it has been added to a <c>GSimpleActionGroup</c>.
+the action once it has been added to a <see cref="SimpleActionGroup"/>.
 </summary>
 </member>
 
@@ -236,7 +236,7 @@ a <see cref="GLib.Variant"/> representing the state hint
 <summary>
 A <see cref="SimpleAction"/> is the obvious simple implementation of the <see cref="IAction"/>
 interface. This is the easiest way to create an action for purposes of
-adding it to a <c>GSimpleActionGroup</c>.
+adding it to a <see cref="SimpleActionGroup"/>.
 </summary>
 <remarks>
 <para>

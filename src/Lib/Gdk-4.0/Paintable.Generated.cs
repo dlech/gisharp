@@ -145,6 +145,10 @@ namespace GISharp.Lib.Gdk
         /// <include file="Paintable.xmldoc" path="declaration/member[@name='IPaintableImplementation.DoGetIntrinsicWidth()']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetIntrinsicWidth))]
         int DoGetIntrinsicWidth();
+
+        /// <include file="Paintable.xmldoc" path="declaration/member[@name='IPaintableImplementation.DoSnapshot(GISharp.Lib.Gdk.Snapshot,double,double)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedSnapshot))]
+        void DoSnapshot(GISharp.Lib.Gdk.Snapshot snapshot, double width, double height);
     }
 
     /// <summary>
@@ -549,6 +553,60 @@ namespace GISharp.Lib.Gdk
             gdk_paintable_invalidate_size(paintable_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(paintable);
+        }
+
+        /// <summary>
+        /// Snapshots the given paintable with the given @width and @height.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The paintable is drawn at the current (0,0) offset of the @snapshot.
+        /// If @width and @height are not larger than zero, this function will
+        /// do nothing.
+        /// </para>
+        /// </remarks>
+        /// <param name="paintable">
+        /// a `GdkPaintable`
+        /// </param>
+        /// <param name="snapshot">
+        /// a `GdkSnapshot` to snapshot to
+        /// </param>
+        /// <param name="width">
+        /// width to snapshot in
+        /// </param>
+        /// <param name="height">
+        /// height to snapshot in
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gdk_paintable_snapshot(
+        /* <type name="Paintable" type="GdkPaintable*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable,
+        /* <type name="Snapshot" type="GdkSnapshot*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.Snapshot.UnmanagedStruct* snapshot,
+        /* <type name="gdouble" type="double" /> */
+        /* transfer-ownership:none direction:in */
+        double width,
+        /* <type name="gdouble" type="double" /> */
+        /* transfer-ownership:none direction:in */
+        double height);
+        static partial void CheckSnapshotArgs(this GISharp.Lib.Gdk.IPaintable paintable, GISharp.Lib.Gdk.Snapshot snapshot, double width, double height);
+
+        /// <include file="Paintable.xmldoc" path="declaration/member[@name='Paintable.Snapshot(GISharp.Lib.Gdk.IPaintable,GISharp.Lib.Gdk.Snapshot,double,double)']/*" />
+        public static void Snapshot(this GISharp.Lib.Gdk.IPaintable paintable, GISharp.Lib.Gdk.Snapshot snapshot, double width, double height)
+        {
+            CheckSnapshotArgs(paintable, snapshot, width, height);
+            var paintable_ = (GISharp.Lib.Gdk.Paintable.UnmanagedStruct*)paintable.UnsafeHandle;
+            var snapshot_ = (GISharp.Lib.Gdk.Snapshot.UnmanagedStruct*)snapshot.UnsafeHandle;
+            var width_ = (double)width;
+            var height_ = (double)height;
+            gdk_paintable_snapshot(paintable_, snapshot_, width_, height_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(paintable);
+            System.GC.KeepAlive(snapshot);
         }
     }
 }

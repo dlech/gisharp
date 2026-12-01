@@ -14,7 +14,7 @@ The accepted strings are:
 </para>
 <para>
   - `never`, for `GtkNeverTrigger`
-  - a string parsed by gtk_accelerator_parse(), for a `GtkKeyvalTrigger`, e.g. `&lt;Control&gt;C`
+  - a string parsed by <see cref="Accelerator.TryParse(string,out uint,out GISharp.Lib.Gdk.ModifierType)"/>, for a `GtkKeyvalTrigger`, e.g. `&lt;Control&gt;C`
   - underscore, followed by a single character, for `GtkMnemonicTrigger`, e.g. `_l`
   - two valid trigger strings, separated by a `|` character, for a
     `GtkAlternativeTrigger`: `&lt;Control&gt;q|&lt;Control&gt;w`

@@ -1,0 +1,281 @@
+<declaration>
+
+<member name='Snapshot.Snapshot()'>
+<summary>
+Creates a new `GtkSnapshot`.
+</summary>
+</member>
+
+<member name='Snapshot.GlShaderPopTexture()'>
+<summary>
+Removes the top element from the stack of render nodes and
+adds it to the nearest <c>Gsk.GLShaderNode</c> below it.
+</summary>
+<remarks>
+<para>
+This must be called the same number of times as the number
+of textures is needed for the shader in
+<c>Gtk.Snapshot.push_gl_shader</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Snapshot.Perspective(float)'>
+<summary>
+Applies a perspective projection transform.
+</summary>
+<remarks>
+<para>
+See <c>Gsk.Transform.perspective</c> for a discussion on the details.
+</para>
+</remarks>
+<param name="depth">
+distance of the z=0 plane
+</param>
+</member>
+
+<member name='Snapshot.Pop()'>
+<summary>
+Removes the top element from the stack of render nodes,
+and appends it to the node underneath it.
+</summary>
+</member>
+
+<member name='Snapshot.PushBlur(double)'>
+<summary>
+Blurs an image.
+</summary>
+<remarks>
+<para>
+The image is recorded until the next call to <see cref="Snapshot.Pop()"/>.
+</para>
+</remarks>
+<param name="radius">
+the blur radius to use. Must be positive
+</param>
+</member>
+
+<member name='Snapshot.PushCopy()'>
+<summary>
+Stores the current rendering state for later pasting via
+<c>Gtk.Snapshot.append_paste</c>.
+</summary>
+<remarks>
+<para>
+Pasting is possible until the matching call to <see cref="Snapshot.Pop()"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Snapshot.PushCrossFade(double)'>
+<summary>
+Snapshots a cross-fade operation between two images with the
+given <paramref name="progress"/>.
+</summary>
+<remarks>
+<para>
+Until the first call to <see cref="Snapshot.Pop()"/>, the start image
+will be snapshot. After that call, the end image will be recorded
+until the second call to <see cref="Snapshot.Pop()"/>.
+</para>
+<para>
+Calling this function requires two subsequent calls
+to <see cref="Snapshot.Pop()"/>.
+</para>
+</remarks>
+<param name="progress">
+progress between 0.0 and 1.0
+</param>
+</member>
+
+<member name='Snapshot.PushOpacity(double)'>
+<summary>
+Modifies the opacity of an image.
+</summary>
+<remarks>
+<para>
+The image is recorded until the next call to <see cref="Snapshot.Pop()"/>.
+</para>
+</remarks>
+<param name="opacity">
+the opacity to use
+</param>
+</member>
+
+<member name='Snapshot.RenderBackground(GISharp.Lib.Gtk.StyleContext,double,double,double,double)'>
+<summary>
+Creates a render node for the CSS background according to <paramref name="context"/>,
+and appends it to the current node of this instance, without changing
+the current node.
+</summary>
+<param name="context">
+the style context that defines the background
+</param>
+<param name="x">
+X origin of the rectangle
+</param>
+<param name="y">
+Y origin of the rectangle
+</param>
+<param name="width">
+rectangle width
+</param>
+<param name="height">
+rectangle height
+</param>
+</member>
+
+<member name='Snapshot.RenderFocus(GISharp.Lib.Gtk.StyleContext,double,double,double,double)'>
+<summary>
+Creates a render node for the focus outline according to <paramref name="context"/>,
+and appends it to the current node of this instance, without changing
+the current node.
+</summary>
+<param name="context">
+the style context that defines the focus ring
+</param>
+<param name="x">
+X origin of the rectangle
+</param>
+<param name="y">
+Y origin of the rectangle
+</param>
+<param name="width">
+rectangle width
+</param>
+<param name="height">
+rectangle height
+</param>
+</member>
+
+<member name='Snapshot.RenderFrame(GISharp.Lib.Gtk.StyleContext,double,double,double,double)'>
+<summary>
+Creates a render node for the CSS border according to <paramref name="context"/>,
+and appends it to the current node of this instance, without changing
+the current node.
+</summary>
+<param name="context">
+the style context that defines the frame
+</param>
+<param name="x">
+X origin of the rectangle
+</param>
+<param name="y">
+Y origin of the rectangle
+</param>
+<param name="width">
+rectangle width
+</param>
+<param name="height">
+rectangle height
+</param>
+</member>
+
+<member name='Snapshot.Restore()'>
+<summary>
+Restores this instance to the state saved by a preceding call to
+<see cref="Snapshot.Save()"/> and removes that state from the stack of
+saved states.
+</summary>
+</member>
+
+<member name='Snapshot.Rotate(float)'>
+<summary>
+Rotates @this instance's coordinate system by <paramref name="angle"/> degrees in 2D space -
+or in 3D speak, rotates around the Z axis. The rotation happens around
+the origin point of (0, 0) in this instance's current coordinate system.
+</summary>
+<remarks>
+<para>
+To rotate around axes other than the Z axis, use <c>Gsk.Transform.rotate_3d</c>.
+</para>
+</remarks>
+<param name="angle">
+the rotation angle, in degrees (clockwise)
+</param>
+</member>
+
+<member name='Snapshot.Save()'>
+<summary>
+Makes a copy of the current state of this instance and saves it
+on an internal stack.
+</summary>
+<remarks>
+<para>
+When <see cref="Snapshot.Restore()"/> is called, this instance will
+be restored to the saved state.
+</para>
+<para>
+Multiple calls to <see cref="Snapshot.Save()"/> and <see cref="Snapshot.Restore()"/>
+can be nested; each call to `<see cref="Snapshot.Restore()"/>` restores the state from
+the matching paired `<see cref="Snapshot.Save()"/>`.
+</para>
+<para>
+It is necessary to clear all saved states with corresponding
+calls to `<see cref="Snapshot.Restore()"/>`.
+</para>
+</remarks>
+</member>
+
+<member name='Snapshot.Scale(float,float)'>
+<summary>
+Scales this instance's coordinate system in 2-dimensional space by
+the given factors.
+</summary>
+<remarks>
+<para>
+Use <see cref="Snapshot.Scale3d(float,float,float)"/> to scale in all 3 dimensions.
+</para>
+</remarks>
+<param name="factorX">
+scaling factor on the X axis
+</param>
+<param name="factorY">
+scaling factor on the Y axis
+</param>
+</member>
+
+<member name='Snapshot.Scale3d(float,float,float)'>
+<summary>
+Scales this instance's coordinate system by the given factors.
+</summary>
+<param name="factorX">
+scaling factor on the X axis
+</param>
+<param name="factorY">
+scaling factor on the Y axis
+</param>
+<param name="factorZ">
+scaling factor on the Z axis
+</param>
+</member>
+
+<member name='Snapshot'>
+<summary>
+Assists in creating <c>Gsk.RenderNode</c>s for widgets.
+</summary>
+<remarks>
+<para>
+It functions in a similar way to a cairo context, and maintains a stack
+of render nodes and their associated transformations.
+</para>
+<para>
+The node at the top of the stack is the one that `gtk_snapshot_append_…()`
+functions operate on. Use the `gtk_snapshot_push_…()` functions and
+<see cref="Snapshot.Pop()"/> to change the current node.
+</para>
+<para>
+The typical way to obtain a `GtkSnapshot` object is as an argument to
+the <c>Gtk.Widget.snapshot</c> vfunc. If you need to create your own
+`GtkSnapshot`, use <see cref="Snapshot.Snapshot()"/>.
+</para>
+<para>
+Note that `GtkSnapshot` applies some optimizations, so the node
+it produces may not match the API calls 1:1. For example, it will
+omit clip nodes if the child node is entirely contained within the
+clip rectangle.
+</para>
+</remarks>
+</member>
+
+</declaration>

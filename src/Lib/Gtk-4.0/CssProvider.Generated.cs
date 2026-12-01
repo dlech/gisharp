@@ -22,6 +22,16 @@ namespace GISharp.Lib.Gtk
 #pragma warning restore CS0169, CS0414, CS0649
         }
 
+        /// <include file="CssProvider.xmldoc" path="declaration/member[@name='CssProvider.PrefersColorScheme']/*" />
+        [GISharp.Runtime.SinceAttribute("4.20")]
+        [GISharp.Runtime.GPropertyAttribute("prefers-color-scheme")]
+        public GISharp.Lib.Gtk.InterfaceColorScheme PrefersColorScheme { get => (GISharp.Lib.Gtk.InterfaceColorScheme)GetProperty("prefers-color-scheme")!; set => SetProperty("prefers-color-scheme", value); }
+
+        /// <include file="CssProvider.xmldoc" path="declaration/member[@name='CssProvider.PrefersContrast']/*" />
+        [GISharp.Runtime.SinceAttribute("4.20")]
+        [GISharp.Runtime.GPropertyAttribute("prefers-contrast")]
+        public GISharp.Lib.Gtk.InterfaceContrast PrefersContrast { get => (GISharp.Lib.Gtk.InterfaceContrast)GetProperty("prefers-contrast")!; set => SetProperty("prefers-contrast", value); }
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>

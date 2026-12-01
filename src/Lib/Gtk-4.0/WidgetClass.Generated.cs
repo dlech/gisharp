@@ -86,7 +86,7 @@ namespace GISharp.Lib.Gtk
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.SystemSetting, void> SystemSettingChanged;
 
             /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Snapshot']/*" />
-            public readonly System.IntPtr Snapshot;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*, void> Snapshot;
 
             /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Contains']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, double, double, GISharp.Runtime.Boolean> Contains;
@@ -165,6 +165,8 @@ namespace GISharp.Lib.Gtk
             RegisterVirtualMethod(queryTooltipOffset, QueryTooltipMarshal.Create);
             int systemSettingChangedOffset = (int)((byte*)&layout.SystemSettingChanged - (byte*)&layout);
             RegisterVirtualMethod(systemSettingChangedOffset, SystemSettingChangedMarshal.Create);
+            int snapshotOffset = (int)((byte*)&layout.Snapshot - (byte*)&layout);
+            RegisterVirtualMethod(snapshotOffset, SnapshotMarshal.Create);
             int containsOffset = (int)((byte*)&layout.Contains - (byte*)&layout);
             RegisterVirtualMethod(containsOffset, ContainsMarshal.Create);
         }
@@ -1192,6 +1194,53 @@ GISharp.Lib.Gtk.SystemSetting settings);
                 }
 
                 return unmanagedSystemSettingChanged;
+            }
+        }
+
+        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Snapshot']/*" />
+        public delegate void _Snapshot(GISharp.Lib.Gtk.Snapshot snapshot);
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate void UnmanagedSnapshot(
+/* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+/* <type name="Snapshot" type="GtkSnapshot*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot);
+
+        /// <summary>
+        /// Class for marshalling <see cref="_Snapshot"/> methods.
+        /// </summary>
+        public static unsafe class SnapshotMarshal
+        {
+            /// <summary>
+            /// Creates an unmanaged delegate from a managed delegate.
+            /// </summary>
+            public static UnmanagedSnapshot Create(System.Reflection.MethodInfo methodInfo)
+            {
+                void unmanagedSnapshot(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot_)
+                {
+                    try
+                    {
+                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                        var snapshot = GISharp.Lib.Gtk.Snapshot.GetInstance<GISharp.Lib.Gtk.Snapshot>((System.IntPtr)snapshot_, GISharp.Runtime.Transfer.None)!;
+                        var doSnapshot = (_Snapshot)methodInfo.CreateDelegate(typeof(_Snapshot), widget);
+                        doSnapshot(snapshot);
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                    }
+                }
+
+                return unmanagedSnapshot;
             }
         }
 

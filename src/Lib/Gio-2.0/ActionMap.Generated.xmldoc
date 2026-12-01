@@ -8,7 +8,7 @@
 <para>
 The `GActionMap` interface is implemented by <see cref="IActionGroup"/>
 implementations that operate by containing a number of named
-<see cref="IAction"/> instances, such as <c>Gio.SimpleActionGroup</c>.
+<see cref="IAction"/> instances, such as <see cref="SimpleActionGroup"/>.
 </para>
 <para>
 One useful application of this interface is to map the

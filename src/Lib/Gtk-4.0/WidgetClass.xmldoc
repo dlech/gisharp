@@ -290,6 +290,9 @@ Vfunc for <see cref="Widget.Contains(double,double)"/>.
 <member name='_SystemSettingChanged'>
 </member>
 
+<member name='_Snapshot'>
+</member>
+
 <member name='_Contains'>
 </member>
 

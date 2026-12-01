@@ -84,14 +84,14 @@ or [SVG Paint Servers](https://www.w3.org/TR/SVG2/pservers.html).
 </para>
 <para>
 A `GdkPaintable` can be snapshot at any time and size using
-<c>Gdk.Paintable.snapshot</c>. How the paintable interprets that size and
+<see cref="Paintable.Snapshot(GISharp.Lib.Gdk.IPaintable,GISharp.Lib.Gdk.Snapshot,double,double)"/>. How the paintable interprets that size and
 if it scales or centers itself into the given rectangle is implementation
 defined, though if you are implementing a `GdkPaintable` and don't know what
 to do, it is suggested that you scale your paintable ignoring any potential
 aspect ratio.
 </para>
 <para>
-The contents that a `GdkPaintable` produces may depend on the <c>Gdk.Snapshot</c>
+The contents that a `GdkPaintable` produces may depend on the <see cref="Snapshot"/>
 passed to it. For example, paintables may decide to use more detailed images
 on higher resolution screens or when OpenGL is available. A `GdkPaintable`
 will however always produce the same output for the same snapshot.
@@ -175,7 +175,7 @@ ratio when displaying the paintable.
 </para>
 <para>
 This is a purely informational value and does not in any way limit the
-values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+values that may be passed to <see cref="Paintable.Snapshot(GISharp.Lib.Gdk.IPaintable,GISharp.Lib.Gdk.Snapshot,double,double)"/>.
 </para>
 <para>
 Usually when this instance returns nonzero values from
@@ -204,7 +204,7 @@ the paintable.
 </para>
 <para>
 This is a purely informational value and does not in any way limit the
-values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+values that may be passed to <see cref="Paintable.Snapshot(GISharp.Lib.Gdk.IPaintable,GISharp.Lib.Gdk.Snapshot,double,double)"/>.
 </para>
 <para>
 If this instance does not have a preferred height, it returns 0.
@@ -227,7 +227,7 @@ the paintable.
 </para>
 <para>
 This is a purely informational value and does not in any way limit the
-values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+values that may be passed to <see cref="Paintable.Snapshot(GISharp.Lib.Gdk.IPaintable,GISharp.Lib.Gdk.Snapshot,double,double)"/>.
 </para>
 <para>
 If this instance does not have a preferred width, it returns 0.
@@ -237,6 +237,28 @@ Negative values are never returned.
 <returns>
 the intrinsic width of this instance or 0 if none.
 </returns>
+</member>
+
+<member name='IPaintableImplementation.DoSnapshot(GISharp.Lib.Gdk.Snapshot,double,double)'>
+<summary>
+Snapshots the given paintable with the given <paramref name="width"/> and <paramref name="height"/>.
+</summary>
+<remarks>
+<para>
+The paintable is drawn at the current (0,0) offset of the <paramref name="snapshot"/>.
+If <paramref name="width"/> and <paramref name="height"/> are not larger than zero, this function will
+do nothing.
+</para>
+</remarks>
+<param name="snapshot">
+a `GdkSnapshot` to snapshot to
+</param>
+<param name="width">
+width to snapshot in
+</param>
+<param name="height">
+height to snapshot in
+</param>
 </member>
 
 <member name='Paintable.Flags'>
@@ -266,7 +288,7 @@ ratio when displaying the paintable.
 </para>
 <para>
 This is a purely informational value and does not in any way limit the
-values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+values that may be passed to <see cref="Paintable.Snapshot(GISharp.Lib.Gdk.IPaintable,GISharp.Lib.Gdk.Snapshot,double,double)"/>.
 </para>
 <para>
 Usually when this instance returns nonzero values from
@@ -292,7 +314,7 @@ the paintable.
 </para>
 <para>
 This is a purely informational value and does not in any way limit the
-values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+values that may be passed to <see cref="Paintable.Snapshot(GISharp.Lib.Gdk.IPaintable,GISharp.Lib.Gdk.Snapshot,double,double)"/>.
 </para>
 <para>
 If this instance does not have a preferred height, it returns 0.
@@ -312,7 +334,7 @@ the paintable.
 </para>
 <para>
 This is a purely informational value and does not in any way limit the
-values that may be passed to <c>Gdk.Paintable.snapshot</c>.
+values that may be passed to <see cref="Paintable.Snapshot(GISharp.Lib.Gdk.IPaintable,GISharp.Lib.Gdk.Snapshot,double,double)"/>.
 </para>
 <para>
 If this instance does not have a preferred width, it returns 0.
@@ -394,7 +416,7 @@ Called by implementations of `GdkPaintable` to invalidate their contents.
 <remarks>
 <para>
 Unless the contents are invalidated, implementations must guarantee that
-multiple calls of <c>Gdk.Paintable.snapshot</c> produce the same output.
+multiple calls of <see cref="Paintable.Snapshot(GISharp.Lib.Gdk.IPaintable,GISharp.Lib.Gdk.Snapshot,double,double)"/> produce the same output.
 </para>
 <para>
 This function will emit the <see cref="IPaintable.InvalidateContentsSignal"/>
@@ -430,6 +452,31 @@ it must not call this function.
 </remarks>
 <param name="paintable">
 a `GdkPaintable`
+</param>
+</member>
+
+<member name='Paintable.Snapshot(GISharp.Lib.Gdk.IPaintable,GISharp.Lib.Gdk.Snapshot,double,double)'>
+<summary>
+Snapshots the given paintable with the given <paramref name="width"/> and <paramref name="height"/>.
+</summary>
+<remarks>
+<para>
+The paintable is drawn at the current (0,0) offset of the <paramref name="snapshot"/>.
+If <paramref name="width"/> and <paramref name="height"/> are not larger than zero, this function will
+do nothing.
+</para>
+</remarks>
+<param name="paintable">
+a `GdkPaintable`
+</param>
+<param name="snapshot">
+a `GdkSnapshot` to snapshot to
+</param>
+<param name="width">
+width to snapshot in
+</param>
+<param name="height">
+height to snapshot in
 </param>
 </member>
 

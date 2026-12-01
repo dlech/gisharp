@@ -1,0 +1,14 @@
+<declaration>
+
+<member name='Snapshot'>
+<summary>
+Base type for snapshot operations.
+</summary>
+<remarks>
+<para>
+The subclass of `GdkSnapshot` used by GTK is [GtkSnapshot](../gtk4/class.Snapshot.html).
+</para>
+</remarks>
+</member>
+
+</declaration>

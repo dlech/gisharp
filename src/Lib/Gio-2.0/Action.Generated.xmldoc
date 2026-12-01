@@ -187,7 +187,7 @@ for type safety and for the state being enabled.
 </para>
 <para>
 Probably the only useful thing to do with a `GAction` is to put it
-inside of a <c>Gio.SimpleActionGroup</c>.
+inside of a <see cref="SimpleActionGroup"/>.
 </para>
 </remarks>
 </member>

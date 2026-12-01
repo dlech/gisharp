@@ -128,6 +128,16 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("gtk-im-module")]
         public string? GtkImModule { get => (string?)GetProperty("gtk-im-module")!; set => SetProperty("gtk-im-module", value); }
 
+        /// <include file="Settings.xmldoc" path="declaration/member[@name='Settings.GtkInterfaceColorScheme']/*" />
+        [GISharp.Runtime.SinceAttribute("4.20")]
+        [GISharp.Runtime.GPropertyAttribute("gtk-interface-color-scheme")]
+        public GISharp.Lib.Gtk.InterfaceColorScheme GtkInterfaceColorScheme { get => (GISharp.Lib.Gtk.InterfaceColorScheme)GetProperty("gtk-interface-color-scheme")!; set => SetProperty("gtk-interface-color-scheme", value); }
+
+        /// <include file="Settings.xmldoc" path="declaration/member[@name='Settings.GtkInterfaceContrast']/*" />
+        [GISharp.Runtime.SinceAttribute("4.20")]
+        [GISharp.Runtime.GPropertyAttribute("gtk-interface-contrast")]
+        public GISharp.Lib.Gtk.InterfaceContrast GtkInterfaceContrast { get => (GISharp.Lib.Gtk.InterfaceContrast)GetProperty("gtk-interface-contrast")!; set => SetProperty("gtk-interface-contrast", value); }
+
         /// <include file="Settings.xmldoc" path="declaration/member[@name='Settings.GtkKeynavUseCaret']/*" />
         [GISharp.Runtime.GPropertyAttribute("gtk-keynav-use-caret")]
         public bool GtkKeynavUseCaret { get => (bool)GetProperty("gtk-keynav-use-caret")!; set => SetProperty("gtk-keynav-use-caret", value); }

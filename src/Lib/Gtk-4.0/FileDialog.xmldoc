@@ -1,0 +1,271 @@
+<declaration>
+
+<member name='FileDialog.AcceptLabel'>
+<summary>
+Retrieves the text used by the dialog on its accept button.
+</summary>
+</member>
+
+<member name='FileDialog.DefaultFilter'>
+<summary>
+Gets the filter that will be selected by default
+in the file chooser dialog.
+</summary>
+</member>
+
+<member name='FileDialog.Filters'>
+<summary>
+Gets the filters that will be offered to the user
+in the file chooser dialog.
+</summary>
+</member>
+
+<member name='FileDialog.InitialFile'>
+<summary>
+Gets the file that will be initially selected in
+the file chooser dialog.
+</summary>
+</member>
+
+<member name='FileDialog.InitialFolder'>
+<summary>
+Gets the folder that will be set as the
+initial folder in the file chooser dialog.
+</summary>
+</member>
+
+<member name='FileDialog.InitialName'>
+<summary>
+Gets the filename that will be initially selected.
+</summary>
+</member>
+
+<member name='FileDialog.Modal'>
+<summary>
+Returns whether the file chooser dialog blocks interaction
+with the parent window while it is presented.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='FileDialog.Title'>
+<summary>
+Returns the title that will be shown on the file chooser dialog.
+</summary>
+</member>
+
+<member name='FileDialog.FileDialog()'>
+<summary>
+Creates a new `GtkFileDialog` object.
+</summary>
+</member>
+
+<member name='FileDialog.OpenAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Presents a file chooser dialog to the user.
+</summary>
+<remarks>
+<para>
+The file chooser dialog will be set up to select a single file.
+</para>
+<para>
+The <c>callback</c> will be called when the dialog is closed.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+<param name="cancellable">
+a cancellable to cancel the operation
+</param>
+</member>
+
+<member name='FileDialog.OpenMultipleAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Presents a file chooser dialog to the user.
+</summary>
+<remarks>
+<para>
+The file chooser dialog will be set up to select multiple files.
+</para>
+<para>
+The file chooser dialog will initially be opened in the directory
+<see cref="FileDialog.InitialFolder"/>.
+</para>
+<para>
+The <c>callback</c> will be called when the dialog is closed.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+<param name="cancellable">
+a cancellable to cancel the operation
+</param>
+</member>
+
+<member name='FileDialog.OpenMultipleTextFilesAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Presents a file chooser dialog to the user.
+</summary>
+<remarks>
+<para>
+The file chooser dialog will be set up to select multiple files.
+</para>
+<para>
+The file chooser dialog will initially be opened in the directory
+<see cref="FileDialog.InitialFolder"/>.
+</para>
+<para>
+In contrast to <see cref="FileDialog.OpenAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/>, this function
+lets the user select the text encoding for the files, if possible.
+</para>
+<para>
+The <c>callback</c> will be called when the dialog is closed.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+<param name="cancellable">
+a cancellable to cancel the operation
+</param>
+</member>
+
+<member name='FileDialog.OpenTextFileAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Initiates a file selection operation by presenting a file chooser
+dialog to the user.
+</summary>
+<remarks>
+<para>
+In contrast to <see cref="FileDialog.OpenAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/>, this function
+lets the user select the text encoding for the file, if possible.
+</para>
+<para>
+The <c>callback</c> will be called when the dialog is closed.
+</para>
+</remarks>
+<param name="parent">
+the parent `GtkWindow`
+</param>
+<param name="cancellable">
+a `GCancellable` to cancel the operation
+</param>
+</member>
+
+<member name='FileDialog.SaveAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Presents a file chooser dialog to the user.
+</summary>
+<remarks>
+<para>
+The file chooser dialog will be save mode.
+</para>
+<para>
+The <c>callback</c> will be called when the dialog is closed.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+<param name="cancellable">
+a cancellable to cancel the operation
+</param>
+</member>
+
+<member name='FileDialog.SaveTextFileAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Initiates a file save operation by presenting a file chooser
+dialog to the user.
+</summary>
+<remarks>
+<para>
+In contrast to <see cref="FileDialog.SaveAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/>, this function
+lets the user select the text encoding and line endings for
+the text file, if possible.
+</para>
+<para>
+The <c>callback</c> will be called when the dialog is closed.
+</para>
+</remarks>
+<param name="parent">
+the parent `GtkWindow`
+</param>
+<param name="cancellable">
+a `GCancellable` to cancel the operation
+</param>
+</member>
+
+<member name='FileDialog.SelectFolderAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Presents a file chooser dialog to the user.
+</summary>
+<remarks>
+<para>
+The file chooser dialog will be set up to select a single folder.
+</para>
+<para>
+If you pass <c>initialFolder</c>, the file chooser dialog will initially
+be opened in the parent directory of that folder, otherwise, it
+will be in the directory <see cref="FileDialog.InitialFolder"/>.
+</para>
+<para>
+The <c>callback</c> will be called when the dialog is closed.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+<param name="cancellable">
+a cancellable to cancel the operation
+</param>
+</member>
+
+<member name='FileDialog.SelectMultipleFoldersAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Presents a file chooser dialog to the user.
+</summary>
+<remarks>
+<para>
+The file chooser dialog will be set up to allow selecting
+multiple folders.
+</para>
+<para>
+The file chooser dialog will initially be opened in the
+directory <see cref="FileDialog.InitialFolder"/>.
+</para>
+<para>
+The <c>callback</c> will be called when the dialog is closed.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+<param name="cancellable">
+a cancellable to cancel the operation
+</param>
+</member>
+
+<member name='FileDialog'>
+<summary>
+Asynchronous API to present a file chooser dialog.
+</summary>
+<remarks>
+<para>
+`GtkFileDialog` collects the arguments that are needed to present
+the dialog to the user, such as a title for the dialog and whether
+it should be modal.
+</para>
+<para>
+The dialog is shown with <see cref="FileDialog.OpenAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/>,
+<see cref="FileDialog.SaveAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/>, etc.
+</para>
+</remarks>
+</member>
+
+</declaration>

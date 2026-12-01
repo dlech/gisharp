@@ -150,6 +150,9 @@ The class handler for the `GtkTextView::insert-emoji` signal.
 <member name='_ToggleOverwrite'>
 </member>
 
+<member name='_SnapshotLayer'>
+</member>
+
 <member name='_ExtendSelection'>
 </member>
 

@@ -49,6 +49,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("tooltip-unlock", Construct = GISharp.Runtime.GPropertyConstruct.Yes)]
         public string? TooltipUnlock { get => (string?)GetProperty("tooltip-unlock")!; set => SetProperty("tooltip-unlock", value); }
 
+        /// <include file="LockButton.xmldoc" path="declaration/member[@name='LockButton.Permission']/*" />
+        [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("permission")]
+        public GISharp.Lib.Gio.Permission? Permission { get => GetPermission(); set => SetPermission(value); }
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>
@@ -57,9 +63,117 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// Creates a new lock button which reflects the @permission.
+        /// </summary>
+        /// <param name="permission">
+        /// a `GPermission`
+        /// </param>
+        /// <returns>
+        /// a new `GtkLockButton`
+        /// </returns>
+        [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.Widget.UnmanagedStruct* gtk_lock_button_new(
+        /* <type name="Gio.Permission" type="GPermission*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.Permission.UnmanagedStruct* permission);
+        static partial void CheckNewArgs(GISharp.Lib.Gio.Permission? permission);
+
+        [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        static GISharp.Lib.Gtk.Widget.UnmanagedStruct* New(GISharp.Lib.Gio.Permission? permission)
+        {
+            CheckNewArgs(permission);
+            var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)(permission?.UnsafeHandle ?? System.IntPtr.Zero);
+            var ret_ = gtk_lock_button_new(permission_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(permission);
+            return ret_;
+        }
+
+        /// <include file="LockButton.xmldoc" path="declaration/member[@name='LockButton.LockButton(GISharp.Lib.Gio.Permission?)']/*" />
+        [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public LockButton(GISharp.Lib.Gio.Permission? permission) : this((System.IntPtr)New(permission), GISharp.Runtime.Transfer.None)
+        {
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_lock_button_get_type();
+
+        /// <summary>
+        /// Obtains the `GPermission` object that controls @button.
+        /// </summary>
+        /// <param name="button">
+        /// a `GtkLockButton`
+        /// </param>
+        /// <returns>
+        /// the `GPermission` of @button
+        /// </returns>
+        [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.Permission" type="GPermission*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gio.Permission.UnmanagedStruct* gtk_lock_button_get_permission(
+        /* <type name="LockButton" type="GtkLockButton*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.LockButton.UnmanagedStruct* button);
+        partial void CheckGetPermissionArgs();
+
+        [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        private GISharp.Lib.Gio.Permission? GetPermission()
+        {
+            CheckGetPermissionArgs();
+            var button_ = (GISharp.Lib.Gtk.LockButton.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_lock_button_get_permission(button_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gio.Permission.GetInstance<GISharp.Lib.Gio.Permission>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Sets the `GPermission` object that controls @button.
+        /// </summary>
+        /// <param name="button">
+        /// a `GtkLockButton`
+        /// </param>
+        /// <param name="permission">
+        /// a `GPermission` object
+        /// </param>
+        [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_lock_button_set_permission(
+        /* <type name="LockButton" type="GtkLockButton*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.LockButton.UnmanagedStruct* button,
+        /* <type name="Gio.Permission" type="GPermission*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.Permission.UnmanagedStruct* permission);
+        partial void CheckSetPermissionArgs(GISharp.Lib.Gio.Permission? permission);
+
+        [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        private void SetPermission(GISharp.Lib.Gio.Permission? permission)
+        {
+            CheckSetPermissionArgs(permission);
+            var button_ = (GISharp.Lib.Gtk.LockButton.UnmanagedStruct*)UnsafeHandle;
+            var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)(permission?.UnsafeHandle ?? System.IntPtr.Zero);
+            gtk_lock_button_set_permission(button_, permission_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(permission);
+        }
     }
 }

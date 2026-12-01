@@ -1,0 +1,57 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.IsMutable'>
+</member>
+
+<member name='UnmanagedStruct.GetNItems'>
+</member>
+
+<member name='UnmanagedStruct.GetItemAttributes'>
+</member>
+
+<member name='UnmanagedStruct.IterateItemAttributes'>
+</member>
+
+<member name='UnmanagedStruct.GetItemAttributeValue'>
+</member>
+
+<member name='UnmanagedStruct.GetItemLinks'>
+</member>
+
+<member name='UnmanagedStruct.IterateItemLinks'>
+</member>
+
+<member name='UnmanagedStruct.GetItemLink'>
+</member>
+
+<member name='_IsMutable'>
+</member>
+
+<member name='_GetNItems'>
+</member>
+
+<member name='_GetItemAttributes'>
+</member>
+
+<member name='_IterateItemAttributes'>
+</member>
+
+<member name='_GetItemAttributeValue'>
+</member>
+
+<member name='_GetItemLinks'>
+</member>
+
+<member name='_IterateItemLinks'>
+</member>
+
+<member name='_GetItemLink'>
+</member>
+
+<member name='MenuModelClass'>
+</member>
+
+</declaration>

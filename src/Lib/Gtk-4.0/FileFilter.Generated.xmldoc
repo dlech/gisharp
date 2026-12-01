@@ -1,0 +1,232 @@
+<declaration>
+
+<member name='FileFilter.MimeTypes'>
+<summary>
+The MIME types that this filter matches.
+</summary>
+</member>
+
+<member name='FileFilter.Patterns'>
+<summary>
+The patterns that this filter matches.
+</summary>
+</member>
+
+<member name='FileFilter.Suffixes'>
+<summary>
+The suffixes that this filter matches.
+</summary>
+</member>
+
+<member name='FileFilter.Attributes'>
+<summary>
+Gets the attributes that need to be filled in for the `GFileInfo`
+passed to this filter.
+</summary>
+<remarks>
+<para>
+This function will not typically be used by applications;
+it is intended for use in file chooser implementation.
+</para>
+</remarks>
+</member>
+
+<member name='FileFilter.Name'>
+<summary>
+Gets the human-readable name for the filter.
+</summary>
+<remarks>
+<para>
+See <see cref="FileFilter.Name"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FileFilter.FileFilter()'>
+<summary>
+Creates a new `GtkFileFilter` with no rules added to it.
+</summary>
+<remarks>
+<para>
+Such a filter doesn’t accept any files, so is not
+particularly useful until you add rules with
+<see cref="FileFilter.AddMimeType(string)"/>,
+<see cref="FileFilter.AddPattern(string)"/>,
+<see cref="FileFilter.AddSuffix(string)"/> or
+<see cref="FileFilter.AddPixbufFormats()"/>.
+</para>
+<para>
+To create a filter that accepts any file, use:
+```c
+GtkFileFilter *filter = gtk_file_filter_new ();
+gtk_file_filter_add_pattern (filter, "*");
+```
+</para>
+</remarks>
+</member>
+
+<member name='FileFilter.FileFilter(GISharp.Lib.GLib.Variant)'>
+<summary>
+Deserialize a file filter from a `GVariant`.
+</summary>
+<remarks>
+<para>
+The variant must be in the format produced by
+<see cref="FileFilter.ToGvariant()"/>.
+</para>
+</remarks>
+<param name="variant">
+an `a{sv}` `GVariant`
+</param>
+</member>
+
+<member name='FileFilter.AddMimeType(string)'>
+<summary>
+Adds a rule allowing a given mime type.
+</summary>
+<param name="mimeType">
+name of a MIME type
+</param>
+</member>
+
+<member name='FileFilter.AddMimeTypes(GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Adds a rule allowing a given array of mime types.
+It can for example be used with
+[Gly.Loader.get_mime_types](https://gnome.pages.gitlab.gnome.org/glycin/libglycin/type_func.Loader.get_mime_types.html).
+</summary>
+<remarks>
+<para>
+This is equivalent to calling <see cref="FileFilter.AddMimeType(string)"/>
+for all the supported mime types.
+</para>
+</remarks>
+<param name="mimeTypes">
+a <c>null</c>-terminated array of mime types
+</param>
+</member>
+
+<member name='FileFilter.AddPattern(string)'>
+<summary>
+Adds a rule allowing a shell style glob pattern.
+</summary>
+<remarks>
+<para>
+Note that it depends on the platform whether pattern
+matching ignores case or not. On Windows, it does, on
+other platforms, it doesn't.
+</para>
+</remarks>
+<param name="pattern">
+a shell style glob pattern
+</param>
+</member>
+
+<member name='FileFilter.AddPixbufFormats()'>
+<summary>
+Adds a rule allowing image files in the formats supported by `GdkPixbuf`.
+</summary>
+<remarks>
+<para>
+This is equivalent to calling <see cref="FileFilter.AddMimeType(string)"/>
+for all the supported mime types.
+</para>
+</remarks>
+</member>
+
+<member name='FileFilter.AddSuffix(string)'>
+<summary>
+Adds a suffix match rule to a filter.
+</summary>
+<remarks>
+<para>
+This is similar to adding a match for the pattern "*.<paramref name="suffix"/>"
+</para>
+<para>
+An exaple to filter files with the suffix ".sub":
+```c
+gtk_file_filter_add_suffix (filter, "sub");
+```
+</para>
+<para>
+Filters with multiple dots are allowed.
+</para>
+<para>
+In contrast to pattern matches, suffix matches
+are *always* case-insensitive.
+</para>
+</remarks>
+<param name="suffix">
+filename suffix to match
+</param>
+</member>
+
+<member name='FileFilter.ToGvariant()'>
+<summary>
+Serialize a file filter to an `a{sv}` variant.
+</summary>
+<returns>
+a new, floating, `GVariant`
+</returns>
+</member>
+
+<member name='FileFilter'>
+<summary>
+Filters files by name or mime type.
+</summary>
+<remarks>
+<para>
+`GtkFileFilter` can be used to restrict the files being shown in a
+file chooser. Files can be filtered based on their name (with
+<see cref="FileFilter.AddPattern(string)"/> or <see cref="FileFilter.AddSuffix(string)"/>)
+or on their mime type (with <see cref="FileFilter.AddMimeType(string)"/>).
+</para>
+<para>
+Filtering by mime types handles aliasing and subclassing of mime
+types; e.g. a filter for text/plain also matches a file with mime
+type application/rtf, since application/rtf is a subclass of
+text/plain. Note that `GtkFileFilter` allows wildcards for the
+subtype of a mime type, so you can e.g. filter for image/\*.
+</para>
+<para>
+Normally, file filters are used by adding them to a file chooser
+(see <see cref="FileDialog.Filters"/>), but it is also possible to
+manually use a file filter on any <c>Gtk.FilterListModel</c> containing
+`GFileInfo` objects.
+</para>
+<para>
+# GtkFileFilter as GtkBuildable
+</para>
+<para>
+The `GtkFileFilter` implementation of the `GtkBuildable` interface
+supports adding rules using the `&lt;mime-types&gt;` and `&lt;patterns&gt;` and
+`&lt;suffixes&gt;` elements and listing the rules within. Specifying a
+`&lt;mime-type&gt;` or `&lt;pattern&gt;` or `&lt;suffix&gt;` has the same effect as
+as calling
+<see cref="FileFilter.AddMimeType(string)"/> or
+<see cref="FileFilter.AddPattern(string)"/> or
+<see cref="FileFilter.AddSuffix(string)"/>.
+</para>
+<para>
+An example of a UI definition fragment specifying `GtkFileFilter`
+rules:
+```xml
+&lt;object class="GtkFileFilter"&gt;
+  &lt;property name="name" translatable="yes"&gt;Text and Images&lt;/property&gt;
+  &lt;mime-types&gt;
+    &lt;mime-type&gt;text/plain&lt;/mime-type&gt;
+    &lt;mime-type&gt;image/ *&lt;/mime-type&gt;
+  &lt;/mime-types&gt;
+  &lt;patterns&gt;
+    &lt;pattern&gt;*.txt&lt;/pattern&gt;
+  &lt;/patterns&gt;
+  &lt;suffixes&gt;
+    &lt;suffix&gt;png&lt;/suffix&gt;
+  &lt;/suffixes&gt;
+&lt;/object&gt;
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

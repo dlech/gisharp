@@ -50,6 +50,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("editable")]
         public bool Editable { get => GetEditable(); set => SetEditable(value); }
 
+        /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.ExtraMenu']/*" />
+        [GISharp.Runtime.GPropertyAttribute("extra-menu")]
+        public GISharp.Lib.Gio.MenuModel? ExtraMenu { get => GetExtraMenu(); set => SetExtraMenu(value); }
+
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.Indent']/*" />
         [GISharp.Runtime.GPropertyAttribute("indent")]
         public int Indent { get => GetIndent(); set => SetIndent(value); }
@@ -1037,6 +1041,36 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_text_view_get_editable(textView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the menu model that gets added to the context menu
+        /// or %NULL if none has been set.
+        /// </summary>
+        /// <param name="textView">
+        /// a `GtkTextView`
+        /// </param>
+        /// <returns>
+        /// the menu model
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gio.MenuModel.UnmanagedStruct* gtk_text_view_get_extra_menu(
+        /* <type name="TextView" type="GtkTextView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
+        partial void CheckGetExtraMenuArgs();
+
+        private GISharp.Lib.Gio.MenuModel? GetExtraMenu()
+        {
+            CheckGetExtraMenuArgs();
+            var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_text_view_get_extra_menu(textView_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -2487,6 +2521,44 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Sets a menu model to add when constructing the context
+        /// menu for @text_view.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// You can pass %NULL to remove a previously set extra menu.
+        /// </para>
+        /// </remarks>
+        /// <param name="textView">
+        /// a `GtkTextView`
+        /// </param>
+        /// <param name="model">
+        /// a `GMenuModel`
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_view_set_extra_menu(
+        /* <type name="TextView" type="GtkTextView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
+        partial void CheckSetExtraMenuArgs(GISharp.Lib.Gio.MenuModel? model);
+
+        private void SetExtraMenu(GISharp.Lib.Gio.MenuModel? model)
+        {
+            CheckSetExtraMenuArgs(model);
+            var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
+            var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)(model?.UnsafeHandle ?? System.IntPtr.Zero);
+            gtk_text_view_set_extra_menu(textView_, model_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(model);
+        }
+
+        /// <summary>
         /// Places @widget into the gutter specified by @win.
         /// </summary>
         /// <remarks>
@@ -3237,6 +3309,19 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedSetAnchor>(_GType)!(textView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoSnapshotLayer(GISharp.Lib.Gtk.TextViewLayer,GISharp.Lib.Gtk.Snapshot)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedSnapshotLayer))]
+        protected virtual void DoSnapshotLayer(GISharp.Lib.Gtk.TextViewLayer layer, GISharp.Lib.Gtk.Snapshot snapshot)
+        {
+            var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
+            var layer_ = (GISharp.Lib.Gtk.TextViewLayer)layer;
+            var snapshot_ = (GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*)snapshot.UnsafeHandle;
+            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedSnapshotLayer>(_GType)!(textView_, layer_, snapshot_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(snapshot);
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoToggleOverwrite()']/*" />

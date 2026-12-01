@@ -90,7 +90,7 @@ the new value of the state
 <para>
 Actions can be used to expose functionality in a structured way, either
 from one part of a program to another, or to the outside world. Action
-groups are often used together with a <c>Gio.MenuModel</c> that provides additional
+groups are often used together with a <see cref="MenuModel"/> that provides additional
 representation data for displaying the actions to the user, e.g. in a menu.
 </para>
 <para>

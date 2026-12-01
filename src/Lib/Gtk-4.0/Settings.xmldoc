@@ -384,6 +384,34 @@ See <c>Gtk.IMContext</c>.
 </remarks>
 </member>
 
+<member name='Settings.GtkInterfaceColorScheme'>
+<summary>
+The color scheme used for rendering the user interface.
+</summary>
+<remarks>
+<para>
+This setting communicates the system-wide preference.
+The color scheme that is actually used when applying CSS
+styles can be set with the <see cref="CssProvider.PrefersColorScheme"/>
+property.
+</para>
+</remarks>
+</member>
+
+<member name='Settings.GtkInterfaceContrast'>
+<summary>
+The level of contrast to use for the user interface.
+</summary>
+<remarks>
+<para>
+This setting communicates the system-wide preference.
+The contrast level that is actually used when applying CSS
+styles can be set with the <see cref="CssProvider.PrefersContrast"/>
+property.
+</para>
+</remarks>
+</member>
+
 <member name='Settings.GtkKeynavUseCaret'>
 <summary>
 Whether GTK should make sure that text can be navigated with

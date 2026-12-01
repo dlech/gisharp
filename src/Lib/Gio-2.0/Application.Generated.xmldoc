@@ -1208,7 +1208,7 @@ interfaces and lets you easily export actions by adding them with
 invoked in the primary instance. The actions are also exported on
 the session bus, and GIO provides the <c>Gio.DBusActionGroup</c> wrapper to
 conveniently access them remotely. GIO provides a <c>Gio.DBusMenuModel</c> wrapper
-for remote access to exported <c>Gio.MenuModel</c>s.
+for remote access to exported <see cref="MenuModel"/>s.
 </para>
 <para>
 Note: Due to the fact that actions are exported on the session bus,

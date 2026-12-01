@@ -55,6 +55,10 @@ namespace GISharp.Lib.Gtk
         [System.Diagnostics.CodeAnalysis.DisallowNullAttribute]
         public string? Label { get => GetLabel(); set => SetLabel(value!); }
 
+        /// <include file="MenuButton.xmldoc" path="declaration/member[@name='MenuButton.MenuModel']/*" />
+        [GISharp.Runtime.GPropertyAttribute("menu-model")]
+        public GISharp.Lib.Gio.MenuModel? MenuModel { get => GetMenuModel(); set => SetMenuModel(value); }
+
         /// <include file="MenuButton.xmldoc" path="declaration/member[@name='MenuButton.Popover']/*" />
         [GISharp.Runtime.GPropertyAttribute("popover")]
         public GISharp.Lib.Gtk.Popover? Popover { get => GetPopover(); set => SetPopover(value); }
@@ -381,6 +385,35 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Returns the `GMenuModel` used to generate the popup.
+        /// </summary>
+        /// <param name="menuButton">
+        /// a `GtkMenuButton`
+        /// </param>
+        /// <returns>
+        /// a `GMenuModel`
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gio.MenuModel.UnmanagedStruct* gtk_menu_button_get_menu_model(
+        /* <type name="MenuButton" type="GtkMenuButton*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.MenuButton.UnmanagedStruct* menuButton);
+        partial void CheckGetMenuModelArgs();
+
+        private GISharp.Lib.Gio.MenuModel? GetMenuModel()
+        {
+            CheckGetMenuModelArgs();
+            var menuButton_ = (GISharp.Lib.Gtk.MenuButton.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_menu_button_get_menu_model(menuButton_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Returns the `GtkPopover` that pops out of the button.
         /// </summary>
         /// <remarks>
@@ -683,6 +716,72 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Sets @func to be called when a popup is about to be shown.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// @func should use one of
+        /// </para>
+        /// <para>
+        ///  - [method@Gtk.MenuButton.set_popover]
+        ///  - [method@Gtk.MenuButton.set_menu_model]
+        /// </para>
+        /// <para>
+        /// to set a popup for @menu_button.
+        /// If @func is non-%NULL, @menu_button will always be sensitive.
+        /// </para>
+        /// <para>
+        /// Using this function will not reset the menu widget attached to
+        /// @menu_button. Instead, this can be done manually in @func.
+        /// </para>
+        /// </remarks>
+        /// <param name="menuButton">
+        /// a `GtkMenuButton`
+        /// </param>
+        /// <param name="func">
+        /// function
+        ///   to call when a popup is about to be shown, but none has been provided via other means,
+        ///   or %NULL to reset to default behavior
+        /// </param>
+        /// <param name="userData">
+        /// user data to pass to @func
+        /// </param>
+        /// <param name="destroyNotify">
+        /// destroy notify for @user_data
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_menu_button_set_create_popup_func(
+        /* <type name="MenuButton" type="GtkMenuButton*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.MenuButton.UnmanagedStruct* menuButton,
+        /* <type name="MenuButtonCreatePopupFunc" type="GtkMenuButtonCreatePopupFunc" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:1 destroy:2 direction:in */
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.MenuButton.UnmanagedStruct*, System.IntPtr, void> func,
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr userData,
+        /* <type name="GLib.DestroyNotify" type="GDestroyNotify" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:async direction:in */
+        delegate* unmanaged[Cdecl]<System.IntPtr, void> destroyNotify);
+        partial void CheckSetCreatePopupFuncArgs(GISharp.Lib.Gtk.MenuButtonCreatePopupFunc? func);
+
+        /// <include file="MenuButton.xmldoc" path="declaration/member[@name='MenuButton.SetCreatePopupFunc(GISharp.Lib.Gtk.MenuButtonCreatePopupFunc?)']/*" />
+        public void SetCreatePopupFunc(GISharp.Lib.Gtk.MenuButtonCreatePopupFunc? func)
+        {
+            CheckSetCreatePopupFuncArgs(func);
+            var menuButton_ = (GISharp.Lib.Gtk.MenuButton.UnmanagedStruct*)UnsafeHandle;
+            var func_ = func is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.MenuButton.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gtk.MenuButtonCreatePopupFuncMarshal.Callback;
+            var funcHandle = func is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Notified));
+            var userData_ = (System.IntPtr)funcHandle;
+            var destroyNotify_ = func is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
+            gtk_menu_button_set_create_popup_func(menuButton_, func_, userData_, destroyNotify_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
         /// Sets the direction in which the popup will be popped up.
         /// </summary>
         /// <remarks>
@@ -859,6 +958,53 @@ namespace GISharp.Lib.Gtk
             {
                 labelMarshaller_.Free();
             }
+        }
+
+        /// <summary>
+        /// Sets the `GMenuModel` from which the popup will be constructed.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @menu_model is %NULL, the button is disabled.
+        /// </para>
+        /// <para>
+        /// A [class@Gtk.Popover] will be created from the menu model with
+        /// [ctor@Gtk.PopoverMenu.new_from_model]. Actions will be connected
+        /// as documented for this function.
+        /// </para>
+        /// <para>
+        /// If [property@Gtk.MenuButton:popover] is already set, it will be
+        /// dissociated from the @menu_button, and the property is set to %NULL.
+        /// </para>
+        /// </remarks>
+        /// <param name="menuButton">
+        /// a `GtkMenuButton`
+        /// </param>
+        /// <param name="menuModel">
+        /// a `GMenuModel`, or %NULL to unset and disable the
+        ///   button
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_menu_button_set_menu_model(
+        /* <type name="MenuButton" type="GtkMenuButton*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.MenuButton.UnmanagedStruct* menuButton,
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.MenuModel.UnmanagedStruct* menuModel);
+        partial void CheckSetMenuModelArgs(GISharp.Lib.Gio.MenuModel? menuModel);
+
+        private void SetMenuModel(GISharp.Lib.Gio.MenuModel? menuModel)
+        {
+            CheckSetMenuModelArgs(menuModel);
+            var menuButton_ = (GISharp.Lib.Gtk.MenuButton.UnmanagedStruct*)UnsafeHandle;
+            var menuModel_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)(menuModel?.UnsafeHandle ?? System.IntPtr.Zero);
+            gtk_menu_button_set_menu_model(menuButton_, menuModel_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(menuModel);
         }
 
         /// <summary>

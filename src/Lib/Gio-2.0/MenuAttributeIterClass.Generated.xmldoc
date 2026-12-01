@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.GetNext'>
+</member>
+
+<member name='_GetNext'>
+</member>
+
+<member name='MenuAttributeIterClass'>
+</member>
+
+</declaration>

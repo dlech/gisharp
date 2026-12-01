@@ -2227,6 +2227,38 @@ toplevel widget is realized and mapped.
 </remarks>
 </member>
 
+<member name='Widget.SnapshotChild(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Snapshot)'>
+<summary>
+Snapshots a child of the widget.
+</summary>
+<remarks>
+<para>
+When a widget receives a call to the snapshot function,
+it must send synthetic <c>Gtk.Widget.snapshot</c> calls
+to all children. This function provides a convenient way
+of doing this. A widget, when it receives a call to its
+<c>Gtk.Widget.snapshot</c> function, calls
+<see cref="Widget.SnapshotChild(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Snapshot)"/> once for each child, passing in
+the <paramref name="snapshot"/> the widget received.
+</para>
+<para>
+This function takes care of translating the origin of <paramref name="snapshot"/>,
+and deciding whether the child needs to be snapshot.
+</para>
+<para>
+It does nothing for children that implement `GtkNative`.
+</para>
+</remarks>
+<param name="child">
+a child of this instance
+</param>
+<param name="snapshot">
+snapshot as passed to the widget. In particular, no
+  calls to <c>Gtk.Snapshot.translate</c> or other transform calls
+  should have been made
+</param>
+</member>
+
 <member name='Widget.TryTranslateCoordinates(GISharp.Lib.Gtk.Widget,double,double,double,double)'>
 <summary>
 Translates coordinates relative to this instance’s allocation
@@ -2604,6 +2636,12 @@ toplevel widget is realized and mapped.
 <summary>
 Called to set the allocation, if the widget does
   not have a layout manager.
+</summary>
+</member>
+
+<member name='Widget.DoSnapshot(GISharp.Lib.Gtk.Snapshot)'>
+<summary>
+Vfunc called when a new snapshot of the widget has to be taken.
 </summary>
 </member>
 

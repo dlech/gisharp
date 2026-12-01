@@ -60,6 +60,12 @@ Gets the label shown in the button
 </summary>
 </member>
 
+<member name='MenuButton.MenuModel'>
+<summary>
+Returns the `GMenuModel` used to generate the popup.
+</summary>
+</member>
+
 <member name='MenuButton.Popover'>
 <summary>
 Returns the `GtkPopover` that pops out of the button.
@@ -127,6 +133,34 @@ Dismiss the menu.
 <summary>
 Pop up the menu.
 </summary>
+</member>
+
+<member name='MenuButton.SetCreatePopupFunc(GISharp.Lib.Gtk.MenuButtonCreatePopupFunc?)'>
+<summary>
+Sets <paramref name="func"/> to be called when a popup is about to be shown.
+</summary>
+<remarks>
+<para>
+<paramref name="func"/> should use one of
+</para>
+<para>
+ - <see cref="MenuButton.Popover"/>
+ - <see cref="MenuButton.MenuModel"/>
+</para>
+<para>
+to set a popup for this instance.
+If <paramref name="func"/> is non-<c>null</c>, this instance will always be sensitive.
+</para>
+<para>
+Using this function will not reset the menu widget attached to
+this instance. Instead, this can be done manually in <paramref name="func"/>.
+</para>
+</remarks>
+<param name="func">
+function
+  to call when a popup is about to be shown, but none has been provided via other means,
+  or <c>null</c> to reset to default behavior
+</param>
 </member>
 
 <member name='MenuButton'>

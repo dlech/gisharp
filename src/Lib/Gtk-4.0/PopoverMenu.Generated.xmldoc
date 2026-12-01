@@ -12,6 +12,59 @@ Returns the flags that this instance uses to create/display a menu from its mode
 </summary>
 </member>
 
+<member name='PopoverMenu.MenuModel'>
+<summary>
+Returns the menu model used to populate the popover.
+</summary>
+</member>
+
+<member name='PopoverMenu.PopoverMenu(GISharp.Lib.Gio.MenuModel?)'>
+<summary>
+Creates a `GtkPopoverMenu` and populates it according to <paramref name="model"/>.
+</summary>
+<remarks>
+<para>
+The created buttons are connected to actions found in the
+`GtkApplicationWindow` to which the popover belongs - typically
+by means of being attached to a widget that is contained within
+the `GtkApplicationWindow`s widget hierarchy.
+</para>
+<para>
+Actions can also be added using <see cref="Widget.InsertActionGroup(string,GISharp.Lib.Gio.IActionGroup)"/>
+on the menus attach widget or on any of its parent widgets.
+</para>
+<para>
+This function creates menus with sliding submenus.
+See <see cref="PopoverMenu.PopoverMenu(GISharp.Lib.Gio.MenuModel,GISharp.Lib.Gtk.PopoverMenuFlags)"/> for a way
+to control this.
+</para>
+</remarks>
+<param name="model">
+a `GMenuModel`
+</param>
+</member>
+
+<member name='PopoverMenu.PopoverMenu(GISharp.Lib.Gio.MenuModel,GISharp.Lib.Gtk.PopoverMenuFlags)'>
+<summary>
+Creates a `GtkPopoverMenu` and populates it according to <paramref name="model"/>.
+</summary>
+<remarks>
+<para>
+The created buttons are connected to actions found in the
+action groups that are accessible from the parent widget.
+This includes the `GtkApplicationWindow` to which the popover
+belongs. Actions can also be added using <see cref="Widget.InsertActionGroup(string,GISharp.Lib.Gio.IActionGroup)"/>
+on the parent widget or on any of its parent widgets.
+</para>
+</remarks>
+<param name="model">
+a `GMenuModel`
+</param>
+<param name="flags">
+flags that affect how the menu is created
+</param>
+</member>
+
 <member name='PopoverMenu.AddChild(GISharp.Lib.Gtk.Widget,string)'>
 <summary>
 Adds a custom widget to a generated menu.
@@ -65,7 +118,7 @@ The property <see cref="PopoverMenu.Flags"/> controls this appearance.
 </para>
 <para>
 `GtkPopoverMenu` is meant to be used primarily with menu models,
-using <c>Gtk.PopoverMenu.new_from_model</c>. If you need to put
+using <see cref="PopoverMenu.PopoverMenu(GISharp.Lib.Gio.MenuModel)"/>. If you need to put
 other widgets such as a `GtkSpinButton` or a `GtkSwitch` into a popover,
 you can use <see cref="PopoverMenu.AddChild(GISharp.Lib.Gtk.Widget,string)"/>.
 </para>
@@ -125,7 +178,7 @@ The following attributes are used when constructing menu items:
      whether a submenu is open
 - "hidden-when": a string used to determine when the item will be hidden.
      Possible values include "action-disabled", "action-missing", "macos-menubar".
-     This is mainly useful for exported menus, see <c>Gtk.Application.set_menubar</c>.
+     This is mainly useful for exported menus, see <see cref="Application.Menubar"/>.
 - "custom": a string used to match against the ID of a custom child added with
      <see cref="PopoverMenu.AddChild(GISharp.Lib.Gtk.Widget,string)"/>, <see cref="PopoverMenuBar.AddChild(GISharp.Lib.Gtk.Widget,string)"/>,
      or in the ui file with `&lt;child type="ID"&gt;`.

@@ -1,0 +1,407 @@
+<declaration>
+
+<member name='MenuItem.MenuItem(string?,string?)'>
+<summary>
+Creates a new <see cref="MenuItem"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="label"/> is non-<c>null</c> it is used to set the "label" attribute of the
+new item.
+</para>
+<para>
+If <paramref name="detailedAction"/> is non-<c>null</c> it is used to set the "action" and
+possibly the "target" attribute of the new item.  See
+<see cref="MenuItem.SetDetailedAction(string)"/> for more information.
+</para>
+</remarks>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="detailedAction">
+the detailed action string, or <c>null</c>
+</param>
+</member>
+
+<member name='MenuItem.MenuItem(GISharp.Lib.Gio.MenuModel,int)'>
+<summary>
+Creates a <see cref="MenuItem"/> as an exact copy of an existing menu item in a
+<see cref="MenuModel"/>.
+</summary>
+<remarks>
+<para>
+<paramref name="itemIndex"/> must be valid (ie: be sure to call
+<see cref="MenuModel.NItems"/> first).
+</para>
+</remarks>
+<param name="model">
+a <see cref="MenuModel"/>
+</param>
+<param name="itemIndex">
+the index of an item in <paramref name="model"/>
+</param>
+</member>
+
+<member name='MenuItem.NewSection(string?,GISharp.Lib.Gio.MenuModel)'>
+<summary>
+Creates a new <see cref="MenuItem"/> representing a section.
+</summary>
+<remarks>
+<para>
+This is a convenience API around <see cref="MenuItem.MenuItem(string,string)"/> and
+<see cref="MenuItem.SetSection(GISharp.Lib.Gio.MenuModel)"/>.
+</para>
+<para>
+The effect of having one menu appear as a section of another is
+exactly as it sounds: the items from <paramref name="section"/> become a direct part of
+the menu that <c>menuItem</c> is added to.
+</para>
+<para>
+Visual separation is typically displayed between two non-empty
+sections.  If <paramref name="label"/> is non-<c>null</c> then it will be incorporated into
+this visual indication.  This allows for labeled subsections of a
+menu.
+</para>
+<para>
+As a simple example, consider a typical "Edit" menu from a simple
+program.  It probably contains an "Undo" and "Redo" item, followed by
+a separator, followed by "Cut", "Copy" and "Paste".
+</para>
+<para>
+This would be accomplished by creating three <see cref="Menu"/> instances.  The
+first would be populated with the "Undo" and "Redo" items, and the
+second with the "Cut", "Copy" and "Paste" items.  The first and
+second menus would then be added as submenus of the third.  In XML
+format, this would look something like the following:
+|[
+&lt;menu id='edit-menu'&gt;
+  &lt;section&gt;
+    &lt;item label='Undo'/&gt;
+    &lt;item label='Redo'/&gt;
+  &lt;/section&gt;
+  &lt;section&gt;
+    &lt;item label='Cut'/&gt;
+    &lt;item label='Copy'/&gt;
+    &lt;item label='Paste'/&gt;
+  &lt;/section&gt;
+&lt;/menu&gt;
+]|
+</para>
+<para>
+The following example is exactly equivalent.  It is more illustrative
+of the exact relationship between the menus and items (keeping in
+mind that the 'link' element defines a new menu that is linked to the
+containing one).  The style of the second example is more verbose and
+difficult to read (and therefore not recommended except for the
+purpose of understanding what is really going on).
+|[
+&lt;menu id='edit-menu'&gt;
+  &lt;item&gt;
+    &lt;link name='section'&gt;
+      &lt;item label='Undo'/&gt;
+      &lt;item label='Redo'/&gt;
+    &lt;/link&gt;
+  &lt;/item&gt;
+  &lt;item&gt;
+    &lt;link name='section'&gt;
+      &lt;item label='Cut'/&gt;
+      &lt;item label='Copy'/&gt;
+      &lt;item label='Paste'/&gt;
+    &lt;/link&gt;
+  &lt;/item&gt;
+&lt;/menu&gt;
+]|
+</para>
+</remarks>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="section">
+a <see cref="MenuModel"/> with the items of the section
+</param>
+<returns>
+a new <see cref="MenuItem"/>
+</returns>
+</member>
+
+<member name='MenuItem.NewSubmenu(string?,GISharp.Lib.Gio.MenuModel)'>
+<summary>
+Creates a new <see cref="MenuItem"/> representing a submenu.
+</summary>
+<remarks>
+<para>
+This is a convenience API around <see cref="MenuItem.MenuItem(string,string)"/> and
+<see cref="MenuItem.SetSubmenu(GISharp.Lib.Gio.MenuModel)"/>.
+</para>
+</remarks>
+<param name="label">
+the section label, or <c>null</c>
+</param>
+<param name="submenu">
+a <see cref="MenuModel"/> with the items of the submenu
+</param>
+<returns>
+a new <see cref="MenuItem"/>
+</returns>
+</member>
+
+<member name='MenuItem.GetAttributeValue(string,GISharp.Lib.GLib.VariantType?)'>
+<summary>
+Queries the named <paramref name="attribute"/> on this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="expectedType"/> is specified and the attribute does not have this
+type, <c>null</c> is returned.  <c>null</c> is also returned if the attribute
+simply does not exist.
+</para>
+</remarks>
+<param name="attribute">
+the attribute name to query
+</param>
+<param name="expectedType">
+the expected type of the attribute
+</param>
+<returns>
+the attribute value, or <c>null</c>
+</returns>
+</member>
+
+<member name='MenuItem.GetLink(string)'>
+<summary>
+Queries the named <paramref name="link"/> on this instance.
+</summary>
+<param name="link">
+the link name to query
+</param>
+<returns>
+the link, or <c>null</c>
+</returns>
+</member>
+
+<member name='MenuItem.SetActionAndTargetValue(string?,GISharp.Lib.GLib.Variant?)'>
+<summary>
+Sets or unsets the "action" and "target" attributes of this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="action"/> is <c>null</c> then both the "action" and "target" attributes
+are unset (and <paramref name="targetValue"/> is ignored).
+</para>
+<para>
+If <paramref name="action"/> is non-<c>null</c> then the "action" attribute is set.  The
+"target" attribute is then set to the value of <paramref name="targetValue"/> if it is
+non-<c>null</c> or unset otherwise.
+</para>
+<para>
+Normal menu items (ie: not submenu, section or other custom item
+types) are expected to have the "action" attribute set to identify
+the action that they are associated with.  The state type of the
+action help to determine the disposition of the menu item.  See
+<see cref="IAction"/> and <see cref="IActionGroup"/> for an overview of actions.
+</para>
+<para>
+In general, clicking on the menu item will result in activation of
+the named action with the "target" attribute given as the parameter
+to the action invocation.  If the "target" attribute is not set then
+the action is invoked with no parameter.
+</para>
+<para>
+If the action has no state then the menu item is usually drawn as a
+plain menu item (ie: with no additional decoration).
+</para>
+<para>
+If the action has a boolean state then the menu item is usually drawn
+as a toggle menu item (ie: with a checkmark or equivalent
+indication).  The item should be marked as 'toggled' or 'checked'
+when the boolean state is <c>true</c>.
+</para>
+<para>
+If the action has a string state then the menu item is usually drawn
+as a radio menu item (ie: with a radio bullet or equivalent
+indication).  The item should be marked as 'selected' when the string
+state is equal to the value of the <c>target</c> property.
+</para>
+<para>
+See g_menu_item_set_action_and_target() or
+<see cref="MenuItem.SetDetailedAction(string)"/> for two equivalent calls that are
+probably more convenient for most uses.
+</para>
+</remarks>
+<param name="action">
+the name of the action for this item
+</param>
+<param name="targetValue">
+a #GVariant to use as the action target
+</param>
+</member>
+
+<member name='MenuItem.SetAttributeValue(string,GISharp.Lib.GLib.Variant?)'>
+<summary>
+Sets or unsets an attribute on this instance.
+</summary>
+<remarks>
+<para>
+The attribute to set or unset is specified by <paramref name="attribute"/>. This
+can be one of the standard attribute names %G_MENU_ATTRIBUTE_LABEL,
+%G_MENU_ATTRIBUTE_ACTION, %G_MENU_ATTRIBUTE_TARGET, or a custom
+attribute name.
+Attribute names are restricted to lowercase characters, numbers
+and '-'. Furthermore, the names must begin with a lowercase character,
+must not end with a '-', and must not contain consecutive dashes.
+</para>
+<para>
+must consist only of lowercase
+ASCII characters, digits and '-'.
+</para>
+<para>
+If <paramref name="value"/> is non-<c>null</c> then it is used as the new value for the
+attribute.  If <paramref name="value"/> is <c>null</c> then the attribute is unset. If
+the <paramref name="value"/> #GVariant is floating, it is consumed.
+</para>
+<para>
+See also g_menu_item_set_attribute() for a more convenient way to do
+the same.
+</para>
+</remarks>
+<param name="attribute">
+the attribute to set
+</param>
+<param name="value">
+a #GVariant to use as the value, or <c>null</c>
+</param>
+</member>
+
+<member name='MenuItem.SetDetailedAction(string)'>
+<summary>
+Sets the "action" and possibly the "target" attribute of this instance.
+</summary>
+<remarks>
+<para>
+The format of <paramref name="detailedAction"/> is the same format parsed by
+<see cref="IAction.ParseDetailedName(string,out string,out GISharp.Lib.GLib.Variant)"/>.
+</para>
+<para>
+See g_menu_item_set_action_and_target() or
+<see cref="MenuItem.SetActionAndTargetValue(string,GISharp.Lib.GLib.Variant)"/> for more flexible (but
+slightly less convenient) alternatives.
+</para>
+<para>
+See also <see cref="MenuItem.SetActionAndTargetValue(string,GISharp.Lib.GLib.Variant)"/> for a description of
+the semantics of the action and target attributes.
+</para>
+</remarks>
+<param name="detailedAction">
+the "detailed" action string
+</param>
+</member>
+
+<member name='MenuItem.SetIcon(GISharp.Lib.Gio.IIcon)'>
+<summary>
+Sets (or unsets) the icon on this instance.
+</summary>
+<remarks>
+<para>
+This call is the same as calling <see cref="Icon.Serialize(GISharp.Lib.Gio.IIcon)"/> and using the
+result as the value to <see cref="MenuItem.SetAttributeValue(string,GISharp.Lib.GLib.Variant)"/> for
+%G_MENU_ATTRIBUTE_ICON.
+</para>
+<para>
+This API is only intended for use with "noun" menu items; things like
+bookmarks or applications in an "Open With" menu.  Don't use it on
+menu items corresponding to verbs (eg: stock icons for 'Save' or
+'Quit').
+</para>
+<para>
+If <paramref name="icon"/> is <c>null</c> then the icon is unset.
+</para>
+</remarks>
+<param name="icon">
+a <see cref="IIcon"/>, or <c>null</c>
+</param>
+</member>
+
+<member name='MenuItem.SetLabel(string?)'>
+<summary>
+Sets or unsets the "label" attribute of this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="label"/> is non-<c>null</c> it is used as the label for the menu item.  If
+it is <c>null</c> then the label attribute is unset.
+</para>
+</remarks>
+<param name="label">
+the label to set, or <c>null</c> to unset
+</param>
+</member>
+
+<member name='MenuItem.SetLink(string,GISharp.Lib.Gio.MenuModel?)'>
+<summary>
+Creates a link from this instance to <paramref name="model"/> if non-<c>null</c>, or unsets it.
+</summary>
+<remarks>
+<para>
+Links are used to establish a relationship between a particular menu
+item and another menu.  For example, %G_MENU_LINK_SUBMENU is used to
+associate a submenu with a particular menu item, and %G_MENU_LINK_SECTION
+is used to create a section. Other types of link can be used, but there
+is no guarantee that clients will be able to make sense of them.
+Link types are restricted to lowercase characters, numbers
+and '-'. Furthermore, the names must begin with a lowercase character,
+must not end with a '-', and must not contain consecutive dashes.
+</para>
+</remarks>
+<param name="link">
+type of link to establish or unset
+</param>
+<param name="model">
+the <see cref="MenuModel"/> to link to (or <c>null</c> to unset)
+</param>
+</member>
+
+<member name='MenuItem.SetSection(GISharp.Lib.Gio.MenuModel?)'>
+<summary>
+Sets or unsets the "section" link of this instance to <paramref name="section"/>.
+</summary>
+<remarks>
+<para>
+The effect of having one menu appear as a section of another is
+exactly as it sounds: the items from <paramref name="section"/> become a direct part of
+the menu that this instance is added to.  See <see cref="MenuItem.NewSection(string,GISharp.Lib.Gio.MenuModel)"/>
+for more information about what it means for a menu item to be a
+section.
+</para>
+</remarks>
+<param name="section">
+a <see cref="MenuModel"/>, or <c>null</c>
+</param>
+</member>
+
+<member name='MenuItem.SetSubmenu(GISharp.Lib.Gio.MenuModel?)'>
+<summary>
+Sets or unsets the "submenu" link of this instance to <paramref name="submenu"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="submenu"/> is non-<c>null</c>, it is linked to.  If it is <c>null</c> then the
+link is unset.
+</para>
+<para>
+The effect of having one menu appear as a submenu of another is
+exactly as it sounds.
+</para>
+</remarks>
+<param name="submenu">
+a <see cref="MenuModel"/>, or <c>null</c>
+</param>
+</member>
+
+<member name='MenuItem'>
+<summary>
+<see cref="MenuItem"/> is an opaque structure type.  You must access it using the
+functions below.
+</summary>
+</member>
+
+</declaration>

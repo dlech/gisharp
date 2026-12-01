@@ -209,7 +209,7 @@ On error
 Applications and libraries often contain binary or textual data that is
 really part of the application, rather than user data. For instance
 [`GtkBuilder`](https://docs.gtk.org/gtk4/class.Builder.html) `.ui` files,
-splashscreen images, <c>Gio.Menu</c> markup XML, CSS files, icons, etc.
+splashscreen images, <see cref="Menu"/> markup XML, CSS files, icons, etc.
 These are often shipped as files in `$datadir/appname`, or manually
 included as literal strings in the code.
 </summary>

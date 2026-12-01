@@ -55,6 +55,21 @@ The default value is <c>"Dialog is locked.\nClick to make changes"</c>.
 </remarks>
 </member>
 
+<member name='LockButton.Permission'>
+<summary>
+Obtains the `GPermission` object that controls this instance.
+</summary>
+</member>
+
+<member name='LockButton.LockButton(GISharp.Lib.Gio.Permission?)'>
+<summary>
+Creates a new lock button which reflects the <paramref name="permission"/>.
+</summary>
+<param name="permission">
+a `GPermission`
+</param>
+</member>
+
 <member name='LockButton'>
 <summary>
 `GtkLockButton` is a widget to obtain and revoke authorizations

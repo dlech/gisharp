@@ -17,10 +17,10 @@ namespace GISharp.Lib.Gtk
             internal readonly GISharp.Lib.GObject.TypeInterface.UnmanagedStruct GIface;
 
             /// <include file="SymbolicPaintableInterface.xmldoc" path="declaration/member[@name='UnmanagedStruct.SnapshotSymbolic']/*" />
-            public readonly System.IntPtr SnapshotSymbolic;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SymbolicPaintable.UnmanagedStruct*, GISharp.Lib.Gdk.Snapshot.UnmanagedStruct*, double, double, GISharp.Lib.Gdk.Rgba.UnmanagedStruct*, nuint, void> SnapshotSymbolic;
 
             /// <include file="SymbolicPaintableInterface.xmldoc" path="declaration/member[@name='UnmanagedStruct.SnapshotWithWeight']/*" />
-            public readonly System.IntPtr SnapshotWithWeight;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SymbolicPaintable.UnmanagedStruct*, GISharp.Lib.Gdk.Snapshot.UnmanagedStruct*, double, double, GISharp.Lib.Gdk.Rgba.UnmanagedStruct*, nuint, double, void> SnapshotWithWeight;
 #pragma warning restore CS0169, CS0414, CS0649
         }
 

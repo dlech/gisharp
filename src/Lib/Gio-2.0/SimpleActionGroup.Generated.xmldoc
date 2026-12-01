@@ -1,0 +1,72 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='SimpleActionGroup.SimpleActionGroup()'>
+<summary>
+Creates a new, empty, <see cref="SimpleActionGroup"/>.
+</summary>
+</member>
+
+<member name='SimpleActionGroup.Insert(GISharp.Lib.Gio.IAction)'>
+<summary>
+Adds an action to the action group.
+</summary>
+<remarks>
+<para>
+If the action group already contains an action with the same name as
+<paramref name="action"/> then the old action is dropped from the group.
+</para>
+<para>
+The action group takes its own reference on <paramref name="action"/>.
+</para>
+</remarks>
+<param name="action">
+a <see cref="IAction"/>
+</param>
+</member>
+
+<member name='SimpleActionGroup.Lookup(string)'>
+<summary>
+Looks up the action with the name <paramref name="actionName"/> in the group.
+</summary>
+<remarks>
+<para>
+If no such action exists, returns <c>null</c>.
+</para>
+</remarks>
+<param name="actionName">
+the name of an action
+</param>
+<returns>
+a <see cref="IAction"/>, or <c>null</c>
+</returns>
+</member>
+
+<member name='SimpleActionGroup.Remove(string)'>
+<summary>
+Removes the named action from the action group.
+</summary>
+<remarks>
+<para>
+If no action of this name is in the group then nothing happens.
+</para>
+</remarks>
+<param name="actionName">
+the name of the action
+</param>
+</member>
+
+<member name='SimpleActionGroup'>
+<summary>
+`GSimpleActionGroup` is a hash table filled with <see cref="IAction"/> objects,
+implementing the <see cref="IActionGroup"/> and <see cref="IActionMap"/>
+interfaces.
+</summary>
+</member>
+
+</declaration>

@@ -296,6 +296,12 @@ current  DND operation, or -1.
 </summary>
 </member>
 
+<member name='Entry.ExtraMenu'>
+<summary>
+Gets the menu model set with <see cref="Entry.ExtraMenu"/>.
+</summary>
+</member>
+
 <member name='Entry.HasFrame'>
 <summary>
 Gets the value set by <see cref="Entry.HasFrame"/>.

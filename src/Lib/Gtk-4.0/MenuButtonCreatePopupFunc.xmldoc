@@ -1,0 +1,17 @@
+<declaration>
+
+<member name='MenuButtonCreatePopupFunc'>
+<summary>
+User-provided callback function to create a popup for a
+`GtkMenuButton` on demand.
+</summary>
+<remarks>
+<para>
+This function is called when the popup of <paramref name="menuButton"/> is shown,
+but none has been provided via <see cref="MenuButton.Popover"/>
+or <see cref="MenuButton.MenuModel"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

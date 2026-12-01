@@ -26,11 +26,114 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("flags")]
         public GISharp.Lib.Gtk.PopoverMenuFlags Flags { get => GetFlags(); set => SetFlags(value); }
 
+        /// <include file="PopoverMenu.xmldoc" path="declaration/member[@name='PopoverMenu.MenuModel']/*" />
+        [GISharp.Runtime.GPropertyAttribute("menu-model")]
+        public GISharp.Lib.Gio.MenuModel? MenuModel { get => GetMenuModel(); set => SetMenuModel(value); }
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
         public PopoverMenu(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
+        {
+        }
+
+        /// <summary>
+        /// Creates a `GtkPopoverMenu` and populates it according to @model.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The created buttons are connected to actions found in the
+        /// `GtkApplicationWindow` to which the popover belongs - typically
+        /// by means of being attached to a widget that is contained within
+        /// the `GtkApplicationWindow`s widget hierarchy.
+        /// </para>
+        /// <para>
+        /// Actions can also be added using [method@Gtk.Widget.insert_action_group]
+        /// on the menus attach widget or on any of its parent widgets.
+        /// </para>
+        /// <para>
+        /// This function creates menus with sliding submenus.
+        /// See [ctor@Gtk.PopoverMenu.new_from_model_full] for a way
+        /// to control this.
+        /// </para>
+        /// </remarks>
+        /// <param name="model">
+        /// a `GMenuModel`
+        /// </param>
+        /// <returns>
+        /// the new `GtkPopoverMenu`
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.Widget.UnmanagedStruct* gtk_popover_menu_new_from_model(
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
+        static partial void CheckNewFromModelArgs(GISharp.Lib.Gio.MenuModel? model);
+
+        static GISharp.Lib.Gtk.Widget.UnmanagedStruct* NewFromModel(GISharp.Lib.Gio.MenuModel? model)
+        {
+            CheckNewFromModelArgs(model);
+            var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)(model?.UnsafeHandle ?? System.IntPtr.Zero);
+            var ret_ = gtk_popover_menu_new_from_model(model_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(model);
+            return ret_;
+        }
+
+        /// <include file="PopoverMenu.xmldoc" path="declaration/member[@name='PopoverMenu.PopoverMenu(GISharp.Lib.Gio.MenuModel?)']/*" />
+        public PopoverMenu(GISharp.Lib.Gio.MenuModel? model) : this((System.IntPtr)NewFromModel(model), GISharp.Runtime.Transfer.None)
+        {
+        }
+
+        /// <summary>
+        /// Creates a `GtkPopoverMenu` and populates it according to @model.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The created buttons are connected to actions found in the
+        /// action groups that are accessible from the parent widget.
+        /// This includes the `GtkApplicationWindow` to which the popover
+        /// belongs. Actions can also be added using [method@Gtk.Widget.insert_action_group]
+        /// on the parent widget or on any of its parent widgets.
+        /// </para>
+        /// </remarks>
+        /// <param name="model">
+        /// a `GMenuModel`
+        /// </param>
+        /// <param name="flags">
+        /// flags that affect how the menu is created
+        /// </param>
+        /// <returns>
+        /// the new `GtkPopoverMenu`
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.Widget.UnmanagedStruct* gtk_popover_menu_new_from_model_full(
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model,
+        /* <type name="PopoverMenuFlags" type="GtkPopoverMenuFlags" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.PopoverMenuFlags flags);
+        static partial void CheckNewFromModelFullArgs(GISharp.Lib.Gio.MenuModel model, GISharp.Lib.Gtk.PopoverMenuFlags flags);
+
+        static GISharp.Lib.Gtk.Widget.UnmanagedStruct* NewFromModelFull(GISharp.Lib.Gio.MenuModel model, GISharp.Lib.Gtk.PopoverMenuFlags flags)
+        {
+            CheckNewFromModelFullArgs(model, flags);
+            var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)model.UnsafeHandle;
+            var flags_ = (GISharp.Lib.Gtk.PopoverMenuFlags)flags;
+            var ret_ = gtk_popover_menu_new_from_model_full(model_,flags_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(model);
+            return ret_;
+        }
+
+        /// <include file="PopoverMenu.xmldoc" path="declaration/member[@name='PopoverMenu.PopoverMenu(GISharp.Lib.Gio.MenuModel,GISharp.Lib.Gtk.PopoverMenuFlags)']/*" />
+        public PopoverMenu(GISharp.Lib.Gio.MenuModel model, GISharp.Lib.Gtk.PopoverMenuFlags flags) : this((System.IntPtr)NewFromModelFull(model, flags), GISharp.Runtime.Transfer.None)
         {
         }
 
@@ -132,6 +235,35 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Returns the menu model used to populate the popover.
+        /// </summary>
+        /// <param name="popover">
+        /// a `GtkPopoverMenu`
+        /// </param>
+        /// <returns>
+        /// the menu model of @popover
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gio.MenuModel.UnmanagedStruct* gtk_popover_menu_get_menu_model(
+        /* <type name="PopoverMenu" type="GtkPopoverMenu*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.PopoverMenu.UnmanagedStruct* popover);
+        partial void CheckGetMenuModelArgs();
+
+        private GISharp.Lib.Gio.MenuModel? GetMenuModel()
+        {
+            CheckGetMenuModelArgs();
+            var popover_ = (GISharp.Lib.Gtk.PopoverMenu.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_popover_menu_get_menu_model(popover_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Removes a widget that has previously been added with
         /// [method@Gtk.PopoverMenu.add_child]
         /// </summary>
@@ -207,6 +339,45 @@ namespace GISharp.Lib.Gtk
             gtk_popover_menu_set_flags(popover_, flags_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets a new menu model on @popover.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The existing contents of @popover are removed, and
+        /// the @popover is populated with new contents according
+        /// to @model.
+        /// </para>
+        /// </remarks>
+        /// <param name="popover">
+        /// a `GtkPopoverMenu`
+        /// </param>
+        /// <param name="model">
+        /// a `GMenuModel`
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_popover_menu_set_menu_model(
+        /* <type name="PopoverMenu" type="GtkPopoverMenu*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.PopoverMenu.UnmanagedStruct* popover,
+        /* <type name="Gio.MenuModel" type="GMenuModel*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
+        partial void CheckSetMenuModelArgs(GISharp.Lib.Gio.MenuModel? model);
+
+        private void SetMenuModel(GISharp.Lib.Gio.MenuModel? model)
+        {
+            CheckSetMenuModelArgs(model);
+            var popover_ = (GISharp.Lib.Gtk.PopoverMenu.UnmanagedStruct*)UnsafeHandle;
+            var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)(model?.UnsafeHandle ?? System.IntPtr.Zero);
+            gtk_popover_menu_set_menu_model(popover_, model_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(model);
         }
     }
 }

@@ -1,0 +1,44 @@
+<declaration>
+
+<member name='InterfaceContrast.Unsupported'>
+<summary>
+The system doesn't support contrast levels
+</summary>
+</member>
+
+<member name='InterfaceContrast.NoPreference'>
+<summary>
+No particular preference for contrast
+</summary>
+</member>
+
+<member name='InterfaceContrast.More'>
+<summary>
+More contrast is preferred
+</summary>
+</member>
+
+<member name='InterfaceContrast.Less'>
+<summary>
+Less contrast is preferred
+</summary>
+</member>
+
+<member name='InterfaceContrast'>
+<summary>
+Values for the <see cref="Settings.GtkInterfaceContrast"/>
+and <see cref="CssProvider.PrefersContrast"/> properties
+that indicates the preferred level of contrast.
+</summary>
+<remarks>
+<para>
+This information can be used inside CSS via media queries.
+</para>
+<para>
+More values may be added to this enumeration. Unknown values
+should be treated the same as `GTK_INTERFACE_CONTRAST_NO_PREFERENCE`.
+</para>
+</remarks>
+</member>
+
+</declaration>

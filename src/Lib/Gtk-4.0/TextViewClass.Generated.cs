@@ -47,7 +47,7 @@ namespace GISharp.Lib.Gtk
             public readonly System.IntPtr CreateBuffer;
 
             /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.SnapshotLayer']/*" />
-            public readonly System.IntPtr SnapshotLayer;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.TextViewLayer, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*, void> SnapshotLayer;
 
             /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.ExtendSelection']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.TextExtendSelection, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, GISharp.Runtime.Boolean> ExtendSelection;
@@ -102,6 +102,8 @@ namespace GISharp.Lib.Gtk
             RegisterVirtualMethod(pasteClipboardOffset, PasteClipboardMarshal.Create);
             int toggleOverwriteOffset = (int)((byte*)&layout.ToggleOverwrite - (byte*)&layout);
             RegisterVirtualMethod(toggleOverwriteOffset, ToggleOverwriteMarshal.Create);
+            int snapshotLayerOffset = (int)((byte*)&layout.SnapshotLayer - (byte*)&layout);
+            RegisterVirtualMethod(snapshotLayerOffset, SnapshotLayerMarshal.Create);
             int extendSelectionOffset = (int)((byte*)&layout.ExtendSelection - (byte*)&layout);
             RegisterVirtualMethod(extendSelectionOffset, ExtendSelectionMarshal.Create);
             int insertEmojiOffset = (int)((byte*)&layout.InsertEmoji - (byte*)&layout);
@@ -516,6 +518,57 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 }
 
                 return unmanagedToggleOverwrite;
+            }
+        }
+
+        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_SnapshotLayer']/*" />
+        public delegate void _SnapshotLayer(GISharp.Lib.Gtk.TextViewLayer layer, GISharp.Lib.Gtk.Snapshot snapshot);
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate void UnmanagedSnapshotLayer(
+/* <type name="TextView" type="GtkTextView*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
+/* <type name="TextViewLayer" type="GtkTextViewLayer" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.TextViewLayer layer,
+/* <type name="Snapshot" type="GtkSnapshot*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot);
+
+        /// <summary>
+        /// Class for marshalling <see cref="_SnapshotLayer"/> methods.
+        /// </summary>
+        public static unsafe class SnapshotLayerMarshal
+        {
+            /// <summary>
+            /// Creates an unmanaged delegate from a managed delegate.
+            /// </summary>
+            public static UnmanagedSnapshotLayer Create(System.Reflection.MethodInfo methodInfo)
+            {
+                void unmanagedSnapshotLayer(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextViewLayer layer_, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot_)
+                {
+                    try
+                    {
+                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                        var layer = (GISharp.Lib.Gtk.TextViewLayer)layer_;
+                        var snapshot = GISharp.Lib.Gtk.Snapshot.GetInstance<GISharp.Lib.Gtk.Snapshot>((System.IntPtr)snapshot_, GISharp.Runtime.Transfer.None)!;
+                        var doSnapshotLayer = (_SnapshotLayer)methodInfo.CreateDelegate(typeof(_SnapshotLayer), textView);
+                        doSnapshotLayer(layer, snapshot);
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                    }
+                }
+
+                return unmanagedSnapshotLayer;
             }
         }
 
