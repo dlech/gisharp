@@ -566,14 +566,14 @@ namespace GISharp.Lib.Gdk
         partial void CheckReadValueAsyncArgs(GISharp.Runtime.GType type, int ioPriority, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <include file="Clipboard.xmldoc" path="declaration/member[@name='Clipboard.ReadValueAsync(GISharp.Runtime.GType,int,GISharp.Lib.Gio.Cancellable?)']/*" />
-        public System.Threading.Tasks.Task<GISharp.Lib.GObject.Value> ReadValueAsync(GISharp.Runtime.GType type, int ioPriority, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        public System.Threading.Tasks.Task<object?> ReadValueAsync(GISharp.Runtime.GType type, int ioPriority, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             CheckReadValueAsyncArgs(type, ioPriority, cancellable);
             var clipboard_ = (GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*)UnsafeHandle;
             var type_ = (GISharp.Runtime.GType)type;
             var ioPriority_ = (int)ioPriority;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
-            var completionSource = new System.Threading.Tasks.TaskCompletionSource<GISharp.Lib.GObject.Value>();
+            var completionSource = new System.Threading.Tasks.TaskCompletionSource<object?>();
             var callback_ = (delegate* unmanaged[Cdecl] <GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&ReadValueFinish;
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             gdk_clipboard_read_value_async(clipboard_, type_, ioPriority_, cancellable_, callback_, userData_);
@@ -621,7 +621,7 @@ namespace GISharp.Lib.Gdk
         private static void ReadValueFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
             var userData = (System.Runtime.InteropServices.GCHandle)userData_;
-            var completionSource = (System.Threading.Tasks.TaskCompletionSource<GISharp.Lib.GObject.Value>)userData.Target!;
+            var completionSource = (System.Threading.Tasks.TaskCompletionSource<object?>)userData.Target!;
             userData.Free();
             try
             {
@@ -634,7 +634,7 @@ namespace GISharp.Lib.Gdk
                     completionSource.SetException(new GISharp.Lib.GLib.Error.Exception(error));
                     return;
                 }
-                ref var ret = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(ret_);
+                var ret = ret_ is null ? null : ret_->Get();
                 completionSource.SetResult((ret));
             }
             catch (System.Exception ex)

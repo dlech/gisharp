@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2020-2021 David Lechner <david@lechnology.com>
 
+using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
 using GISharp.Lib.Gtk;
+using GISharp.Runtime;
 using NUnit.Framework;
 
 namespace GISharp.Test.Gtk
@@ -11,6 +13,22 @@ namespace GISharp.Test.Gtk
     {
         [SetUp]
         public void SetUp() => GtkDisplay.InitOrIgnore();
+
+        [Test]
+        public void TestClipboardReadValueAsync()
+        {
+            var clipboard = GISharp.Lib.Gdk.Display.Default!.Clipboard;
+            var text = new Value(GType.String, "text");
+            clipboard.Set(text);
+            text.Unset();
+            // (converted in the callback, before GTK frees the GValue)
+            var task = clipboard.ReadValueAsync(GType.String, 0);
+            for (var i = 0; i < 1000 && !task.IsCompleted; i++)
+            {
+                MainContext.Default.Iteration(false);
+            }
+            Assert.That(task.Result, Is.EqualTo("text"));
+        }
 
         [Test]
         public void TestEmitWithDeclaredTypes()
