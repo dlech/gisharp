@@ -38,6 +38,9 @@ namespace GISharp.Test.GObject
             Assert.That<string>(param.Name, Is.EqualTo("name"));
             Assert.That<string>(param.Nick, Is.EqualTo("nick"));
             Assert.That<string?>(param.Blurb, Is.EqualTo("blurb"));
+            Assert.That(param.Flags.HasFlag(flags), Is.True);
+            var readOnly = instantiate("name", "nick", "blurb", ParamFlags.Readable);
+            Assert.That(readOnly.Flags.HasFlag(ParamFlags.Writable), Is.False);
             Assert.That(param.RedirectTarget, Is.Null);
             Assert.That(param.ValueType, Is.EqualTo(type));
 

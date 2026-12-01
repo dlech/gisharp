@@ -41,9 +41,10 @@ namespace GISharp.Lib.GObject
         );
 
         /// <summary>
-        /// <see cref="ParamFlags"/> flags for this parameter
+        /// <see cref="ParamFlags"/> flags for this parameter, e.g. whether the
+        /// property is readable or writable
         /// </summary>
-        ParamFlags Flags => ((UnmanagedStruct*)UnsafeHandle)->Flags;
+        public ParamFlags Flags => ((UnmanagedStruct*)UnsafeHandle)->Flags;
 
         /// <summary>
         /// The <see cref="Value"/> type for this parameter
