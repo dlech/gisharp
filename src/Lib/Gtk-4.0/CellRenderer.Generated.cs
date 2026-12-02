@@ -113,6 +113,18 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected CellRenderer(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='EditingCanceledSignalHandler']/*" />
         public delegate void EditingCanceledSignalHandler(GISharp.Lib.Gtk.CellRenderer cellRenderer);
 

@@ -101,6 +101,218 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="PrintOperation"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// Determines whether the print operation may run asynchronously or not.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Some systems don't support asynchronous printing, but those that do
+            /// will return <see cref="PrintOperationResult.InProgress"/> as the status, and
+            /// emit the <see cref="PrintOperation.DoneSignal"/> signal when the operation
+            /// is actually done.
+            /// </para>
+            /// <para>
+            /// The Windows port does not support asynchronous operation at all (this
+            /// is unlikely to change). On other platforms, all actions except for
+            /// <see cref="PrintOperationAction.Export"/> support asynchronous operation.
+            /// </para>
+            /// </remarks>
+            public bool AllowAsync { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "allow-async", value); }
+
+            /// <summary>
+            /// The current page in the document.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If this is set before <see cref="PrintOperation.Run(GISharp.Lib.Gtk.PrintOperationAction,GISharp.Lib.Gtk.Window)"/>,
+            /// the user will be able to select to print only the current page.
+            /// </para>
+            /// <para>
+            /// Note that this only makes sense for pre-paginated documents.
+            /// </para>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int CurrentPage { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "current-page", value); }
+
+            /// <summary>
+            /// Used as the label of the tab containing custom widgets.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Note that this property may be ignored on some platforms.
+            /// </para>
+            /// <para>
+            /// If this is <c>null</c>, GTK uses a default label.
+            /// </para>
+            /// </remarks>
+            public string? CustomTabLabel { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "custom-tab-label", value); }
+
+            /// <summary>
+            /// If <c>true</c>, page size combo box and orientation combo box
+            /// are embedded into page setup page.
+            /// </summary>
+            public bool EmbedPageSetup { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "embed-page-setup", value); }
+
+            /// <summary>
+            /// The name of a file to generate instead of showing the print dialog.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Currently, PDF is the only supported format.
+            /// </para>
+            /// <para>
+            /// The intended use of this property is for implementing
+            /// “Export to PDF” actions.
+            /// </para>
+            /// <para>
+            /// “Print to PDF” support is independent of this and is done
+            /// by letting the user pick the “Print to PDF” item from the
+            /// list of printers in the print dialog.
+            /// </para>
+            /// </remarks>
+            public string? ExportFilename { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "export-filename", value); }
+
+            /// <summary>
+            /// Determines whether there is a selection in your application.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This can allow your application to print the selection.
+            /// This is typically used to make a "Selection" button sensitive.
+            /// </para>
+            /// </remarks>
+            public bool HasSelection { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "has-selection", value); }
+
+            /// <summary>
+            /// A string used to identify the job (e.g. in monitoring
+            /// applications like eggcups).
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If you don't set a job name, GTK picks a default one
+            /// by numbering successive print jobs.
+            /// </para>
+            /// </remarks>
+            public string? JobName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "job-name", value); }
+
+            /// <summary>
+            /// The number of pages in the document.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This must be set to a positive number before the rendering
+            /// starts. It may be set in a <see cref="PrintOperation.BeginPrintSignal"/>
+            /// signal handler.
+            /// </para>
+            /// <para>
+            /// Note that the page numbers passed to the
+            /// <c>Gtk.PrintOperation::request-page-setup</c> and
+            /// <see cref="PrintOperation.DrawPageSignal"/> signals are 0-based, i.e.
+            /// if the user chooses to print all pages, the last ::draw-page signal
+            /// will be for page <c>nPages</c> - 1.
+            /// </para>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int NPages { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "n-pages", value); }
+
+            /// <summary>
+            /// Determines whether to show a progress dialog during the
+            /// print operation.
+            /// </summary>
+            public bool ShowProgress { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "show-progress", value); }
+
+            /// <summary>
+            /// If <c>true</c>, the print operation will support print of selection.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This allows the print dialog to show a "Selection" button.
+            /// </para>
+            /// </remarks>
+            public bool SupportSelection { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "support-selection", value); }
+
+            /// <summary>
+            /// If <c>true</c>, the print operation will try to continue report on
+            /// the status of the print job in the printer queues and printer.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This can allow your application to show things like “out of paper”
+            /// issues, and when the print job actually reaches the printer.
+            /// However, this is often implemented using polling, and should
+            /// not be enabled unless needed.
+            /// </para>
+            /// </remarks>
+            public bool TrackPrintStatus { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "track-print-status", value); }
+
+            /// <summary>
+            /// The transformation for the cairo context obtained from
+            /// `GtkPrintContext` is set up in such a way that distances
+            /// are measured in units of <c>unit</c>.
+            /// </summary>
+            public GISharp.Lib.Gtk.Unit Unit { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "unit", value); }
+
+            /// <summary>
+            /// If <c>true</c>, the transformation for the cairo context obtained
+            /// from `GtkPrintContext` puts the origin at the top left corner
+            /// of the page.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This may not be the top left corner of the sheet, depending on
+            /// page orientation and the number of pages per sheet. Otherwise,
+            /// the origin is at the top left corner of the imageable area (i.e.
+            /// inside the margins).
+            /// </para>
+            /// </remarks>
+            public bool UseFullPage { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "use-full-page", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="PrintOperation"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public PrintOperation(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected PrintOperation(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new `GtkPrintOperation`.
         /// </summary>
         /// <returns>

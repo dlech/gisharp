@@ -61,6 +61,18 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected CellArea(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='ApplyAttributesSignalHandler']/*" />
         public delegate void ApplyAttributesSignalHandler(GISharp.Lib.Gtk.CellArea cellArea, GISharp.Lib.Gtk.ITreeModel model, in GISharp.Lib.Gtk.TreeIter iter, bool isExpander, bool isExpanded);
 

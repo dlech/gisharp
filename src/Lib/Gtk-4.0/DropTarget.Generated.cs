@@ -58,6 +58,116 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="DropTarget"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The `GdkDragActions` that this drop target supports.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is %GDK_ACTION_NONE.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gdk.DragAction Actions { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "actions", value); }
+
+            /// <summary>
+            /// The `GdkContentFormats` that determine the supported data formats.
+            /// </summary>
+            public GISharp.Lib.Gdk.ContentFormats? Formats { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "formats", value); }
+
+            /// <summary>
+            /// Whether the drop data should be preloaded when the pointer is only
+            /// hovering over the widget but has not been released.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Setting this property allows finer grained reaction to an ongoing
+            /// drop at the cost of loading more data.
+            /// </para>
+            /// <para>
+            /// The default value for this property is <c>false</c> to avoid downloading
+            /// huge amounts of data by accident.
+            /// </para>
+            /// <para>
+            /// For example, if somebody drags a full document of gigabytes of text
+            /// from a text editor across a widget with a preloading drop target,
+            /// this data will be downloaded, even if the data is ultimately dropped
+            /// elsewhere.
+            /// </para>
+            /// <para>
+            /// For a lot of data formats, the amount of data is very small (like
+            /// %GDK_TYPE_RGBA), so enabling this property does not hurt at all.
+            /// And for local-only Drag-and-Drop operations, no data transfer is done,
+            /// so enabling it there is free.
+            /// </para>
+            /// </remarks>
+            public bool Preload { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "preload", value); }
+
+            /// <summary>
+            /// The name for this controller, typically used for debugging purposes.
+            /// </summary>
+            public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
+
+            /// <summary>
+            /// The limit for which events this controller will handle.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <see cref="PropagationLimit.SameNative"/>.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.PropagationLimit PropagationLimit { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-limit", value); }
+
+            /// <summary>
+            /// The propagation phase at which this controller will handle events.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <see cref="PropagationPhase.Bubble"/>.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.PropagationPhase PropagationPhase { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-phase", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="DropTarget"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public DropTarget(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected DropTarget(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new `GtkDropTarget` object.
         /// </summary>
         /// <remarks>

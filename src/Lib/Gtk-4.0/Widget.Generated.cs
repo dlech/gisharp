@@ -264,6 +264,18 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected Widget(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         /// <include file="Widget.xmldoc" path="declaration/member[@name='DestroySignalHandler']/*" />
         public delegate void DestroySignalHandler(GISharp.Lib.Gtk.Widget widget);
 

@@ -65,6 +65,47 @@ namespace GISharp.Lib.Gdk
         {
         }
 
+        /// <summary>
+        /// The properties of a new <see cref="Display"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="Display"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public Display(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        private Display(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         /// <include file="Display.xmldoc" path="declaration/member[@name='ClosedSignalHandler']/*" />
         public delegate void ClosedSignalHandler(GISharp.Lib.Gdk.Display display, bool isError);
 

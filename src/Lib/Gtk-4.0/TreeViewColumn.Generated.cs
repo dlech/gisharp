@@ -150,6 +150,145 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="TreeViewColumn"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public new struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The <c>alignment</c> property.
+            /// </summary>
+            public float Alignment { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "alignment", value); }
+
+            /// <summary>
+            /// The `GtkCellArea` used to layout cell renderers for this column.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If no area is specified when creating the tree view column with <see cref="TreeViewColumn.TreeViewColumn(GISharp.Lib.Gtk.CellArea)"/>
+            /// a horizontally oriented `GtkCellAreaBox` will be used.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.CellArea? CellArea { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-area", value); }
+
+            /// <summary>
+            /// The <c>clickable</c> property.
+            /// </summary>
+            public bool Clickable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "clickable", value); }
+
+            /// <summary>
+            /// The <c>expand</c> property.
+            /// </summary>
+            public bool Expand { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "expand", value); }
+
+            /// <summary>
+            /// The <c>fixed-width</c> property.
+            /// </summary>
+            public int FixedWidth { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "fixed-width", value); }
+
+            /// <summary>
+            /// The <c>max-width</c> property.
+            /// </summary>
+            public int MaxWidth { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "max-width", value); }
+
+            /// <summary>
+            /// The <c>min-width</c> property.
+            /// </summary>
+            public int MinWidth { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "min-width", value); }
+
+            /// <summary>
+            /// The <c>reorderable</c> property.
+            /// </summary>
+            public bool Reorderable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "reorderable", value); }
+
+            /// <summary>
+            /// The <c>resizable</c> property.
+            /// </summary>
+            public bool Resizable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "resizable", value); }
+
+            /// <summary>
+            /// The <c>sizing</c> property.
+            /// </summary>
+            public GISharp.Lib.Gtk.TreeViewColumnSizing Sizing { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sizing", value); }
+
+            /// <summary>
+            /// Logical sort column ID this column sorts on when selected for sorting. Setting the sort column ID makes the column header
+            /// clickable. Set to -1 to make the column unsortable.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int SortColumnId { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sort-column-id", value); }
+
+            /// <summary>
+            /// The <c>sort-indicator</c> property.
+            /// </summary>
+            public bool SortIndicator { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sort-indicator", value); }
+
+            /// <summary>
+            /// The <c>sort-order</c> property.
+            /// </summary>
+            public GISharp.Lib.Gtk.SortType SortOrder { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sort-order", value); }
+
+            /// <summary>
+            /// The <c>spacing</c> property.
+            /// </summary>
+            public int Spacing { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "spacing", value); }
+
+            /// <summary>
+            /// The <c>title</c> property.
+            /// </summary>
+            public string? Title { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "title", value); }
+
+            /// <summary>
+            /// The <c>visible</c> property.
+            /// </summary>
+            public bool Visible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "visible", value); }
+
+            /// <summary>
+            /// The <c>widget</c> property.
+            /// </summary>
+            public GISharp.Lib.Gtk.Widget? Widget { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "widget", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="TreeViewColumn"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public TreeViewColumn(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        private TreeViewColumn(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new `GtkTreeViewColumn`.
         /// </summary>
         /// <returns>

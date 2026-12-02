@@ -46,6 +46,83 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="Cursor"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// Cursor to fall back to if this cursor cannot be displayed.
+            /// </summary>
+            public GISharp.Lib.Gdk.Cursor? Fallback { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "fallback", value); }
+
+            /// <summary>
+            /// X position of the cursor hotspot in the cursor image.
+            /// </summary>
+            public int HotspotX { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "hotspot-x", value); }
+
+            /// <summary>
+            /// Y position of the cursor hotspot in the cursor image.
+            /// </summary>
+            public int HotspotY { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "hotspot-y", value); }
+
+            /// <summary>
+            /// Name of this this cursor.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The name will be <c>null</c> if the cursor was created from a texture.
+            /// </para>
+            /// </remarks>
+            public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
+
+            /// <summary>
+            /// The texture displayed by this cursor.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The texture will be <c>null</c> if the cursor was created from a name.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gdk.Texture? Texture { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "texture", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="Cursor"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public Cursor(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        private Cursor(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new cursor by looking up @name in the current cursor
         /// theme.
         /// </summary>

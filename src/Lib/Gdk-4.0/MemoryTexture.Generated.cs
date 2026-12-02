@@ -27,6 +27,68 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="MemoryTexture"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The height of the texture, in pixels.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public int Height { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "height", value); }
+
+            /// <summary>
+            /// The width of the texture, in pixels.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public int Width { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "width", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="MemoryTexture"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public MemoryTexture(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected MemoryTexture(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new texture for a blob of image data.
         /// </summary>
         /// <remarks>

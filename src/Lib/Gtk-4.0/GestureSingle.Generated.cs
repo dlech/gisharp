@@ -44,6 +44,109 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// The properties of a new <see cref="GestureSingle"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// Mouse button number to listen to, or 0 to listen for any button.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public uint Button { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "button", value); }
+
+            /// <summary>
+            /// Whether the gesture is exclusive.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Exclusive gestures only listen to pointer and pointer emulated events.
+            /// </para>
+            /// </remarks>
+            public bool Exclusive { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "exclusive", value); }
+
+            /// <summary>
+            /// Whether the gesture handles only touch events.
+            /// </summary>
+            public bool TouchOnly { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "touch-only", value); }
+
+            /// <summary>
+            /// The number of touch points that trigger
+            /// recognition on this gesture.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public uint NPoints { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "n-points", value); }
+
+            /// <summary>
+            /// The name for this controller, typically used for debugging purposes.
+            /// </summary>
+            public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
+
+            /// <summary>
+            /// The limit for which events this controller will handle.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <see cref="PropagationLimit.SameNative"/>.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.PropagationLimit PropagationLimit { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-limit", value); }
+
+            /// <summary>
+            /// The propagation phase at which this controller will handle events.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <see cref="PropagationPhase.Bubble"/>.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.PropagationPhase PropagationPhase { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-phase", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="GestureSingle"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public GestureSingle(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected GestureSingle(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

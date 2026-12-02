@@ -83,6 +83,74 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="TextBuffer"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// Denotes if support for undoing and redoing changes to the buffer is allowed.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool EnableUndo { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "enable-undo", value); }
+
+            /// <summary>
+            /// The GtkTextTagTable for the buffer.
+            /// </summary>
+            public GISharp.Lib.Gtk.TextTagTable? TagTable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tag-table", value); }
+
+            /// <summary>
+            /// The text content of the buffer.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Without child widgets and images,
+            /// see <see cref="TextBuffer.GetText(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/> for more information.
+            /// </para>
+            /// </remarks>
+            public string? Text { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="TextBuffer"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public TextBuffer(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected TextBuffer(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new text buffer.
         /// </summary>
         /// <param name="table">

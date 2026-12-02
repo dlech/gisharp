@@ -48,6 +48,95 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="Svg"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// Whether the paintable is currently animating its content.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// To set this property, use the <see cref="Svg.Play()"/> and
+            /// <see cref="Svg.Pause()"/> functions.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.22")]
+            public bool Playing { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "playing", value); }
+
+            /// <summary>
+            /// Resource to load SVG data from.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This property is meant to create a paintable
+            /// from a resource in ui files.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.22")]
+            public string? Resource { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "resource", value); }
+
+            /// <summary>
+            /// The current state of the renderer.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This can be a number between 0 and 63.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.22")]
+            public uint State { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "state", value); }
+
+            /// <summary>
+            /// If not set to -1, this value overrides the weight used
+            /// when rendering the paintable.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.22")]
+            public double Weight { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "weight", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="Svg"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public Svg(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected Svg(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new, empty SVG paintable.
         /// </summary>
         /// <returns>

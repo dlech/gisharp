@@ -35,6 +35,80 @@ namespace GISharp.Lib.Gio
         }
 
         /// <summary>
+        /// The properties of a new <see cref="ThemedIcon"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The icon name.
+            /// </summary>
+            public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
+
+            /// <summary>
+            /// A <c>null</c>-terminated array of icon names.
+            /// </summary>
+            public string[]? Names { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "names", value); }
+
+            /// <summary>
+            /// Whether to use the default fallbacks found by shortening the icon name
+            /// at '-' characters. If the "names" array has more than one element,
+            /// ignores any past the first.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// For example, if the icon name was "gnome-dev-cdrom-audio", the array
+            /// would become
+            /// |[&lt;!-- language="C" --&gt;
+            /// {
+            ///   "gnome-dev-cdrom-audio",
+            ///   "gnome-dev-cdrom",
+            ///   "gnome-dev",
+            ///   "gnome",
+            ///   NULL
+            /// };
+            /// ]|
+            /// </para>
+            /// </remarks>
+            public bool UseDefaultFallbacks { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "use-default-fallbacks", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="ThemedIcon"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public ThemedIcon(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected ThemedIcon(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new themed icon for @iconname.
         /// </summary>
         /// <param name="iconname">

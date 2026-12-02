@@ -39,6 +39,63 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="Shortcut"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The action that gets activated by this shortcut.
+            /// </summary>
+            public GISharp.Lib.Gtk.ShortcutAction? Action { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "action", value); }
+
+            /// <summary>
+            /// Arguments passed to activation.
+            /// </summary>
+            public GISharp.Lib.GLib.Variant? Arguments { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "arguments", value); }
+
+            /// <summary>
+            /// The trigger that triggers this shortcut.
+            /// </summary>
+            public GISharp.Lib.Gtk.ShortcutTrigger? Trigger { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "trigger", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="Shortcut"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public Shortcut(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected Shortcut(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new `GtkShortcut` that is triggered by
         /// @trigger and then activates @action.
         /// </summary>

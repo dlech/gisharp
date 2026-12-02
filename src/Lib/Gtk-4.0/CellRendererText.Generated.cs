@@ -181,6 +181,331 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="CellRendererText"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public new struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The <c>align-set</c> property.
+            /// </summary>
+            public bool AlignSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "align-set", value); }
+
+            /// <summary>
+            /// The <c>background</c> property.
+            /// </summary>
+            public string? Background { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "background", value); }
+
+            /// <summary>
+            /// Background color as a `GdkRGBA`
+            /// </summary>
+            public GISharp.Lib.Gdk.Rgba? BackgroundRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "background-rgba", value); }
+
+            /// <summary>
+            /// The <c>background-set</c> property.
+            /// </summary>
+            public bool BackgroundSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "background-set", value); }
+
+            /// <summary>
+            /// The <c>editable</c> property.
+            /// </summary>
+            public bool Editable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "editable", value); }
+
+            /// <summary>
+            /// The <c>editable-set</c> property.
+            /// </summary>
+            public bool EditableSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "editable-set", value); }
+
+            /// <summary>
+            /// The <c>ellipsize-set</c> property.
+            /// </summary>
+            public bool EllipsizeSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "ellipsize-set", value); }
+
+            /// <summary>
+            /// The <c>family</c> property.
+            /// </summary>
+            public string? Family { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "family", value); }
+
+            /// <summary>
+            /// The <c>family-set</c> property.
+            /// </summary>
+            public bool FamilySet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "family-set", value); }
+
+            /// <summary>
+            /// The <c>font</c> property.
+            /// </summary>
+            public string? Font { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "font", value); }
+
+            /// <summary>
+            /// The <c>foreground</c> property.
+            /// </summary>
+            public string? Foreground { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "foreground", value); }
+
+            /// <summary>
+            /// Foreground color as a `GdkRGBA`
+            /// </summary>
+            public GISharp.Lib.Gdk.Rgba? ForegroundRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "foreground-rgba", value); }
+
+            /// <summary>
+            /// The <c>foreground-set</c> property.
+            /// </summary>
+            public bool ForegroundSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "foreground-set", value); }
+
+            /// <summary>
+            /// The <c>language</c> property.
+            /// </summary>
+            public string? Language { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "language", value); }
+
+            /// <summary>
+            /// The <c>language-set</c> property.
+            /// </summary>
+            public bool LanguageSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "language-set", value); }
+
+            /// <summary>
+            /// The <c>markup</c> property.
+            /// </summary>
+            public string? Markup { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "markup", value); }
+
+            /// <summary>
+            /// The desired maximum width of the cell, in characters. If this property
+            /// is set to -1, the width will be calculated automatically.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// For cell renderers that ellipsize or wrap text; this property
+            /// controls the maximum reported width of the cell. The
+            /// cell should not receive any greater allocation unless it is
+            /// set to expand in its `GtkCellLayout` and all of the cell's siblings
+            /// have received their natural width.
+            /// </para>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int MaxWidthChars { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "max-width-chars", value); }
+
+            /// <summary>
+            /// The text that will be displayed in the `GtkCellRenderer` if
+            /// `GtkCellRendererText:editable` is <c>true</c> and the cell is empty.
+            /// </summary>
+            public string? PlaceholderText { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "placeholder-text", value); }
+
+            /// <summary>
+            /// The <c>rise</c> property.
+            /// </summary>
+            public int Rise { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "rise", value); }
+
+            /// <summary>
+            /// The <c>rise-set</c> property.
+            /// </summary>
+            public bool RiseSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "rise-set", value); }
+
+            /// <summary>
+            /// The <c>scale</c> property.
+            /// </summary>
+            public double Scale { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "scale", value); }
+
+            /// <summary>
+            /// The <c>scale-set</c> property.
+            /// </summary>
+            public bool ScaleSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "scale-set", value); }
+
+            /// <summary>
+            /// The <c>single-paragraph-mode</c> property.
+            /// </summary>
+            public bool SingleParagraphMode { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "single-paragraph-mode", value); }
+
+            /// <summary>
+            /// The <c>size</c> property.
+            /// </summary>
+            public int Size { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "size", value); }
+
+            /// <summary>
+            /// The <c>size-points</c> property.
+            /// </summary>
+            public double SizePoints { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "size-points", value); }
+
+            /// <summary>
+            /// The <c>size-set</c> property.
+            /// </summary>
+            public bool SizeSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "size-set", value); }
+
+            /// <summary>
+            /// The <c>stretch-set</c> property.
+            /// </summary>
+            public bool StretchSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "stretch-set", value); }
+
+            /// <summary>
+            /// The <c>strikethrough</c> property.
+            /// </summary>
+            public bool Strikethrough { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "strikethrough", value); }
+
+            /// <summary>
+            /// The <c>strikethrough-set</c> property.
+            /// </summary>
+            public bool StrikethroughSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "strikethrough-set", value); }
+
+            /// <summary>
+            /// The <c>style-set</c> property.
+            /// </summary>
+            public bool StyleSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "style-set", value); }
+
+            /// <summary>
+            /// The <c>text</c> property.
+            /// </summary>
+            public string? Text { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text", value); }
+
+            /// <summary>
+            /// The <c>underline-set</c> property.
+            /// </summary>
+            public bool UnderlineSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "underline-set", value); }
+
+            /// <summary>
+            /// The <c>variant-set</c> property.
+            /// </summary>
+            public bool VariantSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "variant-set", value); }
+
+            /// <summary>
+            /// The <c>weight</c> property.
+            /// </summary>
+            public int Weight { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "weight", value); }
+
+            /// <summary>
+            /// The <c>weight-set</c> property.
+            /// </summary>
+            public bool WeightSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "weight-set", value); }
+
+            /// <summary>
+            /// The desired width of the cell, in characters. If this property is set to
+            /// -1, the width will be calculated automatically, otherwise the cell will
+            /// request either 3 characters or the property value, whichever is greater.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int WidthChars { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "width-chars", value); }
+
+            /// <summary>
+            /// Specifies the minimum width at which the text is wrapped. The wrap-mode property can
+            /// be used to influence at what character positions the line breaks can be placed.
+            /// Setting wrap-width to -1 turns wrapping off.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int WrapWidth { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "wrap-width", value); }
+
+            /// <summary>
+            /// The <c>cell-background</c> property.
+            /// </summary>
+            public string? CellBackground { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-background", value); }
+
+            /// <summary>
+            /// Cell background as a `GdkRGBA`
+            /// </summary>
+            public GISharp.Lib.Gdk.Rgba? CellBackgroundRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-background-rgba", value); }
+
+            /// <summary>
+            /// The <c>cell-background-set</c> property.
+            /// </summary>
+            public bool CellBackgroundSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-background-set", value); }
+
+            /// <summary>
+            /// The <c>height</c> property.
+            /// </summary>
+            public int Height { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "height", value); }
+
+            /// <summary>
+            /// The <c>is-expanded</c> property.
+            /// </summary>
+            public bool IsExpanded { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "is-expanded", value); }
+
+            /// <summary>
+            /// The <c>is-expander</c> property.
+            /// </summary>
+            public bool IsExpander { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "is-expander", value); }
+
+            /// <summary>
+            /// The <c>mode</c> property.
+            /// </summary>
+            public GISharp.Lib.Gtk.CellRendererMode Mode { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "mode", value); }
+
+            /// <summary>
+            /// The <c>sensitive</c> property.
+            /// </summary>
+            public bool Sensitive { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sensitive", value); }
+
+            /// <summary>
+            /// The <c>visible</c> property.
+            /// </summary>
+            public bool Visible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "visible", value); }
+
+            /// <summary>
+            /// The <c>width</c> property.
+            /// </summary>
+            public int Width { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "width", value); }
+
+            /// <summary>
+            /// The <c>xalign</c> property.
+            /// </summary>
+            public float Xalign { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "xalign", value); }
+
+            /// <summary>
+            /// The <c>xpad</c> property.
+            /// </summary>
+            public uint Xpad { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "xpad", value); }
+
+            /// <summary>
+            /// The <c>yalign</c> property.
+            /// </summary>
+            public float Yalign { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "yalign", value); }
+
+            /// <summary>
+            /// The <c>ypad</c> property.
+            /// </summary>
+            public uint Ypad { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "ypad", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="CellRendererText"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public CellRendererText(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected CellRendererText(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new `GtkCellRendererText`. Adjust how text is drawn using
         /// object properties. Object properties can be
         /// set globally (with g_object_set()). Also, with `GtkTreeViewColumn`,

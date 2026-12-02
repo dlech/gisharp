@@ -91,6 +91,86 @@ namespace GISharp.Lib.Gio
         }
 
         /// <summary>
+        /// The properties of a new <see cref="Application"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The group of actions that the application exports.
+            /// </summary>
+            [System.ObsoleteAttribute("Use the [iface@Gio.ActionMap] interface instead.\n  Never ever mix use of this API with use of `GActionMap` on the\n  same @application or things will go very badly wrong.")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("2.32")]
+            [GISharp.Runtime.SinceAttribute("2.28")]
+            public GISharp.Lib.Gio.IActionGroup? ActionGroup { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "action-group", value); }
+
+            /// <summary>
+            /// The unique identifier for the application.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("2.28")]
+            public string? ApplicationId { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "application-id", value); }
+
+            /// <summary>
+            /// Flags specifying the behaviour of the application.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("2.28")]
+            public GISharp.Lib.Gio.ApplicationFlags Flags { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "flags", value); }
+
+            /// <summary>
+            /// Time (in milliseconds) to stay alive after becoming idle.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("2.28")]
+            public uint InactivityTimeout { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "inactivity-timeout", value); }
+
+            /// <summary>
+            /// The base resource path for the application.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("2.28")]
+            public string? ResourceBasePath { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "resource-base-path", value); }
+
+            /// <summary>
+            /// The human-readable version number of the application.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("2.80")]
+            public string? Version { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "version", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="Application"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public Application(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected Application(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new #GApplication instance.
         /// </summary>
         /// <remarks>

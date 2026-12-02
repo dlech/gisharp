@@ -50,6 +50,138 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="CellRendererToggle"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public new struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The <c>activatable</c> property.
+            /// </summary>
+            public bool Activatable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "activatable", value); }
+
+            /// <summary>
+            /// The <c>active</c> property.
+            /// </summary>
+            public bool Active { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "active", value); }
+
+            /// <summary>
+            /// The <c>inconsistent</c> property.
+            /// </summary>
+            public bool Inconsistent { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "inconsistent", value); }
+
+            /// <summary>
+            /// The <c>radio</c> property.
+            /// </summary>
+            public bool Radio { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "radio", value); }
+
+            /// <summary>
+            /// The <c>cell-background</c> property.
+            /// </summary>
+            public string? CellBackground { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-background", value); }
+
+            /// <summary>
+            /// Cell background as a `GdkRGBA`
+            /// </summary>
+            public GISharp.Lib.Gdk.Rgba? CellBackgroundRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-background-rgba", value); }
+
+            /// <summary>
+            /// The <c>cell-background-set</c> property.
+            /// </summary>
+            public bool CellBackgroundSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-background-set", value); }
+
+            /// <summary>
+            /// The <c>height</c> property.
+            /// </summary>
+            public int Height { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "height", value); }
+
+            /// <summary>
+            /// The <c>is-expanded</c> property.
+            /// </summary>
+            public bool IsExpanded { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "is-expanded", value); }
+
+            /// <summary>
+            /// The <c>is-expander</c> property.
+            /// </summary>
+            public bool IsExpander { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "is-expander", value); }
+
+            /// <summary>
+            /// The <c>mode</c> property.
+            /// </summary>
+            public GISharp.Lib.Gtk.CellRendererMode Mode { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "mode", value); }
+
+            /// <summary>
+            /// The <c>sensitive</c> property.
+            /// </summary>
+            public bool Sensitive { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sensitive", value); }
+
+            /// <summary>
+            /// The <c>visible</c> property.
+            /// </summary>
+            public bool Visible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "visible", value); }
+
+            /// <summary>
+            /// The <c>width</c> property.
+            /// </summary>
+            public int Width { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "width", value); }
+
+            /// <summary>
+            /// The <c>xalign</c> property.
+            /// </summary>
+            public float Xalign { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "xalign", value); }
+
+            /// <summary>
+            /// The <c>xpad</c> property.
+            /// </summary>
+            public uint Xpad { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "xpad", value); }
+
+            /// <summary>
+            /// The <c>yalign</c> property.
+            /// </summary>
+            public float Yalign { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "yalign", value); }
+
+            /// <summary>
+            /// The <c>ypad</c> property.
+            /// </summary>
+            public uint Ypad { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "ypad", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="CellRendererToggle"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public CellRendererToggle(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        private CellRendererToggle(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new `GtkCellRendererToggle`. Adjust rendering
         /// parameters using object properties. Object properties can be set
         /// globally (with g_object_set()). Also, with `GtkTreeViewColumn`, you

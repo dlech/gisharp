@@ -56,6 +56,108 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// The properties of a new <see cref="StackPage"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The child that this page is for.
+            /// </summary>
+            public GISharp.Lib.Gtk.Widget? Child { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "child", value); }
+
+            /// <summary>
+            /// The icon name of the child page.
+            /// </summary>
+            public string? IconName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "icon-name", value); }
+
+            /// <summary>
+            /// The name of the child page.
+            /// </summary>
+            public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
+
+            /// <summary>
+            /// Whether the page requires the user attention.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This is used by the <see cref="StackSwitcher"/> to change the
+            /// appearance of the corresponding button when a page needs
+            /// attention and it is not the current one.
+            /// </para>
+            /// </remarks>
+            public bool NeedsAttention { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "needs-attention", value); }
+
+            /// <summary>
+            /// The title of the child page.
+            /// </summary>
+            public string? Title { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "title", value); }
+
+            /// <summary>
+            /// If set, an underline in the title indicates a mnemonic.
+            /// </summary>
+            public bool UseUnderline { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "use-underline", value); }
+
+            /// <summary>
+            /// Whether this page is visible.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool Visible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "visible", value); }
+
+            /// <summary>
+            /// The accessible role of the given `GtkAccessible` implementation.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The accessible role cannot be changed once set.
+            /// </para>
+            /// <para>
+            /// The default value is <see cref="AccessibleRole.None"/>.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.AccessibleRole AccessibleRole { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "accessible-role", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="StackPage"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public StackPage(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        private StackPage(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

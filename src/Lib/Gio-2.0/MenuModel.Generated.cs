@@ -42,6 +42,18 @@ namespace GISharp.Lib.Gio
         {
         }
 
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected MenuModel(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         /// <include file="MenuModel.xmldoc" path="declaration/member[@name='ItemsChangedSignalHandler']/*" />
         public delegate void ItemsChangedSignalHandler(GISharp.Lib.Gio.MenuModel menuModel, int position, int removed, int added);
 

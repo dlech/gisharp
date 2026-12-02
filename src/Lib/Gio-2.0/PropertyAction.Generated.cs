@@ -57,6 +57,85 @@ namespace GISharp.Lib.Gio
         }
 
         /// <summary>
+        /// The properties of a new <see cref="PropertyAction"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// If <c>true</c>, the state of the action will be the negation of the
+            /// property value, provided the property is boolean.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("2.46")]
+            public bool InvertBoolean { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "invert-boolean", value); }
+
+            /// <summary>
+            /// The name of the action.  This is mostly meaningful for identifying
+            /// the action once it has been added to a <see cref="IActionMap"/>.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("2.38")]
+            public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
+
+            /// <summary>
+            /// The object to wrap a property on.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The object must be a non-<c>null</c> #GObject with properties.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("2.38")]
+            public GISharp.Lib.GObject.Object? Object { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "object", value); }
+
+            /// <summary>
+            /// The name of the property to wrap on the object.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The property must exist on the passed-in object and it must be
+            /// readable and writable (and not construct-only).
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("2.38")]
+            public string? PropertyName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "property-name", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="PropertyAction"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public PropertyAction(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        private PropertyAction(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a #GAction corresponding to the value of property
         /// @property_name on @object.
         /// </summary>

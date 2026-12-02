@@ -252,6 +252,754 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// The properties of a new <see cref="Settings"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// Whether buttons in dialogs should use the alternative button order.
+            /// </summary>
+            public bool GtkAlternativeButtonOrder { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-alternative-button-order", value); }
+
+            /// <summary>
+            /// Controls the direction of the sort indicators in sorted list and tree
+            /// views.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// By default an arrow pointing down means the column is sorted
+            /// in ascending order. When set to <c>true</c>, this order will be inverted.
+            /// </para>
+            /// </remarks>
+            public bool GtkAlternativeSortArrows { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-alternative-sort-arrows", value); }
+
+            /// <summary>
+            /// Whether the application prefers to use a dark theme.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If a GTK theme includes a dark variant, it will be used
+            /// instead of the configured theme.
+            /// </para>
+            /// <para>
+            /// Some applications benefit from minimizing the amount of light
+            /// pollution that interferes with the content. Good candidates for
+            /// dark themes are photo and video editors that make the actual
+            /// content get all the attention and minimize the distraction of
+            /// the chrome.
+            /// </para>
+            /// <para>
+            /// Dark themes should not be used for documents, where large spaces
+            /// are white/light and the dark chrome creates too much contrast
+            /// (web browser, text editor...).
+            /// </para>
+            /// </remarks>
+            [System.ObsoleteAttribute("Use `GtkCssProvider` properties instead")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
+            public bool GtkApplicationPreferDarkTheme { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-application-prefer-dark-theme", value); }
+
+            /// <summary>
+            /// The aspect ratio of the text caret.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 0.04.
+            /// </para>
+            /// </remarks>
+            public double GtkCursorAspectRatio { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-cursor-aspect-ratio", value); }
+
+            /// <summary>
+            /// Whether the cursor should blink.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Also see the <see cref="Settings.GtkCursorBlinkTimeout"/> setting,
+            /// which allows more flexible control over cursor blinking.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkCursorBlink { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-cursor-blink", value); }
+
+            /// <summary>
+            /// Length of the cursor blink cycle, in milliseconds.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1200.
+            /// </para>
+            /// </remarks>
+            public int GtkCursorBlinkTime { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-cursor-blink-time", value); }
+
+            /// <summary>
+            /// Time after which the cursor stops blinking, in seconds.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The timer is reset after each user interaction.
+            /// </para>
+            /// <para>
+            /// Setting this to zero has the same effect as setting
+            /// <see cref="Settings.GtkCursorBlink"/> to <c>false</c>.
+            /// </para>
+            /// <para>
+            /// The default value is 10.
+            /// </para>
+            /// </remarks>
+            public int GtkCursorBlinkTimeout { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-cursor-blink-timeout", value); }
+
+            /// <summary>
+            /// Name of the cursor theme to use.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Use <c>null</c> to use the default theme.
+            /// </para>
+            /// </remarks>
+            public string? GtkCursorThemeName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-cursor-theme-name", value); }
+
+            /// <summary>
+            /// The size to use for cursors.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// 0 means to use the default size.
+            /// </para>
+            /// </remarks>
+            public int GtkCursorThemeSize { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-cursor-theme-size", value); }
+
+            /// <summary>
+            /// Determines which buttons should be put in the
+            /// titlebar of client-side decorated windows, and whether they
+            /// should be placed on the left or right.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The format of the string is button names, separated by commas.
+            /// A colon separates the buttons that should appear on the left
+            /// from those on the right. Recognized button names are minimize,
+            /// maximize, close, icon (the window icon) and menu (a menu button
+            /// for the fallback app menu).
+            /// </para>
+            /// <para>
+            /// For example, "menu:minimize,maximize,close" specifies a menu
+            /// on the left, and minimize, maximize and close buttons on the right.
+            /// </para>
+            /// <para>
+            /// Note that buttons will only be shown when they are meaningful.
+            /// E.g. a menu button only appears when the desktop shell does not
+            /// show the app menu, and a close button only appears on a window
+            /// that can be closed.
+            /// </para>
+            /// <para>
+            /// Also note that the setting can be overridden with the
+            /// <see cref="HeaderBar.DecorationLayout"/> property.
+            /// </para>
+            /// <para>
+            /// The default value is <c>"menu:minimize,maximize,close"</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkDecorationLayout { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-decoration-layout", value); }
+
+            /// <summary>
+            /// Whether builtin GTK dialogs such as the file chooser, the
+            /// color chooser or the font chooser will use a header bar at
+            /// the top to show action widgets, or an action area at the bottom.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This setting does not affect custom dialogs using `GtkDialog`
+            /// directly, or message dialogs.
+            /// </para>
+            /// </remarks>
+            public bool GtkDialogsUseHeader { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-dialogs-use-header", value); }
+
+            /// <summary>
+            /// The number of pixels the cursor can move before dragging.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 8.
+            /// </para>
+            /// </remarks>
+            public int GtkDndDragThreshold { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-dnd-drag-threshold", value); }
+
+            /// <summary>
+            /// The maximum distance allowed between two clicks for them to be considered
+            /// a double click, in pixels.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 5.
+            /// </para>
+            /// </remarks>
+            public int GtkDoubleClickDistance { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-double-click-distance", value); }
+
+            /// <summary>
+            /// The maximum time to allow between two clicks for them to be considered
+            /// a double click, in milliseconds.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 400.
+            /// </para>
+            /// </remarks>
+            public int GtkDoubleClickTime { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-double-click-time", value); }
+
+            /// <summary>
+            /// Whether menu items should have visible accelerators which can be
+            /// activated.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkEnableAccels { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-enable-accels", value); }
+
+            /// <summary>
+            /// Whether to enable toolkit-wide animations.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkEnableAnimations { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-enable-animations", value); }
+
+            /// <summary>
+            /// Whether to play any event sounds at all.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// See the [Sound Theme Specifications](http://www.freedesktop.org/wiki/Specifications/sound-theme-spec)
+            /// for more information on event sounds and sound themes.
+            /// </para>
+            /// <para>
+            /// GTK itself does not support event sounds, you have to use a loadable
+            /// module like the one that comes with libcanberra.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkEnableEventSounds { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-enable-event-sounds", value); }
+
+            /// <summary>
+            /// Whether to play event sounds as feedback to user input.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// See the [Sound Theme Specifications](http://www.freedesktop.org/wiki/Specifications/sound-theme-spec)
+            /// for more information on event sounds and sound themes.
+            /// </para>
+            /// <para>
+            /// GTK itself does not support event sounds, you have to use a loadable
+            /// module like the one that comes with libcanberra.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkEnableInputFeedbackSounds { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-enable-input-feedback-sounds", value); }
+
+            /// <summary>
+            /// Whether a middle click on a mouse should paste the
+            /// 'PRIMARY' clipboard content at the cursor location.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkEnablePrimaryPaste { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-enable-primary-paste", value); }
+
+            /// <summary>
+            /// How long to show the last input character in hidden
+            /// entries.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This value is in milliseconds. 0 disables showing the
+            /// last char. 600 is a good value for enabling it.
+            /// </para>
+            /// </remarks>
+            public uint GtkEntryPasswordHintTimeout { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-entry-password-hint-timeout", value); }
+
+            /// <summary>
+            /// Whether to select the contents of an entry when it is focused.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkEntrySelectOnFocus { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-entry-select-on-focus", value); }
+
+            /// <summary>
+            /// When <c>true</c>, keyboard navigation and other input-related errors
+            /// will cause a beep.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Since the error bell is implemented using gdk_surface_beep(), the
+            /// windowing system may offer ways to configure the error bell in many
+            /// ways, such as flashing the window or similar visual effects.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkErrorBell { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-error-bell", value); }
+
+            /// <summary>
+            /// The default font to use.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// GTK uses the family name and size from this string.
+            /// </para>
+            /// <para>
+            /// The default value is <c>"Sans 10"</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkFontName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-font-name", value); }
+
+            /// <summary>
+            /// Timestamp of the current fontconfig configuration.
+            /// </summary>
+            public uint GtkFontconfigTimestamp { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-fontconfig-timestamp", value); }
+
+            /// <summary>
+            /// Whether hinting should be applied to font metrics.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Note that this also turns off subpixel positioning of glyphs,
+            /// since it conflicts with metrics hinting.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.6")]
+            public bool GtkHintFontMetrics { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-hint-font-metrics", value); }
+
+            /// <summary>
+            /// Name of the icon theme to use.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// See <c>Gtk.IconTheme</c> for details about how
+            /// GTK handles icon themes.
+            /// </para>
+            /// <para>
+            /// The default value is <c>"Adwaita"</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkIconThemeName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-icon-theme-name", value); }
+
+            /// <summary>
+            /// Which IM (input method) module should be used by default.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This is the input method that will be used if the user has not
+            /// explicitly chosen another input method from the IM context menu.
+            /// This also can be a colon-separated list of input methods, which GTK
+            /// will try in turn until it finds one available on the system.
+            /// </para>
+            /// <para>
+            /// See <c>Gtk.IMContext</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkImModule { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-im-module", value); }
+
+            /// <summary>
+            /// The color scheme used for rendering the user interface.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This setting communicates the system-wide preference.
+            /// The color scheme that is actually used when applying CSS
+            /// styles can be set with the <see cref="CssProvider.PrefersColorScheme"/>
+            /// property.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.20")]
+            public GISharp.Lib.Gtk.InterfaceColorScheme GtkInterfaceColorScheme { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-interface-color-scheme", value); }
+
+            /// <summary>
+            /// The level of contrast to use for the user interface.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This setting communicates the system-wide preference.
+            /// The contrast level that is actually used when applying CSS
+            /// styles can be set with the <see cref="CssProvider.PrefersContrast"/>
+            /// property.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.20")]
+            public GISharp.Lib.Gtk.InterfaceContrast GtkInterfaceContrast { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-interface-contrast", value); }
+
+            /// <summary>
+            /// Whether GTK should make sure that text can be navigated with
+            /// a caret, even if it is not editable.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This is useful when using a screen reader.
+            /// </para>
+            /// </remarks>
+            public bool GtkKeynavUseCaret { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-keynav-use-caret", value); }
+
+            /// <summary>
+            /// Whether to select the contents of a selectable
+            /// label when it is focused.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkLabelSelectOnFocus { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-label-select-on-focus", value); }
+
+            /// <summary>
+            /// The time for a button or touch press to be considered a “long press”.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// See <c>Gtk.GestureLongPress</c>.
+            /// </para>
+            /// <para>
+            /// The default value is 500.
+            /// </para>
+            /// </remarks>
+            public uint GtkLongPressTime { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-long-press-time", value); }
+
+            /// <summary>
+            /// Whether scrolled windows may use overlaid scrolling indicators.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If this is set to <c>false</c>, scrolled windows will have permanent
+            /// scrollbars.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkOverlayScrolling { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-overlay-scrolling", value); }
+
+            /// <summary>
+            /// If the value of this setting is <c>true</c>, clicking the primary button in a
+            /// `GtkRange` trough will move the slider, and hence set the range’s value, to
+            /// the point that you clicked.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If it is <c>false</c>, a primary click will cause the slider/value to move
+            /// by the range’s page-size towards the point clicked.
+            /// </para>
+            /// <para>
+            /// Whichever action you choose for the primary button, the other action will
+            /// be available by holding Shift and primary-clicking, or clicking the middle
+            /// mouse button.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkPrimaryButtonWarpsSlider { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-primary-button-warps-slider", value); }
+
+            /// <summary>
+            /// A comma-separated list of print backends to use in the print
+            /// dialog.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Available print backends depend on the GTK installation,
+            /// and may include "file", "cups", "lpr" or "papi".
+            /// </para>
+            /// <para>
+            /// The default value is <c>"cups,file"</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkPrintBackends { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-print-backends", value); }
+
+            /// <summary>
+            /// A command to run for displaying the print preview.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The command should contain a `%f` placeholder, which will get
+            /// replaced by the path to the pdf file. The command may also
+            /// contain a `%s` placeholder, which will get replaced by the
+            /// path to a file containing the print settings in the format
+            /// produced by <c>Gtk.PrintSettings.to_file</c>.
+            /// </para>
+            /// <para>
+            /// The preview application is responsible for removing the pdf
+            /// file and the print settings file when it is done.
+            /// </para>
+            /// <para>
+            /// The default value is <c>"evince --unlink-tempfile --preview --print-settings %s %f"</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkPrintPreviewCommand { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-print-preview-command", value); }
+
+            /// <summary>
+            /// Whether GTK should keep track of items inside the recently used
+            /// resources list.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If set to <c>false</c>, the list will always be empty.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool GtkRecentFilesEnabled { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-recent-files-enabled", value); }
+
+            /// <summary>
+            /// The maximum age, in days, of the items inside the recently used
+            /// resources list.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Items older than this setting will be excised from the list.
+            /// If set to 0, the list will always be empty; if set to -1, no
+            /// item will be removed.
+            /// </para>
+            /// <para>
+            /// The default value is 30.
+            /// </para>
+            /// </remarks>
+            public int GtkRecentFilesMaxAge { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-recent-files-max-age", value); }
+
+            /// <summary>
+            /// Set to <c>true</c> if the desktop environment is displaying
+            /// the app menu, <c>false</c> if the app should display it itself.
+            /// </summary>
+            [System.ObsoleteAttribute("This setting is not relevant anymore")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
+            public bool GtkShellShowsAppMenu { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-shell-shows-app-menu", value); }
+
+            /// <summary>
+            /// Set to <c>true</c> if the desktop environment is displaying
+            /// the desktop folder, <c>false</c> if not.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            [System.ObsoleteAttribute("This setting is not relevant anymore")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
+            public bool GtkShellShowsDesktop { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-shell-shows-desktop", value); }
+
+            /// <summary>
+            /// Set to <c>true</c> if the desktop environment is displaying
+            /// the menubar, <c>false</c> if the app should display it itself.
+            /// </summary>
+            [System.ObsoleteAttribute("This setting is not relevant anymore")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
+            public bool GtkShellShowsMenubar { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-shell-shows-menubar", value); }
+
+            /// <summary>
+            /// When <c>true</c>, widgets like switches include shapes to indicate their on/off state.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("4.14")]
+            public bool GtkShowStatusShapes { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-show-status-shapes", value); }
+
+            /// <summary>
+            /// The XDG sound theme to use for event sounds.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// See the [Sound Theme Specifications](http://www.freedesktop.org/wiki/Specifications/sound-theme-spec)
+            /// for more information on event sounds and sound themes.
+            /// </para>
+            /// <para>
+            /// GTK itself does not support event sounds, you have to use
+            /// a loadable module like the one that comes with libcanberra.
+            /// </para>
+            /// <para>
+            /// The default value is <c>"freedesktop"</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkSoundThemeName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-sound-theme-name", value); }
+
+            /// <summary>
+            /// Whether two cursors should be displayed for mixed left-to-right and
+            /// right-to-left text.
+            /// </summary>
+            public bool GtkSplitCursor { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-split-cursor", value); }
+
+            /// <summary>
+            /// Name of the theme to load.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// See <see cref="CssProvider"/> for details about how
+            /// GTK finds the CSS stylesheet for a theme.
+            /// </para>
+            /// <para>
+            /// The default value is <c>"Default"</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkThemeName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-theme-name", value); }
+
+            /// <summary>
+            /// Determines the action to take when a double-click
+            /// occurs on the titlebar of client-side decorated windows.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Recognized actions are minimize, toggle-maximize, menu, lower
+            /// or none.
+            /// </para>
+            /// <para>
+            /// The default value is <c>"toggle-maximize"</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkTitlebarDoubleClick { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-titlebar-double-click", value); }
+
+            /// <summary>
+            /// Determines the action to take when a middle-click
+            /// occurs on the titlebar of client-side decorated windows.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Recognized actions are minimize, toggle-maximize, menu, lower
+            /// or none.
+            /// </para>
+            /// <para>
+            /// The default value is <c>"none"</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkTitlebarMiddleClick { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-titlebar-middle-click", value); }
+
+            /// <summary>
+            /// Determines the action to take when a right-click
+            /// occurs on the titlebar of client-side decorated windows.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Recognized actions are minimize, toggle-maximize, menu, lower
+            /// or none.
+            /// </para>
+            /// <para>
+            /// The default value is <c>"menu"</c>.
+            /// </para>
+            /// </remarks>
+            public string? GtkTitlebarRightClick { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-titlebar-right-click", value); }
+
+            /// <summary>
+            /// Whether to antialias fonts.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The values are 0 for no, 1 for yes, or -1 for the system default.
+            /// </para>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int GtkXftAntialias { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-xft-antialias", value); }
+
+            /// <summary>
+            /// The font resolution, in 1024 * dots/inch.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// -1 to use the default value.
+            /// </para>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int GtkXftDpi { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-xft-dpi", value); }
+
+            /// <summary>
+            /// Whether to enable font hinting.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The values are 0 for no, 1 for yes, or -1 for the system default.
+            /// </para>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int GtkXftHinting { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-xft-hinting", value); }
+
+            /// <summary>
+            /// What degree of font hinting to use.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The possible vaues are hintnone, hintslight,
+            /// hintmedium, hintfull.
+            /// </para>
+            /// </remarks>
+            public string? GtkXftHintstyle { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-xft-hintstyle", value); }
+
+            /// <summary>
+            /// The type of subpixel antialiasing to use.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The possible values are none, rgb, bgr, vrgb, vbgr.
+            /// </para>
+            /// <para>
+            /// Note that GSK does not support subpixel antialiasing, and this
+            /// setting has no effect on font rendering in GTK.
+            /// </para>
+            /// </remarks>
+            public string? GtkXftRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gtk-xft-rgba", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="Settings"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public Settings(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        private Settings(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.IStyleProvider.GtkPrivateChangedSignalHandler GtkPrivateChangedSignal { add => AddEventSignalHandler("gtk-private-changed", value); remove => RemoveEventSignalHandler("gtk-private-changed", value); }
 

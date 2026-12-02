@@ -82,6 +82,18 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected MediaStream(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gdk.IPaintable.InvalidateContentsSignalHandler InvalidateContentsSignal { add => AddEventSignalHandler("invalidate-contents", value); remove => RemoveEventSignalHandler("invalidate-contents", value); }
 

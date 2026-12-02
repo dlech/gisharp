@@ -68,6 +68,140 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="FileDialog"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// Label for the file chooser's accept button.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("4.10")]
+            public string? AcceptLabel { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "accept-label", value); }
+
+            /// <summary>
+            /// The default filter.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This filter is initially active in the file chooser dialog.
+            /// </para>
+            /// <para>
+            /// If the default filter is `NULL`, the first filter of <see cref="FileDialog.Filters"/>
+            /// is used as the default filter. If that property contains no filter, the dialog will
+            /// be unfiltered.
+            /// </para>
+            /// <para>
+            /// If <see cref="FileDialog.Filters"/> is not `NULL`, the default filter should be
+            /// part of the list. If it is not, the dialog may choose to not make it available.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.10")]
+            public GISharp.Lib.Gtk.FileFilter? DefaultFilter { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "default-filter", value); }
+
+            /// <summary>
+            /// The list of filters.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// See <see cref="FileDialog.DefaultFilter"/> about how these
+            /// two properties interact.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.10")]
+            public GISharp.Lib.Gio.IListModel? Filters { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "filters", value); }
+
+            /// <summary>
+            /// The initial file.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This file is initially selected in the file chooser dialog
+            /// </para>
+            /// <para>
+            /// This is a utility property that sets both <see cref="FileDialog.InitialFolder"/>
+            /// and <see cref="FileDialog.InitialName"/>.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.10")]
+            public GISharp.Lib.Gio.IFile? InitialFile { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "initial-file", value); }
+
+            /// <summary>
+            /// The initial folder.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This is the directory that is initially opened in the file chooser dialog.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.10")]
+            public GISharp.Lib.Gio.IFile? InitialFolder { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "initial-folder", value); }
+
+            /// <summary>
+            /// The initial name.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This is the name of the file that is initially selected in the file chooser dialog.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.10")]
+            public string? InitialName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "initial-name", value); }
+
+            /// <summary>
+            /// Whether the file chooser dialog is modal.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.10")]
+            public bool Modal { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "modal", value); }
+
+            /// <summary>
+            /// A title that may be shown on the file chooser dialog.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("4.10")]
+            public string? Title { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "title", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="FileDialog"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public FileDialog(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected FileDialog(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new `GtkFileDialog` object.
         /// </summary>
         /// <returns>

@@ -51,6 +51,77 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="IconPaintable"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The file representing the icon, if any.
+            /// </summary>
+            public GISharp.Lib.Gio.IFile? File { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "file", value); }
+
+            /// <summary>
+            /// The icon name that was chosen during lookup.
+            /// </summary>
+            [System.ObsoleteAttribute]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
+            public string? IconName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "icon-name", value); }
+
+            /// <summary>
+            /// Whether the icon is symbolic or not.
+            /// </summary>
+            [System.ObsoleteAttribute]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
+            public bool IsSymbolic { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "is-symbolic", value); }
+
+            /// <summary>
+            /// The <c>scale</c> property.
+            /// </summary>
+            public int Scale { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "scale", value); }
+
+            /// <summary>
+            /// The <c>size</c> property.
+            /// </summary>
+            public int Size { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "size", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="IconPaintable"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public IconPaintable(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected IconPaintable(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a `GtkIconPaintable` for a file with a given size and scale.
         /// </summary>
         /// <remarks>

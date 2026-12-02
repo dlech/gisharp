@@ -90,6 +90,143 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="EntryCompletion"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The `GtkCellArea` used to layout cell renderers in the treeview column.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If no area is specified when creating the entry completion with
+            /// <see cref="EntryCompletion.EntryCompletion(GISharp.Lib.Gtk.CellArea)"/>, a horizontally oriented
+            /// <c>Gtk.CellAreaBox</c> will be used.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.CellArea? CellArea { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-area", value); }
+
+            /// <summary>
+            /// Determines whether the common prefix of the possible completions
+            /// should be inserted automatically in the entry.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Note that this requires text-column to be set, even if you are
+            /// using a custom match function.
+            /// </para>
+            /// </remarks>
+            public bool InlineCompletion { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "inline-completion", value); }
+
+            /// <summary>
+            /// Determines whether the possible completions on the popup
+            /// will appear in the entry as you navigate through them.
+            /// </summary>
+            public bool InlineSelection { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "inline-selection", value); }
+
+            /// <summary>
+            /// The minimum key length as set for completion.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public int MinimumKeyLength { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "minimum-key-length", value); }
+
+            /// <summary>
+            /// The model used as data source.
+            /// </summary>
+            public GISharp.Lib.Gtk.ITreeModel? Model { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "model", value); }
+
+            /// <summary>
+            /// Determines whether the possible completions should be
+            /// shown in a popup window.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool PopupCompletion { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "popup-completion", value); }
+
+            /// <summary>
+            /// Determines whether the completions popup window will be
+            /// resized to the width of the entry.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool PopupSetWidth { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "popup-set-width", value); }
+
+            /// <summary>
+            /// Determines whether the completions popup window will shown
+            /// for a single possible completion.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// You probably want to set this to <c>false</c> if you are using
+            /// <see cref="EntryCompletion.InlineCompletion"/>.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool PopupSingleMatch { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "popup-single-match", value); }
+
+            /// <summary>
+            /// The column of the model containing the strings.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Note that the strings must be UTF-8.
+            /// </para>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int TextColumn { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text-column", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="EntryCompletion"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public EntryCompletion(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        private EntryCompletion(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new `GtkEntryCompletion` object.
         /// </summary>
         /// <returns>

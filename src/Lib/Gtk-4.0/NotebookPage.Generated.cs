@@ -65,6 +65,103 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// The properties of a new <see cref="NotebookPage"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The child for this page.
+            /// </summary>
+            public GISharp.Lib.Gtk.Widget? Child { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "child", value); }
+
+            /// <summary>
+            /// Whether the tab is detachable.
+            /// </summary>
+            public bool Detachable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "detachable", value); }
+
+            /// <summary>
+            /// The label widget displayed in the child's menu entry.
+            /// </summary>
+            public GISharp.Lib.Gtk.Widget? Menu { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "menu", value); }
+
+            /// <summary>
+            /// The text of the menu widget.
+            /// </summary>
+            public string? MenuLabel { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "menu-label", value); }
+
+            /// <summary>
+            /// The index of the child in the parent.
+            /// </summary>
+            public int Position { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "position", value); }
+
+            /// <summary>
+            /// Whether the tab is reorderable by user action.
+            /// </summary>
+            public bool Reorderable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "reorderable", value); }
+
+            /// <summary>
+            /// The tab widget for this page.
+            /// </summary>
+            public GISharp.Lib.Gtk.Widget? Tab { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tab", value); }
+
+            /// <summary>
+            /// Whether to expand the child's tab.
+            /// </summary>
+            public bool TabExpand { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tab-expand", value); }
+
+            /// <summary>
+            /// Whether the child's tab should fill the allocated area.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool TabFill { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tab-fill", value); }
+
+            /// <summary>
+            /// The text of the tab widget.
+            /// </summary>
+            public string? TabLabel { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tab-label", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="NotebookPage"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public NotebookPage(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        private NotebookPage(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

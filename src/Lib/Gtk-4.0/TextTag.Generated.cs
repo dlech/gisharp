@@ -360,6 +360,568 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="TextTag"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// Whether the margins accumulate or override each other.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// When set to <c>true</c> the margins of this tag are added to the margins
+            /// of any other non-accumulative margins present. When set to <c>false</c>
+            /// the margins override one another (the default).
+            /// </para>
+            /// </remarks>
+            public bool AccumulativeMargin { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "accumulative-margin", value); }
+
+            /// <summary>
+            /// Whether breaks are allowed.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool AllowBreaks { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "allow-breaks", value); }
+
+            /// <summary>
+            /// Whether the `allow-breaks` property is set.
+            /// </summary>
+            public bool AllowBreaksSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "allow-breaks-set", value); }
+
+            /// <summary>
+            /// Background color as a string.
+            /// </summary>
+            public string? Background { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "background", value); }
+
+            /// <summary>
+            /// Whether the background color fills the entire line height
+            /// or only the height of the tagged characters.
+            /// </summary>
+            public bool BackgroundFullHeight { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "background-full-height", value); }
+
+            /// <summary>
+            /// Whether the `background-full-height` property is set.
+            /// </summary>
+            public bool BackgroundFullHeightSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "background-full-height-set", value); }
+
+            /// <summary>
+            /// Background color as a `GdkRGBA`.
+            /// </summary>
+            public GISharp.Lib.Gdk.Rgba? BackgroundRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "background-rgba", value); }
+
+            /// <summary>
+            /// Whether the `background` property is set.
+            /// </summary>
+            public bool BackgroundSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "background-set", value); }
+
+            /// <summary>
+            /// Text direction, e.g. right-to-left or left-to-right.
+            /// </summary>
+            public GISharp.Lib.Gtk.TextDirection Direction { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "direction", value); }
+
+            /// <summary>
+            /// Whether the text can be modified by the user.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool Editable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "editable", value); }
+
+            /// <summary>
+            /// Whether the `editable` property is set.
+            /// </summary>
+            public bool EditableSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "editable-set", value); }
+
+            /// <summary>
+            /// Whether font fallback is enabled.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// When set to <c>true</c>, other fonts will be substituted
+            /// where the current font is missing glyphs.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool Fallback { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "fallback", value); }
+
+            /// <summary>
+            /// Whether the `fallback` property is set.
+            /// </summary>
+            public bool FallbackSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "fallback-set", value); }
+
+            /// <summary>
+            /// Name of the font family, e.g. Sans, Helvetica, Times, Monospace.
+            /// </summary>
+            public string? Family { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "family", value); }
+
+            /// <summary>
+            /// Whether the `family` property is set.
+            /// </summary>
+            public bool FamilySet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "family-set", value); }
+
+            /// <summary>
+            /// Font description as string, e.g. \"Sans Italic 12\".
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Note that the initial value of this property depends on
+            /// the internals of `PangoFontDescription`.
+            /// </para>
+            /// </remarks>
+            public string? Font { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "font", value); }
+
+            /// <summary>
+            /// OpenType font features, as a string.
+            /// </summary>
+            public string? FontFeatures { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "font-features", value); }
+
+            /// <summary>
+            /// Whether the `font-features` property is set.
+            /// </summary>
+            public bool FontFeaturesSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "font-features-set", value); }
+
+            /// <summary>
+            /// Foreground color as a string.
+            /// </summary>
+            public string? Foreground { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "foreground", value); }
+
+            /// <summary>
+            /// Foreground color as a `GdkRGBA`.
+            /// </summary>
+            public GISharp.Lib.Gdk.Rgba? ForegroundRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "foreground-rgba", value); }
+
+            /// <summary>
+            /// Whether the `foreground` property is set.
+            /// </summary>
+            public bool ForegroundSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "foreground-set", value); }
+
+            /// <summary>
+            /// Amount to indent the paragraph, in pixels.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// A negative value of indent will produce a hanging indentation.
+            /// That is, the first line will have the full width, and subsequent
+            /// lines will be indented by the absolute value of indent.
+            /// </para>
+            /// </remarks>
+            public int Indent { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "indent", value); }
+
+            /// <summary>
+            /// Whether the `indent` property is set.
+            /// </summary>
+            public bool IndentSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "indent-set", value); }
+
+            /// <summary>
+            /// Whether to insert hyphens at breaks.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool InsertHyphens { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "insert-hyphens", value); }
+
+            /// <summary>
+            /// Whether the `insert-hyphens` property is set.
+            /// </summary>
+            public bool InsertHyphensSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "insert-hyphens-set", value); }
+
+            /// <summary>
+            /// Whether this text is hidden.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Note that there may still be problems with the support for invisible
+            /// text, in particular when navigating programmatically inside a buffer
+            /// containing invisible segments.
+            /// </para>
+            /// </remarks>
+            public bool Invisible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "invisible", value); }
+
+            /// <summary>
+            /// Whether the `invisible` property is set.
+            /// </summary>
+            public bool InvisibleSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "invisible-set", value); }
+
+            /// <summary>
+            /// Left, right, or center justification.
+            /// </summary>
+            public GISharp.Lib.Gtk.Justification Justification { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "justification", value); }
+
+            /// <summary>
+            /// Whether the `justification` property is set.
+            /// </summary>
+            public bool JustificationSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "justification-set", value); }
+
+            /// <summary>
+            /// The language this text is in, as an ISO code.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Pango can use this as a hint when rendering the text.
+            /// If not set, an appropriate default will be used.
+            /// </para>
+            /// <para>
+            /// Note that the initial value of this property depends
+            /// on the current locale, see also <c>Gtk.get_default_language</c>.
+            /// </para>
+            /// </remarks>
+            public string? Language { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "language", value); }
+
+            /// <summary>
+            /// Whether the `language` property is set.
+            /// </summary>
+            public bool LanguageSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "language-set", value); }
+
+            /// <summary>
+            /// Width of the left margin in pixels.
+            /// </summary>
+            public int LeftMargin { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "left-margin", value); }
+
+            /// <summary>
+            /// Whether the `left-margin` property is set.
+            /// </summary>
+            public bool LeftMarginSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "left-margin-set", value); }
+
+            /// <summary>
+            /// Extra spacing between graphemes, in Pango units.
+            /// </summary>
+            public int LetterSpacing { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "letter-spacing", value); }
+
+            /// <summary>
+            /// Whether the `letter-spacing` property is set.
+            /// </summary>
+            public bool LetterSpacingSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "letter-spacing-set", value); }
+
+            /// <summary>
+            /// Factor to scale line height by.
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("4.6")]
+            public float LineHeight { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "line-height", value); }
+
+            /// <summary>
+            /// Whether the `line-height` property is set.
+            /// </summary>
+            public bool LineHeightSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "line-height-set", value); }
+
+            /// <summary>
+            /// The name used to refer to the tag.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// <c>null</c> for anonymous tags.
+            /// </para>
+            /// </remarks>
+            public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
+
+            /// <summary>
+            /// This property modifies the color of overlines.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If not set, overlines will use the foreground color.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gdk.Rgba? OverlineRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "overline-rgba", value); }
+
+            /// <summary>
+            /// Whether the `overline-rgba` property is set.
+            /// </summary>
+            public bool OverlineRgbaSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "overline-rgba-set", value); }
+
+            /// <summary>
+            /// Whether the `overline` property is set.
+            /// </summary>
+            public bool OverlineSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "overline-set", value); }
+
+            /// <summary>
+            /// The paragraph background color as a string.
+            /// </summary>
+            public string? ParagraphBackground { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "paragraph-background", value); }
+
+            /// <summary>
+            /// The paragraph background color as a `GdkRGBA`.
+            /// </summary>
+            public GISharp.Lib.Gdk.Rgba? ParagraphBackgroundRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "paragraph-background-rgba", value); }
+
+            /// <summary>
+            /// Whether the `paragraph-background` property is set.
+            /// </summary>
+            public bool ParagraphBackgroundSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "paragraph-background-set", value); }
+
+            /// <summary>
+            /// Pixels of blank space above paragraphs.
+            /// </summary>
+            public int PixelsAboveLines { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "pixels-above-lines", value); }
+
+            /// <summary>
+            /// Whether the `pixels-above-lines` property is set.
+            /// </summary>
+            public bool PixelsAboveLinesSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "pixels-above-lines-set", value); }
+
+            /// <summary>
+            /// Pixels of blank space below paragraphs.
+            /// </summary>
+            public int PixelsBelowLines { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "pixels-below-lines", value); }
+
+            /// <summary>
+            /// Whether the `pixels-below-lines` property is set.
+            /// </summary>
+            public bool PixelsBelowLinesSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "pixels-below-lines-set", value); }
+
+            /// <summary>
+            /// Pixels of blank space between wrapped lines in a paragraph.
+            /// </summary>
+            public int PixelsInsideWrap { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "pixels-inside-wrap", value); }
+
+            /// <summary>
+            /// Whether the `pixels-inside-wrap` property is set.
+            /// </summary>
+            public bool PixelsInsideWrapSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "pixels-inside-wrap-set", value); }
+
+            /// <summary>
+            /// Width of the right margin, in pixels.
+            /// </summary>
+            public int RightMargin { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "right-margin", value); }
+
+            /// <summary>
+            /// Whether the `right-margin` property is set.
+            /// </summary>
+            public bool RightMarginSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "right-margin-set", value); }
+
+            /// <summary>
+            /// Offset of text above the baseline, in Pango units.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Negative values go below the baseline.
+            /// </para>
+            /// </remarks>
+            public int Rise { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "rise", value); }
+
+            /// <summary>
+            /// Whether the `rise` property is set.
+            /// </summary>
+            public bool RiseSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "rise-set", value); }
+
+            /// <summary>
+            /// Font size as a scale factor relative to the default font size.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This properly adapts to theme changes, etc. so is recommended.
+            /// Pango predefines some scales such as %PANGO_SCALE_X_LARGE.
+            /// </para>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public double Scale { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "scale", value); }
+
+            /// <summary>
+            /// Whether the `scale` property is set.
+            /// </summary>
+            public bool ScaleSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "scale-set", value); }
+
+            /// <summary>
+            /// Whether this tag represents a single sentence.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This affects cursor movement.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.6")]
+            public bool Sentence { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sentence", value); }
+
+            /// <summary>
+            /// Whether the `sentence` property is set.
+            /// </summary>
+            public bool SentenceSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sentence-set", value); }
+
+            /// <summary>
+            /// Whether the `show-spaces` property is set.
+            /// </summary>
+            public bool ShowSpacesSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "show-spaces-set", value); }
+
+            /// <summary>
+            /// Font size in Pango units.
+            /// </summary>
+            public int Size { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "size", value); }
+
+            /// <summary>
+            /// Font size in points.
+            /// </summary>
+            public double SizePoints { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "size-points", value); }
+
+            /// <summary>
+            /// Whether the `size` property is set.
+            /// </summary>
+            public bool SizeSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "size-set", value); }
+
+            /// <summary>
+            /// Whether the `stretch` property is set.
+            /// </summary>
+            public bool StretchSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "stretch-set", value); }
+
+            /// <summary>
+            /// Whether to strike through the text.
+            /// </summary>
+            public bool Strikethrough { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "strikethrough", value); }
+
+            /// <summary>
+            /// This property modifies the color of strikeouts.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If not set, strikeouts will use the foreground color.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gdk.Rgba? StrikethroughRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "strikethrough-rgba", value); }
+
+            /// <summary>
+            /// If the `strikethrough-rgba` property has been set.
+            /// </summary>
+            public bool StrikethroughRgbaSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "strikethrough-rgba-set", value); }
+
+            /// <summary>
+            /// Whether the `strikethrough` property is set.
+            /// </summary>
+            public bool StrikethroughSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "strikethrough-set", value); }
+
+            /// <summary>
+            /// Whether the `style` property is set.
+            /// </summary>
+            public bool StyleSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "style-set", value); }
+
+            /// <summary>
+            /// Whether the `tabs` property is set.
+            /// </summary>
+            public bool TabsSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tabs-set", value); }
+
+            /// <summary>
+            /// Whether the `text-transform` property is set.
+            /// </summary>
+            public bool TextTransformSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text-transform-set", value); }
+
+            /// <summary>
+            /// This property modifies the color of underlines.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If not set, underlines will use the foreground color.
+            /// </para>
+            /// <para>
+            /// If <c>Gtk.TextTag:underline</c> is set to %PANGO_UNDERLINE_ERROR,
+            /// an alternate color may be applied instead of the foreground. Setting
+            /// this property will always override those defaults.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gdk.Rgba? UnderlineRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "underline-rgba", value); }
+
+            /// <summary>
+            /// If the `underline-rgba` property has been set.
+            /// </summary>
+            public bool UnderlineRgbaSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "underline-rgba-set", value); }
+
+            /// <summary>
+            /// Whether the `underline` property is set.
+            /// </summary>
+            public bool UnderlineSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "underline-set", value); }
+
+            /// <summary>
+            /// Whether the `variant` property is set.
+            /// </summary>
+            public bool VariantSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "variant-set", value); }
+
+            /// <summary>
+            /// Font weight as an integer.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 400.
+            /// </para>
+            /// </remarks>
+            public int Weight { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "weight", value); }
+
+            /// <summary>
+            /// Whether the `weight` property is set.
+            /// </summary>
+            public bool WeightSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "weight-set", value); }
+
+            /// <summary>
+            /// Whether this tag represents a single word.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This affects line breaks and cursor movement.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.6")]
+            public bool Word { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "word", value); }
+
+            /// <summary>
+            /// Whether the `word` property is set.
+            /// </summary>
+            public bool WordSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "word-set", value); }
+
+            /// <summary>
+            /// Whether to wrap lines never, at word boundaries, or
+            /// at character boundaries.
+            /// </summary>
+            public GISharp.Lib.Gtk.WrapMode WrapMode { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "wrap-mode", value); }
+
+            /// <summary>
+            /// Whether the `wrap-mode` property is set.
+            /// </summary>
+            public bool WrapModeSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "wrap-mode-set", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="TextTag"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public TextTag(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected TextTag(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a `GtkTextTag`.
         /// </summary>
         /// <param name="name">

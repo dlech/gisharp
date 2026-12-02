@@ -41,6 +41,110 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="CssProvider"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// Define the color scheme used for rendering the user interface.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The UI can be set to either <see cref="InterfaceColorScheme.Light"/>,
+            /// or <see cref="InterfaceColorScheme.Dark"/> mode. Other values will
+            /// be interpreted the same as <see cref="InterfaceColorScheme.Light"/>.
+            /// </para>
+            /// <para>
+            /// This setting is be available for media queries in CSS:
+            /// </para>
+            /// <para>
+            /// ```css
+            /// <c>media</c> (prefers-color-scheme: dark) {
+            ///   // some dark mode styling
+            /// }
+            /// ```
+            /// </para>
+            /// <para>
+            /// Changing this setting will reload the style sheet.
+            /// </para>
+            /// <para>
+            /// The default value is <see cref="InterfaceColorScheme.Default"/>.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.20")]
+            public GISharp.Lib.Gtk.InterfaceColorScheme PrefersColorScheme { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "prefers-color-scheme", value); }
+
+            /// <summary>
+            /// Define the contrast mode to use for the user interface.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// When set to <see cref="InterfaceContrast.More"/> or
+            /// <see cref="InterfaceContrast.Less"/>, the UI is rendered in
+            /// high or low contrast.
+            /// </para>
+            /// <para>
+            /// When set to <see cref="InterfaceContrast.NoPreference"/> (the default),
+            /// the user interface will be rendered in default mode.
+            /// </para>
+            /// <para>
+            /// This setting is be available for media queries in CSS:
+            /// </para>
+            /// <para>
+            /// ```css
+            /// <c>media</c> (prefers-contrast: more) {
+            ///   // some style with high contrast
+            /// }
+            /// ```
+            /// </para>
+            /// <para>
+            /// Changing this setting will reload the style sheet.
+            /// </para>
+            /// <para>
+            /// The default value is <see cref="InterfaceContrast.NoPreference"/>.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.20")]
+            public GISharp.Lib.Gtk.InterfaceContrast PrefersContrast { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "prefers-contrast", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="CssProvider"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public CssProvider(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected CssProvider(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Returns a newly created `GtkCssProvider`.
         /// </summary>
         /// <returns>

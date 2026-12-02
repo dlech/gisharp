@@ -64,6 +64,482 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="LockButton"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public new struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The `GPermission object controlling this button.
+            /// </summary>
+            [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+            public GISharp.Lib.Gio.Permission? Permission { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "permission", value); }
+
+            /// <summary>
+            /// The text to display when prompting the user to lock.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>"Lock"</c>.
+            /// </para>
+            /// </remarks>
+            [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+            public string? TextLock { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text-lock", value); }
+
+            /// <summary>
+            /// The text to display when prompting the user to unlock.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>"Unlock"</c>.
+            /// </para>
+            /// </remarks>
+            [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+            public string? TextUnlock { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text-unlock", value); }
+
+            /// <summary>
+            /// The tooltip to display when prompting the user to lock.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>"Dialog is unlocked.\nClick to prevent further changes"</c>.
+            /// </para>
+            /// </remarks>
+            [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+            public string? TooltipLock { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tooltip-lock", value); }
+
+            /// <summary>
+            /// The tooltip to display when the user cannot obtain authorization.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>"System policy prevents changes.\nContact your system administrator"</c>.
+            /// </para>
+            /// </remarks>
+            [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+            public string? TooltipNotAuthorized { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tooltip-not-authorized", value); }
+
+            /// <summary>
+            /// The tooltip to display when prompting the user to unlock.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>"Dialog is locked.\nClick to make changes"</c>.
+            /// </para>
+            /// </remarks>
+            [System.ObsoleteAttribute("This widget will be removed in GTK 5")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+            public string? TooltipUnlock { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tooltip-unlock", value); }
+
+            /// <summary>
+            /// The accessible role of the given `GtkAccessible` implementation.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The accessible role cannot be changed once set.
+            /// </para>
+            /// <para>
+            /// The default value is <see cref="AccessibleRole.None"/>.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.AccessibleRole AccessibleRole { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "accessible-role", value); }
+
+            /// <summary>
+            /// The name of the action with which this widget should be associated.
+            /// </summary>
+            public string? ActionName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "action-name", value); }
+
+            /// <summary>
+            /// The target value of the actionable widget's action.
+            /// </summary>
+            public GISharp.Lib.GLib.Variant? ActionTarget { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "action-target", value); }
+
+            /// <summary>
+            /// Whether the size of the button can be made smaller than the natural
+            /// size of its contents.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// For text buttons, setting this property will allow ellipsizing the label.
+            /// </para>
+            /// <para>
+            /// If the contents of a button are an icon or a custom widget, setting this
+            /// property has no effect.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.12")]
+            public bool CanShrink { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "can-shrink", value); }
+
+            /// <summary>
+            /// The child widget.
+            /// </summary>
+            public GISharp.Lib.Gtk.Widget? Child { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "child", value); }
+
+            /// <summary>
+            /// Whether the button has a frame.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool HasFrame { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "has-frame", value); }
+
+            /// <summary>
+            /// The name of the icon used to automatically populate the button.
+            /// </summary>
+            public string? IconName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "icon-name", value); }
+
+            /// <summary>
+            /// Text of the label inside the button, if the button contains a label widget.
+            /// </summary>
+            public string? Label { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "label", value); }
+
+            /// <summary>
+            /// If set, an underline in the text indicates that the following character is
+            /// to be used as mnemonic.
+            /// </summary>
+            public bool UseUnderline { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "use-underline", value); }
+
+            /// <summary>
+            /// Whether the widget or any of its descendents can accept
+            /// the input focus.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This property is meant to be set by widget implementations,
+            /// typically in their instance init function.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool CanFocus { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "can-focus", value); }
+
+            /// <summary>
+            /// Whether the widget can receive pointer events.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool CanTarget { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "can-target", value); }
+
+            /// <summary>
+            /// A list of css classes applied to this widget.
+            /// </summary>
+            public string[]? CssClasses { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "css-classes", value); }
+
+            /// <summary>
+            /// The name of this widget in the CSS tree.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This property is meant to be set by widget implementations,
+            /// typically in their instance init function.
+            /// </para>
+            /// </remarks>
+            public string? CssName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "css-name", value); }
+
+            /// <summary>
+            /// The cursor used by <c>widget</c>.
+            /// </summary>
+            public GISharp.Lib.Gdk.Cursor? Cursor { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cursor", value); }
+
+            /// <summary>
+            /// Whether the widget should grab focus when it is clicked with the mouse.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This property is only relevant for widgets that can take focus.
+            /// </para>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool FocusOnClick { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "focus-on-click", value); }
+
+            /// <summary>
+            /// Whether this widget itself will accept the input focus.
+            /// </summary>
+            public bool Focusable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "focusable", value); }
+
+            /// <summary>
+            /// How to distribute horizontal space if widget gets extra space.
+            /// </summary>
+            public GISharp.Lib.Gtk.Align Halign { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "halign", value); }
+
+            /// <summary>
+            /// Enables or disables the emission of the <see cref="Widget.QueryTooltipSignal"/>
+            /// signal on <c>widget</c>.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// A true value indicates that <c>widget</c> can have a tooltip, in this case
+            /// the widget will be queried using <see cref="Widget.QueryTooltipSignal"/> to
+            /// determine whether it will provide a tooltip or not.
+            /// </para>
+            /// </remarks>
+            public bool HasTooltip { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "has-tooltip", value); }
+
+            /// <summary>
+            /// Overrides for height request of the widget.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If this is -1, the natural request will be used.
+            /// </para>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int HeightRequest { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "height-request", value); }
+
+            /// <summary>
+            /// Whether to expand horizontally.
+            /// </summary>
+            public bool Hexpand { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "hexpand", value); }
+
+            /// <summary>
+            /// Whether to use the `hexpand` property.
+            /// </summary>
+            public bool HexpandSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "hexpand-set", value); }
+
+            /// <summary>
+            /// Makes this widget act like a modal dialog, with respect to
+            /// event delivery.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Global event controllers will not handle events with targets
+            /// inside the widget, unless they are set up to ignore propagation
+            /// limits. See <see cref="EventController.PropagationLimit"/>.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.SinceAttribute("4.18")]
+            public bool LimitEvents { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "limit-events", value); }
+
+            /// <summary>
+            /// Margin on bottom side of widget.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This property adds margin outside of the widget's normal size
+            /// request, the margin will be added in addition to the size from
+            /// <see cref="Widget.SetSizeRequest(int,int)"/> for example.
+            /// </para>
+            /// </remarks>
+            public int MarginBottom { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "margin-bottom", value); }
+
+            /// <summary>
+            /// Margin on end of widget, horizontally.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This property supports left-to-right and right-to-left text
+            /// directions.
+            /// </para>
+            /// <para>
+            /// This property adds margin outside of the widget's normal size
+            /// request, the margin will be added in addition to the size from
+            /// <see cref="Widget.SetSizeRequest(int,int)"/> for example.
+            /// </para>
+            /// </remarks>
+            public int MarginEnd { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "margin-end", value); }
+
+            /// <summary>
+            /// Margin on start of widget, horizontally.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This property supports left-to-right and right-to-left text
+            /// directions.
+            /// </para>
+            /// <para>
+            /// This property adds margin outside of the widget's normal size
+            /// request, the margin will be added in addition to the size from
+            /// <see cref="Widget.SetSizeRequest(int,int)"/> for example.
+            /// </para>
+            /// </remarks>
+            public int MarginStart { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "margin-start", value); }
+
+            /// <summary>
+            /// Margin on top side of widget.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This property adds margin outside of the widget's normal size
+            /// request, the margin will be added in addition to the size from
+            /// <see cref="Widget.SetSizeRequest(int,int)"/> for example.
+            /// </para>
+            /// </remarks>
+            public int MarginTop { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "margin-top", value); }
+
+            /// <summary>
+            /// The name of the widget.
+            /// </summary>
+            public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
+
+            /// <summary>
+            /// The requested opacity of the widget.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public double Opacity { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "opacity", value); }
+
+            /// <summary>
+            /// How content outside the widget's content area is treated.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This property is meant to be set by widget implementations,
+            /// typically in their instance init function.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.Overflow Overflow { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "overflow", value); }
+
+            /// <summary>
+            /// Whether the widget will receive the default action when it is focused.
+            /// </summary>
+            public bool ReceivesDefault { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "receives-default", value); }
+
+            /// <summary>
+            /// Whether the widget responds to input.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool Sensitive { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sensitive", value); }
+
+            /// <summary>
+            /// Sets the text of tooltip to be the given string, which is marked up
+            /// with Pango markup.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Also see <see cref="Tooltip.SetMarkup(string)"/>.
+            /// </para>
+            /// <para>
+            /// This is a convenience property which will take care of getting the
+            /// tooltip shown if the given string is not `NULL`:
+            /// <see cref="Widget.HasTooltip"/> will automatically be set to true
+            /// and there will be taken care of <see cref="Widget.QueryTooltipSignal"/> in
+            /// the default signal handler.
+            /// </para>
+            /// <para>
+            /// Note that if both <see cref="Widget.TooltipText"/> and
+            /// <see cref="Widget.TooltipMarkup"/> are set, the last one wins.
+            /// </para>
+            /// </remarks>
+            public string? TooltipMarkup { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tooltip-markup", value); }
+
+            /// <summary>
+            /// Sets the text of tooltip to be the given string.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Also see <see cref="Tooltip.SetText(string)"/>.
+            /// </para>
+            /// <para>
+            /// This is a convenience property which will take care of getting the
+            /// tooltip shown if the given string is not `NULL`:
+            /// <see cref="Widget.HasTooltip"/> will automatically be set to true
+            /// and there will be taken care of <see cref="Widget.QueryTooltipSignal"/> in
+            /// the default signal handler.
+            /// </para>
+            /// <para>
+            /// Note that if both <see cref="Widget.TooltipText"/> and
+            /// <see cref="Widget.TooltipMarkup"/> are set, the last one wins.
+            /// </para>
+            /// </remarks>
+            public string? TooltipText { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tooltip-text", value); }
+
+            /// <summary>
+            /// How to distribute vertical space if widget gets extra space.
+            /// </summary>
+            public GISharp.Lib.Gtk.Align Valign { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "valign", value); }
+
+            /// <summary>
+            /// Whether to expand vertically.
+            /// </summary>
+            public bool Vexpand { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "vexpand", value); }
+
+            /// <summary>
+            /// Whether to use the `vexpand` property.
+            /// </summary>
+            public bool VexpandSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "vexpand-set", value); }
+
+            /// <summary>
+            /// Whether the widget is visible.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <c>true</c>.
+            /// </para>
+            /// </remarks>
+            public bool Visible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "visible", value); }
+
+            /// <summary>
+            /// Overrides for width request of the widget.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// If this is -1, the natural request will be used.
+            /// </para>
+            /// <para>
+            /// The default value is -1.
+            /// </para>
+            /// </remarks>
+            public int WidthRequest { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "width-request", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="LockButton"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public LockButton(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        private LockButton(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new lock button which reflects the @permission.
         /// </summary>
         /// <param name="permission">

@@ -45,6 +45,18 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected Gesture(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
         /// <include file="Gesture.xmldoc" path="declaration/member[@name='BeginSignalHandler']/*" />
         public delegate void BeginSignalHandler(GISharp.Lib.Gtk.Gesture gesture, GISharp.Lib.Gdk.EventSequence? sequence);
 

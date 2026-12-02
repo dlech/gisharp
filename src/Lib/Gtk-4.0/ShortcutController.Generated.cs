@@ -45,6 +45,93 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new <see cref="ShortcutController"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The modifiers that need to be pressed to allow mnemonics activation.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is %GDK_ALT_MASK.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gdk.ModifierType MnemonicsModifiers { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "mnemonic-modifiers", value); }
+
+            /// <summary>
+            /// A list model to take shortcuts from.
+            /// </summary>
+            public GISharp.Lib.Gio.IListModel? Model { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "model", value); }
+
+            /// <summary>
+            /// What scope the shortcuts will be handled in.
+            /// </summary>
+            public GISharp.Lib.Gtk.ShortcutScope Scope { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "scope", value); }
+
+            /// <summary>
+            /// The name for this controller, typically used for debugging purposes.
+            /// </summary>
+            public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
+
+            /// <summary>
+            /// The limit for which events this controller will handle.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <see cref="PropagationLimit.SameNative"/>.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.PropagationLimit PropagationLimit { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-limit", value); }
+
+            /// <summary>
+            /// The propagation phase at which this controller will handle events.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <see cref="PropagationPhase.Bubble"/>.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.PropagationPhase PropagationPhase { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-phase", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="ShortcutController"/> with
+        /// <paramref name="properties"/> (g_object_new()).
+        /// </summary>
+        /// <param name="properties">
+        /// the properties, by the members that are set
+        /// </param>
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+        public ShortcutController(ConstructProperties properties) : this(properties.GetValues())
+        {
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        protected ShortcutController(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)
+        {
+        }
+
+        /// <summary>
         /// Creates a new shortcut controller.
         /// </summary>
         /// <returns>
