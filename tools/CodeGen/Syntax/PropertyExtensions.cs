@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using GISharp.CodeGen.Gir;
 using GISharp.Runtime;
 using Microsoft.CodeAnalysis;
@@ -169,6 +170,58 @@ namespace GISharp.CodeGen.Syntax
 
             return syntax;
         }
+
+        /// <summary>
+        /// Gets the member of the <c>ConstructProperties</c> of a class for a property
+        /// that can be set (see <see cref="ClassExtensions"/>), which sets it
+        /// when the object is created: <c>{ init => values = PropertyValues.With(values, "name", value); }</c>
+        /// </summary>
+        public static PropertyDeclarationSyntax GetPropertiesMemberDeclaration(
+            this Property property,
+            string managedName
+        )
+        {
+            // (an array of strings is a string[], which Value.Set() takes for
+            // a GStrv, so collection expressions work)
+            var typeName = property.IsStrv() ? "string[]" : property.GetManagedType();
+            TypeSyntax type = ParseTypeName(typeName);
+            if (property.IsStrv() || !property.Type.IsValueType())
+            {
+                type = NullableType(type);
+            }
+
+            var trivia = property.Doc.GetDocCommentTrivia();
+            if (!trivia.Any(x => x.IsKind(SingleLineDocumentationCommentTrivia)))
+            {
+                trivia = ParseLeadingTrivia(
+                    $@"/// <summary>
+                    /// The <c>{property.GirName}</c> property.
+                    /// </summary>
+                    "
+                );
+            }
+
+            var initAccessor = AccessorDeclaration(InitAccessorDeclaration)
+                .WithExpressionBody(
+                    ArrowExpressionClause(
+                        ParseExpression(
+                            $"values = GISharp.Lib.GObject.Object.PropertyValues.With(values, \"{property.GirName}\", value)"
+                        )
+                    )
+                )
+                .WithSemicolonToken(Token(SemicolonToken));
+
+            return PropertyDeclaration(type, managedName)
+                .AddModifiers(Token(PublicKeyword))
+                .WithAttributeLists(property.GetCommonAttributeLists())
+                .AddAccessorListAccessors(initAccessor)
+                .WithLeadingTrivia(trivia);
+        }
+
+        // a zero-terminated array of strings (a GStrv)
+        static bool IsStrv(this Property property) =>
+            property.Type is Gir.Array { IsZeroTerminated: true } array
+            && array.TypeParameters.Single().GirName is "utf8" or "filename";
 
         /// <summary>
         /// Gets the managed type of the property (without nullability)

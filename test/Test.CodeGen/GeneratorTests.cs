@@ -1920,6 +1920,120 @@ namespace GISharp.Test.CodeGen
         }
 
         [Test]
+        public void TestPropertiesOfClass()
+        {
+            // (its own repository, of a namespace GObject, whose Object the
+            // classes that get ConstructProperties derive from)
+            var gir = XDocument.Parse(
+                """
+                <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0"
+                            xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
+                  <namespace name="GObject" version="2.0" shared-library="libgobject-2.0.so.0" c:identifier-prefixes="G" c:symbol-prefixes="g">
+                    <class name="Object" c:type="GObject" glib:type-name="GObject" glib:get-type="g_object_get_type" glib:type-struct="ObjectClass"/>
+                    <record name="ObjectClass" c:type="GObjectClass" glib:is-gtype-struct-for="Object"/>
+                    <interface name="Sized" c:type="GSized" glib:type-name="GSized" glib:get-type="g_sized_get_type">
+                      <property name="size" writable="1" transfer-ownership="none"><type name="gint"/></property>
+                    </interface>
+                    <class name="Thing" parent="Object" c:type="GThing" glib:type-name="GThing" glib:get-type="g_thing_get_type" glib:type-struct="ThingClass">
+                      <implements name="Sized"/>
+                      <property name="label" writable="1" construct-only="1" transfer-ownership="none"><type name="utf8"/></property>
+                      <property name="names" readable="0" writable="1" construct-only="1" transfer-ownership="none">
+                        <array zero-terminated="1"><type name="utf8"/></array>
+                      </property>
+                      <property name="busy" transfer-ownership="none"><type name="gboolean"/></property>
+                    </class>
+                    <record name="ThingClass" c:type="GThingClass" glib:is-gtype-struct-for="Thing"/>
+                    <class name="SubThing" parent="Thing" c:type="GSubThing" glib:type-name="GSubThing" glib:get-type="g_sub_thing_get_type">
+                      <property name="label" writable="1" transfer-ownership="none"><type name="utf8"/></property>
+                    </class>
+                    <class name="Shape" parent="Object" abstract="1" c:type="GShape" glib:type-name="GShape" glib:get-type="g_shape_get_type" glib:type-struct="ShapeClass">
+                      <property name="color" writable="1" transfer-ownership="none"><type name="utf8"/></property>
+                    </class>
+                    <record name="ShapeClass" c:type="GShapeClass" glib:is-gtype-struct-for="Shape"/>
+                    <class name="Square" parent="Shape" c:type="GSquare" glib:type-name="GSquare" glib:get-type="g_square_get_type" glib:type-struct="SquareClass"/>
+                    <record name="SquareClass" c:type="GSquareClass" glib:is-gtype-struct-for="Square"/>
+                  </namespace>
+                </repository>
+                """
+            );
+            gir.ApplyBuiltinFixup();
+            var repository = new Repository(gir);
+            TypeResolver.AddRepository(repository);
+            var ns = repository.Namespace;
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            string members(string name) =>
+                strip(Normalize(ns.Classes.Single(x => x.GirName == name).GetClassMembers()));
+
+            var thing = members("Thing");
+            // a struct, with a member per property that can be set: its own
+            // (construct-only, an array of strings) and of its interfaces
+            Assert.That(thing, Does.Contain(strip("public struct ConstructProperties")));
+            Assert.That(
+                thing,
+                Does.Contain(
+                    strip(
+                        "public string? Label { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, \"label\", value); }"
+                    )
+                )
+            );
+            Assert.That(thing, Does.Contain(strip("public string[]? Names { init =>")));
+            Assert.That(thing, Does.Contain(strip("public int Size { init =>")));
+            Assert.That(thing, Does.Not.Contain(strip("Busy { init")));
+            // the constructor, over another one of one argument, and the one
+            // for subclasses
+            Assert.That(
+                thing,
+                Does.Contain(
+                    strip(
+                        "[System.Runtime.CompilerServices.OverloadResolutionPriority(1)] public Thing(ConstructProperties properties) : this(properties.GetValues())"
+                    )
+                )
+            );
+            Assert.That(
+                thing,
+                Does.Contain(
+                    strip(
+                        "protected Thing(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)"
+                    )
+                )
+            );
+
+            var sub = members("SubThing");
+            // (hides the parent's; has the parent's properties, its own label
+            // once; sealed: its constructor for values is private)
+            Assert.That(sub, Does.Contain(strip("public new struct ConstructProperties")));
+            Assert.That(sub, Does.Contain(strip("public string[]? Names { init =>")));
+            Assert.That(sub.Split(strip("With(values, \"label\"")).Length - 1, Is.EqualTo(1));
+            Assert.That(
+                sub,
+                Does.Contain(
+                    strip(
+                        "private SubThing(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)"
+                    )
+                )
+            );
+
+            // an abstract class: no struct (it can't be created), only the
+            // constructor for subclasses, whose struct has its properties and
+            // hides none
+            var shape = members("Shape");
+            Assert.That(shape, Does.Not.Contain("ConstructProperties"));
+            Assert.That(
+                shape,
+                Does.Contain(
+                    strip(
+                        "protected Shape(GISharp.Lib.GObject.Object.PropertyValues properties) : base(properties)"
+                    )
+                )
+            );
+            var square = members("Square");
+            Assert.That(square, Does.Contain(strip("public struct ConstructProperties")));
+            Assert.That(square, Does.Contain(strip("public string? Color { init =>")));
+        }
+
+        [Test]
         public void TestObsoleteWarningsInGeneratedCode()
         {
             // (its own one, see CreateNamespace(), after the shared one, which
