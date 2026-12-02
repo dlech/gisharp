@@ -99,6 +99,8 @@ namespace GISharp.Test.GObject
         }
 
         // This type should not be allowed because of the underlying type
+        // (which the analyzer reports too)
+#pragma warning disable GI1105
         [GType]
         public enum TestEnum2 : long
         {
@@ -106,6 +108,7 @@ namespace GISharp.Test.GObject
             Two,
             Three,
         }
+#pragma warning restore GI1105
 
         // This type should not be allowed because of IsProxyForUnmanagedType = true
         // but there is no GType property (or a matching TestEnum3Extension class

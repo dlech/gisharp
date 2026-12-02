@@ -468,11 +468,17 @@ namespace GISharp.Test.GObject
         }
 
         // This will fail because it lacks the GTypeAttribute
+        // (which the analyzer reports too)
+#pragma warning disable GI1101
         sealed class TestObject1 : Object { }
+#pragma warning restore GI1101
 
         // This will fail because it does not inherit from GISharp.Lib.GObject.Object
+        // (which the analyzer reports too)
+#pragma warning disable GI1108
         [GType]
         sealed partial class TestObject2 { }
+#pragma warning restore GI1108
 
         [GType]
         sealed partial class TestObject3 : Object

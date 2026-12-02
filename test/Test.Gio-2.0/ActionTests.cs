@@ -324,12 +324,15 @@ namespace GISharp.Test.Gio
     }
 
     // compiles because IAction has default implementations, but GLib needs
-    // the properties and virtual methods of IActionImplementation
+    // the properties and virtual methods of IActionImplementation (which the
+    // analyzer reports)
+#pragma warning disable GI1106
     [GType]
     sealed partial class TestIncompleteAction : Object, IAction { }
 
     [GType]
     sealed partial class TestIncompleteActionMap : Object, IActionMap { }
+#pragma warning restore GI1106
 
     [GType]
     sealed partial class TestExplicitActionSubclass : TestExplicitAction

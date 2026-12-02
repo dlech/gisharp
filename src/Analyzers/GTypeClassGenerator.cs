@@ -1648,12 +1648,12 @@ namespace GISharp.Analyzers
             return true;
         }
 
-        static bool IsHandleConstructor(IMethodSymbol constructor) =>
+        internal static bool IsHandleConstructor(IMethodSymbol constructor) =>
             constructor.Parameters.Length == 2
             && constructor.Parameters[0].Type.SpecialType == SpecialType.System_IntPtr
             && constructor.Parameters[1].Type.ToDisplayString() == "GISharp.Runtime.Transfer";
 
-        static bool IsValuesConstructor(IMethodSymbol constructor) =>
+        internal static bool IsValuesConstructor(IMethodSymbol constructor) =>
             constructor.Parameters.Length == 1 && IsPropertyValues(constructor.Parameters[0].Type);
 
         static bool IsPropertyValues(ITypeSymbol type) =>

@@ -1,0 +1,1849 @@
+// SPDX-License-Identifier: MIT
+
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Diagnostics;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace GISharp.Analyzers
+{
+    /// <summary>
+    /// Reports what GISharp would refuse at run time, when it registers a
+    /// type defined in C# with the GObject type system (often far from the
+    /// cause), or what it would silently ignore: the rules of
+    /// <c>[GType]</c>, <c>[GProperty]</c> and <c>[GSignal]</c>.
+    /// </summary>
+    [DiagnosticAnalyzer(LanguageNames.CSharp)]
+    public sealed class GTypeRulesAnalyzer : DiagnosticAnalyzer
+    {
+        const string Category = "Usage";
+
+        internal static readonly DiagnosticDescriptor NoGType = new(
+            "GI1101",
+            "A subclass of Object with constructors, properties or signals needs [GType]",
+            "'{0}' is a subclass of Object without [GType] of its own, which a class defined in C# needs, for its constructors and its [GProperty] and [GSignal] members; add [GType]",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor WrongBaseConstructor = new(
+            "GI1102",
+            "A constructor of a class defined in C# must chain to base(PropertyValues)",
+            "This constructor of '{0}' chains to '{1}', which creates an object of the parent's GType (or none); chain to base(PropertyValues), as base(PropertyValues.Empty), or to another constructor of '{0}'",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor InvalidGTypeName = new(
+            "GI1103",
+            "A GType name must be valid",
+            "The GType name '{0}' of '{1}' is not valid: it needs at least 3 characters, of A-Z, a-z, 0-9, '_', '-' and '+', starting with a letter or '_'",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor DuplicateGTypeName = new(
+            "GI1104",
+            "A GType name must be unique",
+            "The GType name '{0}' of '{1}' is also the name of '{2}': GLib registers only one of them",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true,
+            customTags: WellKnownDiagnosticTags.CompilationEnd
+        );
+
+        internal static readonly DiagnosticDescriptor EnumType = new(
+            "GI1105",
+            "An enum with [GType] must be int or uint",
+            "The enum '{0}' has [GType], but its underlying type is '{1}': GLib's enums and flags are int or uint",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor NoImplementationInterface = new(
+            "GI1106",
+            "A class that implements a GType interface must implement its implementation interface",
+            "'{0}' implements '{1}' but not '{2}', which has the properties and virtual methods that GLib needs",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor NoChainUp = new(
+            "GI1107",
+            "An override of a virtual method of Object must chain up",
+            "'{0}' should call base.{1}(): GLib needs the parent's implementation",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor NotObject = new(
+            "GI1108",
+            "A type with [GType] must be a subclass of Object or an enum",
+            "'{0}' has [GType], but it is neither a subclass of Object nor an enum, so GLib can't register it",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor ParentNoGType = new(
+            "GI1109",
+            "The parent of a class defined in C# must have [GType]",
+            "'{0}' has the parent '{1}', a subclass of Object without [GType] of its own, so GLib can't register it",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor PropertyNotRegistered = new(
+            "GI1201",
+            "A property with [GProperty] must be public",
+            "'{0}' has [GProperty], but it is not registered: only public properties and explicit implementations of the properties of an interface are",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor PropertyType = new(
+            "GI1202",
+            "The type of a property with [GProperty] must have a GType",
+            "The type '{1}' of the property '{0}' has no GType that a property can have: it must be a subclass of Object, an enum or a boxed type with [GType], or one of bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, IntPtr, GType and Variant",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor ConstructNoSetter = new(
+            "GI1203",
+            "A construct property must have a setter",
+            "The property '{0}' is a construct property, but it has no set or init accessor, so GLib can't set it",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor ConstructInitializer = new(
+            "GI1204",
+            "A construct property should not have an initializer",
+            "The initializer of the construct property '{0}' has no effect: GLib sets the property while it creates the object, to its default value if none is given; set the default value with [DefaultValue] (and an initializer of the same value, if the property needs one to be non-nullable), or make the property nullable",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor DuplicatePropertyName = new(
+            "GI1205",
+            "The GObject names of the properties of a class must be unique",
+            "The property '{0}' has the GObject name '{1}', as '{2}' has",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor SignalEvent = new(
+            "GI1206",
+            "An event with [GSignal] must be a public field-like instance event",
+            "The event '{0}' has [GSignal], but it is not a public field-like instance event (with no add and remove accessors), which GLib's signal calls",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor SignalName = new(
+            "GI1207",
+            "A signal name must be valid",
+            "The signal name '{0}' of '{1}' is not valid: it must start with a letter, followed by letters, digits and either '-' or '_'",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor SignalType = new(
+            "GI1208",
+            "The parameter and return types of a signal must have a GType",
+            "The type '{1}' of the signal '{0}' has no GType (or is by reference): it must be a type with [GType] or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, IntPtr, GType, Object, ParamSpec and Variant",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor PropertyName = new(
+            "GI1209",
+            "A GObject property name must be valid",
+            "The GObject name '{0}' of the property '{1}' is not valid: it must start with a letter, followed by letters, digits, '-' and '_'",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor DuplicateSignalName = new(
+            "GI1210",
+            "A signal name must be unique in the class and its parents",
+            "The event '{0}' has the signal name '{1}', as '{2}' has",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor OverrideNotGProperty = new(
+            "GI1212",
+            "A property with [GProperty] can only override a GObject property",
+            "'{0}' overrides or implements '{1}', which is not a GObject property (with [GProperty], of a parent or of an interface with [GType]): GLib overrides it by its name, and finds none",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor OverrideName = new(
+            "GI1213",
+            "A property with [GProperty] must override a GObject property by its name",
+            "'{0}' has the GObject name '{1}', but it overrides or implements '{2}', whose GObject name is '{3}': GLib overrides a property by its name, and finds none",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor PropertyKind = new(
+            "GI1211",
+            "A property with [GProperty] must be an instance property, not an indexer",
+            "'{0}' has [GProperty], but it is static or an indexer, which GLib can't get or set",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } =
+        [
+            NoGType,
+            WrongBaseConstructor,
+            InvalidGTypeName,
+            DuplicateGTypeName,
+            EnumType,
+            NoImplementationInterface,
+            NoChainUp,
+            NotObject,
+            ParentNoGType,
+            PropertyNotRegistered,
+            PropertyType,
+            ConstructNoSetter,
+            ConstructInitializer,
+            DuplicatePropertyName,
+            SignalEvent,
+            SignalName,
+            SignalType,
+            PropertyName,
+            DuplicateSignalName,
+            PropertyKind,
+            OverrideNotGProperty,
+            OverrideName,
+        ];
+
+        // the virtual methods of Object whose overrides must chain up
+        static readonly ImmutableHashSet<string> chainUp = ImmutableHashSet.Create(
+            "DoConstructed",
+            "DoDispose",
+            "DoFinalize"
+        );
+
+        // as GType.AssertGTypeName() (\z: $ matches before a final newline)
+        static readonly Regex gtypeName = new("^[A-Za-z_][0-9A-Za-z_\\-\\+]{2,}\\z");
+
+        // as Signal.ValidateName(), and GLib's g_signal_is_valid_name()
+        static readonly Regex signalName = new("^[a-zA-Z](?:[a-zA-Z0-9_]*|[a-zA-Z0-9-]*)\\z");
+
+        // as GLib's g_param_spec_is_valid_name()
+        static readonly Regex propertyName = new("^[A-Za-z][A-Za-z0-9_-]*\\z");
+
+        // the types that TypeExtensions maps to a GType that a signal can
+        // have, other than the special types and the ones with [GType] (not
+        // the abstract Boxed or Enum, of an abstract value type)
+        static readonly ImmutableHashSet<string> mappedTypes = ImmutableHashSet.Create(
+            "System.Runtime.InteropServices.CLong",
+            "System.Runtime.InteropServices.CULong",
+            "GISharp.Runtime.ByteString",
+            "GISharp.Runtime.Utf8",
+            "GISharp.Runtime.Filename",
+            "GISharp.Runtime.GType",
+            "GISharp.Lib.GObject.ParamSpec",
+            "GISharp.Lib.GObject.Object",
+            "GISharp.Lib.GLib.Variant"
+        );
+
+        // the types that a property can have, other than the special types,
+        // and the subclasses of Object, enums and boxed types with [GType]:
+        // the ones whose fundamental GType InitManagedClass() has a ParamSpec
+        // for (not GInterface, GParam, or the abstract Boxed or Enum)
+        static readonly ImmutableHashSet<string> propertyTypes = ImmutableHashSet.Create(
+            "System.Runtime.InteropServices.CLong",
+            "System.Runtime.InteropServices.CULong",
+            "GISharp.Runtime.ByteString",
+            "GISharp.Runtime.Utf8",
+            "GISharp.Runtime.Filename",
+            "GISharp.Runtime.GType",
+            "GISharp.Lib.GObject.Object",
+            "GISharp.Lib.GLib.Variant"
+        );
+
+        sealed class Context(Compilation compilation)
+        {
+            public readonly INamedTypeSymbol? DefaultValue = compilation.GetTypeByMetadataName(
+                "System.ComponentModel.DefaultValueAttribute"
+            );
+
+            // (from a subclass)
+            public bool IsAccessible(ISymbol symbol, INamedTypeSymbol within) =>
+                compilation.IsSymbolAccessibleWithin(symbol, within);
+
+            public readonly INamedTypeSymbol? Boxed = compilation.GetTypeByMetadataName(
+                "GISharp.Runtime.Boxed"
+            );
+            public readonly INamedTypeSymbol? Object = compilation.GetTypeByMetadataName(
+                "GISharp.Lib.GObject.Object"
+            );
+            public readonly INamedTypeSymbol? GType = compilation.GetTypeByMetadataName(
+                "GISharp.Runtime.GTypeAttribute"
+            );
+            public readonly INamedTypeSymbol? GProperty = compilation.GetTypeByMetadataName(
+                "GISharp.Runtime.GPropertyAttribute"
+            );
+            public readonly INamedTypeSymbol? GSignal = compilation.GetTypeByMetadataName(
+                "GISharp.Runtime.GSignalAttribute"
+            );
+            public readonly INamedTypeSymbol? GInterfaceImplementation =
+                compilation.GetTypeByMetadataName(
+                    "GISharp.Runtime.GInterfaceImplementationAttribute"
+                );
+
+            // the types with [GType] defined in C#, by their GType name
+            public readonly ConcurrentDictionary<
+                string,
+                ConcurrentBag<(INamedTypeSymbol Type, Location Location)>
+            > Names = new();
+
+            public static AttributeData? Attribute(
+                ISymbol symbol,
+                INamedTypeSymbol? attributeClass
+            ) =>
+                attributeClass is null
+                    ? null
+                    : symbol
+                        .GetAttributes()
+                        .FirstOrDefault(x =>
+                            SymbolEqualityComparer.Default.Equals(x.AttributeClass, attributeClass)
+                        );
+
+            public bool IsObject(ITypeSymbol type)
+            {
+                for (var t = type.BaseType; t is not null; t = t.BaseType)
+                {
+                    if (SymbolEqualityComparer.Default.Equals(t, Object))
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            // (with [GType], not a proxy for an unmanaged type)
+            public bool IsDefinedInCSharp(ITypeSymbol type) =>
+                Attribute(type, GType) is AttributeData attribute && !IsProxy(attribute);
+
+            // the [GType] of its nearest parent that has one, if the runtime
+            // registers a subclass of Object without [GType] of its own by it
+            // (the attribute is inherited): one defined in C# without a name
+            // (by a proxy's, it finds no GType of its own; by a name, it
+            // registers the name again)
+            public AttributeData? InheritedGType(ITypeSymbol type)
+            {
+                if (Attribute(type, GType) is not null || !IsObject(type))
+                {
+                    return null;
+                }
+                for (var t = type.BaseType; t is not null; t = t.BaseType)
+                {
+                    if (Attribute(t, GType) is AttributeData attribute)
+                    {
+                        return
+                            !IsProxy(attribute)
+                            && attribute.ConstructorArguments.FirstOrDefault().Value is null
+                            ? attribute
+                            : null;
+                    }
+                }
+                return null;
+            }
+
+            // (that the runtime registers as a class defined in C#)
+            public bool IsRegisteredInCSharp(ITypeSymbol type) =>
+                IsDefinedInCSharp(type) || InheritedGType(type) is not null;
+
+            // its own, or of a property that it overrides (as the runtime gets
+            // it: the attribute is inherited)
+            public AttributeData? GPropertyOf(IPropertySymbol property)
+            {
+                for (var p = property; p is not null; p = p.OverriddenProperty)
+                {
+                    if (Attribute(p, GProperty) is AttributeData attribute)
+                    {
+                        return attribute;
+                    }
+                }
+                return null;
+            }
+
+            public AttributeData? GSignalOf(IEventSymbol @event)
+            {
+                for (var e = @event; e is not null; e = e.OverriddenEvent)
+                {
+                    if (Attribute(e, GSignal) is AttributeData attribute)
+                    {
+                        return attribute;
+                    }
+                }
+                return null;
+            }
+
+            public bool IsObjectConstructor(IMethodSymbol constructor) =>
+                constructor.Parameters.Length == 0
+                && SymbolEqualityComparer.Default.Equals(constructor.ContainingType, Object);
+        }
+
+        public override void Initialize(AnalysisContext context)
+        {
+            context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+            context.EnableConcurrentExecution();
+            context.RegisterCompilationStartAction(static start =>
+            {
+                var c = new Context(start.Compilation);
+                if (c.Object is null || c.GType is null)
+                {
+                    // (GISharp is not referenced)
+                    return;
+                }
+                start.RegisterSymbolAction(ctx => AnalyzeType(ctx, c), SymbolKind.NamedType);
+                start.RegisterOperationAction(
+                    ctx => AnalyzeConstructor(ctx, c),
+                    OperationKind.ConstructorBody
+                );
+                start.RegisterOperationAction(
+                    ctx => AnalyzeInitializer(ctx, c),
+                    OperationKind.PropertyInitializer
+                );
+                start.RegisterOperationBlockAction(ctx => AnalyzeChainUp(ctx, c));
+                start.RegisterCompilationEndAction(ctx => ReportDuplicateNames(ctx, c));
+            });
+        }
+
+        static void AnalyzeType(SymbolAnalysisContext ctx, Context c)
+        {
+            var type = (INamedTypeSymbol)ctx.Symbol;
+            var attribute = Context.Attribute(type, c.GType);
+            var inherited = false;
+            if (attribute is null)
+            {
+                if (type.TypeKind != TypeKind.Class || !c.IsObject(type))
+                {
+                    return;
+                }
+                // (registered by the [GType] of a parent: Object(PropertyValues)
+                // still refuses to create it, unless it is abstract)
+                attribute = c.InheritedGType(type);
+                inherited = attribute is not null;
+                // (members to register, or the constructor that the compiler
+                // declares, or a primary constructor, by an implicit base() to
+                // Object(), which refuses a subclass, or to one that creates
+                // an object, which Object(PropertyValues) refuses)
+                if (
+                    !inherited && NeedsGType(type, c)
+                    || !(inherited && type.IsAbstract)
+                        && ImplicitBaseConstructor(type, c) is IMethodSymbol target
+                        && (CreatesObject(target, c) || c.IsObjectConstructor(target))
+                )
+                {
+                    ctx.ReportDiagnostic(Diagnostic.Create(NoGType, type.Locations[0], type.Name));
+                }
+                if (attribute is null)
+                {
+                    return;
+                }
+            }
+            if (IsProxy(attribute))
+            {
+                return;
+            }
+
+            var location = inherited
+                ? type.Locations[0]
+                : attribute
+                    .ApplicationSyntaxReference?.GetSyntax(ctx.CancellationToken)
+                    .GetLocation()
+                    ?? type.Locations[0];
+            if (GTypeName(type, attribute) is string name)
+            {
+                if (!gtypeName.IsMatch(name))
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(InvalidGTypeName, location, name, type.Name)
+                    );
+                }
+                else
+                {
+                    c.Names.GetOrAdd(name, _ => new()).Add((type, location));
+                }
+            }
+
+            if (type.TypeKind == TypeKind.Enum)
+            {
+                var underlying = type.EnumUnderlyingType;
+                if (
+                    underlying?.SpecialType
+                    is not (SpecialType.System_Int32 or SpecialType.System_UInt32)
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            EnumType,
+                            type.Locations[0],
+                            type.Name,
+                            underlying?.ToDisplayString()
+                        )
+                    );
+                }
+                return;
+            }
+
+            if (type.TypeKind != TypeKind.Class || !c.IsObject(type))
+            {
+                ctx.ReportDiagnostic(Diagnostic.Create(NotObject, type.Locations[0], type.Name));
+                return;
+            }
+
+            // (registering the class registers its parent, by its own
+            // [GType], or a parent's that it inherits)
+            for (
+                var t = type.BaseType;
+                t is not null && !SymbolEqualityComparer.Default.Equals(t, c.Object);
+                t = t.BaseType
+            )
+            {
+                if (Context.Attribute(t, c.GType) is null && c.InheritedGType(t) is null)
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(ParentNoGType, type.Locations[0], type.Name, t.Name)
+                    );
+                    break;
+                }
+            }
+
+            AnalyzeInterfaces(ctx, c, type);
+            if (!inherited)
+            {
+                AnalyzeImplicitConstructor(ctx, c, type);
+            }
+            AnalyzeProperties(ctx, c, type);
+            AnalyzeEvents(ctx, c, type);
+        }
+
+        // (a subclass of Object without [GType] with members to register,
+        // not overrides, which are used by the object's type;
+        // AnalyzeConstructor() reports one whose constructor creates an
+        // object of its GType)
+        static bool NeedsGType(INamedTypeSymbol type, Context c) =>
+            type.GetMembers()
+                .Any(x =>
+                    x switch
+                    {
+                        IPropertySymbol p => !p.IsOverride && c.GPropertyOf(p) is not null,
+                        IEventSymbol e => !e.IsOverride && c.GSignalOf(e) is not null,
+                        _ => false,
+                    }
+                );
+
+        // the name that GTypeExtensions.GetGTypeName() gives it: of
+        // [GType], or of Type.ToString() (e.g. "Ns-Outer+Inner"), or null
+        // for a generic type (GI1005)
+        static string? GTypeName(INamedTypeSymbol type, AttributeData attribute)
+        {
+            if (attribute.ConstructorArguments.FirstOrDefault().Value is string name)
+            {
+                return name;
+            }
+            var names = new List<string>();
+            for (var t = type; t is not null; t = t.ContainingType)
+            {
+                if (t.IsGenericType)
+                {
+                    return null;
+                }
+                names.Insert(0, t.MetadataName);
+            }
+            var full = string.Join("+", names);
+            // (by the names without '@', as Type.ToString() has them)
+            for (
+                var ns = type.ContainingNamespace;
+                !ns.IsGlobalNamespace;
+                ns = ns.ContainingNamespace
+            )
+            {
+                full = ns.MetadataName + "." + full;
+            }
+            return full.Replace('.', '-');
+        }
+
+        // as TypeExtensions.CheckImplementationInterfaces()
+        static void AnalyzeInterfaces(SymbolAnalysisContext ctx, Context c, INamedTypeSymbol type)
+        {
+            foreach (var iface in type.AllInterfaces)
+            {
+                if (
+                    Context
+                        .Attribute(iface.OriginalDefinition, c.GInterfaceImplementation)
+                        ?.ConstructorArguments.FirstOrDefault()
+                        .Value
+                    is not INamedTypeSymbol implementation
+                )
+                {
+                    continue;
+                }
+                if (Implements(type, implementation) || IsInherited(type, iface, implementation))
+                {
+                    continue;
+                }
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        NoImplementationInterface,
+                        type.Locations[0],
+                        type.Name,
+                        iface.ToDisplayString(),
+                        implementation.ToDisplayString()
+                    )
+                );
+            }
+        }
+
+        static bool Implements(INamedTypeSymbol type, INamedTypeSymbol iface) =>
+            type.AllInterfaces.Any(x =>
+                SymbolEqualityComparer.Default.Equals(
+                    x.OriginalDefinition,
+                    iface.OriginalDefinition
+                )
+            );
+
+        // (as TypeExtensions.IsInherited(): implemented by the parent class,
+        // and not again by the class itself)
+        static bool IsInherited(
+            INamedTypeSymbol type,
+            INamedTypeSymbol iface,
+            INamedTypeSymbol implementation
+        ) =>
+            type.BaseType is INamedTypeSymbol baseType
+            && Implements(baseType, iface)
+            && !ImplementsItself(type, iface)
+            && !(Implements(type, implementation) && ImplementsItself(type, implementation));
+
+        static bool ImplementsItself(INamedTypeSymbol type, INamedTypeSymbol iface)
+        {
+            var actual = type.AllInterfaces.FirstOrDefault(x =>
+                SymbolEqualityComparer.Default.Equals(
+                    x.OriginalDefinition,
+                    iface.OriginalDefinition
+                )
+            );
+            return actual is not null
+                && actual
+                    .GetMembers()
+                    .OfType<IMethodSymbol>()
+                    .Any(m =>
+                        SymbolEqualityComparer.Default.Equals(
+                            type.FindImplementationForInterfaceMember(m)?.ContainingType,
+                            type
+                        )
+                    );
+        }
+
+        // the constructor of the parent that the class's constructor chains
+        // to by an implicit base(): the one that the compiler declares for a
+        // class that declares none (not partial: GI1001), or the generator in
+        // its place (GI1003), or a primary constructor with no arguments for
+        // the parent (GI1004)
+        static IMethodSymbol? ImplicitBaseConstructor(INamedTypeSymbol type, Context c)
+        {
+            var implicitBase = type.InstanceConstructors.Any(x =>
+                x.IsImplicitlyDeclared
+                || x.Parameters.Length == 0
+                    && x.DeclaringSyntaxReferences.Length > 0
+                    && x.DeclaringSyntaxReferences.All(r =>
+                        r.SyntaxTree.FilePath.EndsWith(
+                            ".GType.g.cs",
+                            System.StringComparison.Ordinal
+                        )
+                        && r.GetSyntax()
+                            is ConstructorDeclarationSyntax
+                            {
+                                Initializer:
+                                {
+                                    ThisOrBaseKeyword.ValueText: "base",
+                                    ArgumentList.Arguments.Count: 0,
+                                },
+                            }
+                    )
+                || x.DeclaringSyntaxReferences.Any(r =>
+                    r.GetSyntax() is TypeDeclarationSyntax { BaseList: var baseList }
+                    && baseList?.Types.FirstOrDefault() is not PrimaryConstructorBaseTypeSyntax
+                )
+            );
+            return implicitBase ? ParameterlessConstructor(type, c) : null;
+        }
+
+        // (of its parent, that base() calls)
+        static IMethodSymbol? ParameterlessConstructor(INamedTypeSymbol type, Context c)
+        {
+            var accessible = type.BaseType?.InstanceConstructors.Where(x =>
+                c.IsAccessible(x, type)
+            );
+            return accessible?.FirstOrDefault(x => x.Parameters.Length == 0)
+                ?? accessible?.FirstOrDefault(x =>
+                    x.Parameters.All(p => p.IsOptional || p.IsParams)
+                );
+        }
+
+        static void AnalyzeImplicitConstructor(
+            SymbolAnalysisContext ctx,
+            Context c,
+            INamedTypeSymbol type
+        )
+        {
+            var target = ImplicitBaseConstructor(type, c);
+            if (target is not null && !IsAllowed(target, c, fromHandle: false))
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        WrongBaseConstructor,
+                        type.Locations[0],
+                        type.Name,
+                        target.ToDisplayString()
+                    )
+                );
+            }
+        }
+
+        static void AnalyzeConstructor(OperationAnalysisContext ctx, Context c)
+        {
+            if (
+                ctx.ContainingSymbol
+                    is not IMethodSymbol
+                    {
+                        MethodKind: MethodKind.Constructor,
+                        ContainingType: INamedTypeSymbol type,
+                    } constructor
+                || type.TypeKind != TypeKind.Class
+                || !c.IsObject(type)
+            )
+            {
+                return;
+            }
+            var attribute = Context.Attribute(type, c.GType);
+            if (attribute is not null && IsProxy(attribute))
+            {
+                return;
+            }
+            var body = (IConstructorBodyOperation)ctx.Operation;
+            IMethodSymbol? target;
+            Location location;
+            if (
+                body.Initializer is IExpressionStatementOperation
+                {
+                    Operation: IInvocationOperation invocation
+                }
+            )
+            {
+                target = invocation.TargetMethod;
+                location = invocation.IsImplicit
+                    ? constructor.Locations[0]
+                    : invocation.Syntax.GetLocation();
+            }
+            else if (
+                body.Syntax is ConstructorDeclarationSyntax { Initializer: null }
+                && type.BaseType is INamedTypeSymbol baseType
+            )
+            {
+                // (an implicit base())
+                target = ParameterlessConstructor(type, c);
+                location = constructor.Locations[0];
+            }
+            else
+            {
+                return;
+            }
+            if (target is null)
+            {
+                return;
+            }
+            if (SymbolEqualityComparer.Default.Equals(target.ContainingType, type))
+            {
+                // (this(): to its own constructor for a handle, from another
+                // one, as to the parent's: it wraps a handle of an object of
+                // the parent's GType, or none)
+                if (
+                    GTypeClassGenerator.IsHandleConstructor(target)
+                    && !GTypeClassGenerator.IsHandleConstructor(constructor)
+                    && attribute is not null
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            WrongBaseConstructor,
+                            location,
+                            type.Name,
+                            target.ToDisplayString()
+                        )
+                    );
+                }
+                // (to a protected one, which creates an object of the class:
+                // Object(PropertyValues) refuses a class without [GType] of
+                // its own, AnalyzeConstructor() of the protected one doesn't)
+                else if (
+                    attribute is null
+                    && !type.IsAbstract
+                    && !IsSubclassOnly(constructor)
+                    && IsSubclassOnly(target)
+                    && !GTypeClassGenerator.IsHandleConstructor(target)
+                    && c.InheritedGType(type) is not null
+                    && ChainedParentConstructor(
+                        target,
+                        ctx.Operation.SemanticModel,
+                        ctx.CancellationToken
+                    )
+                        is IMethodSymbol next
+                    && (CreatesObject(next, c) || c.IsObjectConstructor(next))
+                )
+                {
+                    ctx.ReportDiagnostic(Diagnostic.Create(NoGType, location, type.Name));
+                }
+                return;
+            }
+            if (attribute is null)
+            {
+                // (Object(PropertyValues) refuses a class without [GType] of
+                // its own, unless it is registered by a parent's and only a
+                // subclass calls the constructor (of an abstract class, or
+                // protected), and Object() any subclass; one that only wraps a
+                // handle is a proxy; AnalyzeType() reports one with members to
+                // register)
+                var inherited = c.InheritedGType(type) is not null;
+                var subclassOnly = type.IsAbstract || IsSubclassOnly(constructor);
+                if (
+                    (CreatesObject(target, c) || c.IsObjectConstructor(target))
+                    && !(inherited && subclassOnly && !c.IsObjectConstructor(target))
+                    && !(!inherited && NeedsGType(type, c))
+                )
+                {
+                    ctx.ReportDiagnostic(Diagnostic.Create(NoGType, location, type.Name));
+                }
+                return;
+            }
+            if (IsAllowed(target, c, GTypeClassGenerator.IsHandleConstructor(constructor)))
+            {
+                return;
+            }
+            ctx.ReportDiagnostic(
+                Diagnostic.Create(
+                    WrongBaseConstructor,
+                    location,
+                    type.Name,
+                    target.ToDisplayString()
+                )
+            );
+        }
+
+        // the constructor that a constructor's initializer chains to (in the
+        // tree of the semantic model only)
+        static IMethodSymbol? ChainedConstructor(
+            IMethodSymbol constructor,
+            SemanticModel? model,
+            System.Threading.CancellationToken cancellationToken
+        )
+        {
+            foreach (var reference in constructor.DeclaringSyntaxReferences)
+            {
+                if (
+                    model is not null
+                    && reference.SyntaxTree == model.SyntaxTree
+                    && reference.GetSyntax(cancellationToken) is ConstructorDeclarationSyntax syntax
+                    && model.GetOperation(syntax, cancellationToken)
+                        is IConstructorBodyOperation
+                        {
+                            Initializer: IExpressionStatementOperation
+                            {
+                                Operation: IInvocationOperation invocation
+                            },
+                        }
+                )
+                {
+                    return invocation.TargetMethod;
+                }
+            }
+            return null;
+        }
+
+        // the parent's constructor that a constructor chains to, through
+        // this() to others of the class, not to the one for a handle
+        static IMethodSymbol? ChainedParentConstructor(
+            IMethodSymbol constructor,
+            SemanticModel? model,
+            System.Threading.CancellationToken cancellationToken
+        )
+        {
+            var next = constructor;
+            for (var i = 0; i < 16; i++)
+            {
+                next = ChainedConstructor(next, model, cancellationToken);
+                if (
+                    next is null
+                    || GTypeClassGenerator.IsHandleConstructor(next)
+                        && SymbolEqualityComparer.Default.Equals(
+                            next.ContainingType,
+                            constructor.ContainingType
+                        )
+                )
+                {
+                    return null;
+                }
+                if (
+                    !SymbolEqualityComparer.Default.Equals(
+                        next.ContainingType,
+                        constructor.ContainingType
+                    )
+                )
+                {
+                    return next;
+                }
+            }
+            return null;
+        }
+
+        // (that only a subclass calls)
+        static bool IsSubclassOnly(IMethodSymbol constructor) =>
+            constructor.DeclaredAccessibility
+                is Accessibility.Protected
+                    or Accessibility.ProtectedAndInternal;
+
+        // a parent's constructor that a class defined in C# can chain to: one
+        // that creates an object of the class's GType, or the one for a
+        // handle from the class's own (another one would wrap a handle of an
+        // object of the parent's GType, which Object(IntPtr, Transfer)
+        // refuses)
+        static bool IsAllowed(IMethodSymbol constructor, Context c, bool fromHandle) =>
+            fromHandle && GTypeClassGenerator.IsHandleConstructor(constructor)
+            || CreatesObject(constructor, c);
+
+        // a parent's constructor that creates an object of the GType of the
+        // C# object: the one for PropertyValues, one for ConstructProperties
+        // (which chains to it), or one of a class defined in C# (whose
+        // constructors chain correctly) other than the one for a handle
+        static bool CreatesObject(IMethodSymbol constructor, Context c) =>
+            GTypeClassGenerator.IsValuesConstructor(constructor)
+            || constructor.Parameters.Length == 1
+                && constructor.Parameters[0].Type
+                    is INamedTypeSymbol { Name: "ConstructProperties", ContainingType: { } t }
+                && (SymbolEqualityComparer.Default.Equals(t, c.Object) || c.IsObject(t))
+            || (
+                c.IsRegisteredInCSharp(constructor.ContainingType)
+                && !GTypeClassGenerator.IsHandleConstructor(constructor)
+            );
+
+        static void AnalyzeChainUp(OperationBlockAnalysisContext ctx, Context c)
+        {
+            if (
+                ctx.OwningSymbol is not IMethodSymbol { IsOverride: true } method
+                || !chainUp.Contains(method.Name)
+                || ctx.OperationBlocks.IsEmpty
+            )
+            {
+                return;
+            }
+            if (!c.IsRegisteredInCSharp(method.ContainingType))
+            {
+                // (GLib calls the overrides of a class defined in C# only)
+                return;
+            }
+            var root = method.OverriddenMethod;
+            while (root?.OverriddenMethod is not null)
+            {
+                root = root.OverriddenMethod;
+            }
+            if (!SymbolEqualityComparer.Default.Equals(root?.ContainingType, c.Object))
+            {
+                return;
+            }
+            var chains = ctx
+                .OperationBlocks.SelectMany(x => x.DescendantsAndSelf())
+                .OfType<IInvocationOperation>()
+                .Any(x =>
+                    x.Instance is IInstanceReferenceOperation
+                    && !x.IsVirtual
+                    && SymbolEqualityComparer.Default.Equals(
+                        x.TargetMethod.OriginalDefinition,
+                        method.OverriddenMethod!.OriginalDefinition
+                    )
+                );
+            if (!chains)
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(NoChainUp, method.Locations[0], method.Name, method.Name)
+                );
+            }
+        }
+
+        static void AnalyzeProperties(SymbolAnalysisContext ctx, Context c, INamedTypeSymbol type)
+        {
+            // (FindPropertyInfo() refuses two with the name of a registered
+            // one, registered or not)
+            var names = new Dictionary<string, List<(IPropertySymbol Property, bool Registered)>>();
+            foreach (var property in type.GetMembers().OfType<IPropertySymbol>())
+            {
+                var ifaceProperty = InterfaceProperty(property, c);
+                var attribute = c.GPropertyOf(property)
+                    ?? (ifaceProperty is null ? null : c.GPropertyOf(ifaceProperty));
+                if (attribute is null)
+                {
+                    continue;
+                }
+
+                if (property.IsStatic || property.IsIndexer)
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(PropertyKind, property.Locations[0], property.Name)
+                    );
+                    continue;
+                }
+
+                // (canonical, as GLib has it)
+                var name = (
+                    attribute.ConstructorArguments.FirstOrDefault().Value as string
+                    ?? ifaceProperty?.Name
+                    ?? property.Name
+                ).Replace('_', '-');
+                // (as ObjectClass: public, or non-public with a matching
+                // property of an interface)
+                var registered =
+                    property.DeclaredAccessibility == Accessibility.Public
+                    || ifaceProperty is not null;
+                if (!names.TryGetValue(name, out var same))
+                {
+                    names.Add(name, same = []);
+                }
+                same.Add((property, registered));
+
+                if (!registered)
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            PropertyNotRegistered,
+                            property.Locations[0],
+                            property.Name
+                        )
+                    );
+                    continue;
+                }
+
+                if (!propertyName.IsMatch(name))
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(PropertyName, property.Locations[0], name, property.Name)
+                    );
+                }
+
+                if (!IsPropertyType(property.Type, c))
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            PropertyType,
+                            property.Locations[0],
+                            property.Name,
+                            property.Type.ToDisplayString()
+                        )
+                    );
+                }
+
+                // (an override of a property of the parent or of an interface
+                // has its flags, of its own [GProperty]: GLib overrides it by
+                // its name, so it must be a GObject property: the parent's
+                // with [GProperty], unless the class implements an interface's
+                // by it, or an interface's with [GType])
+                var ifaceGProperty = IsInterfaceGProperty(property, ifaceProperty, c);
+                var notGProperty = ifaceGProperty
+                    ? Context.Attribute(ifaceProperty!.ContainingType, c.GType) is null
+                        ? ifaceProperty
+                        : null
+                    : property.OverriddenProperty is IPropertySymbol overridden
+                    && GObjectName(overridden, c) is null
+                        ? overridden
+                        : null;
+                if (notGProperty is not null)
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            OverrideNotGProperty,
+                            property.Locations[0],
+                            property.Name,
+                            notGProperty.ContainingType.Name + "." + notGProperty.Name
+                        )
+                    );
+                }
+                // (by its name: of its own [GProperty], which wins)
+                var original = ifaceGProperty ? ifaceProperty : property.OverriddenProperty;
+                if (
+                    notGProperty is null
+                    && original is not null
+                    && GObjectName(original, c) is string originalName
+                    && originalName != name
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            OverrideName,
+                            property.Locations[0],
+                            property.Name,
+                            name,
+                            original.ContainingType.Name + "." + original.Name,
+                            originalName
+                        )
+                    );
+                }
+                // (an override has the flags of the property that it
+                // overrides; AnalyzeInitializer() reports GI1204)
+                if (ifaceGProperty || property.OverriddenProperty is not null)
+                {
+                    continue;
+                }
+                if (IsConstruct(attribute) && property.SetMethod is null)
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(ConstructNoSetter, property.Locations[0], property.Name)
+                    );
+                }
+            }
+
+            foreach (var entry in names)
+            {
+                var same = entry.Value;
+                if (
+                    same.Count < 2
+                    || !same.Any(x => x.Registered) && !InheritedNames(type, c).Contains(entry.Key)
+                )
+                {
+                    continue;
+                }
+                foreach (var (property, _) in same.Skip(1))
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            DuplicatePropertyName,
+                            property.Locations[0],
+                            property.Name,
+                            entry.Key,
+                            same[0].Property.Name
+                        )
+                    );
+                }
+            }
+        }
+
+        // the GObject names of the properties that a class has from its
+        // parents and its GType interfaces, by [GProperty] (not of a proxy's
+        // properties: they have none)
+        static HashSet<string> InheritedNames(INamedTypeSymbol type, Context c)
+        {
+            var names = new HashSet<string>();
+            var members = type
+                .AllInterfaces.Where(x =>
+                    Context.Attribute(x.OriginalDefinition, c.GType) is not null
+                )
+                .SelectMany(x => x.GetMembers());
+            for (var t = type.BaseType; t is not null; t = t.BaseType)
+            {
+                members = members.Concat(t.GetMembers());
+            }
+            foreach (var property in members.OfType<IPropertySymbol>())
+            {
+                if (
+                    !property.IsStatic
+                    && !property.IsIndexer
+                    && (
+                        property.ContainingType.TypeKind == TypeKind.Interface
+                        || property.DeclaredAccessibility == Accessibility.Public
+                        || InterfaceProperty(property, c) is not null
+                    )
+                    && GObjectName(property, c) is string name
+                )
+                {
+                    names.Add(name);
+                }
+            }
+            return names;
+        }
+
+        static bool IsConstruct(AttributeData attribute) =>
+            attribute.NamedArguments.FirstOrDefault(x => x.Key == "Construct").Value.Value
+                is int value
+            && value != 0;
+
+        // the canonical GObject name of a property with [GProperty] (of its
+        // own, of a property that it overrides, or of an interface's that it
+        // implements), as ReflectionExtensions.TryGetGPropertyName()
+        static string? GObjectName(IPropertySymbol property, Context c)
+        {
+            var ifaceProperty = InterfaceProperty(property, c);
+            var attribute = c.GPropertyOf(property)
+                ?? (ifaceProperty is null ? null : c.GPropertyOf(ifaceProperty));
+            return attribute is null
+                ? null
+                : (
+                    attribute.ConstructorArguments.FirstOrDefault().Value as string
+                    ?? ifaceProperty?.Name
+                    ?? property.Name
+                ).Replace('_', '-');
+        }
+
+        // (that it implements an interface's GObject property by: not a plain
+        // interface's if it overrides the parent's GObject property, which
+        // GLib overrides by its name)
+        static bool IsInterfaceGProperty(
+            IPropertySymbol property,
+            IPropertySymbol? ifaceProperty,
+            Context c
+        ) =>
+            ifaceProperty is not null
+            && c.GPropertyOf(ifaceProperty) is not null
+            && !(
+                Context.Attribute(ifaceProperty.ContainingType, c.GType) is null
+                && property.OverriddenProperty is IPropertySymbol parentGProperty
+                && GObjectName(parentGProperty, c) is not null
+            );
+
+        // the property whose [GProperty] and [DefaultValue] make the ParamSpec
+        // of a construct property of a class defined in C#, which GLib sets
+        // while it creates the object, by the setter (GI1204): its own, the
+        // one that it overrides, or a GType interface's that it implements
+        static IPropertySymbol? ConstructPropertyOf(IPropertySymbol property, Context c)
+        {
+            var type = property.ContainingType;
+            if (
+                property.IsStatic
+                || property.IsIndexer
+                || !c.IsObject(type)
+                || !c.IsRegisteredInCSharp(type)
+            )
+            {
+                return null;
+            }
+            var ifaceProperty = InterfaceProperty(property, c);
+            var attribute = c.GPropertyOf(property)
+                ?? (ifaceProperty is null ? null : c.GPropertyOf(ifaceProperty));
+            if (
+                attribute is null
+                || property.DeclaredAccessibility != Accessibility.Public && ifaceProperty is null
+            )
+            {
+                return null;
+            }
+            if (IsInterfaceGProperty(property, ifaceProperty, c))
+            {
+                // (GLib copies the flags of a GType interface's)
+                return
+                    Context.Attribute(ifaceProperty!.ContainingType, c.GType) is not null
+                    && property.SetMethod is not null
+                    && IsConstruct(c.GPropertyOf(ifaceProperty)!)
+                    ? ifaceProperty
+                    : null;
+            }
+            if (property.OverriddenProperty is IPropertySymbol parentProperty)
+            {
+                // (of the class that registers it: GLib overrides it, with
+                // its flags, in the others)
+                var root = parentProperty;
+                while (root.OverriddenProperty is IPropertySymbol overridden)
+                {
+                    root = overridden;
+                }
+                return
+                    Context.Attribute(root, c.GProperty) is AttributeData rootAttribute
+                    && IsConstruct(rootAttribute)
+                    ? root
+                    : null;
+            }
+            return IsConstruct(attribute) && property.SetMethod is not null ? property : null;
+        }
+
+        // GI1204: not of the default value (of [DefaultValue], or of the
+        // type), which GLib sets the same
+        static void AnalyzeInitializer(OperationAnalysisContext ctx, Context c)
+        {
+            var initializer = (IPropertyInitializerOperation)ctx.Operation;
+            foreach (var property in initializer.InitializedProperties)
+            {
+                if (ConstructPropertyOf(property, c) is not IPropertySymbol constructProperty)
+                {
+                    continue;
+                }
+                var attribute = Context.Attribute(constructProperty, c.DefaultValue);
+                // (as ObjectClass: of its type, as the property's, or null)
+                // (not of [DefaultValue(Type, string)], which converts the
+                // string at run time)
+                if (
+                    attribute is not null
+                    && (
+                        attribute.ConstructorArguments.Length != 1
+                        || attribute.ConstructorArguments[0].Kind == TypedConstantKind.Array
+                    )
+                )
+                {
+                    continue;
+                }
+                var defaultValue = attribute?.ConstructorArguments.FirstOrDefault().Value;
+                // (not of a value of another type, which ObjectClass can't
+                // unbox as the property's)
+                if (
+                    defaultValue is not null
+                    && !SymbolEqualityComparer.Default.Equals(
+                        attribute!.ConstructorArguments[0].Type,
+                        constructProperty.Type.WithNullableAnnotation(NullableAnnotation.None)
+                    )
+                )
+                {
+                    continue;
+                }
+                var constant = initializer.Value.ConstantValue;
+                var same = (
+                    constant.HasValue
+                        && (
+                            defaultValue is null
+                                ? IsDefault(constant.Value)
+                                : Equals(constant.Value, defaultValue)
+                        )
+                    || defaultValue is "" && IsStringEmpty(initializer.Value)
+                    || defaultValue is null && IsTypeDefault(initializer.Value)
+                );
+                if (!same)
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            ConstructInitializer,
+                            initializer.Syntax.GetLocation(),
+                            property.Name
+                        )
+                    );
+                }
+            }
+        }
+
+        // (the default of a type: null, false or 0)
+        static bool IsDefault(object? value) =>
+            value
+                is null
+                    or false
+                    or '\0'
+                    or (sbyte)0
+                    or (byte)0
+                    or (short)0
+                    or (ushort)0
+                    or 0
+                    or 0u
+                    or 0L
+                    or 0ul
+                    or 0f
+                    or 0d
+                    or 0m;
+
+        // (default(T), or IntPtr.Zero, which are not constants)
+        static bool IsTypeDefault(IOperation operation)
+        {
+            while (operation is IConversionOperation conversion)
+            {
+                operation = conversion.Operand;
+            }
+            return operation
+                is IDefaultValueOperation
+                    or IFieldReferenceOperation
+                    {
+                        Field:
+                        {
+                            Name: "Zero",
+                            ContainingType.SpecialType: SpecialType.System_IntPtr
+                                or SpecialType.System_UIntPtr,
+                        },
+                    };
+        }
+
+        // (string.Empty, which is not a constant)
+        static bool IsStringEmpty(IOperation operation)
+        {
+            while (operation is IConversionOperation conversion)
+            {
+                operation = conversion.Operand;
+            }
+            return operation
+                is IFieldReferenceOperation
+                {
+                    Field: { Name: "Empty", ContainingType.SpecialType: SpecialType.System_String },
+                };
+        }
+
+        // the property of an interface that it implements (with
+        // [GProperty], as ReflectionExtensions.TryGetMatchingInterfacePropertyInfo())
+        static IPropertySymbol? InterfaceProperty(IPropertySymbol property, Context c)
+        {
+            foreach (var explicitImplementation in property.ExplicitInterfaceImplementations)
+            {
+                return explicitImplementation;
+            }
+            // (of a GType interface first: GLib overrides it by its name)
+            var ifaces = property.ContainingType.AllInterfaces.OrderBy(x =>
+                Context.Attribute(x.OriginalDefinition, c.GType) is null
+            );
+            foreach (var iface in ifaces)
+            {
+                foreach (var member in iface.GetMembers().OfType<IPropertySymbol>())
+                {
+                    // (or a property that overrides it: GetInterfaceMap()
+                    // has the override)
+                    var implementation =
+                        property.ContainingType.FindImplementationForInterfaceMember(member);
+                    if (Context.Attribute(member, c.GProperty) is null || implementation is null)
+                    {
+                        continue;
+                    }
+                    for (var p = property; p is not null; p = p.OverriddenProperty)
+                    {
+                        if (SymbolEqualityComparer.Default.Equals(implementation, p))
+                        {
+                            return member;
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
+        static void AnalyzeEvents(SymbolAnalysisContext ctx, Context c, INamedTypeSymbol type)
+        {
+            // the signal names of the parents (of the [GSignal] events of the
+            // classes defined in C# and of the proxies) and of the GType
+            // interfaces, which GLib refuses again (as signal_id_lookup()
+            // looks them up), as an override of one of their events
+            var names = new Dictionary<string, IEventSymbol>();
+            var others = new List<INamedTypeSymbol>();
+            for (var t = type.BaseType; t is not null; t = t.BaseType)
+            {
+                others.Add(t);
+            }
+            others.AddRange(
+                type.AllInterfaces.Where(x =>
+                    Context.Attribute(x.OriginalDefinition, c.GType) is not null
+                )
+            );
+            foreach (var t in others)
+            {
+                // (as GetEvents(): public, static ones too)
+                foreach (
+                    var @event in t.GetMembers()
+                        .OfType<IEventSymbol>()
+                        .Where(x => x.DeclaredAccessibility == Accessibility.Public)
+                )
+                {
+                    if (c.GSignalOf(@event) is AttributeData parentAttribute)
+                    {
+                        var parentName = SignalNameOf(@event, parentAttribute);
+                        if (!names.ContainsKey(parentName))
+                        {
+                            names.Add(parentName, @event);
+                        }
+                    }
+                }
+            }
+
+            foreach (var @event in type.GetMembers().OfType<IEventSymbol>())
+            {
+                var attribute = c.GSignalOf(@event);
+                if (attribute is null)
+                {
+                    continue;
+                }
+                // (with a field of its name, which the signal's closure gets:
+                // not partial, whose implementation has accessors)
+                var fieldLike = @event.DeclaringSyntaxReferences.Any(x =>
+                    x.GetSyntax(ctx.CancellationToken)
+                        is VariableDeclaratorSyntax
+                        {
+                            Parent.Parent: EventFieldDeclarationSyntax declaration,
+                        }
+                    && !declaration.Modifiers.Any(m => m.ValueText == "partial")
+                );
+                if (
+                    @event.DeclaredAccessibility != Accessibility.Public
+                    || @event.IsStatic
+                    || @event.IsAbstract
+                    || !fieldLike
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(SignalEvent, @event.Locations[0], @event.Name)
+                    );
+                    // (not registered if not public)
+                    if (@event.DeclaredAccessibility != Accessibility.Public)
+                    {
+                        continue;
+                    }
+                }
+
+                // (validated as it is, as Signal.ValidateName() does; then
+                // canonical)
+                var rawName =
+                    attribute.ConstructorArguments.FirstOrDefault().Value as string ?? @event.Name;
+                var name = SignalNameOf(@event, attribute);
+                if (!signalName.IsMatch(rawName))
+                {
+                    // (of its own [GSignal], or of the event that it overrides)
+                    var own = Context.Attribute(@event, c.GSignal) is not null;
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            SignalName,
+                            (
+                                own
+                                    ? attribute
+                                        .ApplicationSyntaxReference?.GetSyntax(
+                                            ctx.CancellationToken
+                                        )
+                                        .GetLocation()
+                                    : null
+                            ) ?? @event.Locations[0],
+                            rawName,
+                            @event.Name
+                        )
+                    );
+                }
+                else if (names.TryGetValue(name, out var first))
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            DuplicateSignalName,
+                            @event.Locations[0],
+                            @event.Name,
+                            name,
+                            first.ContainingType.Name + "." + first.Name
+                        )
+                    );
+                }
+                else
+                {
+                    names.Add(name, @event);
+                }
+
+                if (@event.Type is not INamedTypeSymbol { DelegateInvokeMethod: { } invoke })
+                {
+                    continue;
+                }
+                var types = new List<ITypeSymbol>();
+                if (invoke.RefKind != RefKind.None || !MapsToGType(invoke.ReturnType, c))
+                {
+                    types.Add(invoke.ReturnType);
+                }
+                types.AddRange(
+                    invoke
+                        .Parameters.Where(p => p.RefKind != RefKind.None || !MapsToGType(p.Type, c))
+                        .Select(p => p.Type)
+                );
+                foreach (var t in types)
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            SignalType,
+                            @event.Locations[0],
+                            @event.Name,
+                            t.ToDisplayString()
+                        )
+                    );
+                }
+            }
+        }
+
+        // (canonical, as GLib has it: GLib looks a signal up by it)
+        static string SignalNameOf(IEventSymbol @event, AttributeData attribute) =>
+            (
+                attribute.ConstructorArguments.FirstOrDefault().Value as string ?? @event.Name
+            ).Replace('_', '-');
+
+        // as ObjectClass.InitManagedClass(), which makes a ParamSpec of the
+        // fundamental GType of the property's type
+        static bool IsPropertyType(ITypeSymbol type, Context c)
+        {
+            switch (type.SpecialType)
+            {
+                case SpecialType.System_Boolean:
+                case SpecialType.System_SByte:
+                case SpecialType.System_Byte:
+                case SpecialType.System_Int32:
+                case SpecialType.System_UInt32:
+                case SpecialType.System_Int64:
+                case SpecialType.System_UInt64:
+                case SpecialType.System_Single:
+                case SpecialType.System_Double:
+                case SpecialType.System_String:
+                case SpecialType.System_IntPtr:
+                    return true;
+            }
+            if (type is not INamedTypeSymbol named)
+            {
+                return false;
+            }
+            var definition = named.OriginalDefinition;
+            if (GenericProxyBase(definition, c) is INamedTypeSymbol proxyBase)
+            {
+                return IsPropertyType(proxyBase, c);
+            }
+            if (propertyTypes.Contains(definition.ToDisplayString()))
+            {
+                return true;
+            }
+            if (c.InheritedGType(definition) is not null)
+            {
+                // (one without [GType] of its own has its parent's, inherited)
+                return true;
+            }
+            if (Context.Attribute(definition, c.GType) is null)
+            {
+                return false;
+            }
+            return definition.TypeKind switch
+            {
+                TypeKind.Enum => true,
+                TypeKind.Struct => true,
+                TypeKind.Class => c.IsObject(definition) || IsBoxed(definition, c),
+                _ => false,
+            };
+        }
+
+        // (a subclass of Boxed: its fundamental GType is GBoxed)
+        static bool IsBoxed(INamedTypeSymbol type, Context c)
+        {
+            for (var t = type.BaseType; t is not null; t = t.BaseType)
+            {
+                if (SymbolEqualityComparer.Default.Equals(t, c.Boxed))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // as TypeExtensions.ToGType(), which registers a type with [GType],
+        // and g_signal_newv() (not of an abstract value type)
+        static bool MapsToGType(ITypeSymbol type, Context c)
+        {
+            switch (type.SpecialType)
+            {
+                case SpecialType.System_Void:
+                case SpecialType.System_Boolean:
+                case SpecialType.System_SByte:
+                case SpecialType.System_Byte:
+                case SpecialType.System_Int32:
+                case SpecialType.System_UInt32:
+                case SpecialType.System_Int64:
+                case SpecialType.System_UInt64:
+                case SpecialType.System_Single:
+                case SpecialType.System_Double:
+                case SpecialType.System_String:
+                case SpecialType.System_IntPtr:
+                    return true;
+            }
+            if (type is not INamedTypeSymbol named)
+            {
+                // (arrays, pointers, type parameters)
+                return false;
+            }
+            if (
+                named.OriginalDefinition.SpecialType
+                    is SpecialType.System_Nullable_T
+                        or SpecialType.System_Enum
+                || SymbolEqualityComparer.Default.Equals(named.OriginalDefinition, c.Boxed)
+            )
+            {
+                // (Boxed has [GType] of the abstract GBoxed)
+                return false;
+            }
+            // (a subclass of Object without [GType] of its own has its
+            // parent's, which is inherited)
+            return mappedTypes.Contains(named.OriginalDefinition.ToDisplayString())
+                || Context.Attribute(named.OriginalDefinition, c.GType) is not null
+                || c.InheritedGType(named.OriginalDefinition) is not null
+                || GenericProxyBase(named.OriginalDefinition, c) is not null;
+        }
+
+        // the parent of a generic type without [GType] of its own (e.g.
+        // Strv<T>, of Strv), whose GType TypeExtensions.Register() gives it:
+        // of a proxy's [GType], inherited, not Boxed's
+        static INamedTypeSymbol? GenericProxyBase(INamedTypeSymbol definition, Context c) =>
+            definition.IsGenericType
+            && Context.Attribute(definition, c.GType) is null
+            && definition.BaseType?.OriginalDefinition is INamedTypeSymbol parent
+            && !SymbolEqualityComparer.Default.Equals(parent, c.Boxed)
+            && Context.Attribute(parent, c.GType) is AttributeData attribute
+            && IsProxy(attribute)
+                ? parent
+                : null;
+
+        // the GType names of the types with [GType] of a referenced
+        // assembly (to the names of the types), by the reference, which the
+        // compilations of a project share (as the IDE has them)
+        static readonly System.Runtime.CompilerServices.ConditionalWeakTable<
+            MetadataReference,
+            Dictionary<string, string>
+        > referenceNames = new();
+
+        static void ReportDuplicateNames(CompilationAnalysisContext ctx, Context c)
+        {
+            if (c.Names.IsEmpty)
+            {
+                return;
+            }
+            // (the names of the GTypes that GLib has: of the proxies of the
+            // compilation, and of the types with [GType] of the references
+            // that reference GISharp, which only they can have)
+            var own = new Dictionary<string, INamedTypeSymbol>();
+            AddProxies(
+                ctx.Compilation.Assembly.GlobalNamespace,
+                own,
+                c,
+                all: false,
+                ctx.CancellationToken
+            );
+            var proxies = own.ToDictionary(x => x.Key, x => x.Value.ToDisplayString());
+            var runtime = c.GType!.ContainingAssembly;
+            foreach (var reference in ctx.Compilation.References)
+            {
+                if (
+                    ctx.Compilation.GetAssemblyOrModuleSymbol(reference) is IAssemblySymbol assembly
+                    && (
+                        SymbolEqualityComparer.Default.Equals(assembly, runtime)
+                        || assembly.Modules.Any(m =>
+                            m.ReferencedAssemblySymbols.Any(x =>
+                                SymbolEqualityComparer.Default.Equals(x, runtime)
+                            )
+                        )
+                    )
+                )
+                {
+                    var names = referenceNames.GetValue(reference, _ =>
+                    {
+                        var found = new Dictionary<string, INamedTypeSymbol>();
+                        AddProxies(
+                            assembly.GlobalNamespace,
+                            found,
+                            c,
+                            all: true,
+                            ctx.CancellationToken
+                        );
+                        return found.ToDictionary(y => y.Key, y => y.Value.ToDisplayString());
+                    });
+                    foreach (var name in names)
+                    {
+                        if (!proxies.ContainsKey(name.Key))
+                        {
+                            proxies.Add(name.Key, name.Value);
+                        }
+                    }
+                }
+            }
+            foreach (var entry in c.Names)
+            {
+                if (proxies.TryGetValue(entry.Key, out var proxy))
+                {
+                    foreach (var (type, location) in entry.Value)
+                    {
+                        ctx.ReportDiagnostic(
+                            Diagnostic.Create(
+                                DuplicateGTypeName,
+                                location,
+                                entry.Key,
+                                type.ToDisplayString(),
+                                proxy
+                            )
+                        );
+                    }
+                    continue;
+                }
+                var types = entry
+                    .Value.OrderBy(x => x.Type.ToDisplayString(), System.StringComparer.Ordinal)
+                    .ToList();
+                if (types.Count < 2)
+                {
+                    continue;
+                }
+                foreach (var (type, location) in types)
+                {
+                    var other = types.First(x =>
+                        !SymbolEqualityComparer.Default.Equals(x.Type, type)
+                    );
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            DuplicateGTypeName,
+                            location,
+                            entry.Key,
+                            type.ToDisplayString(),
+                            other.Type.ToDisplayString()
+                        )
+                    );
+                }
+            }
+        }
+
+        // (of the proxies, or all the types with [GType])
+        static void AddProxies(
+            INamespaceOrTypeSymbol container,
+            Dictionary<string, INamedTypeSymbol> proxies,
+            Context c,
+            bool all,
+            System.Threading.CancellationToken cancellationToken
+        )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            foreach (var member in container.GetMembers())
+            {
+                if (member is INamespaceSymbol ns)
+                {
+                    AddProxies(ns, proxies, c, all, cancellationToken);
+                }
+                else if (member is INamedTypeSymbol type)
+                {
+                    if (
+                        Context.Attribute(type, c.GType) is AttributeData attribute
+                        && (IsProxy(attribute) || all)
+                        && GTypeName(type, attribute) is string name
+                        && !proxies.ContainsKey(name)
+                    )
+                    {
+                        proxies.Add(name, type);
+                    }
+                    AddProxies(type, proxies, c, all, cancellationToken);
+                }
+            }
+        }
+
+        static bool IsProxy(AttributeData attribute) =>
+            attribute.NamedArguments.Any(x =>
+                x.Key == "IsProxyForUnmanagedType" && x.Value.Value is true
+            );
+    }
+}

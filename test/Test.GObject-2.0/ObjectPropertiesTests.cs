@@ -466,10 +466,13 @@ namespace GISharp.Test.GObject
             static int Throw() => throw new InvalidOperationException("initializer");
         }
 
+        // (which the analyzer reports too)
+#pragma warning disable GI1101
         sealed class TestWithoutGType : Object
         {
             public TestWithoutGType()
                 : base(PropertyValues.Empty) { }
         }
+#pragma warning restore GI1101
     }
 }

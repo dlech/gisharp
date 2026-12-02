@@ -83,11 +83,14 @@ namespace GISharp.Test.Gtk
             }
         }
 
+        // (which the analyzer reports)
+#pragma warning disable GI1102
         [GType]
         sealed partial class TestWrongWindow : Window
         {
             public TestWrongWindow()
                 : base() { }
         }
+#pragma warning restore GI1102
     }
 }

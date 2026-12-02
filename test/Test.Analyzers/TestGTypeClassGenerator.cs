@@ -26,14 +26,20 @@ namespace GISharp.Test.Analyzers
             string source,
             bool documentation,
             params MetadataReference[] more
-        ) => Run(source, documentation, LanguageVersion.Latest, more);
+        ) => Run(source, documentation, LanguageVersion.Latest, more, rules: false);
+
+        // (and the diagnostics of GTypeRulesAnalyzer, which these tests leave
+        // out: e.g. their classes have names too short for a GType name)
+        internal static (string Source, Diagnostic[] Diagnostics) RunWithRules(string source) =>
+            Run(source, false, LanguageVersion.Latest, [], rules: true);
 
         // (of a language version)
         static (string Source, Diagnostic[] Diagnostics) Run(
             string source,
             bool documentation,
             LanguageVersion version,
-            MetadataReference[] more
+            MetadataReference[] more,
+            bool rules = false
         )
         {
             // (the framework and GISharp, which this project references)
@@ -70,10 +76,13 @@ namespace GISharp.Test.Analyzers
                 );
             var generated = string.Join("\n", output.SyntaxTrees.Skip(1).Select(x => x.ToString()));
             // (and of GTypeClassAnalyzer, which reports the generator's)
+            DiagnosticAnalyzer[] analyzers = rules
+                ? [new GTypeClassAnalyzer(), new GTypeRulesAnalyzer()]
+                : [new GTypeClassAnalyzer()];
             var all = diagnostics
                 .Concat(
                     output
-                        .WithAnalyzers([new GTypeClassAnalyzer()])
+                        .WithAnalyzers([.. analyzers])
                         .GetAllDiagnosticsAsync()
                         .GetAwaiter()
                         .GetResult()
