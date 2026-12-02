@@ -112,6 +112,153 @@ namespace GISharp.Test.GObject
             );
         }
 
+        [Test]
+        public void TestPropertyValuesWithValues()
+        {
+            var one = Object.PropertyValues.With(null, "a", 1);
+            one = Object.PropertyValues.With(one, "b", 2);
+            var more = Object.PropertyValues.With(null, "b", 3);
+            more = Object.PropertyValues.With(more, "c", 4);
+            // (b replaced, c added; one is not changed)
+            var all = Object.PropertyValues.With(one, more);
+            Assert.That(
+                ValuesOf(all),
+                Is.EqualTo(new (string, object?)[] { ("a", 1), ("b", 3), ("c", 4) })
+            );
+            Assert.That(ValuesOf(one), Is.EqualTo(new (string, object?)[] { ("a", 1), ("b", 2) }));
+            Assert.That(
+                ValuesOf(Object.PropertyValues.With(null, more)),
+                Is.EqualTo(ValuesOf(more))
+            );
+        }
+
+        static IReadOnlyList<(string Name, object? Value)> ValuesOf(Object.PropertyValues values) =>
+            (IReadOnlyList<(string Name, object? Value)>)
+                typeof(Object.PropertyValues)
+                    .GetProperty("Values", Instance | NonPublic)!
+                    .GetValue(values)!;
+
+        [Test]
+        public void TestPropertyDispatch()
+        {
+            // (as by the code of the source generator: GLib's set_property
+            // and get_property of the class call it, a property that it
+            // doesn't have is set by reflection)
+            using var obj = new TestDispatch();
+            obj.SetProperty("count", 3);
+            Assert.That(obj.Count, Is.EqualTo(3));
+            Assert.That(obj.GetProperty("count"), Is.EqualTo(3));
+            obj.SetProperty("other", "x");
+            Assert.That(obj.Other, Is.EqualTo("x"));
+            Assert.That(obj.GetProperty("other"), Is.EqualTo("x"));
+            Assert.That(
+                string.Join(", ", obj.Events),
+                Is.EqualTo("set count, get count, set other, get other")
+            );
+        }
+
+        [Test]
+        public void TestPropertyDispatchOfHidden()
+        {
+            // (a subclass without the code of the generator whose property
+            // hides one of its parent, which has it: the subclass's, by
+            // reflection, not the parent's, by its code)
+            using var obj = new TestHideB();
+            obj.SetProperty("count", 3);
+            Assert.That(obj.Count, Is.EqualTo(3));
+            Assert.That(((TestHideA)obj).Count, Is.Zero);
+            Assert.That(obj.GetProperty("count"), Is.EqualTo(3));
+        }
+
+        [GType]
+        class TestHideA : Object
+        {
+            [GProperty("count")]
+            public int Count { get; set; }
+
+            public TestHideA()
+                : base(PropertyValues.Empty) { }
+
+            public TestHideA(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+
+            protected override bool TrySetGProperty(string name, ref Value value)
+            {
+                switch (name)
+                {
+                    case "count":
+                        Count = value.Get<int>();
+                        return true;
+                }
+                return base.TrySetGProperty(name, ref value);
+            }
+
+            protected override bool TryGetGProperty(string name, ref Value value)
+            {
+                switch (name)
+                {
+                    case "count":
+                        value.Set(Count);
+                        return true;
+                }
+                return base.TryGetGProperty(name, ref value);
+            }
+        }
+
+        [GType]
+        sealed class TestHideB : TestHideA
+        {
+            [GProperty("count")]
+            public new int Count { get; set; }
+
+            public TestHideB() { }
+
+            public TestHideB(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+
+        [GType]
+        sealed class TestDispatch : Object
+        {
+            public List<string> Events { get; } = [];
+
+            [GProperty("count")]
+            public int Count { get; set; }
+
+            [GProperty("other")]
+            public string? Other { get; set; }
+
+            public TestDispatch()
+                : base(PropertyValues.Empty) { }
+
+            public TestDispatch(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+
+            protected override bool TrySetGProperty(string name, ref Value value)
+            {
+                Events.Add($"set {name}");
+                switch (name)
+                {
+                    case "count":
+                        Count = value.Get<int>();
+                        return true;
+                }
+                return base.TrySetGProperty(name, ref value);
+            }
+
+            protected override bool TryGetGProperty(string name, ref Value value)
+            {
+                Events.Add($"get {name}");
+                switch (name)
+                {
+                    case "count":
+                        value.Set(Count);
+                        return true;
+                }
+                return base.TryGetGProperty(name, ref value);
+            }
+        }
+
         [GType]
         sealed class TestObjectWithProperties : Object
         {

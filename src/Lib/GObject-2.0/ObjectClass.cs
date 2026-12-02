@@ -19,6 +19,34 @@ namespace GISharp.Lib.GObject
         // (managed type, GObject property name) -> property
         static readonly ConcurrentDictionary<(Type, string), PropertyInfo?> propertyInfos = new();
 
+        // (managed type, GObject property name, set) -> whether it is set
+        // (or got) by the generated code of the class that declares it
+        static readonly ConcurrentDictionary<(Type, string, bool), bool> generatedAccess = new();
+
+        /// <summary>
+        /// Gets whether a GObject property of an object of a type is set (or
+        /// got) by the code of the source generator: the class that declares
+        /// its managed property (the most derived one) has its own
+        /// TrySetGProperty() (or TryGetGProperty()). Else, its generated code
+        /// would be that of a parent (e.g. for a property of the same name
+        /// that the class hides), and it is set by reflection.
+        /// </summary>
+        static bool IsGeneratedAccess(Type type, string name, bool set) =>
+            generatedAccess.GetOrAdd((type, name, set), static key =>
+            {
+                var declaringType = TryGetPropertyInfo(key.Item1, key.Item2)?.DeclaringType;
+                if (declaringType is null || declaringType.IsInterface)
+                {
+                    return false;
+                }
+                var method = declaringType.GetMethod(
+                    key.Item3 ? "TrySetGProperty" : "TryGetGProperty",
+                    Instance | NonPublic,
+                    [typeof(string), typeof(Value).MakeByRefType()]
+                );
+                return method?.DeclaringType == declaringType;
+            });
+
         /// <summary>
         /// Gets the managed property of a type for a GObject property.
         /// </summary>
@@ -702,10 +730,19 @@ namespace GISharp.Lib.GObject
         {
             try
             {
-                var obj = Object.GetInstance((IntPtr)obj_, Transfer.None);
+                var obj = Object.GetInstance((IntPtr)obj_, Transfer.None)!;
                 var pspec = ParamSpec.GetInstance((IntPtr)pspec_, Transfer.None)!;
 
-                var propInfo = GetPropertyInfo(obj!.GetType(), pspec.Name);
+                // (by the code of the source generator, else by reflection)
+                var name = pspec.Name;
+                if (
+                    IsGeneratedAccess(obj.GetType(), name, set: true)
+                    && obj.TrySetGProperty(name, ref *value)
+                )
+                {
+                    return;
+                }
+                var propInfo = GetPropertyInfo(obj.GetType(), pspec.Name);
                 propInfo.SetValue(obj, value->Get(propInfo.PropertyType));
             }
             catch (Exception ex)
@@ -724,10 +761,19 @@ namespace GISharp.Lib.GObject
         {
             try
             {
-                var obj = Object.GetInstance((IntPtr)obj_, Transfer.None);
+                var obj = Object.GetInstance((IntPtr)obj_, Transfer.None)!;
                 var pspec = ParamSpec.GetInstance((IntPtr)pspec_, Transfer.None)!;
 
-                var propInfo = GetPropertyInfo(obj!.GetType(), pspec.Name);
+                // (by the code of the source generator, else by reflection)
+                var name = pspec.Name;
+                if (
+                    IsGeneratedAccess(obj.GetType(), name, set: false)
+                    && obj.TryGetGProperty(name, ref *value)
+                )
+                {
+                    return;
+                }
+                var propInfo = GetPropertyInfo(obj.GetType(), pspec.Name);
                 value->Set(propInfo.GetValue(obj));
             }
             catch (Exception ex)

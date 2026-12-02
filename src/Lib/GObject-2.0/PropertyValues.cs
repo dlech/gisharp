@@ -14,7 +14,7 @@ namespace GISharp.Lib.GObject
         /// (see <see cref="Object(PropertyValues)"/>).
         /// </summary>
         /// <remarks>
-        /// An instance is not changed: <see cref="With"/> returns a new one, so
+        /// An instance is not changed: <see cref="With(PropertyValues?, string, object?)"/> returns a new one, so
         /// copies of a <c>ConstructProperties</c> (a struct) don't share their values.
         /// </remarks>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -62,6 +62,27 @@ namespace GISharp.Lib.GObject
                 old.CopyTo(@new, 0);
                 @new[^1] = (name, value);
                 return new(@new);
+            }
+
+            /// <summary>
+            /// Gets <paramref name="values"/> with the values of
+            /// <paramref name="more"/>, as by <see cref="With(PropertyValues?, string, object?)"/>
+            /// for each (e.g. of a member of the <c>ConstructProperties</c> of a
+            /// class defined in C# that is one of its parent's).
+            /// </summary>
+            /// <param name="values">
+            /// the values so far (none if <c>null</c>), which are not changed
+            /// </param>
+            /// <param name="more">the values to add or replace</param>
+            public static PropertyValues With(PropertyValues? values, PropertyValues more)
+            {
+                ArgumentNullException.ThrowIfNull(more);
+                var ret = values ?? Empty;
+                foreach (var (name, value) in more.values)
+                {
+                    ret = With(ret, name, value);
+                }
+                return ret;
             }
         }
     }
