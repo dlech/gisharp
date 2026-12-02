@@ -173,9 +173,10 @@ namespace GISharp.CodeGen.Syntax
             where T : SyntaxNode =>
             node.WithLeadingTrivia(node.GetLeadingTrivia().Insert(0, EndOfLine("\n")));
 
-        // a class whose objects can be created with its ConstructProperties
-        static bool HasConstructProperties(this Class @class) =>
-            @class.IsObjectSubclass() && !@class.IsAbstract;
+        // a class with a ConstructProperties (an abstract one too, for the
+        // ConstructProperties of its subclasses that are defined in C#, which
+        // GISharp's source generator makes from it)
+        static bool HasConstructProperties(this Class @class) => @class.IsObjectSubclass();
 
         static IEnumerable<MemberDeclarationSyntax> GetPropertiesMembersCore(this Class @class)
         {
@@ -183,12 +184,9 @@ namespace GISharp.CodeGen.Syntax
             {
                 yield break;
             }
-            if (!@class.IsAbstract)
+            foreach (var member in @class.GetConstructPropertiesMembers())
             {
-                foreach (var member in @class.GetConstructPropertiesMembers())
-                {
-                    yield return member;
-                }
+                yield return member;
             }
 
             // (for the public one and those of subclasses; below any other
@@ -280,13 +278,16 @@ namespace GISharp.CodeGen.Syntax
                     break;
                 }
             }
+            var of = @class.IsAbstract
+                ? $@"a new object of a subclass of <see cref=""{@class.ManagedName}""/>"
+                : $@"a new <see cref=""{@class.ManagedName}""/>";
             yield return StructDeclaration("ConstructProperties")
                 .WithModifiers(structModifiers)
                 .WithMembers(List(members.Select(WithLeadingNewLine)))
                 .WithLeadingTrivia(
                     ParseLeadingTrivia(
                         $@"/// <summary>
-                        /// The properties of a new <see cref=""{@class.ManagedName}""/>,
+                        /// The properties of {of},
                         /// which it is created with: construct-only properties, which can't
                         /// be set later, and any other that can be set.
                         /// </summary>
@@ -294,6 +295,11 @@ namespace GISharp.CodeGen.Syntax
                     )
                 );
 
+            if (@class.IsAbstract)
+            {
+                // (a subclass defined in C# has its own, with these members)
+                yield break;
+            }
             yield return ParseMemberDeclaration(
                 $$"""
                 /// <summary>

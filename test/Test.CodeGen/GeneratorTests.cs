@@ -2015,11 +2015,13 @@ namespace GISharp.Test.CodeGen
                 )
             );
 
-            // an abstract class: no struct (it can't be created), only the
-            // constructor for subclasses, whose struct has its properties and
-            // hides none
+            // an abstract class: a struct (for its subclasses defined in C#),
+            // but no constructor that takes it (it can't be created), only the
+            // constructor for subclasses, whose struct has its properties too
             var shape = members("Shape");
-            Assert.That(shape, Does.Not.Contain("ConstructProperties"));
+            Assert.That(shape, Does.Contain(strip("public struct ConstructProperties")));
+            Assert.That(shape, Does.Contain(strip("public string? Color { init =>")));
+            Assert.That(shape, Does.Not.Contain(strip("Shape(ConstructProperties properties)")));
             Assert.That(
                 shape,
                 Does.Contain(
@@ -2029,7 +2031,7 @@ namespace GISharp.Test.CodeGen
                 )
             );
             var square = members("Square");
-            Assert.That(square, Does.Contain(strip("public struct ConstructProperties")));
+            Assert.That(square, Does.Contain(strip("public new struct ConstructProperties")));
             Assert.That(square, Does.Contain(strip("public string? Color { init =>")));
         }
 
