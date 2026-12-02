@@ -205,6 +205,18 @@ namespace GISharp.Lib.GObject
             GMarshal.PopUnhandledException();
         }
 
+        // The ownership of the reference of a new object (of g_object_new()):
+        // of a GInitiallyUnowned, either its floating reference or one that
+        // the object keeps itself (e.g. a GtkWindow sinks its own in its
+        // init, which GTK keeps until it is destroyed: gtk_window_new() is
+        // transfer none), so not the caller's, which takes one of its own
+        // (g_object_ref_sink()); of another object, the caller's.
+        static Transfer GetOwnershipOfNew(UnmanagedStruct* handle)
+        {
+            var gtype = ((TypeInstance.UnmanagedStruct*)handle)->GClass->GType;
+            return gtype.IsA(typeof(InitiallyUnowned).ToGType()) ? Transfer.None : Transfer.Full;
+        }
+
         /// <summary>
         /// Used when construction fails before this proxy owns anything, so
         /// that the finalizer does not tear down another proxy's state.
@@ -776,8 +788,7 @@ namespace GISharp.Lib.GObject
             where T : Object
         {
             var handle = New<T>(parameters);
-            // Could also test if type is IntiallyUnowned
-            var ownership = g_object_is_floating(handle).IsTrue() ? Transfer.None : Transfer.Full;
+            var ownership = GetOwnershipOfNew(handle);
             var instance = GetInstance<T>((IntPtr)handle, ownership)!;
 
             return instance;
