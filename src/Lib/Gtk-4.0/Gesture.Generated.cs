@@ -46,6 +46,60 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new object of a subclass of <see cref="Gesture"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public new struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The number of touch points that trigger
+            /// recognition on this gesture.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public uint NPoints { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "n-points", value); }
+
+            /// <summary>
+            /// The name for this controller, typically used for debugging purposes.
+            /// </summary>
+            public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
+
+            /// <summary>
+            /// The limit for which events this controller will handle.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <see cref="PropagationLimit.SameNative"/>.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.PropagationLimit PropagationLimit { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-limit", value); }
+
+            /// <summary>
+            /// The propagation phase at which this controller will handle events.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is <see cref="PropagationPhase.Bubble"/>.
+            /// </para>
+            /// </remarks>
+            public GISharp.Lib.Gtk.PropagationPhase PropagationPhase { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-phase", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
         /// Creates a new object of this class with properties.
         /// </summary>
         /// <param name="properties">

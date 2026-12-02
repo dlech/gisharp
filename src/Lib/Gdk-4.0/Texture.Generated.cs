@@ -39,6 +39,44 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <summary>
+        /// The properties of a new object of a subclass of <see cref="Texture"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The height of the texture, in pixels.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public int Height { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "height", value); }
+
+            /// <summary>
+            /// The width of the texture, in pixels.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public int Width { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "width", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
         /// Creates a new object of this class with properties.
         /// </summary>
         /// <param name="properties">

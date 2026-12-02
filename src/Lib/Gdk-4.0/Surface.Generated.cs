@@ -59,6 +59,34 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <summary>
+        /// The properties of a new object of a subclass of <see cref="Surface"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The mouse pointer for the `GdkSurface`.
+            /// </summary>
+            public GISharp.Lib.Gdk.Cursor? Cursor { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cursor", value); }
+
+            /// <summary>
+            /// The `GdkDisplay` connection of the surface.
+            /// </summary>
+            public GISharp.Lib.Gdk.Display? Display { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "display", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
         /// Creates a new object of this class with properties.
         /// </summary>
         /// <param name="properties">

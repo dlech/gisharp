@@ -53,6 +53,49 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <summary>
+        /// The properties of a new object of a subclass of <see cref="Drag"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The possible actions of this drag.
+            /// </summary>
+            public GISharp.Lib.Gdk.DragAction Actions { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "actions", value); }
+
+            /// <summary>
+            /// The `GdkContentProvider`.
+            /// </summary>
+            public GISharp.Lib.Gdk.ContentProvider? Content { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "content", value); }
+
+            /// <summary>
+            /// The possible formats that the drag can provide its data in.
+            /// </summary>
+            public GISharp.Lib.Gdk.ContentFormats? Formats { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "formats", value); }
+
+            /// <summary>
+            /// The currently selected action of the drag.
+            /// </summary>
+            public GISharp.Lib.Gdk.DragAction SelectedAction { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "selected-action", value); }
+
+            /// <summary>
+            /// The surface where the drag originates.
+            /// </summary>
+            public GISharp.Lib.Gdk.Surface? Surface { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "surface", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
         /// Creates a new object of this class with properties.
         /// </summary>
         /// <param name="properties">

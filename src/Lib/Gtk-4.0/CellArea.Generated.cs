@@ -62,6 +62,29 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new object of a subclass of <see cref="CellArea"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public new struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The cell in the area that currently has focus
+            /// </summary>
+            public GISharp.Lib.Gtk.CellRenderer? FocusCell { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "focus-cell", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
         /// Creates a new object of this class with properties.
         /// </summary>
         /// <param name="properties">

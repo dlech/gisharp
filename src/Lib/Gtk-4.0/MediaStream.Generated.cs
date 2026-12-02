@@ -83,6 +83,49 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// The properties of a new object of a subclass of <see cref="MediaStream"/>,
+        /// which it is created with: construct-only properties, which can't
+        /// be set later, and any other that can be set.
+        /// </summary>
+        public struct ConstructProperties
+        {
+            GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// Try to restart the media from the beginning once it ended.
+            /// </summary>
+            public bool Loop { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "loop", value); }
+
+            /// <summary>
+            /// Whether the audio stream should be muted.
+            /// </summary>
+            public bool Muted { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "muted", value); }
+
+            /// <summary>
+            /// Whether the stream is currently playing.
+            /// </summary>
+            public bool Playing { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "playing", value); }
+
+            /// <summary>
+            /// Volume of the audio stream.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is 1.
+            /// </para>
+            /// </remarks>
+            public double Volume { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "volume", value); }
+
+            /// <summary>
+            /// Gets the values of the members that were set, for the
+            /// constructors.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+            public readonly GISharp.Lib.GObject.Object.PropertyValues GetValues() =>
+                values ?? GISharp.Lib.GObject.Object.PropertyValues.Empty;
+        }
+
+        /// <summary>
         /// Creates a new object of this class with properties.
         /// </summary>
         /// <param name="properties">

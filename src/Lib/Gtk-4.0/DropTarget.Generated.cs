@@ -62,7 +62,7 @@ namespace GISharp.Lib.Gtk
         /// which it is created with: construct-only properties, which can't
         /// be set later, and any other that can be set.
         /// </summary>
-        public struct ConstructProperties
+        public new struct ConstructProperties
         {
             GISharp.Lib.GObject.Object.PropertyValues? values;
 
