@@ -238,7 +238,7 @@ namespace GISharp.Lib.GObject
         // init, which GTK keeps until it is destroyed: gtk_window_new() is
         // transfer none), so not the caller's, which takes one of its own
         // (g_object_ref_sink()); of another object, the caller's.
-        static Transfer GetOwnershipOfNew(UnmanagedStruct* handle)
+        internal static Transfer GetOwnershipOfNew(UnmanagedStruct* handle)
         {
             var gtype = ((TypeInstance.UnmanagedStruct*)handle)->GClass->GType;
             return gtype.IsA(typeof(InitiallyUnowned).ToGType()) ? Transfer.None : Transfer.Full;
@@ -250,7 +250,7 @@ namespace GISharp.Lib.GObject
         // reference is not the caller's, e.g. that a GtkWindow keeps itself
         // until it is destroyed (gtk_window_destroy(), which is GTK's), is
         // left alone.
-        static void ReleaseNew(UnmanagedStruct* handle, Transfer ownership)
+        internal static void ReleaseNew(UnmanagedStruct* handle, Transfer ownership)
         {
             if (ownership != Transfer.None)
             {

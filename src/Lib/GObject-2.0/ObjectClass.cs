@@ -633,6 +633,7 @@ namespace GISharp.Lib.GObject
             ObjectConstructParam* constructProperties_
         )
         {
+            Object.UnmanagedStruct* handle_ = null;
             try
             {
                 // find the first unmanaged type ancestor (indicated by not having
@@ -655,7 +656,7 @@ namespace GISharp.Lib.GObject
                 }
                 // with the construct properties (e.g. the name of a
                 // GThemedIcon), which the unmanaged ancestor sets
-                var handle_ = parentClass->Constructor(
+                handle_ = parentClass->Constructor(
                     type_,
                     nConstructProperties_,
                     constructProperties_
@@ -671,6 +672,21 @@ namespace GISharp.Lib.GObject
             }
             catch (Exception ex)
             {
+                // (its C# object can't be made, e.g. an initializer threw:
+                // GLib gets NULL, so the new object is released here, not
+                // left with nothing that can free it; before the exception
+                // is pushed, which GLib calls on the way would pop)
+                if (handle_ is not null)
+                {
+                    try
+                    {
+                        Object.ReleaseNew(handle_, Object.GetOwnershipOfNew(handle_));
+                    }
+                    catch (Exception releaseEx)
+                    {
+                        ex = new AggregateException(ex, releaseEx);
+                    }
+                }
                 GMarshal.PushUnhandledException(ex);
                 return default;
             }
