@@ -1,23 +1,5 @@
 <declaration>
 
-<member name='FileFilter.MimeTypes'>
-<summary>
-The MIME types that this filter matches.
-</summary>
-</member>
-
-<member name='FileFilter.Patterns'>
-<summary>
-The patterns that this filter matches.
-</summary>
-</member>
-
-<member name='FileFilter.Suffixes'>
-<summary>
-The suffixes that this filter matches.
-</summary>
-</member>
-
 <member name='FileFilter.Attributes'>
 <summary>
 Gets the attributes that need to be filled in for the `GFileInfo`

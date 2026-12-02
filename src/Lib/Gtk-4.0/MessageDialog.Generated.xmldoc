@@ -3,12 +3,6 @@
 <member name='UnmanagedStruct.ParentInstance'>
 </member>
 
-<member name='MessageDialog.Buttons'>
-<summary>
-Set of buttons to display on the dialog.
-</summary>
-</member>
-
 <member name='MessageDialog.MessageType'>
 <summary>
 The type of the message.

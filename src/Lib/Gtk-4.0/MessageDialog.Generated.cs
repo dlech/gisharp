@@ -24,11 +24,6 @@ namespace GISharp.Lib.Gtk
 #pragma warning restore CS0169, CS0414, CS0649
         }
 
-        /// <include file="MessageDialog.xmldoc" path="declaration/member[@name='MessageDialog.Buttons']/*" />
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        [GISharp.Runtime.GPropertyAttribute("buttons", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.Gtk.ButtonsType Buttons { set => SetProperty("buttons", value); }
-
         /// <include file="MessageDialog.xmldoc" path="declaration/member[@name='MessageDialog.MessageType']/*" />
         [GISharp.Runtime.GPropertyAttribute("message-type", Construct = GISharp.Runtime.GPropertyConstruct.Yes)]
         public GISharp.Lib.Gtk.MessageType MessageType { get => (GISharp.Lib.Gtk.MessageType)GetProperty("message-type")!; set => SetProperty("message-type", value); }

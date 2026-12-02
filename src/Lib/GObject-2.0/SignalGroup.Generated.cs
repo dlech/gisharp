@@ -26,7 +26,7 @@ namespace GISharp.Lib.GObject
         /// <include file="SignalGroup.xmldoc" path="declaration/member[@name='SignalGroup.TargetType']/*" />
         [GISharp.Runtime.SinceAttribute("2.72")]
         [GISharp.Runtime.GPropertyAttribute("target-type", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Runtime.GType TargetType { get => (GISharp.Runtime.GType)GetProperty("target-type")!; set => SetProperty("target-type", value); }
+        public GISharp.Runtime.GType TargetType { get => (GISharp.Runtime.GType)GetProperty("target-type")!; }
 
         /// <summary>
         /// For internal runtime use only.

@@ -28,7 +28,7 @@ namespace GISharp.Lib.Gtk
         [System.ObsoleteAttribute("Use [class@Gtk.Window] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GPropertyAttribute("use-header-bar", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public int UseHeaderBar { get => (int)GetProperty("use-header-bar")!; set => SetProperty("use-header-bar", value); }
+        public int UseHeaderBar { get => (int)GetProperty("use-header-bar")!; }
 
         /// <include file="Dialog.xmldoc" path="declaration/member[@name='Dialog.ContentArea']/*" />
         [System.ObsoleteAttribute("Use [class@Gtk.Window] instead")]

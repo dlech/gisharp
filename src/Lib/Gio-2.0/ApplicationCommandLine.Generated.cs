@@ -25,24 +25,6 @@ namespace GISharp.Lib.Gio
 #pragma warning restore CS0169, CS0414, CS0649
         }
 
-        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.Arguments_']/*" />
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GPropertyAttribute("arguments", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.GLib.Variant? Arguments_ { set => SetProperty("arguments", value); }
-
-        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.Options_']/*" />
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GPropertyAttribute("options", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.GLib.Variant? Options_ { set => SetProperty("options", value); }
-
-        /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.PlatformData_']/*" />
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GPropertyAttribute("platform-data", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.GLib.Variant? PlatformData_ { set => SetProperty("platform-data", value); }
-
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.Arguments']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
         public GISharp.Runtime.CPtrArray<GISharp.Runtime.Filename> Arguments { get => GetArguments(); }

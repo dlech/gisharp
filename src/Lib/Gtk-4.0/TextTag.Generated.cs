@@ -176,7 +176,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.Name']/*" />
         [GISharp.Runtime.GPropertyAttribute("name", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public string? Name { get => (string?)GetProperty("name")!; set => SetProperty("name", value); }
+        public string? Name { get => (string?)GetProperty("name")!; }
 
         /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.OverlineRgba']/*" />
         [GISharp.Runtime.GPropertyAttribute("overline-rgba")]

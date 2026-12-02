@@ -21,7 +21,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="TreeViewColumn.xmldoc" path="declaration/member[@name='TreeViewColumn.CellArea']/*" />
         [GISharp.Runtime.GPropertyAttribute("cell-area", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.Gtk.CellArea? CellArea { get => (GISharp.Lib.Gtk.CellArea?)GetProperty("cell-area")!; set => SetProperty("cell-area", value); }
+        public GISharp.Lib.Gtk.CellArea? CellArea { get => (GISharp.Lib.Gtk.CellArea?)GetProperty("cell-area")!; }
 
         /// <include file="TreeViewColumn.xmldoc" path="declaration/member[@name='TreeViewColumn.Alignment']/*" />
         [System.ObsoleteAttribute("Use GtkColumnView instead")]

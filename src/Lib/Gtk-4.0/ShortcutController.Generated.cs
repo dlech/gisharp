@@ -23,11 +23,6 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("item-type")]
         public GISharp.Runtime.GType ItemType { get => (GISharp.Runtime.GType)GetProperty("item-type")!; }
 
-        /// <include file="ShortcutController.xmldoc" path="declaration/member[@name='ShortcutController.Model']/*" />
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        [GISharp.Runtime.GPropertyAttribute("model", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.Gio.IListModel? Model { set => SetProperty("model", value); }
-
         /// <include file="ShortcutController.xmldoc" path="declaration/member[@name='ShortcutController.NItems']/*" />
         [GISharp.Runtime.SinceAttribute("4.8")]
         [GISharp.Runtime.GPropertyAttribute("n-items")]

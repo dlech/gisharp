@@ -1,11 +1,5 @@
 <declaration>
 
-<member name='ThemedIcon.Name'>
-<summary>
-The icon name.
-</summary>
-</member>
-
 <member name='ThemedIcon.UseDefaultFallbacks'>
 <summary>
 Whether to use the default fallbacks found by shortening the icon name

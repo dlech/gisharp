@@ -6,15 +6,6 @@
 <member name='UnmanagedStruct.Priv'>
 </member>
 
-<member name='ApplicationCommandLine.Arguments_'>
-</member>
-
-<member name='ApplicationCommandLine.Options_'>
-</member>
-
-<member name='ApplicationCommandLine.PlatformData_'>
-</member>
-
 <member name='ApplicationCommandLine.Arguments'>
 <summary>
 Gets the list of arguments that was passed on the command line.

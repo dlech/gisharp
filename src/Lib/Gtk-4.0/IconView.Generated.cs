@@ -21,7 +21,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="IconView.xmldoc" path="declaration/member[@name='IconView.CellArea']/*" />
         [GISharp.Runtime.GPropertyAttribute("cell-area", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.Gtk.CellArea? CellArea { get => (GISharp.Lib.Gtk.CellArea?)GetProperty("cell-area")!; set => SetProperty("cell-area", value); }
+        public GISharp.Lib.Gtk.CellArea? CellArea { get => (GISharp.Lib.Gtk.CellArea?)GetProperty("cell-area")!; }
 
         /// <include file="IconView.xmldoc" path="declaration/member[@name='IconView.ActivateOnSingleClick']/*" />
         [System.ObsoleteAttribute("Use [class@Gtk.GridView] instead")]

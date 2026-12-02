@@ -6,12 +6,6 @@ The type of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListM
 </summary>
 </member>
 
-<member name='ShortcutController.Model'>
-<summary>
-A list model to take shortcuts from.
-</summary>
-</member>
-
 <member name='ShortcutController.NItems'>
 <summary>
 The number of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>.

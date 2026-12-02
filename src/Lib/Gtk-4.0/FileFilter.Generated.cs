@@ -17,24 +17,6 @@ namespace GISharp.Lib.Gtk
         {
         }
 
-        /// <include file="FileFilter.xmldoc" path="declaration/member[@name='FileFilter.MimeTypes']/*" />
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        [GISharp.Runtime.SinceAttribute("4.10")]
-        [GISharp.Runtime.GPropertyAttribute("mime-types", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Runtime.CPtrArray? MimeTypes { set => SetProperty("mime-types", value); }
-
-        /// <include file="FileFilter.xmldoc" path="declaration/member[@name='FileFilter.Patterns']/*" />
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        [GISharp.Runtime.SinceAttribute("4.10")]
-        [GISharp.Runtime.GPropertyAttribute("patterns", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Runtime.CPtrArray? Patterns { set => SetProperty("patterns", value); }
-
-        /// <include file="FileFilter.xmldoc" path="declaration/member[@name='FileFilter.Suffixes']/*" />
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        [GISharp.Runtime.SinceAttribute("4.10")]
-        [GISharp.Runtime.GPropertyAttribute("suffixes", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Runtime.CPtrArray? Suffixes { set => SetProperty("suffixes", value); }
-
         /// <include file="FileFilter.xmldoc" path="declaration/member[@name='FileFilter.Attributes']/*" />
         public GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> Attributes { get => GetAttributes(); }
 

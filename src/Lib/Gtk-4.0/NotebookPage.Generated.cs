@@ -23,7 +23,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="NotebookPage.xmldoc" path="declaration/member[@name='NotebookPage.Menu']/*" />
         [GISharp.Runtime.GPropertyAttribute("menu", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.Gtk.Widget? Menu { get => (GISharp.Lib.Gtk.Widget?)GetProperty("menu")!; set => SetProperty("menu", value); }
+        public GISharp.Lib.Gtk.Widget? Menu { get => (GISharp.Lib.Gtk.Widget?)GetProperty("menu")!; }
 
         /// <include file="NotebookPage.xmldoc" path="declaration/member[@name='NotebookPage.MenuLabel']/*" />
         [GISharp.Runtime.GPropertyAttribute("menu-label")]
@@ -39,7 +39,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="NotebookPage.xmldoc" path="declaration/member[@name='NotebookPage.Tab']/*" />
         [GISharp.Runtime.GPropertyAttribute("tab", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.Gtk.Widget? Tab { get => (GISharp.Lib.Gtk.Widget?)GetProperty("tab")!; set => SetProperty("tab", value); }
+        public GISharp.Lib.Gtk.Widget? Tab { get => (GISharp.Lib.Gtk.Widget?)GetProperty("tab")!; }
 
         /// <include file="NotebookPage.xmldoc" path="declaration/member[@name='NotebookPage.TabExpand']/*" />
         [GISharp.Runtime.GPropertyAttribute("tab-expand")]

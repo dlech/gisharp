@@ -29,34 +29,11 @@ the action once it has been added to a <see cref="IActionMap"/>.
 </summary>
 </member>
 
-<member name='PropertyAction.Object'>
-<summary>
-The object to wrap a property on.
-</summary>
-<remarks>
-<para>
-The object must be a non-<c>null</c> #GObject with properties.
-</para>
-</remarks>
-</member>
-
 <member name='PropertyAction.ParameterType'>
 <summary>
 The type of the parameter that must be given when activating the
 action.
 </summary>
-</member>
-
-<member name='PropertyAction.PropertyName'>
-<summary>
-The name of the property to wrap on the object.
-</summary>
-<remarks>
-<para>
-The property must exist on the passed-in object and it must be
-readable and writable (and not construct-only).
-</para>
-</remarks>
 </member>
 
 <member name='PropertyAction.State'>

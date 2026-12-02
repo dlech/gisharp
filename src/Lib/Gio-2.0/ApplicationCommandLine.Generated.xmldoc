@@ -6,25 +6,6 @@
 <member name='UnmanagedStruct.Priv'>
 </member>
 
-<member name='ApplicationCommandLine.Arguments_'>
-<summary>
-The commandline that caused this <see cref="Application.CommandLineSignal"/>
-signal emission.
-</summary>
-</member>
-
-<member name='ApplicationCommandLine.Options_'>
-<summary>
-The options sent along with the commandline.
-</summary>
-</member>
-
-<member name='ApplicationCommandLine.PlatformData_'>
-<summary>
-Platform-specific data for the commandline.
-</summary>
-</member>
-
 <member name='ApplicationCommandLine.Arguments'>
 <summary>
 Gets the list of arguments that was passed on the command line.

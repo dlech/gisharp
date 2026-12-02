@@ -26,29 +26,17 @@ namespace GISharp.Lib.Gio
         /// <include file="PropertyAction.xmldoc" path="declaration/member[@name='PropertyAction.InvertBoolean']/*" />
         [GISharp.Runtime.SinceAttribute("2.46")]
         [GISharp.Runtime.GPropertyAttribute("invert-boolean", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public bool InvertBoolean { get => (bool)GetProperty("invert-boolean")!; set => SetProperty("invert-boolean", value); }
+        public bool InvertBoolean { get => (bool)GetProperty("invert-boolean")!; }
 
         /// <include file="PropertyAction.xmldoc" path="declaration/member[@name='PropertyAction.Name']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         [GISharp.Runtime.GPropertyAttribute("name", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public string? Name { get => (string?)GetProperty("name")!; set => SetProperty("name", value); }
-
-        /// <include file="PropertyAction.xmldoc" path="declaration/member[@name='PropertyAction.Object']/*" />
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        [GISharp.Runtime.SinceAttribute("2.38")]
-        [GISharp.Runtime.GPropertyAttribute("object", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.GObject.Object? Object { set => SetProperty("object", value); }
+        public string? Name { get => (string?)GetProperty("name")!; }
 
         /// <include file="PropertyAction.xmldoc" path="declaration/member[@name='PropertyAction.ParameterType']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]
         [GISharp.Runtime.GPropertyAttribute("parameter-type")]
         public GISharp.Lib.GLib.VariantType? ParameterType { get => (GISharp.Lib.GLib.VariantType?)GetProperty("parameter-type")!; }
-
-        /// <include file="PropertyAction.xmldoc" path="declaration/member[@name='PropertyAction.PropertyName']/*" />
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
-        [GISharp.Runtime.SinceAttribute("2.38")]
-        [GISharp.Runtime.GPropertyAttribute("property-name", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public string? PropertyName { set => SetProperty("property-name", value); }
 
         /// <include file="PropertyAction.xmldoc" path="declaration/member[@name='PropertyAction.State']/*" />
         [GISharp.Runtime.SinceAttribute("2.38")]

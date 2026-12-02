@@ -20,7 +20,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.NPoints']/*" />
         [GISharp.Runtime.GPropertyAttribute("n-points", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public uint NPoints { get => (uint)GetProperty("n-points")!; set => SetProperty("n-points", value); }
+        public uint NPoints { get => (uint)GetProperty("n-points")!; }
 
         /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.Group']/*" />
         public GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Gesture> Group { get => GetGroup(); }

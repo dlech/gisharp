@@ -21,7 +21,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="EntryCompletion.xmldoc" path="declaration/member[@name='EntryCompletion.CellArea']/*" />
         [GISharp.Runtime.GPropertyAttribute("cell-area", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
-        public GISharp.Lib.Gtk.CellArea? CellArea { get => (GISharp.Lib.Gtk.CellArea?)GetProperty("cell-area")!; set => SetProperty("cell-area", value); }
+        public GISharp.Lib.Gtk.CellArea? CellArea { get => (GISharp.Lib.Gtk.CellArea?)GetProperty("cell-area")!; }
 
         /// <include file="EntryCompletion.xmldoc" path="declaration/member[@name='EntryCompletion.CompletionPrefix']/*" />
         [System.ObsoleteAttribute("GtkEntryCompletion will be removed in GTK 5.")]
