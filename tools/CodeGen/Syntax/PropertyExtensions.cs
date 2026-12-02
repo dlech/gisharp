@@ -43,7 +43,9 @@ namespace GISharp.CodeGen.Syntax
                 syntax = syntax.AddAccessorListAccessors(getAccessor);
             }
 
-            if (property.IsWriteable)
+            // (not a construct-only one, which can only be set when the object
+            // is created: GLib refuses it after that, with a critical)
+            if (property.IsWriteable && !property.IsConstructOnly)
             {
                 var setAccessor = AccessorDeclaration(SetAccessorDeclaration)
                     .WithExpressionBody(ArrowExpressionClause(property.GetSetExpression()))
@@ -56,19 +58,7 @@ namespace GISharp.CodeGen.Syntax
 
         static SyntaxList<AttributeListSyntax> GetAttributeLists(this Property property)
         {
-            var list = property.GetCommonAttributeLists();
-
-            if (!property.IsReadable && property.IsConstructOnly)
-            {
-                var arg = ParseExpression(
-                    $"{typeof(EditorBrowsableState)}.{nameof(EditorBrowsableState.Never)}"
-                );
-                var attr = Attribute(ParseName(typeof(EditorBrowsableAttribute).ToString()))
-                    .AddArgumentListArguments(AttributeArgument(arg));
-                list = list.Insert(0, AttributeList().AddAttributes(attr));
-            }
-
-            return list;
+            return property.GetCommonAttributeLists();
         }
 
         static ExpressionSyntax GetGetExpression(this Property property, TypeSyntax type)
@@ -243,6 +233,11 @@ namespace GISharp.CodeGen.Syntax
                 if (property.IsMerged)
                 {
                     // declared as the managed property of its getter
+                    continue;
+                }
+                if (!forInterface && property.IsConstructOnly && !property.IsReadable)
+                {
+                    // nothing it could do after the object is created
                     continue;
                 }
                 try

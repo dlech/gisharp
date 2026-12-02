@@ -386,6 +386,9 @@ namespace GISharp.Test.CodeGen
                       </method>
                       <property name="has-focus" transfer-ownership="none" getter="has_focus"><type name="gboolean"/></property>
                       <property name="formats" transfer-ownership="none" getter="ref_formats"><type name="gint"/></property>
+                      <!-- construct-only properties, readable and not -->
+                      <property name="label" writable="1" construct-only="1" transfer-ownership="none"><type name="utf8"/></property>
+                      <property name="seed" readable="0" writable="1" construct-only="1" transfer-ownership="none"><type name="gint"/></property>
                       <!-- a caller-allocated out parameter of a boxed type -->
                       <method name="get_rgba" c:identifier="test_texture_get_rgba">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
@@ -938,6 +941,20 @@ namespace GISharp.Test.CodeGen
                 method.ReturnValue.GetSpecializedManagedType(),
                 Is.EqualTo("System.ReadOnlySpan<int>")
             );
+        }
+
+        [Test]
+        public void TestConstructOnlyProperty()
+        {
+            var ns = NewNamespace();
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var members = strip(Normalize(texture.GetClassMembers()));
+            // (no setter, which GLib refuses after the object is created)
+            Assert.That(members, Does.Contain(strip("public string? Label { get =>")));
+            Assert.That(members, Does.Not.Contain(strip("SetProperty(\"label\"")));
+            // (and nothing for one that is not readable)
+            Assert.That(members, Does.Not.Contain("\"seed\""));
         }
 
         [Test]
