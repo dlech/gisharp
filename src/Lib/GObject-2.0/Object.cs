@@ -21,7 +21,7 @@ namespace GISharp.Lib.GObject
         static readonly Quark toggleRefGCHandleQuark = Quark.FromString(
             "gisharp-gobject-toggle-ref-gc-handle-quark"
         );
-        readonly delegate* unmanaged[Cdecl]<
+        delegate* unmanaged[Cdecl]<
             IntPtr,
             UnmanagedStruct*,
             Runtime.Boolean,
@@ -29,8 +29,9 @@ namespace GISharp.Lib.GObject
 
         uint RefCount => ((UnmanagedStruct*)UnsafeHandle)->RefCount;
 
-        readonly ObjectClass objectClass;
-        readonly ObjectClass? parentObjectClass;
+        // (set by Initialize(), which every constructor calls)
+        ObjectClass objectClass = null!;
+        ObjectClass? parentObjectClass;
 
         // Lifetime management (toggle reference):
         //
@@ -108,6 +109,13 @@ namespace GISharp.Lib.GObject
                 constructingView = null;
             }
 
+            Initialize(handle, ownership, owner);
+        }
+
+        // attaches this proxy to the object of handle (or makes it a view of
+        // owner), for the constructors
+        void Initialize(IntPtr handle, Transfer ownership, Object? owner)
+        {
             // Finish initializing before this proxy can be found by other threads.
             try
             {
@@ -740,37 +748,64 @@ namespace GISharp.Lib.GObject
         private static UnmanagedStruct* New<T>(params object[] parameters)
             where T : Object
         {
-            var gtype = typeof(T).ToGType();
-            var nParameters = parameters.Length / 2;
+            if (parameters.Length % 2 != 0)
+            {
+                throw new ArgumentException("Expecting names and values", nameof(parameters));
+            }
+            var values = new System.Collections.Generic.List<(string, object?)>(
+                parameters.Length / 2
+            );
+            for (int i = 0; i < parameters.Length; i += 2)
+            {
+                if (parameters[i] is not string name)
+                {
+                    var message = $"Expecting string at index {i}";
+                    throw new ArgumentException(message, nameof(parameters));
+                }
+                values.Add((name, parameters[i + 1]));
+            }
+            return New(typeof(T).ToGType(), values);
+        }
+
+        // a new object of gtype with properties, by name
+        static UnmanagedStruct* New(GType gtype, IReadOnlyList<(string Name, object? Value)> values)
+        {
+            var nParameters = values.Count;
             var paramArray = stackalloc Parameter[nParameters];
+            // (the ones initialized so far, which are freed)
+            var initialized = 0;
             try
             {
-                for (int i = 0; i < parameters.Length; i += 2)
+                var objClass = TypeClass.GetInstance<ObjectClass>(gtype);
+                foreach (var (name, v) in values)
                 {
-                    if (parameters[i] is not string name)
-                    {
-                        var message = $"Expecting string at index {i}";
-                        throw new ArgumentException(message, nameof(parameters));
-                    }
-                    var objClass = TypeClass.GetInstance<ObjectClass>(gtype);
                     var paramSpec = objClass.FindProperty(name);
                     if (paramSpec is null)
                     {
                         var message = $"Could not find property '{name}'";
-                        throw new ArgumentException(message, nameof(parameters));
+                        throw new ArgumentException(message, nameof(values));
                     }
                     var value = new Value(paramSpec.ValueType);
-                    value.Set(parameters[i + 1]);
-                    paramArray[i / 2] = new Parameter((byte*)GMarshal.StringToUtf8Ptr(name), value);
+                    try
+                    {
+                        value.Set(v);
+                    }
+                    catch
+                    {
+                        value.Unset();
+                        throw;
+                    }
+                    paramArray[initialized++] = new Parameter(
+                        (byte*)GMarshal.StringToUtf8Ptr(name),
+                        value
+                    );
                 }
 
-                var ret = Newv(gtype, new ReadOnlySpan<Parameter>(paramArray, nParameters));
-
-                return ret;
+                return Newv(gtype, new ReadOnlySpan<Parameter>(paramArray, nParameters));
             }
             finally
             {
-                for (int i = 0; i < nParameters; i++)
+                for (int i = 0; i < initialized; i++)
                 {
                     paramArray[i].Free();
                 }
@@ -792,6 +827,70 @@ namespace GISharp.Lib.GObject
             var instance = GetInstance<T>((IntPtr)handle, ownership)!;
 
             return instance;
+        }
+
+        /// <summary>
+        /// Creates a new object of this class with properties
+        /// (g_object_newv()), for the constructor of a
+        /// class that takes its <c>ConstructProperties</c>, e.g.
+        /// <c>new SimpleAction(new() { Name = "open" })</c>.
+        /// </summary>
+        /// <param name="properties">
+        /// the values of the properties that were set
+        /// </param>
+        /// <exception cref="ArgumentException">
+        /// A property doesn't exist, or its value is not of its type.
+        /// </exception>
+        /// <exception cref="NotSupportedException">
+        /// This is a class defined in C#, which is created with
+        /// <see cref="CreateInstance{T}(object[])"/>.
+        /// </exception>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        protected Object(PropertyValues properties)
+            : base(IntPtr.Zero, Transfer.None)
+        {
+            ArgumentNullException.ThrowIfNull(properties);
+            var type = GetType();
+            // (one defined in C#: GLib calls back into it while creating it,
+            // which needs this proxy before it exists)
+            if (
+                Attribute.GetCustomAttribute(type, typeof(GTypeAttribute), inherit: false)
+                is not GTypeAttribute { IsProxyForUnmanagedType: true }
+            )
+            {
+                Abandon();
+                var message =
+                    $"{type} is a class defined in C#, which is created with CreateInstance<T>()";
+                throw new NotSupportedException(message);
+            }
+            UnmanagedStruct* handle_;
+            try
+            {
+                handle_ = New(type.ToGType(), properties.Values);
+            }
+            catch
+            {
+                Abandon();
+                throw;
+            }
+            // (as by CreateInstance(): e.g. not the reference that a GtkWindow
+            // keeps itself)
+            var ownership = GetOwnershipOfNew(handle_);
+            handle = (IntPtr)handle_;
+            try
+            {
+                Initialize((IntPtr)handle_, ownership, null);
+            }
+            catch (ProxyExistsException)
+            {
+                // (another C# object got the new object while it was being
+                // created; Initialize() released nothing)
+                if (ownership == Transfer.Full)
+                {
+                    g_object_unref(handle_);
+                }
+                throw;
+            }
         }
 
         /// <summary>
