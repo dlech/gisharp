@@ -10,6 +10,14 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
+  <!-- The analyzers in the package of GObject (GISharp's source generator, for
+       classes defined in C#) flow to the projects that use any library, through
+       its dependencies (which NuGet would pack as exclude="Build,Analyzers"). -->
+  <ItemDefinitionGroup>
+    <ProjectReference>
+      <PrivateAssets>none</PrivateAssets>
+    </ProjectReference>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <!-- The docs are included with <include file="Foo.xmldoc" .../>, so make them
          inputs of the compiler: otherwise incremental builds don't check them. -->

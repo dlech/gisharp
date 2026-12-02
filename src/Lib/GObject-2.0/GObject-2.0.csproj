@@ -3,5 +3,22 @@
     <ProjectReference Include="..\..\Runtime\Runtime.csproj" />
     <ProjectReference Include="..\..\Lib\GLib-2.0\GLib-2.0.csproj" />
   </ItemGroup>
+  <!--
+    GISharp's analyzers and source generator (for classes defined in C#),
+    in the package, for the projects that use it (not for this one)
+  -->
+  <ItemGroup>
+    <ProjectReference
+      Include="..\..\Analyzers\Analyzers.csproj"
+      ReferenceOutputAssembly="false"
+      PrivateAssets="all"
+    />
+    <None
+      Include="..\..\Analyzers\bin\$(Configuration)\netstandard2.0\GISharp.Analyzers.dll"
+      Pack="true"
+      PackagePath="analyzers/dotnet/cs"
+      Visible="false"
+    />
+  </ItemGroup>
   <Import Project="$(MSBuildThisFileDirectory)../Lib.props" />
 </Project>
