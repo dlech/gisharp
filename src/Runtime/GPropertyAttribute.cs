@@ -26,6 +26,15 @@ namespace GISharp.Runtime
         /// <summary>
         /// Property construction flags
         /// </summary>
+        /// <remarks>
+        /// A construct or construct-only property of a class defined in C# is
+        /// set while GLib creates the object, after the field initializers
+        /// of its C# object and before its constructor bodies: to the value
+        /// given at creation, or else to its default (of a
+        /// <see cref="System.ComponentModel.DefaultValueAttribute"/>, or the
+        /// default of its type), which replaces the value of an initializer
+        /// of the property.
+        /// </remarks>
         public GPropertyConstruct Construct { get; init; }
 
         /// <summary>
@@ -48,12 +57,14 @@ namespace GISharp.Runtime
         No,
 
         /// <summary>
-        /// Indicates that a property can be set via the GType constructor
+        /// Indicates that a property is set via the GType constructor (to its
+        /// default if not given), and can be set later (G_PARAM_CONSTRUCT)
         /// </summary>
         Yes,
 
         /// <summary>
-        /// Indicates that a property <b>only</b> can be set via the GType constructor
+        /// Indicates that a property <b>only</b> can be set via the GType
+        /// constructor (to its default if not given) (G_PARAM_CONSTRUCT_ONLY)
         /// </summary>
         Only,
     }

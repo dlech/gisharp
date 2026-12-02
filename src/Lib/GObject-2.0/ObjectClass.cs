@@ -234,9 +234,22 @@ namespace GISharp.Lib.GObject
                     {
                         flags |= ParamFlags.Writable;
                     }
-                    // Construct properties don't work with managed types because they
-                    // require setting the property before the class has been instantiated.
-                    // So, we don't ever set ParamFlags.Construct or ParamFlags.ConstructOnly
+                    // Construct properties are set while GLib creates the
+                    // object, when GetInstance() gets its C# object (the
+                    // one that Object(PropertyValues) is creating, or a new
+                    // one for one that C creates), whose field initializers
+                    // have run, but not its constructor bodies.
+                    if (propInfo.CanWrite)
+                    {
+                        if (gPropertyAttr.Construct == GPropertyConstruct.Yes)
+                        {
+                            flags |= ParamFlags.Construct;
+                        }
+                        else if (gPropertyAttr.Construct == GPropertyConstruct.Only)
+                        {
+                            flags |= ParamFlags.ConstructOnly;
+                        }
+                    }
 
                     // Always explicit notify. Setting properties from managed code
                     // must manually call notify, so if a property was set via

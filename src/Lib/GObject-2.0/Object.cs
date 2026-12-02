@@ -109,6 +109,25 @@ namespace GISharp.Lib.GObject
                 constructingView = null;
             }
 
+            // A class defined in C# whose constructor chains to a constructor
+            // of a C function of its parent (e.g. base() to gtk_window_new())
+            // gets an object of the parent's GType, not its own.
+            var type = GetType();
+            if (
+                owner is null
+                && IsDefinedInCSharp(type)
+                && handle != IntPtr.Zero
+                && !(*(GType*)Marshal.ReadIntPtr(handle)).IsA(type.ToGType())
+            )
+            {
+                // (the new object of that constructor, which nothing keeps)
+                ReleaseNew((UnmanagedStruct*)handle, ownership);
+                Abandon();
+                var message =
+                    $"{type} is a class defined in C#, whose constructor must chain to base(PropertyValues) (e.g. base(PropertyValues.Empty)), not to a constructor of its parent that creates an object of the parent's type";
+                throw new InvalidOperationException(message);
+            }
+
             Initialize(handle, ownership, owner);
         }
 
@@ -224,6 +243,34 @@ namespace GISharp.Lib.GObject
             var gtype = ((TypeInstance.UnmanagedStruct*)handle)->GClass->GType;
             return gtype.IsA(typeof(InitiallyUnowned).ToGType()) ? Transfer.None : Transfer.Full;
         }
+
+        // Releases a new object that won't be kept (e.g. of g_object_new()
+        // when a callback threw), with the ownership of its reference: the
+        // caller's is dropped; a floating one is sunk and dropped. One whose
+        // reference is not the caller's, e.g. that a GtkWindow keeps itself
+        // until it is destroyed (gtk_window_destroy(), which is GTK's), is
+        // left alone.
+        static void ReleaseNew(UnmanagedStruct* handle, Transfer ownership)
+        {
+            if (ownership != Transfer.None)
+            {
+                g_object_unref(handle);
+            }
+            else if (g_object_is_floating(handle).IsTrue())
+            {
+                g_object_ref_sink(handle);
+                g_object_unref(handle);
+            }
+        }
+
+        // a class defined in C# ([GType], not a proxy of one of C)
+        static bool IsDefinedInCSharp(Type type) =>
+            definedInCSharp.GetOrAdd(type, static t =>
+                Attribute.GetCustomAttribute(t, typeof(GTypeAttribute), inherit: false)
+                    is GTypeAttribute { IsProxyForUnmanagedType: false }
+            );
+
+        static readonly ConcurrentDictionary<Type, bool> definedInCSharp = new();
 
         /// <summary>
         /// Used when construction fails before this proxy owns anything, so
@@ -801,7 +848,28 @@ namespace GISharp.Lib.GObject
                     );
                 }
 
-                return Newv(gtype, new ReadOnlySpan<Parameter>(paramArray, nParameters));
+                CheckNewvArgs(gtype, new ReadOnlySpan<Parameter>(paramArray, nParameters));
+                var ret = g_object_newv(gtype, (uint)nParameters, paramArray);
+                try
+                {
+                    // (of a callback while GLib created it, e.g. a property
+                    // setter of a class defined in C#)
+                    GMarshal.PopUnhandledException();
+                }
+                catch
+                {
+                    // (its C# object, if it got one, keeps only its toggle
+                    // reference, which its finalizer releases, but for one
+                    // that keeps itself, e.g. a GtkWindow; none if the
+                    // constructor of a class defined in C# failed, and
+                    // GLib returned NULL)
+                    if (ret is not null)
+                    {
+                        ReleaseNew(ret, GetOwnershipOfNew(ret));
+                    }
+                    throw;
+                }
+                return ret;
             }
             finally
             {
@@ -838,12 +906,18 @@ namespace GISharp.Lib.GObject
         /// <param name="properties">
         /// the values of the properties that were set
         /// </param>
+        /// <remarks>
+        /// A class defined in C# (with <see cref="GTypeAttribute"/>) chains
+        /// to this one, e.g. <c>: base(PropertyValues.Empty)</c>: GLib calls
+        /// back into it while creating it (e.g. to set its properties, or
+        /// <see cref="DoConstructed"/>), and gets this C# object, whose field
+        /// initializers have run but whose constructor bodies run after.
+        /// </remarks>
         /// <exception cref="ArgumentException">
         /// A property doesn't exist, or its value is not of its type.
         /// </exception>
         /// <exception cref="NotSupportedException">
-        /// This is a class defined in C#, which is created with
-        /// <see cref="CreateInstance{T}(object[])"/>.
+        /// This is a class without a <see cref="GTypeAttribute"/>.
         /// </exception>
         [EditorBrowsable(EditorBrowsableState.Never)]
         protected Object(PropertyValues properties)
@@ -851,31 +925,54 @@ namespace GISharp.Lib.GObject
         {
             ArgumentNullException.ThrowIfNull(properties);
             var type = GetType();
-            // (one defined in C#: GLib calls back into it while creating it,
-            // which needs this proxy before it exists)
-            if (
-                Attribute.GetCustomAttribute(type, typeof(GTypeAttribute), inherit: false)
-                is not GTypeAttribute { IsProxyForUnmanagedType: true }
-            )
+            var gtypeAttribute = (GTypeAttribute?)
+                Attribute.GetCustomAttribute(type, typeof(GTypeAttribute), inherit: false);
+            if (gtypeAttribute is null)
             {
                 Abandon();
-                var message =
-                    $"{type} is a class defined in C#, which is created with CreateInstance<T>()";
+                var message = $"{type} has no [GType]: a class defined in C# needs one";
                 throw new NotSupportedException(message);
             }
             UnmanagedStruct* handle_;
+            // (of a class defined in C#, which GLib calls back into while
+            // creating it; restored for one created on the way, e.g. by a
+            // property setter)
+            var outer = constructingObject;
             try
             {
-                handle_ = New(type.ToGType(), properties.Values);
+                var gtype = type.ToGType();
+                constructingObject = gtypeAttribute.IsProxyForUnmanagedType ? null : (this, gtype);
+                handle_ = New(gtype, properties.Values);
             }
             catch
             {
-                Abandon();
+                // (attached by a callback, then an exception of one: New()
+                // released the new reference, and the finalizer releases the
+                // toggle reference of this C# object)
+                if (handle == IntPtr.Zero)
+                {
+                    Abandon();
+                }
                 throw;
+            }
+            finally
+            {
+                constructingObject = outer;
             }
             // (as by CreateInstance(): e.g. not the reference that a GtkWindow
             // keeps itself)
             var ownership = GetOwnershipOfNew(handle_);
+            if (handle != IntPtr.Zero)
+            {
+                // attached while GLib created it (by GetInstance(), with a
+                // reference of its own): the new one, if it is ours, is
+                // released
+                if (ownership == Transfer.Full)
+                {
+                    g_object_unref(handle_);
+                }
+                return;
+            }
             handle = (IntPtr)handle_;
             try
             {
@@ -892,6 +989,12 @@ namespace GISharp.Lib.GObject
                 throw;
             }
         }
+
+        // the C# object of a class defined in C# that Object(PropertyValues)
+        // is creating, and its GType, which GetInstance() attaches to the
+        // object when GLib first calls back with it
+        [ThreadStatic]
+        static (Object Object, GType GType)? constructingObject;
 
         /// <summary>
         /// Creates a new instance of a <see cref="Object"/>.
@@ -1294,6 +1397,22 @@ namespace GISharp.Lib.GObject
                 // get the exact type of the object
                 var ptr = Marshal.ReadIntPtr(handle);
                 var gtype = *(GType*)ptr;
+
+                // (the C# object that Object(PropertyValues) is creating it
+                // for, not a new one: GLib calls back into a class defined in
+                // C# while creating it)
+                if (
+                    constructingObject is var (constructing, constructingGType)
+                    && constructingGType == gtype
+                    && constructing.handle == IntPtr.Zero
+                )
+                {
+                    constructingObject = null;
+                    constructing.handle = handle;
+                    constructing.Initialize(handle, ownership, null);
+                    return (T)constructing;
+                }
+
                 var type = gtype.ToType();
 
                 try

@@ -1,23 +1,92 @@
 // SPDX-License-Identifier: MIT
 
 using System;
+using System.Collections.Generic;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
 using NUnit.Framework;
+using static System.Reflection.BindingFlags;
 using Object = GISharp.Lib.GObject.Object;
 
 namespace GISharp.Test.GObject
 {
     public class ObjectPropertiesTests
     {
+        static uint RefCount(Object obj) =>
+            (uint)typeof(Object).GetProperty("RefCount", Instance | NonPublic)!.GetValue(obj)!;
+
         [Test]
         public void TestClassDefinedInCSharp()
         {
-            // (GLib calls back into it while creating it: not yet)
+            using var obj = new TestObjectWithProperties(5);
+            Assert.That(obj.Number, Is.EqualTo(5));
+            // (GLib's object has this C# object, not another one)
+            Assert.That(Object.GetInstance(obj.UnsafeHandle, Transfer.None), Is.SameAs(obj));
+            Assert.That(RefCount(obj), Is.EqualTo(1));
+            // field initializers, then (in g_object_new()) the construct
+            // property and DoConstructed(), then the constructor body
             Assert.That(
-                () => new TestObjectWithProperties(),
-                Throws.TypeOf<NotSupportedException>()
+                string.Join(", ", obj.Events),
+                Is.EqualTo("field, set label x, constructed, body 5")
             );
+            Assert.That(obj.Label, Is.EqualTo("x"));
+        }
+
+        [Test]
+        public void TestClassDefinedInCSharpMadeByGLib()
+        {
+            // (by g_object_new(), as by GtkBuilder: the constructor for a handle,
+            // no constructor body, DoConstructed() once)
+            using var obj = Object.CreateInstance<TestObjectWithProperties>("label", "y");
+            Assert.That(
+                string.Join(", ", obj.Events),
+                Is.EqualTo("field, set label y, constructed")
+            );
+            Assert.That(obj.Number, Is.Zero);
+        }
+
+        [Test]
+        public void TestClassDefinedInCSharpInitiallyUnowned()
+        {
+            // (its floating reference is taken, as of a class from C)
+            using var obj = new TestUnowned();
+            Assert.That(obj.IsFloating, Is.False);
+            Assert.That(RefCount(obj), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void TestCallbackThrows()
+        {
+            // (a construct-only setter that throws while GLib creates the
+            // object: the exception, and the object and its C# object are
+            // freed, not kept)
+            Assert.That(() => new TestThrowing(), Throws.Exception);
+            for (var i = 0; i < 3; i++)
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+            Assert.That(TestThrowing.Last!.IsAlive, Is.False);
+        }
+
+        [Test]
+        public void TestCreateInstanceThrows()
+        {
+            // (its C# object can't be made: GLib gets no object back from its
+            // constructor, and the exception is the one of its initializer)
+            Assert.That(
+                () => Object.CreateInstance<TestInitializerThrows>(),
+                Throws
+                    .Exception.With.Message.Contains("initializer")
+                    .Or.InnerException.With.Message.Contains("initializer")
+                    .Or.InnerException.InnerException.With.Message.Contains("initializer")
+            );
+        }
+
+        [Test]
+        public void TestClassWithoutGType()
+        {
+            Assert.That(() => new TestWithoutGType(), Throws.TypeOf<NotSupportedException>());
         }
 
         [Test]
@@ -46,11 +115,88 @@ namespace GISharp.Test.GObject
         [GType]
         sealed class TestObjectWithProperties : Object
         {
-            public TestObjectWithProperties()
-                : base(PropertyValues.Empty) { }
+            public List<string> Events { get; } = ["field"];
+
+            string? label;
+
+            [GProperty("label", Construct = GPropertyConstruct.Only)]
+            public string? Label
+            {
+                get => label;
+                set
+                {
+                    label = value;
+                    Events.Add($"set label {value}");
+                }
+            }
+
+            public int Number { get; }
+
+            public TestObjectWithProperties(int number)
+                : base(PropertyValues.With(null, "label", "x"))
+            {
+                Number = number;
+                Events.Add($"body {number}");
+            }
 
             public TestObjectWithProperties(IntPtr handle, Transfer ownership)
                 : base(handle, ownership) { }
+
+            protected override void DoConstructed()
+            {
+                base.DoConstructed();
+                Events.Add("constructed");
+            }
+        }
+
+        [GType]
+        sealed class TestUnowned : InitiallyUnowned
+        {
+            public TestUnowned()
+                : base(PropertyValues.Empty) { }
+
+            public TestUnowned(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+
+        [GType]
+        sealed class TestThrowing : Object
+        {
+            public static WeakReference? Last;
+
+            [GProperty("value", Construct = GPropertyConstruct.Only)]
+            public string? Value
+            {
+                get => null;
+                set
+                {
+                    Last = new WeakReference(this);
+                    throw new InvalidOperationException("test");
+                }
+            }
+
+            public TestThrowing()
+                : base(PropertyValues.Empty) { }
+
+            public TestThrowing(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+
+        [GType]
+        sealed class TestInitializerThrows : Object
+        {
+            readonly int value = Throw();
+
+            static int Throw() => throw new InvalidOperationException("initializer");
+
+            public TestInitializerThrows(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) => _ = value;
+        }
+
+        sealed class TestWithoutGType : Object
+        {
+            public TestWithoutGType()
+                : base(PropertyValues.Empty) { }
         }
     }
 }
