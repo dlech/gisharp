@@ -14,6 +14,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Analyzers\Analyzers.csproj" />
+    <!-- (for the source generator tests, which compile code that uses them) -->
+    <ProjectReference Include="..\..\src\Lib\GObject-2.0\GObject-2.0.csproj" />
+    <ProjectReference Include="..\..\src\Lib\Gio-2.0\Gio-2.0.csproj" />
     <ProjectReference Include="..\..\src\Runtime\Runtime.csproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
