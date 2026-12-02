@@ -4,6 +4,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
+using Microsoft.CodeAnalysis.Operations;
 using static Microsoft.CodeAnalysis.LanguageNames;
 
 namespace GISharp.Analyzers
@@ -14,7 +15,7 @@ namespace GISharp.Analyzers
         static readonly DiagnosticDescriptor descriptor = new(
             "GI0001",
             "ref struct nullability",
-            "message",
+            "The argument of '{0}', a ref struct that disallows null, may be null",
             "Nullability",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -32,39 +33,30 @@ namespace GISharp.Analyzers
             context.ConfigureGeneratedCodeAnalysis(
                 GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics
             );
-            context.RegisterSyntaxNodeAction(AnalyzeInvocation, SyntaxKind.InvocationExpression);
+            context.RegisterOperationAction(AnalyzeInvocation, OperationKind.Invocation);
         }
 
-        private void AnalyzeInvocation(SyntaxNodeAnalysisContext context)
+        static void AnalyzeInvocation(OperationAnalysisContext context)
         {
-            var invocation = (InvocationExpressionSyntax)context.Node;
-
-            if (
-                context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToken).Symbol
-                is not IMethodSymbol symbol
-            )
+            var invocation = (IInvocationOperation)context.Operation;
+            var semanticModel = invocation.SemanticModel;
+            if (semanticModel is null)
             {
                 return;
             }
 
-            var args = invocation.ArgumentList.Arguments;
-
-            foreach (var arg in args)
+            // (by the parameter of each, which positions don't give for a
+            // params array or the receiver of an extension method)
+            foreach (var arg in invocation.Arguments)
             {
-                var typeInfo = context.SemanticModel.GetTypeInfo(
-                    arg.Expression,
-                    context.CancellationToken
-                );
-                var type = typeInfo.Type;
-
-                if (type is null)
+                if (
+                    arg.ArgumentKind != ArgumentKind.Explicit
+                    || arg.Parameter is not { } param
+                    || arg.Syntax is not ArgumentSyntax syntax
+                )
                 {
                     continue;
                 }
-
-                var param = arg.NameColon is null
-                    ? symbol.Parameters[args.IndexOf(arg)]
-                    : symbol.Parameters.Single(x => x.Name == arg.NameColon.Name.Identifier.Text);
 
                 if (!param.Type.IsRefLikeType)
                 {
@@ -80,14 +72,25 @@ namespace GISharp.Analyzers
                     continue;
                 }
 
+                var typeInfo = semanticModel.GetTypeInfo(
+                    syntax.Expression,
+                    context.CancellationToken
+                );
+                if (typeInfo.Type is null)
+                {
+                    continue;
+                }
+
                 if (
                     typeInfo.Nullability.FlowState == NullableFlowState.MaybeNull
-                    || arg.Expression is LiteralExpressionSyntax literal
+                    || syntax.Expression is LiteralExpressionSyntax literal
                         && literal.IsKind(SyntaxKind.DefaultLiteralExpression)
-                    || arg.Expression is DefaultExpressionSyntax
+                    || syntax.Expression is DefaultExpressionSyntax
                 )
                 {
-                    context.ReportDiagnostic(Diagnostic.Create(descriptor, arg.GetLocation()));
+                    context.ReportDiagnostic(
+                        Diagnostic.Create(descriptor, syntax.GetLocation(), param.Name)
+                    );
                 }
             }
         }

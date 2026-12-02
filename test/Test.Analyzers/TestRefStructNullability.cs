@@ -58,9 +58,21 @@ public static class Test
     }
 }
 ";
-            var expected1 = Verify.Diagnostic("GI0001").WithLocation(17, 12).WithSeverity(Warning);
-            var expected2 = Verify.Diagnostic("GI0001").WithLocation(18, 12).WithSeverity(Warning);
-            var expected3 = Verify.Diagnostic("GI0001").WithLocation(19, 12).WithSeverity(Warning);
+            var expected1 = Verify
+                .Diagnostic("GI0001")
+                .WithLocation(17, 12)
+                .WithSeverity(Warning)
+                .WithArguments("s");
+            var expected2 = Verify
+                .Diagnostic("GI0001")
+                .WithLocation(18, 12)
+                .WithSeverity(Warning)
+                .WithArguments("s");
+            var expected3 = Verify
+                .Diagnostic("GI0001")
+                .WithLocation(19, 12)
+                .WithSeverity(Warning)
+                .WithArguments("s");
             await Verify.VerifyAnalyzerAsync(testCode, expected1, expected2, expected3);
         }
 
@@ -91,15 +103,63 @@ public static class Test
     }
 }
 ";
-            var expected1 = Verify.Diagnostic("GI0001").WithLocation(17, 12).WithSeverity(Warning);
-            var expected2 = Verify.Diagnostic("GI0001").WithLocation(18, 12).WithSeverity(Warning);
-            var expected3 = Verify.Diagnostic("GI0001").WithLocation(19, 12).WithSeverity(Warning);
+            var expected1 = Verify
+                .Diagnostic("GI0001")
+                .WithLocation(17, 12)
+                .WithSeverity(Warning)
+                .WithArguments("s");
+            var expected2 = Verify
+                .Diagnostic("GI0001")
+                .WithLocation(18, 12)
+                .WithSeverity(Warning)
+                .WithArguments("s");
+            var expected3 = Verify
+                .Diagnostic("GI0001")
+                .WithLocation(19, 12)
+                .WithSeverity(Warning)
+                .WithArguments("s");
             await new CSharpAnalyzerTest<GISharp.Analyzers.RefStructNullability, DefaultVerifier>
             {
                 TestCode = testCode,
                 ExpectedDiagnostics = { expected1, expected2, expected3 },
                 ReferenceAssemblies = refAsm,
             }.RunAsync();
+        }
+
+        [Test]
+        public async Task TestParamsAndExtension()
+        {
+            // (more arguments than parameters, of a params array, and the
+            // receiver of an extension method, which is not an argument)
+            const string testCode =
+                @"
+#nullable enable
+using System;
+using System.Diagnostics.CodeAnalysis;
+
+public static class Test
+{
+    public static void M1(this string x, [DisallowNull] Span<byte> s)
+    {
+    }
+
+    public static void M3(int a, params int[] rest)
+    {
+    }
+
+    public static void M2()
+    {
+        M3(1, 2, 3, 4); // ok
+        ""x"".M1(default); // warn
+    }
+}
+";
+            var expected = Verify
+                .Diagnostic("GI0001")
+                .WithLocation(19, 16)
+                .WithSeverity(Warning)
+                .WithArguments("s");
+            await Verify.VerifyAnalyzerAsync(testCode, expected);
         }
     }
 }
