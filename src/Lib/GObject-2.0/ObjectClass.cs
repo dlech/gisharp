@@ -67,7 +67,7 @@ namespace GISharp.Lib.GObject
         /// doesn't have the properties of that class).
         /// </summary>
         internal static PropertyInfo? TryGetPropertyInfo(Type type, string name) =>
-            propertyInfos.GetOrAdd((type, name), static key =>
+            propertyInfos.GetOrAdd((type, name.Replace('_', '-')), static key =>
                 FindPropertyInfo(key.Item1, key.Item2)
             );
 

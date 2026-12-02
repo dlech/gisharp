@@ -60,6 +60,11 @@ namespace GISharp.Runtime
         /// property is not registered with the GType system.
         /// </returns>
         /// <param name="info">The property to inspect.</param>
+        /// <remarks>
+        /// The name is canonical, as GLib has it: with '-' for '_' (e.g.
+        /// "my-prop" for <c>[GProperty("my_prop")]</c>), by which GLib sets
+        /// and gets the property.
+        /// </remarks>
         public static string? TryGetGPropertyName(this PropertyInfo info)
         {
             var propAttr = info.GetCustomAttribute<GPropertyAttribute>(true);
@@ -68,7 +73,10 @@ namespace GISharp.Runtime
                 propAttr = info.TryGetMatchingInterfacePropertyInfo()
                     ?.GetCustomAttribute<GPropertyAttribute>();
             }
-            return propAttr?.Name ?? info.TryGetMatchingInterfacePropertyInfo()?.Name ?? info.Name;
+            var name = propAttr?.Name
+                ?? info.TryGetMatchingInterfacePropertyInfo()?.Name
+                ?? info.Name;
+            return name.Replace('_', '-');
         }
     }
 }

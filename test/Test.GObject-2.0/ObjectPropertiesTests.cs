@@ -326,6 +326,47 @@ namespace GISharp.Test.GObject
             }
         }
 
+        [Test]
+        public void TestUnderscoreName()
+        {
+            // (GLib's name has '-' for '_', by which it sets and gets it)
+            using var obj = Object.CreateInstance<TestUnderscore>("my_prop", 3);
+            Assert.That(obj.MyProp, Is.EqualTo(3));
+            obj.SetProperty("my-prop", 4);
+            Assert.That(obj.GetProperty("my_prop"), Is.EqualTo(4));
+            using var other = new TestUnderscore(
+                new TestUnderscore.ConstructProperties { MyProp = 5 }
+            );
+            Assert.That(other.MyProp, Is.EqualTo(5));
+        }
+
+        [Test]
+        public void TestUnderscoreNameByReflection()
+        {
+            using var obj = Object.CreateInstance<TestUnderscoreByReflection>("my_prop", 3);
+            Assert.That(obj.MyProp, Is.EqualTo(3));
+            obj.SetProperty("my-prop", 4);
+            Assert.That(obj.GetProperty("my_prop"), Is.EqualTo(4));
+        }
+
+        [GType]
+        sealed partial class TestUnderscore : Object
+        {
+            [GProperty("my_prop")]
+            public int MyProp { get; set; }
+        }
+
+        // (not partial: by reflection)
+        [GType]
+        sealed class TestUnderscoreByReflection : Object
+        {
+            [GProperty("my_prop")]
+            public int MyProp { get; set; }
+
+            public TestUnderscoreByReflection(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+
         // (not partial: by reflection)
         [GType]
         sealed class TestObjectWithPropertiesByReflection : Object
