@@ -13,7 +13,7 @@ namespace GISharp.Samples.WidgetFactory
     {
         static DelegateBuilderScope NewScope()
         {
-            var scope = DelegateBuilderScope.New();
+            var scope = new DelegateBuilderScope();
             scope.Add("on_entry_icon_release", OnEntryIconRelease);
             scope.Add("on_scale_button_value_changed", OnScaleButtonValueChanged);
             scope.Add("on_record_button_toggled", OnRecordButtonToggled);

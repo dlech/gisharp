@@ -16,11 +16,15 @@ namespace GISharp.Samples.WidgetFactory
     [GType("GISharpSamplesWidgetFactoryTestPermission")]
     sealed class TestPermission : Permission
     {
-        public static TestPermission New()
+        public TestPermission()
+            : base(PropertyValues.Empty) { }
+
+        // (as g_test_permission_init(): for every TestPermission, also one
+        // that GtkBuilder or g_object_new() makes)
+        protected override void DoConstructed()
         {
-            var permission = CreateInstance<TestPermission>();
-            permission.UpdateAllowed(true);
-            return permission;
+            base.DoConstructed();
+            UpdateAllowed(true);
         }
 
         [EditorBrowsable(EditorBrowsableState.Never)]

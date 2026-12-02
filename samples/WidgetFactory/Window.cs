@@ -94,7 +94,7 @@ namespace GISharp.Samples.WidgetFactory
             recordButton = Get<Button>(builder, "record_button");
             // (locking disables the lock box, and the open and record
             // actions of the window)
-            var permission = TestPermission.New();
+            var permission = new TestPermission();
             permission.BindProperty(
                 "allowed",
                 Get<Widget>(builder, "lockbox"),

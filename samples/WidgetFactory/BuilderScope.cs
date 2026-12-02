@@ -35,7 +35,8 @@ namespace GISharp.Samples.WidgetFactory
     {
         readonly Dictionary<string, Delegate> handlers = new();
 
-        public static DelegateBuilderScope New() => CreateInstance<DelegateBuilderScope>();
+        public DelegateBuilderScope()
+            : base(PropertyValues.Empty) { }
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public DelegateBuilderScope(IntPtr handle, Transfer ownership)
