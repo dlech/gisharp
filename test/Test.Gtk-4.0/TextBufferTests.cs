@@ -176,15 +176,11 @@ namespace GISharp.Test.Gtk
     }
 
     [GType]
-    sealed class RecordingTextBuffer : TextBuffer
+    sealed partial class RecordingTextBuffer : TextBuffer
     {
         public List<string> Texts { get; } = new();
 
         public static RecordingTextBuffer New() => CreateInstance<RecordingTextBuffer>();
-
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public RecordingTextBuffer(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
 
         protected override void DoInsertText(ref TextIter pos, string newText)
         {

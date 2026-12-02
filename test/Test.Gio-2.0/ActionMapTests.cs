@@ -63,15 +63,12 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    sealed class TestActionMap : Object, IActionMapImplementation
+    sealed partial class TestActionMap : Object, IActionMapImplementation
     {
         public static TestActionMap New()
         {
             return CreateInstance<TestActionMap>();
         }
-
-        public TestActionMap(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
 
         public ActionSet Actions { get; } = new();
 

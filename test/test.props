@@ -30,5 +30,11 @@
     />
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\Runtime\Runtime.csproj" />
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\Lib\GIRepository-2.0\GIRepository-2.0.csproj" />
+    <!-- GISharp's source generator, as the GObject package has it -->
+    <ProjectReference
+      Include="$(MSBuildThisFileDirectory)..\src\Analyzers\Analyzers.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+    />
   </ItemGroup>
 </Project>

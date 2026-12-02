@@ -99,16 +99,12 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    sealed class TestInputStream : InputStream
+    sealed partial class TestInputStream : InputStream
     {
         public static TestInputStream New()
         {
             return CreateInstance<TestInputStream>();
         }
-
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public TestInputStream(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
 
         protected override int DoReadFn(IntPtr buffer, int count, Cancellable? cancellable = null)
         {

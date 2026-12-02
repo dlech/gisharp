@@ -105,22 +105,15 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    sealed class TestCancellable : Cancellable
+    sealed partial class TestCancellable : Cancellable
     {
-        readonly CancellationTokenSource tokenSource;
+        readonly CancellationTokenSource tokenSource = new();
 
         public CancellationToken Token => tokenSource.Token;
 
         public static TestCancellable New()
         {
             return CreateInstance<TestCancellable>();
-        }
-
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public TestCancellable(IntPtr handle, Transfer ownership)
-            : base(handle, ownership)
-        {
-            tokenSource = new();
         }
 
         protected override void DoCancelled()

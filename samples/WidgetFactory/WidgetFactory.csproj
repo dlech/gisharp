@@ -21,6 +21,12 @@
     <ProjectReference Include="..\..\src\Lib\GdkPixbuf-2.0\GdkPixbuf-2.0.csproj" />
     <ProjectReference Include="..\..\src\Lib\Gdk-4.0\Gdk-4.0.csproj" />
     <ProjectReference Include="..\..\src\Lib\Gtk-4.0\Gtk-4.0.csproj" />
+    <!-- GISharp's source generator, as the GObject package has it -->
+    <ProjectReference
+      Include="..\..\src\Analyzers\Analyzers.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+    />
   </ItemGroup>
 
   <!-- the resources (data/), compiled into a GResource and embedded -->

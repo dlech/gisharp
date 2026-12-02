@@ -172,15 +172,12 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    sealed class TestActionGroup : Object, IActionGroupImplementation
+    sealed partial class TestActionGroup : Object, IActionGroupImplementation
     {
         public static TestActionGroup New()
         {
             return CreateInstance<TestActionGroup>();
         }
-
-        public TestActionGroup(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
 
         void IActionGroupImplementation.DoActionAdded(string actionName)
         {

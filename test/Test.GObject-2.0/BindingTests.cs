@@ -70,7 +70,7 @@ namespace GISharp.Test.GObject
     }
 
     [GType]
-    sealed class TestObject : Object
+    sealed partial class TestObject : Object
     {
         int _IntValue;
 
@@ -89,9 +89,5 @@ namespace GISharp.Test.GObject
         {
             return CreateInstance<TestObject>();
         }
-
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public TestObject(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
     }
 }

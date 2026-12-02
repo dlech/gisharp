@@ -13,7 +13,7 @@ using Transfer = GISharp.Runtime.Transfer;
 
 namespace GISharp.Test.GObject
 {
-    public class ObjectTests
+    public partial class ObjectTests
     {
         [Test]
         public void TestGType()
@@ -337,12 +337,9 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
-        sealed class TestTwoInterfaces : Object, ITestInterfaceA, ITestInterfaceB
+        sealed partial class TestTwoInterfaces : Object, ITestInterfaceA, ITestInterfaceB
         {
             public static TestTwoInterfaces New() => CreateInstance<TestTwoInterfaces>();
-
-            public TestTwoInterfaces(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
 
             // implements both
             public int Value => 1;
@@ -369,13 +366,10 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
-        sealed class TestFilenamePropertyObject : Object
+        sealed partial class TestFilenamePropertyObject : Object
         {
             public static TestFilenamePropertyObject New() =>
                 CreateInstance<TestFilenamePropertyObject>();
-
-            public TestFilenamePropertyObject(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
 
             [GProperty("value")]
             public Filename? Value { get; set; }
@@ -392,13 +386,10 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
-        sealed class TestStringPropertyObject : Object
+        sealed partial class TestStringPropertyObject : Object
         {
             public static TestStringPropertyObject New() =>
                 CreateInstance<TestStringPropertyObject>();
-
-            public TestStringPropertyObject(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
 
             [GProperty("value")]
             public string? Value { get; set; }
@@ -428,7 +419,7 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
-        sealed class TestStringSignalObject : Object
+        sealed partial class TestStringSignalObject : Object
         {
             [GSignal]
             public event Action<Utf8>? Utf8Happened;
@@ -437,18 +428,40 @@ namespace GISharp.Test.GObject
             public event Action<string>? StringHappened;
 
             public static TestStringSignalObject New() => CreateInstance<TestStringSignalObject>();
+        }
 
-            public TestStringSignalObject(IntPtr handle, Transfer ownership)
+        [Test]
+        public void TestUtf8AndFilenamePropertiesByReflection()
+        {
+            // (as above, of a class without the generated code)
+            using var obj = Object.CreateInstance<TestReflectionPropertyObject>();
+            obj.SetProperty("utf8", "test");
+            Assert.That(obj.Utf8?.ToString(), Is.EqualTo("test"));
+            Assert.That(obj.GetProperty("utf8"), Is.TypeOf<string>().And.EqualTo("test"));
+            obj.SetProperty("filename", "/tmp/test");
+            Assert.That(obj.Filename?.ToString(), Is.EqualTo("/tmp/test"));
+            obj.Filename = new Filename("/tmp/test2");
+            Assert.That(obj.GetProperty("filename"), Is.EqualTo("/tmp/test2"));
+        }
+
+        // (not partial: by reflection)
+        [GType]
+        sealed class TestReflectionPropertyObject : Object
+        {
+            [GProperty("utf8")]
+            public Utf8? Utf8 { get; set; }
+
+            [GProperty("filename")]
+            public Filename? Filename { get; set; }
+
+            public TestReflectionPropertyObject(IntPtr handle, Transfer ownership)
                 : base(handle, ownership) { }
         }
 
         [GType]
-        sealed class TestUtf8PropertyObject : Object
+        sealed partial class TestUtf8PropertyObject : Object
         {
             public static TestUtf8PropertyObject New() => CreateInstance<TestUtf8PropertyObject>();
-
-            public TestUtf8PropertyObject(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
 
             [GProperty("value")]
             public Utf8? Value { get; set; }
@@ -459,23 +472,19 @@ namespace GISharp.Test.GObject
 
         // This will fail because it does not inherit from GISharp.Lib.GObject.Object
         [GType]
-        sealed class TestObject2 { }
+        sealed partial class TestObject2 { }
 
         [GType]
-        sealed class TestObject3 : Object
+        sealed partial class TestObject3 : Object
         {
             public static TestObject3 New()
             {
                 return CreateInstance<TestObject3>();
             }
-
-            [EditorBrowsable(EditorBrowsableState.Never)]
-            public TestObject3(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
 
         [GType]
-        class TestObjectPropertiesBase : Object
+        partial class TestObjectPropertiesBase : Object
         {
             [GProperty]
             public int IntValue { get; set; }
@@ -511,14 +520,10 @@ namespace GISharp.Test.GObject
             {
                 return CreateInstance<TestObjectPropertiesBase>();
             }
-
-            [EditorBrowsable(EditorBrowsableState.Never)]
-            public TestObjectPropertiesBase(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
 
         [GType]
-        sealed class TestObjectPropertiesSubclass : TestObjectPropertiesBase
+        sealed partial class TestObjectPropertiesSubclass : TestObjectPropertiesBase
         {
             [GProperty]
             public new int IntValue { get; set; }
@@ -534,19 +539,17 @@ namespace GISharp.Test.GObject
             {
                 return CreateInstance<TestObjectPropertiesSubclass>();
             }
-
-            [EditorBrowsable(EditorBrowsableState.Never)]
-            public TestObjectPropertiesSubclass(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
 
         [GType]
-        sealed class TestObjectSignal : Object
+        sealed partial class TestObjectSignal : Object
         {
             [GSignal]
             public event Action? EventHappened;
 
-            readonly uint eventHappendSignalId;
+            readonly uint eventHappendSignalId = Signal.Lookup<TestObjectSignal>(
+                nameof(EventHappened)
+            );
 
             public void OnEventHappened()
             {
@@ -556,13 +559,6 @@ namespace GISharp.Test.GObject
             public static TestObjectSignal New()
             {
                 return CreateInstance<TestObjectSignal>();
-            }
-
-            [EditorBrowsable(EditorBrowsableState.Never)]
-            public TestObjectSignal(IntPtr handle, Transfer ownership)
-                : base(handle, ownership)
-            {
-                eventHappendSignalId = Signal.Lookup<TestObjectSignal>(nameof(EventHappened));
             }
         }
 

@@ -14,11 +14,8 @@ using IAsyncResult = GISharp.Lib.Gio.IAsyncResult;
 namespace GISharp.Samples.WidgetFactory
 {
     [GType("GISharpSamplesWidgetFactoryTestPermission")]
-    sealed class TestPermission : Permission
+    sealed partial class TestPermission : Permission
     {
-        public TestPermission()
-            : base(PropertyValues.Empty) { }
-
         // (as g_test_permission_init(): for every TestPermission, also one
         // that GtkBuilder or g_object_new() makes)
         protected override void DoConstructed()
@@ -26,10 +23,6 @@ namespace GISharp.Samples.WidgetFactory
             base.DoConstructed();
             UpdateAllowed(true);
         }
-
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public TestPermission(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
 
         void UpdateAllowed(bool allowed) => ImplUpdate(allowed, true, true);
 

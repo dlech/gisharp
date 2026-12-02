@@ -97,13 +97,10 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    sealed class TestLoadableThemedIcon : ThemedIcon, ILoadableIconImplementation
+    sealed partial class TestLoadableThemedIcon : ThemedIcon, ILoadableIconImplementation
     {
         public static TestLoadableThemedIcon New() =>
             CreateInstance<TestLoadableThemedIcon>("name", "test");
-
-        public TestLoadableThemedIcon(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
 
         InputStream ILoadableIconImplementation.DoLoad(
             int size,
@@ -128,7 +125,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    sealed class TestLoadableIcon : Object, ILoadableIconImplementation, IIconImplementation
+    sealed partial class TestLoadableIcon : Object, ILoadableIconImplementation, IIconImplementation
     {
         public static TestLoadableIcon New()
         {
@@ -181,8 +178,5 @@ namespace GISharp.Test.Gio
         {
             throw new NotImplementedException();
         }
-
-        public TestLoadableIcon(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
     }
 }

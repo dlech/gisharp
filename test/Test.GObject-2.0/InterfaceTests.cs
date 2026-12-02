@@ -99,7 +99,7 @@ namespace GISharp.Test.GObject
 
     // the plain interface first
     [GType]
-    sealed class TestPlainAndGInterface : Object, ITestConnectivity, INetworkMonitor
+    sealed partial class TestPlainAndGInterface : Object, ITestConnectivity, INetworkMonitor
     {
         public event Action<bool>? NetworkChanged;
 
@@ -120,9 +120,6 @@ namespace GISharp.Test.GObject
         void IInitable.DoInit(IntPtr cancellable) => throw new InvalidOperationException();
 
         public static TestPlainAndGInterface New() => CreateInstance<TestPlainAndGInterface>();
-
-        public TestPlainAndGInterface(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
     }
 
     interface ITestValue
@@ -131,20 +128,17 @@ namespace GISharp.Test.GObject
     }
 
     [GType]
-    sealed class TestGPropertyOfPlainInterface : Object, ITestValue
+    sealed partial class TestGPropertyOfPlainInterface : Object, ITestValue
     {
         [GProperty("value")]
         public int Value => 5;
 
         public static TestGPropertyOfPlainInterface New() =>
             CreateInstance<TestGPropertyOfPlainInterface>();
-
-        public TestGPropertyOfPlainInterface(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
     }
 
     [GType]
-    sealed class TestNetworkMonitor2 : Object, INetworkMonitor
+    sealed partial class TestNetworkMonitor2 : Object, INetworkMonitor
     {
         public event Action<bool>? NetworkChanged;
 
@@ -165,13 +159,10 @@ namespace GISharp.Test.GObject
         void IInitable.DoInit(IntPtr cancellable) => throw new InvalidOperationException();
 
         public static TestNetworkMonitor2 New() => CreateInstance<TestNetworkMonitor2>();
-
-        public TestNetworkMonitor2(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
     }
 
     [GType]
-    sealed class TestNetworkMonitor : Object, INetworkMonitor
+    sealed partial class TestNetworkMonitor : Object, INetworkMonitor
     {
         public int CanReachCallCount { get; private set; }
 
@@ -215,9 +206,5 @@ namespace GISharp.Test.GObject
         {
             return CreateInstance<TestNetworkMonitor>();
         }
-
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public TestNetworkMonitor(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
     }
 }

@@ -10,7 +10,7 @@ using Object = GISharp.Lib.GObject.Object;
 
 namespace GISharp.Test.Gio
 {
-    public class ConverterTests
+    public partial class ConverterTests
     {
         [Test]
         public void TestConvert()
@@ -82,12 +82,9 @@ namespace GISharp.Test.Gio
         }
 
         [GType]
-        sealed class UpperConverter : Object, IConverterImplementation
+        sealed partial class UpperConverter : Object, IConverterImplementation
         {
             public static UpperConverter New() => CreateInstance<UpperConverter>();
-
-            public UpperConverter(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
 
             ConverterResult IConverterImplementation.DoConvert(
                 ReadOnlySpan<byte> inbuf,

@@ -312,43 +312,39 @@ namespace GISharp.Test.Gio
             // strings are System.String
             Assert.That(action.GetProperty("name"), Is.EqualTo("explicit"));
         }
+
+        [Test]
+        public void TestExplicitPropertiesByReflection()
+        {
+            // (as above, of a class without the generated code)
+            using var action = Object.CreateInstance<TestExplicitActionByReflection>();
+            Assert.That((bool)action.GetProperty("enabled")!, Is.True);
+            Assert.That(action.GetProperty("name"), Is.EqualTo("explicit"));
+        }
     }
 
     // compiles because IAction has default implementations, but GLib needs
     // the properties and virtual methods of IActionImplementation
     [GType]
-    sealed class TestIncompleteAction : Object, IAction
-    {
-        public TestIncompleteAction(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
-    }
+    sealed partial class TestIncompleteAction : Object, IAction { }
 
     [GType]
-    sealed class TestIncompleteActionMap : Object, IActionMap
-    {
-        public TestIncompleteActionMap(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
-    }
+    sealed partial class TestIncompleteActionMap : Object, IActionMap { }
 
     [GType]
-    sealed class TestExplicitActionSubclass : TestExplicitAction
+    sealed partial class TestExplicitActionSubclass : TestExplicitAction
     {
         public static new TestExplicitActionSubclass New() =>
             CreateInstance<TestExplicitActionSubclass>();
-
-        public TestExplicitActionSubclass(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
     }
 
-    // implements the properties explicitly
+    // (not partial: by reflection)
     [GType]
-    class TestExplicitAction : Object, IActionImplementation
+    sealed class TestExplicitActionByReflection : Object, IActionImplementation
     {
         readonly Utf8 name = new("explicit");
 
-        public static TestExplicitAction New() => CreateInstance<TestExplicitAction>();
-
-        public TestExplicitAction(IntPtr handle, Transfer ownership)
+        public TestExplicitActionByReflection(IntPtr handle, Transfer ownership)
             : base(handle, ownership) { }
 
         bool IAction.Enabled => true;
@@ -378,8 +374,43 @@ namespace GISharp.Test.Gio
         VariantType? IActionImplementation.DoGetStateType() => null;
     }
 
+    // implements the properties explicitly
     [GType]
-    sealed class TestAction : Object, IActionImplementation
+    partial class TestExplicitAction : Object, IActionImplementation
+    {
+        readonly Utf8 name = new("explicit");
+
+        public static TestExplicitAction New() => CreateInstance<TestExplicitAction>();
+
+        bool IAction.Enabled => true;
+
+        string? IAction.Name => name;
+
+        VariantType? IAction.ParameterType => null;
+
+        Variant? IAction.State => null;
+
+        VariantType? IAction.StateType => null;
+
+        void IActionImplementation.DoActivate(Variant? parameter) { }
+
+        void IActionImplementation.DoChangeState(Variant value) { }
+
+        bool IActionImplementation.DoGetEnabled() => true;
+
+        UnownedUtf8 IActionImplementation.DoGetName() => name;
+
+        VariantType? IActionImplementation.DoGetParameterType() => null;
+
+        Variant IActionImplementation.DoGetState() => null!;
+
+        Variant? IActionImplementation.DoGetStateHint() => null;
+
+        VariantType? IActionImplementation.DoGetStateType() => null;
+    }
+
+    [GType]
+    sealed partial class TestAction : Object, IActionImplementation
     {
         Utf8? name;
 
@@ -466,9 +497,5 @@ namespace GISharp.Test.Gio
             instance.name = new Utf8(name);
             return instance;
         }
-
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public TestAction(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
     }
 }

@@ -11,7 +11,7 @@ using Transfer = GISharp.Runtime.Transfer;
 
 namespace GISharp.Test.Gio
 {
-    public class ApplicationTests
+    public partial class ApplicationTests
     {
         [Test]
         public void TestMergedPropertyWithOtherName()
@@ -131,15 +131,12 @@ namespace GISharp.Test.Gio
         }
 
         [GType]
-        sealed class TestReimplementingApplication : Application, IActionMapImplementation
+        sealed partial class TestReimplementingApplication : Application, IActionMapImplementation
         {
             public static TestReimplementingApplication New()
             {
                 return CreateInstance<TestReimplementingApplication>();
             }
-
-            public TestReimplementingApplication(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
 
             public int LookupCount { get; private set; }
 
@@ -155,11 +152,8 @@ namespace GISharp.Test.Gio
         }
 
         [GType]
-        class TestBaseActionMap : Object, IActionMapImplementation
+        partial class TestBaseActionMap : Object, IActionMapImplementation
         {
-            public TestBaseActionMap(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
-
             public int Which { get; protected set; }
 
             void IActionMapImplementation.DoAddAction(IAction action) { }
@@ -174,15 +168,14 @@ namespace GISharp.Test.Gio
         }
 
         [GType]
-        sealed class TestReimplementingActionMap : TestBaseActionMap, IActionMapImplementation
+        sealed partial class TestReimplementingActionMap
+            : TestBaseActionMap,
+                IActionMapImplementation
         {
             public static TestReimplementingActionMap New()
             {
                 return CreateInstance<TestReimplementingActionMap>();
             }
-
-            public TestReimplementingActionMap(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
 
             void IActionMapImplementation.DoAddAction(IAction action) { }
 
@@ -196,27 +189,21 @@ namespace GISharp.Test.Gio
         }
 
         [GType]
-        sealed class TestInheritingActionMap : TestBaseActionMap
+        sealed partial class TestInheritingActionMap : TestBaseActionMap
         {
             public static TestInheritingActionMap New()
             {
                 return CreateInstance<TestInheritingActionMap>();
             }
-
-            public TestInheritingActionMap(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
 
         [GType]
-        sealed class TestApplication : Application
+        sealed partial class TestApplication : Application
         {
             public static TestApplication New()
             {
                 return CreateInstance<TestApplication>();
             }
-
-            public TestApplication(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
     }
 }

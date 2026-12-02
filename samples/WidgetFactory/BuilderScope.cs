@@ -31,16 +31,9 @@ namespace GISharp.Samples.WidgetFactory
     /// one of its type.
     /// </remarks>
     [GType("GISharpSamplesWidgetFactoryBuilderScope")]
-    sealed class DelegateBuilderScope : Object, IBuilderScopeImplementation
+    sealed partial class DelegateBuilderScope : Object, IBuilderScopeImplementation
     {
         readonly Dictionary<string, Delegate> handlers = new();
-
-        public DelegateBuilderScope()
-            : base(PropertyValues.Empty) { }
-
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public DelegateBuilderScope(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
 
         /// <summary>
         /// Adds a handler by the name that UI definitions use.

@@ -40,7 +40,7 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    sealed class TestAsyncResult : Object, IAsyncResultImplementation
+    sealed partial class TestAsyncResult : Object, IAsyncResultImplementation
     {
         Object? source;
 
@@ -50,10 +50,6 @@ namespace GISharp.Test.Gio
             instance.source = source;
             return instance;
         }
-
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public TestAsyncResult(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
 
         Object? IAsyncResultImplementation.DoGetSourceObject() => source;
 

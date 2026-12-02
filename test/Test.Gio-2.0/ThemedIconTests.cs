@@ -9,7 +9,7 @@ using NUnit.Framework;
 
 namespace GISharp.Test.Gio
 {
-    public class ThemedIconTests
+    public partial class ThemedIconTests
     {
         [Test]
         public void TestNew()
@@ -30,13 +30,10 @@ namespace GISharp.Test.Gio
         }
 
         [GType]
-        sealed class TestThemedIcon : ThemedIcon
+        sealed partial class TestThemedIcon : ThemedIcon
         {
             public static TestThemedIcon New(string name) =>
                 CreateInstance<TestThemedIcon>("name", name);
-
-            public TestThemedIcon(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
 
         [Test]

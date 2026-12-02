@@ -160,16 +160,12 @@ namespace GISharp.Test.Gio
     }
 
     [GType]
-    sealed class TestOutputStream : OutputStream
+    sealed partial class TestOutputStream : OutputStream
     {
         public static TestOutputStream New()
         {
             return CreateInstance<TestOutputStream>();
         }
-
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public TestOutputStream(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
 
         protected override void DoCloseFn(Cancellable? cancellable = null) { }
 

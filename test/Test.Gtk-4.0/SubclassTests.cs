@@ -12,7 +12,7 @@ using Object = GISharp.Lib.GObject.Object;
 namespace GISharp.Test.Gtk
 {
     // classes defined in C#, made with new
-    public class SubclassTests
+    public partial class SubclassTests
     {
         [SetUp]
         public void SetUp() => GtkDisplay.InitOrIgnore();
@@ -53,8 +53,26 @@ namespace GISharp.Test.Gtk
             window.Destroy();
         }
 
+        [Test]
+        public void TestConstructProperties()
+        {
+            // (its own, generated: with its own property, and its parent's)
+            using var window = new TestWindowWithLevel(new() { Title = "y", Level = 3 });
+            Assert.That(window.Title, Is.EqualTo("y"));
+            Assert.That(window.Level, Is.EqualTo(3));
+            Assert.That(window.GetProperty("level"), Is.EqualTo(3));
+            window.Destroy();
+        }
+
         [GType]
-        sealed class TestWindow : Window
+        sealed partial class TestWindowWithLevel : Window
+        {
+            [GProperty("level", Construct = GPropertyConstruct.Only)]
+            public int Level { get; set; }
+        }
+
+        [GType]
+        sealed partial class TestWindow : Window
         {
             public int Number { get; }
 
@@ -63,19 +81,13 @@ namespace GISharp.Test.Gtk
             {
                 Number = number;
             }
-
-            public TestWindow(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
 
         [GType]
-        sealed class TestWrongWindow : Window
+        sealed partial class TestWrongWindow : Window
         {
             public TestWrongWindow()
                 : base() { }
-
-            public TestWrongWindow(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
     }
 }

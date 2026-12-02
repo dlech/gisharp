@@ -10,7 +10,7 @@ using Object = GISharp.Lib.GObject.Object;
 
 namespace GISharp.Test.GObject
 {
-    public class ObjectPropertiesTests
+    public partial class ObjectPropertiesTests
     {
         static uint RefCount(Object obj) =>
             (uint)typeof(Object).GetProperty("RefCount", Instance | NonPublic)!.GetValue(obj)!;
@@ -30,6 +30,39 @@ namespace GISharp.Test.GObject
                 Is.EqualTo("field, set label x, constructed, body 5")
             );
             Assert.That(obj.Label, Is.EqualTo("x"));
+        }
+
+        [Test]
+        public void TestGeneratedCode()
+        {
+            // (the class is partial: the source generator made its constructor
+            // for a handle, and the code that GLib's set_property and
+            // get_property call, not reflection)
+            var set = typeof(TestObjectWithProperties).GetMethod(
+                "TrySetGProperty",
+                Instance | NonPublic,
+                [typeof(string), typeof(Value).MakeByRefType()]
+            );
+            Assert.That(set!.DeclaringType, Is.EqualTo(typeof(TestObjectWithProperties)));
+            Assert.That(
+                typeof(TestObjectWithProperties).GetConstructor([typeof(IntPtr), typeof(Transfer)]),
+                Is.Not.Null
+            );
+            // (a construct-only property: set by GLib at creation)
+            using var obj = new TestObjectWithProperties(1);
+            Assert.That(obj.GetProperty("label"), Is.EqualTo("x"));
+        }
+
+        [Test]
+        public void TestClassDefinedInCSharpByReflection()
+        {
+            // (as above, of a class without the generated code)
+            using var obj = new TestObjectWithPropertiesByReflection(5);
+            Assert.That(
+                string.Join(", ", obj.Events),
+                Is.EqualTo("field, set label x, constructed, body 5")
+            );
+            Assert.That(obj.GetProperty("label"), Is.EqualTo("x"));
         }
 
         [Test]
@@ -260,7 +293,7 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
-        sealed class TestObjectWithProperties : Object
+        sealed partial class TestObjectWithProperties : Object
         {
             public List<string> Events { get; } = ["field"];
 
@@ -280,13 +313,45 @@ namespace GISharp.Test.GObject
             public int Number { get; }
 
             public TestObjectWithProperties(int number)
-                : base(PropertyValues.With(null, "label", "x"))
+                : this(new ConstructProperties { Label = "x" })
             {
                 Number = number;
                 Events.Add($"body {number}");
             }
 
-            public TestObjectWithProperties(IntPtr handle, Transfer ownership)
+            protected override void DoConstructed()
+            {
+                base.DoConstructed();
+                Events.Add("constructed");
+            }
+        }
+
+        // (not partial: by reflection)
+        [GType]
+        sealed class TestObjectWithPropertiesByReflection : Object
+        {
+            public List<string> Events { get; } = ["field"];
+
+            string? label;
+
+            [GProperty("label", Construct = GPropertyConstruct.Only)]
+            public string? Label
+            {
+                get => label;
+                set
+                {
+                    label = value;
+                    Events.Add($"set label {value}");
+                }
+            }
+
+            public TestObjectWithPropertiesByReflection(int number)
+                : base(PropertyValues.With(null, "label", "x"))
+            {
+                Events.Add($"body {number}");
+            }
+
+            public TestObjectWithPropertiesByReflection(IntPtr handle, Transfer ownership)
                 : base(handle, ownership) { }
 
             protected override void DoConstructed()
@@ -297,17 +362,14 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
-        sealed class TestUnowned : InitiallyUnowned
+        sealed partial class TestUnowned : InitiallyUnowned
         {
             public TestUnowned()
                 : base(PropertyValues.Empty) { }
-
-            public TestUnowned(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
 
         [GType]
-        sealed class TestThrowing : Object
+        sealed partial class TestThrowing : Object
         {
             public static WeakReference? Last;
 
@@ -324,20 +386,43 @@ namespace GISharp.Test.GObject
 
             public TestThrowing()
                 : base(PropertyValues.Empty) { }
+        }
 
-            public TestThrowing(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
+        [Test]
+        public void TestParentConstructor()
+        {
+            // (by the constructor without parameters of its parent, which
+            // C# would call, and which sets a construct property)
+            using var obj = new TestParentConstructorChild();
+            Assert.That(obj.GetGType(), Is.EqualTo(typeof(TestParentConstructorChild).ToGType()));
+            Assert.That(obj.Ran, Is.True);
+            Assert.That(obj.Mode, Is.EqualTo(2));
         }
 
         [GType]
-        sealed class TestInitializerThrows : Object
+        partial class TestParentConstructorParent : Object
         {
-            readonly int value = Throw();
+            [GProperty("mode", Construct = GPropertyConstruct.Only)]
+            public int Mode { get; set; }
+
+            public bool Ran { get; }
+
+            public TestParentConstructorParent()
+                : this(new ConstructProperties { Mode = 2 })
+            {
+                Ran = true;
+            }
+        }
+
+        [GType]
+        sealed partial class TestParentConstructorChild : TestParentConstructorParent { }
+
+        [GType]
+        sealed partial class TestInitializerThrows : Object
+        {
+            public int Value { get; } = Throw();
 
             static int Throw() => throw new InvalidOperationException("initializer");
-
-            public TestInitializerThrows(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) => _ = value;
         }
 
         sealed class TestWithoutGType : Object
