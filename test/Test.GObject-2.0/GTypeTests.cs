@@ -346,16 +346,15 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
-        public void TestGenericBoxedProxyInValue()
+        public void TestGenericStrvKeepsTheManagedTypeOfGStrv()
         {
-            // (a generic boxed proxy becomes the managed type of its GType:
-            // its abstract parent can't wrap a value)
-            var gtype = typeof(PtrArray<Utf8>).ToGType();
-            using var array = new PtrArray<Utf8> { new Utf8("x") };
+            // (Value handles GStrv as Strv: a string array)
+            var gtype = typeof(Strv).ToGType();
+            Assert.That(typeof(Strv<Utf8>).ToGType(), Is.EqualTo(gtype));
+            Assert.That(gtype.ToType(), Is.EqualTo(typeof(Strv)));
             var value = new Value(gtype);
-            value.Set(array);
-            using var got = (PtrArray<Utf8>)value.Get()!;
-            Assert.That(got, Has.Count.EqualTo(1));
+            value.Set(new[] { "a" });
+            Assert.That(value.Get(), Is.EqualTo(new[] { "a" }));
         }
 
         [Test]

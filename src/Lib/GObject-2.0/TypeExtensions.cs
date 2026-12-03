@@ -252,13 +252,19 @@ namespace GISharp.Lib.GObject
                         MapPropertyInfo(gtype, type);
                     }
 
-                    if (isParentGType && gtype.Fundamental == GType.Object)
+                    if (
+                        isParentGType
+                        && (gtype.Fundamental == GType.Object || type.BaseType == typeof(Strv))
+                    )
                     {
-                        // (a subclass defined in C# of a proxy class) it maps
-                        // to the GType, but the GType keeps its own managed
-                        // type: its objects aren't of this type. (A boxed
-                        // type's, as PtrArray<T>, becomes it: its abstract
-                        // parent can't wrap a value.)
+                        // (a subclass defined in C# of a proxy class, or
+                        // Strv<T>) it maps to the GType, but the GType keeps
+                        // its own managed type: its objects aren't of this
+                        // type, and Value handles GStrv as Strv. (Another
+                        // generic boxed type's, as PtrArray<T>, becomes it:
+                        // its abstract parent can't wrap a value. FIXME: so
+                        // the last one registered wraps every value of the
+                        // GType, whatever its T.)
                         typeMap.Add(type, gtype);
                     }
                     else
