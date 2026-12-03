@@ -59,7 +59,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor NoParentConstructor = new(
             "GI1003",
             "The parent of a class defined in C# with [GType] has no constructor for the generated ones",
-            "Constructors of '{0}' are not generated: its parent '{1}' has none that they can call (it should be partial, or have the constructors for a handle and for PropertyValues)",
+            "Constructors of '{0}' are not generated: its parent '{1}' has none that they can call (one defined in C# with [GType] must be partial; another needs constructors for a handle and for PropertyValues)",
             "Usage",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -68,7 +68,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor PrimaryConstructor = new(
             "GI1004",
             "A class defined in C# with [GType] must not have a primary constructor",
-            "The class '{0}' has a primary constructor, which every other constructor must call: its constructors are not generated, and GLib can't create an object of it or of a subclass, as GtkBuilder does",
+            "The class '{0}' has a primary constructor, which every other constructor must call, so no constructors are generated for it: neither the one for an object that GLib creates (as GtkBuilder does), nor those that take its ConstructProperties",
             "Usage",
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -408,8 +408,8 @@ namespace GISharp.Analyzers
             var primary = HasPrimaryConstructor(type);
             if (primary)
             {
-                // (also for an abstract class: without its constructors, a
-                // subclass has none for a handle either)
+                // (also for an abstract class: without its generated
+                // constructors, a subclass has none to chain to)
                 diagnostics?.Add(
                     Diagnostic.Create(
                         PrimaryConstructor,
@@ -1628,7 +1628,7 @@ namespace GISharp.Analyzers
         }
 
         // the class and every class that it is nested in (declared in source)
-        static bool IsPartial(INamedTypeSymbol type)
+        internal static bool IsPartial(INamedTypeSymbol type)
         {
             for (var t = type; t is not null; t = t.ContainingType)
             {
