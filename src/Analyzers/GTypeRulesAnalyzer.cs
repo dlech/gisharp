@@ -301,6 +301,46 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        // (GI1212 of the implementation of an interface's property)
+        internal static readonly DiagnosticDescriptor ImplementsPlainInterface = new(
+            "GI1212",
+            "A property with [GProperty] can only override a GObject property",
+            "'{0}' is a GObject property, and it implements '{1}', of an interface without [GType], which has no GObject property for GLib to override; implement '{1}' explicitly, by a property without [GProperty] that gets or sets '{0}'",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1212 of an explicit implementation with its own [GProperty])
+        internal static readonly DiagnosticDescriptor ExplicitlyImplementsPlainInterface = new(
+            "GI1212",
+            "A property with [GProperty] can only override a GObject property",
+            "'{0}' is a GObject property by its [GProperty], and it implements '{1}', of an interface without [GType], which has no GObject property for GLib to override; remove its [GProperty]",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1212 of an implementation of two GType interfaces' properties)
+        internal static readonly DiagnosticDescriptor ImplementsTwoGTypeInterfaces = new(
+            "GI1212",
+            "A property with [GProperty] can only override a GObject property",
+            "'{0}' implements '{1}' and '{2}', the GObject properties of two interfaces, of which the runtime overrides one only; implement each of them explicitly",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1212 of the [GProperty] of an interface without [GType])
+        internal static readonly DiagnosticDescriptor GPropertyOfPlainInterface = new(
+            "GI1212",
+            "A property with [GProperty] can only override a GObject property",
+            "'{0}' is a GObject property by the [GProperty] of '{1}', of an interface without [GType], which has no GObject property for GLib to override; remove [GProperty] from '{1}'",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor OverrideNotGProperty = new(
             "GI1212",
             "A property with [GProperty] can only override a GObject property",
@@ -396,6 +436,10 @@ namespace GISharp.Analyzers
             PropertyKind,
             OverrideNotGProperty,
             OverrideName,
+            ImplementsPlainInterface,
+            ExplicitlyImplementsPlainInterface,
+            GPropertyOfPlainInterface,
+            ImplementsTwoGTypeInterfaces,
             DefaultValueType,
             DefaultValueConverted,
             DefaultValueEnum,
@@ -647,7 +691,7 @@ namespace GISharp.Analyzers
             AnalyzeInterfaces(ctx, c, type);
             AnalyzeImplicitConstructor(ctx, c, type, inherited);
             // (of a class registered in C#, a subclass of Object)
-            var model = GTypeModel.Of(type, gtypeInterfaceFirst: true)!;
+            var model = GTypeModel.Of(type)!;
             // (also of a class that the runtime doesn't register for an
             // error above, e.g. GI1106 or GI1109, which fixing it registers)
             if (validName)
@@ -1630,6 +1674,35 @@ namespace GISharp.Analyzers
             }
         }
 
+        // (as C# names it, e.g. IG<int>.P)
+        static string InterfacePropertyName(IPropertySymbol property) =>
+            property.ContainingType.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat)
+            + "."
+            + property.Name;
+
+        // the parent implements the interface's property by one that the
+        // property overrides (the parent's rule, then)
+        static bool ImplementedByParent(IPropertySymbol property, IPropertySymbol interfaceProperty)
+        {
+            if (
+                property.ContainingType.BaseType?.FindImplementationForInterfaceMember(
+                    interfaceProperty
+                )
+                is not IPropertySymbol parent
+            )
+            {
+                return false;
+            }
+            for (var p = property.OverriddenProperty; p is not null; p = p.OverriddenProperty)
+            {
+                if (SymbolEqualityComparer.Default.Equals(p, parent))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         static void AnalyzeProperties(SymbolAnalysisContext ctx, Context c, GTypeModel model)
         {
             // (FindPropertyInfo() refuses two with the name of a registered
@@ -1694,22 +1767,72 @@ namespace GISharp.Analyzers
                     AnalyzeDefaultValue(ctx, property, p.Kind.Value);
                 }
 
-                // (an override of a property of the parent or of an interface
-                // has its flags, of its own [GProperty]: GLib overrides it by
-                // its name, so it must be a GObject property: the parent's
-                // with [GProperty], unless the class implements an interface's
-                // by it, or an interface's with [GType])
-                var ifaceGProperty = p.ImplementsInterfaceGProperty;
-                var notGProperty = ifaceGProperty
-                    ? GTypeModel.AttributeOf(
-                        ifaceProperty!.ContainingType,
-                        GTypeModel.GTypeAttribute
+                // (an implementation of a property of an interface without
+                // [GType]: GLib has no property of it to override, and the
+                // runtime overrides one of the name, if the property has
+                // [GProperty], or registers its own, which a GType interface
+                // of the name makes depend on the order of the interfaces;
+                // not of what the parent implements by the property that this
+                // one overrides, which is the parent's)
+                var own = p
+                    .ImplementedProperties.Where(x => !ImplementedByParent(property, x))
+                    .ToList();
+                if (
+                    own.FirstOrDefault(x => !GPropertyModel.IsGTypeInterface(x.ContainingType))
+                    is IPropertySymbol plain
+                )
+                {
+                    var descriptor = GTypeModel.GPropertyOf(property) is not null
+                        ? property.ExplicitInterfaceImplementations.Length > 0
+                            ? ExplicitlyImplementsPlainInterface
+                            : ImplementsPlainInterface
+                        : SymbolEqualityComparer.Default.Equals(ifaceProperty, plain)
+                            ? GPropertyOfPlainInterface
+                            : ImplementsPlainInterface;
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            descriptor,
+                            property.Locations[0],
+                            property.Name,
+                            InterfacePropertyName(plain)
+                        )
+                    );
+                    continue;
+                }
+                // (of two GType interfaces: the runtime overrides the first
+                // with [GProperty], by the order of Type.GetInterfaces())
+                var gtypeProperties = p
+                    .ImplementedProperties.Where(x =>
+                        GPropertyModel.IsGTypeInterface(x.ContainingType)
+                        && GTypeModel.GPropertyOf(x) is not null
                     )
-                        is null
-                        ? ifaceProperty
-                        : null
-                    : property.OverriddenProperty is IPropertySymbol overridden
-                    && GPropertyModel.GObjectName(overridden, gtypeInterfaceFirst: true) is null
+                    // (one of the class's own first, to name)
+                    .OrderBy(x => own.Contains(x) ? 0 : 1)
+                    .ToList();
+                if (gtypeProperties.Count > 1 && gtypeProperties.Any(own.Contains))
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            ImplementsTwoGTypeInterfaces,
+                            property.Locations[0],
+                            property.Name,
+                            InterfacePropertyName(gtypeProperties[0]),
+                            InterfacePropertyName(gtypeProperties[1])
+                        )
+                    );
+                    continue;
+                }
+
+                // (an override of a property of the parent or of a GType
+                // interface has its flags, of its own [GProperty]: GLib
+                // overrides it by its name, so it must be a GObject property:
+                // the parent's with [GProperty], unless the class implements a
+                // GType interface's by it)
+                var ifaceGProperty = p.ImplementsInterfaceGProperty;
+                var notGProperty =
+                    !ifaceGProperty
+                    && property.OverriddenProperty is IPropertySymbol overridden
+                    && GPropertyModel.GObjectName(overridden) is null
                         ? overridden
                         : null;
                 if (notGProperty is not null)
@@ -1728,8 +1851,7 @@ namespace GISharp.Analyzers
                 if (
                     notGProperty is null
                     && original is not null
-                    && GPropertyModel.GObjectName(original, gtypeInterfaceFirst: true)
-                        is string originalName
+                    && GPropertyModel.GObjectName(original) is string originalName
                     && originalName != name
                 )
                 {
@@ -1950,11 +2072,9 @@ namespace GISharp.Analyzers
                     && (
                         property.ContainingType.TypeKind == TypeKind.Interface
                         || property.DeclaredAccessibility == Accessibility.Public
-                        || GPropertyModel.InterfacePropertyOf(property, gtypeInterfaceFirst: true)
-                            is not null
+                        || GPropertyModel.InterfacePropertyOf(property) is not null
                     )
-                    && GPropertyModel.GObjectName(property, gtypeInterfaceFirst: true)
-                        is string name
+                    && GPropertyModel.GObjectName(property) is string name
                 )
                 {
                     names.Add(name);
@@ -1979,10 +2099,7 @@ namespace GISharp.Analyzers
             {
                 return null;
             }
-            if (
-                GPropertyModel.Of(property, gtypeInterfaceFirst: true)
-                is not { IsRegistered: true } p
-            )
+            if (GPropertyModel.Of(property) is not { IsRegistered: true } p)
             {
                 return null;
             }

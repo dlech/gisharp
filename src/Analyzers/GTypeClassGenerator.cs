@@ -298,7 +298,7 @@ namespace GISharp.Analyzers
         // diagnostics only
         static Result? Generate(INamedTypeSymbol type, List<Diagnostic>? diagnostics)
         {
-            if (GTypeModel.Of(type, gtypeInterfaceFirst: false) is not { IsInherited: false } model)
+            if (GTypeModel.Of(type) is not { IsInherited: false } model)
             {
                 return null;
             }
@@ -759,10 +759,7 @@ namespace GISharp.Analyzers
                     continue;
                 }
                 foreach (
-                    var p in GetGProperties(
-                            GPropertyModel.AllOf(parent, gtypeInterfaceFirst: false)
-                        )
-                        .Where(x => x.IsRegistered)
+                    var p in GetGProperties(GPropertyModel.AllOf(parent)).Where(x => x.IsRegistered)
                 )
                 {
                     AddOwn(p);

@@ -3921,7 +3921,7 @@ namespace GISharp.Test.Analyzers
                     new[]
                     {
                         "GI1201: 'Internal' has [GProperty], but it is not registered: only public properties and explicit implementations of the properties of an interface are",
-                        "GI1212: 'IFoo.Bar' overrides or implements 'IFoo.Bar', which is not a GObject property (with [GProperty], of a parent or of an interface with [GType]): GLib overrides it by its name, and finds none",
+                        "GI1212: 'IFoo.Bar' is a GObject property by its [GProperty], and it implements 'IFoo.Bar', of an interface without [GType], which has no GObject property for GLib to override; remove its [GProperty]",
                     }
                 )
             );
@@ -5465,16 +5465,253 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1212 of the implementation of an interface's property. IBar and
+        // IBaz are GType interfaces (proxies), each with P with [GProperty]
+        // ("bar-p", "baz-p"), and IBar with Q with a setter only; IFoo is a
+        // plain one with P with [GProperty], and IQux with P and Q without.
+        // GLib overrides a GType interface's property by its name; a plain
+        // interface has none, and the runtime takes the first interface's
+        // property with [GProperty], in the order of the interfaces.
+        //
+        // | D                                             | GI1212 |
+        // |-----------------------------------------------|--------|
+        // | : IBar, P                                     | none (overrides bar-p) |
+        // | : IBar, explicit IBar.P                       | none |
+        // | : IBar, Q { get; set; } (IBar.Q { set; })     | none (by its setter) |
+        // | : IQux, P without [GProperty]                 | none (no GObject property) |
+        // | : IQux, P with [GProperty]                    | implements: implement IQux.P explicitly |
+        // | : IQux, Q with [GProperty] (IQux.Q { set; })  | implements (by its setter) |
+        // | : IQux, explicit IQux.P with [GProperty]      | explicit: remove its [GProperty] |
+        // | : IQux, P with [GProperty], explicit IQux.P   | none (the explicit one gets or sets P) |
+        // | : IFoo, P                                     | of interface: remove IFoo.P's [GProperty] |
+        // | : IFoo, explicit IFoo.P                       | of interface |
+        // | : IFoo, P with [GProperty]                    | implements |
+        // | : IQux, IBar, P, Q                            | implements, of P and Q |
+        // | : IBar, IQux, P, Q                            | the same (the order decides nothing) |
+        // | : IQux, IBar, P, Q, explicit IQux.P and IQux.Q | none |
+        // | : IBar, IBaz, P                               | two: implement each explicitly |
+        // | : IBar, IBaz, explicit IBar.P and IBaz.P      | none |
+        static readonly object[][] interfaceImplementationCases =
+        [
+            ["GType", "IBar", "public int P { get; set; }", ""],
+            ["GTypeExplicit", "IBar", "int IBar.P { get; set; }", ""],
+            ["GTypeSetter", "IBar", "public int P { get; set; } public int Q { get; set; }", ""],
+            [
+                "PlainNotGProperty",
+                "IQux",
+                "public int P { get; set; } public int Q { get; set; }",
+                "",
+            ],
+            [
+                "Plain",
+                "IQux",
+                "[GProperty] public int P { get; set; } public int Q { get; set; }",
+                "P: implements",
+            ],
+            [
+                "PlainSetter",
+                "IQux",
+                "public int P { get; set; } [GProperty] public int Q { get; set; }",
+                "Q: implements",
+            ],
+            [
+                "PlainExplicitOwn",
+                "IQux",
+                "[GProperty] int IQux.P { get; set; } public int Q { get; set; }",
+                "IQux.P: explicit",
+            ],
+            [
+                "PlainForwarding",
+                "IQux",
+                "[GProperty] public int P { get; set; } int IQux.P { get => P; set => P = value; } public int Q { get; set; }",
+                "",
+            ],
+            ["PlainGProperty", "IFoo", "public int P { get; set; }", "P: of interface"],
+            ["PlainGPropertyExplicit", "IFoo", "int IFoo.P { get; set; }", "IFoo.P: of interface"],
+            [
+                "PlainGPropertyOwn",
+                "IFoo",
+                "[GProperty] public int P { get; set; }",
+                "P: implements",
+            ],
+            [
+                "PlainFirst",
+                "IQux, IBar",
+                "public int P { get; set; } public int Q { get; set; }",
+                "P: implements\nQ: implements",
+            ],
+            [
+                "GTypeFirst",
+                "IBar, IQux",
+                "public int P { get; set; } public int Q { get; set; }",
+                "P: implements\nQ: implements",
+            ],
+            [
+                "GTypeAndForwarding",
+                "IQux, IBar",
+                "public int P { get; set; } int IQux.P { get => P; set => P = value; } public int Q { get; set; } int IQux.Q { set => Q = value; }",
+                "",
+            ],
+            [
+                "TwoGType",
+                "IBar, IBaz",
+                "public int P { get; set; } public int Q { get; set; }",
+                "P: two",
+            ],
+            [
+                "TwoGTypeExplicit",
+                "IBar, IBaz",
+                "int IBar.P { get; set; } int IBaz.P { get; set; } public int Q { get; set; }",
+                "",
+            ],
+        ];
+
+        [TestCaseSource(nameof(interfaceImplementationCases))]
+        public void TestInterfaceImplementation(
+            string row,
+            string interfaces,
+            string members,
+            string expected
+        )
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    [GType("Bar", IsProxyForUnmanagedType = true)]
+                    interface IBar
+                    {
+                        [GProperty("bar-p")]
+                        int P { get; set; }
+
+                        [GProperty("bar-q")]
+                        int Q { set; }
+                    }
+
+                    [GType("Baz", IsProxyForUnmanagedType = true)]
+                    interface IBaz
+                    {
+                        [GProperty("baz-p")]
+                        int P { get; set; }
+                    }
+
+                    interface IFoo
+                    {
+                        [GProperty("foo-p")]
+                        int P { get; set; }
+                    }
+
+                    interface IQux
+                    {
+                        int P { get; set; }
+
+                        int Q { set; }
+                    }
+
+                    [GType]
+                    sealed partial class D : GISharp.Lib.GObject.Object, {{interfaces}}
+                    {
+                        {{members}}
+                    }
+                    """
+            );
+            var actual = diagnostics
+                .Where(x => x.StartsWith("GI1212:", StringComparison.Ordinal))
+                .Select(x =>
+                    x.Split('\'')[1]
+                    + ": "
+                    + (
+                        x.Contains("remove its [GProperty]", StringComparison.Ordinal) ? "explicit"
+                        : x.Contains("remove [GProperty] from", StringComparison.Ordinal)
+                            ? "of interface"
+                        : x.Contains("two interfaces", StringComparison.Ordinal) ? "two"
+                        : x.Contains("implement '", StringComparison.Ordinal) ? "implements"
+                        : x
+                    )
+                );
+            Assert.That(
+                string.Join("\n", actual),
+                Is.EqualTo(expected),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestInterfaceImplementationOfGenericAndOfParent()
+        {
+            // (a generic interface by its name in C#; D's override implements
+            // IBar.P and IBaz.P by B's, which is B's GI1212, not D's: D
+            // implements IQux.P, of no [GProperty], itself)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    interface IG<T>
+                    {
+                        T P { get; set; }
+                    }
+
+                    [GType]
+                    sealed partial class Gen : GISharp.Lib.GObject.Object, IG<int>
+                    {
+                        [GProperty]
+                        public int P { get; set; }
+                    }
+
+                    [GType("Bar", IsProxyForUnmanagedType = true)]
+                    interface IBar
+                    {
+                        [GProperty("bar-p")]
+                        int Q { get; set; }
+                    }
+
+                    [GType("Baz", IsProxyForUnmanagedType = true)]
+                    interface IBaz
+                    {
+                        [GProperty("baz-p")]
+                        int Q { get; set; }
+                    }
+
+                    [GType("Qux", IsProxyForUnmanagedType = true)]
+                    interface IQux
+                    {
+                        int Q { get; set; }
+                    }
+
+                    [GType]
+                    partial class Base : GISharp.Lib.GObject.Object, IBar, IBaz
+                    {
+                        public virtual int Q { get; set; }
+                    }
+
+                    [GType]
+                    sealed partial class Sub : Base, IQux
+                    {
+                        public override int Q { get; set; }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("GI1212", StringComparison.Ordinal)),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "GI1212: 'P' is a GObject property, and it implements 'IG<int>.P', of an interface without [GType], which has no GObject property for GLib to override; implement 'IG<int>.P' explicitly, by a property without [GProperty] that gets or sets 'P'",
+                        "GI1212: 'Q' implements 'IBar.Q' and 'IBaz.Q', the GObject properties of two interfaces, of which the runtime overrides one only; implement each of them explicitly",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
         [Test]
         public void TestPlainAndGTypeInterfaceProperty()
         {
-            // (GLib overrides the GType interface's, by its name)
+            // (A's Enabled implements IPlain.Enabled too, GI1212; B
+            // implements it explicitly, and GLib overrides IAction's)
             var diagnostics = Run(
                 Usings
                     + """
                     interface IPlain
                     {
-                        [GProperty("enabled")]
                         bool Enabled { get; }
                     }
 
@@ -5483,12 +5720,24 @@ namespace GISharp.Test.Analyzers
                     {
                         public bool Enabled => true;
                     }
+
+                    [GType]
+                    sealed partial class B : GISharp.Lib.GObject.Object, IPlain, GISharp.Lib.Gio.IAction
+                    {
+                        public bool Enabled => true;
+
+                        bool IPlain.Enabled => Enabled;
+                    }
                     """
             );
             Assert.That(
                 Of(diagnostics, "GI1212", "GI1213"),
-                Is.Empty,
+                Is.EqualTo(new[] { "Enabled: GI1212" }),
                 string.Join("\n", diagnostics)
+            );
+            Assert.That(
+                diagnostics.Count(x => x.Contains("'Enabled' is a GObject property")),
+                Is.EqualTo(1)
             );
         }
 
@@ -5784,7 +6033,8 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestPlainInterfaceOfOverride()
         {
-            // (GLib overrides the parent's property, by its name)
+            // (B's override implements IPlain.Bar, which B implements; D's
+            // implements what C implements, which is C's GI1212, not D's)
             var diagnostics = Run(
                 Usings
                     + """
@@ -5806,11 +6056,29 @@ namespace GISharp.Test.Analyzers
                     {
                         public override int Bar { get; set; }
                     }
+
+                    interface IPlain2
+                    {
+                        int Baz { get; }
+                    }
+
+                    [GType]
+                    partial class C : GISharp.Lib.GObject.Object, IPlain2
+                    {
+                        [GProperty]
+                        public virtual int Baz { get; set; }
+                    }
+
+                    [GType]
+                    sealed partial class D : C
+                    {
+                        public override int Baz { get; set; }
+                    }
                     """
             );
             Assert.That(
                 Of(diagnostics, "GI1212", "GI1213"),
-                Is.Empty,
+                Is.EquivalentTo(new[] { "Bar: GI1212", "Baz: GI1212" }),
                 string.Join("\n", diagnostics)
             );
         }

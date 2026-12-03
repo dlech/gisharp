@@ -53,8 +53,9 @@ namespace GISharp.Test.GObject
         [Test]
         public void TestPropertyImplementingPlainAndGInterface()
         {
-            // Connectivity implements properties of both: the GObject one
-            // is the one that GLib requires an implementation of
+            // Connectivity implements the GObject one, which GLib requires an
+            // implementation of, and the plain one's explicit implementation
+            // gets it
             using var obj = TestPlainAndGInterface.New();
             Assert.That(obj.GetProperty("connectivity"), Is.EqualTo(NetworkConnectivity.Portal));
         }
@@ -113,6 +114,8 @@ namespace GISharp.Test.GObject
         [DefaultValue(NetworkConnectivity.Portal)]
         public NetworkConnectivity Connectivity => NetworkConnectivity.Portal;
 
+        NetworkConnectivity ITestConnectivity.Connectivity => Connectivity;
+
         public bool NetworkAvailable => throw new InvalidOperationException();
 
         public bool NetworkMetered => throw new InvalidOperationException();
@@ -131,7 +134,9 @@ namespace GISharp.Test.GObject
     sealed partial class TestGPropertyOfPlainInterface : Object, ITestValue
     {
         [GProperty("value")]
-        public int Value => 5;
+        public int Value { get; } = 5;
+
+        int ITestValue.Value => Value;
 
         public static TestGPropertyOfPlainInterface New() =>
             CreateInstance<TestGPropertyOfPlainInterface>();
