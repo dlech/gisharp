@@ -19,10 +19,9 @@ namespace GISharp.Analyzers
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } =
         [
             GTypeClassGenerator.NotPartial,
-            GTypeClassGenerator.HandleConstructorBody,
-            GTypeClassGenerator.NoParentConstructor,
             GTypeClassGenerator.PrimaryConstructor,
             GTypeClassGenerator.Generic,
+            GTypeClassGenerator.GenericParent,
             GTypeClassGenerator.NotInitialized,
             GTypeClassGenerator.LanguageVersionTooLow,
         ];

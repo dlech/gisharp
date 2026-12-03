@@ -487,11 +487,7 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
-        sealed partial class TestUnowned : InitiallyUnowned
-        {
-            public TestUnowned()
-                : base(PropertyValues.Empty) { }
-        }
+        sealed partial class TestUnowned : InitiallyUnowned { }
 
         [GType]
         sealed partial class TestThrowing : Object
@@ -508,24 +504,24 @@ namespace GISharp.Test.GObject
                     throw new InvalidOperationException("test");
                 }
             }
-
-            public TestThrowing()
-                : base(PropertyValues.Empty) { }
         }
 
         [Test]
         public void TestParentConstructor()
         {
-            // (by the constructor without parameters of its parent, which
-            // C# would call, and which sets a construct property)
+            // (a constructor of its own, with parameters, which chains to a
+            // generated one, and sets a construct property)
+            using var parent = new TestParentConstructorParent(2);
+            Assert.That(parent.Ran, Is.True);
+            Assert.That(parent.Mode, Is.EqualTo(2));
+            // (the generated one without parameters of a subclass: an object
+            // of the subclass's GType)
             using var obj = new TestParentConstructorChild();
             Assert.That(obj.GetGType(), Is.EqualTo(typeof(TestParentConstructorChild).ToGType()));
-            Assert.That(obj.Ran, Is.True);
-            Assert.That(obj.Mode, Is.EqualTo(2));
+            Assert.That(obj.Ran, Is.False);
+            Assert.That(obj.Mode, Is.EqualTo(0));
         }
 
-        // (on purpose: a subclass's constructor without parameters calls it)
-#pragma warning disable GI1110
         [GType]
         partial class TestParentConstructorParent : Object
         {
@@ -534,13 +530,12 @@ namespace GISharp.Test.GObject
 
             public bool Ran { get; }
 
-            public TestParentConstructorParent()
-                : this(new ConstructProperties { Mode = 2 })
+            public TestParentConstructorParent(int mode)
+                : this(new ConstructProperties { Mode = mode })
             {
                 Ran = true;
             }
         }
-#pragma warning restore GI1110
 
         [GType]
         sealed partial class TestParentConstructorChild : TestParentConstructorParent { }

@@ -4,8 +4,6 @@ Rule ID | Category | Severity | Notes
 --------|----------|----------|--------------------
 GI0001  | Nullability | Warning  |       
 GI1001  | Usage | Error    | GTypeClassAnalyzer
-GI1002  | Usage | Warning  | GTypeClassAnalyzer
-GI1003  | Usage | Warning  | GTypeClassAnalyzer
 GI1004  | Usage | Error    | GTypeClassAnalyzer
 GI1005  | Usage | Warning  | GTypeClassAnalyzer
 GI1006  | Usage | Warning  | GTypeClassAnalyzer
@@ -31,7 +29,6 @@ GI1210  | Usage | Error    | GTypeRulesAnalyzer
 GI1211  | Usage | Error    | GTypeRulesAnalyzer
 GI1212  | Usage | Error    | GTypeRulesAnalyzer
 GI1109  | Usage | Error    | GTypeRulesAnalyzer
-GI1110  | Usage | Warning  | GTypeRulesAnalyzer
 GI1213  | Usage | Error    | GTypeRulesAnalyzer
 GI1214  | Usage | Error    | GTypeRulesAnalyzer
 GI1301  | Usage | Warning  | ObjectUsageAnalyzer

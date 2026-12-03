@@ -42,6 +42,28 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        // (GI1102 of a constructor of a class whose constructors are
+        // generated, which doesn't chain to one of them)
+        internal static readonly DiagnosticDescriptor NotChainedToGenerated = new(
+            "GI1102",
+            "A constructor of a class defined in C# must chain with this(…) to a generated one",
+            "This constructor of '{0}' chains to '{1}', not with this(…) to a constructor of '{0}' that the generator writes, which creates the object: chain to this(), this(new ConstructProperties {{ … }}) or another constructor of '{0}' that does",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1102 of a constructor of such a class that chains to its
+        // generated one for a handle)
+        internal static readonly DiagnosticDescriptor ChainedToHandleConstructor = new(
+            "GI1102",
+            "A constructor of a class defined in C# must chain with this(…) to a generated one",
+            "This constructor of '{0}' chains to '{1}', which wraps the handle of an object that exists (GLib makes the proxies of objects of '{0}' by it), and creates none: chain to this(), this(new ConstructProperties {{ … }}) or another constructor of '{0}' that does",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         // (GI1102 of a constructor that chains to one for a handle)
         internal static readonly DiagnosticDescriptor WrappingConstructor = new(
             "GI1102",
@@ -199,15 +221,6 @@ namespace GISharp.Analyzers
             "'{0}' has the parent '{1}', a subclass of Object without [GType] of its own, so GLib can't register it",
             Category,
             DiagnosticSeverity.Error,
-            isEnabledByDefault: true
-        );
-
-        internal static readonly DiagnosticDescriptor ParameterlessConstructorBody = new(
-            "GI1110",
-            "The constructor of a class defined in C# that can be called without arguments should do nothing",
-            "The constructor of '{0}' that can be called without arguments does work that is skipped for an object that GLib creates (as GtkBuilder does); do it in DoConstructed(), or initialize members where they are declared",
-            Category,
-            DiagnosticSeverity.Warning,
             isEnabledByDefault: true
         );
 
@@ -411,6 +424,8 @@ namespace GISharp.Analyzers
         [
             NoGType,
             WrongBaseConstructor,
+            NotChainedToGenerated,
+            ChainedToHandleConstructor,
             WrappingConstructor,
             HandleConstructorNotWrapping,
             InvalidGTypeName,
@@ -422,7 +437,6 @@ namespace GISharp.Analyzers
             NoChainUpAbstract,
             NotObject,
             ParentNoGType,
-            ParameterlessConstructorBody,
             PropertyNotRegistered,
             PropertyType,
             ConstructNoSetter,
@@ -1043,6 +1057,10 @@ namespace GISharp.Analyzers
             // e.g. for a primary constructor, or for a generic class; of a
             // class registered by a parent's [GType], only to a constructor
             // for a handle, whose proxies GLib makes by its own too)
+            if (!inherited && GTypeClassGenerator.GeneratesConstructors(type))
+            {
+                return;
+            }
             var target = ImplicitBaseConstructor(type, c);
             if (target is null)
             {
@@ -1192,51 +1210,10 @@ namespace GISharp.Analyzers
                 return;
             }
             var body = (IConstructorBodyOperation)ctx.Operation;
-            // (GLib creates an object by the constructor for a handle, and
-            // runs no other one, so the one with PropertyValues is reported
-            // too; one with parameters to pass is for what only C# can pass;
-            // a class without [GType] of its own gets GI1101 instead, unless
-            // only a subclass calls the constructor; of a generic class too,
-            // where it declares a constructor for a handle by which GLib
-            // creates an object of it (g_object_new(): a public one) or of a
-            // subclass (one that is not private, of a class that is not
-            // sealed; none is generated for a generic class); not of a class
-            // whose GType GLib can't register, so creates no object of; of a
-            // partial constructor, the declaration has the default values)
-            var declared = constructor.PartialDefinitionPart ?? constructor;
-            if (
-                GTypeClassGenerator.IsCallableWithoutArguments(declared)
-                && !GTypeClassGenerator.IsHandleConstructor(declared)
-                && (
-                    !GTypeClassGenerator.IsGeneric(type)
-                    || type.InstanceConstructors.Any(x =>
-                        GTypeClassGenerator.IsHandleConstructor(x)
-                        && (
-                            x.DeclaredAccessibility == Accessibility.Public
-                            || !type.IsSealed && x.DeclaredAccessibility != Accessibility.Private
-                        )
-                    )
-                )
-                && body.Syntax is ConstructorDeclarationSyntax
-                && (
-                    body.BlockBody is not null && DoesWork(body.BlockBody)
-                    || body.ExpressionBody is not null
-                )
-                && (
-                    GTypeModel.IsDefinedInCSharp(type)
-                    || GTypeModel.InheritedGType(type) is not null
-                        && (type.IsAbstract || IsSubclassOnly(constructor))
-                )
-                && CanRegister(type, c)
-            )
+            if (attribute is not null && GTypeClassGenerator.GeneratesConstructors(type))
             {
-                ctx.ReportDiagnostic(
-                    Diagnostic.Create(
-                        ParameterlessConstructorBody,
-                        constructor.Locations[0],
-                        type.Name
-                    )
-                );
+                AnalyzeOwnConstructor(ctx, c, type, constructor, body);
+                return;
             }
             IMethodSymbol? target;
             Location location;
@@ -1460,6 +1437,84 @@ namespace GISharp.Analyzers
             }
         }
 
+        // GI1102 of a constructor of a class whose constructors are
+        // generated, that doesn't chain with this() to one of them (or to
+        // another of its own, which gets GI1102 of its own), or chains to
+        // the one for a handle (in the order of the decision table of
+        // TestOwnConstructor)
+        static void AnalyzeOwnConstructor(
+            OperationAnalysisContext ctx,
+            Context c,
+            INamedTypeSymbol type,
+            IMethodSymbol constructor,
+            IConstructorBodyOperation body
+        )
+        {
+            // (a generated one, or one of the same parameters, which is
+            // CS0111)
+            if (
+                constructor.DeclaringSyntaxReferences.All(x => GTypeClassGenerator.IsGenerated(x))
+                || constructor.Parameters.Length == 0
+                || GTypeClassGenerator.IsHandleConstructor(constructor)
+                || GTypeClassGenerator.IsValuesConstructor(constructor) && !type.IsSealed
+                || constructor.Parameters.Length == 1
+                    && constructor.Parameters[0].Type
+                        is INamedTypeSymbol { Name: "ConstructProperties" } p
+                    && SymbolEqualityComparer.Default.Equals(p.ContainingType, type)
+                    && !GTypeClassGenerator.HasOwnStruct(type)
+            )
+            {
+                return;
+            }
+            IMethodSymbol? target = null;
+            var location = constructor.Locations[0];
+            if (
+                body.Initializer is IExpressionStatementOperation
+                {
+                    Operation: IInvocationOperation invocation
+                }
+            )
+            {
+                target = invocation.TargetMethod;
+                if (!invocation.IsImplicit)
+                {
+                    location = invocation.Syntax.GetLocation();
+                }
+            }
+            else if (body.Syntax is not ConstructorDeclarationSyntax { Initializer: null })
+            {
+                return;
+            }
+            if (
+                target is not null
+                && SymbolEqualityComparer.Default.Equals(target.ContainingType, type)
+            )
+            {
+                if (GTypeClassGenerator.IsHandleConstructor(target))
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            ChainedToHandleConstructor,
+                            location,
+                            type.Name,
+                            target.ToDisplayString()
+                        )
+                    );
+                }
+                return;
+            }
+            ctx.ReportDiagnostic(
+                Diagnostic.Create(
+                    NotChainedToGenerated,
+                    location,
+                    type.Name,
+                    target?.ToDisplayString()
+                        ?? ParameterlessConstructor(type, c)?.ToDisplayString()
+                        ?? "base()"
+                )
+            );
+        }
+
         // the constructor that a constructor's initializer chains to (of
         // the compilation's trees only), and whether it passes it no
         // handle: the default value of one, (IntPtr = 0, ...)
@@ -1564,22 +1619,6 @@ namespace GISharp.Analyzers
             }
             return null;
         }
-
-        // (a statement that does something: not an empty one, a block of
-        // those, a return without a value, a local function, a local
-        // declared without a value, or a label on one of those)
-        static bool DoesWork(IOperation operation) =>
-            operation switch
-            {
-                IEmptyOperation or ILocalFunctionOperation => false,
-                IReturnOperation { ReturnedValue: null } => false,
-                IBlockOperation block => block.Operations.Any(DoesWork),
-                ILabeledOperation labeled => labeled.Operation is { } x && DoesWork(x),
-                IVariableDeclarationGroupOperation group => group.Declarations.Any(x =>
-                    x.Initializer is not null || x.Declarators.Any(y => y.Initializer is not null)
-                ),
-                _ => true,
-            };
 
         // (of a class without [GType] of its own: whether Object(PropertyValues)
         // would refuse it, by a constructor that not only a subclass calls,
