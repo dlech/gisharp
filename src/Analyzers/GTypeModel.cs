@@ -143,6 +143,25 @@ namespace GISharp.Analyzers
                 x.Key == "IsProxyForUnmanagedType" && x.Value.Value is true
             );
 
+        // the name that the runtime registers the type by (an enum of int or
+        // uint with [GType], not of a proxy, or a class of a model), or
+        // null: not of a proxy, whose type a library of GLib registers
+        internal static string? RegisteredName(INamedTypeSymbol type)
+        {
+            if (type.TypeKind == TypeKind.Enum)
+            {
+                return
+                    AttributeOf(type, GTypeAttribute) is AttributeData attribute
+                    && !IsProxy(attribute)
+                    && type.EnumUnderlyingType?.SpecialType
+                        is SpecialType.System_Int32
+                            or SpecialType.System_UInt32
+                    ? GTypeName(type, attribute)
+                    : null;
+            }
+            return Of(type, gtypeInterfaceFirst: true)?.Name;
+        }
+
         // (GISharp.Lib.GObject.Object itself, by its name)
         internal static bool IsObjectType(ITypeSymbol? type) =>
             type?.ToDisplayString() == ObjectType;
