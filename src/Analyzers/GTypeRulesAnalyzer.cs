@@ -223,7 +223,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor PropertyType = new(
             "GI1202",
             "The type of a property with [GProperty] must have a GType",
-            "The type '{1}' of the property '{0}' has no GType that a property can have: it must be a subclass of Object, an enum or a boxed type with [GType], or one of bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, IntPtr, GType and Variant",
+            "The type '{1}' of the property '{0}' is not one that the runtime makes a GObject property of: a subclass of Object with a GType, a proxy of a boxed type, an enum with [GType] of int or uint, or one of bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, ByteString, IntPtr, GType and Variant",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -386,21 +386,6 @@ namespace GISharp.Analyzers
             "GISharp.Runtime.Filename",
             "GISharp.Runtime.GType",
             "GISharp.Lib.GObject.ParamSpec",
-            "GISharp.Lib.GObject.Object",
-            "GISharp.Lib.GLib.Variant"
-        );
-
-        // the types that a property can have, other than the special types,
-        // and the subclasses of Object, enums and boxed types with [GType]:
-        // the ones whose fundamental GType InitManagedClass() has a ParamSpec
-        // for (not GInterface, GParam, or the abstract Boxed or Enum)
-        static readonly ImmutableHashSet<string> propertyTypes = ImmutableHashSet.Create(
-            "System.Runtime.InteropServices.CLong",
-            "System.Runtime.InteropServices.CULong",
-            "GISharp.Runtime.ByteString",
-            "GISharp.Runtime.Utf8",
-            "GISharp.Runtime.Filename",
-            "GISharp.Runtime.GType",
             "GISharp.Lib.GObject.Object",
             "GISharp.Lib.GLib.Variant"
         );
@@ -1647,7 +1632,7 @@ namespace GISharp.Analyzers
                     );
                 }
 
-                if (!IsPropertyType(property.Type, c))
+                if (p.Kind is null)
                 {
                     ctx.ReportDiagnostic(
                         Diagnostic.Create(
@@ -2079,69 +2064,6 @@ namespace GISharp.Analyzers
             }
         }
 
-        // as ObjectClass.InitManagedClass(), which makes a ParamSpec of the
-        // fundamental GType of the property's type
-        static bool IsPropertyType(ITypeSymbol type, Context c)
-        {
-            switch (type.SpecialType)
-            {
-                case SpecialType.System_Boolean:
-                case SpecialType.System_SByte:
-                case SpecialType.System_Byte:
-                case SpecialType.System_Int32:
-                case SpecialType.System_UInt32:
-                case SpecialType.System_Int64:
-                case SpecialType.System_UInt64:
-                case SpecialType.System_Single:
-                case SpecialType.System_Double:
-                case SpecialType.System_String:
-                case SpecialType.System_IntPtr:
-                    return true;
-            }
-            if (type is not INamedTypeSymbol named)
-            {
-                return false;
-            }
-            var definition = named.OriginalDefinition;
-            if (GenericProxyBase(definition, c) is INamedTypeSymbol proxyBase)
-            {
-                return IsPropertyType(proxyBase, c);
-            }
-            if (propertyTypes.Contains(definition.ToDisplayString()))
-            {
-                return true;
-            }
-            if (GTypeModel.InheritedGType(definition) is not null)
-            {
-                // (one without [GType] of its own has its parent's, inherited)
-                return true;
-            }
-            if (GTypeModel.AttributeOf(definition, GTypeModel.GTypeAttribute) is null)
-            {
-                return false;
-            }
-            return definition.TypeKind switch
-            {
-                TypeKind.Enum => true,
-                TypeKind.Struct => true,
-                TypeKind.Class => GTypeModel.IsObject(definition) || IsBoxed(definition, c),
-                _ => false,
-            };
-        }
-
-        // (a subclass of Boxed: its fundamental GType is GBoxed)
-        static bool IsBoxed(INamedTypeSymbol type, Context c)
-        {
-            for (var t = type.BaseType; t is not null; t = t.BaseType)
-            {
-                if (SymbolEqualityComparer.Default.Equals(t, c.Boxed))
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
         // as TypeExtensions.ToGType(), which registers a type with [GType],
         // and g_signal_newv() (not of an abstract value type)
         static bool MapsToGType(ITypeSymbol type, Context c)
@@ -2183,21 +2105,8 @@ namespace GISharp.Analyzers
                 || GTypeModel.AttributeOf(named.OriginalDefinition, GTypeModel.GTypeAttribute)
                     is not null
                 || GTypeModel.InheritedGType(named.OriginalDefinition) is not null
-                || GenericProxyBase(named.OriginalDefinition, c) is not null;
+                || GTypeModel.GenericProxyBase(named.OriginalDefinition) is not null;
         }
-
-        // the parent of a generic type without [GType] of its own (e.g.
-        // Strv<T>, of Strv), whose GType TypeExtensions.Register() gives it:
-        // of a proxy's [GType], inherited, not Boxed's
-        static INamedTypeSymbol? GenericProxyBase(INamedTypeSymbol definition, Context c) =>
-            definition.IsGenericType
-            && GTypeModel.AttributeOf(definition, GTypeModel.GTypeAttribute) is null
-            && definition.BaseType?.OriginalDefinition is INamedTypeSymbol parent
-            && !SymbolEqualityComparer.Default.Equals(parent, c.Boxed)
-            && GTypeModel.AttributeOf(parent, GTypeModel.GTypeAttribute) is AttributeData attribute
-            && GTypeModel.IsProxy(attribute)
-                ? parent
-                : null;
 
         // the GType names of the proxies and of the types that the runtime
         // registers of a referenced assembly, by its symbol, which the

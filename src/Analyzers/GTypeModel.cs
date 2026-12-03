@@ -20,6 +20,7 @@ namespace GISharp.Analyzers
         internal const string GPropertyAttribute = "GISharp.Runtime.GPropertyAttribute";
         internal const string GSignalAttribute = "GISharp.Runtime.GSignalAttribute";
         internal const string ObjectType = "GISharp.Lib.GObject.Object";
+        internal const string BoxedType = "GISharp.Runtime.Boxed";
 
         GTypeModel(
             INamedTypeSymbol type,
@@ -212,6 +213,127 @@ namespace GISharp.Analyzers
         internal static bool IsRegisteredInCSharp(ITypeSymbol type) =>
             IsDefinedInCSharp(type) || InheritedGType(type) is not null;
 
+        /// <summary>
+        /// The ParamSpec that the runtime makes for a property of the type
+        /// (ObjectClass.InitManagedClass(), by the type's GType), or
+        /// <c>null</c> for a type that a property can't have: the one list of
+        /// the types of properties.
+        /// </summary>
+        internal static ParamKind? ParamKindOf(ITypeSymbol type)
+        {
+            switch (type.SpecialType)
+            {
+                case SpecialType.System_Boolean:
+                    return ParamKind.Boolean;
+                case SpecialType.System_SByte:
+                    return ParamKind.Char;
+                case SpecialType.System_Byte:
+                    return ParamKind.UChar;
+                case SpecialType.System_Int32:
+                    return ParamKind.Int;
+                case SpecialType.System_UInt32:
+                    return ParamKind.UInt;
+                case SpecialType.System_Int64:
+                    return ParamKind.Int64;
+                case SpecialType.System_UInt64:
+                    return ParamKind.UInt64;
+                case SpecialType.System_Single:
+                    return ParamKind.Float;
+                case SpecialType.System_Double:
+                    return ParamKind.Double;
+                case SpecialType.System_String:
+                    return ParamKind.String;
+                case SpecialType.System_IntPtr:
+                    return ParamKind.Pointer;
+            }
+            if (type is not INamedTypeSymbol named)
+            {
+                // (arrays, pointers, type parameters)
+                return null;
+            }
+            var definition = named.OriginalDefinition;
+            switch (definition.ToDisplayString())
+            {
+                case "System.Runtime.InteropServices.CLong":
+                    return ParamKind.Long;
+                case "System.Runtime.InteropServices.CULong":
+                    return ParamKind.ULong;
+                case "GISharp.Runtime.Utf8":
+                case "GISharp.Runtime.Filename":
+                case "GISharp.Runtime.ByteString":
+                    return ParamKind.String;
+                case "GISharp.Runtime.GType":
+                    return ParamKind.GType;
+                case "GISharp.Lib.GLib.Variant":
+                    return ParamKind.Variant;
+                case ObjectType:
+                    return ParamKind.Object;
+            }
+            var attribute = AttributeOf(definition, GTypeAttribute);
+            if (attribute is null)
+            {
+                // (a subclass of Object registered by a parent's [GType]; or
+                // a generic type of a proxy, e.g. Strv<T>, of its parent's)
+                if (InheritedGType(definition) is not null)
+                {
+                    return ParamKind.Object;
+                }
+                return GenericProxyBase(definition) is INamedTypeSymbol parent
+                    ? ParamKindOf(parent)
+                    : null;
+            }
+            var proxy = IsProxy(attribute);
+            switch (definition.TypeKind)
+            {
+                // (of int or uint, which the runtime registers, or a proxy)
+                case TypeKind.Enum
+                    when proxy
+                        || definition.EnumUnderlyingType?.SpecialType
+                            is SpecialType.System_Int32
+                                or SpecialType.System_UInt32:
+                    return definition
+                        .GetAttributes()
+                        .Any(x => x.AttributeClass?.ToDisplayString() == "System.FlagsAttribute")
+                        ? ParamKind.Flags
+                        : ParamKind.Enum;
+                case TypeKind.Class when IsObject(definition):
+                    return ParamKind.Object;
+                // (a proxy of a boxed type: the runtime registers no other,
+                // GI1108)
+                case TypeKind.Class when proxy && IsBoxed(definition):
+                case TypeKind.Struct when proxy:
+                    return ParamKind.Boxed;
+                default:
+                    return null;
+            }
+        }
+
+        // the parent of a generic type without [GType] of its own (e.g.
+        // Strv<T>, of Strv), whose GType TypeExtensions.Register() gives it:
+        // of a proxy's [GType], inherited, not Boxed's
+        internal static INamedTypeSymbol? GenericProxyBase(INamedTypeSymbol definition) =>
+            definition.IsGenericType
+            && AttributeOf(definition, GTypeAttribute) is null
+            && definition.BaseType?.OriginalDefinition is INamedTypeSymbol parent
+            && parent.ToDisplayString() != BoxedType
+            && AttributeOf(parent, GTypeAttribute) is AttributeData attribute
+            && IsProxy(attribute)
+                ? parent
+                : null;
+
+        // (a subclass of Boxed)
+        static bool IsBoxed(INamedTypeSymbol type)
+        {
+            for (var t = type.BaseType; t is not null; t = t.BaseType)
+            {
+                if (t.ToDisplayString() == BoxedType)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         // its own, or of a property that it overrides (as the runtime gets
         // it: the attribute is inherited)
         internal static AttributeData? GPropertyOf(IPropertySymbol property)
@@ -306,6 +428,33 @@ namespace GISharp.Analyzers
     }
 
     /// <summary>
+    /// The ParamSpec that the runtime makes for a property, by the
+    /// fundamental GType of its type (of GType itself, a GParamSpecGType).
+    /// </summary>
+    enum ParamKind
+    {
+        Boolean,
+        Char,
+        UChar,
+        Int,
+        UInt,
+        Long,
+        ULong,
+        Int64,
+        UInt64,
+        Float,
+        Double,
+        Enum,
+        Flags,
+        String,
+        Pointer,
+        GType,
+        Boxed,
+        Object,
+        Variant,
+    }
+
+    /// <summary>
     /// A property with <c>[GProperty]</c> (its own, of a property that it
     /// overrides, or of the interface's property that it implements), as
     /// the runtime registers it (see ObjectClass.InitManagedClass()).
@@ -372,6 +521,12 @@ namespace GISharp.Analyzers
         /// </summary>
         public bool IsRegistered =>
             Symbol.DeclaredAccessibility == Accessibility.Public || InterfaceProperty is not null;
+
+        /// <summary>
+        /// The ParamSpec that the runtime makes for it, or <c>null</c> of a
+        /// type that a property can't have.
+        /// </summary>
+        public ParamKind? Kind => GTypeModel.ParamKindOf(Symbol.Type);
 
         /// <summary>
         /// A construct (or construct-only) property, by its

@@ -81,6 +81,17 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestPropertyOfGType()
+        {
+            // (a GParamSpecGType: GType's own GType is a gpointer, of
+            // which a GParamSpecPointer can't hold a GType)
+            using var obj = new TestGTypeProperty();
+            obj.SetProperty("Type", GType.Int);
+            Assert.That(obj.Type, Is.EqualTo(GType.Int));
+            Assert.That(obj.GetProperty("Type"), Is.EqualTo(GType.Int));
+        }
+
+        [Test]
         public void TestClassDefinedInCSharpInitiallyUnowned()
         {
             // (its floating reference is taken, as of a class from C)
@@ -475,6 +486,13 @@ namespace GISharp.Test.GObject
 
         [GType]
         sealed partial class TestParentConstructorChild : TestParentConstructorParent { }
+
+        [GType]
+        sealed partial class TestGTypeProperty : Object
+        {
+            [GProperty]
+            public GType Type { get; set; }
+        }
 
         [GType]
         sealed partial class TestInitializerThrows : Object
