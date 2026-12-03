@@ -2307,6 +2307,32 @@ namespace GISharp.Test.Analyzers
                     sealed partial class Leaf : Mid
                     {
                     }
+
+                    // (the one with PropertyValues of a sealed class: GLib
+                    // doesn't run it)
+                    [GType]
+                    sealed partial class SealedValues : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public SealedValues(PropertyValues? values = null)
+                            : base(values ?? PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
+                    [GType]
+                    sealed partial class Labeled : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Labeled() : base(PropertyValues.Empty)
+                        {
+                            L:
+                            X = 1;
+                        }
+                    }
                     """
             );
             Assert.That(
@@ -2321,6 +2347,8 @@ namespace GISharp.Test.Analyzers
                         "Params: GI1110",
                         "PartialOptional: GI1110",
                         "Mid: GI1110",
+                        "SealedValues: GI1110",
+                        "Labeled: GI1110",
                     }
                 ),
                 string.Join("\n", diagnostics)
@@ -2350,6 +2378,8 @@ namespace GISharp.Test.Analyzers
                             { }
                             int unused;
                             static void F() { }
+                            L:
+                            ;
                             return;
                         }
                     }

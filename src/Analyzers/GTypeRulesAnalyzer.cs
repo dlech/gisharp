@@ -782,7 +782,13 @@ namespace GISharp.Analyzers
             var declared = constructor.PartialDefinitionPart ?? constructor;
             if (
                 GTypeClassGenerator.IsCallableWithoutArguments(declared)
-                && !GTypeClassGenerator.IsValuesConstructor(declared)
+                // (the one with PropertyValues that only a subclass calls:
+                // its ConstructProperties constructor runs it)
+                && !(
+                    GTypeClassGenerator.IsValuesConstructor(declared)
+                    && !type.IsSealed
+                    && IsSubclassOnly(declared)
+                )
                 && !GTypeClassGenerator.IsHandleConstructor(declared)
                 && body.Syntax is ConstructorDeclarationSyntax
                 && (
@@ -978,22 +984,23 @@ namespace GISharp.Analyzers
             return null;
         }
 
-        // (that only a subclass calls)
         // (a statement that does something: not an empty one, a block of
-        // those, a return without a value, a local function, or a local
-        // declared without a value)
+        // those, a return without a value, a local function, a local
+        // declared without a value, or a label on one of those)
         static bool DoesWork(IOperation operation) =>
             operation switch
             {
                 IEmptyOperation or ILocalFunctionOperation => false,
                 IReturnOperation { ReturnedValue: null } => false,
                 IBlockOperation block => block.Operations.Any(DoesWork),
+                ILabeledOperation labeled => labeled.Operation is { } x && DoesWork(x),
                 IVariableDeclarationGroupOperation group => group.Declarations.Any(x =>
                     x.Initializer is not null || x.Declarators.Any(y => y.Initializer is not null)
                 ),
                 _ => true,
             };
 
+        // (that only a subclass calls)
         static bool IsSubclassOnly(IMethodSymbol constructor) =>
             constructor.DeclaredAccessibility
                 is Accessibility.Protected
