@@ -4301,6 +4301,118 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1203: a construct property (by [GProperty]'s Construct, which
+        // ObjectClass compares with GPropertyConstruct.Yes and Only) without
+        // a setter, which GLib can't set:
+        //
+        // | Construct            | accessors       | GI1203 |
+        // |----------------------|-----------------|--------|
+        // | none, No             | any             | no     |
+        // | Yes, Only            | set, or init    | no     |
+        // | Yes, Only            | get only        | yes    |
+        // | another value        | get only        | no     |
+        // | of an override       | get only        | no     |
+        static readonly object[][] constructSetterCases =
+        [
+            ["None", "", "{ get; }", false],
+            ["No", "(Construct = GPropertyConstruct.No)", "{ get; }", false],
+            ["YesSet", "(Construct = GPropertyConstruct.Yes)", "{ get; set; }", false],
+            ["YesInit", "(Construct = GPropertyConstruct.Yes)", "{ get; init; }", false],
+            ["OnlySet", "(Construct = GPropertyConstruct.Only)", "{ get; set; }", false],
+            ["OnlyInit", "(Construct = GPropertyConstruct.Only)", "{ get; init; }", false],
+            ["YesGet", "(Construct = GPropertyConstruct.Yes)", "{ get; }", true],
+            ["OnlyGet", "(Construct = GPropertyConstruct.Only)", "=> 0;", true],
+            ["Other", "(Construct = (GPropertyConstruct)3)", "{ get; }", false],
+            ["Negative", "(Construct = (GPropertyConstruct)(-1))", "{ get; }", false],
+        ];
+
+        [TestCaseSource(nameof(constructSetterCases))]
+        public void TestConstructSetter(
+            string row,
+            string arguments,
+            string accessors,
+            bool expected
+        )
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    [GType]
+                    sealed partial class A : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty{{arguments}}]
+                        public int P {{accessors}}
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("GI1203", StringComparison.Ordinal)),
+                expected
+                    ? Is.EqualTo(
+                        new[]
+                        {
+                            "GI1203: The property 'P' is a construct property, but it has no set or init accessor, so GLib can't set it",
+                        }
+                    )
+                    : Is.Empty,
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestConstructInitializerOfOtherValue()
+        {
+            // (GI1204: not a construct property, whose initializer GLib
+            // doesn't override; of an override too, by the parent's)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    partial class A : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty(Construct = (GPropertyConstruct)3)]
+                        public virtual int P { get; set; } = 5;
+                    }
+
+                    [GType]
+                    sealed partial class B : A
+                    {
+                        public override int P { get; set; } = 5;
+                    }
+                    """
+            );
+            Assert.That(Of(diagnostics, "GI1204"), Is.Empty, string.Join("\n", diagnostics));
+        }
+
+        [Test]
+        public void TestConstructSetterOfOverride()
+        {
+            // (GLib overrides it with the parent's flags)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    partial class A : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty(Construct = GPropertyConstruct.Yes)]
+                        public virtual int P { get; set; }
+                    }
+
+                    [GType]
+                    sealed partial class B : A
+                    {
+                        public override int P => 0;
+                    }
+                    """
+            );
+            Assert.That(Of(diagnostics, "GI1203"), Is.Empty, string.Join("\n", diagnostics));
+        }
+
         [Test]
         public void TestDuplicatePropertyName()
         {

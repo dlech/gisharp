@@ -656,11 +656,12 @@ namespace GISharp.Analyzers
             return null;
         }
 
-        // (Construct or ConstructOnly)
+        // (Construct or ConstructOnly: GPropertyConstruct.Yes or Only, as
+        // ObjectClass compares it; no other value makes a construct property)
         internal static bool IsConstructAttribute(AttributeData attribute) =>
             attribute.NamedArguments.FirstOrDefault(x => x.Key == "Construct").Value.Value
-                is int value
-            && value != 0;
+                is 1
+                    or 2;
 
         // (one that the class can access: e.g. not a private one of the
         // property that it overrides)
