@@ -42,6 +42,16 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        // (GI1102 of a constructor that chains to one for a handle)
+        internal static readonly DiagnosticDescriptor WrappingConstructor = new(
+            "GI1102",
+            "A constructor of a class registered in C# other than the one for a handle must not wrap a handle",
+            "This constructor of '{0}' chains to '{1}', which wraps a handle: only the constructor of '{0}' for a handle, (IntPtr, Transfer), may (declare it, if '{0}' has none), by which alone GLib makes the proxies of objects of '{0}' and of its subclasses (another wraps the handle of an object that exists, or none); do its work in DoConstructed() or in member initializers, get the proxy of a handle by Object.GetInstance<T>(handle, ownership), or {2} to create an object",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor InvalidGTypeName = new(
             "GI1103",
             "A GType name must be valid",
@@ -236,6 +246,7 @@ namespace GISharp.Analyzers
         [
             NoGType,
             WrongBaseConstructor,
+            WrappingConstructor,
             InvalidGTypeName,
             DuplicateGTypeName,
             EnumType,
@@ -557,10 +568,7 @@ namespace GISharp.Analyzers
             }
 
             AnalyzeInterfaces(ctx, c, type);
-            if (!inherited)
-            {
-                AnalyzeImplicitConstructor(ctx, c, type);
-            }
+            AnalyzeImplicitConstructor(ctx, c, type, inherited);
             AnalyzeProperties(ctx, c, type);
             AnalyzeEvents(ctx, c, type);
         }
@@ -659,25 +667,46 @@ namespace GISharp.Analyzers
         // [GType] of a proxy, which the runtime maps to the proxy's GType
         // (not another parent without [GType] that is not registered by one
         // that it inherits: GI1109); not by the other reasons that it
-        // can't, which other rules report (e.g. a name of GLib's, GI1104)
-        static bool CanRegister(INamedTypeSymbol type, Context c)
+        // can't, which other rules report (e.g. a name of GLib's, GI1104);
+        // byTypeArguments: only by what its type arguments put in a name not
+        // given by [GType], a ',', '*' or '(' (as of two type arguments or
+        // more), which no name of a class has (not by a parent that isn't
+        // registered, GI1109, nor by another name that isn't valid, as of a
+        // class, renamed to fix it)
+        static bool CanRegister(INamedTypeSymbol type, Context c, bool byTypeArguments = false)
         {
             for (INamedTypeSymbol? t = type; t is not null; t = t.BaseType)
             {
                 if (!c.IsRegisteredInCSharp(t))
                 {
-                    return SymbolEqualityComparer.Default.Equals(t, c.Object)
+                    if (
+                        SymbolEqualityComparer.Default.Equals(t, c.Object)
                         || IsProxyClass(t, c)
                         || Context.Attribute(t, c.GType) is null
                             && GTypeClassGenerator.IsGeneric(t)
                             && t.BaseType is INamedTypeSymbol parent
-                            && IsProxyClass(parent, c);
+                            && IsProxyClass(parent, c)
+                    )
+                    {
+                        return true;
+                    }
+                    if (byTypeArguments)
+                    {
+                        // (past it, GI1109: adding [GType] to it doesn't
+                        // register a parent of it)
+                        continue;
+                    }
+                    return false;
                 }
-                var name =
+                var explicitName =
                     Context.Attribute(t, c.GType)?.ConstructorArguments.FirstOrDefault().Value
-                        as string
-                    ?? RuntimeGTypeName(t);
-                if (!gtypeName.IsMatch(name))
+                    as string;
+                var name = explicitName ?? RuntimeGTypeName(t);
+                if (
+                    byTypeArguments
+                        ? explicitName is null && name.IndexOfAny([',', '*', '(']) >= 0
+                        : !gtypeName.IsMatch(name)
+                )
                 {
                     return false;
                 }
@@ -805,14 +834,34 @@ namespace GISharp.Analyzers
         static void AnalyzeImplicitConstructor(
             SymbolAnalysisContext ctx,
             Context c,
-            INamedTypeSymbol type
+            INamedTypeSymbol type,
+            bool inherited
         )
         {
             // (also of a class that isn't partial, with GI1001: making it
             // partial doesn't fix it if no constructors are generated for it,
-            // e.g. for a primary constructor, or for a generic class)
+            // e.g. for a primary constructor, or for a generic class; of a
+            // class registered by a parent's [GType], only to a constructor
+            // for a handle, whose proxies GLib makes by its own too)
             var target = ImplicitBaseConstructor(type, c);
-            if (target is not null && !IsAllowed(target, c, fromHandle: false))
+            if (target is null)
+            {
+                return;
+            }
+            if (GTypeClassGenerator.IsHandleConstructor(target))
+            {
+                // (only a subclass calls the implicit or primary constructor of an
+                // abstract class)
+                ReportWrapping(
+                    ctx.ReportDiagnostic,
+                    c,
+                    type.Locations[0],
+                    type,
+                    target,
+                    needsGType: inherited && !type.IsAbstract
+                );
+            }
+            else if (!inherited && !IsAllowed(target, c, fromHandle: false))
             {
                 ctx.ReportDiagnostic(
                     Diagnostic.Create(
@@ -823,6 +872,37 @@ namespace GISharp.Analyzers
                     )
                 );
             }
+        }
+
+        // GI1102 of a constructor that chains to one for a handle, with the
+        // advice to create an object: by base(PropertyValues), which refuses
+        // a class without [GType] of its own unless only a subclass calls the
+        // constructor; none of a class whose GType can't be registered by
+        // its type arguments, of which GLib makes no proxies
+        static void ReportWrapping(
+            System.Action<Diagnostic> report,
+            Context c,
+            Location location,
+            INamedTypeSymbol type,
+            IMethodSymbol target,
+            bool needsGType
+        )
+        {
+            if (!CanRegister(type, c, byTypeArguments: true))
+            {
+                return;
+            }
+            report(
+                Diagnostic.Create(
+                    WrappingConstructor,
+                    location,
+                    type.Name,
+                    target.ToDisplayString(),
+                    needsGType
+                        ? "add [GType] and chain to base(PropertyValues), as base(PropertyValues.Empty),"
+                        : "chain to base(PropertyValues), as base(PropertyValues.Empty),"
+                )
+            );
         }
 
         static void AnalyzeConstructor(OperationAnalysisContext ctx, Context c)
@@ -927,20 +1007,21 @@ namespace GISharp.Analyzers
             {
                 // (this(): to its own constructor for a handle, from another
                 // one, as to the parent's: it wraps a handle of an object of
-                // the parent's GType, or none)
+                // the parent's GType, or none; also of a class registered by
+                // a parent's [GType], whose proxies GLib makes by its own)
                 if (
                     GTypeClassGenerator.IsHandleConstructor(target)
                     && !GTypeClassGenerator.IsHandleConstructor(constructor)
-                    && attribute is not null
+                    && (attribute is not null || c.InheritedGType(type) is not null)
                 )
                 {
-                    ctx.ReportDiagnostic(
-                        Diagnostic.Create(
-                            WrongBaseConstructor,
-                            location,
-                            type.Name,
-                            target.ToDisplayString()
-                        )
+                    ReportWrapping(
+                        ctx.ReportDiagnostic,
+                        c,
+                        location,
+                        type,
+                        target,
+                        needsGType: attribute is null && NeedsOwnGType(type, constructor)
                     );
                 }
                 // (to a protected one, which creates an object of the class:
@@ -964,6 +1045,25 @@ namespace GISharp.Analyzers
                 {
                     ctx.ReportDiagnostic(Diagnostic.Create(NoGType, location, type.Name));
                 }
+                return;
+            }
+            if (
+                attribute is null
+                && c.InheritedGType(type) is not null
+                && !GTypeClassGenerator.IsHandleConstructor(constructor)
+                && GTypeClassGenerator.IsHandleConstructor(target)
+            )
+            {
+                // (to the parent's for a handle, of a class registered by a
+                // parent's [GType], whose proxies GLib makes by its own)
+                ReportWrapping(
+                    ctx.ReportDiagnostic,
+                    c,
+                    location,
+                    type,
+                    target,
+                    needsGType: NeedsOwnGType(type, constructor)
+                );
                 return;
             }
             if (attribute is null)
@@ -990,14 +1090,24 @@ namespace GISharp.Analyzers
             {
                 return;
             }
-            ctx.ReportDiagnostic(
-                Diagnostic.Create(
-                    WrongBaseConstructor,
-                    location,
-                    type.Name,
-                    target.ToDisplayString()
-                )
-            );
+            // (to the parent's constructor for a handle from another one, as
+            // one that takes a handle and more: it can't create an object,
+            // and wraps a handle that it may not)
+            if (GTypeClassGenerator.IsHandleConstructor(target))
+            {
+                ReportWrapping(ctx.ReportDiagnostic, c, location, type, target, needsGType: false);
+            }
+            else
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        WrongBaseConstructor,
+                        location,
+                        type.Name,
+                        target.ToDisplayString()
+                    )
+                );
+            }
         }
 
         // the constructor that a constructor's initializer chains to (in the
@@ -1081,6 +1191,13 @@ namespace GISharp.Analyzers
                 ),
                 _ => true,
             };
+
+        // (of a class without [GType] of its own: whether Object(PropertyValues)
+        // would refuse it, by a constructor that not only a subclass calls,
+        // as of a class that isn't abstract, by one that isn't protected, or
+        // of a sealed one, which has no subclasses)
+        static bool NeedsOwnGType(INamedTypeSymbol type, IMethodSymbol constructor) =>
+            !type.IsAbstract && (type.IsSealed || !IsSubclassOnly(constructor));
 
         // (that only a subclass calls)
         static bool IsSubclassOnly(IMethodSymbol constructor) =>
