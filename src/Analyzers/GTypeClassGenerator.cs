@@ -732,7 +732,8 @@ namespace GISharp.Analyzers
                             )
                     )
                     {
-                        var memberGName = GPropertyName(parent, member.Name);
+                        var memberGName = StructMemberGPropertyName(member)
+                            ?? GPropertyName(parent, member.Name);
                         if (
                             !names.Add(member.Name)
                             || memberGName is not null && !gnames.Add(memberGName)
@@ -751,7 +752,7 @@ namespace GISharp.Analyzers
                         members.Add(
                             $$"""
                             /// <inheritdoc cref="{{Cref(member)}}"/>
-                            {{Attributes(
+                            {{GPropertyAttributeOf(memberGName)}}{{Attributes(
                                 member,
                                 ids
                             )}}{{access}} {{New(member.Name)}}{{memberType}} @{{member.Name}} { init => __values = {{PropertyValues}}.With(__values, new {{structName}} { @{{member.Name}} = value }.GetValues()); }
@@ -807,7 +808,7 @@ namespace GISharp.Analyzers
                 members.Add(
                     $$"""
                     /// <inheritdoc cref="{{Cref(documented)}}"/>
-                    {{Attributes(
+                    {{GPropertyAttributeOf(p.Name)}}{{Attributes(
                         p.Symbol,
                         ids
                     )}}{{access}} {{New(memberName)}}{{memberType}} @{{memberName}} { init => __values = {{PropertyValues}}.With(__values, {{gname}}, value); }
@@ -1366,6 +1367,20 @@ namespace GISharp.Analyzers
             }
             return null;
         }
+
+        // the name of the property that a member of a ConstructProperties
+        // sets, by its [GProperty], which CodeGen gives the members of a
+        // binding's, and this generator those that it generates (as the
+        // metadata has it only so: e.g. "xalign" of Alignment)
+        internal static string? StructMemberGPropertyName(IPropertySymbol member) =>
+            (
+                GetGPropertyAttribute(member)?.ConstructorArguments.FirstOrDefault().Value as string
+            )?.Replace('_', '-');
+
+        // [GProperty] of a member of a ConstructProperties, with the name of
+        // the property that it sets (if known)
+        static string GPropertyAttributeOf(string? name) =>
+            name is null ? "" : $"[{Global}GISharp.Runtime.GProperty({Literal(name)})] ";
 
         // (a name of the struct's own)
         static bool IsStructMemberName(string name) =>

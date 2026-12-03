@@ -140,6 +140,12 @@ namespace GISharp.Analyzers
                 {
                     return false;
                 }
+                // (by its [GProperty], of CodeGen or of the generator, which
+                // names the property; else as below, of a member without it)
+                if (GTypeClassGenerator.StructMemberGPropertyName(member) is string gproperty)
+                {
+                    return gproperty == name;
+                }
                 var syntax = member
                     .SetMethod?.DeclaringSyntaxReferences.Select(x => x.GetSyntax())
                     .FirstOrDefault();

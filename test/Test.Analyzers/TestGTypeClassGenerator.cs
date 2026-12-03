@@ -35,6 +35,45 @@ namespace GISharp.Test.Analyzers
             params string[] files
         ) => Run(source, false, LanguageVersion.Latest, [], rules: true, files);
 
+        // (with more references, as a library of Library())
+        internal static (string Source, Diagnostic[] Diagnostics) RunWithRules(
+            string source,
+            MetadataReference[] more,
+            params string[] files
+        ) => Run(source, false, LanguageVersion.Latest, more, rules: true, files);
+
+        // a library of the source with the generated code (as a project
+        // that uses GISharp builds it), to reference
+        internal static MetadataReference Library(string source)
+        {
+            var compilation = CSharpCompilation.Create(
+                "Library",
+                [
+                    CSharpSyntaxTree.ParseText(
+                        source,
+                        new CSharpParseOptions(LanguageVersion.Latest)
+                    ),
+                ],
+                ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
+                    .Split(Path.PathSeparator)
+                    .Select(x => MetadataReference.CreateFromFile(x)),
+                new CSharpCompilationOptions(
+                    OutputKind.DynamicallyLinkedLibrary,
+                    nullableContextOptions: NullableContextOptions.Enable
+                )
+            );
+            CSharpGeneratorDriver
+                .Create(
+                    [new GTypeClassGenerator().AsSourceGenerator()],
+                    parseOptions: (CSharpParseOptions)compilation.SyntaxTrees[0].Options
+                )
+                .RunGeneratorsAndUpdateCompilation(compilation, out var output, out _);
+            using var image = new MemoryStream();
+            var emitted = output.Emit(image);
+            Assert.That(emitted.Success, string.Join("\n", emitted.Diagnostics));
+            return MetadataReference.CreateFromImage(image.ToArray());
+        }
+
         // (of a language version)
         static (string Source, Diagnostic[] Diagnostics) Run(
             string source,

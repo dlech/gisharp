@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 
+using System;
 using System.Globalization;
 using System.Linq;
+using Microsoft.CodeAnalysis;
 using NUnit.Framework;
 
 namespace GISharp.Test.Analyzers
@@ -272,6 +274,217 @@ namespace GISharp.Test.Analyzers
                     new[] { "arguments ApplicationCommandLine.ConstructProperties.Arguments_" }
                 ),
                 string.Join("\n", diagnostics)
+            );
+        }
+
+        // GI1302 by the property that a member of a ConstructProperties sets,
+        // by where the struct is declared and how its member is named; then
+        // the member of the GI1302 expected, and why. (A member
+        // of a binding, of CodeGen, or of a class defined in C#, of the
+        // generator, has [GProperty] with the name, in the compilation too;
+        // one without it, of a library of an older generator, is taken to
+        // set the property of the name that its init accessor gives, else
+        // of its own name, which these rows don't reach.)
+        //
+        // | struct of                        | member                         | name           | GI1302 | why |
+        // |----------------------------------|--------------------------------|----------------|--------|-----|
+        // | a binding (Gtk.Window)           | Title                          | "title"        | Title        | its [GProperty("title")] |
+        // | a binding                        | IsMaximized                    | "maximized"    | IsMaximized  | its [GProperty("maximized")]: named after the C# property |
+        // | a binding                        | Focus                          | "focus-widget" | Focus        | the same |
+        // | a binding                        | Focus                          | "focus_widget" | Focus        | the same: '_' is '-' |
+        // | a binding (Gtk.Entry)            | Alignment, of IEditable        | "xalign"       | Alignment    | its [GProperty("xalign")] |
+        // | a binding (Gtk.Label)            | LabelText                      | "label"        | LabelText    | its [GProperty("label")] |
+        // | a binding (ApplicationCommandLine)| Arguments_                    | "arguments"    | Arguments_   | its [GProperty("arguments")] |
+        // | a binding                        | IsMaximized                    | "is-maximized" | none         | no property of the name |
+        // | the compilation (W : Window)     | IsMaximized, copied            | "maximized"    | IsMaximized  | its [GProperty("maximized")], of the generator, of the parent's |
+        // | the compilation                  | Other, of [GProperty("x-y")]   | "x-y"          | Other        | its [GProperty("x-y")], of the generator |
+        // | a library (LibWindow : Window)   | IsMaximized, copied            | "maximized"    | IsMaximized  | its [GProperty("maximized")], of the generator |
+        // | a library                        | Renamed, of [GProperty("lib-value")] | "lib-value" | Renamed  | its [GProperty("lib-value")], of the generator |
+        // | a library                        | Renamed                        | "renamed"      | none         | no property of the name |
+        // | the compilation (E : Gtk.Entry)  | Alignment, copied              | "xalign"       | Alignment    | its [GProperty("xalign")], of the generator, of the parent's |
+        // | a library (LibEntry : Gtk.Entry) | Alignment, copied              | "xalign"       | Alignment    | its [GProperty("xalign")], of the generator |
+        // | the compilation                  | Other                          | "x_y"          | Other        | the same: '_' is '-' |
+        // | the compilation                  | Other                          | "other"        | none         | no property of the name |
+        // | the compilation                  | MyValue, of [GProperty]        | "MyValue"      | MyValue      | its [GProperty("MyValue")], of the generator: the C# name, as the property's |
+        // | the compilation                  | MyValue                        | "my-value"     | none         | no property of the name |
+        // | the compilation (E2 : LibEntry)  | Alignment, copied              | "xalign"       | Alignment    | the same, of the library's |
+        // | a library                        | UScore, of [GProperty("u_score")] | "u-score"  | UScore       | its [GProperty("u-score")], of the generator: '_' is '-' |
+        //
+        // (the other dimensions: the names in the call, an abstract class or
+        // a constructor that can't be called, are of the tests above and
+        // below)
+        static readonly object?[][] createInstanceByMemberName =
+        [
+            ["BindingSameName", "Gtk.Window", "title", "title Window.ConstructProperties.Title"],
+            [
+                "BindingRenamed",
+                "Gtk.Window",
+                "maximized",
+                "maximized Window.ConstructProperties.IsMaximized",
+            ],
+            [
+                "BindingRenamedOtherName",
+                "Gtk.Window",
+                "focus-widget",
+                "focus-widget Window.ConstructProperties.Focus",
+            ],
+            [
+                "BindingUnderscore",
+                "Gtk.Window",
+                "focus_widget",
+                "focus_widget Window.ConstructProperties.Focus",
+            ],
+            [
+                "BindingOfInterface",
+                "Gtk.Entry",
+                "xalign",
+                "xalign Entry.ConstructProperties.Alignment",
+            ],
+            ["BindingLabel", "Gtk.Label", "label", "label Label.ConstructProperties.LabelText"],
+            [
+                "BindingSuffix",
+                "ApplicationCommandLine",
+                "arguments",
+                "arguments ApplicationCommandLine.ConstructProperties.Arguments_",
+            ],
+            ["BindingNoSuchName", "Gtk.Window", "is-maximized", null],
+            ["CompilationCopied", "W", "maximized", "maximized W.ConstructProperties.IsMaximized"],
+            ["CompilationOwn", "A", "x-y", "x-y A.ConstructProperties.Other"],
+            [
+                "LibraryCopied",
+                "L.LibWindow",
+                "maximized",
+                "maximized LibWindow.ConstructProperties.IsMaximized",
+            ],
+            [
+                "LibraryOwn",
+                "L.LibWindow",
+                "lib-value",
+                "lib-value LibWindow.ConstructProperties.Renamed",
+            ],
+            ["LibraryNoSuchName", "L.LibWindow", "renamed", null],
+            [
+                "CompilationCopiedOfInterface",
+                "E",
+                "xalign",
+                "xalign E.ConstructProperties.Alignment",
+            ],
+            [
+                "LibraryCopiedOfInterface",
+                "L.LibEntry",
+                "xalign",
+                "xalign LibEntry.ConstructProperties.Alignment",
+            ],
+            ["CompilationUnderscore", "A", "x_y", "x_y A.ConstructProperties.Other"],
+            ["CompilationNoSuchName", "A", "other", null],
+            ["CompilationUnnamed", "A", "MyValue", "MyValue A.ConstructProperties.MyValue"],
+            ["CompilationUnnamedOtherName", "A", "my-value", null],
+            [
+                "CompilationCopiedOfLibrary",
+                "E2",
+                "xalign",
+                "xalign E2.ConstructProperties.Alignment",
+            ],
+            [
+                "LibraryUnderscore",
+                "L.LibWindow",
+                "u-score",
+                "u-score LibWindow.ConstructProperties.UScore",
+            ],
+        ];
+
+        // (the library of TestCreateInstanceByMemberName, compiled once)
+        static readonly Lazy<MetadataReference> memberLibrary = new(() =>
+            TestGTypeClassGenerator.Library(
+                """
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+
+                namespace L
+                {
+                    [GType("TestLibWindow")]
+                    public partial class LibWindow : GISharp.Lib.Gtk.Window
+                    {
+                        [GProperty("lib-value")]
+                        public int Renamed { get; set; }
+
+                        [GProperty("u_score")]
+                        public int UScore { get; set; }
+                    }
+
+                    [GType("TestLibEntry")]
+                    public partial class LibEntry : GISharp.Lib.Gtk.Entry
+                    {
+                    }
+                }
+                """
+            )
+        );
+
+        [TestCaseSource(nameof(createInstanceByMemberName))]
+        public void TestCreateInstanceByMemberName(
+            string row,
+            string type,
+            string name,
+            string? expected
+        )
+        {
+            var library = memberLibrary.Value;
+            var (_, all) = TestGTypeClassGenerator.RunWithRules(
+                $$"""
+                using System;
+                using GISharp.Lib.Gio;
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+                using Gtk = GISharp.Lib.Gtk;
+
+                [GType("TestByMemberW")]
+                sealed partial class W : Gtk.Window
+                {
+                }
+
+                [GType("TestByMemberE")]
+                sealed partial class E : Gtk.Entry
+                {
+                }
+
+                [GType("TestByMemberA")]
+                sealed partial class A : GISharp.Lib.GObject.Object
+                {
+                    [GProperty("x-y")]
+                    public int Other { get; set; }
+
+                    [GProperty]
+                    public int MyValue { get; set; }
+                }
+
+                [GType("TestByMemberE2")]
+                sealed partial class E2 : L.LibEntry
+                {
+                }
+
+                static class B
+                {
+                    public static {{type}} Make() =>
+                        GISharp.Lib.GObject.Object.CreateInstance<{{type}}>("{{name}}", 1);
+                }
+                """,
+                [library]
+            );
+            var diagnostics = all.Select(x =>
+                    $"{x.Id}: {x.GetMessage(CultureInfo.InvariantCulture)}"
+                )
+                .ToArray();
+            // (of source that compiles)
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("CS", System.StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+            Assert.That(
+                Typed(diagnostics),
+                Is.EqualTo(expected is null ? [] : new[] { expected }),
+                row + "\n" + string.Join("\n", diagnostics)
             );
         }
 
