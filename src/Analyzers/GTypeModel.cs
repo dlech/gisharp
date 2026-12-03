@@ -495,8 +495,9 @@ namespace GISharp.Analyzers
         public string Name { get; }
 
         /// <summary>
-        /// An instance property, not an indexer: the runtime registers no
-        /// other.
+        /// An instance property, not an indexer: the runtime can get and
+        /// set no other (it registers a public static property or indexer,
+        /// whose value it then can't get or set).
         /// </summary>
         public bool IsInstance => !Symbol.IsStatic && !Symbol.IsIndexer;
 

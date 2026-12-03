@@ -2656,10 +2656,10 @@ namespace GISharp.Test.Analyzers
         // | source                                                       | diagnostics | why |
         // |--------------------------------------------------------------|-------------|-----|
         // | [lib::GType(IsProxyForUnmanagedType = true)] [GType] class A  | none | the first [GType] by name, a proxy's: not registered in C# (no AD0001) |
-        // | [lib::GType] partial class B, class K : B with [GProperty] P, static Q | GI1101 K, GI1211 Q | K is registered by B's [GType], which is B's own (no GI1109); GI1101 of K's implicit constructor, as of any parent with [GType] |
-        // | [GType] class A, [lib::GProperty] static S, [lib::GSignal] internal event | GI1211 S, GI1206 E | the same as of [GProperty] and [GSignal] |
+        // | [lib::GType] partial class B, class K : B with [GProperty] P, static Q | GI1101 K, GI1201 Q | K is registered by B's [GType], which is B's own (no GI1109); GI1101 of K's implicit constructor, as of any parent with [GType] |
+        // | [GType] class A, [lib::GProperty] static S, [lib::GSignal] internal event | GI1201 S, GI1206 E | the same as of [GProperty] and [GSignal] |
         // | class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1101 C | the same as of a subclass of Object (ObjectReal) |
-        // | [GType] class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1102 C, GI1211 Q | registered as a subclass of Object (no GI1109), whose constructors the lib::Object lacks: none is generated |
+        // | [GType] class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1102 C, GI1201 Q | registered as a subclass of Object (no GI1109), whose constructors the lib::Object lacks: none is generated |
         // | class C : Object, [GProperty] static Q                         | GI1101 C | (ObjectReal) |
         static readonly object[][] attributeByNameCases =
         [
@@ -2689,7 +2689,7 @@ namespace GISharp.Test.Analyzers
                 new string[]
                 {
                     "GI1101: 'K' is a subclass of Object without [GType] of its own, which a class defined in C# needs, for its constructors and its [GProperty] and [GSignal] members; add [GType]",
-                    "GI1211: 'Q' has [GProperty], but it is static or an indexer, which GLib can't get or set",
+                    "GI1201: 'Q' has [GProperty], but it is static: a GObject property is a public instance property, not an indexer, or an explicit implementation of an interface's property (the runtime doesn't register a property that is not public, and can't get or set a static one or an indexer)",
                 },
             ],
             [
@@ -2704,7 +2704,7 @@ namespace GISharp.Test.Analyzers
                 """,
                 new string[]
                 {
-                    "GI1211: 'S' has [GProperty], but it is static or an indexer, which GLib can't get or set",
+                    "GI1201: 'S' has [GProperty], but it is static: a GObject property is a public instance property, not an indexer, or an explicit implementation of an interface's property (the runtime doesn't register a property that is not public, and can't get or set a static one or an indexer)",
                     "GI1206: The event 'E' has [GSignal], but it is not a public field-like instance event (with no add and remove accessors), which GLib's signal calls",
                 },
             ],
@@ -2733,7 +2733,7 @@ namespace GISharp.Test.Analyzers
                 new[]
                 {
                     "GI1102: This constructor of 'C' chains to 'GISharp.Lib.GObject.Object.Object()', which creates an object of the parent's GType (or none); chain to base(PropertyValues), as base(PropertyValues.Empty), or to another constructor of 'C'",
-                    "GI1211: 'Q' has [GProperty], but it is static or an indexer, which GLib can't get or set",
+                    "GI1201: 'Q' has [GProperty], but it is static: a GObject property is a public instance property, not an indexer, or an explicit implementation of an interface's property (the runtime doesn't register a property that is not public, and can't get or set a static one or an indexer)",
                 },
             ],
             [
@@ -3227,7 +3227,7 @@ namespace GISharp.Test.Analyzers
                 Is.EqualTo(
                     new[]
                     {
-                        "GI1201: 'Internal' has [GProperty], but it is not registered: only public properties and explicit implementations of the properties of an interface are",
+                        "GI1201: 'Internal' has [GProperty], but it is not public: a GObject property is a public instance property, not an indexer, or an explicit implementation of an interface's property (the runtime doesn't register a property that is not public, and can't get or set a static one or an indexer)",
                         "GI1212: 'IFoo.Bar' is a GObject property by its [GProperty], and it implements 'IFoo.Bar', of an interface without [GType], which has no GObject property for GLib to override; remove its [GProperty]",
                     }
                 )
@@ -3946,31 +3946,66 @@ namespace GISharp.Test.Analyzers
             );
         }
 
-        [Test]
-        public void TestPropertyKind()
+        // GI1201: [GProperty] of a member that is not a public instance
+        // property, not an indexer (the runtime registers no property that
+        // is not public, and can't get or set a static one or an indexer;
+        // one diagnostic, of the first of static, an indexer, not public);
+        // an explicit implementation of an interface's property is
+        // allowed.
+        //
+        // | P                                         | GI1201 |
+        // |-------------------------------------------|--------|
+        // | public int P { get; set; }                | none |
+        // | internal / protected / private            | not public |
+        // | public static                             | static |
+        // | private static                            | static |
+        // | public int this[int i]                    | an indexer |
+        // | internal int this[int i]                  | an indexer |
+        // | explicit IBar.P (of a GType interface)    | none |
+        static readonly object[][] propertyShapeCases =
+        [
+            ["Public", "", "[GProperty] public int P { get; set; }", ""],
+            ["Internal", "", "[GProperty] internal int P { get; set; }", "not public"],
+            ["Protected", "", "[GProperty] protected int P { get; set; }", "not public"],
+            ["Private", "", "[GProperty] int P { get; set; }", "not public"],
+            ["Static", "", "[GProperty] public static int P { get; set; }", "static"],
+            ["PrivateStatic", "", "[GProperty] static int P { get; set; }", "static"],
+            ["Indexer", "", "[GProperty] public int this[int i] => i;", "an indexer"],
+            ["InternalIndexer", "", "[GProperty] internal int this[int i] => i;", "an indexer"],
+            ["Explicit", ", IBar", "int IBar.P { get; set; }", ""],
+        ];
+
+        [TestCaseSource(nameof(propertyShapeCases))]
+        public void TestPropertyShape(string row, string interfaces, string member, string expected)
         {
             var diagnostics = Run(
                 Usings
-                    + """
-                    [GType]
-                    sealed partial class A : GISharp.Lib.GObject.Object
+                    + $$"""
+                    [GType("Bar", IsProxyForUnmanagedType = true)]
+                    interface IBar
                     {
-                        [GProperty]
-                        public static int Static { get; set; }
+                        [GProperty("bar-p")]
+                        int P { get; set; }
+                    }
 
-                        [GProperty]
-                        public int this[int i] => i;
-
-                        // (FindPropertyInfo() gets the instance properties)
-                        [GProperty("static")]
-                        public int NotStatic { get; set; }
+                    [GType]
+                    partial class Cls : GISharp.Lib.GObject.Object{{interfaces}}
+                    {
+                        {{member}}
                     }
                     """
             );
+            var actual = diagnostics
+                .Where(x => x.StartsWith("GI1201:", StringComparison.Ordinal))
+                .Select(x => x.Split("but it is ")[1].Split(':')[0]);
             Assert.That(
-                Of(diagnostics, "GI1211"),
-                Is.EquivalentTo(new[] { "Static: GI1211", "this[]: GI1211" }),
-                string.Join("\n", diagnostics)
+                string.Join("\n", actual),
+                Is.EqualTo(expected),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("GI1211", StringComparison.Ordinal)),
+                Is.Empty
             );
         }
 
