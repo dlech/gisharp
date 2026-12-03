@@ -199,8 +199,7 @@ namespace GISharp.Lib.GObject
                 if (gtypeAttribute.IsProxyForUnmanagedType)
                 {
                     GType gtype;
-                    // a generic type with the GType of its parent (e.g.
-                    // PtrArray<T>, or a subclass defined in C# of a proxy)
+                    // a generic type with the GType of its parent
                     var isParentGType = false;
                     if (GTypeRegistry.TryGet(type, out var entry) && entry.GetGType is not null)
                     {
@@ -253,10 +252,13 @@ namespace GISharp.Lib.GObject
                         MapPropertyInfo(gtype, type);
                     }
 
-                    if (isParentGType)
+                    if (isParentGType && gtype.Fundamental == GType.Object)
                     {
-                        // it maps to the GType, but the GType keeps its own
-                        // managed type: its instances aren't of this type
+                        // (a subclass defined in C# of a proxy class) it maps
+                        // to the GType, but the GType keeps its own managed
+                        // type: its objects aren't of this type. (A boxed
+                        // type's, as PtrArray<T>, becomes it: its abstract
+                        // parent can't wrap a value.)
                         typeMap.Add(type, gtype);
                     }
                     else
@@ -597,7 +599,8 @@ namespace GISharp.Lib.GObject
                     var type = (
                         asm.IsDynamic ? asm.DefinedTypes : asm.ExportedTypes
                     ).FirstOrDefault(t =>
-                        t.GetCustomAttributes<GTypeAttribute>().Any(a => a.Name == name)
+                        !t.IsGenericTypeDefinition
+                        && t.GetCustomAttributes<GTypeAttribute>().Any(a => a.Name == name)
                     );
                     if (type is not null)
                     {
@@ -610,6 +613,12 @@ namespace GISharp.Lib.GObject
                     names = new Dictionary<string, Type>();
                     foreach (var t in asm.ExportedTypes)
                     {
+                        // (not a generic type: [GType] is inherited, so it
+                        // would be found by its parent's name)
+                        if (t.IsGenericTypeDefinition)
+                        {
+                            continue;
+                        }
                         foreach (var a in t.GetCustomAttributes<GTypeAttribute>())
                         {
                             if (a.Name is string n)
