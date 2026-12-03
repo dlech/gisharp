@@ -2,7 +2,6 @@
 // Copyright (c) 2016-2020 David Lechner <david@lechnology.com>
 
 using System;
-using System.ComponentModel;
 using System.Threading.Tasks;
 using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
@@ -111,7 +110,6 @@ namespace GISharp.Test.GObject
 
         void INetworkMonitor.DoNetworkChanged(bool available) => NetworkChanged?.Invoke(available);
 
-        [DefaultValue(NetworkConnectivity.Portal)]
         public NetworkConnectivity Connectivity => NetworkConnectivity.Portal;
 
         NetworkConnectivity ITestConnectivity.Connectivity => Connectivity;
@@ -154,7 +152,6 @@ namespace GISharp.Test.GObject
 
         void INetworkMonitor.DoNetworkChanged(bool available) => NetworkChanged?.Invoke(available);
 
-        [DefaultValue(NetworkConnectivity.Full)]
         public NetworkConnectivity Connectivity => NetworkConnectivity.Full;
 
         public bool NetworkAvailable => throw new InvalidOperationException();
@@ -192,7 +189,6 @@ namespace GISharp.Test.GObject
             NetworkChanged?.Invoke(available);
         }
 
-        [DefaultValue(NetworkConnectivity.Local)]
         public NetworkConnectivity Connectivity => NetworkConnectivity.Local;
 
         public bool NetworkAvailable => throw new InvalidOperationException();

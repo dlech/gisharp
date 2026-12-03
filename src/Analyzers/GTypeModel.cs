@@ -458,13 +458,24 @@ namespace GISharp.Analyzers
             Symbol = symbol;
             Attribute = attribute;
             InterfaceProperty = interfaceProperty;
+            Original =
+                ImplementsInterfaceGProperty ? interfaceProperty
+                : symbol.OverriddenProperty is IPropertySymbol overridden
+                && Of(overridden) is not null
+                    ? overridden
+                : null;
             // (canonical, as GLib has it, and the runtime registers it: e.g.
-            // "my-prop" for "my_prop"; as TryGetGPropertyName())
-            Name = (
-                attribute.ConstructorArguments.FirstOrDefault().Value as string
-                ?? interfaceProperty?.Name
-                ?? symbol.Name
-            ).Replace('_', '-');
+            // "my-prop" for "my_prop"; as TryGetGPropertyName(): of the
+            // property that GLib overrides by it, if any)
+            Name =
+                Original is null
+                    ? (NameOf(attribute) ?? interfaceProperty?.Name ?? symbol.Name).Replace(
+                        '_',
+                        '-'
+                    )
+                : ImplementsInterfaceGProperty
+                    ? (NameOf(GTypeModel.GPropertyOf(Original)!) ?? Original.Name).Replace('_', '-')
+                : Of(Original)!.Name;
             SetMethod = Accessor(symbol, set: true);
             GetMethod = Accessor(symbol, set: false);
         }
@@ -488,6 +499,31 @@ namespace GISharp.Analyzers
 
         /// <summary>The property that it overrides.</summary>
         public IPropertySymbol? Overridden => Symbol.OverriddenProperty;
+
+        /// <summary>
+        /// The GObject property that GLib overrides by it, by its name, with
+        /// its ParamSpec (of its name, flags and default value): the GType
+        /// interface's that it implements, or else the parent's that it
+        /// overrides; <c>null</c> of one that registers its own.
+        /// </summary>
+        public IPropertySymbol? Original { get; }
+
+        /// <summary>
+        /// The name that a <c>[GProperty]</c> gives (its first argument), or
+        /// <c>null</c>.
+        /// </summary>
+        internal static string? NameOf(AttributeData attribute) =>
+            attribute.ConstructorArguments.FirstOrDefault().Value as string;
+
+        /// <summary>
+        /// The value of Construct that a <c>[GProperty]</c> gives (0, No, of
+        /// none).
+        /// </summary>
+        internal static int ConstructOf(AttributeData attribute) =>
+            attribute.NamedArguments.FirstOrDefault(x => x.Key == "Construct").Value.Value
+                is int value
+                ? value
+                : 0;
 
         /// <summary>
         /// Its canonical GObject name (e.g. "my-prop" for "my_prop").
@@ -645,9 +681,7 @@ namespace GISharp.Analyzers
         // (Construct or ConstructOnly: GPropertyConstruct.Yes or Only, as
         // ObjectClass compares it; no other value makes a construct property)
         internal static bool IsConstructAttribute(AttributeData attribute) =>
-            attribute.NamedArguments.FirstOrDefault(x => x.Key == "Construct").Value.Value
-                is 1
-                    or 2;
+            ConstructOf(attribute) is 1 or 2;
 
         // (one that the class can access: e.g. not a private one of the
         // property that it overrides)

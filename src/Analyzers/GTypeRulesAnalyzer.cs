@@ -365,10 +365,46 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor OverrideName = new(
             "GI1213",
-            "A property with [GProperty] must override a GObject property by its name",
-            "'{0}' has the GObject name '{1}', but it overrides or implements '{2}', whose GObject name is '{3}': GLib overrides a property by its name, and finds none",
+            "An override of a GObject property has its name, flags and default value",
+            "The name '{1}' that the [GProperty] of '{0}' gives has no effect: '{0}' overrides or implements '{2}', which GLib overrides by its name, '{3}'",
             Category,
-            DiagnosticSeverity.Error,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor OverrideConstruct = new(
+            "GI1213",
+            "An override of a GObject property has its name, flags and default value",
+            "The Construct ({1}) that the [GProperty] of '{0}' gives has no effect: '{0}' overrides or implements '{2}', which GLib overrides with its flags (Construct {3})",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor OverrideDefaultValue = new(
+            "GI1213",
+            "An override of a GObject property has its name, flags and default value",
+            "The [DefaultValue] of '{0}' has no effect: '{0}' overrides or implements '{1}', which GLib overrides with its ParamSpec, of its default value",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor DefaultValueNoEffect = new(
+            "GI1215",
+            "A [DefaultValue] or Construct that the runtime doesn't take has no effect",
+            "The [DefaultValue] of '{0}' has no effect: the ParamSpec of {1}, which the runtime makes for it, has no default value",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor ConstructNoEffect = new(
+            "GI1215",
+            "A [DefaultValue] or Construct that the runtime doesn't take has no effect",
+            "The Construct ({1}) that the [GProperty] of '{0}' gives has no effect: the runtime makes a construct property of GPropertyConstruct.Yes or Only only",
+            Category,
+            DiagnosticSeverity.Warning,
             isEnabledByDefault: true
         );
 
@@ -440,6 +476,10 @@ namespace GISharp.Analyzers
             DuplicateSignalName,
             OverrideNotGProperty,
             OverrideName,
+            OverrideConstruct,
+            OverrideDefaultValue,
+            DefaultValueNoEffect,
+            ConstructNoEffect,
             ImplementsPlainInterface,
             ExplicitlyImplementsPlainInterface,
             GPropertyOfPlainInterface,
@@ -1883,31 +1923,33 @@ namespace GISharp.Analyzers
                         )
                     );
                 }
-                // (by its name: of its own [GProperty], which wins)
-                var original = ifaceGProperty ? ifaceProperty : property.OverriddenProperty;
-                if (
-                    notGProperty is null
-                    && original is not null
-                    && GPropertyModel.GObjectName(original) is string originalName
-                    && originalName != name
-                )
+                // (GI1213: GLib overrides it by its name, with its ParamSpec,
+                // so its own name, Construct and [DefaultValue] have no effect)
+                if (notGProperty is null && p.Original is IPropertySymbol original)
                 {
-                    ctx.ReportDiagnostic(
-                        Diagnostic.Create(
-                            OverrideName,
-                            property.Locations[0],
-                            property.Name,
-                            name,
-                            original.ContainingType.Name + "." + original.Name,
-                            originalName
-                        )
-                    );
+                    AnalyzeOverride(ctx, p, original);
                 }
                 // (an override has the flags of the property that it
                 // overrides; AnalyzeInitializer() reports GI1204)
                 if (ifaceGProperty || property.OverriddenProperty is not null)
                 {
                     continue;
+                }
+                // (GI1215: of another value, e.g. (GPropertyConstruct)3, the
+                // runtime makes no construct property)
+                if (
+                    p.Attribute.NamedArguments.Any(x => x.Key == "Construct")
+                    && GPropertyModel.ConstructOf(p.Attribute) is not (0 or 1 or 2)
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            ConstructNoEffect,
+                            LocationOf(p.Attribute, property, ctx.CancellationToken),
+                            property.Name,
+                            ConstructName(GPropertyModel.ConstructOf(p.Attribute))
+                        )
+                    );
                 }
                 if (p.IsConstruct && property.SetMethod is null)
                 {
@@ -1942,6 +1984,100 @@ namespace GISharp.Analyzers
             }
         }
 
+        // GI1213: of what the property gives that GLib doesn't take of it: it
+        // overrides the original by its name, with its ParamSpec (its
+        // flags and default value, of the class that registers it)
+        static void AnalyzeOverride(
+            SymbolAnalysisContext ctx,
+            GPropertyModel p,
+            IPropertySymbol original
+        )
+        {
+            var property = p.Symbol;
+            var originalName = InterfacePropertyName(original);
+            if (
+                GTypeModel.AttributeOf(property, GTypeModel.GPropertyAttribute) is AttributeData own
+            )
+            {
+                var location = LocationOf(own, property, ctx.CancellationToken);
+                if (
+                    GPropertyModel.NameOf(own) is string ownName
+                    && ownName.Replace('_', '-') != p.Name
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            OverrideName,
+                            location,
+                            property.Name,
+                            ownName,
+                            originalName,
+                            p.Name
+                        )
+                    );
+                }
+                // (of the GType interface's, or of the root's, which
+                // registers it)
+                var root = original;
+                while (!p.ImplementsInterfaceGProperty && root.OverriddenProperty is not null)
+                {
+                    root = root.OverriddenProperty;
+                }
+                var registering = GTypeModel.AttributeOf(root, GTypeModel.GPropertyAttribute)
+                    ?? GTypeModel.GPropertyOf(original)!;
+                var construct = GPropertyModel.ConstructOf(own);
+                var originalConstruct = GPropertyModel.ConstructOf(registering);
+                if (
+                    own.NamedArguments.Any(x => x.Key == "Construct")
+                    && construct != originalConstruct
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            OverrideConstruct,
+                            location,
+                            property.Name,
+                            ConstructName(construct),
+                            originalName,
+                            ConstructName(originalConstruct)
+                        )
+                    );
+                }
+            }
+            if (
+                GTypeModel.AttributeOf(property, "System.ComponentModel.DefaultValueAttribute")
+                is AttributeData defaultValue
+            )
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        OverrideDefaultValue,
+                        LocationOf(defaultValue, property, ctx.CancellationToken),
+                        property.Name,
+                        originalName
+                    )
+                );
+            }
+        }
+
+        // (of the attribute where it is applied, or of the property)
+        static Location LocationOf(
+            AttributeData attribute,
+            IPropertySymbol property,
+            System.Threading.CancellationToken cancellationToken
+        ) =>
+            attribute.ApplicationSyntaxReference?.GetSyntax(cancellationToken).GetLocation()
+            ?? property.Locations[0];
+
+        static string ConstructName(int value) =>
+            value switch
+            {
+                0 => "No",
+                1 => "Yes",
+                2 => "Only",
+                _ => "(GPropertyConstruct)" + value,
+            };
+
         // GI1214: the default value of the ParamSpec that the runtime makes
         // for a property, by its [DefaultValue] (as ObjectClass), which GLib
         // takes of the property's type only (of an enum, a value of it; of
@@ -1955,6 +2091,27 @@ namespace GISharp.Analyzers
         {
             if (kind is ParamKind.Pointer or ParamKind.GType or ParamKind.Boxed or ParamKind.Object)
             {
+                // (GI1215: of these, GLib's ParamSpec has no default value)
+                if (
+                    GTypeModel.AttributeOf(property, "System.ComponentModel.DefaultValueAttribute")
+                    is AttributeData ignored
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            DefaultValueNoEffect,
+                            LocationOf(ignored, property, ctx.CancellationToken),
+                            property.Name,
+                            kind switch
+                            {
+                                ParamKind.Pointer => "a pointer",
+                                ParamKind.GType => "a GType",
+                                ParamKind.Boxed => "a boxed type",
+                                _ => "an object",
+                            }
+                        )
+                    );
+                }
                 return;
             }
             var attribute = GTypeModel.AttributeOf(
