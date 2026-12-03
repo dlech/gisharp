@@ -43,6 +43,7 @@ namespace GISharp.Lib.Gdk
             /// The default value is 1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("height")]
             public int Height { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "height", value); }
 
             /// <summary>
@@ -53,6 +54,7 @@ namespace GISharp.Lib.Gdk
             /// The default value is 1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("width")]
             public int Width { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "width", value); }
 
             /// <summary>

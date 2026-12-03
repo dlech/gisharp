@@ -73,6 +73,7 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The cell in the area that currently has focus
             /// </summary>
+            [GISharp.Runtime.GProperty("focus-cell")]
             public GISharp.Lib.Gtk.CellRenderer? FocusCell { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "focus-cell", value); }
 
             /// <summary>

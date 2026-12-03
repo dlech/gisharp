@@ -70,11 +70,13 @@ namespace GISharp.Lib.Gdk
             /// <summary>
             /// The mouse pointer for the `GdkSurface`.
             /// </summary>
+            [GISharp.Runtime.GProperty("cursor")]
             public GISharp.Lib.Gdk.Cursor? Cursor { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cursor", value); }
 
             /// <summary>
             /// The `GdkDisplay` connection of the surface.
             /// </summary>
+            [GISharp.Runtime.GProperty("display")]
             public GISharp.Lib.Gdk.Display? Display { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "display", value); }
 
             /// <summary>

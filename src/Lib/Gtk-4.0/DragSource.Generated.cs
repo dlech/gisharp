@@ -58,11 +58,13 @@ namespace GISharp.Lib.Gtk
             /// The default value is %GDK_ACTION_COPY.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("actions")]
             public GISharp.Lib.Gdk.DragAction Actions { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "actions", value); }
 
             /// <summary>
             /// The data that is offered by drag operations from this source.
             /// </summary>
+            [GISharp.Runtime.GProperty("content")]
             public GISharp.Lib.Gdk.ContentProvider? Content { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "content", value); }
 
             /// <summary>
@@ -73,6 +75,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is 1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("button")]
             public uint Button { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "button", value); }
 
             /// <summary>
@@ -83,11 +86,13 @@ namespace GISharp.Lib.Gtk
             /// Exclusive gestures only listen to pointer and pointer emulated events.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("exclusive")]
             public bool Exclusive { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "exclusive", value); }
 
             /// <summary>
             /// Whether the gesture handles only touch events.
             /// </summary>
+            [GISharp.Runtime.GProperty("touch-only")]
             public bool TouchOnly { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "touch-only", value); }
 
             /// <summary>
@@ -99,11 +104,13 @@ namespace GISharp.Lib.Gtk
             /// The default value is 1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("n-points")]
             public uint NPoints { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "n-points", value); }
 
             /// <summary>
             /// The name for this controller, typically used for debugging purposes.
             /// </summary>
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
@@ -114,6 +121,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="PropagationLimit.SameNative"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("propagation-limit")]
             public GISharp.Lib.Gtk.PropagationLimit PropagationLimit { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-limit", value); }
 
             /// <summary>
@@ -124,6 +132,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="PropagationPhase.Bubble"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("propagation-phase")]
             public GISharp.Lib.Gtk.PropagationPhase PropagationPhase { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-phase", value); }
 
             /// <summary>

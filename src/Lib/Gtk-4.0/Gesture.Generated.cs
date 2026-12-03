@@ -63,11 +63,13 @@ namespace GISharp.Lib.Gtk
             /// The default value is 1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("n-points")]
             public uint NPoints { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "n-points", value); }
 
             /// <summary>
             /// The name for this controller, typically used for debugging purposes.
             /// </summary>
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
@@ -78,6 +80,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="PropagationLimit.SameNative"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("propagation-limit")]
             public GISharp.Lib.Gtk.PropagationLimit PropagationLimit { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-limit", value); }
 
             /// <summary>
@@ -88,6 +91,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="PropagationPhase.Bubble"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("propagation-phase")]
             public GISharp.Lib.Gtk.PropagationPhase PropagationPhase { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-phase", value); }
 
             /// <summary>

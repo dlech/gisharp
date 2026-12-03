@@ -42,6 +42,7 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The name of the action to activate.
             /// </summary>
+            [GISharp.Runtime.GProperty("action-name")]
             public string? ActionName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "action-name", value); }
 
             /// <summary>

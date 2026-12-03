@@ -64,26 +64,31 @@ namespace GISharp.Lib.Gdk
             /// <summary>
             /// The possible actions of this drag.
             /// </summary>
+            [GISharp.Runtime.GProperty("actions")]
             public GISharp.Lib.Gdk.DragAction Actions { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "actions", value); }
 
             /// <summary>
             /// The `GdkContentProvider`.
             /// </summary>
+            [GISharp.Runtime.GProperty("content")]
             public GISharp.Lib.Gdk.ContentProvider? Content { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "content", value); }
 
             /// <summary>
             /// The possible formats that the drag can provide its data in.
             /// </summary>
+            [GISharp.Runtime.GProperty("formats")]
             public GISharp.Lib.Gdk.ContentFormats? Formats { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "formats", value); }
 
             /// <summary>
             /// The currently selected action of the drag.
             /// </summary>
+            [GISharp.Runtime.GProperty("selected-action")]
             public GISharp.Lib.Gdk.DragAction SelectedAction { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "selected-action", value); }
 
             /// <summary>
             /// The surface where the drag originates.
             /// </summary>
+            [GISharp.Runtime.GProperty("surface")]
             public GISharp.Lib.Gdk.Surface? Surface { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "surface", value); }
 
             /// <summary>

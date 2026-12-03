@@ -54,11 +54,13 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The object the builder is evaluating for.
             /// </summary>
+            [GISharp.Runtime.GProperty("current-object")]
             public GISharp.Lib.GObject.Object? CurrentObject { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "current-object", value); }
 
             /// <summary>
             /// The scope the builder is operating in
             /// </summary>
+            [GISharp.Runtime.GProperty("scope")]
             public GISharp.Lib.Gtk.IBuilderScope? Scope { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "scope", value); }
 
             /// <summary>
@@ -71,6 +73,7 @@ namespace GISharp.Lib.Gtk
             /// otherwise g_dgettext().
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("translation-domain")]
             public string? TranslationDomain { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "translation-domain", value); }
 
             /// <summary>

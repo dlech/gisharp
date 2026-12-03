@@ -66,6 +66,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.22")]
+            [GISharp.Runtime.GProperty("playing")]
             public bool Playing { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "playing", value); }
 
             /// <summary>
@@ -78,6 +79,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.22")]
+            [GISharp.Runtime.GProperty("resource")]
             public string? Resource { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "resource", value); }
 
             /// <summary>
@@ -89,6 +91,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.22")]
+            [GISharp.Runtime.GProperty("state")]
             public uint State { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "state", value); }
 
             /// <summary>
@@ -101,6 +104,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.22")]
+            [GISharp.Runtime.GProperty("weight")]
             public double Weight { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "weight", value); }
 
             /// <summary>

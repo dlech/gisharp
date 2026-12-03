@@ -49,12 +49,14 @@ namespace GISharp.Lib.GObject
             /// The target instance used when connecting signals.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.72")]
+            [GISharp.Runtime.GProperty("target")]
             public GISharp.Lib.GObject.Object? Target { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "target", value); }
 
             /// <summary>
             /// The #GType of the target property.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.72")]
+            [GISharp.Runtime.GProperty("target-type")]
             public GISharp.Runtime.GType TargetType { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "target-type", value); }
 
             /// <summary>

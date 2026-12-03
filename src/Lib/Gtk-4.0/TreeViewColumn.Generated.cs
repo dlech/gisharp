@@ -161,6 +161,7 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The <c>alignment</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("alignment")]
             public float Alignment { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "alignment", value); }
 
             /// <summary>
@@ -172,46 +173,55 @@ namespace GISharp.Lib.Gtk
             /// a horizontally oriented `GtkCellAreaBox` will be used.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("cell-area")]
             public GISharp.Lib.Gtk.CellArea? CellArea { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-area", value); }
 
             /// <summary>
             /// The <c>clickable</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("clickable")]
             public bool Clickable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "clickable", value); }
 
             /// <summary>
             /// The <c>expand</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("expand")]
             public bool Expand { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "expand", value); }
 
             /// <summary>
             /// The <c>fixed-width</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("fixed-width")]
             public int FixedWidth { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "fixed-width", value); }
 
             /// <summary>
             /// The <c>max-width</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("max-width")]
             public int MaxWidth { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "max-width", value); }
 
             /// <summary>
             /// The <c>min-width</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("min-width")]
             public int MinWidth { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "min-width", value); }
 
             /// <summary>
             /// The <c>reorderable</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("reorderable")]
             public bool Reorderable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "reorderable", value); }
 
             /// <summary>
             /// The <c>resizable</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("resizable")]
             public bool Resizable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "resizable", value); }
 
             /// <summary>
             /// The <c>sizing</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("sizing")]
             public GISharp.Lib.Gtk.TreeViewColumnSizing Sizing { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sizing", value); }
 
             /// <summary>
@@ -223,36 +233,43 @@ namespace GISharp.Lib.Gtk
             /// The default value is -1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("sort-column-id")]
             public int SortColumnId { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sort-column-id", value); }
 
             /// <summary>
             /// The <c>sort-indicator</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("sort-indicator")]
             public bool SortIndicator { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sort-indicator", value); }
 
             /// <summary>
             /// The <c>sort-order</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("sort-order")]
             public GISharp.Lib.Gtk.SortType SortOrder { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sort-order", value); }
 
             /// <summary>
             /// The <c>spacing</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("spacing")]
             public int Spacing { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "spacing", value); }
 
             /// <summary>
             /// The <c>title</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("title")]
             public string? Title { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "title", value); }
 
             /// <summary>
             /// The <c>visible</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("visible")]
             public bool Visible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "visible", value); }
 
             /// <summary>
             /// The <c>widget</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("widget")]
             public GISharp.Lib.Gtk.Widget? Widget { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "widget", value); }
 
             /// <summary>

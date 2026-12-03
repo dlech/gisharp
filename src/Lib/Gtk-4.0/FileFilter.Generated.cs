@@ -45,6 +45,7 @@ namespace GISharp.Lib.Gtk
             /// The MIME types that this filter matches.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("mime-types")]
             public string[]? MimeTypes { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "mime-types", value); }
 
             /// <summary>
@@ -56,18 +57,21 @@ namespace GISharp.Lib.Gtk
             /// if there is a selectable list of filters.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
             /// The patterns that this filter matches.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("patterns")]
             public string[]? Patterns { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "patterns", value); }
 
             /// <summary>
             /// The suffixes that this filter matches.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("suffixes")]
             public string[]? Suffixes { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "suffixes", value); }
 
             /// <summary>

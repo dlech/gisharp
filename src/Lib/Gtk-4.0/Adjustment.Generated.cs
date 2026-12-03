@@ -69,11 +69,13 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The minimum value of the adjustment.
             /// </summary>
+            [GISharp.Runtime.GProperty("lower")]
             public double Lower { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "lower", value); }
 
             /// <summary>
             /// The page increment of the adjustment.
             /// </summary>
+            [GISharp.Runtime.GProperty("page-increment")]
             public double PageIncrement { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "page-increment", value); }
 
             /// <summary>
@@ -86,11 +88,13 @@ namespace GISharp.Lib.Gtk
             /// `GtkSpinButton`.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("page-size")]
             public double PageSize { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "page-size", value); }
 
             /// <summary>
             /// The step increment of the adjustment.
             /// </summary>
+            [GISharp.Runtime.GProperty("step-increment")]
             public double StepIncrement { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "step-increment", value); }
 
             /// <summary>
@@ -102,11 +106,13 @@ namespace GISharp.Lib.Gtk
             /// property is nonzero.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("upper")]
             public double Upper { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "upper", value); }
 
             /// <summary>
             /// The value of the adjustment.
             /// </summary>
+            [GISharp.Runtime.GProperty("value")]
             public double Value { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "value", value); }
 
             /// <summary>

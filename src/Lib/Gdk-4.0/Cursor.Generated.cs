@@ -57,16 +57,19 @@ namespace GISharp.Lib.Gdk
             /// <summary>
             /// Cursor to fall back to if this cursor cannot be displayed.
             /// </summary>
+            [GISharp.Runtime.GProperty("fallback")]
             public GISharp.Lib.Gdk.Cursor? Fallback { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "fallback", value); }
 
             /// <summary>
             /// X position of the cursor hotspot in the cursor image.
             /// </summary>
+            [GISharp.Runtime.GProperty("hotspot-x")]
             public int HotspotX { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "hotspot-x", value); }
 
             /// <summary>
             /// Y position of the cursor hotspot in the cursor image.
             /// </summary>
+            [GISharp.Runtime.GProperty("hotspot-y")]
             public int HotspotY { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "hotspot-y", value); }
 
             /// <summary>
@@ -77,6 +80,7 @@ namespace GISharp.Lib.Gdk
             /// The name will be <c>null</c> if the cursor was created from a texture.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
@@ -87,6 +91,7 @@ namespace GISharp.Lib.Gdk
             /// The texture will be <c>null</c> if the cursor was created from a name.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("texture")]
             public GISharp.Lib.Gdk.Texture? Texture { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "texture", value); }
 
             /// <summary>

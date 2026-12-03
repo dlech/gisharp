@@ -125,6 +125,7 @@ namespace GISharp.Lib.Gtk
             /// <see cref="PrintOperationAction.Export"/> support asynchronous operation.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("allow-async")]
             public bool AllowAsync { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "allow-async", value); }
 
             /// <summary>
@@ -142,6 +143,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is -1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("current-page")]
             public int CurrentPage { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "current-page", value); }
 
             /// <summary>
@@ -155,12 +157,14 @@ namespace GISharp.Lib.Gtk
             /// If this is <c>null</c>, GTK uses a default label.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("custom-tab-label")]
             public string? CustomTabLabel { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "custom-tab-label", value); }
 
             /// <summary>
             /// If <c>true</c>, page size combo box and orientation combo box
             /// are embedded into page setup page.
             /// </summary>
+            [GISharp.Runtime.GProperty("embed-page-setup")]
             public bool EmbedPageSetup { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "embed-page-setup", value); }
 
             /// <summary>
@@ -180,6 +184,7 @@ namespace GISharp.Lib.Gtk
             /// list of printers in the print dialog.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("export-filename")]
             public string? ExportFilename { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "export-filename", value); }
 
             /// <summary>
@@ -191,6 +196,7 @@ namespace GISharp.Lib.Gtk
             /// This is typically used to make a "Selection" button sensitive.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("has-selection")]
             public bool HasSelection { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "has-selection", value); }
 
             /// <summary>
@@ -203,6 +209,7 @@ namespace GISharp.Lib.Gtk
             /// by numbering successive print jobs.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("job-name")]
             public string? JobName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "job-name", value); }
 
             /// <summary>
@@ -225,12 +232,14 @@ namespace GISharp.Lib.Gtk
             /// The default value is -1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("n-pages")]
             public int NPages { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "n-pages", value); }
 
             /// <summary>
             /// Determines whether to show a progress dialog during the
             /// print operation.
             /// </summary>
+            [GISharp.Runtime.GProperty("show-progress")]
             public bool ShowProgress { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "show-progress", value); }
 
             /// <summary>
@@ -241,6 +250,7 @@ namespace GISharp.Lib.Gtk
             /// This allows the print dialog to show a "Selection" button.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("support-selection")]
             public bool SupportSelection { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "support-selection", value); }
 
             /// <summary>
@@ -255,6 +265,7 @@ namespace GISharp.Lib.Gtk
             /// not be enabled unless needed.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("track-print-status")]
             public bool TrackPrintStatus { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "track-print-status", value); }
 
             /// <summary>
@@ -262,6 +273,7 @@ namespace GISharp.Lib.Gtk
             /// `GtkPrintContext` is set up in such a way that distances
             /// are measured in units of <c>unit</c>.
             /// </summary>
+            [GISharp.Runtime.GProperty("unit")]
             public GISharp.Lib.Gtk.Unit Unit { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "unit", value); }
 
             /// <summary>
@@ -277,6 +289,7 @@ namespace GISharp.Lib.Gtk
             /// inside the margins).
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("use-full-page")]
             public bool UseFullPage { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "use-full-page", value); }
 
             /// <summary>

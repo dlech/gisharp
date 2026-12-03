@@ -72,6 +72,7 @@ namespace GISharp.Lib.Gio
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("enabled")]
             public bool Enabled { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "enabled", value); }
 
             /// <summary>
@@ -79,6 +80,7 @@ namespace GISharp.Lib.Gio
             /// the action once it has been added to a <see cref="SimpleActionGroup"/>.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
@@ -86,12 +88,14 @@ namespace GISharp.Lib.Gio
             /// action.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("parameter-type")]
             public GISharp.Lib.GLib.VariantType? ParameterType { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "parameter-type", value); }
 
             /// <summary>
             /// The state of the action, or <c>null</c> if the action is stateless.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("state")]
             public GISharp.Lib.GLib.Variant? State { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "state", value); }
 
             /// <summary>

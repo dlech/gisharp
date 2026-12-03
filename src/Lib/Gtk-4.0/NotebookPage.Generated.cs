@@ -77,41 +77,49 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The child for this page.
             /// </summary>
+            [GISharp.Runtime.GProperty("child")]
             public GISharp.Lib.Gtk.Widget? Child { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "child", value); }
 
             /// <summary>
             /// Whether the tab is detachable.
             /// </summary>
+            [GISharp.Runtime.GProperty("detachable")]
             public bool Detachable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "detachable", value); }
 
             /// <summary>
             /// The label widget displayed in the child's menu entry.
             /// </summary>
+            [GISharp.Runtime.GProperty("menu")]
             public GISharp.Lib.Gtk.Widget? Menu { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "menu", value); }
 
             /// <summary>
             /// The text of the menu widget.
             /// </summary>
+            [GISharp.Runtime.GProperty("menu-label")]
             public string? MenuLabel { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "menu-label", value); }
 
             /// <summary>
             /// The index of the child in the parent.
             /// </summary>
+            [GISharp.Runtime.GProperty("position")]
             public int Position { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "position", value); }
 
             /// <summary>
             /// Whether the tab is reorderable by user action.
             /// </summary>
+            [GISharp.Runtime.GProperty("reorderable")]
             public bool Reorderable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "reorderable", value); }
 
             /// <summary>
             /// The tab widget for this page.
             /// </summary>
+            [GISharp.Runtime.GProperty("tab")]
             public GISharp.Lib.Gtk.Widget? Tab { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tab", value); }
 
             /// <summary>
             /// Whether to expand the child's tab.
             /// </summary>
+            [GISharp.Runtime.GProperty("tab-expand")]
             public bool TabExpand { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tab-expand", value); }
 
             /// <summary>
@@ -122,11 +130,13 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("tab-fill")]
             public bool TabFill { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tab-fill", value); }
 
             /// <summary>
             /// The text of the tab widget.
             /// </summary>
+            [GISharp.Runtime.GProperty("tab-label")]
             public string? TabLabel { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tab-label", value); }
 
             /// <summary>

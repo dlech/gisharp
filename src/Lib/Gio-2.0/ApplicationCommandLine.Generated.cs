@@ -80,18 +80,21 @@ namespace GISharp.Lib.Gio
             /// signal emission.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("arguments")]
             public GISharp.Lib.GLib.Variant? Arguments_ { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "arguments", value); }
 
             /// <summary>
             /// The options sent along with the commandline.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("options")]
             public GISharp.Lib.GLib.Variant? Options_ { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "options", value); }
 
             /// <summary>
             /// Platform-specific data for the commandline.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("platform-data")]
             public GISharp.Lib.GLib.Variant? PlatformData_ { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "platform-data", value); }
 
             /// <summary>

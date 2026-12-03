@@ -50,6 +50,7 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The file being played back or <c>null</c> if not playing a file.
             /// </summary>
+            [GISharp.Runtime.GProperty("file")]
             public GISharp.Lib.Gio.IFile? File { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "file", value); }
 
             /// <summary>
@@ -60,21 +61,25 @@ namespace GISharp.Lib.Gtk
             /// This is <c>null</c> when playing a file.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("input-stream")]
             public GISharp.Lib.Gio.InputStream? InputStream { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "input-stream", value); }
 
             /// <summary>
             /// Try to restart the media from the beginning once it ended.
             /// </summary>
+            [GISharp.Runtime.GProperty("loop")]
             public bool Loop { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "loop", value); }
 
             /// <summary>
             /// Whether the audio stream should be muted.
             /// </summary>
+            [GISharp.Runtime.GProperty("muted")]
             public bool Muted { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "muted", value); }
 
             /// <summary>
             /// Whether the stream is currently playing.
             /// </summary>
+            [GISharp.Runtime.GProperty("playing")]
             public bool Playing { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "playing", value); }
 
             /// <summary>
@@ -85,6 +90,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is 1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("volume")]
             public double Volume { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "volume", value); }
 
             /// <summary>

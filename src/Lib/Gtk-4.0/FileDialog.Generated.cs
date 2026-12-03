@@ -80,6 +80,7 @@ namespace GISharp.Lib.Gtk
             /// Label for the file chooser's accept button.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("accept-label")]
             public string? AcceptLabel { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "accept-label", value); }
 
             /// <summary>
@@ -100,6 +101,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("default-filter")]
             public GISharp.Lib.Gtk.FileFilter? DefaultFilter { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "default-filter", value); }
 
             /// <summary>
@@ -112,6 +114,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("filters")]
             public GISharp.Lib.Gio.IListModel? Filters { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "filters", value); }
 
             /// <summary>
@@ -127,6 +130,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("initial-file")]
             public GISharp.Lib.Gio.IFile? InitialFile { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "initial-file", value); }
 
             /// <summary>
@@ -138,6 +142,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("initial-folder")]
             public GISharp.Lib.Gio.IFile? InitialFolder { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "initial-folder", value); }
 
             /// <summary>
@@ -149,6 +154,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("initial-name")]
             public string? InitialName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "initial-name", value); }
 
             /// <summary>
@@ -160,12 +166,14 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("modal")]
             public bool Modal { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "modal", value); }
 
             /// <summary>
             /// A title that may be shown on the file chooser dialog.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("title")]
             public string? Title { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "title", value); }
 
             /// <summary>

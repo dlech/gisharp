@@ -46,11 +46,13 @@ namespace GISharp.Lib.Gio
             /// <summary>
             /// The icon name.
             /// </summary>
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
             /// A <c>null</c>-terminated array of icon names.
             /// </summary>
+            [GISharp.Runtime.GProperty("names")]
             public string[]? Names { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "names", value); }
 
             /// <summary>
@@ -73,6 +75,7 @@ namespace GISharp.Lib.Gio
             /// ]|
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("use-default-fallbacks")]
             public bool UseDefaultFallbacks { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "use-default-fallbacks", value); }
 
             /// <summary>

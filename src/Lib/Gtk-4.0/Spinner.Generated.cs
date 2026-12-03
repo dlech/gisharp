@@ -41,6 +41,7 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// Whether the spinner is spinning
             /// </summary>
+            [GISharp.Runtime.GProperty("spinning")]
             public bool Spinning { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "spinning", value); }
 
             /// <summary>
@@ -54,6 +55,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="AccessibleRole.None"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("accessible-role")]
             public GISharp.Lib.Gtk.AccessibleRole AccessibleRole { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "accessible-role", value); }
 
             /// <summary>
@@ -69,6 +71,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("can-focus")]
             public bool CanFocus { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "can-focus", value); }
 
             /// <summary>
@@ -79,11 +82,13 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("can-target")]
             public bool CanTarget { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "can-target", value); }
 
             /// <summary>
             /// A list of css classes applied to this widget.
             /// </summary>
+            [GISharp.Runtime.GProperty("css-classes")]
             public string[]? CssClasses { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "css-classes", value); }
 
             /// <summary>
@@ -95,11 +100,13 @@ namespace GISharp.Lib.Gtk
             /// typically in their instance init function.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("css-name")]
             public string? CssName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "css-name", value); }
 
             /// <summary>
             /// The cursor used by <c>widget</c>.
             /// </summary>
+            [GISharp.Runtime.GProperty("cursor")]
             public GISharp.Lib.Gdk.Cursor? Cursor { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cursor", value); }
 
             /// <summary>
@@ -113,16 +120,19 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("focus-on-click")]
             public bool FocusOnClick { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "focus-on-click", value); }
 
             /// <summary>
             /// Whether this widget itself will accept the input focus.
             /// </summary>
+            [GISharp.Runtime.GProperty("focusable")]
             public bool Focusable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "focusable", value); }
 
             /// <summary>
             /// How to distribute horizontal space if widget gets extra space.
             /// </summary>
+            [GISharp.Runtime.GProperty("halign")]
             public GISharp.Lib.Gtk.Align Halign { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "halign", value); }
 
             /// <summary>
@@ -136,6 +146,7 @@ namespace GISharp.Lib.Gtk
             /// determine whether it will provide a tooltip or not.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("has-tooltip")]
             public bool HasTooltip { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "has-tooltip", value); }
 
             /// <summary>
@@ -149,16 +160,19 @@ namespace GISharp.Lib.Gtk
             /// The default value is -1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("height-request")]
             public int HeightRequest { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "height-request", value); }
 
             /// <summary>
             /// Whether to expand horizontally.
             /// </summary>
+            [GISharp.Runtime.GProperty("hexpand")]
             public bool Hexpand { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "hexpand", value); }
 
             /// <summary>
             /// Whether to use the `hexpand` property.
             /// </summary>
+            [GISharp.Runtime.GProperty("hexpand-set")]
             public bool HexpandSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "hexpand-set", value); }
 
             /// <summary>
@@ -173,6 +187,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.18")]
+            [GISharp.Runtime.GProperty("limit-events")]
             public bool LimitEvents { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "limit-events", value); }
 
             /// <summary>
@@ -185,6 +200,7 @@ namespace GISharp.Lib.Gtk
             /// <see cref="Widget.SetSizeRequest(int,int)"/> for example.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("margin-bottom")]
             public int MarginBottom { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "margin-bottom", value); }
 
             /// <summary>
@@ -201,6 +217,7 @@ namespace GISharp.Lib.Gtk
             /// <see cref="Widget.SetSizeRequest(int,int)"/> for example.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("margin-end")]
             public int MarginEnd { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "margin-end", value); }
 
             /// <summary>
@@ -217,6 +234,7 @@ namespace GISharp.Lib.Gtk
             /// <see cref="Widget.SetSizeRequest(int,int)"/> for example.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("margin-start")]
             public int MarginStart { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "margin-start", value); }
 
             /// <summary>
@@ -229,11 +247,13 @@ namespace GISharp.Lib.Gtk
             /// <see cref="Widget.SetSizeRequest(int,int)"/> for example.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("margin-top")]
             public int MarginTop { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "margin-top", value); }
 
             /// <summary>
             /// The name of the widget.
             /// </summary>
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
@@ -244,6 +264,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is 1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("opacity")]
             public double Opacity { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "opacity", value); }
 
             /// <summary>
@@ -255,11 +276,13 @@ namespace GISharp.Lib.Gtk
             /// typically in their instance init function.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("overflow")]
             public GISharp.Lib.Gtk.Overflow Overflow { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "overflow", value); }
 
             /// <summary>
             /// Whether the widget will receive the default action when it is focused.
             /// </summary>
+            [GISharp.Runtime.GProperty("receives-default")]
             public bool ReceivesDefault { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "receives-default", value); }
 
             /// <summary>
@@ -270,6 +293,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("sensitive")]
             public bool Sensitive { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sensitive", value); }
 
             /// <summary>
@@ -292,6 +316,7 @@ namespace GISharp.Lib.Gtk
             /// <see cref="Widget.TooltipMarkup"/> are set, the last one wins.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("tooltip-markup")]
             public string? TooltipMarkup { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tooltip-markup", value); }
 
             /// <summary>
@@ -313,21 +338,25 @@ namespace GISharp.Lib.Gtk
             /// <see cref="Widget.TooltipMarkup"/> are set, the last one wins.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("tooltip-text")]
             public string? TooltipText { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tooltip-text", value); }
 
             /// <summary>
             /// How to distribute vertical space if widget gets extra space.
             /// </summary>
+            [GISharp.Runtime.GProperty("valign")]
             public GISharp.Lib.Gtk.Align Valign { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "valign", value); }
 
             /// <summary>
             /// Whether to expand vertically.
             /// </summary>
+            [GISharp.Runtime.GProperty("vexpand")]
             public bool Vexpand { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "vexpand", value); }
 
             /// <summary>
             /// Whether to use the `vexpand` property.
             /// </summary>
+            [GISharp.Runtime.GProperty("vexpand-set")]
             public bool VexpandSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "vexpand-set", value); }
 
             /// <summary>
@@ -338,6 +367,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("visible")]
             public bool Visible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "visible", value); }
 
             /// <summary>
@@ -351,6 +381,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is -1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("width-request")]
             public int WidthRequest { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "width-request", value); }
 
             /// <summary>

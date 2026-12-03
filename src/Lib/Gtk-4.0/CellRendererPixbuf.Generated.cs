@@ -57,92 +57,110 @@ namespace GISharp.Lib.Gtk
             /// If the icon theme is changed, the image will be updated
             /// automatically.
             /// </summary>
+            [GISharp.Runtime.GProperty("gicon")]
             public GISharp.Lib.Gio.IIcon? Gicon { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "gicon", value); }
 
             /// <summary>
             /// The name of the themed icon to display.
             /// This property only has an effect if not overridden by the "pixbuf" property.
             /// </summary>
+            [GISharp.Runtime.GProperty("icon-name")]
             public string? IconName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "icon-name", value); }
 
             /// <summary>
             /// The `GtkIconSize` value that specifies the size of the rendered icon.
             /// </summary>
+            [GISharp.Runtime.GProperty("icon-size")]
             public GISharp.Lib.Gtk.IconSize IconSize { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "icon-size", value); }
 
             /// <summary>
             /// The <c>texture</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("texture")]
             public GISharp.Lib.Gdk.Texture? Texture { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "texture", value); }
 
             /// <summary>
             /// The <c>cell-background</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("cell-background")]
             public string? CellBackground { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-background", value); }
 
             /// <summary>
             /// Cell background as a `GdkRGBA`
             /// </summary>
+            [GISharp.Runtime.GProperty("cell-background-rgba")]
             public GISharp.Lib.Gdk.Rgba? CellBackgroundRgba { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-background-rgba", value); }
 
             /// <summary>
             /// The <c>cell-background-set</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("cell-background-set")]
             public bool CellBackgroundSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-background-set", value); }
 
             /// <summary>
             /// The <c>height</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("height")]
             public int Height { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "height", value); }
 
             /// <summary>
             /// The <c>is-expanded</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("is-expanded")]
             public bool IsExpanded { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "is-expanded", value); }
 
             /// <summary>
             /// The <c>is-expander</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("is-expander")]
             public bool IsExpander { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "is-expander", value); }
 
             /// <summary>
             /// The <c>mode</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("mode")]
             public GISharp.Lib.Gtk.CellRendererMode Mode { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "mode", value); }
 
             /// <summary>
             /// The <c>sensitive</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("sensitive")]
             public bool Sensitive { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "sensitive", value); }
 
             /// <summary>
             /// The <c>visible</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("visible")]
             public bool Visible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "visible", value); }
 
             /// <summary>
             /// The <c>width</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("width")]
             public int Width { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "width", value); }
 
             /// <summary>
             /// The <c>xalign</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("xalign")]
             public float Xalign { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "xalign", value); }
 
             /// <summary>
             /// The <c>xpad</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("xpad")]
             public uint Xpad { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "xpad", value); }
 
             /// <summary>
             /// The <c>yalign</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("yalign")]
             public float Yalign { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "yalign", value); }
 
             /// <summary>
             /// The <c>ypad</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("ypad")]
             public uint Ypad { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "ypad", value); }
 
             /// <summary>
