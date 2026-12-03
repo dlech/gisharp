@@ -56,6 +56,22 @@
 - Run it with `dotnet run --project samples/WidgetFactory`;
   `GTK_DEBUG_AUTO_QUIT=1` quits after half a second.
 
+## Analyzers (`src/Analyzers`)
+
+- Before writing or changing a diagnostic rule (`GI1001`, `GI1110`, ...), write its
+  decision table: every input that matters, and the expected diagnostic, or none, for
+  every combination that is valid C#, with the reason (what GLib or the generator
+  actually does). For rules about GObject subclasses the inputs are typically: generic
+  (and how many type arguments); sealed, abstract or intermediate; partial; primary
+  constructor; handle constructor public, protected, private or absent; parent generated
+  or registered in C#; constructors C# declares implicitly; extra constructor parameters.
+- Test each row in `test/Test.Analyzers`, data-driven where practical, and keep the table
+  beside the tests so that a reviewer can check the rows and look for missing ones.
+- Word each message to claim only what the rule checks: "has no public handle
+  constructor", not "GLib can't create it", unless the rule proves that.
+- Rules written from a sentence and a few examples tend to miss combinations, and their
+  messages tend to promise more than they check.
+
 ## Conventions
 
 - Keep regenerated output in its own commit, separate from generator or fixup changes.
