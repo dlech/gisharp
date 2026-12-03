@@ -2838,6 +2838,252 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1106 of a class registered in C# by how it implements the GType
+        // interface IFoo, whose implementation interface IFooImplementation
+        // has GLib's virtual methods: B is a proxy (bound) class with
+        // virtual M(), P (with a setter, which IFoo hasn't) and E (IFoo's
+        // has a default implementation) of IFoo, B2 one with M() and P not
+        // virtual, B3 one with abstract M(), B5 a proxy subclass of B that
+        // overrides M(), and R a class registered in C# that
+        // implements IFooImplementation, with virtual M(). The runtime
+        // (TypeExtensions.IsInherited()) leaves out an interface that the
+        // parent implements, unless Type.GetInterfaceMap() of the class has
+        // a member of its own: then it adds it again, and throws without
+        // the implementation interface. The map's member of a parent's
+        // virtual implementation that the class overrides is the override.
+        //
+        // | class                                       | GI1106 | why |
+        // |---------------------------------------------|--------|-----|
+        // | A : Object, IFoo                            | A      | implements IFoo itself |
+        // | A : Object, IFooImplementation              | none   | implements the implementation interface |
+        // | A : Object, IBar (IBar : IFoo)              | A      | implements IFoo itself, by IBar |
+        // | A : R, IFoo, without members                | none   | R implements IFooImplementation |
+        // | A : R, overrides M()                        | none   | A implements IFooImplementation, inherited (the runtime adds IFoo again, of A's M()) |
+        // | A : B                                       | none   | inherited: GLib copies B's implementation |
+        // | A : B, overrides M()                        | A      | the map's M() is A's override: implements IFoo itself |
+        // | A : B, overrides P                          | A      | the same, of P's getter |
+        // | A : B, overrides P's setter only            | none   | the map's getter is B's (IFoo's P has no setter) |
+        // | A : B, overrides E                          | A      | the same, of E's accessors |
+        // | A<T> : B, overrides M()                     | A      | the same, of a generic class |
+        // | A : B, abstract override of M()             | A      | the same |
+        // | A : B, sealed override of M()               | A      | the same |
+        // | A : B3, overrides abstract M()              | A      | the same |
+        // | A : B, overrides a virtual method not of IFoo | none | not a member of IFoo |
+        // | A : B, new virtual M()                      | none   | hides B's M() without implementing IFoo: the map's is B's |
+        // | Mid : B, overrides M(); A : Mid             | Mid    | Mid's override (A inherits Mid's) |
+        // | A : B5                                      | none   | the map's M() is B5's |
+        // | A : B5, overrides M()                       | A      | the map's M() is A's |
+        // | A : B2, IFoo, new M()                       | A      | implements IFoo again, by its own M() |
+        // | A : B2, IFoo, without members               | none   | the map's members are B2's |
+        // | A : B, IFoo, explicit IFoo.M()              | A      | implements IFoo again, by its own M() |
+        // | A : B, overrides M(), not registered        | none   | not registered: GLib doesn't add the interface |
+        static readonly object?[][] implementationInterfaceByClass =
+        [
+            [
+                "Own",
+                "[GType] sealed partial class A : Object, IFoo { public void M() { } public int P => 0; }",
+                new string[] { "A" },
+            ],
+            [
+                "Implementation",
+                "[GType] sealed partial class A : Object, IFooImplementation { public void M() { } public int P => 0; }",
+                Array.Empty<string>(),
+            ],
+            [
+                "Derived",
+                "[GType] sealed partial class A : Object, IBar { public void M() { } public int P => 0; }",
+                new string[] { "A" },
+            ],
+            ["Registered", "[GType] sealed partial class A : R, IFoo { }", Array.Empty<string>()],
+            [
+                "RegisteredOverride",
+                "[GType] sealed partial class A : R { public override void M() { } }",
+                Array.Empty<string>(),
+            ],
+            ["Inherited", "[GType] sealed partial class A : B { }", Array.Empty<string>()],
+            [
+                "Override",
+                "[GType] sealed partial class A : B { public override void M() { } }",
+                new string[] { "A" },
+            ],
+            [
+                "OverrideProperty",
+                "[GType] sealed partial class A : B { public override int P => 1; }",
+                new string[] { "A" },
+            ],
+            [
+                "SealedOverride",
+                "[GType] partial class A : B { public sealed override void M() { } }",
+                new string[] { "A" },
+            ],
+            [
+                "OverrideSetter",
+                "[GType] sealed partial class A : B { public override int P { set { } } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "OverrideEvent",
+                "[GType] sealed partial class A : B { public override event EventHandler? E { add { } remove { } } }",
+                new string[] { "A" },
+            ],
+            [
+                "Generic",
+                "[GType] sealed partial class A<T> : B { public A(IntPtr handle, Transfer ownership) : base(handle, ownership) { } public override void M() { } }",
+                new string[] { "A" },
+            ],
+            [
+                "AbstractOverride",
+                "[GType] abstract partial class A : B { public abstract override void M(); }",
+                new string[] { "A" },
+            ],
+            [
+                "OverrideAbstract",
+                "[GType] sealed partial class A : B3 { public override void M() { } }",
+                new string[] { "A" },
+            ],
+            [
+                "OverrideOther",
+                "[GType] sealed partial class A : B { public override void Other() { } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "NewVirtual",
+                "[GType] partial class A : B { public new virtual void M() { } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "OverrideInParent",
+                "[GType] partial class Mid : B { public override void M() { } } [GType] sealed partial class A : Mid { }",
+                new string[] { "Mid" },
+            ],
+            [
+                "InheritedProxyOverride",
+                "[GType] sealed partial class A : B5 { }",
+                Array.Empty<string>(),
+            ],
+            [
+                "ProxyOverride",
+                "[GType] sealed partial class A : B5 { public override void M() { } }",
+                new string[] { "A" },
+            ],
+            [
+                "Reimplemented",
+                "[GType] sealed partial class A : B2, IFoo { public new void M() { } }",
+                new string[] { "A" },
+            ],
+            ["Relisted", "[GType] sealed partial class A : B2, IFoo { }", Array.Empty<string>()],
+            [
+                "Explicit",
+                "[GType] sealed partial class A : B, IFoo { void IFoo.M() { } }",
+                new string[] { "A" },
+            ],
+            [
+                "NotRegistered",
+                "class A : B { public A(IntPtr handle, Transfer ownership) : base(handle, ownership) { } public override void M() { } }",
+                Array.Empty<string>(),
+            ],
+        ];
+
+        [TestCaseSource(nameof(implementationInterfaceByClass))]
+        public void TestImplementationInterfaceByClass(string row, string source, string[] expected)
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    using Object = GISharp.Lib.GObject.Object;
+
+                    [GInterfaceImplementation(typeof(IFooImplementation))]
+                    interface IFoo
+                    {
+                        void M();
+
+                        int P { get; }
+
+                        event EventHandler? E
+                        {
+                            add { }
+                            remove { }
+                        }
+                    }
+
+                    interface IFooImplementation : IFoo { }
+
+                    interface IBar : IFoo { }
+
+                    [GType("TestProxyB", IsProxyForUnmanagedType = true)]
+                    class B : Object, IFoo
+                    {
+                        public B(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                        public virtual void M() { }
+
+                        public virtual int P
+                        {
+                            get => 0;
+                            set { }
+                        }
+
+                        public virtual event EventHandler? E
+                        {
+                            add { }
+                            remove { }
+                        }
+
+                        public virtual void Other() { }
+                    }
+
+                    [GType("TestProxyB5", IsProxyForUnmanagedType = true)]
+                    class B5 : B
+                    {
+                        public B5(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                        public override void M() { }
+                    }
+
+                    [GType("TestProxyB2", IsProxyForUnmanagedType = true)]
+                    class B2 : Object, IFoo
+                    {
+                        public B2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                        public void M() { }
+
+                        public int P => 0;
+                    }
+
+                    [GType("TestProxyB3", IsProxyForUnmanagedType = true)]
+                    abstract class B3 : Object, IFoo
+                    {
+                        protected B3(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                        public abstract void M();
+
+                        public int P => 0;
+                    }
+
+                    [GType]
+                    partial class R : Object, IFooImplementation
+                    {
+                        public virtual void M() { }
+
+                        public int P => 0;
+                    }
+
+                    {{source}}
+                    """
+            );
+            // (of source that compiles)
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+            Assert.That(
+                Of(diagnostics, "GI1106"),
+                Is.EquivalentTo(expected.Select(x => x + ": GI1106")),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
         [Test]
         public void TestChainUp()
         {

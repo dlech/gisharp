@@ -812,17 +812,43 @@ namespace GISharp.Analyzers
                     iface.OriginalDefinition
                 )
             );
+            // (as Type.GetInterfaceMap(), whose target of a member is the
+            // class's own override of a parent's implementation)
             return actual is not null
                 && actual
                     .GetMembers()
                     .OfType<IMethodSymbol>()
                     .Any(m =>
-                        SymbolEqualityComparer.Default.Equals(
-                            type.FindImplementationForInterfaceMember(m)?.ContainingType,
-                            type
+                        type.FindImplementationForInterfaceMember(m) is IMethodSymbol implementation
+                        && (
+                            SymbolEqualityComparer.Default.Equals(
+                                implementation.ContainingType,
+                                type
+                            ) || IsOverriddenIn(type, implementation)
                         )
                     );
         }
+
+        // (by a method, or an accessor, of the class itself)
+        static bool IsOverriddenIn(INamedTypeSymbol type, IMethodSymbol method) =>
+            type.GetMembers(method.Name)
+                .OfType<IMethodSymbol>()
+                .Any(m =>
+                {
+                    for (var o = m.OverriddenMethod; o is not null; o = o.OverriddenMethod)
+                    {
+                        if (
+                            SymbolEqualityComparer.Default.Equals(
+                                o.OriginalDefinition,
+                                method.OriginalDefinition
+                            )
+                        )
+                        {
+                            return true;
+                        }
+                    }
+                    return false;
+                });
 
         // the constructor of the parent that the class's constructor chains
         // to by an implicit base(): the one that the compiler declares for a
