@@ -583,32 +583,106 @@ namespace GISharp.Analyzers
         // the name that GTypeExtensions.GetGTypeName() gives it: of
         // [GType], or of Type.ToString() (e.g. "Ns-Outer+Inner"), or null
         // for a generic type (GI1005)
-        static string? GTypeName(INamedTypeSymbol type, AttributeData attribute)
+        static string? GTypeName(INamedTypeSymbol type, AttributeData attribute) =>
+            attribute.ConstructorArguments.FirstOrDefault().Value as string
+            ?? (GTypeClassGenerator.IsGeneric(type) ? null : RuntimeGTypeName(type));
+
+        // the name that GTypeExtensions.GetGTypeName() gives a class without
+        // a name in [GType] (its own, or one that it inherits): of its
+        // Type.ToString() (e.g. "Ns.Outer`1+Inner[System.Int32]" as
+        // "Ns-Outer--of--1+InnerSystem-Int32"), with System.Int32 for a type
+        // parameter (as of some type argument of a valid name)
+        static string RuntimeGTypeName(INamedTypeSymbol type) =>
+            RuntimeTypeName(type)
+                .Replace('.', '-')
+                .Replace("[]", "--Array--")
+                .Replace("`", "--of--")
+                .Replace("[", "")
+                .Replace("]", "");
+
+        // (with [GType] of its own, for an unmanaged type)
+        static bool IsProxyClass(INamedTypeSymbol type, Context c) =>
+            Context.Attribute(type, c.GType) is AttributeData attribute && IsProxy(attribute);
+
+        // as Type.ToString() (by the names without '@'), with System.Int32
+        // for a type parameter
+        static string RuntimeTypeName(ITypeSymbol type)
         {
-            if (attribute.ConstructorArguments.FirstOrDefault().Value is string name)
+            switch (type)
             {
-                return name;
+                case ITypeParameterSymbol:
+                    return "System.Int32";
+                case IDynamicTypeSymbol:
+                    return "System.Object";
+                case IPointerTypeSymbol pointer:
+                    return RuntimeTypeName(pointer.PointedAtType) + "*";
+                case IArrayTypeSymbol array:
+                    return RuntimeTypeName(array.ElementType)
+                        + "["
+                        + new string(',', array.Rank - 1)
+                        + "]";
+                case INamedTypeSymbol named:
+                    var names = new List<string>();
+                    var arguments = new List<ITypeSymbol>();
+                    for (var t = named; t is not null; t = t.ContainingType)
+                    {
+                        names.Insert(0, t.MetadataName);
+                        arguments.InsertRange(0, t.TypeArguments);
+                    }
+                    var full = string.Join("+", names);
+                    for (
+                        var ns = named.ContainingNamespace;
+                        ns is not null && !ns.IsGlobalNamespace;
+                        ns = ns.ContainingNamespace
+                    )
+                    {
+                        full = ns.MetadataName + "." + full;
+                    }
+                    if (arguments.Count > 0)
+                    {
+                        full += "[" + string.Join(",", arguments.Select(RuntimeTypeName)) + "]";
+                    }
+                    return full;
+                default:
+                    // (e.g. a function pointer, as "System.Void()": not of a
+                    // valid name)
+                    return "()";
             }
-            var names = new List<string>();
-            for (var t = type; t is not null; t = t.ContainingType)
+        }
+
+        // whether the runtime can register the GType of a class registered in
+        // C# (of some type arguments, of a generic one), and so of its
+        // parents, which TypeExtensions.Register() registers first: by the
+        // name that GetGTypeName() gives it, which GType.AssertGTypeName()
+        // checks (e.g. a comma, as of two type arguments or more, is
+        // rejected), up to a proxy or Object, or a generic class without
+        // [GType] of a proxy, which the runtime maps to the proxy's GType
+        // (not another parent without [GType] that is not registered by one
+        // that it inherits: GI1109); not by the other reasons that it
+        // can't, which other rules report (e.g. a name of GLib's, GI1104)
+        static bool CanRegister(INamedTypeSymbol type, Context c)
+        {
+            for (INamedTypeSymbol? t = type; t is not null; t = t.BaseType)
             {
-                if (t.IsGenericType)
+                if (!c.IsRegisteredInCSharp(t))
                 {
-                    return null;
+                    return SymbolEqualityComparer.Default.Equals(t, c.Object)
+                        || IsProxyClass(t, c)
+                        || Context.Attribute(t, c.GType) is null
+                            && GTypeClassGenerator.IsGeneric(t)
+                            && t.BaseType is INamedTypeSymbol parent
+                            && IsProxyClass(parent, c);
                 }
-                names.Insert(0, t.MetadataName);
+                var name =
+                    Context.Attribute(t, c.GType)?.ConstructorArguments.FirstOrDefault().Value
+                        as string
+                    ?? RuntimeGTypeName(t);
+                if (!gtypeName.IsMatch(name))
+                {
+                    return false;
+                }
             }
-            var full = string.Join("+", names);
-            // (by the names without '@', as Type.ToString() has them)
-            for (
-                var ns = type.ContainingNamespace;
-                !ns.IsGlobalNamespace;
-                ns = ns.ContainingNamespace
-            )
-            {
-                full = ns.MetadataName + "." + full;
-            }
-            return full.Replace('.', '-');
+            return true;
         }
 
         // as TypeExtensions.CheckImplementationInterfaces()
@@ -780,8 +854,9 @@ namespace GISharp.Analyzers
             // where it declares a constructor for a handle by which GLib
             // creates an object of it (g_object_new(): a public one) or of a
             // subclass (one that is not private, of a class that is not
-            // sealed; none is generated for a generic class); of a partial
-            // constructor, the declaration has the default values)
+            // sealed; none is generated for a generic class); not of a class
+            // whose GType GLib can't register, so creates no object of; of a
+            // partial constructor, the declaration has the default values)
             var declared = constructor.PartialDefinitionPart ?? constructor;
             if (
                 GTypeClassGenerator.IsCallableWithoutArguments(declared)
@@ -806,6 +881,7 @@ namespace GISharp.Analyzers
                     || c.InheritedGType(type) is not null
                         && (type.IsAbstract || IsSubclassOnly(constructor))
                 )
+                && CanRegister(type, c)
             )
             {
                 ctx.ReportDiagnostic(
