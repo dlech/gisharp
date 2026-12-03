@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
 using NUnit.Framework;
@@ -89,6 +90,63 @@ namespace GISharp.Test.GObject
             obj.SetProperty("Type", GType.Int);
             Assert.That(obj.Type, Is.EqualTo(GType.Int));
             Assert.That(obj.GetProperty("Type"), Is.EqualTo(GType.Int));
+        }
+
+        // (the messages of an exception and of its inner ones)
+        static string Messages(Exception? e)
+        {
+            var messages = "";
+            for (; e is not null; e = e.InnerException)
+            {
+                messages += e.Message + "\n";
+            }
+            return messages;
+        }
+
+        [Test]
+        public void TestDefaultValueOfAnotherType()
+        {
+            // (an exception that names the property, not an
+            // InvalidCastException, nor a critical of GLib's)
+            var e = Assert.Catch(() => new WithDefaultValueOfAnotherType());
+            Assert.That(
+                Messages(e),
+                Does.Contain(
+                    "The [DefaultValue] of the property GISharp.Test.GObject.ObjectPropertiesTests+WithDefaultValueOfAnotherType.Number is a System.Int32, not a System.Int64"
+                )
+            );
+        }
+
+        [Test]
+        public void TestDefaultValueOfOverride()
+        {
+            using var obj = new WithDefaultValueOfOverride();
+            obj.SetProperty("Number", 2L);
+            Assert.That(obj.Number, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void TestDefaultValueNotOfEnum()
+        {
+            var e = Assert.Catch(() => new WithDefaultValueNotOfEnum());
+            Assert.That(
+                Messages(e),
+                Does.Contain(
+                    "The default value of the property GISharp.Test.GObject.ObjectPropertiesTests+WithDefaultValueNotOfEnum.Value, 0, is not a value of the enum"
+                )
+            );
+        }
+
+        [Test]
+        public void TestDefaultValueNotOfFlags()
+        {
+            var e = Assert.Catch(() => new WithDefaultValueNotOfFlags());
+            Assert.That(
+                Messages(e),
+                Does.Contain(
+                    "The default value of the property GISharp.Test.GObject.ObjectPropertiesTests+WithDefaultValueNotOfFlags.Value, 2, has bits that no value of the flags"
+                )
+            );
         }
 
         [Test]
@@ -492,6 +550,59 @@ namespace GISharp.Test.GObject
         {
             [GProperty]
             public GType Type { get; set; }
+        }
+
+        // (on purpose: the runtime's exceptions of default values that GLib
+        // doesn't take)
+#pragma warning disable GI1214
+        [GType]
+        sealed partial class WithDefaultValueOfAnotherType : Object
+        {
+            [GProperty, DefaultValue(1)]
+            public long Number { get; set; }
+        }
+
+        [GType]
+        public enum TestEnumWithoutZero
+        {
+            One = 1,
+        }
+
+        [GType]
+        sealed partial class WithDefaultValueNotOfEnum : Object
+        {
+            [GProperty]
+            public TestEnumWithoutZero Value { get; set; } = TestEnumWithoutZero.One;
+        }
+
+        [GType, Flags]
+        public enum TestFlagsOfOne
+        {
+            One = 1,
+        }
+
+        [GType]
+        sealed partial class WithDefaultValueNotOfFlags : Object
+        {
+            [GProperty, DefaultValue((TestFlagsOfOne)2)]
+            public TestFlagsOfOne Value { get; set; }
+        }
+#pragma warning restore GI1214
+
+        [GType]
+        partial class WithDefaultValueParent : Object
+        {
+            [GProperty]
+            public virtual long Number { get; set; }
+        }
+
+        // (GLib overrides the property with the parent's ParamSpec: the
+        // override's [DefaultValue] makes none)
+        [GType]
+        sealed partial class WithDefaultValueOfOverride : WithDefaultValueParent
+        {
+            [DefaultValue(1)]
+            public override long Number { get; set; }
         }
 
         [GType]

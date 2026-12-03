@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -155,6 +156,70 @@ namespace GISharp.Lib.GObject
             return ret;
         }
 
+        // the default value of the ParamSpec of a property, which GLib takes of
+        // the property's type only: of an enum, a value of it; of flags, of
+        // their bits (not of the ParamSpecs without one: of a pointer, GType,
+        // boxed type or object)
+        static void CheckDefaultValue(PropertyInfo info, object? value, GType gtype)
+        {
+            var fundamental = gtype.Fundamental;
+            var expected =
+                gtype == GType.Type ? null
+                : fundamental == GType.Boolean ? typeof(bool)
+                : fundamental == GType.Char ? typeof(sbyte)
+                : fundamental == GType.UChar ? typeof(byte)
+                : fundamental == GType.Int ? typeof(int)
+                : fundamental == GType.UInt ? typeof(uint)
+                : fundamental == GType.Long ? typeof(CLong)
+                : fundamental == GType.ULong ? typeof(CULong)
+                : fundamental == GType.Int64 ? typeof(long)
+                : fundamental == GType.UInt64 ? typeof(ulong)
+                : fundamental == GType.Float ? typeof(float)
+                : fundamental == GType.Double ? typeof(double)
+                : fundamental == GType.String ? typeof(string)
+                : fundamental == GType.Variant ? typeof(Variant)
+                : fundamental == GType.Enum || fundamental == GType.Flags ? info.PropertyType
+                : null;
+            if (expected is null)
+            {
+                return;
+            }
+            var property = $"{info.DeclaringType}.{info.Name}";
+            if (value is not null && value.GetType() != expected)
+            {
+                throw new GTypeException(
+                    $"The [DefaultValue] of the property {property} is a {value.GetType()}, not a {expected}: the default value of a property must be of its type"
+                );
+            }
+            if (fundamental == GType.Enum)
+            {
+                var enumValue = value ?? System.Enum.ToObject(expected, 0);
+                if (!System.Enum.IsDefined(expected, enumValue))
+                {
+                    throw new GTypeException(
+                        $"The default value of the property {property}, {Convert.ToInt64(enumValue, CultureInfo.InvariantCulture)}, is not a value of the enum {expected}: GLib makes no property of it"
+                    );
+                }
+            }
+            else if (fundamental == GType.Flags && value is not null)
+            {
+                var mask = 0u;
+                foreach (var x in System.Enum.GetValuesAsUnderlyingType(expected))
+                {
+                    mask |= Bits(x);
+                }
+                if ((Bits(value) & ~mask) != 0)
+                {
+                    throw new GTypeException(
+                        $"The default value of the property {property}, {Convert.ToInt64(value, CultureInfo.InvariantCulture)}, has bits that no value of the flags {expected} has: GLib makes no property of it"
+                    );
+                }
+            }
+
+            static uint Bits(object x) =>
+                unchecked((uint)Convert.ToInt64(x, CultureInfo.InvariantCulture));
+        }
+
         /// <summary>
         /// ClassInit callback for managed classes.
         /// </summary>
@@ -290,12 +355,36 @@ namespace GISharp.Lib.GObject
                         flags |= ParamFlags.Deprecated;
                     }
 
+                    var methodInfo = propInfo.GetAccessors(true).First();
+                    if (
+                        methodInfo.GetBaseDefinition() != methodInfo
+                        // (not a property of a plain C# interface)
+                        || propInfo
+                            .TryGetMatchingInterfacePropertyInfo()
+                            ?.GetCustomAttribute<GPropertyAttribute>(true)
+                            is not null
+                    )
+                    {
+                        // if this type did not declare the property, the we know
+                        // we are overriding a property from a base class or
+                        // interface: GLib overrides it by its name, with its
+                        // ParamSpec (not one of this property's, nor of its
+                        // [DefaultValue])
+                        var name_ = (byte*)Marshal.StringToCoTaskMemUTF8(name);
+                        g_object_class_override_property(gClass, propId, name_);
+                        Marshal.FreeCoTaskMem((IntPtr)name_);
+                        GMarshal.PopUnhandledException();
+                        propId++;
+                        continue;
+                    }
+
                     // create the pspec instance based on type
 
                     ParamSpec pspec;
                     // TODO: Need to create special boxed type for non-GType objects
                     var propertyGType = propInfo.PropertyType.ToGType();
                     var fundamentalGType = propertyGType.Fundamental;
+                    CheckDefaultValue(propInfo, defaultValue, propertyGType);
                     if (propertyGType == GType.Type)
                     {
                         // (GType's own GType is a gpointer: of any type)
@@ -498,30 +587,10 @@ namespace GISharp.Lib.GObject
                         throw new GTypeException($"unhandled GType: {propertyGType}");
                     }
 
-                    var methodInfo = propInfo.GetAccessors(true).First();
-                    if (
-                        methodInfo.GetBaseDefinition() != methodInfo
-                        // (not a property of a plain C# interface)
-                        || propInfo
-                            .TryGetMatchingInterfacePropertyInfo()
-                            ?.GetCustomAttribute<GPropertyAttribute>(true)
-                            is not null
-                    )
-                    {
-                        // if this type did not declare the property, the we know
-                        // we are overriding a property from a base class or interface
-                        var name_ = (byte*)Marshal.StringToCoTaskMemUTF8(name);
-                        g_object_class_override_property(gClass, propId, name_);
-                        Marshal.FreeCoTaskMem((IntPtr)name_);
-                        GMarshal.PopUnhandledException();
-                    }
-                    else
-                    {
-                        var pspec_ = (ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
-                        g_object_class_install_property(gClass, propId, pspec_);
-                        GMarshal.PopUnhandledException();
-                        GC.KeepAlive(pspec);
-                    }
+                    var pspec_ = (ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
+                    g_object_class_install_property(gClass, propId, pspec_);
+                    GMarshal.PopUnhandledException();
+                    GC.KeepAlive(pspec);
                     propId++;
                 }
 

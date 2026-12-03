@@ -319,6 +319,45 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor DefaultValueType = new(
+            "GI1214",
+            "The default value of a property with [GProperty] must be one that GLib takes",
+            "The [DefaultValue] of the property '{0}' is a '{1}', not a '{2}': the runtime takes a default value of the property's type only",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1214 of [DefaultValue(Type, string)])
+        internal static readonly DiagnosticDescriptor DefaultValueConverted = new(
+            "GI1214",
+            "The default value of a property with [GProperty] must be one that GLib takes",
+            "The [DefaultValue] of the property '{0}' is a string to convert, not a constant of its type '{1}': the runtime takes what the string converts to, or nothing (the type's default) if it doesn't convert; give a constant, as [DefaultValue(value)]",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1214 of an enum)
+        internal static readonly DiagnosticDescriptor DefaultValueEnum = new(
+            "GI1214",
+            "The default value of a property with [GProperty] must be one that GLib takes",
+            "The default value of the property '{0}', {1}, is not a value of the enum '{2}': GLib makes no property of it; give the property [DefaultValue] of a value of '{2}'",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1214 of flags)
+        internal static readonly DiagnosticDescriptor DefaultValueFlags = new(
+            "GI1214",
+            "The default value of a property with [GProperty] must be one that GLib takes",
+            "The default value of the property '{0}', {1}, has bits that no value of the flags '{2}' has: GLib makes no property of it",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor PropertyKind = new(
             "GI1211",
             "A property with [GProperty] must be an instance property, not an indexer",
@@ -357,6 +396,10 @@ namespace GISharp.Analyzers
             PropertyKind,
             OverrideNotGProperty,
             OverrideName,
+            DefaultValueType,
+            DefaultValueConverted,
+            DefaultValueEnum,
+            DefaultValueFlags,
         ];
 
         // the virtual methods of Object whose overrides must chain up
@@ -1643,6 +1686,13 @@ namespace GISharp.Analyzers
                         )
                     );
                 }
+                // (of the ParamSpec that the runtime makes: not of an
+                // override, nor of an implementation of a GType interface's
+                // property, which GLib overrides by its name)
+                else if (!p.ImplementsInterfaceGProperty && property.OverriddenProperty is null)
+                {
+                    AnalyzeDefaultValue(ctx, property, p.Kind.Value);
+                }
 
                 // (an override of a property of the parent or of an interface
                 // has its flags, of its own [GProperty]: GLib overrides it by
@@ -1732,6 +1782,154 @@ namespace GISharp.Analyzers
                 }
             }
         }
+
+        // GI1214: the default value of the ParamSpec that the runtime makes
+        // for a property, by its [DefaultValue] (as ObjectClass), which GLib
+        // takes of the property's type only (of an enum, a value of it; of
+        // flags, of their bits); not of the ParamSpecs without one (of a
+        // pointer, GType, boxed type or object)
+        static void AnalyzeDefaultValue(
+            SymbolAnalysisContext ctx,
+            IPropertySymbol property,
+            ParamKind kind
+        )
+        {
+            if (kind is ParamKind.Pointer or ParamKind.GType or ParamKind.Boxed or ParamKind.Object)
+            {
+                return;
+            }
+            var attribute = GTypeModel.AttributeOf(
+                property,
+                "System.ComponentModel.DefaultValueAttribute"
+            );
+            var location = attribute
+                ?.ApplicationSyntaxReference?.GetSyntax(ctx.CancellationToken)
+                .GetLocation()
+                ?? property.Locations[0];
+            var type = property.Type.WithNullableAnnotation(NullableAnnotation.None);
+            object? value = null;
+            if (attribute is not null)
+            {
+                if (attribute.ConstructorArguments.Length != 1)
+                {
+                    // ([DefaultValue(Type, string)], whose string its type's
+                    // converter converts at run time, if it can)
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            DefaultValueConverted,
+                            location,
+                            property.Name,
+                            type.ToDisplayString()
+                        )
+                    );
+                    return;
+                }
+                var argument = attribute.ConstructorArguments[0];
+                if (!argument.IsNull)
+                {
+                    if (
+                        argument.Kind == TypedConstantKind.Array
+                        || !(
+                            kind is ParamKind.Enum or ParamKind.Flags
+                                ? SymbolEqualityComparer.Default.Equals(argument.Type, type)
+                                : DefaultValueSpecialType(kind) is var special
+                                    && special != SpecialType.None
+                                    && argument.Type?.SpecialType == special
+                        )
+                    )
+                    {
+                        ctx.ReportDiagnostic(
+                            Diagnostic.Create(
+                                DefaultValueType,
+                                location,
+                                property.Name,
+                                argument.Type?.ToDisplayString(),
+                                type.ToDisplayString()
+                            )
+                        );
+                        return;
+                    }
+                    value = argument.Value;
+                }
+            }
+            if (kind is not (ParamKind.Enum or ParamKind.Flags))
+            {
+                return;
+            }
+            // (as uint, of an enum of int or uint)
+            var bits = value is null
+                ? 0u
+                : unchecked(
+                    (uint)
+                        System.Convert.ToInt64(
+                            value,
+                            System.Globalization.CultureInfo.InvariantCulture
+                        )
+                );
+            var values = type.GetMembers()
+                .OfType<IFieldSymbol>()
+                .Where(x => x.HasConstantValue)
+                .Select(x =>
+                    unchecked(
+                        (uint)
+                            System.Convert.ToInt64(
+                                x.ConstantValue,
+                                System.Globalization.CultureInfo.InvariantCulture
+                            )
+                    )
+                )
+                .ToList();
+            var number = value is null
+                ? "0"
+                : System
+                    .Convert.ToInt64(value, System.Globalization.CultureInfo.InvariantCulture)
+                    .ToString(System.Globalization.CultureInfo.InvariantCulture);
+            if (kind == ParamKind.Enum && !values.Contains(bits))
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        DefaultValueEnum,
+                        location,
+                        property.Name,
+                        number,
+                        type.ToDisplayString()
+                    )
+                );
+            }
+            else if (
+                kind == ParamKind.Flags
+                && (bits & ~values.Aggregate(0u, (x, y) => x | y)) != 0
+            )
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        DefaultValueFlags,
+                        location,
+                        property.Name,
+                        number,
+                        type.ToDisplayString()
+                    )
+                );
+            }
+        }
+
+        // (the type of a constant default value of a ParamSpec, or none: of
+        // CLong, CULong and Variant, of which there is no constant)
+        static SpecialType DefaultValueSpecialType(ParamKind kind) =>
+            kind switch
+            {
+                ParamKind.Boolean => SpecialType.System_Boolean,
+                ParamKind.Char => SpecialType.System_SByte,
+                ParamKind.UChar => SpecialType.System_Byte,
+                ParamKind.Int => SpecialType.System_Int32,
+                ParamKind.UInt => SpecialType.System_UInt32,
+                ParamKind.Int64 => SpecialType.System_Int64,
+                ParamKind.UInt64 => SpecialType.System_UInt64,
+                ParamKind.Float => SpecialType.System_Single,
+                ParamKind.Double => SpecialType.System_Double,
+                ParamKind.String => SpecialType.System_String,
+                _ => SpecialType.None,
+            };
 
         // the GObject names of the properties that a class has from its
         // parents and its GType interfaces, by [GProperty] (not of a proxy's
