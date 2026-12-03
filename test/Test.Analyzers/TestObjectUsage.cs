@@ -13,6 +13,7 @@ namespace GISharp.Test.Analyzers
                 .RunWithRules(
                     """
                     using System;
+                    using GISharp.Lib.Gio;
                     using GISharp.Lib.GObject;
                     using GISharp.Runtime;
 
@@ -20,6 +21,13 @@ namespace GISharp.Test.Analyzers
                 )
                 .Diagnostics.Where(x => x.Id.StartsWith("GI13", System.StringComparison.Ordinal))
                 .Select(x => $"{x.Id}: {x.GetMessage(CultureInfo.InvariantCulture)}")
+                .ToArray();
+
+        // (the type and the member of a GI1302)
+        static string[] Typed(string[] diagnostics) =>
+            diagnostics
+                .Where(x => x.StartsWith("GI1302", System.StringComparison.Ordinal))
+                .Select(x => x.Split('"')[1] + " " + x.Split(", ")[1].Split(':')[0])
                 .ToArray();
 
         [Test]
@@ -33,9 +41,16 @@ namespace GISharp.Test.Analyzers
                     public static A Wrap(IntPtr handle) => new A(handle, Transfer.None);
                 }
 
+                class Gen<T> : GISharp.Lib.GObject.Object
+                {
+                    public Gen(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
                 static class B
                 {
                     public static Binding Wrap(IntPtr handle) => new Binding(handle, Transfer.Full);
+
+                    public static Gen<int> WrapGen(IntPtr handle) => new Gen<int>(handle, Transfer.None);
                 }
                 """
             );
@@ -46,6 +61,7 @@ namespace GISharp.Test.Analyzers
                     {
                         "GI1301new A(handle, ownership)",
                         "GI1301new Binding(handle, ownership)",
+                        "GI1301new Gen<int>(handle, ownership)",
                     }
                 ),
                 string.Join("\n", diagnostics)
@@ -82,9 +98,6 @@ namespace GISharp.Test.Analyzers
             Assert.That(diagnostics, Is.Empty, string.Join("\n", diagnostics));
         }
 
-        const string Typed =
-            " has a typed member, {0}.ConstructProperties.{1}: set it there, and create the object with new, instead of by its name with CreateInstance";
-
         [Test]
         public void TestCreateInstanceByName()
         {
@@ -111,6 +124,12 @@ namespace GISharp.Test.Analyzers
                     public static Binding Make() =>
                         GISharp.Lib.GObject.Object.CreateInstance<Binding>(Name, BindingFlags.Default);
 
+                    // (as an array)
+                    public static Binding Array() =>
+                        GISharp.Lib.GObject.Object.CreateInstance<Binding>(
+                            new object[] { "source-property", "x" }
+                        );
+
                     // (not a constant, or no names)
                     public static Binding Other(string name) =>
                         GISharp.Lib.GObject.Object.CreateInstance<Binding>(name, 1);
@@ -120,20 +139,125 @@ namespace GISharp.Test.Analyzers
                 """
             );
             Assert.That(
-                diagnostics,
+                Typed(diagnostics),
                 Is.EquivalentTo(
                     new[]
                     {
-                        "GI1302: The property \"my-value\" of 'A'"
-                            + string.Format(Typed, "A", "MyValue"),
-                        "GI1302: The property \"my_value\" of 'A'"
-                            + string.Format(Typed, "A", "MyValue"),
-                        "GI1302: The property \"flags\" of 'Binding'"
-                            + string.Format(Typed, "Binding", "Flags"),
+                        "my-value A.ConstructProperties.MyValue",
+                        "my_value A.ConstructProperties.MyValue",
+                        "flags Binding.ConstructProperties.Flags",
+                        "source-property Binding.ConstructProperties.SourceProperty",
                     }
                 ),
                 string.Join("\n", diagnostics)
             );
+            Assert.That(
+                diagnostics.First(x => x.Contains("\"flags\"", System.StringComparison.Ordinal)),
+                Is.EqualTo(
+                    "GI1302: The property \"flags\" of 'Binding' has a typed member, Binding.ConstructProperties.Flags: create the object with new Binding(new() { Flags = value }) instead of by the name with CreateInstance"
+                )
+            );
+        }
+
+        [Test]
+        public void TestCreateInstanceByNameOfParentOrInterface()
+        {
+            // (a construct-only property of a binding without a C# property,
+            // a parent's, a hidden one, and one of an interface)
+            var diagnostics = Run(
+                """
+                [GType("TestByNameIcon")]
+                sealed partial class Icon : ThemedIcon
+                {
+                    public static Icon Make() =>
+                        CreateInstance<Icon>("name", "x", "use-default-fallbacks", true);
+                }
+
+                [GType("TestByNameBase")]
+                partial class P : GISharp.Lib.GObject.Object
+                {
+                    [GProperty("foo")]
+                    public int Foo { get; set; }
+                }
+
+                [GType("TestByNameSub")]
+                sealed partial class S : P
+                {
+                    [GProperty("t-foo")]
+                    internal new int Foo { get; set; }
+
+                    public static S Make() => CreateInstance<S>("t-foo", 1, "foo", 2);
+                }
+
+                [GType("TestByNameAction")]
+                sealed partial class Act : GISharp.Lib.GObject.Object, IAction, IActionImplementation
+                {
+                    public string? Name { get; init; }
+
+                    public static Act Make() => CreateInstance<Act>("name", "y");
+
+                    void IActionImplementation.DoActivate(GISharp.Lib.GLib.Variant? parameter) { }
+
+                    void IActionImplementation.DoChangeState(GISharp.Lib.GLib.Variant value) { }
+
+                    bool IActionImplementation.DoGetEnabled() => true;
+
+                    GISharp.Lib.GLib.Utf8 IActionImplementation.DoGetName() => new("y");
+
+                    GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetParameterType() => null;
+
+                    GISharp.Lib.GLib.Variant? IActionImplementation.DoGetState() => null;
+
+                    GISharp.Lib.GLib.Variant? IActionImplementation.DoGetStateHint() => null;
+
+                    GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetStateType() => null;
+                }
+                """
+            );
+            Assert.That(
+                Typed(diagnostics),
+                Is.SupersetOf(
+                    new[]
+                    {
+                        "name Icon.ConstructProperties.Name",
+                        "use-default-fallbacks Icon.ConstructProperties.UseDefaultFallbacks",
+                        "foo S.ConstructProperties.Foo",
+                        "name Act.ConstructProperties.Name",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+            Assert.That(
+                Typed(diagnostics),
+                Does.Not.Contain("t-foo S.ConstructProperties.Foo"),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestCreateInstanceWithoutTypedConstructor()
+        {
+            // (its constructor with ConstructProperties is private: the class
+            // declares its own)
+            var diagnostics = Run(
+                """
+                [GType("TestByNamePrivate")]
+                sealed partial class A : GISharp.Lib.GObject.Object
+                {
+                    [GProperty("my-value")]
+                    public int MyValue { get; set; }
+
+                    public A(string s) : this(new ConstructProperties()) { }
+                }
+
+                static class B
+                {
+                    public static A Make() =>
+                        GISharp.Lib.GObject.Object.CreateInstance<A>("my-value", 1);
+                }
+                """
+            );
+            Assert.That(diagnostics, Is.Empty, string.Join("\n", diagnostics));
         }
     }
 }

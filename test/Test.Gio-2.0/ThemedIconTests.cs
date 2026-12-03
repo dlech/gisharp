@@ -33,7 +33,9 @@ namespace GISharp.Test.Gio
         sealed partial class TestThemedIcon : ThemedIcon
         {
             public static TestThemedIcon New(string name) =>
+#pragma warning disable GI1302 // (on purpose: a construct-only property by g_object_new())
                 CreateInstance<TestThemedIcon>("name", name);
+#pragma warning restore GI1302
         }
 
         [Test]

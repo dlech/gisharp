@@ -3,6 +3,8 @@
 using System.Collections.Immutable;
 using System.Linq;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -30,7 +32,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor UntypedPropertyName = new(
             "GI1302",
             "Set a property by its typed ConstructProperties member",
-            "The property \"{0}\" of '{1}' has a typed member, {1}.ConstructProperties.{2}: set it there, and create the object with new, instead of by its name with CreateInstance",
+            "The property \"{0}\" of '{1}' has a typed member, {1}.ConstructProperties.{2}: create the object with new {1}(new() {{ {2} = value }}) instead of by the name with CreateInstance",
             Category,
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -91,11 +93,113 @@ namespace GISharp.Analyzers
                     Diagnostic.Create(
                         HandleConstructorCall,
                         creation.Syntax.GetLocation(),
-                        creation.Type!.Name
+                        creation.Type!.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat)
                     )
                 );
             }
         }
+
+        // the names and values passed to CreateInstance(), expanded or as an
+        // array
+        static IArrayInitializerOperation? Names(IInvocationOperation invocation)
+        {
+            foreach (var argument in invocation.Arguments)
+            {
+                if (argument.Parameter?.IsParams != true)
+                {
+                    continue;
+                }
+                var value = argument.Value;
+                while (value is IConversionOperation conversion)
+                {
+                    value = conversion.Operand;
+                }
+                return (value as IArrayCreationOperation)?.Initializer;
+            }
+            return null;
+        }
+
+        // if the member of a ConstructProperties sets the GObject property
+        // (canonical name)
+        static bool Sets(IPropertySymbol member, string name)
+        {
+            for (var i = 0; i < 16; i++)
+            {
+                var owner = member.ContainingType.ContainingType;
+                if (owner is null)
+                {
+                    return false;
+                }
+                var syntax = member
+                    .SetMethod?.DeclaringSyntaxReferences.Select(x => x.GetSyntax())
+                    .FirstOrDefault();
+                if (syntax is null)
+                {
+                    // (of a reference, as the generated bindings: by the
+                    // class's property, or by the name, as the generator
+                    // names a member for a property without one)
+                    return GTypeClassGenerator.GPropertyName(owner, member.Name) is string gname
+                        ? gname == name
+                        : member.Name == PascalCase(name);
+                }
+                // (generated in the compilation: its init accessor sets it by
+                // the name, With(__values, "name", value), or as the member of
+                // the parent's struct that it copies)
+                var with = syntax
+                    .DescendantNodesAndSelf()
+                    .OfType<InvocationExpressionSyntax>()
+                    .FirstOrDefault(x =>
+                        x.Expression
+                            is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "With" }
+                    );
+                if (with is null)
+                {
+                    return false;
+                }
+                if (
+                    with.ArgumentList.Arguments.Count == 3
+                    && with.ArgumentList.Arguments[1].Expression is LiteralExpressionSyntax literal
+                    && literal.IsKind(SyntaxKind.StringLiteralExpression)
+                )
+                {
+                    return literal.Token.ValueText == name;
+                }
+                // (the nearest parent's)
+                IPropertySymbol? copied = null;
+                for (var t = owner.BaseType; t is not null && copied is null; t = t.BaseType)
+                {
+                    if (
+                        t.GetTypeMembers("ConstructProperties")
+                            .FirstOrDefault(x => x.TypeKind == TypeKind.Struct)
+                        is INamedTypeSymbol parentStruct
+                    )
+                    {
+                        copied = parentStruct
+                            .GetMembers(member.Name)
+                            .OfType<IPropertySymbol>()
+                            .FirstOrDefault();
+                        if (copied is null)
+                        {
+                            return false;
+                        }
+                    }
+                }
+                if (copied is null)
+                {
+                    return false;
+                }
+                member = copied;
+            }
+            return false;
+        }
+
+        // ("use-default-fallbacks" as UseDefaultFallbacks)
+        static string PascalCase(string name) =>
+            string.Concat(
+                name.Split('-')
+                    .Where(x => x.Length > 0)
+                    .Select(x => char.ToUpperInvariant(x[0]) + x.Substring(1))
+            );
 
         // GI1302: Object.CreateInstance<T>("name", value, ...) with a name of
         // a property that T's ConstructProperties has a member for
@@ -111,10 +215,17 @@ namespace GISharp.Analyzers
                 || type.GetTypeMembers("ConstructProperties")
                     .FirstOrDefault(x => x.TypeKind == TypeKind.Struct)
                     is not INamedTypeSymbol properties
-                || invocation
-                    .Arguments.FirstOrDefault(x => x.ArgumentKind == ArgumentKind.ParamArray)
-                    ?.Value
-                    is not IArrayCreationOperation { Initializer: { } initializer }
+                || Names(invocation) is not IArrayInitializerOperation initializer
+                // (the typed way: new T(ConstructProperties), where it can
+                // be called)
+                || !type.InstanceConstructors.Any(x =>
+                    x.Parameters.Length == 1
+                    && SymbolEqualityComparer.Default.Equals(x.Parameters[0].Type, properties)
+                    && ctx.Compilation.IsSymbolAccessibleWithin(
+                        x,
+                        ctx.ContainingSymbol.ContainingType ?? (ISymbol)ctx.Compilation.Assembly
+                    )
+                )
             )
             {
                 return;
@@ -138,7 +249,7 @@ namespace GISharp.Analyzers
                     if (
                         member.DeclaredAccessibility == Accessibility.Public
                         && member.SetMethod is not null
-                        && GTypeClassGenerator.GPropertyName(type, member.Name) == canonical
+                        && Sets(member, canonical)
                     )
                     {
                         ctx.ReportDiagnostic(
