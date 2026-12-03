@@ -199,23 +199,6 @@ main context.
 </returns>
 </member>
 
-<member name='MainContext.AddPoll(GISharp.Lib.GLib.PollFD,int)'>
-<summary>
-Adds a file descriptor to the set of file descriptors polled for
-this context. This will very seldom be used directly. Instead
-a typical event source will use <see cref="Source.AddUnixFd(int,GISharp.Lib.GLib.IOCondition)"/> instead.
-</summary>
-<param name="fd">
-a <see cref="PollFD"/> structure holding information about a file
-     descriptor to watch.
-</param>
-<param name="priority">
-the priority for this file descriptor which should be
-     the same as the priority used for <see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/> to ensure that the
-     file descriptor is polled whenever the results may be needed.
-</param>
-</member>
-
 <member name='MainContext.Dispatch()'>
 <summary>
 Dispatches all pending sources.
@@ -413,16 +396,6 @@ with <see cref="MainContext.Acquire()"/>. If the context was acquired multiple
 times, the ownership will be released only when <see cref="MainContext.Release()"/>
 is called as many times as it was acquired.
 </summary>
-</member>
-
-<member name='MainContext.RemovePoll(GISharp.Lib.GLib.PollFD)'>
-<summary>
-Removes file descriptor from the set of file descriptors to be
-polled for a particular context.
-</summary>
-<param name="fd">
-a <see cref="PollFD"/> descriptor previously added with <see cref="MainContext.AddPoll(ref GISharp.Lib.GLib.PollFD,int)"/>
-</param>
 </member>
 
 <member name='MainContext.WakeUp()'>

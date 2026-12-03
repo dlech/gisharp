@@ -3,7 +3,6 @@
 
 using System;
 using System.IO.Pipes;
-using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using GISharp.Lib.GLib;
@@ -209,7 +208,7 @@ namespace GISharp.Test.GLib
         }
 
         [Test]
-        public unsafe void TestQueryAndCheck()
+        public void TestQueryAndCheck()
         {
             Assume.That(!OperatingSystem.IsWindows());
 
@@ -218,14 +217,15 @@ namespace GISharp.Test.GLib
             using var pipe = new AnonymousPipeServerStream(PipeDirection.Out);
             pipe.WriteByte(1);
             pipe.Flush();
-            var readFd = (long)pipe.ClientSafePipeHandle.DangerousGetHandle();
+            // (disposing pipe leaves the client handle open once it is exposed)
+            using var client = pipe.ClientSafePipeHandle;
+            var readFd = (long)client.DangerousGetHandle();
 
-            // (GLib keeps the pointer, so in memory that doesn't move)
-            var added = (PollFD*)NativeMemory.AllocZeroed((nuint)sizeof(PollFD));
-            *added = new PollFD(readFd, IOCondition.In);
             using var context = new MainContext();
+            using var source = IdleSource.New();
+            source.Attach(context);
+            var tag = source.AddUnixFd((int)readFd, IOCondition.In);
             Assume.That(context.Acquire(), Is.True);
-            context.AddPoll(ref *added);
             try
             {
                 context.TryPrepare(out var priority);
@@ -243,26 +243,23 @@ namespace GISharp.Test.GLib
                 Assert.That(MainContext.Poll(fds.AsSpan(0, n), 0), Is.Positive);
                 Assert.That(fds[i].Revents, Is.EqualTo(IOCondition.In));
 
-                // (Check() gives the results to the added struct)
+                // (Check() gives the results to the source)
                 context.Check(priority, fds.AsSpan(0, n));
-                Assert.That(added->Revents, Is.EqualTo(IOCondition.In));
+                Assert.That(source.QueryUnixFd(tag), Is.EqualTo(IOCondition.In));
             }
             finally
             {
-                context.RemovePoll(ref *added);
+                source.Destroy();
                 context.Release();
-                NativeMemory.Free(added);
             }
         }
 
-        static PollFD testPollFD;
-
         [Test]
-        public void TestPollFD()
+        public void TestNoAddPoll()
         {
-            using var mc = new MainContext();
-            mc.AddPoll(ref testPollFD);
-            mc.RemovePoll(ref testPollFD);
+            // GLib keeps the pointer it is given, so these are not bound
+            Assert.That(typeof(MainContext).GetMethod("AddPoll"), Is.Null);
+            Assert.That(typeof(MainContext).GetMethod("RemovePoll"), Is.Null);
         }
 
         [Test]

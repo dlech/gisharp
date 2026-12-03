@@ -74,14 +74,13 @@ namespace GISharp.Test.GLib
             }
         }
 
-        static PollFD testPollFD;
-
         [Test]
-        public void TestPollFD()
+        public void TestNoAddPoll()
         {
-            using var s = IdleSource.New();
-            s.AddPoll(ref testPollFD);
-            s.RemovePoll(ref testPollFD);
+            // GLib keeps the pointer it is given, so these are not bound
+            // (AddUnixFd() is the way)
+            Assert.That(typeof(Source).GetMethod("AddPoll"), Is.Null);
+            Assert.That(typeof(Source).GetMethod("RemovePoll"), Is.Null);
         }
     }
 }

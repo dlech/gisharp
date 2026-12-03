@@ -490,20 +490,6 @@ namespace GISharp.Lib.GLib
         /* <type name="PollFD" type="GPollFD*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.PollFD* fd);
-        partial void CheckAddPollArgs(ref GISharp.Lib.GLib.PollFD fd);
-
-        /// <include file="Source.xmldoc" path="declaration/member[@name='Source.AddPoll(GISharp.Lib.GLib.PollFD)']/*" />
-        public void AddPoll(ref GISharp.Lib.GLib.PollFD fd)
-        {
-            fixed (GISharp.Lib.GLib.PollFD* fd_ = &fd)
-            {
-                CheckAddPollArgs(ref fd);
-                var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
-                g_source_add_poll(source_, fd_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
-            }
-        }
 
         /// <summary>
         /// Monitors @fd for the IO events in @events.
@@ -1336,20 +1322,6 @@ namespace GISharp.Lib.GLib
         /* <type name="PollFD" type="GPollFD*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.PollFD* fd);
-        partial void CheckRemovePollArgs(ref GISharp.Lib.GLib.PollFD fd);
-
-        /// <include file="Source.xmldoc" path="declaration/member[@name='Source.RemovePoll(GISharp.Lib.GLib.PollFD)']/*" />
-        public void RemovePoll(ref GISharp.Lib.GLib.PollFD fd)
-        {
-            fixed (GISharp.Lib.GLib.PollFD* fd_ = &fd)
-            {
-                CheckRemovePollArgs(ref fd);
-                var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
-                g_source_remove_poll(source_, fd_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
-            }
-        }
 
         /// <summary>
         /// Reverses the effect of a previous call to [method@GLib.Source.add_unix_fd].
