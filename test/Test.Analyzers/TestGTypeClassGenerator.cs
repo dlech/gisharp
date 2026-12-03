@@ -315,7 +315,7 @@ namespace GISharp.Test.Analyzers
                     public NoHandle() : base(PropertyValues.Empty) { }
                 }
 
-                // (it works without the generated members)
+                // (it works without the generated members, but by reflection)
                 [GType]
                 sealed class WithHandle : Object
                 {
@@ -343,8 +343,18 @@ namespace GISharp.Test.Analyzers
                     (x.Id, x.GetMessage(CultureInfo.InvariantCulture).Split('\'')[1])
                 ),
                 Is.EquivalentTo(
-                    new[] { ("GI1001", "NoHandle"), ("GI1001", "Nested"), ("GI1001", "Local") }
+                    new[]
+                    {
+                        ("GI1001", "NoHandle"),
+                        ("GI1001", "WithHandle"),
+                        ("GI1001", "Nested"),
+                        ("GI1001", "Local"),
+                    }
                 )
+            );
+            Assert.That(
+                diagnostics.Select(x => x.Severity),
+                Is.All.EqualTo(DiagnosticSeverity.Error)
             );
         }
 
@@ -438,6 +448,26 @@ namespace GISharp.Test.Analyzers
         }
 
         [Test]
+        public void TestPrimaryConstructorAbstract()
+        {
+            // (a warning: GLib creates no object of an abstract class anyway)
+            var (_, diagnostics) = Run(
+                """
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+
+                [GType]
+                abstract partial class P(int x) : GISharp.Lib.GObject.Object(PropertyValues.Empty)
+                {
+                    public int X { get; } = x;
+                }
+                """
+            );
+            Assert.That(diagnostics.Select(x => x.Id), Is.EquivalentTo(new[] { "GI1004" }));
+            Assert.That(diagnostics[0].Severity, Is.EqualTo(DiagnosticSeverity.Warning));
+        }
+
+        [Test]
         public void TestPrimaryConstructor()
         {
             // (every other constructor must call it: none, and a warning)
@@ -455,6 +485,7 @@ namespace GISharp.Test.Analyzers
                 """
             );
             Assert.That(diagnostics.Select(x => x.Id), Is.EquivalentTo(new[] { "GI1004" }));
+            Assert.That(diagnostics[0].Severity, Is.EqualTo(DiagnosticSeverity.Error));
             var s = Strip(source);
             Assert.That(s, Does.Not.Contain(Strip("public P(")));
             Assert.That(s, Does.Contain(Strip("public struct ConstructProperties")));
@@ -491,7 +522,7 @@ namespace GISharp.Test.Analyzers
                 diagnostics.Select(x =>
                     (x.Id, x.GetMessage(CultureInfo.InvariantCulture).Split('\'')[1])
                 ),
-                Is.EquivalentTo(new[] { ("GI1003", "Child") })
+                Is.EquivalentTo(new[] { ("GI1001", "Base"), ("GI1003", "Child") })
             );
             var s = Strip(source);
             Assert.That(s, Does.Contain(Strip("public Child(global::System.IntPtr handle")));
@@ -929,7 +960,10 @@ namespace GISharp.Test.Analyzers
                 }
                 """
             );
-            Assert.That(diagnostics.Select(x => x.Id), Is.EquivalentTo(new[] { "GI1003" }));
+            Assert.That(
+                diagnostics.Select(x => x.Id),
+                Is.EquivalentTo(new[] { "GI1001", "GI1003" })
+            );
         }
 
         [Test]
@@ -1201,7 +1235,10 @@ namespace GISharp.Test.Analyzers
                 }
                 """
             );
-            Assert.That(diagnostics.Select(x => x.Id), Is.EquivalentTo(new[] { "GI1003" }));
+            Assert.That(
+                diagnostics.Select(x => x.Id),
+                Is.EquivalentTo(new[] { "GI1001", "GI1003" })
+            );
             var s = Strip(source);
             Assert.That(s, Does.Contain(Strip("public C() : base()")));
             Assert.That(s, Does.Contain(Strip("public D() : base()")));
@@ -1920,8 +1957,10 @@ namespace GISharp.Test.Analyzers
                 using GISharp.Lib.GObject;
                 using GISharp.Runtime;
 
+                #pragma warning disable GI1001
                 [GType]
                 public class A : GISharp.Lib.GObject.Object
+                #pragma warning restore GI1001
                 {
                     public class ConstructProperties { }
 

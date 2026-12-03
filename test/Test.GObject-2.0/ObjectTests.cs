@@ -446,7 +446,9 @@ namespace GISharp.Test.GObject
 
         // (not partial: by reflection)
         [GType]
+#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
         sealed class TestReflectionPropertyObject : Object
+#pragma warning restore GI1001
         {
             [GProperty("utf8")]
             public Utf8? Utf8 { get; set; }

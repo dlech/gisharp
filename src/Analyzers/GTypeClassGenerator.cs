@@ -40,10 +40,10 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor NotPartial = new(
             "GI1001",
-            "A class defined in C# with [GType] should be partial",
-            "The class '{0}' (and any class that it is nested in) should be partial, and not file-local, so that its constructor for an object that GLib creates and its ConstructProperties are generated",
+            "A class defined in C# with [GType] must be partial",
+            "The class '{0}' (and any class that it is nested in) must be partial, and not file-local, so that its constructor for an object that GLib creates, its ConstructProperties and the code that sets and gets its properties are generated",
             "Usage",
-            DiagnosticSeverity.Warning,
+            DiagnosticSeverity.Error,
             isEnabledByDefault: true
         );
 
@@ -67,10 +67,10 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor PrimaryConstructor = new(
             "GI1004",
-            "A class defined in C# with [GType] should not have a primary constructor",
+            "A class defined in C# with [GType] must not have a primary constructor",
             "The class '{0}' has a primary constructor, which every other constructor must call: its constructors are not generated, and GLib can't create an object of it, as GtkBuilder does",
             "Usage",
-            DiagnosticSeverity.Warning,
+            DiagnosticSeverity.Error,
             isEnabledByDefault: true
         );
 
@@ -384,13 +384,12 @@ namespace GISharp.Analyzers
             }
             if (!IsPartial(type))
             {
-                // (it works without, if it has a constructor for a handle)
-                if (!hasHandleConstructor)
-                {
-                    diagnostics?.Add(
-                        Diagnostic.Create(NotPartial, type.Locations.FirstOrDefault(), type.Name)
-                    );
-                }
+                // (an error even with a constructor for a handle, with which
+                // it works today: the runtime sets and gets its properties
+                // by reflection, which is to go)
+                diagnostics?.Add(
+                    Diagnostic.Create(NotPartial, type.Locations.FirstOrDefault(), type.Name)
+                );
                 return null;
             }
 
@@ -409,10 +408,15 @@ namespace GISharp.Analyzers
             var primary = HasPrimaryConstructor(type);
             if (primary)
             {
+                // (a warning for an abstract class, of which GLib creates
+                // no object anyway)
                 diagnostics?.Add(
                     Diagnostic.Create(
                         PrimaryConstructor,
                         type.Locations.FirstOrDefault(),
+                        type.IsAbstract ? DiagnosticSeverity.Warning : DiagnosticSeverity.Error,
+                        additionalLocations: null,
+                        properties: null,
                         type.Name
                     )
                 );
