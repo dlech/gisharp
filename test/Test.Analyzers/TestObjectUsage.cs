@@ -73,7 +73,7 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestHandleConstructorChain()
         {
-            // (chaining to the parent's, and the generated one: no object
+            // (the generated ones, chaining to the parent's: no object
             // creation; a constructor for a handle of a type that isn't an
             // Object)
             var diagnostics = Run(
@@ -81,7 +81,6 @@ namespace GISharp.Test.Analyzers
                 [GType("TestHandleChain")]
                 partial class A : GISharp.Lib.GObject.Object
                 {
-                    public A(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
 
                 [GType("TestHandleChainSub")]
@@ -506,32 +505,6 @@ namespace GISharp.Test.Analyzers
                 sealed partial class S : A
                 {
                     public static A Make() => CreateInstance<A>("foo", 1);
-                }
-                """
-            );
-            Assert.That(diagnostics, Is.Empty, string.Join("\n", diagnostics));
-        }
-
-        [Test]
-        public void TestCreateInstanceWithoutTypedConstructor()
-        {
-            // (its constructor with ConstructProperties is private: the class
-            // declares its own)
-            var diagnostics = Run(
-                """
-                [GType("TestByNamePrivate")]
-                sealed partial class A : GISharp.Lib.GObject.Object
-                {
-                    [GProperty("my-value")]
-                    public int MyValue { get; set; }
-
-                    public A(string s) : this(new ConstructProperties()) { }
-                }
-
-                static class B
-                {
-                    public static A Make() =>
-                        GISharp.Lib.GObject.Object.CreateInstance<A>("my-value", 1);
                 }
                 """
             );

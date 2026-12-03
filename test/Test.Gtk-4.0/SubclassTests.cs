@@ -44,7 +44,7 @@ namespace GISharp.Test.Gtk
             // (base() is gtk_window_new(), which makes a GtkWindow, not one of
             // this class)
             var toplevels = Window.Toplevels.NItems;
-            Assert.That(() => new TestWrongWindow(), Throws.InvalidOperationException);
+            Assert.That(() => new TestWrongWindow(0), Throws.InvalidOperationException);
             // (GTK keeps that window, a toplevel, until it is destroyed, which
             // GObject can't do: not to leave it to other tests)
             Assert.That(Window.Toplevels.NItems, Is.EqualTo(toplevels + 1));
@@ -77,7 +77,7 @@ namespace GISharp.Test.Gtk
             public int Number { get; }
 
             public TestWindow(string title, int number)
-                : base(new() { Title = title })
+                : this(new ConstructProperties { Title = title })
             {
                 Number = number;
             }
@@ -88,7 +88,7 @@ namespace GISharp.Test.Gtk
         [GType]
         sealed partial class TestWrongWindow : Window
         {
-            public TestWrongWindow()
+            public TestWrongWindow(int _)
                 : base() { }
         }
 #pragma warning restore GI1102

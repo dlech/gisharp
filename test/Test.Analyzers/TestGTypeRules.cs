@@ -52,7 +52,7 @@ namespace GISharp.Test.Analyzers
                             [GSignal]
                             public event Func<bool>? Other;
 
-                            public C(int a) : base(PropertyValues.Empty)
+                            public C(int a) : this()
                             {
                             }
 
@@ -167,6 +167,9 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestWrongBaseConstructor()
         {
+            // (of a class whose constructors are generated, any that chains
+            // to a parent's, by the one that it names; none of one that
+            // chains with this() to a generated one)
             var diagnostics = Run(
                 Usings
                     + """
@@ -187,7 +190,7 @@ namespace GISharp.Test.Analyzers
                     [GType]
                     sealed partial class B : A
                     {
-                        public B() : base(true) { }
+                        public B(int x) : base(true) { }
                     }
 
                     // (by the ConstructProperties of a GLib class, which
@@ -195,7 +198,7 @@ namespace GISharp.Test.Analyzers
                     [GType]
                     sealed partial class E : GISharp.Lib.Gio.SimpleActionGroup
                     {
-                        public E(int x) : base(new ConstructProperties()) { }
+                        public E(int x) : base(new GISharp.Lib.Gio.SimpleActionGroup.ConstructProperties()) { }
                     }
 
                     // (chaining to a constructor of a GLib class, which
@@ -208,6 +211,11 @@ namespace GISharp.Test.Analyzers
                     """
             );
             Assert.That(
+                diagnostics.Where(x => x.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                string.Join("\n", diagnostics)
+            );
+            Assert.That(
                 diagnostics
                     .Where(x => x.StartsWith("GI1102", StringComparison.Ordinal))
                     .Select(x => x.Split('\'')[3]),
@@ -216,6 +224,9 @@ namespace GISharp.Test.Analyzers
                     {
                         "GISharp.Lib.GObject.Object.Object()",
                         "GISharp.Lib.GObject.Object.Object()",
+                        "GISharp.Lib.GObject.Object.Object(GISharp.Lib.GObject.Object.PropertyValues)",
+                        "A.A(bool)",
+                        "GISharp.Lib.Gio.SimpleActionGroup.SimpleActionGroup(GISharp.Lib.Gio.SimpleActionGroup.ConstructProperties)",
                         "GISharp.Lib.Gio.Cancellable.Cancellable()",
                     }
                 ),
@@ -258,7 +269,10 @@ namespace GISharp.Test.Analyzers
         // object: one that wraps a handle gets GI1102 of its own. The
         // constructor for a handle is of the tests below; implicit
         // constructors, and a class registered by a parent's [GType], of the
-        // test after this one)
+        // test after this one. 'Cls' is not partial, GI1001, so its
+        // constructors are not generated: those of a class whose
+        // constructors are generated must chain with this() to one of
+        // them, of TestOwnConstructor)
         static readonly object?[][] wrongBaseConstructorOfOtherConstructor =
         [
             ["Values", "Object", "public Cls(int x) : base(PropertyValues.Empty) { }", null],
@@ -330,17 +344,10 @@ namespace GISharp.Test.Analyzers
                     using Gio = GISharp.Lib.Gio;
 
                     [GType]
-                    partial class Parent : Object
-                    {
-                        public Parent() : base(PropertyValues.Empty) { }
-
-                        protected Parent(PropertyValues values) : base(values) { }
-
-                        public Parent(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
+                    partial class Parent : Object { }
 
                     [GType]
-                    sealed partial class Cls : {{parent}}
+                    sealed class Cls : {{parent}}
                     {
                         {{constructor}}
 
@@ -374,10 +381,13 @@ namespace GISharp.Test.Analyzers
         // chains to; then the GI1102 expected (none, "wraps", or "wraps,
         // add [GType]": with the advice to add [GType] to create an object,
         // as Object(PropertyValues) refuses a class without its own unless
-        // only a subclass calls the constructor), and why.
+        // only a subclass calls the constructor; or "generated": of a class
+        // whose constructors are generated, one that doesn't chain with
+        // this() to one of them, as of TestOwnConstructor), and why.
         //
         // (Parent2's constructor for a handle has optional parameters, so an
-        // implicit constructor chains to it. Only the GI1102 of a constructor
+        // implicit constructor chains to it; Parent2 is not partial, GI1001,
+        // which a generated one wouldn't have. Only the GI1102 of a constructor
         // that wraps a handle is skipped of a class that can't be registered
         // by its type arguments: the one of a constructor that chains to a
         // parent's that creates an object isn't, as before.)
@@ -385,12 +395,12 @@ namespace GISharp.Test.Analyzers
         // | class                                       | chains to                               | GI1102               | why |
         // |---------------------------------------------|-----------------------------------------|----------------------|-----|
         // | [GType], not partial, no constructors       | Parent2's (IntPtr = 0, Transfer = None) | wraps                | the compiler's constructor calls it |
-        // | [GType], partial, no constructors           | Parent2's (IntPtr = 0, Transfer = None) | wraps                | the generator's constructor calls it (declare one, to base(PropertyValues)) |
+        // | [GType], partial, no constructors           | Parent2's base(PropertyValues)          | none                 | the generated ones call it |
         // | [GType], a primary constructor              | Parent2's (IntPtr = 0, Transfer = None) | wraps                | the compiler's constructor calls it |
-        // | [GType], abstract, public (int)             | Parent's base(IntPtr.Zero, ...)         | wraps                | of a class with [GType], whatever its access |
+        // | [GType], abstract, public (int)             | Parent's base(IntPtr.Zero, ...)         | generated            | not with this() to a generated one, whatever its access |
         // | [GType], generic Cls<T, U>, (int)           | Parent's base(IntPtr.Zero, ...)         | none                 | its GType name has a ',': it can't be registered, and GLib makes no proxies of it |
         // | [GType("TestNamedG2")], Cls<T, U>, (int)    | Parent's base(IntPtr.Zero, ...)         | wraps                | registered by its own name |
-        // | [GType], of G<int, int>, (int)              | G's base(IntPtr.Zero, ...)              | none                 | its parent can't be registered, as above, nor it |
+        // | [GType], of G<int, int>, (int)              | G's base(IntPtr.Zero, ...)              | generated            | its constructors are generated (G<int, int> has those that they call), whether it can be registered or not |
         // | [GType], nested in Outer<T, U>, (int)       | Parent's base(IntPtr.Zero, ...)         | none                 | its name has a ',', as above |
         // | inherited, (IntPtr, Transfer, int)          | Parent's base(handle, ownership)        | wraps, add [GType]   | as of a class with [GType]; public, of a sealed class |
         // | inherited, (int)                            | this(IntPtr.Zero, Transfer.None)        | wraps, add [GType]   | the same |
@@ -410,33 +420,32 @@ namespace GISharp.Test.Analyzers
         // | under a named [GType], (int)                | Named's base(IntPtr.Zero, ...)          | none                 | not registered: a proxy of the parent's GType |
         // | under a proxy, (int)                        | Cancellable's base(IntPtr.Zero, ...)    | none                 | the same |
         // | inherited, abstract, protected ()           | base(PropertyValues.Empty)              | none                 | creates an object of its GType |
-        // | [GType], (int) without an initializer       | Parent2's (IntPtr = 0, Transfer = None) | wraps                | its implicit base() calls it |
+        // | [GType], (int) without an initializer       | Parent2's (IntPtr = 0, Transfer = None) | generated            | its implicit base() is not this() to a generated one |
         // | inherited, (int) without an initializer     | Parent2's (IntPtr = 0, Transfer = None) | wraps, add [GType]   | the same; public, of a sealed class |
         // | [GType], a primary constructor (IntPtr)     | Parent(handle, Transfer.None)           | wraps                | once, of the primary constructor |
         // | [GType], generic Cls<T>, (int)              | Parent's base(IntPtr.Zero, ...)         | wraps                | registered as Cls<int> etc. |
         // | inherited, private protected (int)          | Parent's base(IntPtr.Zero, ...)         | wraps                | only a subclass calls it |
         // | inherited, sealed, protected (int)          | Parent's base(IntPtr.Zero, ...)         | wraps, add [GType]   | a sealed class has no subclasses: the class calls it (CS0628) |
         // | inherited, of Mid, inherited, (int)         | Parent's base(IntPtr.Zero, ...)         | wraps, add [GType]   | registered by Parent's [GType], as Mid |
-        // | [GType], of G1<int[,]>, (int)               | G1's base(IntPtr.Zero, ...)             | none                 | its parent's GType name has a ',', of its type argument |
-        // | inherited, of G1<int[,]>, (int)             | G1's base(IntPtr.Zero, ...)             | none                 | the same |
+        // | [GType], of G1<int[,]>, (int)               | G1's base(IntPtr.Zero, ...)             | generated            | as of G<int, int> |
+        // | inherited, of G1<int[,]>, (int)             | G1's base(IntPtr.Zero, ...)             | none                 | its parent's GType name has a ',', of its type argument |
         // | [GType], of Mid without [GType] of Named    | Mid's base(IntPtr.Zero, ...)            | wraps                | GI1109 of Mid, which adding [GType] to Mid fixes |
         // | inherited, protected (int), by public this()| Parent's base(IntPtr.Zero, ...)         | wraps                | its callers aren't followed: GI1101 of the public one, once it chains to base(PropertyValues) |
         // | inherited, internal (int)                   | Parent's base(IntPtr.Zero, ...)         | wraps, add [GType]   | the assembly calls it |
         // | inherited, not sealed, no constructors      | Parent2's (IntPtr = 0, Transfer = None) | wraps, add [GType]   | the compiler's constructor is public, of a class that isn't abstract |
-        // | [GType], (int)                              | this(), to (IntPtr = 0, Transfer = None)| wraps                | its own constructor for a handle, with default values |
         // | [GType], of Mid without [GType], of a named G of H<int, int> | Mid's base(IntPtr.Zero, ...) | none | H<int, int> can't be registered, which adding [GType] to Mid doesn't fix |
         // | [GType], of Mid<int, int> without [GType], of Named | Mid's base(IntPtr.Zero, ...) | wraps | GI1109 of Mid, which a named [GType] on Mid fixes, as of NamedTwoArguments |
-        // | [GType("Te,st")], (int)                     | Parent's base(IntPtr.Zero, ...)         | wraps                | a name given by [GType] that isn't valid gets GI1103, and renaming it fixes that |
+        // | [GType("Te,st")], (int)                     | Parent's base(IntPtr.Zero, ...)         | generated            | a name given by [GType] that isn't valid gets GI1103, and renaming it fixes that |
         // | inherited, of G1<int*[]>, (int)             | G1's base(IntPtr.Zero, ...)             | none                 | its parent's GType name has a '*', of its type argument |
         // | inherited, of G1<delegate*<void>[]>, (int)  | G1's base(IntPtr.Zero, ...)             | none                 | its parent's GType name has a '(', of its type argument |
         // | inherited, (int), without a constructor for a handle | Parent's base(IntPtr.Zero, ...) | wraps, add [GType]  | the message says to declare one |
-        // | [GType], partial constructor (int)          | Parent's base(IntPtr.Zero, ...)         | wraps                | once, of its implementation |
+        // | [GType], partial constructor (int)          | Parent's base(IntPtr.Zero, ...)         | generated            | once, of its implementation |
         // | [GType], generic Cls<T, U>, (int)           | Cancellable's base()                    | creates              | as before: only the GI1102 of one that wraps a handle is skipped |
         // | [GType], generic Cls<T, U>, none            | Parent2's (IntPtr = 0, Transfer = None) | none                 | its GType name has a ',' |
         // | inherited, nested in Outer<T, U>, (int)     | Parent's base(IntPtr.Zero, ...)         | none                 | the same |
         // | [GType], nested in Outer<T>, (int)          | Parent's base(IntPtr.Zero, ...)         | wraps                | registered as Outer<int>+Cls etc. |
         // | inherited, of G<int, int>, (int)            | G's base(IntPtr.Zero, ...)              | none                 | its parent can't be registered |
-        // | [GType], (int)                              | Parent3's base(IntPtr.Zero, ..., 0)     | wraps, of Parent3's  | none of Cls: a constructor of a parent defined in C# is taken to create an object; Parent3's (IntPtr, Transfer, int) gets it |
+        // | [GType], (int)                              | Parent3's base(IntPtr.Zero, ..., 0)     | wraps; generated     | wraps of Parent3's (IntPtr, Transfer, int), not partial; generated of Cls's, not with this() |
         // | [GType], not partial, no constructors       | Parent10's (IntPtr = 0, Transfer = None), not its (params int[]) declared first | wraps | the one that the compiler's constructor calls: C# prefers one whose parameters all have default values to a params array |
         // | [GType], not partial, no constructors       | Parent12's (IntPtr = 0, Transfer = None) of [OverloadResolutionPriority(1)], not its () | wraps | the one that the compiler's constructor calls: C# prefers one of a higher priority |
         static readonly object?[][] wrongBaseConstructorImplicitOrInherited =
@@ -451,7 +460,7 @@ namespace GISharp.Test.Analyzers
                 "NotPartialImplicitParamsFirst",
                 """
                 [GType]
-                partial class Parent10 : Object
+                class Parent10 : Object
                 {
                     public Parent10(params int[] a) : base(PropertyValues.Empty) { }
 
@@ -470,7 +479,7 @@ namespace GISharp.Test.Analyzers
                 "NotPartialImplicitPriority",
                 """
                 [GType]
-                partial class Parent12 : Object
+                class Parent12 : Object
                 {
                     public Parent12() : base(PropertyValues.Empty) { }
 
@@ -566,7 +575,7 @@ namespace GISharp.Test.Analyzers
                 null,
             ],
             ["InheritedUnregistrableImplicit", "sealed class Cls<T, U> : Parent2 { }", null],
-            ["PartialImplicit", "[GType] sealed partial class Cls : Parent2 { }", "wraps"],
+            ["PartialImplicit", "[GType] sealed partial class Cls : Parent2 { }", null],
             [
                 "AbstractPublic",
                 """
@@ -574,11 +583,9 @@ namespace GISharp.Test.Analyzers
                 abstract partial class Cls : Parent
                 {
                     public Cls(int x) : base(IntPtr.Zero, Transfer.None) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                "generated",
             ],
             [
                 "Unregistrable",
@@ -621,11 +628,9 @@ namespace GISharp.Test.Analyzers
                 sealed partial class Cls : G<int, int>
                 {
                     public Cls(int x) : base(IntPtr.Zero, Transfer.None) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                null,
+                "generated",
             ],
             [
                 "NestedInUnregistrable",
@@ -717,11 +722,9 @@ namespace GISharp.Test.Analyzers
                 sealed partial class Cls : Parent2
                 {
                     public Cls(int x) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                "generated",
             ],
             [
                 "InheritedNoInitializer",
@@ -812,11 +815,9 @@ namespace GISharp.Test.Analyzers
                 sealed partial class Cls : G1<int[,]>
                 {
                     public Cls(int x) : base(IntPtr.Zero, Transfer.None) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                null,
+                "generated",
             ],
             [
                 "InheritedOfCommaArgument",
@@ -891,11 +892,9 @@ namespace GISharp.Test.Analyzers
                     public partial Cls(int x);
 
                     public partial Cls(int x) : base(IntPtr.Zero, Transfer.None) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                "generated",
             ],
             [
                 "UnregistrableCreating",
@@ -986,11 +985,9 @@ namespace GISharp.Test.Analyzers
                 sealed partial class Cls : Parent3
                 {
                     public Cls(int x) : base(IntPtr.Zero, Transfer.None, 0) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                "wraps; generated",
             ],
             [
                 "InheritedNotSealedImplicit",
@@ -998,20 +995,6 @@ namespace GISharp.Test.Analyzers
                 class Cls : Parent2 { }
                 """,
                 "wraps, add [GType]",
-            ],
-            [
-                "OwnHandleWithDefaults",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    public Cls(int x) : this() { }
-
-                    public Cls(IntPtr handle = 0, Transfer ownership = Transfer.None)
-                        : base(handle, ownership) { }
-                }
-                """,
-                "wraps",
             ],
             [
                 "OfMidOfUnregistrable",
@@ -1072,11 +1055,9 @@ namespace GISharp.Test.Analyzers
                 sealed partial class Cls : Parent
                 {
                     public Cls(int x) : base(IntPtr.Zero, Transfer.None) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                "generated",
             ],
             [
                 "InheritedOfPointerArgument",
@@ -1167,15 +1148,12 @@ namespace GISharp.Test.Analyzers
                     using Object = GISharp.Lib.GObject.Object;
 
                     [GType]
-                    partial class Parent : Object
-                    {
-                        protected Parent(PropertyValues values) : base(values) { }
+                    partial class Parent : Object { }
 
-                        public Parent(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
-
+                    // (not partial, GI1001: its constructor for a handle has
+                    // default values, which a generated one wouldn't)
                     [GType]
-                    partial class Parent2 : Object
+                    class Parent2 : Object
                     {
                         protected Parent2(PropertyValues values) : base(values) { }
 
@@ -1184,12 +1162,7 @@ namespace GISharp.Test.Analyzers
                     }
 
                     [GType("TestImplicitNamed")]
-                    partial class Named : Object
-                    {
-                        protected Named(PropertyValues values) : base(values) { }
-
-                        public Named(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
+                    partial class Named : Object { }
 
                     """
                     + cls
@@ -1211,6 +1184,8 @@ namespace GISharp.Test.Analyzers
                     .Where(x => x.StartsWith("GI1102", StringComparison.Ordinal))
                     .Select(x =>
                         x.Contains("which creates an object", StringComparison.Ordinal) ? "creates"
+                        : x.Contains("that the generator writes", StringComparison.Ordinal)
+                            ? "generated"
                         : !x.Contains("which wraps a handle", StringComparison.Ordinal) ? x
                         : x.Contains("or add [GType]", StringComparison.Ordinal)
                             ? "wraps, add [GType]"
@@ -1218,7 +1193,7 @@ namespace GISharp.Test.Analyzers
                             ? "wraps"
                         : x
                     ),
-                Is.EqualTo(expected is null ? [] : new[] { expected }),
+                Is.EquivalentTo(expected?.Split("; ") ?? []),
                 row + "\n" + string.Join("\n", diagnostics)
             );
         }
@@ -1234,25 +1209,16 @@ namespace GISharp.Test.Analyzers
         // chain to the parent's constructor for a handle with it; another
         // creates another object, or none. Parent, defined in C#, has a
         // public () that creates an object; Parent2's constructor for a
-        // handle has default values, Parent3's of ownership only; Named
-        // has a named [GType].)
+        // handle has default values (not partial, GI1001); Named has a
+        // named [GType]. Of a class with [GType] whose constructors are
+        // generated, the generator declares the one for a handle, and one
+        // that the class declares is CS0111, of TestOwnConstructor: the
+        // rows are of classes whose constructors are not generated, by a
+        // primary constructor, type parameters, a parent without [GType] of
+        // its own, or a parent without an accessible one for a handle.)
         //
         // | class    | chains to                                        | GI1102 | why |
         // |----------|--------------------------------------------------|--------|-----|
-        // | [GType]  | Cancellable's base(handle, ownership)            | none   | wraps the handle |
-        // | [GType]  | Parent's base(handle, ownership)                 | none   | the same |
-        // | [GType]  | this(handle, ownership, 0), to base(handle, ...) | wraps  | the same, by another constructor, which gets GI1102 of its own: its callers aren't followed |
-        // | [GType]  | Cancellable's base(IntPtr.Zero, ownership)       | none   | the arguments aren't followed |
-        // | [GType]  | base(PropertyValues.Empty)                       | handle | creates another object |
-        // | [GType]  | base(new SimpleActionGroup.ConstructProperties())| handle | the same |
-        // | [GType]  | Parent's base()                                  | handle | the same, by Parent's base(PropertyValues) |
-        // | [GType]  | Cancellable's base()                             | handle | g_cancellable_new(): another object |
-        // | [GType]  | Cancellable's base(), implicitly                 | handle | the same |
-        // | [GType]  | Parent's base(), implicitly                      | handle | the same as Parent's base() |
-        // | [GType]  | Parent2's (IntPtr = 0, ...), implicitly          | handle | passes no handle: wraps none |
-        // | [GType]  | Parent2's (IntPtr = 0, ...), by base()           | handle | the same |
-        // | [GType]  | this(1), to base(PropertyValues.Empty)           | handle | creates another object |
-        // | [GType], abstract | base(PropertyValues.Empty)              | handle | a subclass's proxy is made by it too |
         // | [GType], primary  | Parent(handle, ownership)               | none   | wraps the handle |
         // | [GType], primary  | Parent()                                | handle | creates another object (its parameters used by a member) |
         // | inherited | Parent's base(handle, ownership)                | none   | wraps the handle |
@@ -1267,221 +1233,34 @@ namespace GISharp.Test.Analyzers
         // | [GType], primary  | Cancellable's (), implicitly            | handle | the same |
         // | [GType], primary  | Parent2's (IntPtr = 0, ...), implicitly | handle | passes no handle |
         // | inherited, primary | Parent's (), implicitly                | handle | as of a class with [GType] |
-        // | [GType]  | Parent3's base(handle), ownership by default     | none   | passes its handle; the ownership isn't checked, as the values of the arguments aren't (as Transfer.None) |
-        // | [GType]  | this(new ConstructProperties()), generated       | handle | creates another object, by one in another tree |
-        // | [GType], not sealed | this(PropertyValues.Empty), generated | handle | the same |
-        // | [GType]  | this(1), to Parent2's base()                     | wraps, handle | of Cls(int), whose base() passes no handle, and of the constructor for a handle, which wraps none by it |
-        // | [GType]  | this(1), to this(1, 2), to base(PropertyValues.Empty) | handle | creates another object |
-        // | [GType]  | this(1), to Cls(int) { }, to Parent()            | handle | the same |
-        // | [GType]  | base(), expression-bodied                        | handle | the same as Parent's base() |
-        // | [GType], partial constructor | Parent's base()              | handle | once, of its implementation |
-        // | [GType]  | this(1), to a partial Cls(int) : base()          | handle | creates another object, as Parent(): its implementation chains to it |
-        // | [GType]  | Parent4's base(handle, ownership, 0)             | wraps  | of Parent4's, which takes a handle and more, taken to wrap it, as by this() |
         // | inherited | this(1), to a primary Cls(int) : Parent(PropertyValues.Empty) | handle | creates another object (and GI1101 of the primary constructor) |
         // | [GType]  | this(1), to a primary Cls(int) : Parent(PropertyValues.Empty) | handle | the same |
         // | [GType]  | this(handle, ownership, 0), to a primary (IntPtr, Transfer, int) : Parent(h, o) | wraps | of the primary constructor, as by this() to an explicit one |
-        // | [GType]  | base(PropertyValues.Empty), of Parent5 without an accessible one for a handle | none | none can wrap one: base(handle, ownership) doesn't compile |
         // | inherited | this(1), to protected Cls(int) : base(PropertyValues.Empty) | handle | GI1102 instead of GI1101 of before |
         // | inherited, primary | Parent()                               | handle | the same |
         // | inherited | Parent6's base(), Parent6's for a handle private  | none   | GI1101 as before: none can wrap one, and Object(PropertyValues) refuses it |
         // | inherited, primary | Parent6's (), implicitly               | none   | the same |
-        // | [GType]  | Parent7's base(handle, ownership, 0), which chains to base(PropertyValues) | handle | followed: creates another object |
-        // | inherited | the same                                        | handle | the same |
+        // | inherited | Parent7's base(handle, ownership, 0), which chains to base(PropertyValues) | handle | followed: creates another object |
         // | [GType]  | this(1), to a primary Cls(int) : Parent, implicitly | handle | creates another object, as Parent() |
-        // | [GType]  | this(handle, ownership, 0), to Cls(IntPtr, Transfer, int) : Parent4's base(handle, ownership, x) | wraps | of Cls(IntPtr, Transfer, int); Parent4's wraps the handle, as directly |
-        // | [GType]  | this(1), to Cls(int) : base(PropertyValues.Empty), of Parent5 | none | as by base(PropertyValues.Empty): none can wrap one |
         // | inherited | this(1), to protected Cls(int) : base(), of Parent6 | none | GI1101 as before, of the this() |
         // | [GType]  | this(1), to a primary Cls(int) : Parent8, implicitly, to Parent8's public (int = 0, ...) | handle | creates another object: Parent8's private (IntPtr = 0, Transfer = None, int = 0) isn't called |
-        // | [GType]  | this(1), to Cls(int) : base(), to Parent9's (IntPtr = 0, Transfer = None, int = 0) | handle | passes no handle: wraps none (Parent9's gets GI1102 of its own) |
-        // | [GType]  | this(1), to a primary Cls(int) : Parent9, implicitly | handle | the same |
+        // | [GType]  | this(1), to a primary Cls(int) : Parent9, implicitly, to Parent9's (IntPtr = 0, Transfer = None, int = 0) | handle | passes no handle: wraps none (Parent9's gets GI1102 of its own) |
         // | [GType], primary | Parent10's (IntPtr = 0, Transfer = None), implicitly, not its (params int[]) | handle | passes no handle; the message names the one that C# calls |
-        // | [GType]  | the same, by an implicit base()                  | handle | the same |
-        // | [GType]  | this(ownership: ownership, x: 1), to Cls(IntPtr = 0, Transfer = None, int = 0) : base(handle, ownership) | handle, wraps | passes no handle at the first step (and Cls(IntPtr, Transfer, int) gets GI1102 of its own) |
-        // | [GType]  | Parent11's base(handle, ownership, 0), which chains by this() to Parent11's (IntPtr = 0, Transfer = None) | handle, wraps | passes no handle: wraps none (and Parent11's gets GI1102 of its own) |
-        // | [GType]  | Parent14's base(handle, ownership), to its (IntPtr, Transfer, int = 0) that creates an object, its only one that takes a handle, not partial | none | none of the parent's wraps a handle: base(handle, ownership) can't (of a partial one, the generator declares the one for a handle, which base(handle, ownership) calls) |
+        // | [GType]  | Parent14's base(handle, ownership), to its (IntPtr, Transfer, int = 0) that creates an object, its only one that takes a handle, not partial | none | none of the parent's wraps a handle: base(handle, ownership) can't (none of Cls is generated, as Parent14 has none for a handle) |
         // | [GType]  | base(PropertyValues.Empty), of Parent15, whose only one that takes a handle is (IntPtr, Transfer, int = 0), which wraps it, not partial | handle, wraps | base(handle, ownership) calls that one (which gets GI1102 of its own) |
         // | [GType]  | base(PropertyValues.Empty), of Parent17, whose only one that takes a handle is (IntPtr, Transfer, int), which wraps it, not partial | handle, wraps | base(handle, ownership, 0) wraps it, which the message names, as base(handle, ownership) doesn't compile (and Parent17's gets GI1102 of its own) |
-        // | [GType]  | Parent16's base(handle, ownership, 1), which chains to base(PropertyValues), Parent16 in another file | handle | followed in any file: creates another object |
-        // | [GType]  | this(1), to Cls(int) : base(PropertyValues.Empty), in another file of the partial class | handle | the same |
         // | [GType]  | this(own: ownership, x: 1), to a primary Cls(IntPtr = 0, Transfer = None, int = 0) : Parent(ptr, own) | handle, wraps | passes no handle; the message says to chain to the primary constructor with its handle, which wraps it (and gets GI1102 of its own) |
         // | [GType], primary | Parent21's (params int[]), implicitly, not its (int = 0, params int[]) declared first | handle | creates another object; the message names the one that C# calls, of no default values |
-        // | [GType]  | this(handle, ownership, 0), to Cls(IntPtr, Transfer, int) : base(PropertyValues.Empty) | handle | its own that takes a handle and more creates another object |
-        // | [GType]  | base(PropertyValues.Empty), of Parent22, whose constructor for a handle the generator declares | handle | as of one declared |
-        // | [GType]  | Parent22's base(handle, ownership), the generator's | none | wraps the handle |
         // | [GType]  | base(PropertyValues.Empty), of Parent23, whose only one that takes a handle is (IntPtr, Transfer, params object[]), which wraps it, not partial | handle, wraps | base(handle, ownership) calls it, which the message says (and Parent23's gets GI1102 of its own) |
-        // | [GType]  | Parent24's base(handle, ownership, 1), which chains by this() to Parent24's for a handle | wraps | wraps the handle (Parent24's gets GI1102 of its own) |
         // | inherited, abstract | base(PropertyValues.Empty), protected   | handle | a subclass's proxy is made by it too |
         // | [GType], primary, on another part than the parent | Parent's (), implicitly | handle | creates another object |
         //
         // (Of a class with a primary constructor that isn't the one for a
         // handle, which every other constructor must call, the message says
         // to declare none, not only to chain to base(handle, ownership).)
-        // | [GType], sealed, private | Parent's base()                  | handle | GLib doesn't call it (Object.GetInstance() calls a public one only), and C# calls of it wrap no handle either |
-        // | [GType], private, of a nested subclass | Parent's base()    | handle | the nested subclass's, which GLib calls, chains to it |
-        // | [GType], not sealed, protected | Parent's base()            | handle | a subclass's, which GLib calls, chains to it |
-        // (of a row, the source of another file follows this line)
-        const string AnotherFile = "// (another file)\n";
 
         static readonly object?[][] wrongBaseConstructorOfHandleConstructor =
         [
-            [
-                "ParentOfGLib",
-                """
-                [GType]
-                sealed partial class Cls : Gio.Cancellable
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-                """,
-                null,
-            ],
-            [
-                "ParentDefinedInCSharp",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-                """,
-                null,
-            ],
-            [
-                "OwnWrapping",
-                """
-                [GType]
-                sealed partial class Cls : Gio.Cancellable
-                {
-                    Cls(IntPtr handle, Transfer ownership, int x) : base(handle, ownership) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : this(handle, ownership, 0) { }
-                }
-                """,
-                "wraps",
-            ],
-            [
-                "OtherHandle",
-                """
-                [GType]
-                sealed partial class Cls : Gio.Cancellable
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(IntPtr.Zero, ownership) { }
-                }
-                """,
-                null,
-            ],
-            [
-                "Values",
-                """
-                [GType]
-                sealed partial class Cls : Gio.Cancellable
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ConstructProperties",
-                """
-                [GType]
-                sealed partial class Cls : Gio.SimpleActionGroup
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(new Gio.SimpleActionGroup.ConstructProperties()) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ParentDefinedInCSharpCreating",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base() { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ParentOfGLibCreating",
-                """
-                [GType]
-                sealed partial class Cls : Gio.Cancellable
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base() { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ParentOfGLibImplicit",
-                """
-                [GType]
-                sealed partial class Cls : Gio.Cancellable
-                {
-                    public Cls(IntPtr handle, Transfer ownership) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ParentDefinedInCSharpImplicit",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    public Cls(IntPtr handle, Transfer ownership) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "HandleWithDefaultsImplicit",
-                """
-                [GType]
-                sealed partial class Cls : Parent2
-                {
-                    public Cls(IntPtr handle, Transfer ownership) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "HandleWithDefaults",
-                """
-                [GType]
-                sealed partial class Cls : Parent2
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base() { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "OwnCreating",
-                """
-                [GType]
-                sealed partial class Cls : Gio.Cancellable
-                {
-                    Cls(int x) : base(PropertyValues.Empty) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "Abstract",
-                """
-                [GType]
-                abstract partial class Cls : Parent
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
-                }
-                """,
-                "handle",
-            ],
             [
                 "PrimaryWrapping",
                 """
@@ -1628,142 +1407,6 @@ namespace GISharp.Test.Analyzers
                 "handle",
             ],
             [
-                "OwnershipByDefault",
-                """
-                [GType]
-                sealed partial class Cls : Parent3
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle) { }
-                }
-                """,
-                null,
-            ],
-            [
-                "ThisToGenerated",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : this(new ConstructProperties()) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ThisToGeneratedValues",
-                """
-                [GType]
-                partial class Cls : Parent
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : this(PropertyValues.Empty) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ThisToBaseWithoutHandle",
-                """
-                [GType]
-                sealed partial class Cls : Parent2
-                {
-                    Cls(int x) : base() { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
-                }
-                """,
-                "wraps, handle",
-            ],
-            [
-                "TwoSteps",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    Cls(int x, int y) : base(PropertyValues.Empty) { }
-
-                    Cls(int x) : this(x, 2) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ThisToImplicitBase",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    Cls(int x) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ExpressionBodied",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    public int X;
-
-                    public Cls(IntPtr handle, Transfer ownership) : base() => X = 1;
-                }
-                """,
-                "handle",
-            ],
-            [
-                "PartialConstructor",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    public partial Cls(IntPtr handle, Transfer ownership);
-
-                    public partial Cls(IntPtr handle, Transfer ownership) : base() { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ThisToPartial",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    partial Cls(int x);
-
-                    partial Cls(int x) : base() { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ParentHandleAndMore",
-                """
-                [GType]
-                partial class Parent4 : Object
-                {
-                    protected Parent4(PropertyValues values) : base(values) { }
-
-                    public Parent4(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-
-                    protected Parent4(IntPtr handle, Transfer ownership, int x) : base(handle, ownership) { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent4
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 0) { }
-                }
-                """,
-                "wraps",
-            ],
-            [
                 "InheritedThisToPrimary",
                 """
                 sealed class Cls(int x) : Parent(PropertyValues.Empty)
@@ -1802,25 +1445,6 @@ namespace GISharp.Test.Analyzers
                 "wraps",
             ],
             [
-                "ParentWithoutHandle",
-                """
-                [GType]
-                partial class Parent5 : Object
-                {
-                    protected Parent5(PropertyValues values) : base(values) { }
-
-                    private Parent5(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent5
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
-                }
-                """,
-                null,
-            ],
-            [
                 "InheritedThisToProtected",
                 """
                 class Cls : Parent
@@ -1846,7 +1470,7 @@ namespace GISharp.Test.Analyzers
                 "InheritedParentWithoutHandle",
                 """
                 [GType]
-                partial class Parent6 : Object
+                class Parent6 : Object
                 {
                     public Parent6() : base(PropertyValues.Empty) { }
 
@@ -1866,7 +1490,7 @@ namespace GISharp.Test.Analyzers
                 "InheritedPrimaryParentWithoutHandle",
                 """
                 [GType]
-                partial class Parent6 : Object
+                class Parent6 : Object
                 {
                     public Parent6() : base(PropertyValues.Empty) { }
 
@@ -1883,31 +1507,10 @@ namespace GISharp.Test.Analyzers
                 null,
             ],
             [
-                "ParentHandleAndMoreCreating",
-                """
-                [GType]
-                partial class Parent7 : Object
-                {
-                    protected Parent7(PropertyValues values) : base(values) { }
-
-                    public Parent7(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-
-                    protected Parent7(IntPtr handle, Transfer ownership, int x) : base(PropertyValues.Empty) { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent7
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 0) { }
-                }
-                """,
-                "handle",
-            ],
-            [
                 "InheritedParentHandleAndMoreCreating",
                 """
                 [GType]
-                partial class Parent7 : Object
+                class Parent7 : Object
                 {
                     protected Parent7(PropertyValues values) : base(values) { }
 
@@ -1937,54 +1540,10 @@ namespace GISharp.Test.Analyzers
                 "handle",
             ],
             [
-                "ThisToHandleAndMore",
-                """
-                [GType]
-                partial class Parent4 : Object
-                {
-                    protected Parent4(PropertyValues values) : base(values) { }
-
-                    public Parent4(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-
-                    protected Parent4(IntPtr handle, Transfer ownership, int x) : base(handle, ownership) { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent4
-                {
-                    Cls(IntPtr handle, Transfer ownership, int x) : base(handle, ownership, x) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : this(handle, ownership, 0) { }
-                }
-                """,
-                "wraps",
-            ],
-            [
-                "ThisParentWithoutHandle",
-                """
-                [GType]
-                partial class Parent5 : Object
-                {
-                    protected Parent5(PropertyValues values) : base(values) { }
-
-                    private Parent5(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent5
-                {
-                    Cls(int x) : base(PropertyValues.Empty) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
-                }
-                """,
-                null,
-            ],
-            [
                 "InheritedThisParentWithoutHandle",
                 """
                 [GType]
-                partial class Parent6 : Object
+                class Parent6 : Object
                 {
                     public Parent6() : base(PropertyValues.Empty) { }
 
@@ -2006,7 +1565,7 @@ namespace GISharp.Test.Analyzers
                 "ThisToPrimaryInaccessibleParent",
                 """
                 [GType]
-                partial class Parent8 : Object
+                class Parent8 : Object
                 {
                     private Parent8(IntPtr handle = 0, Transfer ownership = Transfer.None, int z = 0)
                         : base(handle, ownership) { }
@@ -2029,34 +1588,10 @@ namespace GISharp.Test.Analyzers
                 "handle",
             ],
             [
-                "ThisToBaseWithoutHandleAndMore",
-                """
-                [GType]
-                partial class Parent9 : Object
-                {
-                    protected Parent9(IntPtr handle = 0, Transfer ownership = Transfer.None, int z = 0)
-                        : base(handle, ownership) { }
-
-                    protected Parent9(PropertyValues values) : base(values) { }
-
-                    public Parent9(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent9
-                {
-                    Cls(int x) : base() { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
-                }
-                """,
-                "handle",
-            ],
-            [
                 "ThisToPrimaryWithoutHandleAndMore",
                 """
                 [GType]
-                partial class Parent9 : Object
+                class Parent9 : Object
                 {
                     protected Parent9(IntPtr handle = 0, Transfer ownership = Transfer.None, int z = 0)
                         : base(handle, ownership) { }
@@ -2080,7 +1615,7 @@ namespace GISharp.Test.Analyzers
                 "PrimaryParamsLast",
                 """
                 [GType]
-                partial class Parent10 : Object
+                class Parent10 : Object
                 {
                     public Parent10(params int[] a) : base(PropertyValues.Empty) { }
 
@@ -2097,64 +1632,6 @@ namespace GISharp.Test.Analyzers
                 }
                 """,
                 "handle",
-            ],
-            [
-                "ImplicitParamsLast",
-                """
-                [GType]
-                partial class Parent10 : Object
-                {
-                    public Parent10(params int[] a) : base(PropertyValues.Empty) { }
-
-                    public Parent10(IntPtr handle = 0, Transfer ownership = Transfer.None)
-                        : base(handle, ownership) { }
-
-                    protected Parent10(PropertyValues values) : base(values) { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent10
-                {
-                    public Cls(IntPtr handle, Transfer ownership) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ThisDefaultHandle",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : this(ownership: ownership, x: 1) { }
-
-                    Cls(IntPtr handle = 0, Transfer ownership = Transfer.None, int x = 0)
-                        : base(handle, ownership) { }
-                }
-                """,
-                "handle, wraps",
-            ],
-            [
-                "ParentThisDefaultHandle",
-                """
-                [GType]
-                partial class Parent11 : Object
-                {
-                    protected Parent11(PropertyValues values) : base(values) { }
-
-                    public Parent11(IntPtr handle = 0, Transfer ownership = Transfer.None)
-                        : base(handle, ownership) { }
-
-                    protected Parent11(IntPtr handle, Transfer ownership, int x) : this() { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent11
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 0) { }
-                }
-                """,
-                "handle, wraps",
             ],
             [
                 "ParentHandleAndMoreCreatingOnly",
@@ -2217,46 +1694,6 @@ namespace GISharp.Test.Analyzers
                 "handle, wraps",
             ],
             [
-                "ParentInAnotherFile",
-                """
-                [GType]
-                sealed partial class Cls : Parent16
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 1) { }
-                }
-
-                // (another file)
-                [GType]
-                partial class Parent16 : Object
-                {
-                    protected Parent16(PropertyValues values) : base(values) { }
-
-                    public Parent16(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-
-                    public Parent16(IntPtr handle, Transfer ownership, int x)
-                        : base(PropertyValues.Empty) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "ThisToAnotherFile",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
-                }
-
-                // (another file)
-                partial class Cls
-                {
-                    Cls(int x) : base(PropertyValues.Empty) { }
-                }
-                """,
-                "handle",
-            ],
-            [
                 "ThisToPrimaryHandleAndMore",
                 """
                 [GType]
@@ -2274,13 +1711,15 @@ namespace GISharp.Test.Analyzers
                 "PrimaryParamsOnly",
                 """
                 [GType]
-                partial class Parent21 : Object
+                class Parent21 : Object
                 {
                     public Parent21(int x = 0, params int[] a) : base(PropertyValues.Empty) { }
 
                     public Parent21(params int[] a) : base(PropertyValues.Empty) { }
 
                     protected Parent21(PropertyValues values) : base(values) { }
+
+                    public Parent21(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
 
                 [GType]
@@ -2290,53 +1729,6 @@ namespace GISharp.Test.Analyzers
                 }
                 """,
                 "handle",
-            ],
-            [
-                "ThisToOwnHandleAndMoreCreating",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    Cls(IntPtr handle, Transfer ownership, int x) : base(PropertyValues.Empty) { }
-
-                    public Cls(IntPtr handle, Transfer ownership) : this(handle, ownership, 0) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "GeneratedParentHandle",
-                """
-                [GType]
-                partial class Parent22 : Object
-                {
-                    protected Parent22(PropertyValues values) : base(values) { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent22
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "GeneratedParentHandleWrapping",
-                """
-                [GType]
-                partial class Parent22 : Object
-                {
-                    protected Parent22(PropertyValues values) : base(values) { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent22
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-                """,
-                null,
             ],
             [
                 "ParentHandleAndParams",
@@ -2357,28 +1749,6 @@ namespace GISharp.Test.Analyzers
                 }
                 """,
                 "handle, wraps",
-            ],
-            [
-                "ParentHandleAndMoreThis",
-                """
-                [GType("TestHandleParent24")]
-                class Parent24 : Object
-                {
-                    protected Parent24(PropertyValues values) : base(values) { }
-
-                    public Parent24(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-
-                    public Parent24(IntPtr handle, Transfer ownership, int x)
-                        : this(handle, ownership) { }
-                }
-
-                [GType]
-                sealed partial class Cls : Parent24
-                {
-                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 1) { }
-                }
-                """,
-                "wraps",
             ],
             [
                 "InheritedAbstract",
@@ -2406,45 +1776,6 @@ namespace GISharp.Test.Analyzers
                 """,
                 "handle",
             ],
-            [
-                "SealedPrivate",
-                """
-                [GType]
-                sealed partial class Cls : Parent
-                {
-                    private Cls(IntPtr handle, Transfer ownership) : base() { }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "NestedSubclassPrivate",
-                """
-                [GType]
-                partial class Cls : Parent
-                {
-                    private Cls(IntPtr handle, Transfer ownership) : base() { }
-
-                    [GType]
-                    public sealed partial class Inner : Cls
-                    {
-                        public Inner(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
-                }
-                """,
-                "handle",
-            ],
-            [
-                "NotSealedProtected",
-                """
-                [GType]
-                partial class Cls : Parent
-                {
-                    protected Cls(IntPtr handle, Transfer ownership) : base() { }
-                }
-                """,
-                "handle",
-            ],
         ];
 
         [TestCaseSource(nameof(wrongBaseConstructorOfHandleConstructor))]
@@ -2461,17 +1792,12 @@ namespace GISharp.Test.Analyzers
                     using Gio = GISharp.Lib.Gio;
 
                     [GType]
-                    partial class Parent : Object
-                    {
-                        public Parent() : base(PropertyValues.Empty) { }
+                    partial class Parent : Object { }
 
-                        protected Parent(PropertyValues values) : base(values) { }
-
-                        public Parent(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
-
+                    // (not partial, GI1001: its constructor for a handle has
+                    // default values, which a generated one wouldn't)
                     [GType]
-                    partial class Parent2 : Object
+                    class Parent2 : Object
                     {
                         protected Parent2(PropertyValues values) : base(values) { }
 
@@ -2479,32 +1805,11 @@ namespace GISharp.Test.Analyzers
                             : base(handle, ownership) { }
                     }
 
-                    [GType]
-                    partial class Parent3 : Object
-                    {
-                        protected Parent3(PropertyValues values) : base(values) { }
-
-                        public Parent3(IntPtr handle, Transfer ownership = Transfer.None)
-                            : base(handle, ownership) { }
-                    }
-
                     [GType("TestHandleNamed")]
-                    partial class Named : Object
-                    {
-                        public Named() : base(PropertyValues.Empty) { }
-
-                        protected Named(PropertyValues values) : base(values) { }
-
-                        public Named(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
+                    partial class Named : Object { }
 
                     """
-                    + cls.Split(AnotherFile)[0],
-                [
-                    .. cls.Split(AnotherFile)
-                        .Skip(1)
-                        .Select(x => Usings + "using Object = GISharp.Lib.GObject.Object;\n\n" + x),
-                ]
+                    + cls
             );
             // (of source that compiles)
             Assert.That(
@@ -2538,17 +1843,15 @@ namespace GISharp.Test.Analyzers
             // handle and more and wrap it, as of any constructor but the one
             // for a handle: Parent8's, private, that
             // ThisToPrimaryInaccessibleParent's primary constructor can't
-            // call, and Parent9's, protected, to which Cls(int) passes no handle)
+            // call, and Parent9's, protected, which the primary constructor
+            // calls with no handle)
             static bool OfParent(string x) =>
                 x.StartsWith("GI1102: This constructor of 'Parent8'", StringComparison.Ordinal)
                 || x.StartsWith("GI1102: This constructor of 'Parent9'", StringComparison.Ordinal);
             Assert.That(
                 diagnostics.Count(OfParent),
                 Is.EqualTo(
-                    row
-                        is "ThisToPrimaryInaccessibleParent"
-                            or "ThisToBaseWithoutHandleAndMore"
-                            or "ThisToPrimaryWithoutHandleAndMore"
+                    row is "ThisToPrimaryInaccessibleParent" or "ThisToPrimaryWithoutHandleAndMore"
                         ? 1
                         : 0
                 ),
@@ -2608,7 +1911,7 @@ namespace GISharp.Test.Analyzers
             }
             // (the constructor that C# calls without arguments, not one with a
             // params array)
-            if (row is "PrimaryParamsLast" or "ImplicitParamsLast")
+            if (row is "PrimaryParamsLast")
             {
                 Assert.That(
                     diagnostics.Where(x => x.StartsWith("GI1102", StringComparison.Ordinal)),
@@ -2641,12 +1944,7 @@ namespace GISharp.Test.Analyzers
                     using Object = GISharp.Lib.GObject.Object;
 
                     [GType]
-                    partial class Parent : Object
-                    {
-                        protected Parent(PropertyValues values) : base(values) { }
-
-                        public Parent(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
+                    partial class Parent : Object { }
 
                     class Cls : Parent
                     {
@@ -2845,7 +2143,9 @@ namespace GISharp.Test.Analyzers
         // has a default implementation) of IFoo, B2 one with M() and P not
         // virtual, B3 one with abstract M(), B5 a proxy subclass of B that
         // overrides M(), and R a class registered in C# that
-        // implements IFooImplementation, with virtual M(). The runtime
+        // implements IFooImplementation, with virtual M() (the proxies with
+        // a constructor with PropertyValues, as bound classes have, which
+        // the generated ones of A call). The runtime
         // (TypeExtensions.IsInherited()) leaves out an interface that the
         // parent implements, unless Type.GetInterfaceMap() of the class has
         // a member of its own: then it adds it again, and throws without
@@ -3015,6 +2315,8 @@ namespace GISharp.Test.Analyzers
                     {
                         public B(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
 
+                        protected B(PropertyValues values) : base(values) { }
+
                         public virtual void M() { }
 
                         public virtual int P
@@ -3037,6 +2339,8 @@ namespace GISharp.Test.Analyzers
                     {
                         public B5(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
 
+                        protected B5(PropertyValues values) : base(values) { }
+
                         public override void M() { }
                     }
 
@@ -3044,6 +2348,8 @@ namespace GISharp.Test.Analyzers
                     class B2 : Object, IFoo
                     {
                         public B2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                        protected B2(PropertyValues values) : base(values) { }
 
                         public void M() { }
 
@@ -3054,6 +2360,8 @@ namespace GISharp.Test.Analyzers
                     abstract class B3 : Object, IFoo
                     {
                         protected B3(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                        protected B3(PropertyValues values) : base(values) { }
 
                         public abstract void M();
 
@@ -3158,7 +2466,7 @@ namespace GISharp.Test.Analyzers
         // | L : K : M, K and M abstract overrides; L { }        | can't call (L), of M      | the same: M drops it, K overrides M's abstract one |
         // | L : K : M : N, N chains up, M and K abstract        | can't call (L), of M      | the same, of N's |
         // | L : K : M, M abstract, K { }, L { }                 | can't (K), should (L)     | K's base is abstract; L's base is K's |
-        // | L : M<int>, M<T> abstract override, no [GType]      | can't call (L), of M<int> | the same, of a generic parent (registered by none: a proxy-like parent with a handle constructor) |
+        // | L : M<int>, M<T> abstract override, no [GType]      | can't call (L), of M<int> | the same, of a generic parent (registered by none: a proxy-like parent with a handle constructor, which L's own calls, as none is generated, GI1005) |
         // | M abstract override DoDispose(), alone              | none                      | no body: its overrides are checked |
         // | L : M, M new virtual DoDispose(); L overrides       | none                      | not Object's DoDispose() |
         // | DoDispatchPropertiesChanged() { }                   | none                      | not one of the three |
@@ -3244,7 +2552,7 @@ namespace GISharp.Test.Analyzers
             ],
             [
                 "ReAbstractedGeneric",
-                "abstract class M<T> : Object { protected M(IntPtr handle, Transfer ownership) : base(handle, ownership) { } protected abstract override void DoDispose(); } [GType] sealed partial class L : M<int> { protected override void DoDispose() { } }",
+                "abstract class M<T> : Object { protected M(IntPtr handle, Transfer ownership) : base(handle, ownership) { } protected abstract override void DoDispose(); } [GType] sealed partial class L : M<int> { public L(IntPtr handle, Transfer ownership) : base(handle, ownership) { } protected override void DoDispose() { } }",
                 new[] { "L.DoDispose: can't, M<int>" },
             ],
             [
@@ -3351,7 +2659,7 @@ namespace GISharp.Test.Analyzers
         // | [lib::GType] partial class B, class K : B with [GProperty] P, static Q | GI1101 K, GI1211 Q | K is registered by B's [GType], which is B's own (no GI1109); GI1101 of K's implicit constructor, as of any parent with [GType] |
         // | [GType] class A, [lib::GProperty] static S, [lib::GSignal] internal event | GI1211 S, GI1206 E | the same as of [GProperty] and [GSignal] |
         // | class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1101 C | the same as of a subclass of Object (ObjectReal) |
-        // | [GType] class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1003 C, GI1102 C, GI1211 Q | registered as a subclass of Object (no GI1109), whose constructors the lib::Object lacks |
+        // | [GType] class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1102 C, GI1211 Q | registered as a subclass of Object (no GI1109), whose constructors the lib::Object lacks: none is generated |
         // | class C : Object, [GProperty] static Q                         | GI1101 C | (ObjectReal) |
         static readonly object[][] attributeByNameCases =
         [
@@ -3424,7 +2732,6 @@ namespace GISharp.Test.Analyzers
                 """,
                 new[]
                 {
-                    "GI1003: Not all constructors of 'C' are generated, as its parent 'Object' lacks an accessible constructor for a handle, which the one for an object that GLib creates calls, and one for PropertyValues, which the ones with PropertyValues and with ConstructProperties call",
                     "GI1102: This constructor of 'C' chains to 'GISharp.Lib.GObject.Object.Object()', which creates an object of the parent's GType (or none); chain to base(PropertyValues), as base(PropertyValues.Empty), or to another constructor of 'C'",
                     "GI1211: 'Q' has [GProperty], but it is static or an indexer, which GLib can't get or set",
                 },
@@ -4906,8 +4213,9 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestParentHandleConstructor()
         {
-            // (only from the class's own constructor for a handle: another
-            // one would wrap a handle of an object of the parent's GType)
+            // (only from the class's own constructor for a handle, which is
+            // generated: another one would wrap a handle of an object of the
+            // parent's GType, and chains with this() to a generated one)
             var diagnostics = Run(
                 Usings
                     + """
@@ -5120,12 +4428,7 @@ namespace GISharp.Test.Analyzers
                     }
 
                     [GType]
-                    abstract partial class Base : Object
-                    {
-                        protected Base(PropertyValues values) : base(values) { }
-
-                        public Base(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
+                    abstract partial class Base : Object { }
 
                     class GB<T> : Base
                     {
@@ -5138,12 +4441,7 @@ namespace GISharp.Test.Analyzers
                     }
 
                     [GType("TestNamed2")]
-                    partial class Named2 : Object
-                    {
-                        protected Named2(PropertyValues values) : base(values) { }
-
-                        public Named2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
+                    partial class Named2 : Object { }
 
                     class GN<T> : Named2
                     {
@@ -5338,7 +4636,6 @@ namespace GISharp.Test.Analyzers
                     [GType]
                     sealed partial class Leaf : Mid
                     {
-                        public Leaf() : base(PropertyValues.Empty) { }
                     }
                     """
             );
@@ -5635,6 +4932,138 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // The constructors of a class whose constructors are generated (for
+        // a handle, without parameters, with ConstructProperties and, unless
+        // it is sealed, with PropertyValues): the class can't declare those
+        // (CS0111), and any other chains with this(…) to a generated one, or
+        // to another of its own that does (GI1102).
+        //
+        // | C declares                                              | result |
+        // |---------------------------------------------------------|--------|
+        // | (IntPtr, Transfer) : base(handle, ownership)            | CS0111 |
+        // | () : base(PropertyValues.Empty)                         | CS0111 |
+        // | (ConstructProperties) : base(…)                         | CS0111 |
+        // | (PropertyValues) : base(…), not sealed                  | CS0111 |
+        // | (PropertyValues) : base(…), sealed                      | GI1102: not with this() |
+        // | (int) : this()                                          | none |
+        // | (int) : this(new ConstructProperties())                 | none |
+        // | (int) : this(PropertyValues.Empty), not sealed          | none |
+        // | (int) : this(x, 0), and (int, int) : this()             | none |
+        // | (int) : this(), of an abstract class                    | none |
+        // | (int) : base(PropertyValues.Empty)                      | GI1102: not with this() |
+        // | (int), with no initializer (base())                     | GI1102: not with this() |
+        // | (int) : base(IntPtr.Zero, Transfer.None)                | GI1102: not with this() |
+        // | (int) : this(IntPtr.Zero, Transfer.None)                | GI1102: to the one for a handle |
+        // | (int) : this(x, 0), and (int, int) : base(…)            | GI1102 of the second only |
+        // | (ConstructProperties) : base(…), of its own class ConstructProperties | GI1102: not with this() (none is generated) |
+        static readonly object[][] ownConstructorCases =
+        [
+            [
+                "Handle",
+                "partial",
+                "public C(IntPtr handle, Transfer ownership) : base(handle, ownership) { }",
+                "CS0111",
+            ],
+            ["Parameterless", "partial", "public C() : base(PropertyValues.Empty) { }", "CS0111"],
+            [
+                "Struct",
+                "partial",
+                "public C(ConstructProperties properties) : base(properties.GetValues()) { }",
+                "CS0111",
+            ],
+            [
+                "Values",
+                "partial",
+                "protected C(PropertyValues values) : base(values) { }",
+                "CS0111",
+            ],
+            [
+                "ValuesOfSealed",
+                "sealed partial",
+                "C(PropertyValues values) : base(values) { }",
+                "GI1102: generated",
+            ],
+            ["ThisParameterless", "partial", "public C(int x) : this() { }", ""],
+            ["ThisStruct", "partial", "public C(int x) : this(new ConstructProperties()) { }", ""],
+            ["ThisValues", "partial", "public C(int x) : this(PropertyValues.Empty) { }", ""],
+            [
+                "ThisOwn",
+                "partial",
+                "public C(int x) : this(x, 0) { } public C(int x, int y) : this() { }",
+                "",
+            ],
+            ["Abstract", "abstract partial", "public C(int x) : this() { }", ""],
+            [
+                "BaseValues",
+                "partial",
+                "public C(int x) : base(PropertyValues.Empty) { }",
+                "GI1102: generated",
+            ],
+            ["Implicit", "partial", "public C(int x) { }", "GI1102: generated"],
+            [
+                "BaseHandle",
+                "partial",
+                "public C(int x) : base(IntPtr.Zero, Transfer.None) { }",
+                "GI1102: generated",
+            ],
+            [
+                "ThisHandle",
+                "partial",
+                "public C(int x) : this(IntPtr.Zero, Transfer.None) { }",
+                "GI1102: handle",
+            ],
+            [
+                "ThisOwnBase",
+                "partial",
+                "public C(int x) : this(x, 0) { } public C(int x, int y) : base(PropertyValues.Empty) { }",
+                "GI1102: generated",
+            ],
+            [
+                "OwnStruct",
+                "partial",
+                "public class ConstructProperties { } public C(ConstructProperties properties) : base(PropertyValues.Empty) { }",
+                "GI1102: generated",
+            ],
+        ];
+
+        [TestCaseSource(nameof(ownConstructorCases))]
+        public void TestOwnConstructor(
+            string row,
+            string modifiers,
+            string members,
+            string expected
+        )
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    [GType]
+                    {{modifiers}} class C : GISharp.Lib.GObject.Object
+                    {
+                        {{members}}
+                    }
+                    """
+            );
+            var actual = diagnostics
+                .Where(x =>
+                    x.StartsWith("CS0111:", StringComparison.Ordinal)
+                    || x.StartsWith("GI1102:", StringComparison.Ordinal)
+                )
+                .Select(x =>
+                    x.StartsWith("CS", StringComparison.Ordinal) ? x[..6]
+                    : x.Contains("which wraps the handle", StringComparison.Ordinal)
+                        ? "GI1102: handle"
+                    : x.Contains("that the generator writes", StringComparison.Ordinal)
+                        ? "GI1102: generated"
+                    : x
+                );
+            Assert.That(
+                string.Join("\n", actual),
+                Is.EqualTo(expected),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
         [Test]
         public void TestInterfaceImplementationOfGenericAndOfParent()
         {
@@ -5744,8 +5173,9 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestGeneratedParameterlessConstructor()
         {
-            // (that the generator declares as C# would, for a class whose
-            // other constructors it doesn't generate: GI1003)
+            // (none is generated, as the parent has no constructor with
+            // PropertyValues: the one that C# declares chains to Proxy(),
+            // which wraps a handle)
             var diagnostics = Ids(
                 Usings
                     + """
@@ -5762,7 +5192,7 @@ namespace GISharp.Test.Analyzers
                     }
                     """
             );
-            Assert.That(diagnostics, Does.Contain("GI1003").And.Contain("GI1102"));
+            Assert.That(diagnostics, Is.EquivalentTo(new[] { "GI1102" }));
         }
 
         [Test]
@@ -6109,7 +5539,6 @@ namespace GISharp.Test.Analyzers
                     [GType]
                     sealed partial class Leaf : Mid
                     {
-                        public Leaf() : base(PropertyValues.Empty) { }
                     }
                     """
             );
@@ -6499,628 +5928,6 @@ namespace GISharp.Test.Analyzers
                     """
             );
             Assert.That(Of(diagnostics, "GI1204"), Is.Empty, string.Join("\n", diagnostics));
-        }
-
-        [Test]
-        public void TestParameterlessConstructorBody()
-        {
-            var diagnostics = Run(
-                Usings
-                    + """
-                    [GType]
-                    sealed partial class Block : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public Block() : base(PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-                    }
-
-                    [GType]
-                    sealed partial class Expression : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public Expression() : base(PropertyValues.Empty) => X = 1;
-                    }
-
-                    [GType]
-                    abstract partial class Abstract : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        protected Abstract() : base(PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-                    }
-
-                    // (it can be called without arguments)
-                    [GType]
-                    partial class Optional : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public Optional(int x = 1) : base(PropertyValues.Empty)
-                        {
-                            X = x;
-                        }
-                    }
-
-                    [GType]
-                    partial class Params : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public Params(params int[] x) : base(PropertyValues.Empty)
-                        {
-                            X = x.Length;
-                        }
-                    }
-
-                    // (the default value is on the declaration)
-                    [GType]
-                    partial class PartialOptional : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public partial PartialOptional(int x = 1);
-
-                        public partial PartialOptional(int x) : base(PropertyValues.Empty)
-                        {
-                            X = x;
-                        }
-                    }
-
-                    // (without [GType] of its own, but only a subclass calls
-                    // it, so it gets no GI1101; the subclass's constructors
-                    // chain to the one with PropertyValues)
-                    abstract class Mid : Abstract
-                    {
-                        protected Mid()
-                        {
-                            X = 2;
-                        }
-
-                        protected Mid(PropertyValues values) : base(values) { }
-
-                        public Mid(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
-
-                    [GType]
-                    sealed partial class Leaf : Mid
-                    {
-                    }
-
-                    // (the one with PropertyValues of a sealed class: GLib
-                    // doesn't run it)
-                    [GType]
-                    sealed partial class SealedValues : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public SealedValues(PropertyValues? values = null)
-                            : base(values ?? PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-                    }
-
-                    // (and of a class that isn't sealed, that only a subclass
-                    // calls: GLib skips it too)
-                    [GType]
-                    partial class Values : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        protected Values(PropertyValues? values = null)
-                            : base(values ?? PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-                    }
-
-                    // (generic, with GI1005: GLib creates an object of a
-                    // subclass by the one for a handle)
-                    [GType]
-                    partial class Generic<T> : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public Generic() : base(PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-
-                        protected Generic(PropertyValues values) : base(values) { }
-
-                        public Generic(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
-
-                    [GType]
-                    sealed partial class OfGeneric : Generic<int>
-                    {
-                    }
-
-                    // (generic, with a protected constructor for a handle: a
-                    // subclass's constructor for a handle calls it)
-                    [GType]
-                    partial class ProtectedHandleGeneric<T> : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public ProtectedHandleGeneric() : base(PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-
-                        protected ProtectedHandleGeneric(IntPtr handle, Transfer ownership)
-                            : base(handle, ownership) { }
-                    }
-
-                    // (nested in a generic class)
-                    partial class Outer<T>
-                    {
-                        [GType]
-                        public partial class Inner : GISharp.Lib.GObject.Object
-                        {
-                            public int X { get; set; }
-
-                            public Inner() : base(PropertyValues.Empty)
-                            {
-                                X = 1;
-                            }
-
-                            public Inner(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                        }
-                    }
-
-                    [GType]
-                    sealed partial class Labeled : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public Labeled() : base(PropertyValues.Empty)
-                        {
-                            L:
-                            X = 1;
-                        }
-                    }
-                    """
-            );
-            Assert.That(
-                Of(diagnostics, "GI1110"),
-                Is.EquivalentTo(
-                    new[]
-                    {
-                        "Block: GI1110",
-                        "Expression: GI1110",
-                        "Abstract: GI1110",
-                        "Optional: GI1110",
-                        "Params: GI1110",
-                        "PartialOptional: GI1110",
-                        "Mid: GI1110",
-                        "SealedValues: GI1110",
-                        "Labeled: GI1110",
-                        "Generic: GI1110",
-                        "Inner: GI1110",
-                        "ProtectedHandleGeneric: GI1110",
-                        "Values: GI1110",
-                    }
-                ),
-                string.Join("\n", diagnostics)
-            );
-        }
-
-        // GI1110 by whether the runtime can register the class's GType (and
-        // those of its parents, which TypeExtensions.Register() registers
-        // first): by the name that GetGTypeName() gives it, its
-        // Type.ToString() unless [GType] has one, which
-        // GType.AssertGTypeName() rejects with a comma, as of two type
-        // arguments or more; and a parent without [GType] must inherit one
-        // without a name, or be a generic class (or nested in one) of a
-        // proxy, which the runtime maps to the proxy's GType. Each row: the
-        // class 'Cls',
-        // with a constructor that can be called without arguments that does
-        // work, and a public one for a handle (which GLib calls for an
-        // object that it creates, also of a generic class); then whether
-        // GI1110 is expected, and why.
-        //
-        // | GType named by         | type arguments       | parent                  | GI1110 | why |
-        // |------------------------|----------------------|-------------------------|--------|-----|
-        // | own [GType]            | none                 | Object                  | yes    | registered as "Test-Cls" |
-        // | own [GType], not valid | none                 | Object                  | no     | "Test-Clä" is rejected (GI1103) |
-        // | own [GType("TestCls")] | none                 | Object                  | yes    | registered by the name |
-        // | own [GType("a b")]     | none                 | Object                  | no     | the name is rejected (GI1103) |
-        // | own [GType]            | Cls<T>               | Object                  | yes    | "Test-Cls--of--1System-Int32", of Cls<int> |
-        // | own [GType]            | Outer<T>.Cls         | Object                  | yes    | "Test-Outer--of--1+ClsSystem-Int32", of Outer<int> |
-        // | own [GType]            | Cls<T, U>            | Object                  | no     | "Test-Cls--of--2System-Int32,System-Int32": a comma, of any type arguments |
-        // | own [GType]            | Outer<T>.Cls<U>      | Object                  | no     | "Test-Outer--of--1+Cls--of--1System-Int32,System-Int32" |
-        // | own [GType]            | Outer<T, U>.Cls      | Object                  | no     | a comma too |
-        // | own [GType("TestCls")] | Cls<T, U>            | Object                  | yes    | its first type arguments are registered by the name (others fail) |
-        // | inherited (abstract)   | none                 | Base                    | yes    | registered as "Test-Cls", by its own Type.ToString() |
-        // | inherited (abstract)   | Cls<T>               | Base                    | yes    | as of its own [GType] |
-        // | inherited (abstract)   | Cls<T, U>            | Base                    | no     | as of its own [GType]: a comma |
-        // | own [GType]            | none                 | G<int>                  | yes    | the parent is registered first, as "Test-G--of--1System-Int32" |
-        // | own [GType]            | none                 | G2<int, string>         | no     | the parent's name has a comma |
-        // | own [GType]            | none                 | G<Dictionary<int, int>> | no     | the parent's name has a comma, of its type argument's |
-        // | own [GType]            | none                 | G<int[,]>               | no     | the parent's name has a comma: "...System-Int32," |
-        // | own [GType]            | none                 | Named ([GType("a b")])  | no     | the parent's name is rejected |
-        // | own [GType]            | none                 | N2<int, string> (named) | yes    | the parent is registered by its name |
-        // | own [GType]            | none                 | P<int, int> (inherited) | no     | the parent's name, of its Type.ToString(), has a comma |
-        // | own [GType]            | none                 | G<int*[]>               | no     | the parent's name: "...System-Int32*--Array--" |
-        // | own [GType]            | none                 | G<delegate*<void>[]>    | no     | the parent's name: "...System-Void()--Array--" |
-        // | own [GType]            | none                 | G<(int, int)>           | no     | the parent's name, of ValueTuple`2, has a comma |
-        // | own [GType]            | none                 | G<int?>                 | yes    | "Test-G--of--1System-Nullable--of--1System-Int32" |
-        // | own [GType]            | Cls<T>               | G<T>                    | yes    | the parent of Cls<int> is G<int> |
-        // | own [GType]            | none                 | MidNamed : Named2 ([GType("TestNamed2")]) | no | MidNamed inherits the name, registered already (GI1109) |
-        // | own [GType]            | none                 | MidProxy : InitiallyUnowned | no | MidProxy has no GType of its own (GI1109) |
-        // | own [GType]            | none                 | MidProxyG<int> : InitiallyUnowned | yes | a generic class without [GType] of a proxy is mapped to its GType |
-        // | own [GType]            | none                 | Outer<int>.MidNested : InitiallyUnowned | yes | the same, of a class nested in a generic one |
-        // | own [GType]            | none                 | GM<int> : MidProxy      | no     | the runtime finds no GType of MidProxy, the generic class's parent |
-        //
-        // (registering the GType may fail by other reasons, which other rules
-        // report: e.g. a name of GLib's, GI1104, or an interface defined in
-        // C#, GI1108)
-        //
-        // (the other dimensions: the body, the accessibility of the
-        // constructors, sealed and abstract, are those of the tests above)
-        static readonly object[][] parameterlessConstructorByGTypeName =
-        [
-            ["OwnNoArguments", "[GType] partial class Cls : Object { BODY }", true],
-            ["OwnNameNotValid", "[GType] partial class Clä : Object { BODY }", false],
-            ["OwnNamed", "[GType(\"TestCls\")] partial class Cls : Object { BODY }", true],
-            ["OwnNamedNotValid", "[GType(\"a b\")] partial class Cls : Object { BODY }", false],
-            ["OwnOneArgument", "[GType] partial class Cls<T> : Object { BODY }", true],
-            [
-                "OwnInGenericClass",
-                "partial class Outer<T> { [GType] public partial class Cls : Object { BODY } }",
-                true,
-            ],
-            ["OwnTwoArguments", "[GType] partial class Cls<T, U> : Object { BODY }", false],
-            [
-                "OwnGenericInGenericClass",
-                "partial class Outer<T> { [GType] public partial class Cls<U> : Object { BODY } }",
-                false,
-            ],
-            [
-                "OwnInClassWithTwoArguments",
-                "partial class Outer<T, U> { [GType] public partial class Cls : Object { BODY } }",
-                false,
-            ],
-            [
-                "OwnNamedTwoArguments",
-                "[GType(\"TestCls\")] partial class Cls<T, U> : Object { BODY }",
-                true,
-            ],
-            ["InheritedNoArguments", "abstract class Cls : Base { ABSTRACT }", true],
-            ["InheritedOneArgument", "abstract class Cls<T> : Base { ABSTRACT }", true],
-            ["InheritedTwoArguments", "abstract class Cls<T, U> : Base { ABSTRACT }", false],
-            ["ParentOneArgument", "[GType] partial class Cls : G<int> { BODY }", true],
-            ["ParentTwoArguments", "[GType] partial class Cls : G2<int, string> { BODY }", false],
-            [
-                "ParentArgumentWithTwoArguments",
-                "[GType] partial class Cls : G<System.Collections.Generic.Dictionary<int, int>> { BODY }",
-                false,
-            ],
-            ["ParentArgumentArray", "[GType] partial class Cls : G<int[,]> { BODY }", false],
-            ["ParentNameNotValid", "[GType] partial class Cls : Named { BODY }", false],
-            [
-                "ParentNamedTwoArguments",
-                "[GType] partial class Cls : N2<int, string> { BODY }",
-                true,
-            ],
-            [
-                "ParentInheritedTwoArguments",
-                "[GType] partial class Cls : P<int, int> { BODY }",
-                false,
-            ],
-            [
-                "ParentArgumentPointer",
-                "[GType] unsafe partial class Cls : G<int*[]> { BODY }",
-                false,
-            ],
-            [
-                "ParentArgumentFunctionPointer",
-                "[GType] unsafe partial class Cls : G<delegate*<void>[]> { BODY }",
-                false,
-            ],
-            ["ParentArgumentTuple", "[GType] partial class Cls : G<(int, int)> { BODY }", false],
-            ["ParentArgumentNullable", "[GType] partial class Cls : G<int?> { BODY }", true],
-            ["ParentOfTypeParameter", "[GType] partial class Cls<T> : G<T> { BODY }", true],
-            ["ParentWithoutGTypeOfNamed", "[GType] partial class Cls : MidNamed { BODY }", false],
-            ["ParentWithoutGTypeOfProxy", "[GType] partial class Cls : MidProxy { BODY }", false],
-            [
-                "ParentGenericWithoutGTypeOfProxy",
-                "[GType] partial class Cls : MidProxyG<int> { BODY }",
-                true,
-            ],
-            [
-                "ParentNestedInGenericWithoutGTypeOfProxy",
-                "[GType] partial class Cls : Outer2<int>.MidNested { BODY }",
-                true,
-            ],
-            [
-                "ParentGenericWithoutGTypeOfNotProxy",
-                "[GType] partial class Cls : GM<int> { BODY }",
-                false,
-            ],
-        ];
-
-        [TestCaseSource(nameof(parameterlessConstructorByGTypeName))]
-        public void TestParameterlessConstructorByGTypeName(string row, string cls, bool expected)
-        {
-            const string parents = """
-                [GType]
-                partial class G<T> : Object
-                {
-                    protected G(PropertyValues values) : base(values) { }
-
-                    public G(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                [GType]
-                partial class G2<T, U> : Object
-                {
-                    protected G2(PropertyValues values) : base(values) { }
-
-                    public G2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                [GType("TestN2")]
-                partial class N2<T, U> : Object
-                {
-                    protected N2(PropertyValues values) : base(values) { }
-
-                    public N2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                [GType("a b")]
-                partial class Named : Object
-                {
-                    protected Named(PropertyValues values) : base(values) { }
-
-                    public Named(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                [GType]
-                abstract partial class Base : Object
-                {
-                    protected Base(PropertyValues values) : base(values) { }
-
-                    public Base(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                [GType("TestNamed2")]
-                partial class Named2 : Object
-                {
-                    protected Named2(PropertyValues values) : base(values) { }
-
-                    public Named2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                class MidNamed : Named2
-                {
-                    protected MidNamed(PropertyValues values) : base(values) { }
-
-                    public MidNamed(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                class MidProxy : InitiallyUnowned
-                {
-                    protected MidProxy(PropertyValues values) : base(values) { }
-
-                    public MidProxy(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                class MidProxyG<T> : InitiallyUnowned
-                {
-                    protected MidProxyG(PropertyValues values) : base(values) { }
-
-                    public MidProxyG(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                class Outer2<T>
-                {
-                    public class MidNested : InitiallyUnowned
-                    {
-                        protected MidNested(PropertyValues values) : base(values) { }
-
-                        public MidNested(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
-                }
-
-                class GM<T> : MidProxy
-                {
-                    protected GM(PropertyValues values) : base(values) { }
-
-                    public GM(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-
-                abstract class P<T, U> : Base
-                {
-                    protected P(PropertyValues values) : base(values) { }
-
-                    public P(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                }
-                """;
-            var name = cls.Contains("Clä", StringComparison.Ordinal) ? "Clä" : "Cls";
-            var body = $$"""
-                public int X { get; set; }
-
-                public {{name}}() : base(PropertyValues.Empty)
-                {
-                    X = 1;
-                }
-
-                public {{name}}(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                """;
-            var source = cls.Replace("BODY", body, StringComparison.Ordinal)
-                .Replace(
-                    "ABSTRACT",
-                    body.Replace(
-                        $"public {name}()",
-                        $"protected {name}()",
-                        StringComparison.Ordinal
-                    ),
-                    StringComparison.Ordinal
-                );
-            var diagnostics = Run(
-                Usings
-                    + "using Object = GISharp.Lib.GObject.Object;\n"
-                    + "namespace Test {\n"
-                    + parents
-                    + "\n"
-                    + source
-                    + "\n}\n"
-            );
-            // (of source that compiles, but for unsafe code, of a pointer,
-            // which the test's compilation doesn't allow)
-            Assert.That(
-                diagnostics.Where(x =>
-                    x.StartsWith("CS", StringComparison.Ordinal)
-                    && !x.StartsWith("CS0227:", StringComparison.Ordinal)
-                ),
-                Is.Empty,
-                row
-            );
-            Assert.That(
-                Of(diagnostics, "GI1110"),
-                Is.EqualTo(expected ? new[] { $"{name}: GI1110" } : []),
-                row + "\n" + string.Join("\n", diagnostics)
-            );
-        }
-
-        [Test]
-        public void TestParameterlessConstructorWithoutBody()
-        {
-            // (empty, chaining only, with parameters, a proxy, static, the
-            // generated one, and a class without [GType] of its own: GI1101)
-            var diagnostics = Run(
-                Usings
-                    + """
-                    [GType]
-                    sealed partial class Empty : GISharp.Lib.GObject.Object
-                    {
-                        public Empty() : base(PropertyValues.Empty) { }
-                    }
-
-                    [GType]
-                    sealed partial class NoEffect : GISharp.Lib.GObject.Object
-                    {
-                        public NoEffect() : base(PropertyValues.Empty)
-                        {
-                            ;
-                            { }
-                            int unused;
-                            static void F() { }
-                            L:
-                            ;
-                            return;
-                        }
-                    }
-
-
-                    [GType]
-                    abstract partial class Abstract : GISharp.Lib.GObject.Object
-                    {
-                    }
-
-                    sealed class Inherited : Abstract
-                    {
-                        public int X { get; set; }
-
-                        public Inherited()
-                        {
-                            X = 2;
-                        }
-                    }
-
-                    [GType]
-                    sealed partial class Chained : GISharp.Lib.GObject.Object
-                    {
-                        public Chained() : this(1) { }
-
-                        public Chained(int x) : base(PropertyValues.Empty)
-                        {
-                            X = x;
-                        }
-
-                        public int X { get; set; }
-
-                        static Chained()
-                        {
-                            System.Console.WriteLine();
-                        }
-                    }
-
-                    [GType]
-                    sealed partial class Generated : GISharp.Lib.GObject.Object
-                    {
-                    }
-
-                    // (generic and sealed, with an internal constructor for a
-                    // handle: GLib can't call it, and there is no subclass)
-                    [GType]
-                    sealed partial class SealedInternalGeneric<T> : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public SealedInternalGeneric() : base(PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-
-                        internal SealedInternalGeneric(IntPtr handle, Transfer ownership)
-                            : base(handle, ownership) { }
-                    }
-
-                    // (generic, with a private constructor for a handle: GLib
-                    // can't call it, nor can a subclass)
-                    [GType]
-                    partial class PrivateHandleGeneric<T> : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public PrivateHandleGeneric() : base(PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-
-                        private PrivateHandleGeneric(IntPtr handle, Transfer ownership)
-                            : base(handle, ownership) { }
-                    }
-
-                    // (generic, without a constructor for a handle: GLib
-                    // creates no object of it, or of a subclass)
-                    [GType]
-                    partial class NoHandleGeneric<T> : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public NoHandleGeneric() : base(PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-                    }
-
-                    [GType("TestProxyWithBody", IsProxyForUnmanagedType = true)]
-                    class Proxy : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public Proxy() : base(PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-
-                        public Proxy(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
-                    """
-            );
-            Assert.That(Of(diagnostics, "GI1110"), Is.Empty, string.Join("\n", diagnostics));
         }
     }
 }
