@@ -41,7 +41,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor NotPartial = new(
             "GI1001",
             "A class defined in C# with [GType] must be partial",
-            "The class '{0}' (and any class that it is nested in) must be partial, and not file-local, so that its constructor for an object that GLib creates, its ConstructProperties and the code that sets and gets its properties are generated",
+            "The class '{0}' (and any class that it is nested in) must be partial, and not file-local, so that its members for GLib are generated: its ConstructProperties, the code that sets and gets its properties, and the constructors that it needs",
             "Usage",
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -59,7 +59,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor NoParentConstructor = new(
             "GI1003",
             "The parent of a class defined in C# with [GType] has no constructor for the generated ones",
-            "Constructors of '{0}' are not generated: its parent '{1}' has none that they can call (accessible constructors for a handle and for PropertyValues, which are generated for a partial class defined in C# without a primary constructor)",
+            "Constructors of '{0}' are not generated: its parent '{1}' has no accessible constructors for a handle and for PropertyValues that they can call",
             "Usage",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -382,6 +382,21 @@ namespace GISharp.Analyzers
                     );
                 }
             }
+            // (every other constructor must call its primary constructor:
+            // none is generated; also with GI1001, which partial doesn't fix)
+            var primary = HasPrimaryConstructor(type);
+            if (primary)
+            {
+                // (also for an abstract class: without its generated
+                // constructors, a subclass has none to chain to)
+                diagnostics?.Add(
+                    Diagnostic.Create(
+                        PrimaryConstructor,
+                        type.Locations.FirstOrDefault(),
+                        type.Name
+                    )
+                );
+            }
             if (!IsPartial(type))
             {
                 // (an error even with a constructor for a handle, with which
@@ -403,21 +418,6 @@ namespace GISharp.Analyzers
                 type.GetMembers("ConstructProperties").Length > 0
                 || type.Name == "ConstructProperties";
 
-            // (every other constructor must call its primary constructor:
-            // none is generated)
-            var primary = HasPrimaryConstructor(type);
-            if (primary)
-            {
-                // (also for an abstract class: without its generated
-                // constructors, a subclass has none to chain to)
-                diagnostics?.Add(
-                    Diagnostic.Create(
-                        PrimaryConstructor,
-                        type.Locations.FirstOrDefault(),
-                        type.Name
-                    )
-                );
-            }
             var generateHandleConstructor = !primary && !hasHandleConstructor;
             var generateConstructors = !primary;
             var parent = type.BaseType!;

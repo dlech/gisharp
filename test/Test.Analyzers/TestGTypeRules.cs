@@ -250,7 +250,7 @@ namespace GISharp.Test.Analyzers
             Assert.That(
                 diagnostics,
                 Is.EquivalentTo(
-                    new[] { "GI1001", "GI1102", "GI1005", "GI1102", "GI1001", "GI1102" }
+                    new[] { "GI1001", "GI1102", "GI1005", "GI1102", "GI1001", "GI1004", "GI1102" }
                 )
             );
         }
