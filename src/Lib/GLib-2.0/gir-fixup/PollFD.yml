@@ -1,0 +1,8 @@
+
+### PollFD ###
+
+# GPollFD's fd is a gint64 on 64-bit Windows and a gint elsewhere, so its
+# layout depends on the platform: the fields are written by hand instead
+# (see PollFD.cs)
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:record[@name='PollFD']/gi:field

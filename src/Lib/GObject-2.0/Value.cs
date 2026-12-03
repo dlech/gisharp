@@ -929,6 +929,11 @@ namespace GISharp.Lib.GObject
                     // nothing, e.g. a GtkTextIter)
                     var ret = RuntimeHelpers.GetUninitializedObject(managedType);
                     var size = RuntimeHelpers.SizeOf(managedType.TypeHandle);
+                    if (managedType == typeof(PollFD))
+                    {
+                        // (8 bytes in C outside 64-bit Windows: see PollFD)
+                        size = OperatingSystem.IsWindows() && IntPtr.Size == 8 ? 16 : 8;
+                    }
                     var handle = GCHandle.Alloc(ret, GCHandleType.Pinned);
                     try
                     {

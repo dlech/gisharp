@@ -361,25 +361,6 @@ namespace GISharp.Lib.GLib
         /* <type name="gint" type="gint" /> */
         /* transfer-ownership:none direction:in */
         int timeout);
-        static partial void CheckPollArgs(System.ReadOnlySpan<GISharp.Lib.GLib.PollFD> fds, int timeout = -1);
-
-        /// <include file="MainContext.xmldoc" path="declaration/member[@name='MainContext.Poll(System.ReadOnlySpan&lt;GISharp.Lib.GLib.PollFD&gt;,int)']/*" />
-        [GISharp.Runtime.SinceAttribute("2.20")]
-        public static int Poll(System.ReadOnlySpan<GISharp.Lib.GLib.PollFD> fds, int timeout = -1)
-        {
-            fixed (GISharp.Lib.GLib.PollFD* fdsData_ = fds)
-            {
-                CheckPollArgs(fds, timeout);
-                var fds_ = (GISharp.Lib.GLib.PollFD*)fdsData_;
-                var nfds_ = (uint)fds.Length;
-                var timeout_ = (int)timeout;
-                var ret_ = g_poll(fds_,nfds_,timeout_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = (int)ret_;
-                return ret;
-            }
-        }
-
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
@@ -541,25 +522,6 @@ namespace GISharp.Lib.GLib
         /* <type name="gint" type="gint" /> */
         /* transfer-ownership:none direction:in */
         int nFds);
-        partial void CheckCheckArgs(int maxPriority, System.ReadOnlySpan<GISharp.Lib.GLib.PollFD> fds);
-
-        /// <include file="MainContext.xmldoc" path="declaration/member[@name='MainContext.Check(int,System.ReadOnlySpan&lt;GISharp.Lib.GLib.PollFD&gt;)']/*" />
-        public bool Check(int maxPriority, System.ReadOnlySpan<GISharp.Lib.GLib.PollFD> fds)
-        {
-            fixed (GISharp.Lib.GLib.PollFD* fdsData_ = fds)
-            {
-                CheckCheckArgs(maxPriority, fds);
-                var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
-                var maxPriority_ = (int)maxPriority;
-                var fds_ = (GISharp.Lib.GLib.PollFD*)fdsData_;
-                var nFds_ = (int)fds.Length;
-                var ret_ = g_main_context_check(context_,maxPriority_,fds_,nFds_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
-                System.GC.KeepAlive(this);
-                return ret;
-            }
-        }
 
         /// <summary>
         /// Dispatches all pending sources.
@@ -1153,27 +1115,6 @@ namespace GISharp.Lib.GLib
         /* <type name="gint" type="gint" /> */
         /* transfer-ownership:none direction:in */
         int nFds);
-        partial void CheckQueryArgs(int maxPriority);
-
-        /// <include file="MainContext.xmldoc" path="declaration/member[@name='MainContext.Query(int,int,System.Span&lt;GISharp.Lib.GLib.PollFD&gt;)']/*" />
-        public int Query(int maxPriority, out int timeout, System.Span<GISharp.Lib.GLib.PollFD> fds)
-        {
-            fixed (GISharp.Lib.GLib.PollFD* fdsData_ = fds)
-            {
-                CheckQueryArgs(maxPriority);
-                var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
-                var maxPriority_ = (int)maxPriority;
-                var fds_ = (GISharp.Lib.GLib.PollFD*)fdsData_;
-                var nFds_ = (int)fds.Length;
-                int timeout_;
-                var ret_ = g_main_context_query(context_,maxPriority_,&timeout_,fds_,nFds_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                timeout = (int)timeout_;
-                var ret = (int)ret_;
-                System.GC.KeepAlive(this);
-                return ret;
-            }
-        }
 
         /// <summary>
         /// Increases the reference count on a [struct@GLib.MainContext] object by one.

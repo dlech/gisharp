@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2015-2021 David Lechner <david@lechnology.com>
 
+using System;
+using System.IO.Pipes;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using GISharp.Lib.GLib;
@@ -203,6 +206,53 @@ namespace GISharp.Test.GLib
             }
 
             Assert.That(invokedOnMainThread, Is.True);
+        }
+
+        [Test]
+        public unsafe void TestQueryAndCheck()
+        {
+            Assume.That(!OperatingSystem.IsWindows());
+
+            // a pipe with something to read, added to the context besides its
+            // wakeup fd, so that Query() fills two elements
+            using var pipe = new AnonymousPipeServerStream(PipeDirection.Out);
+            pipe.WriteByte(1);
+            pipe.Flush();
+            var readFd = (long)pipe.ClientSafePipeHandle.DangerousGetHandle();
+
+            // (GLib keeps the pointer, so in memory that doesn't move)
+            var added = (PollFD*)NativeMemory.AllocZeroed((nuint)sizeof(PollFD));
+            *added = new PollFD(readFd, IOCondition.In);
+            using var context = new MainContext();
+            Assume.That(context.Acquire(), Is.True);
+            context.AddPoll(ref *added);
+            try
+            {
+                context.TryPrepare(out var priority);
+                var fds = new PollFD[8];
+                var n = context.Query(priority, out _, fds);
+
+                Assert.That(n, Is.EqualTo(2));
+                for (var k = 0; k < n; k++)
+                {
+                    Assert.That(fds[k].Events.HasFlag(IOCondition.In), Is.True, $"element {k}");
+                }
+                var i = System.Array.FindIndex(fds, 0, n, x => x.Fd == readFd);
+                Assert.That(i, Is.Not.Negative);
+
+                Assert.That(MainContext.Poll(fds.AsSpan(0, n), 0), Is.Positive);
+                Assert.That(fds[i].Revents, Is.EqualTo(IOCondition.In));
+
+                // (Check() gives the results to the added struct)
+                context.Check(priority, fds.AsSpan(0, n));
+                Assert.That(added->Revents, Is.EqualTo(IOCondition.In));
+            }
+            finally
+            {
+                context.RemovePoll(ref *added);
+                context.Release();
+                NativeMemory.Free(added);
+            }
         }
 
         static PollFD testPollFD;

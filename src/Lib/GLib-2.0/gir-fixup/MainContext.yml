@@ -72,3 +72,14 @@
   name: gs:default
   value: -1
   xpath: gi:repository/gi:namespace/gi:record[@name='MainContext']/gi:function[@name='poll']/gi:parameters/gi:parameter[@name="timeout"]
+
+# functions with an array of GPollFD: its stride depends on the platform (see
+# MainContext.cs)
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='MainContext']/gi:function[@name='poll']
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='MainContext']/gi:method[@name='check' or @name='query']
