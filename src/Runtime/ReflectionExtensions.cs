@@ -74,16 +74,66 @@ namespace GISharp.Runtime
         /// </remarks>
         public static string? TryGetGPropertyName(this PropertyInfo info)
         {
-            var propAttr = info.GetCustomAttribute<GPropertyAttribute>(true);
-            if (propAttr is null)
+            // GLib overrides an interface's GObject property, or else the
+            // parent's, by its name (with its ParamSpec): the name is that
+            // one's, not of this property's own [GProperty]
+            var interfaceProperty = info.TryGetMatchingInterfacePropertyInfo();
+            if (
+                interfaceProperty?.GetCustomAttribute<GPropertyAttribute>()
+                is GPropertyAttribute interfaceAttribute
+            )
             {
-                propAttr = info.TryGetMatchingInterfacePropertyInfo()
-                    ?.GetCustomAttribute<GPropertyAttribute>();
+                return (interfaceAttribute.Name ?? interfaceProperty.Name).Replace('_', '-');
             }
-            var name = propAttr?.Name
-                ?? info.TryGetMatchingInterfacePropertyInfo()?.Name
+            if (
+                info.TryGetOverriddenProperty() is PropertyInfo overridden
+                && overridden.GetCustomAttribute<GPropertyAttribute>(true) is not null
+            )
+            {
+                return overridden.TryGetGPropertyName();
+            }
+            var name = info.GetCustomAttribute<GPropertyAttribute>(true)?.Name
+                ?? interfaceProperty?.Name
                 ?? info.Name;
             return name.Replace('_', '-');
+        }
+
+        // the property of a parent that the property overrides (the nearest
+        // one), or null
+        static PropertyInfo? TryGetOverriddenProperty(this PropertyInfo info)
+        {
+            var accessor = info.GetAccessors(true)[0];
+            var root = accessor.GetBaseDefinition();
+            if (root.DeclaringType == accessor.DeclaringType)
+            {
+                return null;
+            }
+            for (var type = info.DeclaringType?.BaseType; type is not null; type = type.BaseType)
+            {
+                foreach (
+                    var property in type.GetProperties(
+                        BindingFlags.Public
+                            | BindingFlags.NonPublic
+                            | BindingFlags.Instance
+                            | BindingFlags.DeclaredOnly
+                    )
+                )
+                {
+                    if (
+                        property
+                            .GetAccessors(true)
+                            .Select(x => x.GetBaseDefinition())
+                            .Any(x =>
+                                x.DeclaringType == root.DeclaringType
+                                && x.HasSameMetadataDefinitionAs(root)
+                            )
+                    )
+                    {
+                        return property;
+                    }
+                }
+            }
+            return null;
         }
     }
 }

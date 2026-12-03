@@ -662,8 +662,10 @@ namespace GISharp.Test.GObject
             // ComponentModel attributes are ignored on overridden properties though,
             // so setting DefaultValueAttribute here will not have an effect on
             // the default value as far as the GObject type system is concerned.
+#pragma warning disable GI1213 // (of no effect: what the test checks)
             [DefaultValue(!BoolValuePropertyDefaultValue)]
             public override bool BoolValue { get; set; } = !BoolValuePropertyDefaultValue;
+#pragma warning restore GI1213
 
             public static new TestObjectPropertiesSubclass New()
             {

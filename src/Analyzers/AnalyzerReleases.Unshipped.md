@@ -28,7 +28,8 @@ GI1209  | Usage | Error    | GTypeRulesAnalyzer
 GI1210  | Usage | Error    | GTypeRulesAnalyzer
 GI1212  | Usage | Error    | GTypeRulesAnalyzer
 GI1109  | Usage | Error    | GTypeRulesAnalyzer
-GI1213  | Usage | Error    | GTypeRulesAnalyzer
+GI1213  | Usage | Warning  | GTypeRulesAnalyzer
 GI1214  | Usage | Error    | GTypeRulesAnalyzer
+GI1215  | Usage | Warning  | GTypeRulesAnalyzer
 GI1301  | Usage | Warning  | ObjectUsageAnalyzer
 GI1302  | Usage | Warning  | ObjectUsageAnalyzer

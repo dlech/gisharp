@@ -4677,45 +4677,283 @@ namespace GISharp.Test.Analyzers
             Assert.That(diagnostics, Is.Empty, string.Join("\n", diagnostics));
         }
 
-        [Test]
-        public void TestOverrideName()
+        // GI1213: what an override or implementation of a GObject property
+        // gives that has no effect: GLib overrides that property (the
+        // original) by its name, with its ParamSpec (of the class or GType
+        // interface that registers it), so its own name, Construct and
+        // [DefaultValue] have none (one diagnostic of each, at the
+        // attribute). A.P is "p", Construct Yes; IBar.Q is "bar_q",
+        // Construct Yes.
+        //
+        // | Cls's member                                         | GI1213 |
+        // |------------------------------------------------------|--------|
+        // | override P, no attribute                             | none |
+        // | [GProperty] override P                               | none |
+        // | [GProperty("p")] override P                          | none |
+        // | [GProperty("x")] override P                          | name x (p) |
+        // | [GProperty(Construct = Yes)] override P              | none |
+        // | [GProperty(Construct = No)] override P               | Construct No (Yes) |
+        // | [GProperty(Construct = (GPropertyConstruct)3)]       | Construct (GPropertyConstruct)3 (Yes), no GI1215 |
+        // | [DefaultValue(1)] override P                         | DefaultValue |
+        // | [GProperty("x", Construct = Only), DefaultValue(1)]  | name, Construct, DefaultValue |
+        // | [GProperty("x")] override of Mid.P, of A.P           | name x (p), of Mid.P; Construct of A.P's |
+        // | [GProperty(Construct = No)] override of Mid.P        | Construct No (Yes: A.P's, the root's) |
+        // | [GProperty("x")] Q, implements IBar.Q                | name x (bar-q) |
+        // | [GProperty("bar-q")] Q (canonical: the same)         | none |
+        // | [GProperty] IBar.Q (explicit)                        | none |
+        // | [GProperty(Construct = No)] IBar.Q (explicit)        | Construct No (Yes) |
+        // | [DefaultValue(1)] Q, implements IBar.Q               | DefaultValue |
+        // | [GProperty("x", Construct = Yes), DefaultValue(1)] R | none: no original |
+        static readonly object[][] overrideNoEffectCases =
+        [
+            ["None", "A", "", "public override int P { get; set; }", ""],
+            ["Bare", "A", "", "[GProperty] public override int P { get; set; }", ""],
+            ["SameName", "A", "", "[GProperty(\"p\")] public override int P { get; set; }", ""],
+            [
+                "Name",
+                "A",
+                "",
+                "[GProperty(\"x\")] public override int P { get; set; }",
+                "name x A.P p",
+            ],
+            [
+                "SameConstruct",
+                "A",
+                "",
+                "[GProperty(Construct = GPropertyConstruct.Yes)] public override int P { get; set; }",
+                "",
+            ],
+            [
+                "Construct",
+                "A",
+                "",
+                "[GProperty(Construct = GPropertyConstruct.No)] public override int P { get; set; }",
+                "Construct No A.P Yes",
+            ],
+            [
+                "OtherConstruct",
+                "A",
+                "",
+                "[GProperty(Construct = (GPropertyConstruct)3)] public override int P { get; set; }",
+                "Construct (GPropertyConstruct)3 A.P Yes",
+            ],
+            [
+                "DefaultValue",
+                "A",
+                "",
+                "[DefaultValue(1)] public override int P { get; set; }",
+                "DefaultValue A.P",
+            ],
+            [
+                "All",
+                "A",
+                "",
+                "[GProperty(\"x\", Construct = GPropertyConstruct.Only), DefaultValue(1)] public override int P { get; set; }",
+                "name x A.P p; Construct Only A.P Yes; DefaultValue A.P",
+            ],
+            [
+                "OfOverride",
+                "Mid",
+                "",
+                "[GProperty(\"x\")] public override int P { get; set; }",
+                "name x Mid.P p",
+            ],
+            [
+                "ConstructOfOverride",
+                "Mid",
+                "",
+                "[GProperty(Construct = GPropertyConstruct.No)] public override int P { get; set; }",
+                "Construct No Mid.P Yes",
+            ],
+            [
+                "InterfaceName",
+                "Object",
+                ", IBar",
+                "[GProperty(\"x\")] public int Q { get; set; }",
+                "name x IBar.Q bar-q",
+            ],
+            [
+                "InterfaceSameName",
+                "Object",
+                ", IBar",
+                "[GProperty(\"bar-q\")] public int Q { get; set; }",
+                "",
+            ],
+            ["ExplicitBare", "Object", ", IBar", "[GProperty] int IBar.Q { get; set; }", ""],
+            [
+                "ExplicitConstruct",
+                "Object",
+                ", IBar",
+                "[GProperty(Construct = GPropertyConstruct.No)] int IBar.Q { get; set; }",
+                "Construct No IBar.Q Yes",
+            ],
+            [
+                "InterfaceDefaultValue",
+                "Object",
+                ", IBar",
+                "[DefaultValue(1)] public int Q { get; set; }",
+                "DefaultValue IBar.Q",
+            ],
+            [
+                "NoOriginal",
+                "Object",
+                "",
+                "[GProperty(\"x\", Construct = GPropertyConstruct.Yes), DefaultValue(1)] public int R { get; set; }",
+                "",
+            ],
+        ];
+
+        [TestCaseSource(nameof(overrideNoEffectCases))]
+        public void TestOverrideNoEffect(
+            string row,
+            string parent,
+            string interfaces,
+            string member,
+            string expected
+        )
         {
-            // (its own [GProperty] wins: GLib overrides the property by it)
             var diagnostics = Run(
                 Usings
-                    + """
+                    + $$"""
+                    [GType("Bar", IsProxyForUnmanagedType = true)]
+                    interface IBar
+                    {
+                        [GProperty("bar_q", Construct = GPropertyConstruct.Yes)]
+                        int Q { get; set; }
+                    }
+
                     [GType]
                     partial class A : GISharp.Lib.GObject.Object
                     {
-                        [GProperty("my-value")]
-                        public virtual int MyValue { get; set; }
-
-                        [GProperty("other")]
-                        public virtual int Other { get; set; }
+                        [GProperty("p", Construct = GPropertyConstruct.Yes)]
+                        public virtual int P { get; set; }
                     }
 
                     [GType]
-                    sealed partial class B : A, GISharp.Lib.Gio.IAction
+                    partial class Mid : A
                     {
-                        [GProperty]
-                        public override int MyValue { get; set; }
+                        public override int P { get; set; }
+                    }
 
-                        [GProperty("other")]
-                        public override int Other { get; set; }
-
-                        [GProperty]
-                        public bool Enabled => true;
+                    [GType]
+                    sealed partial class Cls : {{(
+                        parent == "Object" ? "GISharp.Lib.GObject.Object" : parent
+                    )}}{{interfaces}}
+                    {
+                        {{member}}
                     }
                     """
             );
+            var actual = diagnostics
+                .Where(x => x.StartsWith("GI1213:", StringComparison.Ordinal))
+                .Select(x =>
+                {
+                    var quoted = x.Split('\'');
+                    return x.StartsWith("GI1213: The name", StringComparison.Ordinal)
+                            ? $"name {quoted[1]} {quoted[7]} {quoted[9]}"
+                        : x.StartsWith("GI1213: The Construct", StringComparison.Ordinal)
+                            ? $"Construct {x.Split('(', 2)[1].Split(") that")[0]} {quoted[5]} {x.Split("(Construct ")[1].TrimEnd(')')}"
+                        : $"DefaultValue {quoted[5]}";
+                });
             Assert.That(
-                diagnostics
-                    .Where(x => x.StartsWith("GI1213", StringComparison.Ordinal))
-                    .Select(x =>
-                        x.Split('\'')[1] + ": " + x.Split('\'')[3] + " " + x.Split('\'')[7]
-                    ),
-                Is.EquivalentTo(new[] { "MyValue: MyValue my-value", "Enabled: Enabled enabled" }),
-                string.Join("\n", diagnostics)
+                string.Join("; ", actual),
+                Is.EqualTo(expected),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+            // (not GI1215 of what GI1213 reports)
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("GI1215", StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+        }
+
+        // GI1215: a [DefaultValue] or Construct that the runtime doesn't take,
+        // of a property that registers its own ParamSpec: a [DefaultValue] of
+        // a pointer, GType, boxed type or object, whose ParamSpec has no
+        // default value (GI1214 checks the others); a Construct other than
+        // No, Yes or Only, of which the runtime makes no construct property.
+        //
+        // | member                                              | GI1215 |
+        // |-----------------------------------------------------|--------|
+        // | [DefaultValue(null)] IntPtr                         | a pointer |
+        // | [DefaultValue(null)] GType                          | a GType |
+        // | [DefaultValue(null)] Object?                        | an object |
+        // | [DefaultValue(1)] int                               | none |
+        // | int, no [DefaultValue]; IntPtr, no [DefaultValue]   | none |
+        // | Construct = No / Yes / Only                         | none |
+        // | Construct = (GPropertyConstruct)3                   | Construct (GPropertyConstruct)3 |
+        // | Construct = (GPropertyConstruct)(-1)                | Construct (GPropertyConstruct)-1 |
+        static readonly object[][] noEffectCases =
+        [
+            [
+                "Pointer",
+                "[GProperty, DefaultValue((object?)null)] public IntPtr V { get; set; }",
+                "DefaultValue a pointer",
+            ],
+            [
+                "GType",
+                "[GProperty, DefaultValue((object?)null)] public GType V { get; set; }",
+                "DefaultValue a GType",
+            ],
+            [
+                "Object",
+                "[GProperty, DefaultValue((object?)null)] public GISharp.Lib.GObject.Object? V { get; set; }",
+                "DefaultValue an object",
+            ],
+            ["Int", "[GProperty, DefaultValue(1)] public int V { get; set; }", ""],
+            [
+                "None",
+                "[GProperty] public int V { get; set; } [GProperty] public IntPtr W { get; set; }",
+                "",
+            ],
+            ["No", "[GProperty(Construct = GPropertyConstruct.No)] public int V { get; set; }", ""],
+            [
+                "Yes",
+                "[GProperty(Construct = GPropertyConstruct.Yes)] public int V { get; set; }",
+                "",
+            ],
+            [
+                "Only",
+                "[GProperty(Construct = GPropertyConstruct.Only)] public int V { get; set; }",
+                "",
+            ],
+            [
+                "Other",
+                "[GProperty(Construct = (GPropertyConstruct)3)] public int V { get; set; }",
+                "Construct (GPropertyConstruct)3",
+            ],
+            [
+                "Negative",
+                "[GProperty(Construct = (GPropertyConstruct)(-1))] public int V { get; set; }",
+                "Construct (GPropertyConstruct)-1",
+            ],
+        ];
+
+        [TestCaseSource(nameof(noEffectCases))]
+        public void TestNoEffect(string row, string member, string expected)
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    [GType]
+                    sealed partial class Cls : GISharp.Lib.GObject.Object
+                    {
+                        {{member}}
+                    }
+                    """
+            );
+            var actual = diagnostics
+                .Where(x => x.StartsWith("GI1215:", StringComparison.Ordinal))
+                .Select(x =>
+                    x.StartsWith("GI1215: The [DefaultValue]", StringComparison.Ordinal)
+                        ? "DefaultValue " + x.Split("the ParamSpec of ")[1].Split(',')[0]
+                        : "Construct " + x.Split('(', 2)[1].Split(") that")[0]
+                );
+            Assert.That(
+                string.Join("; ", actual),
+                Is.EqualTo(expected),
+                row + "\n" + string.Join("\n", diagnostics)
             );
         }
 
@@ -4781,7 +5019,7 @@ namespace GISharp.Test.Analyzers
                         public virtual bool Enabled => true;
                     }
 
-                    // (by another name)
+                    // (a bare [GProperty]: of the interface's name, as B's)
                     [GType]
                     sealed partial class D : C
                     {
@@ -4792,7 +5030,7 @@ namespace GISharp.Test.Analyzers
             );
             Assert.That(
                 Of(diagnostics, "GI1212", "GI1213"),
-                Is.EqualTo(new[] { "Enabled: GI1213" }),
+                Is.Empty,
                 string.Join("\n", diagnostics)
             );
         }

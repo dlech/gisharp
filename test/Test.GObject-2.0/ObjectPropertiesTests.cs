@@ -126,6 +126,23 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestOverrideWithOwnName()
+        {
+            // (it registers: GLib overrides "value", which it gets and sets
+            // by the override; no property "other")
+            using var obj = new WithOverrideName();
+            obj.SetProperty("value", 3);
+            Assert.That(obj.Value, Is.EqualTo(3));
+            Assert.That(obj.GetProperty("value"), Is.EqualTo(3));
+            var objClass = (ObjectClass)TypeClass.Get(obj.GetGType());
+            Assert.That(objClass.FindProperty("other"), Is.Null);
+            Assert.That(
+                objClass.FindProperty("value")!.Flags.HasFlag(ParamFlags.Construct),
+                Is.False
+            );
+        }
+
+        [Test]
         public void TestDefaultValueNotOfEnum()
         {
             var e = Assert.Catch(() => new WithDefaultValueNotOfEnum());
@@ -593,12 +610,30 @@ namespace GISharp.Test.GObject
 
         // (GLib overrides the property with the parent's ParamSpec: the
         // override's [DefaultValue] makes none)
+#pragma warning disable GI1213 // (of no effect: what the test checks)
         [GType]
         sealed partial class WithDefaultValueOfOverride : WithDefaultValueParent
         {
             [DefaultValue(1)]
             public override long Number { get; set; }
         }
+
+        [GType]
+        partial class WithOverrideNameParent : Object
+        {
+            [GProperty("value")]
+            public virtual int Value { get; set; }
+        }
+
+        // (GLib overrides the parent's "value", by its name, with its
+        // ParamSpec: the override's own name and Construct have no effect)
+        [GType]
+        sealed partial class WithOverrideName : WithOverrideNameParent
+        {
+            [GProperty("other", Construct = GPropertyConstruct.Yes)]
+            public override int Value { get; set; }
+        }
+#pragma warning restore GI1213
 
         [GType]
         sealed partial class TestInitializerThrows : Object
