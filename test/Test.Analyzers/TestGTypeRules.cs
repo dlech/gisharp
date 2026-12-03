@@ -2235,12 +2235,26 @@ namespace GISharp.Test.Analyzers
                         }
                     }
 
-                    // (registered by its parent's [GType])
-                    sealed class Inherited : Abstract
+                    // (it can be called without arguments)
+                    [GType]
+                    partial class Optional : GISharp.Lib.GObject.Object
                     {
-                        public Inherited()
+                        public int X { get; set; }
+
+                        public Optional(int x = 1) : base(PropertyValues.Empty)
                         {
-                            X = 2;
+                            X = x;
+                        }
+                    }
+
+                    [GType]
+                    partial class Params : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Params(params int[] x) : base(PropertyValues.Empty)
+                        {
+                            X = x.Length;
                         }
                     }
                     """
@@ -2253,7 +2267,8 @@ namespace GISharp.Test.Analyzers
                         "Block: GI1110",
                         "Expression: GI1110",
                         "Abstract: GI1110",
-                        "Inherited: GI1110",
+                        "Optional: GI1110",
+                        "Params: GI1110",
                     }
                 ),
                 string.Join("\n", diagnostics)
@@ -2263,8 +2278,8 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestParameterlessConstructorWithoutBody()
         {
-            // (empty, chaining only, with parameters, a proxy, static, and the
-            // generated one)
+            // (empty, chaining only, with parameters, a proxy, static, the
+            // generated one, and a class without [GType] of its own: GI1101)
             var diagnostics = Run(
                 Usings
                     + """
@@ -2272,6 +2287,31 @@ namespace GISharp.Test.Analyzers
                     sealed partial class Empty : GISharp.Lib.GObject.Object
                     {
                         public Empty() : base(PropertyValues.Empty) { }
+                    }
+
+                    [GType]
+                    sealed partial class NoEffect : GISharp.Lib.GObject.Object
+                    {
+                        public NoEffect() : base(PropertyValues.Empty)
+                        {
+                            ;
+                            static void F() { }
+                        }
+                    }
+
+                    [GType]
+                    abstract partial class Abstract : GISharp.Lib.GObject.Object
+                    {
+                    }
+
+                    sealed class Inherited : Abstract
+                    {
+                        public int X { get; set; }
+
+                        public Inherited()
+                        {
+                            X = 2;
+                        }
                     }
 
                     [GType]

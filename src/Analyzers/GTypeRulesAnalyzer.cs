@@ -772,12 +772,18 @@ namespace GISharp.Analyzers
             // (GLib creates an object by the constructor for a handle, and a
             // subclass's ConstructProperties constructor chains to the one
             // with PropertyValues: neither runs this one; one with parameters
-            // is for what only C# can pass)
+            // to pass is for what only C# can pass; a class without [GType]
+            // of its own gets GI1101 instead)
             if (
-                constructor.Parameters.Length == 0
+                GTypeClassGenerator.IsCallableWithoutArguments(constructor)
                 && body.Syntax is ConstructorDeclarationSyntax
-                && (body.BlockBody is { Operations.Length: > 0 } || body.ExpressionBody is not null)
-                && c.IsRegisteredInCSharp(type)
+                && (
+                    body.BlockBody?.Operations.Any(x =>
+                        x is not (IEmptyOperation or ILocalFunctionOperation)
+                    ) == true
+                    || body.ExpressionBody is not null
+                )
+                && c.IsDefinedInCSharp(type)
             )
             {
                 ctx.ReportDiagnostic(

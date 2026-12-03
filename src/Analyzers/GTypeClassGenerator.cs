@@ -1321,7 +1321,7 @@ namespace GISharp.Analyzers
                 ? "@" + name
                 : name;
 
-        static bool IsCallableWithoutArguments(IMethodSymbol method) =>
+        internal static bool IsCallableWithoutArguments(IMethodSymbol method) =>
             method.Parameters.All(x => x.IsOptional || x.IsParams);
 
         // the GObject name of the property of the class (or of a parent) with
