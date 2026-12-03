@@ -1672,7 +1672,7 @@ namespace GISharp.Analyzers
             };
 
         // (the class, or a class that it is nested in)
-        static bool IsGeneric(INamedTypeSymbol type)
+        internal static bool IsGeneric(INamedTypeSymbol type)
         {
             for (var t = type; t is not null; t = t.ContainingType)
             {

@@ -2438,6 +2438,18 @@ namespace GISharp.Test.Analyzers
                     {
                     }
 
+                    // (GLib creates no object of it: GI1005)
+                    [GType]
+                    partial class Generic<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Generic() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
                     [GType("TestProxyWithBody", IsProxyForUnmanagedType = true)]
                     class Proxy : GISharp.Lib.GObject.Object
                     {

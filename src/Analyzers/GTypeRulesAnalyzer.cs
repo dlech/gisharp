@@ -772,19 +772,18 @@ namespace GISharp.Analyzers
                 return;
             }
             var body = (IConstructorBodyOperation)ctx.Operation;
-            // (GLib creates an object by the constructor for a handle, and a
-            // subclass's ConstructProperties constructor chains to the one
-            // with PropertyValues: neither runs this one; one with parameters
-            // to pass is for what only C# can pass; a class without [GType]
-            // of its own gets GI1101 instead, unless only a subclass calls
-            // the constructor; of a partial constructor, the declaration has
-            // the default values)
+            // (GLib creates an object by the constructor for a handle, and
+            // runs no other one, so the one with PropertyValues is reported
+            // too; one with parameters to pass is for what only C# can pass;
+            // a class without [GType] of its own gets GI1101 instead, unless
+            // only a subclass calls the constructor; GLib creates no object
+            // of a generic class (GI1005); of a partial constructor, the
+            // declaration has the default values)
             var declared = constructor.PartialDefinitionPart ?? constructor;
             if (
                 GTypeClassGenerator.IsCallableWithoutArguments(declared)
-                // (GLib runs the one for a handle, and no other one: the one
-                // with PropertyValues is reported too)
                 && !GTypeClassGenerator.IsHandleConstructor(declared)
+                && !GTypeClassGenerator.IsGeneric(type)
                 && body.Syntax is ConstructorDeclarationSyntax
                 && (
                     body.BlockBody is not null && DoesWork(body.BlockBody)
