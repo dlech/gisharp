@@ -100,7 +100,9 @@ namespace GISharp.Test.Gio
     sealed partial class TestLoadableThemedIcon : ThemedIcon, ILoadableIconImplementation
     {
         public static TestLoadableThemedIcon New() =>
+#pragma warning disable GI1302 // (on purpose: by g_object_new())
             CreateInstance<TestLoadableThemedIcon>("name", "test");
+#pragma warning restore GI1302
 
         InputStream ILoadableIconImplementation.DoLoad(
             int size,

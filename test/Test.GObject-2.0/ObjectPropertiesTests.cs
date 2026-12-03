@@ -70,7 +70,9 @@ namespace GISharp.Test.GObject
         {
             // (by g_object_new(), as by GtkBuilder: the constructor for a handle,
             // no constructor body, DoConstructed() once)
+#pragma warning disable GI1302 // (on purpose: by g_object_new(), as GtkBuilder)
             using var obj = Object.CreateInstance<TestObjectWithProperties>("label", "y");
+#pragma warning restore GI1302
             Assert.That(
                 string.Join(", ", obj.Events),
                 Is.EqualTo("field, set label y, constructed")
@@ -127,9 +129,10 @@ namespace GISharp.Test.GObject
         {
             Assert.That(
                 // (a property that exists, without its value)
+#pragma warning disable GI1302 // (on purpose: a property without its value)
                 () => Object.CreateInstance<Binding>("source"),
-                Throws.ArgumentException
-            );
+#pragma warning restore GI1302
+                Throws.ArgumentException);
         }
 
         [Test]
@@ -336,7 +339,9 @@ namespace GISharp.Test.GObject
         public void TestUnderscoreName()
         {
             // (GLib's name has '-' for '_', by which it sets and gets it)
+#pragma warning disable GI1302 // (on purpose: by GLib's name)
             using var obj = Object.CreateInstance<TestUnderscore>("my_prop", 3);
+#pragma warning restore GI1302
             Assert.That(obj.MyProp, Is.EqualTo(3));
             obj.SetProperty("my-prop", 4);
             Assert.That(obj.GetProperty("my_prop"), Is.EqualTo(4));

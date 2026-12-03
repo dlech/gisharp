@@ -265,7 +265,9 @@ namespace GISharp.Test.GObject
             var handle = obj.UnsafeHandle;
 
             Assert.That(
+#pragma warning disable GI1301 // (on purpose: the check of the constructor for a handle)
                 () => new Object(handle, Transfer.None),
+#pragma warning restore GI1301
                 Throws.InstanceOf<ArgumentException>()
             );
 

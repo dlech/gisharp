@@ -340,7 +340,9 @@ namespace GISharp.Test.GObject
                 registeredLaterTypeName,
                 typeof(TestRegisteredLater),
                 () => gtype,
+#pragma warning disable GI1301 // (on purpose: a factory, as generated code registers)
                 static (handle, ownership) => new TestRegisteredLater(handle, ownership)
+#pragma warning restore GI1301
             );
             Assert.That(gtype.ToType(), Is.EqualTo(typeof(TestRegisteredLater)));
         }
