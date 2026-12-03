@@ -118,7 +118,11 @@ namespace GISharp.Analyzers
                 {
                     IArrayCreationOperation { Initializer: { } initializer } =>
                         initializer.ElementValues,
-                    ICollectionExpressionOperation collection => collection.Elements,
+                    // (up to a spread, after which the places of the
+                    // names are not known)
+                    ICollectionExpressionOperation collection => collection
+                        .Elements.TakeWhile(x => x is not ISpreadOperation)
+                        .ToImmutableArray(),
                     _ => null,
                 };
             }

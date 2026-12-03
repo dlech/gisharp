@@ -134,6 +134,15 @@ namespace GISharp.Test.Analyzers
                     public static Binding Collection() =>
                         GISharp.Lib.GObject.Object.CreateInstance<Binding>(["target-property", "y"]);
 
+                    // (after a spread, which may hold any number of names
+                    // and values: "flags" is a value here)
+                    static readonly object[] first = ["source-property", "x"];
+
+                    public static Binding Spread() =>
+                        GISharp.Lib.GObject.Object.CreateInstance<Binding>(
+                            ["source", null, .. first, "target-property", "flags"]
+                        );
+
                     // (not a constant, or no names)
                     public static Binding Other(string name) =>
                         GISharp.Lib.GObject.Object.CreateInstance<Binding>(name, 1);
@@ -152,6 +161,7 @@ namespace GISharp.Test.Analyzers
                         "flags Binding.ConstructProperties.Flags",
                         "source-property Binding.ConstructProperties.SourceProperty",
                         "target-property Binding.ConstructProperties.TargetProperty",
+                        "source Binding.ConstructProperties.Source",
                     }
                 ),
                 string.Join("\n", diagnostics)
