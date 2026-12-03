@@ -33,5 +33,6 @@ GI1212  | Usage | Error    | GTypeRulesAnalyzer
 GI1109  | Usage | Error    | GTypeRulesAnalyzer
 GI1110  | Usage | Warning  | GTypeRulesAnalyzer
 GI1213  | Usage | Error    | GTypeRulesAnalyzer
+GI1214  | Usage | Error    | GTypeRulesAnalyzer
 GI1301  | Usage | Warning  | ObjectUsageAnalyzer
 GI1302  | Usage | Warning  | ObjectUsageAnalyzer

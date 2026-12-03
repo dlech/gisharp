@@ -4077,6 +4077,194 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1214: the default value of the ParamSpec that the runtime makes
+        // for a [GProperty] (of its [DefaultValue], or else 0), which GLib
+        // takes of the property's type only:
+        //
+        // | the property's ParamSpec   | [DefaultValue]                   | GI1214           |
+        // |----------------------------|----------------------------------|------------------|
+        // | of a number, bool, string  | none, or null                    | no               |
+        // |                            | a constant of the type           | no               |
+        // |                            | a constant of another type       | yes, its type    |
+        // |                            | (Type, string)                   | yes, converted   |
+        // | of CLong, CULong, Variant  | none, or null                    | no               |
+        // |                            | any constant (of no such type)   | yes, its type    |
+        // | of an enum                 | a value of the enum              | no               |
+        // |                            | none, of an enum with 0          | no               |
+        // |                            | none, of an enum without 0       | yes, not a value |
+        // |                            | a number of the enum, not a value| yes, not a value |
+        // |                            | a constant of another type       | yes, its type    |
+        // | of flags                   | none, or of their bits           | no               |
+        // |                            | of other bits                    | yes, other bits  |
+        // | of a pointer, GType, boxed | any (the runtime ignores it)     | no               |
+        // | type or object             |                                  |                  |
+        // | an override, or of a GType | any (GLib overrides it, and the  | no               |
+        // | interface's property       | runtime makes no ParamSpec)      |                  |
+        static readonly object[][] defaultValueCases =
+        [
+            ["Int", "int", "", null!],
+            ["IntOfNull", "int", "DefaultValue(null)", null!],
+            ["IntOfInt", "int", "DefaultValue(1)", null!],
+            ["IntOfLong", "int", "DefaultValue(1L)", "type long int"],
+            ["IntOfShort", "int", "DefaultValue((short)1)", "type short int"],
+            ["SByteOfChar", "sbyte", "DefaultValue('a')", "type char sbyte"],
+            ["LongOfInt", "long", "DefaultValue(1)", "type int long"],
+            ["LongOfLong", "long", "DefaultValue(1L)", null!],
+            ["UIntOfUInt", "uint", "DefaultValue(1u)", null!],
+            ["UIntOfInt", "uint", "DefaultValue(1)", "type int uint"],
+            ["ULongOfULong", "ulong", "DefaultValue(1ul)", null!],
+            ["SByteOfSByte", "sbyte", "DefaultValue((sbyte)1)", null!],
+            ["ByteOfByte", "byte", "DefaultValue((byte)1)", null!],
+            ["ByteOfInt", "byte", "DefaultValue(1)", "type int byte"],
+            ["FloatOfFloat", "float", "DefaultValue(1f)", null!],
+            ["FloatOfDouble", "float", "DefaultValue(1.0)", "type double float"],
+            ["DoubleOfDouble", "double", "DefaultValue(1.0)", null!],
+            ["DoubleOfInt", "double", "DefaultValue(1)", "type int double"],
+            ["BoolOfBool", "bool", "DefaultValue(true)", null!],
+            ["StringOfString", "string?", "DefaultValue(\"x\")", null!],
+            ["StringOfNull", "string?", "DefaultValue(null)", null!],
+            ["StringOfInt", "string?", "DefaultValue(1)", "type int string"],
+            ["Utf8OfString", "Utf8?", "DefaultValue(\"x\")", null!],
+            ["FilenameOfString", "Filename?", "DefaultValue(\"x\")", null!],
+            ["IntOfArray", "int", "DefaultValue(new[] { 1 })", "type int[] int"],
+            ["Converted", "int", "DefaultValue(typeof(int), \"1\")", "converted int"],
+            ["CLong", "System.Runtime.InteropServices.CLong", "", null!],
+            [
+                "CLongOfInt",
+                "System.Runtime.InteropServices.CLong",
+                "DefaultValue(1)",
+                "type int System.Runtime.InteropServices.CLong",
+            ],
+            [
+                "CLongOfEnum",
+                "System.Runtime.InteropServices.CLong",
+                "DefaultValue(E.A)",
+                "type Ns.E System.Runtime.InteropServices.CLong",
+            ],
+            [
+                "CULongOfType",
+                "System.Runtime.InteropServices.CULong",
+                "DefaultValue(typeof(int))",
+                "type System.Type System.Runtime.InteropServices.CULong",
+            ],
+            ["VariantOfNull", "GISharp.Lib.GLib.Variant?", "DefaultValue(null)", null!],
+            [
+                "VariantOfString",
+                "GISharp.Lib.GLib.Variant?",
+                "DefaultValue(\"x\")",
+                "type string GISharp.Lib.GLib.Variant",
+            ],
+            ["Enum", "E", "", null!],
+            ["EnumOfValue", "E", "DefaultValue(E.B)", null!],
+            ["EnumOfInt", "E", "DefaultValue(1)", "type int Ns.E"],
+            ["EnumOfNumber", "E", "DefaultValue((E)5)", "enum 5 Ns.E"],
+            ["EnumWithoutZero", "NoZero", "", "enum 0 Ns.NoZero"],
+            ["EnumWithoutZeroOfNull", "NoZero", "DefaultValue(null)", "enum 0 Ns.NoZero"],
+            ["EnumWithoutZeroOfValue", "NoZero", "DefaultValue(NoZero.One)", null!],
+            ["EnumUIntOfValue", "U", "DefaultValue(U.Max)", null!],
+            ["EnumUIntOfNumber", "U", "DefaultValue((U)1)", "enum 1 Ns.U"],
+            [
+                "ProxyEnumOfValue",
+                "GISharp.Lib.Gio.FileType",
+                "DefaultValue(GISharp.Lib.Gio.FileType.Directory)",
+                null!,
+            ],
+            ["Flags", "Fl", "", null!],
+            ["FlagsOfBits", "Fl", "DefaultValue(Fl.A | Fl.B)", null!],
+            ["FlagsOfOtherBits", "Fl", "DefaultValue((Fl)5)", "flags 5 Ns.Fl"],
+            ["FlagsOfHighBit", "Fl", "DefaultValue((Fl)int.MinValue)", "flags -2147483648 Ns.Fl"],
+            ["Pointer", "IntPtr", "DefaultValue(1)", null!],
+            ["GType", "GType", "DefaultValue(1)", null!],
+            ["Object", "GISharp.Lib.GObject.Object?", "DefaultValue(1)", null!],
+            ["Boxed", "GISharp.Lib.GLib.Bytes?", "DefaultValue(1)", null!],
+        ];
+
+        [TestCaseSource(nameof(defaultValueCases))]
+        public void TestDefaultValue(string row, string type, string attribute, string? expected)
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    namespace Ns
+                    {
+                        [GType] public enum E { A, B }
+                        [GType] public enum NoZero { One = 1 }
+                        [GType] public enum U : uint { Max = uint.MaxValue }
+                        [GType, Flags] public enum Fl { A = 1, B = 2 }
+
+                        [GType]
+                        sealed partial class C : GISharp.Lib.GObject.Object
+                        {
+                            [GProperty{{(attribute == "" ? "" : ", " + attribute)}}]
+                            public {{type}} P { get; set; }
+                        }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+            var messages = new System.Collections.Generic.Dictionary<string, string>
+            {
+                ["type"] =
+                    "GI1214: The [DefaultValue] of the property 'P' is a '{0}', not a '{1}': the runtime takes a default value of the property's type only",
+                ["converted"] =
+                    "GI1214: The [DefaultValue] of the property 'P' is a string to convert, not a constant of its type '{0}': the runtime takes what the string converts to, or nothing (the type's default) if it doesn't convert; give a constant, as [DefaultValue(value)]",
+                ["enum"] =
+                    "GI1214: The default value of the property 'P', {0}, is not a value of the enum '{1}': GLib makes no property of it; give the property [DefaultValue] of a value of '{1}'",
+                ["flags"] =
+                    "GI1214: The default value of the property 'P', {0}, has bits that no value of the flags '{1}' has: GLib makes no property of it",
+            };
+            var words = expected?.Split(' ');
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("GI1214", StringComparison.Ordinal)),
+                words is null
+                    ? Is.Empty
+                    : Is.EqualTo(
+                        new[]
+                        {
+                            string.Format(
+                                CultureInfo.InvariantCulture,
+                                messages[words[0]],
+                                words.Skip(1).ToArray()
+                            ),
+                        }
+                    ),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestDefaultValueOfOverride()
+        {
+            // (GLib overrides the property by its name, with its ParamSpec:
+            // the override's [DefaultValue] is not of a ParamSpec)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    namespace Ns
+                    {
+                        [GType]
+                        partial class A : GISharp.Lib.GObject.Object
+                        {
+                            [GProperty]
+                            public virtual long P { get; set; }
+                        }
+
+                        [GType]
+                        sealed partial class B : A
+                        {
+                            [DefaultValue(1)]
+                            public override long P { get; set; }
+                        }
+                    }
+                    """
+            );
+            Assert.That(Of(diagnostics, "GI1214"), Is.Empty, string.Join("\n", diagnostics));
+        }
+
         [Test]
         public void TestConstruct()
         {
