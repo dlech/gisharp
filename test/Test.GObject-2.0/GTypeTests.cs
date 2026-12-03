@@ -506,6 +506,17 @@ namespace GISharp.Test.GObject
             Assert.That(gtype.ToType(), Is.EqualTo(typeof(InitiallyUnowned)));
         }
 
+        [Test]
+        public void TestSubclassOfGenericSubclassOfProxy()
+        {
+            // (registering it registers its parent, a generic class without
+            // [GType] of a proxy, by the proxy's GType: GI1109 doesn't report
+            // it)
+            var gtype = typeof(GTypeTestSubclassOfGeneric).ToGType();
+            Assert.That(gtype.Name, Is.EqualTo("GTypeTestSubclassOfGeneric"));
+            Assert.That(gtype.Parent, Is.EqualTo(typeof(InitiallyUnowned).ToGType()));
+        }
+
         // (the analyzer reports it: GLib can't register it, but it can map
         // to its parent's GType)
 #pragma warning disable GI1101, GI1102, GI1109
@@ -559,4 +570,21 @@ namespace GISharp.Test.GObject
             uint flags
         );
     }
+
+    // (a generic class without [GType] of a proxy, of which a class
+    // registered in C# is a subclass; it gets GI1101 itself, of a
+    // constructor that creates an object)
+#pragma warning disable GI1101
+    class GTypeTestGenericParent<T> : InitiallyUnowned
+    {
+        protected GTypeTestGenericParent(PropertyValues values)
+            : base(values) { }
+
+        public GTypeTestGenericParent(IntPtr handle, Transfer ownership)
+            : base(handle, ownership) { }
+    }
+#pragma warning restore GI1101
+
+    [GType("GTypeTestSubclassOfGeneric")]
+    sealed partial class GTypeTestSubclassOfGeneric : GTypeTestGenericParent<int> { }
 }
