@@ -3614,6 +3614,183 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1109 of a class registered in C# by its parents up to Object,
+        // by the first one without [GType] of its own nor inherited from one
+        // registered in C#: whether it's generic (or nested in a generic
+        // one) and its parent; then the parent that GI1109 names (or none),
+        // and why. Registering the class registers its parents first
+        // (TypeExtensions.Register()): a class with the [GType] of a proxy,
+        // inherited, is looked up by its own _GType field, which none
+        // defined in C# has, but a generic one by its parent's.
+        //
+        // | parent                      | its parent                | GI1109    | why |
+        // |-----------------------------|---------------------------|-----------|-----|
+        // | Mid                         | Object                    | Mid       | no _GType of its own |
+        // | MidProxy                    | InitiallyUnowned (proxy)  | MidProxy  | the same |
+        // | MidProxyG<int>              | InitiallyUnowned (proxy)  | none      | generic: the GType of its parent's _GType |
+        // | Outer2<int>.MidNested       | InitiallyUnowned (proxy)  | none      | the same, nested in a generic class (a generic type to the runtime) |
+        // | Outer3.MidNestedG<int>      | InitiallyUnowned (proxy)  | none      | the same, generic, nested in a class that isn't |
+        // | GO<int>                     | Object (proxy)            | none      | the same, of Object's _GType |
+        // | AG<int>, abstract           | InitiallyUnowned (proxy)  | none      | the same |
+        // | GM<int>                     | MidProxy, without [GType] | GM        | its parent isn't a proxy: no _GType of its own |
+        // | Outer2<int>.Nested          | MidProxy, without [GType] | Nested    | the same, nested in a generic class |
+        // | G2<int>                     | MidProxyG<int>            | G2        | the same: the parent's _GType is its parent's, not its own |
+        // | Mid2                        | MidProxyG<int>            | Mid2      | not generic: no _GType of its own |
+        // | GB<int>                     | Base, [GType]             | none      | inherits Base's [GType]: registered by its own name |
+        // | GGB<int>                    | GB<int>                   | none      | the same |
+        // | GN<int>                     | Named2, named [GType]     | GN        | inherits the name, "TestNamed2", registered already by Named2 |
+        static readonly object?[][] parentNoGTypeByParent =
+        [
+            ["NotGeneric", "Mid", "Mid"],
+            ["NotGenericOfProxy", "MidProxy", "MidProxy"],
+            ["GenericOfProxy", "MidProxyG<int>", null],
+            ["NestedInGenericOfProxy", "Outer2<int>.MidNested", null],
+            ["GenericNestedOfProxy", "Outer3.MidNestedG<int>", null],
+            ["GenericOfObject", "GO<int>", null],
+            ["AbstractGenericOfProxy", "AG<int>", null],
+            ["GenericOfNotProxy", "GM<int>", "GM"],
+            ["NestedInGenericOfNotProxy", "Outer2<int>.Nested", "Nested"],
+            ["GenericOfGenericOfProxy", "G2<int>", "G2"],
+            ["NotGenericOfGenericOfProxy", "Mid2", "Mid2"],
+            ["GenericOfRegistered", "GB<int>", null],
+            ["GenericOfGenericOfRegistered", "GGB<int>", null],
+            ["GenericOfNamed", "GN<int>", "GN"],
+        ];
+
+        [TestCaseSource(nameof(parentNoGTypeByParent))]
+        public void TestParentNoGTypeByParent(string row, string parent, string? expected)
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    using Object = GISharp.Lib.GObject.Object;
+
+                    class Mid : Object
+                    {
+                        public Mid(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class MidProxy : InitiallyUnowned
+                    {
+                        public MidProxy(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class MidProxyG<T> : InitiallyUnowned
+                    {
+                        public MidProxyG(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class Outer2<T>
+                    {
+                        public class MidNested : InitiallyUnowned
+                        {
+                            public MidNested(IntPtr handle, Transfer ownership)
+                                : base(handle, ownership) { }
+                        }
+
+                        public class Nested : MidProxy
+                        {
+                            public Nested(IntPtr handle, Transfer ownership)
+                                : base(handle, ownership) { }
+                        }
+                    }
+
+                    class Outer3
+                    {
+                        public class MidNestedG<T> : InitiallyUnowned
+                        {
+                            public MidNestedG(IntPtr handle, Transfer ownership)
+                                : base(handle, ownership) { }
+                        }
+                    }
+
+                    class GO<T> : Object
+                    {
+                        public GO(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    abstract class AG<T> : InitiallyUnowned
+                    {
+                        protected AG(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class GM<T> : MidProxy
+                    {
+                        public GM(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class G2<T> : MidProxyG<T>
+                    {
+                        public G2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class Mid2 : MidProxyG<int>
+                    {
+                        public Mid2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType]
+                    abstract partial class Base : Object
+                    {
+                        protected Base(PropertyValues values) : base(values) { }
+
+                        public Base(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class GB<T> : Base
+                    {
+                        public GB(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class GGB<T> : GB<T>
+                    {
+                        public GGB(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType("TestNamed2")]
+                    partial class Named2 : Object
+                    {
+                        protected Named2(PropertyValues values) : base(values) { }
+
+                        public Named2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class GN<T> : Named2
+                    {
+                        public GN(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType]
+                    sealed partial class Cls : {{parent}}
+                    {
+                        public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+                    """
+            );
+            // (of source that compiles)
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+            // (of Cls, by the parent that the message names)
+            Assert.That(
+                diagnostics
+                    .Where(x => x.StartsWith("GI1109", StringComparison.Ordinal))
+                    .Select(x =>
+                        System.Text.RegularExpressions.Regex.Match(
+                            x,
+                            "'Cls' has the parent '([^']*)'"
+                        )
+                            is { Success: true } m
+                            ? m.Groups[1].Value
+                            : x
+                    ),
+                Is.EqualTo(expected is null ? [] : new[] { expected }),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
         [Test]
         public void TestDuplicateNameNotRegistered()
         {

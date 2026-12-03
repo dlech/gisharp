@@ -578,14 +578,19 @@ namespace GISharp.Analyzers
             }
 
             // (registering the class registers its parent, by its own
-            // [GType], or a parent's that it inherits)
+            // [GType], or a parent's that it inherits, or, of a generic class
+            // without [GType] of a proxy, by the proxy's GType)
             for (
                 var t = type.BaseType;
                 t is not null && !SymbolEqualityComparer.Default.Equals(t, c.Object);
                 t = t.BaseType
             )
             {
-                if (Context.Attribute(t, c.GType) is null && c.InheritedGType(t) is null)
+                if (
+                    Context.Attribute(t, c.GType) is null
+                    && c.InheritedGType(t) is null
+                    && !IsGenericOfProxy(t, c)
+                )
                 {
                     ctx.ReportDiagnostic(
                         Diagnostic.Create(ParentNoGType, type.Locations[0], type.Name, t.Name)
@@ -634,6 +639,16 @@ namespace GISharp.Analyzers
                 .Replace("`", "--of--")
                 .Replace("[", "")
                 .Replace("]", "");
+
+        // (a generic class without [GType] of a proxy, or one nested in a
+        // generic class, a generic type to the runtime, which takes the
+        // GType of its parent's _GType, as TypeExtensions.Register(); not of
+        // a parent without [GType], which has no _GType of its own)
+        static bool IsGenericOfProxy(INamedTypeSymbol type, Context c) =>
+            Context.Attribute(type, c.GType) is null
+            && GTypeClassGenerator.IsGeneric(type)
+            && type.BaseType is INamedTypeSymbol parent
+            && IsProxyClass(parent, c);
 
         // (with [GType] of its own, for an unmanaged type)
         static bool IsProxyClass(INamedTypeSymbol type, Context c) =>
@@ -709,10 +724,7 @@ namespace GISharp.Analyzers
                     if (
                         SymbolEqualityComparer.Default.Equals(t, c.Object)
                         || IsProxyClass(t, c)
-                        || Context.Attribute(t, c.GType) is null
-                            && GTypeClassGenerator.IsGeneric(t)
-                            && t.BaseType is INamedTypeSymbol parent
-                            && IsProxyClass(parent, c)
+                        || IsGenericOfProxy(t, c)
                     )
                     {
                         return true;
