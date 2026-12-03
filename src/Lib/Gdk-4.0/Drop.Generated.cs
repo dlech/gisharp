@@ -62,21 +62,25 @@ namespace GISharp.Lib.Gdk
             /// The default value is <see cref="DragAction.Copy"/> | <see cref="DragAction.Move"/> | <see cref="DragAction.Link"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("actions")]
             public GISharp.Lib.Gdk.DragAction Actions { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "actions", value); }
 
             /// <summary>
             /// The `GdkDrag` that initiated this drop
             /// </summary>
+            [GISharp.Runtime.GProperty("drag")]
             public GISharp.Lib.Gdk.Drag? Drag { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "drag", value); }
 
             /// <summary>
             /// The possible formats that the drop can provide its data in.
             /// </summary>
+            [GISharp.Runtime.GProperty("formats")]
             public GISharp.Lib.Gdk.ContentFormats? Formats { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "formats", value); }
 
             /// <summary>
             /// The `GdkSurface` the drop happens on
             /// </summary>
+            [GISharp.Runtime.GProperty("surface")]
             public GISharp.Lib.Gdk.Surface? Surface { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "surface", value); }
 
             /// <summary>

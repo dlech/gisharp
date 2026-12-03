@@ -74,11 +74,13 @@ namespace GISharp.Lib.Gtk
             /// The default value is %GDK_ACTION_NONE.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("actions")]
             public GISharp.Lib.Gdk.DragAction Actions { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "actions", value); }
 
             /// <summary>
             /// The `GdkContentFormats` that determine the supported data formats.
             /// </summary>
+            [GISharp.Runtime.GProperty("formats")]
             public GISharp.Lib.Gdk.ContentFormats? Formats { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "formats", value); }
 
             /// <summary>
@@ -107,11 +109,13 @@ namespace GISharp.Lib.Gtk
             /// so enabling it there is free.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("preload")]
             public bool Preload { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "preload", value); }
 
             /// <summary>
             /// The name for this controller, typically used for debugging purposes.
             /// </summary>
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
@@ -122,6 +126,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="PropagationLimit.SameNative"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("propagation-limit")]
             public GISharp.Lib.Gtk.PropagationLimit PropagationLimit { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-limit", value); }
 
             /// <summary>
@@ -132,6 +137,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="PropagationPhase.Bubble"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("propagation-phase")]
             public GISharp.Lib.Gtk.PropagationPhase PropagationPhase { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-phase", value); }
 
             /// <summary>

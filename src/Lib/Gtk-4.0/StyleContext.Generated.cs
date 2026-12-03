@@ -60,6 +60,7 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The display of the style context.
             /// </summary>
+            [GISharp.Runtime.GProperty("display")]
             public GISharp.Lib.Gdk.Display? Display { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "display", value); }
 
             /// <summary>

@@ -44,6 +44,7 @@ namespace GISharp.Lib.GObject
             /// The source object used for binding properties.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.72")]
+            [GISharp.Runtime.GProperty("source")]
             public GISharp.Lib.GObject.Object? Source { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "source", value); }
 
             /// <summary>

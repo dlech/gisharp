@@ -68,12 +68,14 @@ namespace GISharp.Lib.GObject
             /// Flags to be used to control the <see cref="Binding"/>
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.26")]
+            [GISharp.Runtime.GProperty("flags")]
             public GISharp.Lib.GObject.BindingFlags Flags { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "flags", value); }
 
             /// <summary>
             /// The <see cref="Object"/> that should be used as the source of the binding
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.26")]
+            [GISharp.Runtime.GProperty("source")]
             public GISharp.Lib.GObject.Object? Source { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "source", value); }
 
             /// <summary>
@@ -87,12 +89,14 @@ namespace GISharp.Lib.GObject
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("2.26")]
+            [GISharp.Runtime.GProperty("source-property")]
             public string? SourceProperty { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "source-property", value); }
 
             /// <summary>
             /// The <see cref="Object"/> that should be used as the target of the binding
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.26")]
+            [GISharp.Runtime.GProperty("target")]
             public GISharp.Lib.GObject.Object? Target { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "target", value); }
 
             /// <summary>
@@ -106,6 +110,7 @@ namespace GISharp.Lib.GObject
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("2.26")]
+            [GISharp.Runtime.GProperty("target-property")]
             public string? TargetProperty { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "target-property", value); }
 
             /// <summary>

@@ -62,6 +62,7 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The file representing the icon, if any.
             /// </summary>
+            [GISharp.Runtime.GProperty("file")]
             public GISharp.Lib.Gio.IFile? File { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "file", value); }
 
             /// <summary>
@@ -69,6 +70,7 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [System.ObsoleteAttribute]
             [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
+            [GISharp.Runtime.GProperty("icon-name")]
             public string? IconName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "icon-name", value); }
 
             /// <summary>
@@ -76,16 +78,19 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [System.ObsoleteAttribute]
             [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
+            [GISharp.Runtime.GProperty("is-symbolic")]
             public bool IsSymbolic { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "is-symbolic", value); }
 
             /// <summary>
             /// The <c>scale</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("scale")]
             public int Scale { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "scale", value); }
 
             /// <summary>
             /// The <c>size</c> property.
             /// </summary>
+            [GISharp.Runtime.GProperty("size")]
             public int Size { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "size", value); }
 
             /// <summary>

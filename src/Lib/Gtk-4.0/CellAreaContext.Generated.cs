@@ -76,6 +76,7 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [System.ObsoleteAttribute("This object will be removed in GTK 5")]
             [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("area")]
             public GISharp.Lib.Gtk.CellArea? Area { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "area", value); }
 
             /// <summary>

@@ -69,11 +69,13 @@ namespace GISharp.Lib.Gtk
             /// text, otherwise to the right.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("left-gravity")]
             public bool LeftGravity { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "left-gravity", value); }
 
             /// <summary>
             /// The name of the mark or <c>null</c> if the mark is anonymous.
             /// </summary>
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>

@@ -63,6 +63,7 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The menu model to be used for the application's menu bar.
             /// </summary>
+            [GISharp.Runtime.GProperty("menubar")]
             public GISharp.Lib.Gio.MenuModel? Menubar { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "menubar", value); }
 
             /// <summary>
@@ -76,6 +77,7 @@ namespace GISharp.Lib.Gtk
             /// </remarks>
             [System.ObsoleteAttribute("This property is ignored. GTK always registers\nwith the session manager")]
             [GISharp.Runtime.DeprecatedSinceAttribute("4.22")]
+            [GISharp.Runtime.GProperty("register-session")]
             public bool RegisterSession { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "register-session", value); }
 
             /// <summary>
@@ -84,36 +86,42 @@ namespace GISharp.Lib.Gtk
             [System.ObsoleteAttribute("Use the [iface@Gio.ActionMap] interface instead.\n  Never ever mix use of this API with use of `GActionMap` on the\n  same @application or things will go very badly wrong.")]
             [GISharp.Runtime.DeprecatedSinceAttribute("2.32")]
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("action-group")]
             public GISharp.Lib.Gio.IActionGroup? ActionGroup { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "action-group", value); }
 
             /// <summary>
             /// The unique identifier for the application.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("application-id")]
             public string? ApplicationId { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "application-id", value); }
 
             /// <summary>
             /// Flags specifying the behaviour of the application.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("flags")]
             public GISharp.Lib.Gio.ApplicationFlags Flags { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "flags", value); }
 
             /// <summary>
             /// Time (in milliseconds) to stay alive after becoming idle.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("inactivity-timeout")]
             public uint InactivityTimeout { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "inactivity-timeout", value); }
 
             /// <summary>
             /// The base resource path for the application.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.28")]
+            [GISharp.Runtime.GProperty("resource-base-path")]
             public string? ResourceBasePath { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "resource-base-path", value); }
 
             /// <summary>
             /// The human-readable version number of the application.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.80")]
+            [GISharp.Runtime.GProperty("version")]
             public string? Version { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "version", value); }
 
             /// <summary>

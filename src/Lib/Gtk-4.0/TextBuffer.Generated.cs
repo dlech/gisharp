@@ -99,11 +99,13 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("enable-undo")]
             public bool EnableUndo { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "enable-undo", value); }
 
             /// <summary>
             /// The GtkTextTagTable for the buffer.
             /// </summary>
+            [GISharp.Runtime.GProperty("tag-table")]
             public GISharp.Lib.Gtk.TextTagTable? TagTable { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tag-table", value); }
 
             /// <summary>
@@ -115,6 +117,7 @@ namespace GISharp.Lib.Gtk
             /// see <see cref="TextBuffer.GetText(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/> for more information.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("text")]
             public string? Text { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text", value); }
 
             /// <summary>

@@ -50,16 +50,19 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The action that gets activated by this shortcut.
             /// </summary>
+            [GISharp.Runtime.GProperty("action")]
             public GISharp.Lib.Gtk.ShortcutAction? Action { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "action", value); }
 
             /// <summary>
             /// Arguments passed to activation.
             /// </summary>
+            [GISharp.Runtime.GProperty("arguments")]
             public GISharp.Lib.GLib.Variant? Arguments { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "arguments", value); }
 
             /// <summary>
             /// The trigger that triggers this shortcut.
             /// </summary>
+            [GISharp.Runtime.GProperty("trigger")]
             public GISharp.Lib.Gtk.ShortcutTrigger? Trigger { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "trigger", value); }
 
             /// <summary>

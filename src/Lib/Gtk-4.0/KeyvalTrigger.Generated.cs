@@ -46,6 +46,7 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The key value for the trigger.
             /// </summary>
+            [GISharp.Runtime.GProperty("keyval")]
             public uint Keyval { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "keyval", value); }
 
             /// <summary>
@@ -56,6 +57,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is %GDK_NO_MODIFIER_MASK.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("modifiers")]
             public GISharp.Lib.Gdk.ModifierType Modifiers { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "modifiers", value); }
 
             /// <summary>

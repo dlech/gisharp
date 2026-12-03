@@ -108,6 +108,7 @@ namespace GISharp.Lib.Gtk
             /// <c>Gtk.CellAreaBox</c> will be used.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("cell-area")]
             public GISharp.Lib.Gtk.CellArea? CellArea { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "cell-area", value); }
 
             /// <summary>
@@ -120,12 +121,14 @@ namespace GISharp.Lib.Gtk
             /// using a custom match function.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("inline-completion")]
             public bool InlineCompletion { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "inline-completion", value); }
 
             /// <summary>
             /// Determines whether the possible completions on the popup
             /// will appear in the entry as you navigate through them.
             /// </summary>
+            [GISharp.Runtime.GProperty("inline-selection")]
             public bool InlineSelection { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "inline-selection", value); }
 
             /// <summary>
@@ -136,11 +139,13 @@ namespace GISharp.Lib.Gtk
             /// The default value is 1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("minimum-key-length")]
             public int MinimumKeyLength { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "minimum-key-length", value); }
 
             /// <summary>
             /// The model used as data source.
             /// </summary>
+            [GISharp.Runtime.GProperty("model")]
             public GISharp.Lib.Gtk.ITreeModel? Model { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "model", value); }
 
             /// <summary>
@@ -152,6 +157,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("popup-completion")]
             public bool PopupCompletion { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "popup-completion", value); }
 
             /// <summary>
@@ -163,6 +169,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("popup-set-width")]
             public bool PopupSetWidth { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "popup-set-width", value); }
 
             /// <summary>
@@ -178,6 +185,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("popup-single-match")]
             public bool PopupSingleMatch { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "popup-single-match", value); }
 
             /// <summary>
@@ -191,6 +199,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is -1.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("text-column")]
             public int TextColumn { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text-column", value); }
 
             /// <summary>

@@ -61,21 +61,25 @@ namespace GISharp.Lib.Gtk
             /// The default value is %GDK_ALT_MASK.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("mnemonic-modifiers")]
             public GISharp.Lib.Gdk.ModifierType MnemonicsModifiers { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "mnemonic-modifiers", value); }
 
             /// <summary>
             /// A list model to take shortcuts from.
             /// </summary>
+            [GISharp.Runtime.GProperty("model")]
             public GISharp.Lib.Gio.IListModel? Model { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "model", value); }
 
             /// <summary>
             /// What scope the shortcuts will be handled in.
             /// </summary>
+            [GISharp.Runtime.GProperty("scope")]
             public GISharp.Lib.Gtk.ShortcutScope Scope { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "scope", value); }
 
             /// <summary>
             /// The name for this controller, typically used for debugging purposes.
             /// </summary>
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
@@ -86,6 +90,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="PropagationLimit.SameNative"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("propagation-limit")]
             public GISharp.Lib.Gtk.PropagationLimit PropagationLimit { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-limit", value); }
 
             /// <summary>
@@ -96,6 +101,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="PropagationPhase.Bubble"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("propagation-phase")]
             public GISharp.Lib.Gtk.PropagationPhase PropagationPhase { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "propagation-phase", value); }
 
             /// <summary>

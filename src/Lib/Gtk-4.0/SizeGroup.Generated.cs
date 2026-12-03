@@ -53,6 +53,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="SizeGroupMode.Horizontal"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("mode")]
             public GISharp.Lib.Gtk.SizeGroupMode Mode { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "mode", value); }
 
             /// <summary>

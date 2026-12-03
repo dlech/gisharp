@@ -42,6 +42,7 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The observed widget or <c>null</c> if none.
             /// </summary>
+            [GISharp.Runtime.GProperty("widget")]
             public GISharp.Lib.Gtk.Widget? Widget { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "widget", value); }
 
             /// <summary>

@@ -70,6 +70,7 @@ namespace GISharp.Lib.Gio
             /// property value, provided the property is boolean.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.46")]
+            [GISharp.Runtime.GProperty("invert-boolean")]
             public bool InvertBoolean { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "invert-boolean", value); }
 
             /// <summary>
@@ -77,6 +78,7 @@ namespace GISharp.Lib.Gio
             /// the action once it has been added to a <see cref="IActionMap"/>.
             /// </summary>
             [GISharp.Runtime.SinceAttribute("2.38")]
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
@@ -88,6 +90,7 @@ namespace GISharp.Lib.Gio
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("2.38")]
+            [GISharp.Runtime.GProperty("object")]
             public GISharp.Lib.GObject.Object? Object { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "object", value); }
 
             /// <summary>
@@ -100,6 +103,7 @@ namespace GISharp.Lib.Gio
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("2.38")]
+            [GISharp.Runtime.GProperty("property-name")]
             public string? PropertyName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "property-name", value); }
 
             /// <summary>

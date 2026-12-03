@@ -68,16 +68,19 @@ namespace GISharp.Lib.Gtk
             /// <summary>
             /// The child that this page is for.
             /// </summary>
+            [GISharp.Runtime.GProperty("child")]
             public GISharp.Lib.Gtk.Widget? Child { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "child", value); }
 
             /// <summary>
             /// The icon name of the child page.
             /// </summary>
+            [GISharp.Runtime.GProperty("icon-name")]
             public string? IconName { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "icon-name", value); }
 
             /// <summary>
             /// The name of the child page.
             /// </summary>
+            [GISharp.Runtime.GProperty("name")]
             public string? Name { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "name", value); }
 
             /// <summary>
@@ -90,16 +93,19 @@ namespace GISharp.Lib.Gtk
             /// attention and it is not the current one.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("needs-attention")]
             public bool NeedsAttention { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "needs-attention", value); }
 
             /// <summary>
             /// The title of the child page.
             /// </summary>
+            [GISharp.Runtime.GProperty("title")]
             public string? Title { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "title", value); }
 
             /// <summary>
             /// If set, an underline in the title indicates a mnemonic.
             /// </summary>
+            [GISharp.Runtime.GProperty("use-underline")]
             public bool UseUnderline { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "use-underline", value); }
 
             /// <summary>
@@ -110,6 +116,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <c>true</c>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("visible")]
             public bool Visible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "visible", value); }
 
             /// <summary>
@@ -123,6 +130,7 @@ namespace GISharp.Lib.Gtk
             /// The default value is <see cref="AccessibleRole.None"/>.
             /// </para>
             /// </remarks>
+            [GISharp.Runtime.GProperty("accessible-role")]
             public GISharp.Lib.Gtk.AccessibleRole AccessibleRole { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "accessible-role", value); }
 
             /// <summary>

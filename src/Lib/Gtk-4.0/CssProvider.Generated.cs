@@ -76,6 +76,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.20")]
+            [GISharp.Runtime.GProperty("prefers-color-scheme")]
             public GISharp.Lib.Gtk.InterfaceColorScheme PrefersColorScheme { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "prefers-color-scheme", value); }
 
             /// <summary>
@@ -109,6 +110,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.SinceAttribute("4.20")]
+            [GISharp.Runtime.GProperty("prefers-contrast")]
             public GISharp.Lib.Gtk.InterfaceContrast PrefersContrast { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "prefers-contrast", value); }
 
             /// <summary>
