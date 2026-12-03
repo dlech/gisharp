@@ -2322,6 +2322,20 @@ namespace GISharp.Test.Analyzers
                         }
                     }
 
+                    // (and of a class that isn't sealed, that only a subclass
+                    // calls: GLib skips it too)
+                    [GType]
+                    partial class Values : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        protected Values(PropertyValues? values = null)
+                            : base(values ?? PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
                     [GType]
                     sealed partial class Labeled : GISharp.Lib.GObject.Object
                     {
@@ -2349,6 +2363,7 @@ namespace GISharp.Test.Analyzers
                         "Mid: GI1110",
                         "SealedValues: GI1110",
                         "Labeled: GI1110",
+                        "Values: GI1110",
                     }
                 ),
                 string.Join("\n", diagnostics)
@@ -2384,19 +2399,6 @@ namespace GISharp.Test.Analyzers
                         }
                     }
 
-                    // (the one with PropertyValues, with a default value: a
-                    // subclass's ConstructProperties constructor runs it)
-                    [GType]
-                    partial class Values : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        protected Values(PropertyValues? values = null)
-                            : base(values ?? PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
-                    }
 
                     [GType]
                     abstract partial class Abstract : GISharp.Lib.GObject.Object

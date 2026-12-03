@@ -108,8 +108,8 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor ParameterlessConstructorBody = new(
             "GI1110",
-            "The constructor without parameters of a class defined in C# should do nothing",
-            "The constructor of '{0}' without parameters does work that is skipped for an object that GLib creates (as GtkBuilder does) and for one that a subclass's ConstructProperties constructor creates; do it in DoConstructed(), or initialize members where they are declared",
+            "The constructor of a class defined in C# that can be called without arguments should do nothing",
+            "The constructor of '{0}' that can be called without arguments does work that is skipped for an object that GLib creates (as GtkBuilder does); do it in DoConstructed(), or initialize members where they are declared",
             Category,
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -782,13 +782,8 @@ namespace GISharp.Analyzers
             var declared = constructor.PartialDefinitionPart ?? constructor;
             if (
                 GTypeClassGenerator.IsCallableWithoutArguments(declared)
-                // (the one with PropertyValues that only a subclass calls:
-                // its ConstructProperties constructor runs it)
-                && !(
-                    GTypeClassGenerator.IsValuesConstructor(declared)
-                    && !type.IsSealed
-                    && IsSubclassOnly(declared)
-                )
+                // (GLib runs the one for a handle, and no other one: the one
+                // with PropertyValues is reported too)
                 && !GTypeClassGenerator.IsHandleConstructor(declared)
                 && body.Syntax is ConstructorDeclarationSyntax
                 && (
