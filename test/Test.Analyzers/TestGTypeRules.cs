@@ -2358,6 +2358,23 @@ namespace GISharp.Test.Analyzers
                     {
                     }
 
+                    // (nested in a generic class)
+                    partial class Outer<T>
+                    {
+                        [GType]
+                        public partial class Inner : GISharp.Lib.GObject.Object
+                        {
+                            public int X { get; set; }
+
+                            public Inner() : base(PropertyValues.Empty)
+                            {
+                                X = 1;
+                            }
+
+                            public Inner(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                        }
+                    }
+
                     [GType]
                     sealed partial class Labeled : GISharp.Lib.GObject.Object
                     {
@@ -2386,6 +2403,7 @@ namespace GISharp.Test.Analyzers
                         "SealedValues: GI1110",
                         "Labeled: GI1110",
                         "Generic: GI1110",
+                        "Inner: GI1110",
                         "Values: GI1110",
                     }
                 ),
@@ -2459,6 +2477,22 @@ namespace GISharp.Test.Analyzers
                     [GType]
                     sealed partial class Generated : GISharp.Lib.GObject.Object
                     {
+                    }
+
+                    // (generic, with a private constructor for a handle: GLib
+                    // can't call it, nor can a subclass)
+                    [GType]
+                    partial class PrivateHandleGeneric<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public PrivateHandleGeneric() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+
+                        private PrivateHandleGeneric(IntPtr handle, Transfer ownership)
+                            : base(handle, ownership) { }
                     }
 
                     // (generic, without a constructor for a handle: GLib

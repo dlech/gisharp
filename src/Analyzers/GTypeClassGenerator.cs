@@ -77,7 +77,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor Generic = new(
             "GI1005",
             "A class defined in C# with [GType] should not be generic",
-            "The class '{0}' is generic, or nested in a generic class: its members are not generated, and GLib can create an object of it, or of a subclass, only by a constructor for a handle that it declares",
+            "The class '{0}' is generic, or nested in a generic class: its members are not generated, and GLib can create an object of it only by a public constructor for a handle that it declares, and of a subclass only by one that the subclass can call",
             "Usage",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
