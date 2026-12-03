@@ -28,15 +28,22 @@ namespace GISharp.Runtime
                 // the interface's own property
                 return null;
             }
-            // non-public for explicit implementations
-            var accessor = info.GetGetMethod(true) ?? info.GetSetMethod(true);
+            // non-public for explicit implementations; by either accessor, as
+            // an interface's property may have a setter only (which the
+            // class's implements, with a getter of its own)
+            var accessors = new[] { info.GetGetMethod(true), info.GetSetMethod(true) }
+                .OfType<MethodInfo>()
+                .ToArray();
             // A property can implement properties of several interfaces (e.g.
             // Count of ICollection<T> and ICollection): prefer the one of a
             // GObject property.
             var candidates = info.DeclaringType!.GetInterfaces()
                 .Select(t => info.DeclaringType.GetInterfaceMap(t))
-                .Where(m => m.TargetMethods.Contains(accessor))
-                .Select(m => GetInterfaceProperty(m, accessor!))
+                .Select(m =>
+                    (map: m, accessor: accessors.FirstOrDefault(a => m.TargetMethods.Contains(a)))
+                )
+                .Where(x => x.accessor is not null)
+                .Select(x => GetInterfaceProperty(x.map, x.accessor!))
                 .ToList();
             return candidates.FirstOrDefault(p =>
                 p.GetCustomAttribute<GPropertyAttribute>() is not null

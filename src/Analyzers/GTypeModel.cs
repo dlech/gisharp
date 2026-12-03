@@ -22,22 +22,15 @@ namespace GISharp.Analyzers
         internal const string ObjectType = "GISharp.Lib.GObject.Object";
         internal const string BoxedType = "GISharp.Runtime.Boxed";
 
-        GTypeModel(
-            INamedTypeSymbol type,
-            AttributeData gtype,
-            bool isInherited,
-            bool gtypeInterfaceFirst
-        )
+        GTypeModel(INamedTypeSymbol type, AttributeData gtype, bool isInherited)
         {
             Type = type;
             GType = gtype;
             IsInherited = isInherited;
-            this.gtypeInterfaceFirst = gtypeInterfaceFirst;
             Name = GTypeName(type, gtype);
         }
 
         // (the members below are computed when first read)
-        readonly bool gtypeInterfaceFirst;
         ImmutableArray<INamedTypeSymbol> interfaces;
         ImmutableArray<IMethodSymbol> constructors;
         ImmutableArray<GPropertyModel> properties;
@@ -99,9 +92,7 @@ namespace GISharp.Analyzers
         /// runtime doesn't register.
         /// </summary>
         public ImmutableArray<GPropertyModel> Properties =>
-            properties.IsDefault
-                ? properties = GPropertyModel.AllOf(Type, gtypeInterfaceFirst)
-                : properties;
+            properties.IsDefault ? properties = GPropertyModel.AllOf(Type) : properties;
 
         /// <summary>
         /// Its events with <c>[GSignal]</c> (their own, or of an event that
@@ -113,10 +104,9 @@ namespace GISharp.Analyzers
 
         /// <summary>
         /// The model of a class that the runtime registers as one defined in
-        /// C#, or <c>null</c> (see <see cref="GPropertyModel.InterfacePropertyOf"/>
-        /// for <paramref name="gtypeInterfaceFirst"/>).
+        /// C#, or <c>null</c>.
         /// </summary>
-        public static GTypeModel? Of(INamedTypeSymbol type, bool gtypeInterfaceFirst)
+        public static GTypeModel? Of(INamedTypeSymbol type)
         {
             if (type.TypeKind != TypeKind.Class || !IsObject(type))
             {
@@ -124,12 +114,10 @@ namespace GISharp.Analyzers
             }
             if (AttributeOf(type, GTypeAttribute) is AttributeData own)
             {
-                return IsProxy(own)
-                    ? null
-                    : new(type, own, isInherited: false, gtypeInterfaceFirst);
+                return IsProxy(own) ? null : new(type, own, isInherited: false);
             }
             return InheritedGType(type) is AttributeData inherited
-                ? new(type, inherited, isInherited: true, gtypeInterfaceFirst)
+                ? new(type, inherited, isInherited: true)
                 : null;
         }
 
@@ -160,7 +148,7 @@ namespace GISharp.Analyzers
                     ? GTypeName(type, attribute)
                     : null;
             }
-            return Of(type, gtypeInterfaceFirst: true)?.Name;
+            return Of(type)?.Name;
         }
 
         // (GISharp.Lib.GObject.Object itself, by its name)
@@ -464,11 +452,9 @@ namespace GISharp.Analyzers
         GPropertyModel(
             IPropertySymbol symbol,
             AttributeData attribute,
-            IPropertySymbol? interfaceProperty,
-            bool gtypeInterfaceFirst
+            IPropertySymbol? interfaceProperty
         )
         {
-            this.gtypeInterfaceFirst = gtypeInterfaceFirst;
             Symbol = symbol;
             Attribute = attribute;
             InterfaceProperty = interfaceProperty;
@@ -483,7 +469,7 @@ namespace GISharp.Analyzers
             GetMethod = Accessor(symbol, set: false);
         }
 
-        readonly bool gtypeInterfaceFirst;
+        ImmutableArray<IPropertySymbol> implemented;
 
         /// <summary>The property.</summary>
         public IPropertySymbol Symbol { get; }
@@ -535,19 +521,24 @@ namespace GISharp.Analyzers
         public bool IsConstruct => IsConstructAttribute(Attribute);
 
         /// <summary>
-        /// It implements an interface's GObject property (not a plain
-        /// interface's if it overrides the parent's GObject property, which
-        /// GLib overrides by its name).
+        /// It implements a GType interface's GObject property (with
+        /// <c>[GProperty]</c>), which GLib overrides by its name.
         /// </summary>
         public bool ImplementsInterfaceGProperty =>
             InterfaceProperty is not null
             && GTypeModel.GPropertyOf(InterfaceProperty) is not null
-            && !(
-                GTypeModel.AttributeOf(InterfaceProperty.ContainingType, GTypeModel.GTypeAttribute)
-                    is null
-                && Symbol.OverriddenProperty is IPropertySymbol parentGProperty
-                && GObjectName(parentGProperty, gtypeInterfaceFirst) is not null
-            );
+            && IsGTypeInterface(InterfaceProperty.ContainingType);
+
+        /// <summary>
+        /// The properties of interfaces that it implements, of interfaces
+        /// with <c>[GType]</c> and without: by its own accessors, or by
+        /// those of a parent's implementation that it overrides (as
+        /// Type.GetInterfaceMap() has them).
+        /// </summary>
+        public ImmutableArray<IPropertySymbol> ImplementedProperties =>
+            implemented.IsDefault
+                ? implemented = [.. ImplementedPropertiesOf(Symbol)]
+                : implemented;
 
         /// <summary>
         /// Its setter that its class can call (also of the property that it
@@ -559,32 +550,25 @@ namespace GISharp.Analyzers
         public IMethodSymbol? GetMethod { get; }
 
         /// <summary>
-        /// The model of a property with <c>[GProperty]</c>, or <c>null</c>
-        /// (see <see cref="InterfacePropertyOf"/> for
-        /// <paramref name="gtypeInterfaceFirst"/>).
+        /// The model of a property with <c>[GProperty]</c>, or <c>null</c>.
         /// </summary>
-        public static GPropertyModel? Of(IPropertySymbol property, bool gtypeInterfaceFirst)
+        public static GPropertyModel? Of(IPropertySymbol property)
         {
-            var interfaceProperty = InterfacePropertyOf(property, gtypeInterfaceFirst);
+            var interfaceProperty = InterfacePropertyOf(property);
             var attribute = GTypeModel.GPropertyOf(property)
                 ?? (interfaceProperty is null ? null : GTypeModel.GPropertyOf(interfaceProperty));
-            return attribute is null
-                ? null
-                : new(property, attribute, interfaceProperty, gtypeInterfaceFirst);
+            return attribute is null ? null : new(property, attribute, interfaceProperty);
         }
 
         /// <summary>
         /// The models of the properties of a type with <c>[GProperty]</c>,
         /// in the order of its members.
         /// </summary>
-        public static ImmutableArray<GPropertyModel> AllOf(
-            INamedTypeSymbol type,
-            bool gtypeInterfaceFirst
-        ) =>
+        public static ImmutableArray<GPropertyModel> AllOf(INamedTypeSymbol type) =>
             [
                 .. type.GetMembers()
                     .OfType<IPropertySymbol>()
-                    .Select(x => Of(x, gtypeInterfaceFirst))
+                    .Select(Of)
                     .Where(x => x is not null)
                     .Select(x => x!),
             ];
@@ -595,52 +579,49 @@ namespace GISharp.Analyzers
         /// interface's that it implements), as
         /// ReflectionExtensions.TryGetGPropertyName(), or <c>null</c>.
         /// </summary>
-        public static string? GObjectName(IPropertySymbol property, bool gtypeInterfaceFirst) =>
-            Of(property, gtypeInterfaceFirst)?.Name;
+        public static string? GObjectName(IPropertySymbol property) => Of(property)?.Name;
 
         /// <summary>
         /// The property of an interface that a property implements: the one
-        /// that it implements explicitly, or the first with
-        /// <c>[GProperty]</c> by the order of the interfaces, as ObjectClass
-        /// finds it (TryGetMatchingInterfacePropertyInfo(): by
-        /// Type.GetInterfaceMap(), which has a class's override of its
-        /// parent's implementation, in the order of Type.GetInterfaces()).
+        /// that it implements explicitly, or else the first with
+        /// <c>[GProperty]</c>, of a GType interface's first (GLib overrides
+        /// a GType interface's property by its name). A property that
+        /// implements one of an interface without <c>[GType]</c> is GI1212,
+        /// so the order matters for no other: the runtime takes the first
+        /// with <c>[GProperty]</c> in the order of Type.GetInterfaces()
+        /// (TryGetMatchingInterfacePropertyInfo()).
         /// </summary>
-        /// <param name="property">the property</param>
-        /// <param name="gtypeInterfaceFirst">
-        /// of a GType interface first, as GTypeRulesAnalyzer has it (GLib
-        /// overrides a GType interface's property by its name), not as the
-        /// runtime does: they differ for a property that implements
-        /// properties with <c>[GProperty]</c> of a plain interface and of a
-        /// GType interface (which registers where their names are the
-        /// same), until the analyzer reports one of a plain interface's
-        /// </param>
-        public static IPropertySymbol? InterfacePropertyOf(
-            IPropertySymbol property,
-            bool gtypeInterfaceFirst
-        )
+        public static IPropertySymbol? InterfacePropertyOf(IPropertySymbol property)
         {
             foreach (var explicitImplementation in property.ExplicitInterfaceImplementations)
             {
                 return explicitImplementation;
             }
-            var ifaces = gtypeInterfaceFirst
-                ? property.ContainingType.AllInterfaces.OrderBy(x =>
-                    GTypeModel.AttributeOf(x.OriginalDefinition, GTypeModel.GTypeAttribute) is null
-                )
-                : property.ContainingType.AllInterfaces.AsEnumerable();
-            foreach (var iface in ifaces)
+            return ImplementedPropertiesOf(property)
+                .Where(x => GTypeModel.AttributeOf(x, GTypeModel.GPropertyAttribute) is not null)
+                .OrderBy(x => IsGTypeInterface(x.ContainingType) ? 0 : 1)
+                .FirstOrDefault();
+        }
+
+        // the properties of interfaces that a property implements (or a
+        // property that it overrides, whose implementation it is now, as
+        // GetInterfaceMap() has it), in the order of the interfaces; not
+        // an interface's implementation of another's (e.g. of
+        // IActionImplementation, of IAction's), which is no member to
+        // implement
+        static IEnumerable<IPropertySymbol> ImplementedPropertiesOf(IPropertySymbol property)
+        {
+            var type = property.ContainingType;
+            foreach (var iface in type.AllInterfaces)
             {
                 foreach (var member in iface.GetMembers().OfType<IPropertySymbol>())
                 {
-                    // (or a property that overrides it: GetInterfaceMap()
-                    // has the override)
-                    var implementation =
-                        property.ContainingType.FindImplementationForInterfaceMember(member);
-                    if (
-                        GTypeModel.AttributeOf(member, GTypeModel.GPropertyAttribute) is null
-                        || implementation is null
-                    )
+                    if (member.IsStatic || member.ExplicitInterfaceImplementations.Length > 0)
+                    {
+                        continue;
+                    }
+                    var implementation = type.FindImplementationForInterfaceMember(member);
+                    if (implementation is null)
                     {
                         continue;
                     }
@@ -648,13 +629,17 @@ namespace GISharp.Analyzers
                     {
                         if (SymbolEqualityComparer.Default.Equals(implementation, p))
                         {
-                            return member;
+                            yield return member;
+                            break;
                         }
                     }
                 }
             }
-            return null;
         }
+
+        // (with [GType]: of a GInterface)
+        internal static bool IsGTypeInterface(INamedTypeSymbol iface) =>
+            GTypeModel.AttributeOf(iface.OriginalDefinition, GTypeModel.GTypeAttribute) is not null;
 
         // (Construct or ConstructOnly: GPropertyConstruct.Yes or Only, as
         // ObjectClass compares it; no other value makes a construct property)

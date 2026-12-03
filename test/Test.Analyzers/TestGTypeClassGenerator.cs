@@ -2600,8 +2600,10 @@ namespace GISharp.Test.Analyzers
         // class's override of its parent's implementation, in the order of
         // the interfaces). IBar is a GType interface (a proxy) and IFoo a
         // plain interface, each with P with [GProperty]; IQux a plain one
-        // with P without. (GLib has no property "foo-p" to override: a class
-        // that implements IFoo.P by it fails to register.)
+        // with P without. A GObject property that implements a plain
+        // interface's property is GI1212, so the order of the interfaces
+        // decides nothing: a class implements IQux.P explicitly, by a
+        // property without [GProperty].
         //
         // | class                                            | cases of D | why |
         // |--------------------------------------------------|------------|-----|
@@ -2612,10 +2614,7 @@ namespace GISharp.Test.Analyzers
         // | D : B, B : IBar, D without P                     | none       | inherited: B's case |
         // | D : B, B : IBar, D hides P (new P)               | none       | the map's P is B's, and D's P has no [GProperty] |
         // | D : B, B's P with [GProperty("b-p")], D overrides | b-p       | of the property that it overrides (no interface) |
-        // | D : IQux, IBar, P                                | bar-p      | the first with [GProperty] |
-        // | D : IBar, IFoo, P                                | bar-p      | the first with [GProperty], by the order of the interfaces |
-        // | D : IFoo, IBar, P                                | foo-p      | the same (which GTypeRulesAnalyzer, taking IBar.P, doesn't report) |
-        // | D : IFoo, P                                      | foo-p      | implements IFoo.P (GI1212) |
+        // | D : IQux, IBar, P, explicit IQux.P that gets P   | bar-p      | P implements IBar.P only |
         static readonly object[][] interfacePropertyCases =
         [
             [
@@ -2654,24 +2653,9 @@ namespace GISharp.Test.Analyzers
                 new[] { "b-p" },
             ],
             [
-                "WithoutAttributeFirst",
-                "[GType] sealed partial class D : Object, IQux, IBar { public int P { get; set; } }",
+                "PlainForwarding",
+                "[GType] sealed partial class D : Object, IQux, IBar { public int P { get; set; } int IQux.P { get => P; set => P = value; } }",
                 new[] { "bar-p" },
-            ],
-            [
-                "GTypeInterfaceFirst",
-                "[GType] sealed partial class D : Object, IBar, IFoo { public int P { get; set; } }",
-                new[] { "bar-p" },
-            ],
-            [
-                "PlainInterfaceFirst",
-                "[GType] sealed partial class D : Object, IFoo, IBar { public int P { get; set; } }",
-                new[] { "foo-p" },
-            ],
-            [
-                "PlainInterface",
-                "[GType] sealed partial class D : Object, IFoo { public int P { get; set; } }",
-                new[] { "foo-p" },
             ],
         ];
 
