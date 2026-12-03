@@ -543,7 +543,7 @@ namespace GISharp.Test.Analyzers
             Assert.That(
                 diagnostics.Single(x => x.Id == "GI1003").GetMessage(CultureInfo.InvariantCulture),
                 Is.EqualTo(
-                    "Some constructors of 'Child' are not generated, as its parent 'Base' has no accessible constructor for them to call: none for PropertyValues, which the one with its ConstructProperties would call"
+                    "Some constructors of 'Child' are not generated, as its parent 'Base' lacks an accessible constructor that they call: one for PropertyValues, which the one with ConstructProperties calls"
                 )
             );
             var s = Strip(source);
@@ -606,6 +606,21 @@ namespace GISharp.Test.Analyzers
                 {
                     public struct ConstructProperties { }
                 }
+
+                // (C# declares the one without parameters, as no other is
+                // generated)
+                [GType]
+                partial class NoHandleChild : Base2
+                {
+                }
+
+                #pragma warning disable GI1001
+                [GType]
+                class Base2 : Object
+                {
+                    public Base2() : base(PropertyValues.Empty) { }
+                }
+                #pragma warning restore GI1001
                 """
             );
             Assert.That(
@@ -615,8 +630,9 @@ namespace GISharp.Test.Analyzers
                 Is.EquivalentTo(
                     new[]
                     {
-                        "Some constructors of 'HandleChild' are not generated, as its parent 'NoHandle' has no accessible constructor for them to call: none for a handle, which the one for an object that GLib creates would call",
-                        "Some constructors of 'BothChild' are not generated, as its parent 'Neither' has no accessible constructor for them to call: none for a handle, which the one for an object that GLib creates would call; none for PropertyValues, which the ones with PropertyValues, with its ConstructProperties and without parameters would call",
+                        "Some constructors of 'HandleChild' are not generated, as its parent 'NoHandle' lacks an accessible constructor that they call: one for a handle, which the one for an object that GLib creates calls",
+                        "Some constructors of 'NoHandleChild' are not generated, as its parent 'Base2' lacks an accessible constructor that they call: one for a handle, which the one for an object that GLib creates calls; one for PropertyValues, which the ones with PropertyValues and with ConstructProperties call",
+                        "Some constructors of 'BothChild' are not generated, as its parent 'Neither' lacks an accessible constructor that they call: one for a handle, which the one for an object that GLib creates calls; one for PropertyValues, which the ones with PropertyValues, with ConstructProperties and without parameters call",
                     }
                 ),
                 string.Join("\n", diagnostics)

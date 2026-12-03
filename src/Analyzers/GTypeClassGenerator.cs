@@ -59,7 +59,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor NoParentConstructor = new(
             "GI1003",
             "The parent of a class defined in C# with [GType] has no constructor for the generated ones",
-            "Some constructors of '{0}' are not generated, as its parent '{1}' has no accessible constructor for them to call: {2}",
+            "Some constructors of '{0}' are not generated, as its parent '{1}' lacks an accessible constructor that they call: {2}",
             "Usage",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -421,7 +421,7 @@ namespace GISharp.Analyzers
             {
                 generateHandleConstructor = false;
                 missing.Add(
-                    "none for a handle, which the one for an object that GLib creates would call"
+                    "one for a handle, which the one for an object that GLib creates calls"
                 );
             }
             if (
@@ -431,9 +431,10 @@ namespace GISharp.Analyzers
             )
             {
                 generateConstructors = false;
-                // (the ones that it would generate; for one without
-                // parameters, the one that C# would declare is generated
-                // instead, if it can be)
+                // (the ones that it would generate; one without parameters
+                // exists anyway where the parent has one that base() can
+                // call: the one that C# declares, or the generated one that
+                // replaces it)
                 var dropped = new List<string>();
                 if (!type.IsSealed)
                 {
@@ -441,27 +442,21 @@ namespace GISharp.Analyzers
                 }
                 if (!hasOwnStruct && !hasStructConstructor)
                 {
-                    dropped.Add("with its ConstructProperties");
+                    dropped.Add("with ConstructProperties");
                 }
-                if (
-                    !declaresConstructors
-                    && !hasParameterless
-                    && !(
-                        generateHandleConstructor && HasParameterless(parent, type, declared: false)
-                    )
-                )
+                if (!declaresConstructors && !HasParameterless(parent, type, declared: false))
                 {
                     dropped.Add("without parameters");
                 }
                 if (dropped.Count > 0)
                 {
                     missing.Add(
-                        "none for PropertyValues, which "
+                        "one for PropertyValues, which "
                             + (dropped.Count == 1 ? "the one " : "the ones ")
                             + string.Join(", ", dropped.Take(dropped.Count - 1))
                             + (dropped.Count > 1 ? " and " : "")
                             + dropped[dropped.Count - 1]
-                            + " would call"
+                            + (dropped.Count == 1 ? " calls" : " call")
                     );
                 }
             }
