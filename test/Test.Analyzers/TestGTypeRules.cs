@@ -2214,5 +2214,627 @@ namespace GISharp.Test.Analyzers
             );
             Assert.That(Of(diagnostics, "GI1204"), Is.Empty, string.Join("\n", diagnostics));
         }
+
+        [Test]
+        public void TestParameterlessConstructorBody()
+        {
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    sealed partial class Block : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Block() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
+                    [GType]
+                    sealed partial class Expression : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Expression() : base(PropertyValues.Empty) => X = 1;
+                    }
+
+                    [GType]
+                    abstract partial class Abstract : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        protected Abstract() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
+                    // (it can be called without arguments)
+                    [GType]
+                    partial class Optional : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Optional(int x = 1) : base(PropertyValues.Empty)
+                        {
+                            X = x;
+                        }
+                    }
+
+                    [GType]
+                    partial class Params : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Params(params int[] x) : base(PropertyValues.Empty)
+                        {
+                            X = x.Length;
+                        }
+                    }
+
+                    // (the default value is on the declaration)
+                    [GType]
+                    partial class PartialOptional : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public partial PartialOptional(int x = 1);
+
+                        public partial PartialOptional(int x) : base(PropertyValues.Empty)
+                        {
+                            X = x;
+                        }
+                    }
+
+                    // (without [GType] of its own, but only a subclass calls
+                    // it, so it gets no GI1101; the subclass's constructors
+                    // chain to the one with PropertyValues)
+                    abstract class Mid : Abstract
+                    {
+                        protected Mid()
+                        {
+                            X = 2;
+                        }
+
+                        protected Mid(PropertyValues values) : base(values) { }
+
+                        public Mid(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType]
+                    sealed partial class Leaf : Mid
+                    {
+                    }
+
+                    // (the one with PropertyValues of a sealed class: GLib
+                    // doesn't run it)
+                    [GType]
+                    sealed partial class SealedValues : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public SealedValues(PropertyValues? values = null)
+                            : base(values ?? PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
+                    // (and of a class that isn't sealed, that only a subclass
+                    // calls: GLib skips it too)
+                    [GType]
+                    partial class Values : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        protected Values(PropertyValues? values = null)
+                            : base(values ?? PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
+                    // (generic, with GI1005: GLib creates an object of a
+                    // subclass by the one for a handle)
+                    [GType]
+                    partial class Generic<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Generic() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+
+                        protected Generic(PropertyValues values) : base(values) { }
+
+                        public Generic(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType]
+                    sealed partial class OfGeneric : Generic<int>
+                    {
+                    }
+
+                    // (generic, with a protected constructor for a handle: a
+                    // subclass's calls it)
+                    [GType]
+                    partial class ProtectedHandleGeneric<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public ProtectedHandleGeneric() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+
+                        protected ProtectedHandleGeneric(IntPtr handle, Transfer ownership)
+                            : base(handle, ownership) { }
+                    }
+
+                    // (nested in a generic class)
+                    partial class Outer<T>
+                    {
+                        [GType]
+                        public partial class Inner : GISharp.Lib.GObject.Object
+                        {
+                            public int X { get; set; }
+
+                            public Inner() : base(PropertyValues.Empty)
+                            {
+                                X = 1;
+                            }
+
+                            public Inner(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                        }
+                    }
+
+                    [GType]
+                    sealed partial class Labeled : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Labeled() : base(PropertyValues.Empty)
+                        {
+                            L:
+                            X = 1;
+                        }
+                    }
+                    """
+            );
+            Assert.That(
+                Of(diagnostics, "GI1110"),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "Block: GI1110",
+                        "Expression: GI1110",
+                        "Abstract: GI1110",
+                        "Optional: GI1110",
+                        "Params: GI1110",
+                        "PartialOptional: GI1110",
+                        "Mid: GI1110",
+                        "SealedValues: GI1110",
+                        "Labeled: GI1110",
+                        "Generic: GI1110",
+                        "Inner: GI1110",
+                        "ProtectedHandleGeneric: GI1110",
+                        "Values: GI1110",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        // GI1110 by whether the runtime can register the class's GType (and
+        // those of its parents, which TypeExtensions.Register() registers
+        // first): by the name that GetGTypeName() gives it, its
+        // Type.ToString() unless [GType] has one, which
+        // GType.AssertGTypeName() rejects with a comma, as of two type
+        // arguments or more; and a parent without [GType] must inherit one
+        // without a name, or be a generic class (or nested in one) of a
+        // proxy, which the runtime maps to the proxy's GType. Each row: the
+        // class 'Cls',
+        // with a constructor that can be called without arguments that does
+        // work, and a public one for a handle (which GLib calls for an
+        // object that it creates, also of a generic class); then whether
+        // GI1110 is expected, and why.
+        //
+        // | GType named by         | type arguments       | parent                  | GI1110 | why |
+        // |------------------------|----------------------|-------------------------|--------|-----|
+        // | own [GType]            | none                 | Object                  | yes    | registered as "Test-Cls" |
+        // | own [GType], not valid | none                 | Object                  | no     | "Test-Clä" is rejected (GI1103) |
+        // | own [GType("TestCls")] | none                 | Object                  | yes    | registered by the name |
+        // | own [GType("a b")]     | none                 | Object                  | no     | the name is rejected (GI1103) |
+        // | own [GType]            | Cls<T>               | Object                  | yes    | "Test-Cls--of--1System-Int32", of Cls<int> |
+        // | own [GType]            | Outer<T>.Cls         | Object                  | yes    | "Test-Outer--of--1+ClsSystem-Int32", of Outer<int> |
+        // | own [GType]            | Cls<T, U>            | Object                  | no     | "Test-Cls--of--2System-Int32,System-Int32": a comma, of any type arguments |
+        // | own [GType]            | Outer<T>.Cls<U>      | Object                  | no     | "Test-Outer--of--1+Cls--of--1System-Int32,System-Int32" |
+        // | own [GType]            | Outer<T, U>.Cls      | Object                  | no     | a comma too |
+        // | own [GType("TestCls")] | Cls<T, U>            | Object                  | yes    | its first type arguments are registered by the name (others fail) |
+        // | inherited (abstract)   | none                 | Base                    | yes    | registered as "Test-Cls", by its own Type.ToString() |
+        // | inherited (abstract)   | Cls<T>               | Base                    | yes    | as of its own [GType] |
+        // | inherited (abstract)   | Cls<T, U>            | Base                    | no     | as of its own [GType]: a comma |
+        // | own [GType]            | none                 | G<int>                  | yes    | the parent is registered first, as "Test-G--of--1System-Int32" |
+        // | own [GType]            | none                 | G2<int, string>         | no     | the parent's name has a comma |
+        // | own [GType]            | none                 | G<Dictionary<int, int>> | no     | the parent's name has a comma, of its type argument's |
+        // | own [GType]            | none                 | G<int[,]>               | no     | the parent's name has a comma: "...System-Int32," |
+        // | own [GType]            | none                 | Named ([GType("a b")])  | no     | the parent's name is rejected |
+        // | own [GType]            | none                 | N2<int, string> (named) | yes    | the parent is registered by its name |
+        // | own [GType]            | none                 | P<int, int> (inherited) | no     | the parent's name, of its Type.ToString(), has a comma |
+        // | own [GType]            | none                 | G<int*[]>               | no     | the parent's name: "...System-Int32*--Array--" |
+        // | own [GType]            | none                 | G<delegate*<void>[]>    | no     | the parent's name: "...System-Void()--Array--" |
+        // | own [GType]            | none                 | G<(int, int)>           | no     | the parent's name, of ValueTuple`2, has a comma |
+        // | own [GType]            | none                 | G<int?>                 | yes    | "Test-G--of--1System-Nullable--of--1System-Int32" |
+        // | own [GType]            | Cls<T>               | G<T>                    | yes    | the parent of Cls<int> is G<int> |
+        // | own [GType]            | none                 | MidNamed : Named2 ([GType("TestNamed2")]) | no | MidNamed inherits the name, registered already (GI1109) |
+        // | own [GType]            | none                 | MidProxy : InitiallyUnowned | no | MidProxy has no GType of its own (GI1109) |
+        // | own [GType]            | none                 | MidProxyG<int> : InitiallyUnowned | yes | a generic class without [GType] of a proxy is mapped to its GType |
+        // | own [GType]            | none                 | Outer<int>.MidNested : InitiallyUnowned | yes | the same, of a class nested in a generic one |
+        // | own [GType]            | none                 | GM<int> : MidProxy      | no     | the runtime finds no GType of MidProxy, the generic class's parent |
+        //
+        // (registering the GType may fail by other reasons, which other rules
+        // report: e.g. a name of GLib's, GI1104, or an interface defined in
+        // C#, GI1108)
+        //
+        // (the other dimensions: the body, the accessibility of the
+        // constructors, sealed and abstract, are those of the tests above)
+        static readonly object[][] parameterlessConstructorByGTypeName =
+        [
+            ["OwnNoArguments", "[GType] partial class Cls : Object { BODY }", true],
+            ["OwnNameNotValid", "[GType] partial class Clä : Object { BODY }", false],
+            ["OwnNamed", "[GType(\"TestCls\")] partial class Cls : Object { BODY }", true],
+            ["OwnNamedNotValid", "[GType(\"a b\")] partial class Cls : Object { BODY }", false],
+            ["OwnOneArgument", "[GType] partial class Cls<T> : Object { BODY }", true],
+            [
+                "OwnInGenericClass",
+                "partial class Outer<T> { [GType] public partial class Cls : Object { BODY } }",
+                true,
+            ],
+            ["OwnTwoArguments", "[GType] partial class Cls<T, U> : Object { BODY }", false],
+            [
+                "OwnGenericInGenericClass",
+                "partial class Outer<T> { [GType] public partial class Cls<U> : Object { BODY } }",
+                false,
+            ],
+            [
+                "OwnInClassWithTwoArguments",
+                "partial class Outer<T, U> { [GType] public partial class Cls : Object { BODY } }",
+                false,
+            ],
+            [
+                "OwnNamedTwoArguments",
+                "[GType(\"TestCls\")] partial class Cls<T, U> : Object { BODY }",
+                true,
+            ],
+            ["InheritedNoArguments", "abstract class Cls : Base { ABSTRACT }", true],
+            ["InheritedOneArgument", "abstract class Cls<T> : Base { ABSTRACT }", true],
+            ["InheritedTwoArguments", "abstract class Cls<T, U> : Base { ABSTRACT }", false],
+            ["ParentOneArgument", "[GType] partial class Cls : G<int> { BODY }", true],
+            ["ParentTwoArguments", "[GType] partial class Cls : G2<int, string> { BODY }", false],
+            [
+                "ParentArgumentWithTwoArguments",
+                "[GType] partial class Cls : G<System.Collections.Generic.Dictionary<int, int>> { BODY }",
+                false,
+            ],
+            ["ParentArgumentArray", "[GType] partial class Cls : G<int[,]> { BODY }", false],
+            ["ParentNameNotValid", "[GType] partial class Cls : Named { BODY }", false],
+            [
+                "ParentNamedTwoArguments",
+                "[GType] partial class Cls : N2<int, string> { BODY }",
+                true,
+            ],
+            [
+                "ParentInheritedTwoArguments",
+                "[GType] partial class Cls : P<int, int> { BODY }",
+                false,
+            ],
+            [
+                "ParentArgumentPointer",
+                "[GType] unsafe partial class Cls : G<int*[]> { BODY }",
+                false,
+            ],
+            [
+                "ParentArgumentFunctionPointer",
+                "[GType] unsafe partial class Cls : G<delegate*<void>[]> { BODY }",
+                false,
+            ],
+            ["ParentArgumentTuple", "[GType] partial class Cls : G<(int, int)> { BODY }", false],
+            ["ParentArgumentNullable", "[GType] partial class Cls : G<int?> { BODY }", true],
+            ["ParentOfTypeParameter", "[GType] partial class Cls<T> : G<T> { BODY }", true],
+            ["ParentWithoutGTypeOfNamed", "[GType] partial class Cls : MidNamed { BODY }", false],
+            ["ParentWithoutGTypeOfProxy", "[GType] partial class Cls : MidProxy { BODY }", false],
+            [
+                "ParentGenericWithoutGTypeOfProxy",
+                "[GType] partial class Cls : MidProxyG<int> { BODY }",
+                true,
+            ],
+            [
+                "ParentNestedInGenericWithoutGTypeOfProxy",
+                "[GType] partial class Cls : Outer2<int>.MidNested { BODY }",
+                true,
+            ],
+            [
+                "ParentGenericWithoutGTypeOfNotProxy",
+                "[GType] partial class Cls : GM<int> { BODY }",
+                false,
+            ],
+        ];
+
+        [TestCaseSource(nameof(parameterlessConstructorByGTypeName))]
+        public void TestParameterlessConstructorByGTypeName(string row, string cls, bool expected)
+        {
+            const string parents = """
+                [GType]
+                partial class G<T> : Object
+                {
+                    protected G(PropertyValues values) : base(values) { }
+
+                    public G(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                partial class G2<T, U> : Object
+                {
+                    protected G2(PropertyValues values) : base(values) { }
+
+                    public G2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType("TestN2")]
+                partial class N2<T, U> : Object
+                {
+                    protected N2(PropertyValues values) : base(values) { }
+
+                    public N2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType("a b")]
+                partial class Named : Object
+                {
+                    protected Named(PropertyValues values) : base(values) { }
+
+                    public Named(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                abstract partial class Base : Object
+                {
+                    protected Base(PropertyValues values) : base(values) { }
+
+                    public Base(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType("TestNamed2")]
+                partial class Named2 : Object
+                {
+                    protected Named2(PropertyValues values) : base(values) { }
+
+                    public Named2(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                class MidNamed : Named2
+                {
+                    protected MidNamed(PropertyValues values) : base(values) { }
+
+                    public MidNamed(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                class MidProxy : InitiallyUnowned
+                {
+                    protected MidProxy(PropertyValues values) : base(values) { }
+
+                    public MidProxy(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                class MidProxyG<T> : InitiallyUnowned
+                {
+                    protected MidProxyG(PropertyValues values) : base(values) { }
+
+                    public MidProxyG(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                class Outer2<T>
+                {
+                    public class MidNested : InitiallyUnowned
+                    {
+                        protected MidNested(PropertyValues values) : base(values) { }
+
+                        public MidNested(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+                }
+
+                class GM<T> : MidProxy
+                {
+                    protected GM(PropertyValues values) : base(values) { }
+
+                    public GM(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                abstract class P<T, U> : Base
+                {
+                    protected P(PropertyValues values) : base(values) { }
+
+                    public P(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+                """;
+            var name = cls.Contains("Clä", StringComparison.Ordinal) ? "Clä" : "Cls";
+            var body = $$"""
+                public int X { get; set; }
+
+                public {{name}}() : base(PropertyValues.Empty)
+                {
+                    X = 1;
+                }
+
+                public {{name}}(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                """;
+            var source = cls.Replace("BODY", body, StringComparison.Ordinal)
+                .Replace(
+                    "ABSTRACT",
+                    body.Replace(
+                        $"public {name}()",
+                        $"protected {name}()",
+                        StringComparison.Ordinal
+                    ),
+                    StringComparison.Ordinal
+                );
+            var diagnostics = Run(
+                Usings
+                    + "using Object = GISharp.Lib.GObject.Object;\n"
+                    + "namespace Test {\n"
+                    + parents
+                    + "\n"
+                    + source
+                    + "\n}\n"
+            );
+            // (of source that compiles, but for unsafe code, of a pointer,
+            // which the test's compilation doesn't allow)
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.StartsWith("CS", StringComparison.Ordinal)
+                    && !x.StartsWith("CS0227:", StringComparison.Ordinal)
+                ),
+                Is.Empty,
+                row
+            );
+            Assert.That(
+                Of(diagnostics, "GI1110"),
+                Is.EqualTo(expected ? new[] { $"{name}: GI1110" } : []),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestParameterlessConstructorWithoutBody()
+        {
+            // (empty, chaining only, with parameters, a proxy, static, the
+            // generated one, and a class without [GType] of its own: GI1101)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    sealed partial class Empty : GISharp.Lib.GObject.Object
+                    {
+                        public Empty() : base(PropertyValues.Empty) { }
+                    }
+
+                    [GType]
+                    sealed partial class NoEffect : GISharp.Lib.GObject.Object
+                    {
+                        public NoEffect() : base(PropertyValues.Empty)
+                        {
+                            ;
+                            { }
+                            int unused;
+                            static void F() { }
+                            L:
+                            ;
+                            return;
+                        }
+                    }
+
+
+                    [GType]
+                    abstract partial class Abstract : GISharp.Lib.GObject.Object
+                    {
+                    }
+
+                    sealed class Inherited : Abstract
+                    {
+                        public int X { get; set; }
+
+                        public Inherited()
+                        {
+                            X = 2;
+                        }
+                    }
+
+                    [GType]
+                    sealed partial class Chained : GISharp.Lib.GObject.Object
+                    {
+                        public Chained() : this(1) { }
+
+                        public Chained(int x) : base(PropertyValues.Empty)
+                        {
+                            X = x;
+                        }
+
+                        public int X { get; set; }
+
+                        static Chained()
+                        {
+                            System.Console.WriteLine();
+                        }
+                    }
+
+                    [GType]
+                    sealed partial class Generated : GISharp.Lib.GObject.Object
+                    {
+                    }
+
+                    // (generic and sealed, with an internal constructor for a
+                    // handle: GLib can't call it, and there is no subclass)
+                    [GType]
+                    sealed partial class SealedInternalGeneric<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public SealedInternalGeneric() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+
+                        internal SealedInternalGeneric(IntPtr handle, Transfer ownership)
+                            : base(handle, ownership) { }
+                    }
+
+                    // (generic, with a private constructor for a handle: GLib
+                    // can't call it, nor can a subclass)
+                    [GType]
+                    partial class PrivateHandleGeneric<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public PrivateHandleGeneric() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+
+                        private PrivateHandleGeneric(IntPtr handle, Transfer ownership)
+                            : base(handle, ownership) { }
+                    }
+
+                    // (generic, without a constructor for a handle: GLib
+                    // creates no object of it, or of a subclass)
+                    [GType]
+                    partial class NoHandleGeneric<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public NoHandleGeneric() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
+                    [GType("TestProxyWithBody", IsProxyForUnmanagedType = true)]
+                    class Proxy : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Proxy() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+
+                        public Proxy(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+                    """
+            );
+            Assert.That(Of(diagnostics, "GI1110"), Is.Empty, string.Join("\n", diagnostics));
+        }
     }
 }

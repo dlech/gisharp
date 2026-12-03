@@ -77,7 +77,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor Generic = new(
             "GI1005",
             "A class defined in C# with [GType] should not be generic",
-            "The class '{0}' is generic, or nested in a generic class: its members are not generated, and GLib can't create an object of it",
+            "The class '{0}' is generic, or nested in a generic class: its members are not generated, and GLib can create an object of it only by a public constructor for a handle that it declares, and of a subclass only by one that the subclass can call",
             "Usage",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -1344,7 +1344,7 @@ namespace GISharp.Analyzers
                 ? "@" + name
                 : name;
 
-        static bool IsCallableWithoutArguments(IMethodSymbol method) =>
+        internal static bool IsCallableWithoutArguments(IMethodSymbol method) =>
             method.Parameters.All(x => x.IsOptional || x.IsParams);
 
         // the GObject name of the property of the class (or of a parent) with
@@ -1672,7 +1672,7 @@ namespace GISharp.Analyzers
             };
 
         // (the class, or a class that it is nested in)
-        static bool IsGeneric(INamedTypeSymbol type)
+        internal static bool IsGeneric(INamedTypeSymbol type)
         {
             for (var t = type; t is not null; t = t.ContainingType)
             {
