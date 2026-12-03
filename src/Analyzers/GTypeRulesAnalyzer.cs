@@ -106,6 +106,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor ParameterlessConstructorBody = new(
+            "GI1110",
+            "The constructor without parameters of a class defined in C# should do nothing",
+            "The constructor of '{0}' without parameters does work that is skipped for an object that GLib creates (as GtkBuilder does) and for one that a subclass's ConstructProperties constructor creates; do it in DoConstructed(), or initialize members where they are declared",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor PropertyNotRegistered = new(
             "GI1201",
             "A property with [GProperty] must be public",
@@ -234,6 +243,7 @@ namespace GISharp.Analyzers
             NoChainUp,
             NotObject,
             ParentNoGType,
+            ParameterlessConstructorBody,
             PropertyNotRegistered,
             PropertyType,
             ConstructNoSetter,
@@ -759,6 +769,25 @@ namespace GISharp.Analyzers
                 return;
             }
             var body = (IConstructorBodyOperation)ctx.Operation;
+            // (GLib creates an object by the constructor for a handle, and a
+            // subclass's ConstructProperties constructor chains to the one
+            // with PropertyValues: neither runs this one; one with parameters
+            // is for what only C# can pass)
+            if (
+                constructor.Parameters.Length == 0
+                && body.Syntax is ConstructorDeclarationSyntax
+                && (body.BlockBody is { Operations.Length: > 0 } || body.ExpressionBody is not null)
+                && c.IsRegisteredInCSharp(type)
+            )
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        ParameterlessConstructorBody,
+                        constructor.Locations[0],
+                        type.Name
+                    )
+                );
+            }
             IMethodSymbol? target;
             Location location;
             if (

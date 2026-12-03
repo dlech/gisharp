@@ -450,6 +450,8 @@ namespace GISharp.Test.GObject
             Assert.That(obj.Mode, Is.EqualTo(2));
         }
 
+        // (on purpose: a subclass's constructor without parameters calls it)
+#pragma warning disable GI1110
         [GType]
         partial class TestParentConstructorParent : Object
         {
@@ -464,6 +466,7 @@ namespace GISharp.Test.GObject
                 Ran = true;
             }
         }
+#pragma warning restore GI1110
 
         [GType]
         sealed partial class TestParentConstructorChild : TestParentConstructorParent { }

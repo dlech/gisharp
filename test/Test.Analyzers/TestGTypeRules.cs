@@ -2198,5 +2198,120 @@ namespace GISharp.Test.Analyzers
             );
             Assert.That(Of(diagnostics, "GI1204"), Is.Empty, string.Join("\n", diagnostics));
         }
+
+        [Test]
+        public void TestParameterlessConstructorBody()
+        {
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    sealed partial class Block : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Block() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
+                    [GType]
+                    sealed partial class Expression : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Expression() : base(PropertyValues.Empty) => X = 1;
+                    }
+
+                    [GType]
+                    abstract partial class Abstract : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        protected Abstract() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
+                    // (registered by its parent's [GType])
+                    sealed class Inherited : Abstract
+                    {
+                        public Inherited()
+                        {
+                            X = 2;
+                        }
+                    }
+                    """
+            );
+            Assert.That(
+                Of(diagnostics, "GI1110"),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "Block: GI1110",
+                        "Expression: GI1110",
+                        "Abstract: GI1110",
+                        "Inherited: GI1110",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestParameterlessConstructorWithoutBody()
+        {
+            // (empty, chaining only, with parameters, a proxy, static, and the
+            // generated one)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    sealed partial class Empty : GISharp.Lib.GObject.Object
+                    {
+                        public Empty() : base(PropertyValues.Empty) { }
+                    }
+
+                    [GType]
+                    sealed partial class Chained : GISharp.Lib.GObject.Object
+                    {
+                        public Chained() : this(1) { }
+
+                        public Chained(int x) : base(PropertyValues.Empty)
+                        {
+                            X = x;
+                        }
+
+                        public int X { get; set; }
+
+                        static Chained()
+                        {
+                            System.Console.WriteLine();
+                        }
+                    }
+
+                    [GType]
+                    sealed partial class Generated : GISharp.Lib.GObject.Object
+                    {
+                    }
+
+                    [GType("TestProxyWithBody", IsProxyForUnmanagedType = true)]
+                    class Proxy : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Proxy() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+
+                        public Proxy(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+                    """
+            );
+            Assert.That(Of(diagnostics, "GI1110"), Is.Empty, string.Join("\n", diagnostics));
+        }
     }
 }
