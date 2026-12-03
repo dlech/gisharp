@@ -2336,6 +2336,28 @@ namespace GISharp.Test.Analyzers
                         }
                     }
 
+                    // (generic, with GI1005: GLib creates an object of a
+                    // subclass by the one for a handle)
+                    [GType]
+                    partial class Generic<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public Generic() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+
+                        protected Generic(PropertyValues values) : base(values) { }
+
+                        public Generic(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType]
+                    sealed partial class OfGeneric : Generic<int>
+                    {
+                    }
+
                     [GType]
                     sealed partial class Labeled : GISharp.Lib.GObject.Object
                     {
@@ -2363,6 +2385,7 @@ namespace GISharp.Test.Analyzers
                         "Mid: GI1110",
                         "SealedValues: GI1110",
                         "Labeled: GI1110",
+                        "Generic: GI1110",
                         "Values: GI1110",
                     }
                 ),
@@ -2436,18 +2459,6 @@ namespace GISharp.Test.Analyzers
                     [GType]
                     sealed partial class Generated : GISharp.Lib.GObject.Object
                     {
-                    }
-
-                    // (GLib creates no object of it: GI1005)
-                    [GType]
-                    partial class Generic<T> : GISharp.Lib.GObject.Object
-                    {
-                        public int X { get; set; }
-
-                        public Generic() : base(PropertyValues.Empty)
-                        {
-                            X = 1;
-                        }
                     }
 
                     [GType("TestProxyWithBody", IsProxyForUnmanagedType = true)]
