@@ -8,8 +8,9 @@ namespace GISharp.Lib.GObject
 {
     /// <summary>
     /// A GValue that managed code owns, e.g. a value that has no other managed
-    /// representation (a boxed type without a managed type, or a custom
-    /// fundamental type), which <see cref="Value.Get()"/> returns as one, or a
+    /// representation (a boxed type without a managed type, a generic
+    /// container, as a GPtrArray, or a custom fundamental type), which
+    /// <see cref="Value.Get()"/> returns as one, or a
     /// copy of a <see cref="Value"/> that is only lent for the length of a
     /// call (e.g. to a callback).
     /// </summary>
@@ -71,6 +72,9 @@ namespace GISharp.Lib.GObject
         Value* Handle =>
             handle is null ? throw new ObjectDisposedException(nameof(OwnedValue)) : handle;
 
+        // (disposed)
+        internal bool IsDisposed => handle is null;
+
         /// <summary>
         /// The GType of the value.
         /// </summary>
@@ -92,6 +96,18 @@ namespace GISharp.Lib.GObject
         public object? Get()
         {
             var ret = Handle->Get();
+            GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the value as <paramref name="type"/> (see
+        /// <see cref="Value.Get(Type)"/>), e.g. a GPtrArray as a
+        /// <see cref="GISharp.Lib.GLib.PtrArray{T}"/>.
+        /// </summary>
+        public object? Get(Type type)
+        {
+            var ret = Handle->Get(type);
             GC.KeepAlive(this);
             return ret;
         }

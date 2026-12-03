@@ -1197,8 +1197,20 @@ namespace GISharp.Lib.GObject
         /// <exception cref="InvalidCastException">
         /// The value can't be converted to <typeparamref name="T"/>.
         /// </exception>
-        public T GetProperty<T>(string propertyName) =>
-            Value.ConvertTo<T>(GetProperty(propertyName));
+        public T GetProperty<T>(string propertyName)
+        {
+            var value = NewPropertyValue(propertyName);
+            try
+            {
+                GetProperty(propertyName, ref value);
+                // (as T: e.g. a GPtrArray as a PtrArray<T>)
+                return value.Get<T>();
+            }
+            finally
+            {
+                value.Unset();
+            }
+        }
 
         /// <summary>
         /// Gets a property of an object.
@@ -1214,13 +1226,7 @@ namespace GISharp.Lib.GObject
         /// </exception>
         public object? GetProperty(string propertyName)
         {
-            var pspec = objectClass.FindProperty(propertyName);
-            if (pspec is null)
-            {
-                var message = $"No such property \"{propertyName}\"";
-                throw new ArgumentException(message, nameof(propertyName));
-            }
-            var value = new Value(pspec.ValueType);
+            var value = NewPropertyValue(propertyName);
             try
             {
                 GetProperty(propertyName, ref value);
@@ -1231,6 +1237,18 @@ namespace GISharp.Lib.GObject
             {
                 value.Unset();
             }
+        }
+
+        // a value of the type of a property
+        Value NewPropertyValue(string propertyName)
+        {
+            var pspec = objectClass.FindProperty(propertyName);
+            if (pspec is null)
+            {
+                var message = $"No such property \"{propertyName}\"";
+                throw new ArgumentException(message, nameof(propertyName));
+            }
+            return new Value(pspec.ValueType);
         }
 
         /// <summary>

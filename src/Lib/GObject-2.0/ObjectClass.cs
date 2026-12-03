@@ -600,10 +600,31 @@ namespace GISharp.Lib.GObject
                         {
                             var eventDelegate = (MulticastDelegate)fieldInfo.GetValue(p[0])!;
                             var args = p.Skip(1).ToArray();
-                            for (var i = 0; i < args.Length; i++)
+                            try
                             {
-                                // strings are System.String
-                                args[i] = Value.ConvertString(args[i], parameters[i].ParameterType);
+                                for (var i = 0; i < args.Length; i++)
+                                {
+                                    // strings are System.String, and a boxed
+                                    // value without a managed type of its own
+                                    // (e.g. a GPtrArray, for a PtrArray<T>)
+                                    // is an OwnedValue
+                                    var arg = args[i];
+                                    args[i] = Value.ConvertString(arg, parameters[i].ParameterType);
+                                    if (arg is OwnedValue owned && !ReferenceEquals(arg, args[i]))
+                                    {
+                                        owned.Dispose();
+                                    }
+                                }
+                            }
+                            catch
+                            {
+                                // (the copies of the arguments, converted or
+                                // not)
+                                foreach (var arg in p.Skip(1))
+                                {
+                                    (arg as OwnedValue)?.Dispose();
+                                }
+                                throw;
                             }
                             return eventDelegate.DynamicInvoke(args)!;
                         }

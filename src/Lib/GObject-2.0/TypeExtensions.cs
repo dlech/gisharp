@@ -199,6 +199,8 @@ namespace GISharp.Lib.GObject
                 if (gtypeAttribute.IsProxyForUnmanagedType)
                 {
                     GType gtype;
+                    // a generic type with the GType of its parent
+                    var isParentGType = false;
                     if (GTypeRegistry.TryGet(type, out var entry) && entry.GetGType is not null)
                     {
                         gtype = entry.GetGType();
@@ -227,6 +229,7 @@ namespace GISharp.Lib.GObject
                                     "generic type without base type",
                                     nameof(type)
                                 );
+                            isParentGType = true;
                         }
                         var gtypeField = implementationType.GetField("_GType", Static | NonPublic);
                         if (gtypeField is null)
@@ -249,7 +252,21 @@ namespace GISharp.Lib.GObject
                         MapPropertyInfo(gtype, type);
                     }
 
-                    Add(gtype, type);
+                    if (isParentGType)
+                    {
+                        // (a subclass defined in C# of a proxy class, or a
+                        // generic boxed proxy, as PtrArray<T> or Strv<T>) it
+                        // maps to the GType, but the GType keeps its own
+                        // managed type: its objects aren't of this type, and
+                        // a boxed value is of any T (Value reads a generic
+                        // container's as the declared type, see
+                        // Value.Get(Type), and a GStrv as a string array)
+                        typeMap.Add(type, gtype);
+                    }
+                    else
+                    {
+                        Add(gtype, type);
+                    }
 
                     return gtype;
                 }
@@ -584,7 +601,8 @@ namespace GISharp.Lib.GObject
                     var type = (
                         asm.IsDynamic ? asm.DefinedTypes : asm.ExportedTypes
                     ).FirstOrDefault(t =>
-                        t.GetCustomAttributes<GTypeAttribute>().Any(a => a.Name == name)
+                        !t.IsGenericTypeDefinition
+                        && t.GetCustomAttributes<GTypeAttribute>().Any(a => a.Name == name)
                     );
                     if (type is not null)
                     {
@@ -597,6 +615,12 @@ namespace GISharp.Lib.GObject
                     names = new Dictionary<string, Type>();
                     foreach (var t in asm.ExportedTypes)
                     {
+                        // (not a generic type: [GType] is inherited, so it
+                        // would be found by its parent's name)
+                        if (t.IsGenericTypeDefinition)
+                        {
+                            continue;
+                        }
                         foreach (var a in t.GetCustomAttributes<GTypeAttribute>())
                         {
                             if (a.Name is string n)
