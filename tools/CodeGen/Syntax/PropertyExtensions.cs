@@ -211,9 +211,18 @@ namespace GISharp.CodeGen.Syntax
                 )
                 .WithSemicolonToken(Token(SemicolonToken));
 
+            // (with the name of the property that it sets, which the
+            // metadata has only so: e.g. "xalign" of Alignment)
+            var gproperty = Attribute(ParseName("GISharp.Runtime.GProperty"))
+                .AddArgumentListArguments(
+                    AttributeArgument(
+                        LiteralExpression(StringLiteralExpression, Literal(property.GirName))
+                    )
+                );
             return PropertyDeclaration(type, managedName)
                 .AddModifiers(Token(PublicKeyword))
                 .WithAttributeLists(property.GetCommonAttributeLists())
+                .AddAttributeLists(AttributeList().AddAttributes(gproperty))
                 .AddAccessorListAccessors(initAccessor)
                 .WithLeadingTrivia(trivia);
         }
