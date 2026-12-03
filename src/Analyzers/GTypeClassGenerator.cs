@@ -1326,7 +1326,7 @@ namespace GISharp.Analyzers
 
         // the GObject name of the property of the class (or of a parent) with
         // the name, as the member of its ConstructProperties sets it
-        static string? GPropertyName(INamedTypeSymbol type, string name)
+        internal static string? GPropertyName(INamedTypeSymbol type, string name)
         {
             for (var t = type; t is not null; t = t.BaseType)
             {

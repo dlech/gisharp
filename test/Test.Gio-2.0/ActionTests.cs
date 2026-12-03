@@ -248,7 +248,9 @@ namespace GISharp.Test.Gio
                 IntPtr.Zero,
                 state.UnsafeHandle
             );
+#pragma warning disable GI1301 // (on purpose: a handle from C)
             using var action = new TestActionWrapper(handle, Transfer.Full);
+#pragma warning restore GI1301
             IAction iface = action;
             Assert.That(iface.Enabled, Is.True);
             Assert.That(iface.Name?.ToString(), Is.EqualTo("test"));

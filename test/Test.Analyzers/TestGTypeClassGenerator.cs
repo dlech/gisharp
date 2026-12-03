@@ -77,7 +77,7 @@ namespace GISharp.Test.Analyzers
             var generated = string.Join("\n", output.SyntaxTrees.Skip(1).Select(x => x.ToString()));
             // (and of GTypeClassAnalyzer, which reports the generator's)
             DiagnosticAnalyzer[] analyzers = rules
-                ? [new GTypeClassAnalyzer(), new GTypeRulesAnalyzer()]
+                ? [new GTypeClassAnalyzer(), new GTypeRulesAnalyzer(), new ObjectUsageAnalyzer()]
                 : [new GTypeClassAnalyzer()];
             var all = diagnostics
                 .Concat(
