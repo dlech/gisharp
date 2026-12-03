@@ -296,7 +296,12 @@ namespace GISharp.Lib.GObject
                     // TODO: Need to create special boxed type for non-GType objects
                     var propertyGType = propInfo.PropertyType.ToGType();
                     var fundamentalGType = propertyGType.Fundamental;
-                    if (fundamentalGType == GType.Boolean)
+                    if (propertyGType == GType.Type)
+                    {
+                        // (GType's own GType is a gpointer: of any type)
+                        pspec = new ParamSpecGType(name, nick, blurb, GType.None, flags);
+                    }
+                    else if (fundamentalGType == GType.Boolean)
                     {
                         pspec = new ParamSpecBoolean(
                             name,
@@ -473,10 +478,6 @@ namespace GISharp.Lib.GObject
                             (string?)defaultValue,
                             flags
                         );
-                    }
-                    else if (fundamentalGType == GType.Type)
-                    {
-                        pspec = new ParamSpecGType(name, nick, blurb, propertyGType, flags);
                     }
                     else if (fundamentalGType == GType.Variant)
                     {

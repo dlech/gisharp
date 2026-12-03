@@ -3927,53 +3927,153 @@ namespace GISharp.Test.Analyzers
             );
         }
 
-        [Test]
-        public void TestPropertyType()
+        // GI1202: the type of a [GProperty], by the ParamSpec that the
+        // runtime makes for it (GTypeModel.ParamKindOf()), or none:
+        //
+        // | type                                  | ParamSpec | GI1202 |
+        // |---------------------------------------|-----------|--------|
+        // | bool                                  | Boolean   | no     |
+        // | sbyte; byte                           | Char; UChar | no   |
+        // | int; uint                             | Int; UInt | no     |
+        // | long; ulong                           | Int64; UInt64 | no |
+        // | float; double                         | Float; Double | no |
+        // | CLong; CULong                         | Long; ULong | no   |
+        // | string, Utf8, Filename, ByteString    | String    | no     |
+        // | IntPtr, nint                          | Pointer   | no     |
+        // | GType                                 | GType     | no     |
+        // | Variant                               | Variant   | no     |
+        // | Object, its subclass with [GType]     | Object    | no     |
+        // | a subclass by a parent's [GType]      | Object    | no     |
+        // | a proxy's subclass of Boxed (also a   | Boxed     | no     |
+        // | generic one, e.g. Array<T>)           |           |        |
+        // | a proxy struct (e.g. Value)           | Boxed     | no     |
+        // | a generic type without [GType] of a   | the proxy's | no   |
+        // | proxy (e.g. Strv<T>, of Object)       |           |        |
+        // | [GType] enum of int or uint, a proxy  | Enum      | no     |
+        // | the same, with [Flags]                | Flags     | no     |
+        // | [GType] enum of long                  | none      | yes    |
+        // | [GType] struct of C#                  | none      | yes    |
+        // | [GType] subclass of Boxed of C#       | none      | yes    |
+        // | enum without [GType] (also generated) | none      | yes    |
+        // | a subclass without a GType (also of a | none      | yes    |
+        // | parent with a name in [GType])        |           |        |
+        // | int?, short, char, int[], object      | none      | yes    |
+        // | an interface, ParamSpec, Boxed, Enum  | none      | yes    |
+        static readonly object[][] propertyTypeCases =
+        [
+            ["Bool", "bool", false],
+            ["SByte", "sbyte", false],
+            ["Byte", "byte", false],
+            ["Int", "int", false],
+            ["UInt", "uint", false],
+            ["Long", "long", false],
+            ["ULong", "ulong", false],
+            ["Float", "float", false],
+            ["Double", "double", false],
+            ["CLong", "System.Runtime.InteropServices.CLong", false],
+            ["CULong", "System.Runtime.InteropServices.CULong", false],
+            ["String", "string?", false],
+            ["Utf8", "Utf8?", false],
+            ["Filename", "Filename?", false],
+            ["ByteString", "ByteString?", false],
+            ["IntPtr", "IntPtr", false],
+            ["NInt", "nint", false],
+            ["GType", "GType", false],
+            ["Variant", "GISharp.Lib.GLib.Variant?", false],
+            ["Object", "GISharp.Lib.GObject.Object?", false],
+            ["Own", "C?", false],
+            ["Inherited", "Sub?", false],
+            ["ProxyObject", "GISharp.Lib.Gio.Cancellable?", false],
+            ["ProxyBoxed", "GISharp.Lib.GLib.Bytes?", false],
+            ["ProxyStruct", "Value", false],
+            ["GenericOfProxy", "GISharp.Lib.GLib.Strv<Utf8>?", false],
+            ["GenericProxyBoxed", "GISharp.Lib.GLib.Array<int>?", false],
+            ["GenericOfObject", "Gen<int>?", false],
+            ["Enum", "MyEnum", false],
+            ["EnumUInt", "MyUInt", false],
+            ["Flags", "MyFlags", false],
+            ["ProxyEnum", "GISharp.Lib.Gio.FileType", false],
+            ["ProxyFlags", "GISharp.Lib.Gio.ApplicationFlags", false],
+            ["EnumLong", "MyLong", true],
+            ["Struct", "MyStruct", true],
+            ["BoxedOfCSharp", "MyBoxed?", true],
+            ["EnumNoGType", "NoGType", true],
+            ["NoGType", "Wrap?", true],
+            ["Named", "OfNamed?", true],
+            ["FlagsNoGType", "ParamFlags", true],
+            ["Nullable", "int?", true],
+            ["Short", "short", true],
+            ["Char", "char", true],
+            ["Array", "int[]?", true],
+            ["SystemObject", "object?", true],
+            ["Interface", "GISharp.Lib.Gio.IFile?", true],
+            ["ParamSpec", "ParamSpec?", true],
+            ["Boxed", "Boxed?", true],
+            ["SystemEnum", "System.Enum?", true],
+        ];
+
+        [TestCaseSource(nameof(propertyTypeCases))]
+        public void TestPropertyType(string row, string type, bool expected)
         {
             var diagnostics = Run(
                 Usings
-                    + """
-                    [GType]
-                    enum E { A }
+                    + $$"""
+                    [GType] enum MyEnum { A }
+                    [GType] enum MyUInt : uint { A }
+                    [GType, Flags] enum MyFlags { A = 1 }
+                    [GType] enum MyLong : long { A }
+                    [GType] struct MyStruct { }
+                    [GType] sealed class MyBoxed : Boxed { MyBoxed() : base(IntPtr.Zero) { } }
+                    enum NoGType { A }
 
-                    enum NotRegistered { A }
-
-                    [GType]
-                    sealed partial class A : GISharp.Lib.GObject.Object
+                    class Wrap : GISharp.Lib.GObject.Object
                     {
-                        [GProperty] public bool A1 { get; set; }
-                        [GProperty] public double A2 { get; set; }
-                        [GProperty] public string A3 { get; set; } = "";
-                        [GProperty] public Utf8? A4 { get; set; }
-                        [GProperty] public E A5 { get; set; }
-                        [GProperty] public GISharp.Lib.GObject.Object? A6 { get; set; }
-                        [GProperty] public GISharp.Lib.GLib.Bytes? A7 { get; set; }
-                        [GProperty] public GType A8 { get; set; }
-                        [GProperty] public System.Runtime.InteropServices.CLong A9 { get; set; }
-                        [GProperty] public A? A10 { get; set; }
-                        [GProperty] public GISharp.Lib.GLib.Variant? A11 { get; set; }
+                        public Wrap(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
 
-                        [GProperty] public int? B1 { get; set; }
-                        [GProperty] public short B2 { get; set; }
-                        [GProperty] public NotRegistered B3 { get; set; }
-                        [GProperty] public int[]? B4 { get; set; }
-                        [GProperty] public char B5 { get; set; }
+                    [GType("Named")]
+                    partial class Named : GISharp.Lib.GObject.Object { }
 
-                        // (GInterface, GParam, or abstract Boxed or Enum: the
-                        // runtime makes no ParamSpec for them)
-                        [GProperty] public GISharp.Lib.Gio.IFile? B6 { get; set; }
-                        [GProperty] public ParamSpec? B7 { get; set; }
-                        [GProperty] public Boxed? B8 { get; set; }
-                        [GProperty] public Enum? B9 { get; set; }
+                    class OfNamed : Named
+                    {
+                        public OfNamed(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    sealed class Gen<T> : GISharp.Lib.GObject.Object
+                    {
+                        public Gen(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType]
+                    partial class Parent : GISharp.Lib.GObject.Object { }
+
+                    sealed class Sub : Parent
+                    {
+                        public Sub(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType]
+                    sealed partial class C : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty]
+                        public {{type}} P { get; set; }
                     }
                     """
             );
             Assert.That(
-                diagnostics
-                    .Where(x => x.StartsWith("GI1202", StringComparison.Ordinal))
-                    .Select(x => x.Split('\'')[3]),
-                Is.EquivalentTo(new[] { "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9" }),
-                string.Join("\n", diagnostics)
+                diagnostics.Where(x => x.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("GI1202", StringComparison.Ordinal)),
+                expected
+                    ? Has.Exactly(1)
+                        .Contains(
+                            "' of the property 'P' is not one that the runtime makes a GObject property of"
+                        )
+                    : Is.Empty,
+                row + "\n" + string.Join("\n", diagnostics)
             );
         }
 
