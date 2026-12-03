@@ -59,7 +59,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor NoParentConstructor = new(
             "GI1003",
             "The parent of a class defined in C# with [GType] has no constructor for the generated ones",
-            "Constructors of '{0}' are not generated: its parent '{1}' has none that they can call (one defined in C# with [GType] must be partial; another needs constructors for a handle and for PropertyValues)",
+            "Constructors of '{0}' are not generated: its parent '{1}' has none that they can call (accessible constructors for a handle and for PropertyValues, which are generated for a partial class defined in C# without a primary constructor)",
             "Usage",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -1628,7 +1628,7 @@ namespace GISharp.Analyzers
         }
 
         // the class and every class that it is nested in (declared in source)
-        internal static bool IsPartial(INamedTypeSymbol type)
+        static bool IsPartial(INamedTypeSymbol type)
         {
             for (var t = type; t is not null; t = t.ContainingType)
             {

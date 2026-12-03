@@ -734,12 +734,9 @@ namespace GISharp.Analyzers
             INamedTypeSymbol type
         )
         {
-            // (not of a class that isn't partial: GI1001 says to make it
-            // partial, which the generated constructors then fix)
-            if (c.IsDefinedInCSharp(type) && !GTypeClassGenerator.IsPartial(type))
-            {
-                return;
-            }
+            // (also of a class that isn't partial, with GI1001: making it
+            // partial doesn't fix it if no constructors are generated for it,
+            // e.g. for a primary constructor, or for a generic class)
             var target = ImplicitBaseConstructor(type, c);
             if (target is not null && !IsAllowed(target, c, fromHandle: false))
             {
