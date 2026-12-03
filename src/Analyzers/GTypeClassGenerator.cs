@@ -59,7 +59,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor NoParentConstructor = new(
             "GI1003",
             "The parent of a class defined in C# with [GType] has no constructor for the generated ones",
-            "Constructors of '{0}' are not generated: its parent '{1}' has no accessible constructor {2} for them to call",
+            "Some constructors of '{0}' are not generated, as its parent '{1}' has no accessible constructor for them to call: {2}",
             "Usage",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -349,15 +349,7 @@ namespace GISharp.Analyzers
             // (declared in the source, not generated: the analyzer sees the
             // compilation with the generated ones)
             var constructors = type
-                .InstanceConstructors.Where(x =>
-                    !x.IsImplicitlyDeclared
-                    && !x.DeclaringSyntaxReferences.Any(r =>
-                        r.SyntaxTree.FilePath.EndsWith(
-                            ".GType.g.cs",
-                            System.StringComparison.Ordinal
-                        )
-                    )
-                )
+                .InstanceConstructors.Where(x => !x.IsImplicitlyDeclared && !IsGeneratedHere(x))
                 .ToList();
             var hasHandleConstructor = constructors.Any(IsHandleConstructor);
             foreach (var constructor in constructors.Where(IsHandleConstructor))
@@ -413,11 +405,14 @@ namespace GISharp.Analyzers
             // (also the one for a handle, which a class declares to initialize
             // something, which a constructor without parameters would not)
             var declaresConstructors = constructors.Count > 0;
-            // (a member of its own by the name)
+            // (a member of its own by the name, not the generated struct)
             var hasOwnStruct =
-                type.GetMembers("ConstructProperties").Length > 0
+                type.GetMembers("ConstructProperties").Any(x => !IsGeneratedHere(x))
                 || type.Name == "ConstructProperties";
 
+            var hasStructConstructor = constructors.Any(x =>
+                x.Parameters.Length == 1 && IsGeneratedStruct(x.Parameters[0], type)
+            );
             var generateHandleConstructor = !primary && !hasHandleConstructor;
             var generateConstructors = !primary;
             var parent = type.BaseType!;
@@ -426,7 +421,7 @@ namespace GISharp.Analyzers
             {
                 generateHandleConstructor = false;
                 missing.Add(
-                    "for a handle (so the one for an object that GLib creates is not generated)"
+                    "none for a handle, which the one for an object that GLib creates would call"
                 );
             }
             if (
@@ -436,9 +431,39 @@ namespace GISharp.Analyzers
             )
             {
                 generateConstructors = false;
-                missing.Add(
-                    "for PropertyValues (so those that take its ConstructProperties are not generated)"
-                );
+                // (the ones that it would generate; for one without
+                // parameters, the one that C# would declare is generated
+                // instead, if it can be)
+                var dropped = new List<string>();
+                if (!type.IsSealed)
+                {
+                    dropped.Add("with PropertyValues");
+                }
+                if (!hasOwnStruct && !hasStructConstructor)
+                {
+                    dropped.Add("with its ConstructProperties");
+                }
+                if (
+                    !declaresConstructors
+                    && !hasParameterless
+                    && !(
+                        generateHandleConstructor && HasParameterless(parent, type, declared: false)
+                    )
+                )
+                {
+                    dropped.Add("without parameters");
+                }
+                if (dropped.Count > 0)
+                {
+                    missing.Add(
+                        "none for PropertyValues, which "
+                            + (dropped.Count == 1 ? "the one " : "the ones ")
+                            + string.Join(", ", dropped.Take(dropped.Count - 1))
+                            + (dropped.Count > 1 ? " and " : "")
+                            + dropped[dropped.Count - 1]
+                            + " would call"
+                    );
+                }
             }
             if (missing.Count > 0)
             {
@@ -448,7 +473,7 @@ namespace GISharp.Analyzers
                         type.Locations.FirstOrDefault(),
                         type.Name,
                         parent.Name,
-                        string.Join(" nor ", missing)
+                        string.Join("; ", missing)
                     )
                 );
             }
@@ -563,9 +588,6 @@ namespace GISharp.Analyzers
                 valuesConstructor = true;
             }
             var chain = valuesConstructor ? "this" : "base";
-            var hasStructConstructor = constructors.Any(x =>
-                x.Parameters.Length == 1 && IsGeneratedStruct(x.Parameters[0], type)
-            );
             // (its own constructors, but for a handle: the ones to make it
             // with, which may call this one)
             if (generateConstructors && !hasOwnStruct && !hasStructConstructor)
@@ -1453,6 +1475,13 @@ namespace GISharp.Analyzers
         // the parameter is of the generated ConstructProperties of the class
         // (not visible here: as the code names it, which binds to it, or to
         // the one of a parent)
+        // (declared by this generator: the analyzer sees the compilation with
+        // the generated code)
+        static bool IsGeneratedHere(ISymbol symbol) =>
+            symbol.DeclaringSyntaxReferences.Any(r =>
+                r.SyntaxTree.FilePath.EndsWith(".GType.g.cs", System.StringComparison.Ordinal)
+            );
+
         static bool IsGeneratedStruct(IParameterSymbol parameter, INamedTypeSymbol type)
         {
             if (parameter.Type.Name != "ConstructProperties")

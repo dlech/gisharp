@@ -543,7 +543,7 @@ namespace GISharp.Test.Analyzers
             Assert.That(
                 diagnostics.Single(x => x.Id == "GI1003").GetMessage(CultureInfo.InvariantCulture),
                 Is.EqualTo(
-                    "Constructors of 'Child' are not generated: its parent 'Base' has no accessible constructor for PropertyValues (so those that take its ConstructProperties are not generated) for them to call"
+                    "Some constructors of 'Child' are not generated, as its parent 'Base' has no accessible constructor for them to call: none for PropertyValues, which the one with its ConstructProperties would call"
                 )
             );
             var s = Strip(source);
@@ -551,6 +551,76 @@ namespace GISharp.Test.Analyzers
             Assert.That(s, Does.Not.Contain(Strip("Child(ConstructProperties")));
             // (but the one that C# would declare, which the one for a handle replaces)
             Assert.That(s, Does.Contain(Strip("public Child() : base()")));
+        }
+
+        [Test]
+        public void TestNoParentConstructorMessages()
+        {
+            // (the constructor for a handle missing, both, and one for
+            // PropertyValues missing where nothing would call it)
+            var (_, diagnostics) = Run(
+                """
+                using System;
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+                using Object = GISharp.Lib.GObject.Object;
+
+                [GType]
+                partial class NoHandle : Object
+                {
+                    protected NoHandle(PropertyValues values) : base(values) { }
+
+                    private NoHandle(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                partial class HandleChild : NoHandle
+                {
+                }
+
+                [GType]
+                partial class Neither : Object
+                {
+                    private Neither(PropertyValues values) : base(values) { }
+
+                    private Neither(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                partial class BothChild : Neither
+                {
+                }
+
+                #pragma warning disable GI1001
+                [GType]
+                class Base : Object
+                {
+                    public Base() : base(PropertyValues.Empty) { }
+
+                    public Base(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+                #pragma warning restore GI1001
+
+                [GType]
+                sealed partial class OwnStruct : Base
+                {
+                    public struct ConstructProperties { }
+                }
+                """
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.Id == "GI1003")
+                    .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "Some constructors of 'HandleChild' are not generated, as its parent 'NoHandle' has no accessible constructor for them to call: none for a handle, which the one for an object that GLib creates would call",
+                        "Some constructors of 'BothChild' are not generated, as its parent 'Neither' has no accessible constructor for them to call: none for a handle, which the one for an object that GLib creates would call; none for PropertyValues, which the ones with PropertyValues, with its ConstructProperties and without parameters would call",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
         }
 
         [Test]
