@@ -224,12 +224,12 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
-        internal static readonly DiagnosticDescriptor PropertyNotRegistered = new(
+        internal static readonly DiagnosticDescriptor PropertyShape = new(
             "GI1201",
-            "A property with [GProperty] must be public",
-            "'{0}' has [GProperty], but it is not registered: only public properties and explicit implementations of the properties of an interface are",
+            "A property with [GProperty] must be a public instance property that is not an indexer, or else an explicit implementation of an interface's property",
+            "'{0}' has [GProperty], but it is {1}: a GObject property is a public instance property, not an indexer, or an explicit implementation of an interface's property (the runtime doesn't register a property that is not public, and can't get or set a static one or an indexer)",
             Category,
-            DiagnosticSeverity.Warning,
+            DiagnosticSeverity.Error,
             isEnabledByDefault: true
         );
 
@@ -411,15 +411,6 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
-        internal static readonly DiagnosticDescriptor PropertyKind = new(
-            "GI1211",
-            "A property with [GProperty] must be an instance property, not an indexer",
-            "'{0}' has [GProperty], but it is static or an indexer, which GLib can't get or set",
-            Category,
-            DiagnosticSeverity.Error,
-            isEnabledByDefault: true
-        );
-
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } =
         [
             NoGType,
@@ -437,7 +428,7 @@ namespace GISharp.Analyzers
             NoChainUpAbstract,
             NotObject,
             ParentNoGType,
-            PropertyNotRegistered,
+            PropertyShape,
             PropertyType,
             ConstructNoSetter,
             ConstructInitializer,
@@ -447,7 +438,6 @@ namespace GISharp.Analyzers
             SignalType,
             PropertyName,
             DuplicateSignalName,
-            PropertyKind,
             OverrideNotGProperty,
             OverrideName,
             ImplementsPlainInterface,
@@ -1752,10 +1742,17 @@ namespace GISharp.Analyzers
                 var property = p.Symbol;
                 var ifaceProperty = p.InterfaceProperty;
 
+                // (GI1201 of a member of another shape: one diagnostic, of
+                // the first of static, an indexer, not public)
                 if (!p.IsInstance)
                 {
                     ctx.ReportDiagnostic(
-                        Diagnostic.Create(PropertyKind, property.Locations[0], property.Name)
+                        Diagnostic.Create(
+                            PropertyShape,
+                            property.Locations[0],
+                            property.Name,
+                            property.IsStatic ? "static" : "an indexer"
+                        )
                     );
                     continue;
                 }
@@ -1772,9 +1769,10 @@ namespace GISharp.Analyzers
                 {
                     ctx.ReportDiagnostic(
                         Diagnostic.Create(
-                            PropertyNotRegistered,
+                            PropertyShape,
                             property.Locations[0],
-                            property.Name
+                            property.Name,
+                            "not public"
                         )
                     );
                     continue;
