@@ -108,6 +108,17 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        // (of an override of a method that a parent re-abstracts, which no
+        // override can call)
+        internal static readonly DiagnosticDescriptor NoChainUpAbstract = new(
+            "GI1107",
+            "An override of a virtual method of Object must chain up",
+            "'{0}' cannot call base.{1}(), which '{2}' makes abstract: GLib needs the implementation of {1}() that '{2}' overrides",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor NotObject = new(
             "GI1108",
             "A type with [GType] must be a subclass of Object or an enum",
@@ -263,6 +274,7 @@ namespace GISharp.Analyzers
             EnumType,
             NoImplementationInterface,
             NoChainUp,
+            NoChainUpAbstract,
             NotObject,
             ParentNoGType,
             ParameterlessConstructorBody,
@@ -1616,8 +1628,30 @@ namespace GISharp.Analyzers
                 );
             if (!chains)
             {
+                // (base.X() of an abstract X() doesn't compile, CS0205: of the
+                // class that re-abstracts it, the first of the abstract
+                // overrides, whose overridden X() has the implementation)
+                var overridden = method.OverriddenMethod!;
+                var reabstracting = overridden;
+                while (reabstracting.OverriddenMethod is { IsAbstract: true } abstractOverridden)
+                {
+                    reabstracting = abstractOverridden;
+                }
                 ctx.ReportDiagnostic(
-                    Diagnostic.Create(NoChainUp, method.Locations[0], method.Name, method.Name)
+                    overridden.IsAbstract
+                        ? Diagnostic.Create(
+                            NoChainUpAbstract,
+                            method.Locations[0],
+                            method.Name,
+                            method.Name,
+                            reabstracting.ContainingType.ToDisplayString()
+                        )
+                        : Diagnostic.Create(
+                            NoChainUp,
+                            method.Locations[0],
+                            method.Name,
+                            method.Name
+                        )
                 );
             }
         }
