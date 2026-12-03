@@ -44,10 +44,14 @@ namespace GISharp.Test.Analyzers
 
         // a library of the source with the generated code (as a project
         // that uses GISharp builds it), to reference
-        internal static MetadataReference Library(string source)
+        internal static MetadataReference Library(
+            string source,
+            string name = "Library",
+            params MetadataReference[] more
+        )
         {
             var compilation = CSharpCompilation.Create(
-                "Library",
+                name,
                 [
                     CSharpSyntaxTree.ParseText(
                         source,
@@ -56,7 +60,8 @@ namespace GISharp.Test.Analyzers
                 ],
                 ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
                     .Split(Path.PathSeparator)
-                    .Select(x => MetadataReference.CreateFromFile(x)),
+                    .Select(x => MetadataReference.CreateFromFile(x))
+                    .Concat(more),
                 new CSharpCompilationOptions(
                     OutputKind.DynamicallyLinkedLibrary,
                     nullableContextOptions: NullableContextOptions.Enable

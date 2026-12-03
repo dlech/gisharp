@@ -74,12 +74,77 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor DuplicateGTypeName = new(
             "GI1104",
             "A GType name must be unique",
-            "The GType name '{0}' of '{1}' is also the name of '{2}': GLib registers only one of them",
+            "The GType name '{0}' of '{1}' is also the name of '{2}': GLib registers a name only once",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true,
             customTags: WellKnownDiagnosticTags.CompilationEnd
         );
+
+        // (of a name that GLib registers when it loads)
+        internal static readonly DiagnosticDescriptor DuplicateGLibName = new(
+            "GI1104",
+            "A GType name must be unique",
+            "The GType name '{0}' of '{1}' is the name of a type that GLib registers when it loads: GLib registers a name only once",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true,
+            customTags: WellKnownDiagnosticTags.CompilationEnd
+        );
+
+        // the names of the types that GLib registers when libgobject loads:
+        // its 21 fundamental types (G_TYPE_NONE, "void", to G_TYPE_VARIANT)
+        // and their subtypes then (of GLib 2.88, by g_type_children())
+        static readonly HashSet<string> glibNames = new(System.StringComparer.Ordinal)
+        {
+            "void",
+            "GInterface",
+            "GTypePlugin",
+            "gchar",
+            "guchar",
+            "gboolean",
+            "gint",
+            "guint",
+            "glong",
+            "gulong",
+            "gint64",
+            "guint64",
+            "GEnum",
+            "GFlags",
+            "gfloat",
+            "gdouble",
+            "gchararray",
+            "gpointer",
+            "GType",
+            "GBoxed",
+            "GValueArray",
+            "GParam",
+            "GParamChar",
+            "GParamUChar",
+            "GParamBoolean",
+            "GParamInt",
+            "GParamUInt",
+            "GParamLong",
+            "GParamULong",
+            "GParamInt64",
+            "GParamUInt64",
+            "GParamUnichar",
+            "GParamEnum",
+            "GParamFlags",
+            "GParamFloat",
+            "GParamDouble",
+            "GParamString",
+            "GParamParam",
+            "GParamBoxed",
+            "GParamPointer",
+            "GParamValueArray",
+            "GParamObject",
+            "GParamOverride",
+            "GParamGType",
+            "GParamVariant",
+            "GObject",
+            "GVariant",
+        };
 
         internal static readonly DiagnosticDescriptor EnumType = new(
             "GI1105",
@@ -271,6 +336,7 @@ namespace GISharp.Analyzers
             HandleConstructorNotWrapping,
             InvalidGTypeName,
             DuplicateGTypeName,
+            DuplicateGLibName,
             EnumType,
             NoImplementationInterface,
             NoChainUp,
@@ -479,6 +545,10 @@ namespace GISharp.Analyzers
                     .ApplicationSyntaxReference?.GetSyntax(ctx.CancellationToken)
                     .GetLocation()
                     ?? type.Locations[0];
+            // (GI1104 checks the name of a type that the runtime registers,
+            // below: an enum of int or uint, or a class of a model, by the
+            // model's)
+            var validName = false;
             if (GTypeModel.GTypeName(type, attribute) is string name)
             {
                 if (!gtypeName.IsMatch(name))
@@ -489,7 +559,7 @@ namespace GISharp.Analyzers
                 }
                 else
                 {
-                    c.Names.GetOrAdd(name, _ => new()).Add((type, location));
+                    validName = true;
                 }
             }
 
@@ -509,6 +579,11 @@ namespace GISharp.Analyzers
                             underlying?.ToDisplayString()
                         )
                     );
+                }
+                else if (validName)
+                {
+                    c.Names.GetOrAdd(GTypeModel.GTypeName(type, attribute)!, _ => new())
+                        .Add((type, location));
                 }
                 return;
             }
@@ -545,6 +620,12 @@ namespace GISharp.Analyzers
             AnalyzeImplicitConstructor(ctx, c, type, inherited);
             // (of a class registered in C#, a subclass of Object)
             var model = GTypeModel.Of(type, gtypeInterfaceFirst: true)!;
+            // (also of a class that the runtime doesn't register for an
+            // error above, e.g. GI1106 or GI1109, which fixing it registers)
+            if (validName)
+            {
+                c.Names.GetOrAdd(model.Name!, _ => new()).Add((type, location));
+            }
             AnalyzeProperties(ctx, c, model);
             AnalyzeEvents(ctx, c, model);
         }
@@ -2118,13 +2199,19 @@ namespace GISharp.Analyzers
                 ? parent
                 : null;
 
-        // the GType names of the types with [GType] of a referenced
-        // assembly (to the names of the types), by the reference, which the
-        // compilations of a project share (as the IDE has them)
+        // the GType names of the proxies and of the types that the runtime
+        // registers of a referenced assembly, by its symbol, which the
+        // compilations of a project share (as the IDE has them) while they
+        // bind the reference alike: not one that resolves more or fewer of
+        // the parents of its classes, whose registration depends on them
+        // (RS1008: the table holds its keys weakly, and its values are
+        // strings, so it keeps no compilation alive)
+#pragma warning disable RS1008
         static readonly System.Runtime.CompilerServices.ConditionalWeakTable<
-            MetadataReference,
+            IAssemblySymbol,
             Dictionary<string, string>
         > referenceNames = new();
+#pragma warning restore RS1008
 
         static void ReportDuplicateNames(CompilationAnalysisContext ctx, Context c)
         {
@@ -2133,8 +2220,9 @@ namespace GISharp.Analyzers
                 return;
             }
             // (the names of the GTypes that GLib has: of the proxies of the
-            // compilation, and of the types with [GType] of the references
-            // that reference GISharp, which only they can have)
+            // compilation, and of the proxies and the types that the runtime
+            // registers of the references that reference GISharp, which only
+            // they can have)
             var own = new Dictionary<string, INamedTypeSymbol>();
             AddProxies(
                 ctx.Compilation.Assembly.GlobalNamespace,
@@ -2159,7 +2247,7 @@ namespace GISharp.Analyzers
                     )
                 )
                 {
-                    var names = referenceNames.GetValue(reference, _ =>
+                    var names = referenceNames.GetValue(assembly, _ =>
                     {
                         var found = new Dictionary<string, INamedTypeSymbol>();
                         AddProxies(
@@ -2198,6 +2286,21 @@ namespace GISharp.Analyzers
                     }
                     continue;
                 }
+                if (glibNames.Contains(entry.Key))
+                {
+                    foreach (var (type, location) in entry.Value)
+                    {
+                        ctx.ReportDiagnostic(
+                            Diagnostic.Create(
+                                DuplicateGLibName,
+                                location,
+                                entry.Key,
+                                type.ToDisplayString()
+                            )
+                        );
+                    }
+                    continue;
+                }
                 var types = entry
                     .Value.OrderBy(x => x.Type.ToDisplayString(), System.StringComparer.Ordinal)
                     .ToList();
@@ -2223,7 +2326,7 @@ namespace GISharp.Analyzers
             }
         }
 
-        // (of the proxies, or all the types with [GType])
+        // (of the proxies, or also of the types that the runtime registers)
         static void AddProxies(
             INamespaceOrTypeSymbol container,
             Dictionary<string, INamedTypeSymbol> proxies,
@@ -2241,13 +2344,14 @@ namespace GISharp.Analyzers
                 }
                 else if (member is INamedTypeSymbol type)
                 {
-                    if (
+                    var name =
                         GTypeModel.AttributeOf(type, GTypeModel.GTypeAttribute)
                             is AttributeData attribute
-                        && (GTypeModel.IsProxy(attribute) || all)
-                        && GTypeModel.GTypeName(type, attribute) is string name
-                        && !proxies.ContainsKey(name)
-                    )
+                        && GTypeModel.IsProxy(attribute)
+                            ? GTypeModel.GTypeName(type, attribute)
+                        : all ? GTypeModel.RegisteredName(type)
+                        : null;
+                    if (name is not null && !proxies.ContainsKey(name))
                     {
                         proxies.Add(name, type);
                     }

@@ -3511,6 +3511,372 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1104 of the GType names of the types with [GType] (or that
+        // inherit one) of a compilation, which GLib registers a name of
+        // once: of a type that the runtime registers (an enum of int or
+        // uint, or a subclass of Object), by its name that is valid
+        // (GI1103), against the others of the compilation, the proxies of
+        // the compilation and of the references, and GLib's fundamental
+        // types and their subtypes then. In namespace Ns.
+        //
+        // | types                                              | GI1104      | why |
+        // |----------------------------------------------------|-------------|-----|
+        // | classes A and B, [GType("MyName")]                 | A, B        | the same name |
+        // | class A and enum E, [GType("MyName")]              | A, E        | the same |
+        // | enum E, [GType("GObject")]                         | E (proxy)   | the name of a proxy of a reference (Object) |
+        // | proxy P and enum E, [GType("Thing")]               | E (proxy)   | the name of a proxy of the compilation |
+        // | enum E, [GType("gint")]                            | E (GLib)    | a fundamental type's |
+        // | enum E, [GType("gpointer")]                        | E (GLib)    | the same |
+        // | enum E, [GType("void")]                            | E (GLib)    | the same, of G_TYPE_NONE |
+        // | enum E, [GType("GEnum")]                           | E (GLib)    | the same |
+        // | enum E, [GType("GFlags")]                          | E (GLib)    | the same |
+        // | enum E, [GType("GInterface")]                      | E (GLib)    | the same |
+        // | enum E, [GType("gdouble")]                         | E (GLib)    | the same |
+        // | enum E, [GType("gboolean")]                        | E (proxy)   | the same, also a proxy's of a reference (which is reported) |
+        // | enum E, [GType("GTypePlugin")]                     | E (GLib)    | a subtype's of a fundamental type, which GLib registers then |
+        // | class C, [GType("GValueArray")]                    | C (GLib)    | the same, of a class |
+        // | enum E, [GType("GValueArray")]                     | E (GLib)    | the same, of an enum |
+        // | enum E, [GType("GParamInt")]                       | E (proxy)   | the same, also a proxy's of a reference |
+        // | enum E, [GType("GType")]                           | E (proxy)   | the same, also a proxy's of a reference |
+        // | class A and [Flags] enum F : uint, [GType("MyName")] | A, F      | registered, of uint |
+        // | class A and interface I, [GType("MyName")]         | none        | I isn't registered |
+        // | class O.A and enum O.E nested, [GType("Ns-O+E")]   | A, E        | O.E is registered by its name given |
+        // | class A and struct S, [GType("MyName")]            | none        | S isn't registered (GI1108) |
+        // | class A and enum L : long, [GType("MyName")]       | none        | L isn't registered (GI1105) |
+        // | class A and class C (not Object), [GType("MyName")] | none       | C isn't registered (GI1108) |
+        // | struct S, [GType("GObject")]                       | none        | the same (GI1108) |
+        // | enum E : long, [GType("gint")]                     | none        | the same (GI1105) |
+        // | class Sub of N ([GType]), enum E [GType("Ns-Sub")] | E, Sub      | Sub is registered by N's [GType], by its runtime name |
+        // | generic class G and enum E, [GType("Same")]        | E, G        | the same name, given |
+        // | classes A and B, [GType("my name")]                | none        | not a valid name (GI1103) |
+        static readonly object[][] duplicateNameByTypes =
+        [
+            [
+                "TwoClasses",
+                "[GType(\"MyName\")] sealed partial class A : Object { } [GType(\"MyName\")] sealed partial class B : Object { }",
+                new[] { "A", "B" },
+            ],
+            [
+                "ClassAndEnum",
+                "[GType(\"MyName\")] sealed partial class A : Object { } [GType(\"MyName\")] enum E { X }",
+                new[] { "A", "E" },
+            ],
+            ["ProxyOfReference", "[GType(\"GObject\")] enum E { X }", new[] { "E (proxy)" }],
+            [
+                "ProxyOfCompilation",
+                "[GType(\"Thing\", IsProxyForUnmanagedType = true)] enum P { X } [GType(\"Thing\")] enum E { X }",
+                new[] { "E (proxy)" },
+            ],
+            ["FundamentalInt", "[GType(\"gint\")] enum E { X }", new[] { "E (GLib)" }],
+            ["FundamentalPointer", "[GType(\"gpointer\")] enum E { X }", new[] { "E (GLib)" }],
+            ["FundamentalVoid", "[GType(\"void\")] enum E { X }", new[] { "E (GLib)" }],
+            ["FundamentalEnum", "[GType(\"GEnum\")] enum E { X }", new[] { "E (GLib)" }],
+            ["FundamentalFlags", "[GType(\"GFlags\")] enum E { X }", new[] { "E (GLib)" }],
+            ["FundamentalInterface", "[GType(\"GInterface\")] enum E { X }", new[] { "E (GLib)" }],
+            ["FundamentalDouble", "[GType(\"gdouble\")] enum E { X }", new[] { "E (GLib)" }],
+            ["FundamentalProxy", "[GType(\"gboolean\")] enum E { X }", new[] { "E (proxy)" }],
+            ["GLibPlugin", "[GType(\"GTypePlugin\")] enum E { X }", new[] { "E (GLib)" }],
+            [
+                "GLibClass",
+                "[GType(\"GValueArray\")] sealed partial class C : Object { }",
+                new[] { "C (GLib)" },
+            ],
+            ["GLibValueArray", "[GType(\"GValueArray\")] enum E { X }", new[] { "E (GLib)" }],
+            ["GLibParamInt", "[GType(\"GParamInt\")] enum E { X }", new[] { "E (proxy)" }],
+            ["GLibGType", "[GType(\"GType\")] enum E { X }", new[] { "E (proxy)" }],
+            [
+                "FlagsUInt",
+                "[GType(\"MyName\")] sealed partial class A : Object { } [GType(\"MyName\"), Flags] enum F : uint { X = 1 }",
+                new[] { "A", "F" },
+            ],
+            [
+                "Interface",
+                "[GType(\"MyName\")] sealed partial class A : Object { } [GType(\"MyName\")] interface I { }",
+                Array.Empty<string>(),
+            ],
+            [
+                "Nested",
+                "static class O { [GType(\"Ns-O+E\")] public sealed partial class A : Object { } [GType(\"Ns-O+E\")] public enum E { X } }",
+                new[] { "A", "E" },
+            ],
+            [
+                "Struct",
+                "[GType(\"MyName\")] sealed partial class A : Object { } [GType(\"MyName\")] struct S { }",
+                Array.Empty<string>(),
+            ],
+            [
+                "LongEnum",
+                "[GType(\"MyName\")] sealed partial class A : Object { } [GType(\"MyName\")] enum L : long { X }",
+                Array.Empty<string>(),
+            ],
+            [
+                "NotObject",
+                "[GType(\"MyName\")] sealed partial class A : Object { } [GType(\"MyName\")] sealed class C { }",
+                Array.Empty<string>(),
+            ],
+            ["StructOfProxyName", "[GType(\"GObject\")] struct S { }", Array.Empty<string>()],
+            [
+                "LongEnumOfFundamentalName",
+                "[GType(\"gint\")] enum E : long { X }",
+                Array.Empty<string>(),
+            ],
+            [
+                "Inherited",
+                "[GType] partial class N : Object { } class Sub : N { public Sub(IntPtr h, Transfer t) : base(h, t) { } } [GType(\"Ns-Sub\")] enum E { X }",
+                new[] { "E", "Sub" },
+            ],
+            [
+                "Generic",
+                "[GType(\"Same\")] partial class G<T> : Object { public G(IntPtr h, Transfer t) : base(h, t) { } } [GType(\"Same\")] enum E { X }",
+                new[] { "E", "G" },
+            ],
+            [
+                "InvalidName",
+                "[GType(\"my name\")] sealed partial class A : Object { } [GType(\"my name\")] sealed partial class B : Object { }",
+                Array.Empty<string>(),
+            ],
+        ];
+
+        [TestCaseSource(nameof(duplicateNameByTypes))]
+        public void TestDuplicateNameByTypes(string row, string source, string[] expected)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        using Object = GISharp.Lib.GObject.Object;
+
+                        namespace Ns
+                        {
+                            {{source}}
+                        }
+                        """
+                )
+                .Diagnostics;
+            // (of source that compiles)
+            Assert.That(
+                diagnostics.Where(x => x.Id.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+            // (by the type, and the message: of a proxy, or of a fundamental
+            // type, whose whole messages are checked)
+            var actual = diagnostics
+                .Where(x => x.Id == "GI1104")
+                .Select(x =>
+                {
+                    var type = x
+                        .Location.SourceTree!.GetRoot()
+                        .FindToken(x.Location.SourceSpan.Start)
+                        .Parent!.AncestorsAndSelf()
+                        .OfType<Microsoft.CodeAnalysis.CSharp.Syntax.BaseTypeDeclarationSyntax>()
+                        .First()
+                        .Identifier.Text;
+                    var message = x.GetMessage(CultureInfo.InvariantCulture);
+                    var args = message.Split('\'');
+                    // (of the type, e.g. Ns.G<T> or Ns.O.E)
+                    Assert.That(args[3], Does.StartWith("Ns.").And.Contain(type), row);
+                    if (message.Contains("when it loads", StringComparison.Ordinal))
+                    {
+                        Assert.That(
+                            message,
+                            Is.EqualTo(
+                                $"The GType name '{args[1]}' of '{args[3]}' is the name of a type that GLib registers when it loads: GLib registers a name only once"
+                            ),
+                            row
+                        );
+                        return $"{type} (GLib)";
+                    }
+                    Assert.That(
+                        message,
+                        Is.EqualTo(
+                            $"The GType name '{args[1]}' of '{args[3]}' is also the name of '{args[5]}': GLib registers a name only once"
+                        ),
+                        row
+                    );
+                    return args[5].StartsWith("Ns.", StringComparison.Ordinal) && args[5] != "Ns.P"
+                        ? type
+                        : $"{type} (proxy)";
+                })
+                .ToArray();
+            Assert.That(
+                actual,
+                Is.EquivalentTo(expected),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        // GI1104 of the GType names of the types of a reference (in
+        // namespace Lib, of a library that uses GISharp): of its proxies and
+        // the types that the runtime registers (by GTypeModel), against an
+        // enum E of the compilation with the same name.
+        //
+        // | of the reference                                   | GI1104 of E | why |
+        // |----------------------------------------------------|-------------|-----|
+        // | [GType("MyName")] class A : Object                 | Lib.A       | registered |
+        // | [GType("MyName")] enum F                           | Lib.F       | the same |
+        // | [GType("MyName", IsProxyForUnmanagedType)] enum P  | Lib.P       | of a proxy |
+        // | [GType] class N : Object, class Sub : N ("Lib-Sub") | Lib.Sub    | Sub is registered by N's [GType], by its runtime name |
+        // | [GType("MyName")] class G<T> : Object             | Lib.G<T>    | registered, by the name given |
+        // | [GType("MyName")] struct S                         | none        | S isn't registered |
+        // | [GType("MyName")] enum L : long                    | none        | the same |
+        // | [GType("MyName")] interface I                      | none        | the same |
+        // | [GType("MyName")] class C (not Object)             | none        | the same |
+        static readonly object[][] duplicateNameOfReferences =
+        [
+            [
+                "Class",
+                "[GType(\"MyName\")] public sealed partial class A : Object { }",
+                "MyName",
+                "Lib.A",
+            ],
+            ["Enum", "[GType(\"MyName\")] public enum F { X }", "MyName", "Lib.F"],
+            [
+                "Proxy",
+                "[GType(\"MyName\", IsProxyForUnmanagedType = true)] public enum P { X }",
+                "MyName",
+                "Lib.P",
+            ],
+            [
+                "Inherited",
+                "[GType] public partial class N : Object { } public class Sub : N { public Sub(IntPtr h, Transfer t) : base(h, t) { } }",
+                "Lib-Sub",
+                "Lib.Sub",
+            ],
+            [
+                "Generic",
+                "[GType(\"MyName\")] public partial class G<T> : Object { public G(IntPtr h, Transfer t) : base(h, t) { } }",
+                "MyName",
+                "Lib.G<T>",
+            ],
+            ["Struct", "[GType(\"MyName\")] public struct S { }", "MyName", null!],
+            ["LongEnum", "[GType(\"MyName\")] public enum L : long { X }", "MyName", null!],
+            ["Interface", "[GType(\"MyName\")] public interface I { }", "MyName", null!],
+            ["NotObject", "[GType(\"MyName\")] public sealed class C { }", "MyName", null!],
+        ];
+
+        [TestCaseSource(nameof(duplicateNameOfReferences))]
+        public void TestDuplicateNameOfReferences(
+            string row,
+            string library,
+            string name,
+            string? expected
+        )
+        {
+            var lib = TestGTypeClassGenerator.Library(
+                Usings
+                    + $$"""
+                    using Object = GISharp.Lib.GObject.Object;
+
+                    namespace Lib
+                    {
+                        {{library}}
+                    }
+                    """
+            );
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        namespace Ns
+                        {
+                            [GType("{{name}}")]
+                            enum E { X }
+                        }
+                        """,
+                    [lib]
+                )
+                .Diagnostics;
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.Id.StartsWith("CS", StringComparison.Ordinal)
+                    && x.Severity == DiagnosticSeverity.Error
+                ),
+                Is.Empty,
+                row
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.Id == "GI1104")
+                    .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EquivalentTo(
+                    expected is null
+                        ? []
+                        : new[]
+                        {
+                            $"The GType name '{name}' of 'Ns.E' is also the name of '{expected}': GLib registers a name only once",
+                        }
+                ),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        // GI1104 of a reference (Lib1) whose class Sub, registered by the
+        // [GType] of its parent Lib0.N, is of another reference (Lib0): of a
+        // compilation without Lib0, which can't tell, none; of one with it,
+        // GI1104; and then of one without it, none again, though they share
+        // the reference to Lib1 (as the compilations of a project in the IDE
+        // do)
+        [Test]
+        public void TestDuplicateNameOfReferenceOfParentLater()
+        {
+            var lib0 = TestGTypeClassGenerator.Library(
+                Usings
+                    + """
+                    using Object = GISharp.Lib.GObject.Object;
+
+                    namespace Lib0
+                    {
+                        [GType]
+                        public partial class N : Object { }
+                    }
+                    """,
+                "Lib0"
+            );
+            var lib1 = TestGTypeClassGenerator.Library(
+                Usings
+                    + """
+                    namespace Lib1
+                    {
+                        public class Sub : Lib0.N
+                        {
+                            public Sub(IntPtr handle, Transfer ownership)
+                                : base(handle, ownership) { }
+                        }
+                    }
+                    """,
+                "Lib1",
+                lib0
+            );
+            var source =
+                Usings
+                + """
+                    namespace Ns
+                    {
+                        [GType("Lib1-Sub")]
+                        enum E { X }
+                    }
+                    """;
+            string[] DuplicateNames(MetadataReference[] references) =>
+                [
+                    .. TestGTypeClassGenerator
+                        .RunWithRules(source, references)
+                        .Diagnostics.Where(x => x.Id == "GI1104")
+                        .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                ];
+            Assert.That(DuplicateNames([lib1]), Is.Empty);
+            Assert.That(
+                DuplicateNames([lib1, lib0]),
+                Is.EqualTo(
+                    new[]
+                    {
+                        "The GType name 'Lib1-Sub' of 'Ns.E' is also the name of 'Lib1.Sub': GLib registers a name only once",
+                    }
+                )
+            );
+            Assert.That(DuplicateNames([lib1]), Is.Empty);
+        }
+
         [Test]
         public void TestNotObject()
         {
