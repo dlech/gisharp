@@ -2658,9 +2658,9 @@ namespace GISharp.Test.Analyzers
         // | [lib::GType(IsProxyForUnmanagedType = true)] [GType] class A  | none | the first [GType] by name, a proxy's: not registered in C# (no AD0001) |
         // | [lib::GType] partial class B, class K : B with [GProperty] P, static Q | GI1101 K, GI1201 Q | K is registered by B's [GType], which is B's own (no GI1109); GI1101 of K's implicit constructor, as of any parent with [GType] |
         // | [GType] class A, [lib::GProperty] static S, [lib::GSignal] internal event | GI1201 S, GI1206 E | the same as of [GProperty] and [GSignal] |
-        // | class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1101 C | the same as of a subclass of Object (ObjectReal) |
+        // | class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1101 C (of its constructor), GI1201 Q | the same as of a subclass of Object (ObjectReal) |
         // | [GType] class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1102 C, GI1201 Q | registered as a subclass of Object (no GI1109), whose constructors the lib::Object lacks: none is generated |
-        // | class C : Object, [GProperty] static Q                         | GI1101 C | (ObjectReal) |
+        // | class C : Object, [GProperty] static Q                         | GI1101 C (of its constructor), GI1201 Q | (ObjectReal) |
         static readonly object[][] attributeByNameCases =
         [
             [
@@ -2719,6 +2719,7 @@ namespace GISharp.Test.Analyzers
                 new[]
                 {
                     "GI1101: 'C' is a subclass of Object without [GType] of its own, which a class defined in C# needs, for its constructors and its [GProperty] and [GSignal] members; add [GType]",
+                    "GI1201: 'Q' has [GProperty], but it is static: a GObject property is a public instance property, not an indexer, or an explicit implementation of an interface's property (the runtime doesn't register a property that is not public, and can't get or set a static one or an indexer)",
                 },
             ],
             [
@@ -2747,6 +2748,7 @@ namespace GISharp.Test.Analyzers
                 new[]
                 {
                     "GI1101: 'C' is a subclass of Object without [GType] of its own, which a class defined in C# needs, for its constructors and its [GProperty] and [GSignal] members; add [GType]",
+                    "GI1201: 'Q' has [GProperty], but it is static: a GObject property is a public instance property, not an indexer, or an explicit implementation of an interface's property (the runtime doesn't register a property that is not public, and can't get or set a static one or an indexer)",
                 },
             ],
         ];
@@ -3943,6 +3945,122 @@ namespace GISharp.Test.Analyzers
                     .Select(x => x.Split('\'')[3]),
                 Is.EquivalentTo(new[] { "_Foo", "Bad", "Ébc" }),
                 string.Join("\n", diagnostics)
+            );
+        }
+
+        // GI1101 of a class without [GType] counts only the members that the
+        // runtime would register: of another shape, a member gets its own
+        // error (GI1201, GI1206), not GI1101 (audit decision A). IBar is a
+        // GType interface with P.
+        //
+        // | Cls's member                                   | diagnostics |
+        // |------------------------------------------------|-------------|
+        // | [GProperty] public int P                       | GI1101 |
+        // | [GProperty] int P (private)                    | GI1201 |
+        // | [GProperty] internal / protected int P         | GI1201 |
+        // | [GProperty] public static int P                | GI1201 |
+        // | [GProperty] public int this[int i]             | GI1201 |
+        // | [GProperty] int IBar.P (explicit)              | GI1101 |
+        // | int IBar.P (explicit, no [GProperty] of its own) | none (as before) |
+        // | [GSignal] public event Action? E;              | GI1101 |
+        // | [GSignal] event Action? E; (private)           | GI1206 |
+        // | [GSignal] public static event Action? E;       | GI1206 |
+        // | [GSignal] public event Action? E { add; remove; } | GI1206 |
+        // | override of A's [GProperty] P (registered by A's [GType]) | none |
+        // | override of Plain's [GProperty] P (Plain without [GType]) | GI1101 of Plain only |
+        // | a public [GProperty] and a private one         | GI1101, GI1201 of the private one |
+        static readonly object[][] noGTypeMemberCases =
+        [
+            ["Public", "Object", "", "[GProperty] public int P { get; set; }", "GI1101 Cls"],
+            ["Private", "Object", "", "[GProperty] int P { get; set; }", "GI1201 P"],
+            ["Internal", "Object", "", "[GProperty] internal int P { get; set; }", "GI1201 P"],
+            ["Protected", "Object", "", "[GProperty] protected int P { get; set; }", "GI1201 P"],
+            ["Static", "Object", "", "[GProperty] public static int P { get; set; }", "GI1201 P"],
+            ["Indexer", "Object", "", "[GProperty] public int this[int i] => i;", "GI1201 this[]"],
+            ["Explicit", "Object", ", IBar", "[GProperty] int IBar.P { get; set; }", "GI1101 Cls"],
+            ["ExplicitWithout", "Object", ", IBar", "int IBar.P { get; set; }", ""],
+            ["Signal", "Object", "", "[GSignal] public event Action? E;", "GI1101 Cls"],
+            ["PrivateSignal", "Object", "", "[GSignal] event Action? E;", "GI1206 E"],
+            ["StaticSignal", "Object", "", "[GSignal] public static event Action? E;", "GI1206 E"],
+            [
+                "AccessorSignal",
+                "Object",
+                "",
+                "[GSignal] public event Action? E { add { } remove { } }",
+                "GI1206 E",
+            ],
+            ["Override", "A", "", "public override int P { get; set; }", ""],
+            ["OverrideOfPlain", "Plain", "", "public override int P { get; set; }", "GI1101 Plain"],
+            [
+                "PublicAndPrivate",
+                "Object",
+                "",
+                "[GProperty] public int P { get; set; } [GProperty] int Q { get; set; }",
+                "GI1101 Cls; GI1201 Q",
+            ],
+        ];
+
+        // (a parent without [GType], whose own GI1101 is of its member)
+        const string PlainParent = """
+            class Plain : GISharp.Lib.GObject.Object
+            {
+                public Plain(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                [GProperty]
+                public virtual int P { get; set; }
+            }
+            """;
+
+        [TestCaseSource(nameof(noGTypeMemberCases))]
+        public void TestNoGTypeMembers(
+            string row,
+            string parent,
+            string interfaces,
+            string member,
+            string expected
+        )
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    [GType("Bar", IsProxyForUnmanagedType = true)]
+                    interface IBar
+                    {
+                        [GProperty("bar-p")]
+                        int P { get; set; }
+                    }
+
+                    [GType]
+                    partial class A : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty]
+                        public virtual int P { get; set; }
+                    }
+
+                    {{(parent == "Plain" ? PlainParent : "")}}
+
+                    class Cls : {{(
+                        parent == "Object" ? "GISharp.Lib.GObject.Object" : parent
+                    )}}{{interfaces}}
+                    {
+                        public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                        {{member}}
+                    }
+                    """
+            );
+            var actual = diagnostics
+                .Where(x =>
+                    x.StartsWith("GI1101:", StringComparison.Ordinal)
+                    || x.StartsWith("GI1201:", StringComparison.Ordinal)
+                    || x.StartsWith("GI1206:", StringComparison.Ordinal)
+                )
+                .Select(x => x[..6] + " " + x.Split('\'')[1])
+                .Order(StringComparer.Ordinal);
+            Assert.That(
+                string.Join("; ", actual),
+                Is.EqualTo(expected),
+                row + "\n" + string.Join("\n", diagnostics)
             );
         }
 
