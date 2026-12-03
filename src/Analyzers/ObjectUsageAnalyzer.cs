@@ -99,9 +99,9 @@ namespace GISharp.Analyzers
             }
         }
 
-        // the names and values passed to CreateInstance(), expanded or as an
-        // array
-        static IArrayInitializerOperation? Names(IInvocationOperation invocation)
+        // the names and values passed to CreateInstance(), expanded, as an
+        // array, or as a collection expression
+        static ImmutableArray<IOperation>? Names(IInvocationOperation invocation)
         {
             foreach (var argument in invocation.Arguments)
             {
@@ -114,7 +114,13 @@ namespace GISharp.Analyzers
                 {
                     value = conversion.Operand;
                 }
-                return (value as IArrayCreationOperation)?.Initializer;
+                return value switch
+                {
+                    IArrayCreationOperation { Initializer: { } initializer } =>
+                        initializer.ElementValues,
+                    ICollectionExpressionOperation collection => collection.Elements,
+                    _ => null,
+                };
             }
             return null;
         }
@@ -136,11 +142,24 @@ namespace GISharp.Analyzers
                 if (syntax is null)
                 {
                     // (of a reference, as the generated bindings: by the
-                    // class's property, or by the name, as the generator
-                    // names a member for a property without one)
-                    return GTypeClassGenerator.GPropertyName(owner, member.Name) is string gname
-                        ? gname == name
-                        : member.Name == PascalCase(name);
+                    // class's property with [GProperty]; else by the name, as
+                    // the generator names a member for a property without a
+                    // C# property, with "_" when the class has a member of
+                    // that name; a C# property without [GProperty] of the
+                    // member's name (as an interface's) may set another
+                    // property, which the metadata doesn't say)
+                    if (GTypeClassGenerator.GPropertyName(owner, member.Name) is string gname)
+                    {
+                        return gname == name;
+                    }
+                    for (var t = owner; t is not null; t = t.BaseType)
+                    {
+                        if (t.GetMembers(member.Name).OfType<IPropertySymbol>().Any())
+                        {
+                            return false;
+                        }
+                    }
+                    return member.Name == PascalCase(name) || member.Name == PascalCase(name) + "_";
                 }
                 // (generated in the compilation: its init accessor sets it by
                 // the name, With(__values, "name", value), or as the member of
@@ -215,15 +234,18 @@ namespace GISharp.Analyzers
                 || type.GetTypeMembers("ConstructProperties")
                     .FirstOrDefault(x => x.TypeKind == TypeKind.Struct)
                     is not INamedTypeSymbol properties
-                || Names(invocation) is not IArrayInitializerOperation initializer
+                || Names(invocation) is not ImmutableArray<IOperation> elements
                 // (the typed way: new T(ConstructProperties), where it can
-                // be called)
+                // be called: not of an abstract class, and a protected one
+                // only from T, as through T)
+                || type.IsAbstract
                 || !type.InstanceConstructors.Any(x =>
                     x.Parameters.Length == 1
                     && SymbolEqualityComparer.Default.Equals(x.Parameters[0].Type, properties)
                     && ctx.Compilation.IsSymbolAccessibleWithin(
                         x,
-                        ctx.ContainingSymbol.ContainingType ?? (ISymbol)ctx.Compilation.Assembly
+                        ctx.ContainingSymbol.ContainingType ?? (ISymbol)ctx.Compilation.Assembly,
+                        throughType: type
                     )
                 )
             )
@@ -231,7 +253,6 @@ namespace GISharp.Analyzers
                 return;
             }
             // (the names are at the even places, the values at the odd ones)
-            var elements = initializer.ElementValues;
             for (var i = 0; i < elements.Length; i += 2)
             {
                 var element = elements[i];

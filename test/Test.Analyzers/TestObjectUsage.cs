@@ -130,6 +130,10 @@ namespace GISharp.Test.Analyzers
                             new object[] { "source-property", "x" }
                         );
 
+                    // (as a collection expression)
+                    public static Binding Collection() =>
+                        GISharp.Lib.GObject.Object.CreateInstance<Binding>(["target-property", "y"]);
+
                     // (not a constant, or no names)
                     public static Binding Other(string name) =>
                         GISharp.Lib.GObject.Object.CreateInstance<Binding>(name, 1);
@@ -147,6 +151,7 @@ namespace GISharp.Test.Analyzers
                         "my_value A.ConstructProperties.MyValue",
                         "flags Binding.ConstructProperties.Flags",
                         "source-property Binding.ConstructProperties.SourceProperty",
+                        "target-property Binding.ConstructProperties.TargetProperty",
                     }
                 ),
                 string.Join("\n", diagnostics)
@@ -232,6 +237,56 @@ namespace GISharp.Test.Analyzers
                 Does.Not.Contain("t-foo S.ConstructProperties.Foo"),
                 string.Join("\n", diagnostics)
             );
+        }
+
+        [Test]
+        public void TestCreateInstanceByNameOfRenamedMember()
+        {
+            // (of a reference: a member named with "_", as the class has a
+            // property of the name without [GProperty])
+            var diagnostics = Run(
+                """
+                static class B
+                {
+                    public static ApplicationCommandLine Make() =>
+                        GISharp.Lib.GObject.Object.CreateInstance<ApplicationCommandLine>(
+                            "arguments",
+                            null
+                        );
+                }
+                """
+            );
+            Assert.That(
+                Typed(diagnostics),
+                Is.EquivalentTo(
+                    new[] { "arguments ApplicationCommandLine.ConstructProperties.Arguments_" }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestCreateInstanceOfAbstract()
+        {
+            // (a subclass can't call the protected constructor of an
+            // abstract class with new)
+            var diagnostics = Run(
+                """
+                [GType("TestByNameAbstract")]
+                abstract partial class A : GISharp.Lib.GObject.Object
+                {
+                    [GProperty("foo")]
+                    public int Foo { get; set; }
+                }
+
+                [GType("TestByNameAbstractSub")]
+                sealed partial class S : A
+                {
+                    public static A Make() => CreateInstance<A>("foo", 1);
+                }
+                """
+            );
+            Assert.That(diagnostics, Is.Empty, string.Join("\n", diagnostics));
         }
 
         [Test]
