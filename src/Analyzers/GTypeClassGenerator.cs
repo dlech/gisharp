@@ -41,7 +41,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor NotPartial = new(
             "GI1001",
             "A class defined in C# with [GType] must be partial",
-            "The class '{0}' (and any class that it is nested in) must be partial, and not file-local, so that its members for GLib are generated: its ConstructProperties, the code that sets and gets its properties, and the constructors that it needs",
+            "The class '{0}' (and any class that it is nested in) must be partial, and not file-local, so that the source generator can generate its code for GLib",
             "Usage",
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -59,7 +59,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor NoParentConstructor = new(
             "GI1003",
             "The parent of a class defined in C# with [GType] has no constructor for the generated ones",
-            "Constructors of '{0}' are not generated: its parent '{1}' has no accessible constructors for a handle and for PropertyValues that they can call",
+            "Constructors of '{0}' are not generated: its parent '{1}' has no accessible constructor {2} for them to call",
             "Usage",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -421,11 +421,13 @@ namespace GISharp.Analyzers
             var generateHandleConstructor = !primary && !hasHandleConstructor;
             var generateConstructors = !primary;
             var parent = type.BaseType!;
-            var noParentConstructor = false;
+            var missing = new List<string>();
             if (generateHandleConstructor && !HasConstructor(parent, type, handle: true))
             {
                 generateHandleConstructor = false;
-                noParentConstructor = true;
+                missing.Add(
+                    "for a handle (so the one for an object that GLib creates is not generated)"
+                );
             }
             if (
                 generateConstructors
@@ -434,16 +436,19 @@ namespace GISharp.Analyzers
             )
             {
                 generateConstructors = false;
-                noParentConstructor = true;
+                missing.Add(
+                    "for PropertyValues (so those that take its ConstructProperties are not generated)"
+                );
             }
-            if (noParentConstructor)
+            if (missing.Count > 0)
             {
                 diagnostics?.Add(
                     Diagnostic.Create(
                         NoParentConstructor,
                         type.Locations.FirstOrDefault(),
                         type.Name,
-                        parent.Name
+                        parent.Name,
+                        string.Join(" nor ", missing)
                     )
                 );
             }

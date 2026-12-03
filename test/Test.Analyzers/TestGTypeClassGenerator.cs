@@ -540,6 +540,12 @@ namespace GISharp.Test.Analyzers
                 ),
                 Is.EquivalentTo(new[] { ("GI1001", "Base"), ("GI1003", "Child") })
             );
+            Assert.That(
+                diagnostics.Single(x => x.Id == "GI1003").GetMessage(CultureInfo.InvariantCulture),
+                Is.EqualTo(
+                    "Constructors of 'Child' are not generated: its parent 'Base' has no accessible constructor for PropertyValues (so those that take its ConstructProperties are not generated) for them to call"
+                )
+            );
             var s = Strip(source);
             Assert.That(s, Does.Contain(Strip("public Child(global::System.IntPtr handle")));
             Assert.That(s, Does.Not.Contain(Strip("Child(ConstructProperties")));
