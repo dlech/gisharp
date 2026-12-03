@@ -2461,6 +2461,19 @@ namespace GISharp.Test.Analyzers
                     {
                     }
 
+                    // (generic, without a constructor for a handle: GLib
+                    // creates no object of it, or of a subclass)
+                    [GType]
+                    partial class NoHandleGeneric<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public NoHandleGeneric() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+                    }
+
                     [GType("TestProxyWithBody", IsProxyForUnmanagedType = true)]
                     class Proxy : GISharp.Lib.GObject.Object
                     {
