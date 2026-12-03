@@ -33,7 +33,8 @@ namespace GISharp.Lib.GObject
         /// <see cref="Filename"/>), which <see cref="Get()"/> returns as
         /// <see cref="string"/>, or a generic proxy of a generic container
         /// (e.g. <see cref="PtrArray{T}"/> of a GPtrArray), which
-        /// <see cref="Get()"/> can't choose.
+        /// <see cref="Get()"/> can't choose, or a <see cref="Strv{T}"/> of a
+        /// GStrv, which <see cref="Get()"/> returns as a string array.
         /// </summary>
         /// <remarks>
         /// GLib doesn't know the types of the elements of a container, so
@@ -92,8 +93,9 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Whether a value of <paramref name="gtype"/> is read as
         /// <paramref name="type"/>, a generic proxy of a generic container
-        /// (e.g. <see cref="PtrArray{T}"/>, of any T, of a GPtrArray) that can
-        /// wrap a handle.
+        /// (e.g. <see cref="PtrArray{T}"/>, of any T, of a GPtrArray), or a
+        /// <see cref="Strv{T}"/> of a GStrv (which <see cref="Get()"/>
+        /// reads as a string array), that can wrap a handle.
         /// </summary>
         static bool IsBoxedProxy(GType gtype, Type type) =>
             gtype.Fundamental == GType.Boxed
@@ -102,7 +104,7 @@ namespace GISharp.Lib.GObject
                 !key.Type.IsAbstract
                 && !key.Type.ContainsGenericParameters
                 && TypeExtensions.TryToType(key.GType, out var managedType)
-                && IsGenericContainer(managedType)
+                && (IsGenericContainer(managedType) || managedType == typeof(Strv))
                 && key.Type.IsSubclassOf(managedType)
                 && key.Type.GetConstructor([typeof(IntPtr), typeof(Transfer)]) is not null
             );
@@ -124,7 +126,8 @@ namespace GISharp.Lib.GObject
 
         /// <summary>
         /// Converts a string (as returned by <see cref="Get()"/>) to a native
-        /// string type if <paramref name="type"/> is one, and a boxed value
+        /// string type if <paramref name="type"/> is one, a string array (of
+        /// a GStrv) to a <see cref="Strv{T}"/> if it is one, and a boxed value
         /// that has no other managed representation (an
         /// <see cref="OwnedValue"/>, e.g. a GPtrArray) to
         /// <paramref name="type"/> if it is a generic proxy of it (e.g.
@@ -138,6 +141,17 @@ namespace GISharp.Lib.GObject
             )
             {
                 return owned.Get(type);
+            }
+            if (
+                value is string[] strings
+                && type.IsGenericType
+                && type.GetGenericTypeDefinition() == typeof(Strv<>)
+                && !strings.Contains(null)
+            )
+            {
+                // (a GStrv, as Get() returns it, as a Strv<T>: a copy, in
+                // UTF-8, of the strings)
+                return Activator.CreateInstance(type, [strings]);
             }
             if (value is string str)
             {
@@ -280,7 +294,8 @@ namespace GISharp.Lib.GObject
         /// generic container (e.g. a GPtrArray) is read only as a generic
         /// proxy of it (e.g. <see cref="PtrArray{T}"/>, see
         /// <see cref="Get(Type)"/>), not as its abstract type or an
-        /// interface.
+        /// interface, and a GStrv as a <see cref="Strv{T}"/> if
+        /// <typeparamref name="T"/> is one (a copy of its bytes).
         /// </remarks>
         /// <exception cref="InvalidCastException">
         /// The value can't be converted to <typeparamref name="T"/>.
@@ -307,7 +322,10 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Converts a value as returned by <see cref="Get()"/> (e.g. of
         /// <see cref="Object.GetProperty(string)"/>) to
-        /// <typeparamref name="T"/>, as <see cref="Get{T}()"/> does.
+        /// <typeparamref name="T"/>, as <see cref="Get{T}()"/> does, but
+        /// from the value that <see cref="Get()"/> returns: e.g. a GStrv
+        /// from a string array, to a <see cref="Strv{T}"/> of a copy of its
+        /// strings in UTF-8 (which must not be null).
         /// </summary>
         /// <exception cref="InvalidCastException">
         /// The value can't be converted to <typeparamref name="T"/>.

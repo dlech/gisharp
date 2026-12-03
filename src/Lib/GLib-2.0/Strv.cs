@@ -80,6 +80,17 @@ namespace GISharp.Lib.GLib
         public Strv(IntPtr handle, int length, Transfer ownership)
             : base(handle, length, ownership) { }
 
+        /// <summary>
+        /// For internal runtime use only.
+        /// </summary>
+        /// <remarks>
+        /// (by which GISharp wraps a handle, e.g. of a GStrv property: its
+        /// length is counted when needed)
+        /// </remarks>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public Strv(IntPtr handle, Transfer ownership)
+            : base(handle, ownership) { }
+
         private static byte** NewFromManaged(byte[][] source)
         {
             // allocate the array

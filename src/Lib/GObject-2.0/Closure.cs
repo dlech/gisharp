@@ -172,12 +172,41 @@ namespace GISharp.Lib.GObject
             {
                 var nParamValues = (int)nParamValues_;
                 var managedParams = new object?[nParamValues];
-                for (int i = 0; i < nParamValues; i++)
+                var data = (ManagedData)GCHandle.FromIntPtr(marshalData).Target!;
+                try
                 {
-                    managedParams[i] = paramValues_[i].Get();
+                    for (int i = 0; i < nParamValues; i++)
+                    {
+                        // (as the declared type, if known: e.g. a GStrv as a
+                        // Strv<Filename>, which keeps its bytes, not a string
+                        // array)
+                        managedParams[i] =
+                            data.ParameterTypes is { } types
+                            && i < types.Length
+                            && types[i] is { } type
+                                ? paramValues_[i].Get(type)
+                                : paramValues_[i].Get();
+                    }
                 }
-                var callback = (Func<object?[], object?>)GCHandle.FromIntPtr(marshalData).Target!;
-                var ret = callback.Invoke(managedParams);
+                catch
+                {
+                    // (the copies of the parameters read so far, which
+                    // nothing else has: not an object or a ParamSpec, which
+                    // is shared)
+                    foreach (var param in managedParams)
+                    {
+                        if (param is Value value)
+                        {
+                            value.Unset();
+                        }
+                        else if (param is IDisposable disposable and not (Object or ParamSpec))
+                        {
+                            disposable.Dispose();
+                        }
+                    }
+                    throw;
+                }
+                var ret = data.Callback.Invoke(managedParams);
                 if (returnValue_ != null)
                 {
                     returnValue_->Set(ret);
@@ -189,10 +218,17 @@ namespace GISharp.Lib.GObject
             }
         }
 
-        private static UnmanagedStruct* NewManaged(Func<object?[], object?> callback)
+        // the callback of a managed closure, and the types of its parameters,
+        // if known
+        sealed record ManagedData(Func<object?[], object?> Callback, Type?[]? ParameterTypes);
+
+        private static UnmanagedStruct* NewManaged(
+            Func<object?[], object?> callback,
+            Type?[]? parameterTypes
+        )
         {
             var sizeofClosure_ = (uint)sizeof(UnmanagedStruct);
-            var dataHandle = GCHandle.Alloc(callback);
+            var dataHandle = GCHandle.Alloc(new ManagedData(callback, parameterTypes));
             var data_ = (IntPtr)dataHandle;
             var closure_ = g_closure_new_simple(sizeofClosure_, data_);
             var notifyFunc_ = (delegate* unmanaged[Cdecl]<IntPtr, UnmanagedStruct*, void>)
@@ -221,7 +257,15 @@ namespace GISharp.Lib.GObject
         /// method that returns it, see <see cref="Take"/>) sinks it.
         /// </remarks>
         public Closure(Func<object?[], object?> callback)
-            : this(NewManaged(callback)) { }
+            : this(NewManaged(callback, null)) { }
+
+        /// <summary>
+        /// Creates a new closure whose parameters are read as
+        /// <paramref name="parameterTypes"/> (see <see cref="Value.Get(Type)"/>),
+        /// where one is not null.
+        /// </summary>
+        internal Closure(Func<object?[], object?> callback, Type?[] parameterTypes)
+            : this(NewManaged(callback, parameterTypes)) { }
 
         // (the floating reference, for the first owner, and one of this proxy)
         Closure(UnmanagedStruct* closure_)

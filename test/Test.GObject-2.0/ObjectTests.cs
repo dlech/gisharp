@@ -3,6 +3,7 @@
 
 using System;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.InteropServices;
 using GISharp.Lib.GIRepository;
 using GISharp.Lib.GLib;
@@ -471,6 +472,81 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestStrvProperty()
+        {
+            // a GStrv property of type Strv<Utf8> is set (by a Strv<Utf8> or
+            // a string array) and read as declared
+            using var obj = TestStrvPropertyObject.New();
+            using var strv = new Strv<Utf8>("a", "b");
+            obj.SetProperty("strv", strv);
+            Assert.That(obj.Strv?.Select(x => x.ToString()), Is.EqualTo(new[] { "a", "b" }));
+            obj.SetProperty("strv", new[] { "c" });
+            Assert.That(obj.Strv?.Select(x => x.ToString()), Is.EqualTo(new[] { "c" }));
+            using var got = obj.GetProperty<Strv<Utf8>>("strv");
+            Assert.That(got.Select(x => x.ToString()), Is.EqualTo(new[] { "c" }));
+            // (Value.Get() of a GStrv is a string array)
+            Assert.That(obj.GetProperty("strv"), Is.EqualTo(new[] { "c" }));
+            obj.SetProperty("strv", null);
+            Assert.That(obj.Strv, Is.Null);
+
+            // (by reflection, of a class without the generated code)
+            using var reflected = Object.CreateInstance<TestReflectionPropertyObject>();
+            reflected.SetProperty("strv", strv);
+            Assert.That(reflected.Strv?.Select(x => x.ToString()), Is.EqualTo(new[] { "a", "b" }));
+            using var gotReflected = reflected.GetProperty<Strv<Utf8>>("strv");
+            Assert.That(gotReflected.Select(x => x.ToString()), Is.EqualTo(new[] { "a", "b" }));
+
+            // (and as a parameter of a signal)
+            string[]? arg = null;
+            obj.StrvHappened += x => arg = x.Select(y => y.ToString()).ToArray();
+            obj.Emit(
+                Signal.Lookup<TestStrvPropertyObject>(nameof(obj.StrvHappened)),
+                default,
+                strv
+            );
+            Assert.That(arg, Is.EqualTo(new[] { "a", "b" }));
+            using var converted = Value.ConvertTo<Strv<Utf8>>(new[] { "d" });
+            Assert.That(converted.Select(x => x.ToString()), Is.EqualTo(new[] { "d" }));
+            Assert.That(
+                () => Value.ConvertTo<Strv<Utf8>>(new string?[] { null }),
+                Throws.TypeOf<InvalidCastException>()
+            );
+
+            // (a Strv<Filename> keeps its bytes, which needn't be UTF-8, as a
+            // property and as a parameter of a signal)
+            using var filenames = new Strv<Filename>(new byte[] { 0xff, 0x41 });
+            obj.SetProperty("filenames", filenames);
+            using var expected = new ByteString(new byte[] { 0xff, 0x41 });
+            Assert.That(obj.Filenames!.Single().Equals(expected), Is.True);
+            bool? same = null;
+            obj.FilenamesHappened += x => same = x.Single().Equals(expected);
+            obj.Emit(
+                Signal.Lookup<TestStrvPropertyObject>(nameof(obj.FilenamesHappened)),
+                default,
+                filenames
+            );
+            Assert.That(same, Is.True);
+        }
+
+        [GType]
+        sealed partial class TestStrvPropertyObject : Object
+        {
+            public static TestStrvPropertyObject New() => CreateInstance<TestStrvPropertyObject>();
+
+            [GProperty("strv")]
+            public Strv<Utf8>? Strv { get; set; }
+
+            [GSignal]
+            public event Action<Strv<Utf8>>? StrvHappened;
+
+            [GProperty("filenames")]
+            public Strv<Filename>? Filenames { get; set; }
+
+            [GSignal]
+            public event Action<Strv<Filename>>? FilenamesHappened;
+        }
+
+        [Test]
         public void TestUtf8AndFilenamePropertiesByReflection()
         {
             // (as above, of a class without the generated code)
@@ -498,6 +574,9 @@ namespace GISharp.Test.GObject
 
             [GProperty("array")]
             public PtrArray<Utf8>? Array { get; set; }
+
+            [GProperty("strv")]
+            public Strv<Utf8>? Strv { get; set; }
 
             public TestReflectionPropertyObject(IntPtr handle, Transfer ownership)
                 : base(handle, ownership) { }

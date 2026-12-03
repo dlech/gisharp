@@ -258,9 +258,9 @@ namespace GISharp.Lib.GObject
                         // generic boxed proxy, as PtrArray<T> or Strv<T>) it
                         // maps to the GType, but the GType keeps its own
                         // managed type: its objects aren't of this type, and
-                        // a boxed value is of any T (Value reads a generic
-                        // container's as the declared type, see
-                        // Value.Get(Type), and a GStrv as a string array)
+                        // a boxed value is of any T (Value reads it as the
+                        // declared type, see Value.Get(Type), and a GStrv
+                        // without one as a string array)
                         typeMap.Add(type, gtype);
                     }
                     else
