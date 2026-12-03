@@ -4810,7 +4810,7 @@ namespace GISharp.Test.Analyzers
                     }
 
                     // (generic, with a protected constructor for a handle: a
-                    // subclass's calls it)
+                    // subclass's constructor for a handle calls it)
                     [GType]
                     partial class ProtectedHandleGeneric<T> : GISharp.Lib.GObject.Object
                     {
