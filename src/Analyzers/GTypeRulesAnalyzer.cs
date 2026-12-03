@@ -647,9 +647,10 @@ namespace GISharp.Analyzers
                 }
                 if (attribute is null)
                 {
-                    // (of no model: its members of another shape, which
-                    // NeedsGType() doesn't count, get their own error, as of
-                    // a class with [GType])
+                    // (of no model: its members of another shape, or that
+                    // implement interfaces' properties that GI1212 rejects,
+                    // which NeedsGType() doesn't count, get their own error,
+                    // as of a class with [GType])
                     foreach (var member in type.GetMembers())
                     {
                         if (
@@ -658,7 +659,13 @@ namespace GISharp.Analyzers
                             && GPropertyModel.Of(property) is GPropertyModel p
                         )
                         {
-                            ReportPropertyShape(ctx, p);
+                            if (
+                                !ReportPropertyShape(ctx, p)
+                                && InterfacesDiagnostic(p) is Diagnostic interfaces
+                            )
+                            {
+                                ctx.ReportDiagnostic(interfaces);
+                            }
                         }
                         else if (
                             member is IEventSymbol { IsOverride: false } @event
@@ -772,7 +779,8 @@ namespace GISharp.Analyzers
 
         // (a subclass of Object without [GType] with members to register,
         // not overrides, which are used by the object's type, nor members of
-        // another shape, which get their own error (GI1201, GI1206);
+        // another shape, which get their own error (GI1201, GI1206), nor
+        // implementations of interfaces' properties that GI1212 rejects;
         // AnalyzeConstructor() reports one whose constructor creates an
         // object of its GType)
         static bool NeedsGType(
@@ -786,7 +794,9 @@ namespace GISharp.Analyzers
                     {
                         IPropertySymbol p => !p.IsOverride
                             && GTypeModel.GPropertyOf(p) is not null
-                            && GPropertyModel.Of(p) is { IsInstance: true, IsRegistered: true },
+                            && GPropertyModel.Of(p)
+                                is { IsInstance: true, IsRegistered: true } model
+                            && InterfacesDiagnostic(model) is null,
                         IEventSymbol e => !e.IsOverride
                             && GSignalModel.Of(e) is GSignalModel signal
                             && IsSignalShape(signal, cancellationToken),
@@ -1848,6 +1858,61 @@ namespace GISharp.Analyzers
             return false;
         }
 
+        // GI1212 of the interfaces' properties that a [GProperty] implements,
+        // or null: of an interface without [GType], GLib has no property to
+        // override, and the runtime overrides one of the name, if the
+        // property has [GProperty], or registers its own, which a GType
+        // interface of the name makes depend on the order of the interfaces;
+        // of two GType interfaces, the runtime overrides the first with
+        // [GProperty], by the order of Type.GetInterfaces(); not of what the
+        // parent implements by the property that this one overrides, which is
+        // the parent's
+        static Diagnostic? InterfacesDiagnostic(GPropertyModel p)
+        {
+            var property = p.Symbol;
+            var own = p
+                .ImplementedProperties.Where(x => !ImplementedByParent(property, x))
+                .ToList();
+            if (
+                own.FirstOrDefault(x => !GPropertyModel.IsGTypeInterface(x.ContainingType))
+                is IPropertySymbol plain
+            )
+            {
+                var descriptor = GTypeModel.GPropertyOf(property) is not null
+                    ? property.ExplicitInterfaceImplementations.Length > 0
+                        ? ExplicitlyImplementsPlainInterface
+                        : ImplementsPlainInterface
+                    : SymbolEqualityComparer.Default.Equals(p.InterfaceProperty, plain)
+                        ? GPropertyOfPlainInterface
+                        : ImplementsPlainInterface;
+                return Diagnostic.Create(
+                    descriptor,
+                    property.Locations[0],
+                    property.Name,
+                    InterfacePropertyName(plain)
+                );
+            }
+            var gtypeProperties = p
+                .ImplementedProperties.Where(x =>
+                    GPropertyModel.IsGTypeInterface(x.ContainingType)
+                    && GTypeModel.GPropertyOf(x) is not null
+                )
+                // (one of the class's own first, to name)
+                .OrderBy(x => own.Contains(x) ? 0 : 1)
+                .ToList();
+            if (gtypeProperties.Count > 1 && gtypeProperties.Any(own.Contains))
+            {
+                return Diagnostic.Create(
+                    ImplementsTwoGTypeInterfaces,
+                    property.Locations[0],
+                    property.Name,
+                    InterfacePropertyName(gtypeProperties[0]),
+                    InterfacePropertyName(gtypeProperties[1])
+                );
+            }
+            return null;
+        }
+
         static void AnalyzeProperties(SymbolAnalysisContext ctx, Context c, GTypeModel model)
         {
             // (FindPropertyInfo() refuses two with the name of a registered
@@ -1856,7 +1921,6 @@ namespace GISharp.Analyzers
             foreach (var p in model.Properties)
             {
                 var property = p.Symbol;
-                var ifaceProperty = p.InterfaceProperty;
 
                 // (GI1201 of a member of another shape)
                 if (!p.IsInstance)
@@ -1904,59 +1968,9 @@ namespace GISharp.Analyzers
                     AnalyzeDefaultValue(ctx, property, p.Kind.Value);
                 }
 
-                // (an implementation of a property of an interface without
-                // [GType]: GLib has no property of it to override, and the
-                // runtime overrides one of the name, if the property has
-                // [GProperty], or registers its own, which a GType interface
-                // of the name makes depend on the order of the interfaces;
-                // not of what the parent implements by the property that this
-                // one overrides, which is the parent's)
-                var own = p
-                    .ImplementedProperties.Where(x => !ImplementedByParent(property, x))
-                    .ToList();
-                if (
-                    own.FirstOrDefault(x => !GPropertyModel.IsGTypeInterface(x.ContainingType))
-                    is IPropertySymbol plain
-                )
+                if (InterfacesDiagnostic(p) is Diagnostic interfaces)
                 {
-                    var descriptor = GTypeModel.GPropertyOf(property) is not null
-                        ? property.ExplicitInterfaceImplementations.Length > 0
-                            ? ExplicitlyImplementsPlainInterface
-                            : ImplementsPlainInterface
-                        : SymbolEqualityComparer.Default.Equals(ifaceProperty, plain)
-                            ? GPropertyOfPlainInterface
-                            : ImplementsPlainInterface;
-                    ctx.ReportDiagnostic(
-                        Diagnostic.Create(
-                            descriptor,
-                            property.Locations[0],
-                            property.Name,
-                            InterfacePropertyName(plain)
-                        )
-                    );
-                    continue;
-                }
-                // (of two GType interfaces: the runtime overrides the first
-                // with [GProperty], by the order of Type.GetInterfaces())
-                var gtypeProperties = p
-                    .ImplementedProperties.Where(x =>
-                        GPropertyModel.IsGTypeInterface(x.ContainingType)
-                        && GTypeModel.GPropertyOf(x) is not null
-                    )
-                    // (one of the class's own first, to name)
-                    .OrderBy(x => own.Contains(x) ? 0 : 1)
-                    .ToList();
-                if (gtypeProperties.Count > 1 && gtypeProperties.Any(own.Contains))
-                {
-                    ctx.ReportDiagnostic(
-                        Diagnostic.Create(
-                            ImplementsTwoGTypeInterfaces,
-                            property.Locations[0],
-                            property.Name,
-                            InterfacePropertyName(gtypeProperties[0]),
-                            InterfacePropertyName(gtypeProperties[1])
-                        )
-                    );
+                    ctx.ReportDiagnostic(interfaces);
                     continue;
                 }
 

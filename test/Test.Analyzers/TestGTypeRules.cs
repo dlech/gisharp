@@ -3949,9 +3949,12 @@ namespace GISharp.Test.Analyzers
         }
 
         // GI1101 of a class without [GType] counts only the members that the
-        // runtime would register: of another shape, a member gets its own
-        // error (GI1201, GI1206), not GI1101 (audit decision A). IBar is a
-        // GType interface with P.
+        // runtime would register: of another shape, or implementing
+        // interfaces' properties that GI1212 rejects, a member gets its own
+        // error (GI1201, GI1206, GI1212), not GI1101 (audit decision A). IBar
+        // and IBaz are GType interfaces with [GProperty] P, IPlain an
+        // interface without [GType] with P, and IPlainR one with [GProperty]
+        // R.
         //
         // | Cls's member                                   | diagnostics |
         // |------------------------------------------------|-------------|
@@ -3969,6 +3972,12 @@ namespace GISharp.Test.Analyzers
         // | override of A's [GProperty] P (registered by A's [GType]) | none |
         // | override of Plain's [GProperty] P (Plain without [GType]) | GI1101 of Plain only |
         // | a public [GProperty] and a private one         | GI1101, GI1201 of the private one |
+        // | [GProperty] public int P, of IPlain            | GI1212 |
+        // | [GProperty] int IPlain.P (explicit)            | GI1212 |
+        // | [GProperty] public int P, of IBar and IBaz     | GI1212 |
+        // | [GProperty] public int P, of IBar              | GI1101 |
+        // | [GProperty] public int P of IPlain, and [GProperty] public int Q | GI1101, GI1212 of P |
+        // | public int R, of IPlainR (its [GProperty])     | none (as before) |
         static readonly object[][] noGTypeMemberCases =
         [
             ["Public", "Object", "", "[GProperty] public int P { get; set; }", "GI1101 Cls"],
@@ -3998,6 +4007,36 @@ namespace GISharp.Test.Analyzers
                 "[GProperty] public int P { get; set; } [GProperty] int Q { get; set; }",
                 "GI1101 Cls; GI1201 Q",
             ],
+            ["Plain", "Object", ", IPlain", "[GProperty] public int P { get; set; }", "GI1212 P"],
+            [
+                "PlainExplicit",
+                "Object",
+                ", IPlain",
+                "[GProperty] int IPlain.P { get; set; }",
+                "GI1212 IPlain.P",
+            ],
+            [
+                "TwoGType",
+                "Object",
+                ", IBar, IBaz",
+                "[GProperty] public int P { get; set; }",
+                "GI1212 P",
+            ],
+            [
+                "GTypeInterface",
+                "Object",
+                ", IBar",
+                "[GProperty] public int P { get; set; }",
+                "GI1101 Cls",
+            ],
+            [
+                "PlainAndPublic",
+                "Object",
+                ", IPlain",
+                "[GProperty] public int P { get; set; } [GProperty] public int Q { get; set; }",
+                "GI1101 Cls; GI1212 P",
+            ],
+            ["PlainGProperty", "Object", ", IPlainR", "public int R { get; set; }", ""],
         ];
 
         // (a parent without [GType], whose own GI1101 is of its member)
@@ -4030,6 +4069,24 @@ namespace GISharp.Test.Analyzers
                         int P { get; set; }
                     }
 
+                    [GType("Baz", IsProxyForUnmanagedType = true)]
+                    interface IBaz
+                    {
+                        [GProperty("baz-p")]
+                        int P { get; set; }
+                    }
+
+                    interface IPlain
+                    {
+                        int P { get; set; }
+                    }
+
+                    interface IPlainR
+                    {
+                        [GProperty]
+                        int R { get; set; }
+                    }
+
                     [GType]
                     partial class A : GISharp.Lib.GObject.Object
                     {
@@ -4054,6 +4111,7 @@ namespace GISharp.Test.Analyzers
                     x.StartsWith("GI1101:", StringComparison.Ordinal)
                     || x.StartsWith("GI1201:", StringComparison.Ordinal)
                     || x.StartsWith("GI1206:", StringComparison.Ordinal)
+                    || x.StartsWith("GI1212:", StringComparison.Ordinal)
                 )
                 .Select(x => x[..6] + " " + x.Split('\'')[1])
                 .Order(StringComparer.Ordinal);
