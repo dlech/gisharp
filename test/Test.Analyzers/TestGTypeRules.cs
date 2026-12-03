@@ -10,11 +10,11 @@ namespace GISharp.Test.Analyzers
 {
     public class TestGTypeRules
     {
-        // the diagnostics of the source (with the generated code), as
-        // "ID: message"
-        static string[] Run(string source) =>
+        // the diagnostics of the source (with the generated code, and more
+        // files), as "ID: message"
+        static string[] Run(string source, params string[] files) =>
             TestGTypeClassGenerator
-                .RunWithRules(source)
+                .RunWithRules(source, files)
                 .Diagnostics.Select(x => $"{x.Id}: {x.GetMessage(CultureInfo.InvariantCulture)}")
                 .ToArray();
 
@@ -437,6 +437,8 @@ namespace GISharp.Test.Analyzers
         // | [GType], nested in Outer<T>, (int)          | Parent's base(IntPtr.Zero, ...)         | wraps                | registered as Outer<int>+Cls etc. |
         // | inherited, of G<int, int>, (int)            | G's base(IntPtr.Zero, ...)              | none                 | its parent can't be registered |
         // | [GType], (int)                              | Parent3's base(IntPtr.Zero, ..., 0)     | wraps, of Parent3's  | none of Cls: a constructor of a parent defined in C# is taken to create an object; Parent3's (IntPtr, Transfer, int) gets it |
+        // | [GType], not partial, no constructors       | Parent10's (IntPtr = 0, Transfer = None), not its (params int[]) declared first | wraps | the one that the compiler's constructor calls: C# prefers one whose parameters all have default values to a params array |
+        // | [GType], not partial, no constructors       | Parent12's (IntPtr = 0, Transfer = None) of [OverloadResolutionPriority(1)], not its () | wraps | the one that the compiler's constructor calls: C# prefers one of a higher priority |
         static readonly object?[][] wrongBaseConstructorImplicitOrInherited =
         [
             [
@@ -445,6 +447,45 @@ namespace GISharp.Test.Analyzers
                 "wraps",
             ],
             ["Primary", "[GType] sealed partial class Cls() : Parent2 { }", "wraps"],
+            [
+                "NotPartialImplicitParamsFirst",
+                """
+                [GType]
+                partial class Parent10 : Object
+                {
+                    public Parent10(params int[] a) : base(PropertyValues.Empty) { }
+
+                    public Parent10(IntPtr handle = 0, Transfer ownership = Transfer.None)
+                        : base(handle, ownership) { }
+
+                    protected Parent10(PropertyValues values) : base(values) { }
+                }
+
+                [GType("TestImplicitParams")]
+                sealed class Cls : Parent10 { }
+                """,
+                "wraps",
+            ],
+            [
+                "NotPartialImplicitPriority",
+                """
+                [GType]
+                partial class Parent12 : Object
+                {
+                    public Parent12() : base(PropertyValues.Empty) { }
+
+                    [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+                    public Parent12(IntPtr handle = 0, Transfer ownership = Transfer.None)
+                        : base(handle, ownership) { }
+
+                    protected Parent12(PropertyValues values) : base(values) { }
+                }
+
+                [GType("TestImplicitPriority")]
+                sealed class Cls : Parent12 { }
+                """,
+                "wraps",
+            ],
             [
                 "InheritedHandleAndMore",
                 """
@@ -1179,6 +1220,1450 @@ namespace GISharp.Test.Analyzers
                     ),
                 Is.EqualTo(expected is null ? [] : new[] { expected }),
                 row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        // GI1102 of the constructor for a handle, (IntPtr, Transfer), of a
+        // class registered in C# ('Cls', with [GType] or registered by a
+        // parent's), by the constructor that it chains to; then the GI1102
+        // expected ("handle": of the constructor for a handle, or "wraps",
+        // of another one that wraps a handle, as in the tests above), and
+        // why. (GLib makes the proxies of objects of the class and of its
+        // subclasses by it, ObjectClass's constructor by
+        // Object.GetInstance(), for the handle that it passes, so it must
+        // chain to the parent's constructor for a handle with it; another
+        // creates another object, or none. Parent, defined in C#, has a
+        // public () that creates an object; Parent2's constructor for a
+        // handle has default values, Parent3's of ownership only; Named
+        // has a named [GType].)
+        //
+        // | class    | chains to                                        | GI1102 | why |
+        // |----------|--------------------------------------------------|--------|-----|
+        // | [GType]  | Cancellable's base(handle, ownership)            | none   | wraps the handle |
+        // | [GType]  | Parent's base(handle, ownership)                 | none   | the same |
+        // | [GType]  | this(handle, ownership, 0), to base(handle, ...) | wraps  | the same, by another constructor, which gets GI1102 of its own: its callers aren't followed |
+        // | [GType]  | Cancellable's base(IntPtr.Zero, ownership)       | none   | the arguments aren't followed |
+        // | [GType]  | base(PropertyValues.Empty)                       | handle | creates another object |
+        // | [GType]  | base(new SimpleActionGroup.ConstructProperties())| handle | the same |
+        // | [GType]  | Parent's base()                                  | handle | the same, by Parent's base(PropertyValues) |
+        // | [GType]  | Cancellable's base()                             | handle | g_cancellable_new(): another object |
+        // | [GType]  | Cancellable's base(), implicitly                 | handle | the same |
+        // | [GType]  | Parent's base(), implicitly                      | handle | the same as Parent's base() |
+        // | [GType]  | Parent2's (IntPtr = 0, ...), implicitly          | handle | passes no handle: wraps none |
+        // | [GType]  | Parent2's (IntPtr = 0, ...), by base()           | handle | the same |
+        // | [GType]  | this(1), to base(PropertyValues.Empty)           | handle | creates another object |
+        // | [GType], abstract | base(PropertyValues.Empty)              | handle | a subclass's proxy is made by it too |
+        // | [GType], primary  | Parent(handle, ownership)               | none   | wraps the handle |
+        // | [GType], primary  | Parent()                                | handle | creates another object (its parameters used by a member) |
+        // | inherited | Parent's base(handle, ownership)                | none   | wraps the handle |
+        // | inherited | base(PropertyValues.Empty)                      | handle | GLib makes its proxies by it, as of a class with [GType] |
+        // | inherited | Parent's base()                                 | handle | the same |
+        // | inherited | this(1), to base(PropertyValues.Empty)          | handle | the same |
+        // | [GType], Cls<T, U> | base(PropertyValues.Empty)             | none   | its GType can't be registered, by its type arguments: GLib makes no proxies of it |
+        // | inherited, Cls<T, U> | base(PropertyValues.Empty)           | none   | the same (nor GI1101, which adding [GType] doesn't fix) |
+        // | under a proxy | Cancellable's base()                        | none   | not registered: GLib makes proxies of the parent's type for it |
+        // | under a named [GType] | Named's base()                      | none   | the same |
+        // | [GType], primary  | Parent's (), implicitly                 | handle | creates another object, as Parent() |
+        // | [GType], primary  | Cancellable's (), implicitly            | handle | the same |
+        // | [GType], primary  | Parent2's (IntPtr = 0, ...), implicitly | handle | passes no handle |
+        // | inherited, primary | Parent's (), implicitly                | handle | as of a class with [GType] |
+        // | [GType]  | Parent3's base(handle), ownership by default     | none   | passes its handle; the ownership isn't checked, as the values of the arguments aren't (as Transfer.None) |
+        // | [GType]  | this(new ConstructProperties()), generated       | handle | creates another object, by one in another tree |
+        // | [GType], not sealed | this(PropertyValues.Empty), generated | handle | the same |
+        // | [GType]  | this(1), to Parent2's base()                     | wraps, handle | of Cls(int), whose base() passes no handle, and of the constructor for a handle, which wraps none by it |
+        // | [GType]  | this(1), to this(1, 2), to base(PropertyValues.Empty) | handle | creates another object |
+        // | [GType]  | this(1), to Cls(int) { }, to Parent()            | handle | the same |
+        // | [GType]  | base(), expression-bodied                        | handle | the same as Parent's base() |
+        // | [GType], partial constructor | Parent's base()              | handle | once, of its implementation |
+        // | [GType]  | this(1), to a partial Cls(int) : base()          | handle | creates another object, as Parent(): its implementation chains to it |
+        // | [GType]  | Parent4's base(handle, ownership, 0)             | wraps  | of Parent4's, which takes a handle and more, taken to wrap it, as by this() |
+        // | inherited | this(1), to a primary Cls(int) : Parent(PropertyValues.Empty) | handle | creates another object (and GI1101 of the primary constructor) |
+        // | [GType]  | this(1), to a primary Cls(int) : Parent(PropertyValues.Empty) | handle | the same |
+        // | [GType]  | this(handle, ownership, 0), to a primary (IntPtr, Transfer, int) : Parent(h, o) | wraps | of the primary constructor, as by this() to an explicit one |
+        // | [GType]  | base(PropertyValues.Empty), of Parent5 without an accessible one for a handle | none | none can wrap one: base(handle, ownership) doesn't compile |
+        // | inherited | this(1), to protected Cls(int) : base(PropertyValues.Empty) | handle | GI1102 instead of GI1101 of before |
+        // | inherited, primary | Parent()                               | handle | the same |
+        // | inherited | Parent6's base(), Parent6's for a handle private  | none   | GI1101 as before: none can wrap one, and Object(PropertyValues) refuses it |
+        // | inherited, primary | Parent6's (), implicitly               | none   | the same |
+        // | [GType]  | Parent7's base(handle, ownership, 0), which chains to base(PropertyValues) | handle | followed: creates another object |
+        // | inherited | the same                                        | handle | the same |
+        // | [GType]  | this(1), to a primary Cls(int) : Parent, implicitly | handle | creates another object, as Parent() |
+        // | [GType]  | this(handle, ownership, 0), to Cls(IntPtr, Transfer, int) : Parent4's base(handle, ownership, x) | wraps | of Cls(IntPtr, Transfer, int); Parent4's wraps the handle, as directly |
+        // | [GType]  | this(1), to Cls(int) : base(PropertyValues.Empty), of Parent5 | none | as by base(PropertyValues.Empty): none can wrap one |
+        // | inherited | this(1), to protected Cls(int) : base(), of Parent6 | none | GI1101 as before, of the this() |
+        // | [GType]  | this(1), to a primary Cls(int) : Parent8, implicitly, to Parent8's public (int = 0, ...) | handle | creates another object: Parent8's private (IntPtr = 0, Transfer = None, int = 0) isn't called |
+        // | [GType]  | this(1), to Cls(int) : base(), to Parent9's (IntPtr = 0, Transfer = None, int = 0) | handle | passes no handle: wraps none (Parent9's gets GI1102 of its own) |
+        // | [GType]  | this(1), to a primary Cls(int) : Parent9, implicitly | handle | the same |
+        // | [GType], primary | Parent10's (IntPtr = 0, Transfer = None), implicitly, not its (params int[]) | handle | passes no handle; the message names the one that C# calls |
+        // | [GType]  | the same, by an implicit base()                  | handle | the same |
+        // | [GType]  | this(ownership: ownership, x: 1), to Cls(IntPtr = 0, Transfer = None, int = 0) : base(handle, ownership) | handle, wraps | passes no handle at the first step (and Cls(IntPtr, Transfer, int) gets GI1102 of its own) |
+        // | [GType]  | Parent11's base(handle, ownership, 0), which chains by this() to Parent11's (IntPtr = 0, Transfer = None) | handle, wraps | passes no handle: wraps none (and Parent11's gets GI1102 of its own) |
+        // | [GType]  | Parent14's base(handle, ownership), to its (IntPtr, Transfer, int = 0) that creates an object, its only one that takes a handle, not partial | none | none of the parent's wraps a handle: base(handle, ownership) can't (of a partial one, the generator declares the one for a handle, which base(handle, ownership) calls) |
+        // | [GType]  | base(PropertyValues.Empty), of Parent15, whose only one that takes a handle is (IntPtr, Transfer, int = 0), which wraps it, not partial | handle, wraps | base(handle, ownership) calls that one (which gets GI1102 of its own) |
+        // | [GType]  | base(PropertyValues.Empty), of Parent17, whose only one that takes a handle is (IntPtr, Transfer, int), which wraps it, not partial | handle, wraps | base(handle, ownership, 0) wraps it, which the message names, as base(handle, ownership) doesn't compile (and Parent17's gets GI1102 of its own) |
+        // | [GType]  | Parent16's base(handle, ownership, 1), which chains to base(PropertyValues), Parent16 in another file | handle | followed in any file: creates another object |
+        // | [GType]  | this(1), to Cls(int) : base(PropertyValues.Empty), in another file of the partial class | handle | the same |
+        // | [GType]  | this(own: ownership, x: 1), to a primary Cls(IntPtr = 0, Transfer = None, int = 0) : Parent(ptr, own) | handle, wraps | passes no handle; the message says to chain to the primary constructor with its handle, which wraps it (and gets GI1102 of its own) |
+        // | [GType], primary | Parent21's (params int[]), implicitly, not its (int = 0, params int[]) declared first | handle | creates another object; the message names the one that C# calls, of no default values |
+        // | [GType]  | this(handle, ownership, 0), to Cls(IntPtr, Transfer, int) : base(PropertyValues.Empty) | handle | its own that takes a handle and more creates another object |
+        // | [GType]  | base(PropertyValues.Empty), of Parent22, whose constructor for a handle the generator declares | handle | as of one declared |
+        // | [GType]  | Parent22's base(handle, ownership), the generator's | none | wraps the handle |
+        // | [GType]  | base(PropertyValues.Empty), of Parent23, whose only one that takes a handle is (IntPtr, Transfer, params object[]), which wraps it, not partial | handle, wraps | base(handle, ownership) calls it, which the message says (and Parent23's gets GI1102 of its own) |
+        // | [GType]  | Parent24's base(handle, ownership, 1), which chains by this() to Parent24's for a handle | wraps | wraps the handle (Parent24's gets GI1102 of its own) |
+        // | inherited, abstract | base(PropertyValues.Empty), protected   | handle | a subclass's proxy is made by it too |
+        // | [GType], primary, on another part than the parent | Parent's (), implicitly | handle | creates another object |
+        //
+        // (Of a class with a primary constructor that isn't the one for a
+        // handle, which every other constructor must call, the message says
+        // to declare none, not only to chain to base(handle, ownership).)
+        // | [GType], sealed, private | Parent's base()                  | handle | GLib doesn't call it (Object.GetInstance() calls a public one only), and C# calls of it wrap no handle either |
+        // | [GType], private, of a nested subclass | Parent's base()    | handle | the nested subclass's, which GLib calls, chains to it |
+        // | [GType], not sealed, protected | Parent's base()            | handle | a subclass's, which GLib calls, chains to it |
+        // (of a row, the source of another file follows this line)
+        const string AnotherFile = "// (another file)\n";
+
+        static readonly object?[][] wrongBaseConstructorOfHandleConstructor =
+        [
+            [
+                "ParentOfGLib",
+                """
+                [GType]
+                sealed partial class Cls : Gio.Cancellable
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "ParentDefinedInCSharp",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "OwnWrapping",
+                """
+                [GType]
+                sealed partial class Cls : Gio.Cancellable
+                {
+                    Cls(IntPtr handle, Transfer ownership, int x) : base(handle, ownership) { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(handle, ownership, 0) { }
+                }
+                """,
+                "wraps",
+            ],
+            [
+                "OtherHandle",
+                """
+                [GType]
+                sealed partial class Cls : Gio.Cancellable
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(IntPtr.Zero, ownership) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "Values",
+                """
+                [GType]
+                sealed partial class Cls : Gio.Cancellable
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ConstructProperties",
+                """
+                [GType]
+                sealed partial class Cls : Gio.SimpleActionGroup
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(new Gio.SimpleActionGroup.ConstructProperties()) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ParentDefinedInCSharpCreating",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base() { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ParentOfGLibCreating",
+                """
+                [GType]
+                sealed partial class Cls : Gio.Cancellable
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base() { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ParentOfGLibImplicit",
+                """
+                [GType]
+                sealed partial class Cls : Gio.Cancellable
+                {
+                    public Cls(IntPtr handle, Transfer ownership) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ParentDefinedInCSharpImplicit",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "HandleWithDefaultsImplicit",
+                """
+                [GType]
+                sealed partial class Cls : Parent2
+                {
+                    public Cls(IntPtr handle, Transfer ownership) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "HandleWithDefaults",
+                """
+                [GType]
+                sealed partial class Cls : Parent2
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base() { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "OwnCreating",
+                """
+                [GType]
+                sealed partial class Cls : Gio.Cancellable
+                {
+                    Cls(int x) : base(PropertyValues.Empty) { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "Abstract",
+                """
+                [GType]
+                abstract partial class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "PrimaryWrapping",
+                """
+                [GType]
+                sealed partial class Cls(IntPtr handle, Transfer ownership) : Parent(handle, ownership) { }
+                """,
+                null,
+            ],
+            [
+                "PrimaryCreating",
+                """
+                [GType]
+                sealed partial class Cls(IntPtr ptr, Transfer own) : Parent()
+                {
+                    public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
+                }
+                """,
+                "handle",
+            ],
+            [
+                "InheritedWrapping",
+                """
+                sealed class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "InheritedValues",
+                """
+                sealed class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "InheritedParentCreating",
+                """
+                sealed class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base() { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "InheritedOwnCreating",
+                """
+                sealed class Cls : Parent
+                {
+                    Cls(int x) : base(PropertyValues.Empty) { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "Unregistrable",
+                """
+                [GType]
+                sealed class Cls<T, U> : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "InheritedUnregistrable",
+                """
+                sealed class Cls<T, U> : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "UnderProxy",
+                """
+                sealed class Cls : Gio.Cancellable
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base() { }
+                }
+                """,
+                null,
+            ],
+            [
+                "UnderNamed",
+                """
+                sealed class Cls : Named
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base() { }
+                }
+                """,
+                null,
+            ],
+            [
+                "PrimaryImplicit",
+                """
+                [GType]
+                sealed partial class Cls(IntPtr ptr, Transfer own) : Parent
+                {
+                    public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
+                }
+                """,
+                "handle",
+            ],
+            [
+                "PrimaryImplicitOfGLib",
+                """
+                [GType]
+                sealed partial class Cls(IntPtr ptr, Transfer own) : Gio.Cancellable
+                {
+                    public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
+                }
+                """,
+                "handle",
+            ],
+            [
+                "PrimaryImplicitDefaults",
+                """
+                [GType]
+                sealed partial class Cls(IntPtr ptr, Transfer own) : Parent2
+                {
+                    public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
+                }
+                """,
+                "handle",
+            ],
+            [
+                "InheritedPrimaryImplicit",
+                """
+                sealed class Cls(IntPtr ptr, Transfer own) : Parent
+                {
+                    public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
+                }
+                """,
+                "handle",
+            ],
+            [
+                "OwnershipByDefault",
+                """
+                [GType]
+                sealed partial class Cls : Parent3
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "ThisToGenerated",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : this(new ConstructProperties()) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToGeneratedValues",
+                """
+                [GType]
+                partial class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : this(PropertyValues.Empty) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToBaseWithoutHandle",
+                """
+                [GType]
+                sealed partial class Cls : Parent2
+                {
+                    Cls(int x) : base() { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "wraps, handle",
+            ],
+            [
+                "TwoSteps",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    Cls(int x, int y) : base(PropertyValues.Empty) { }
+
+                    Cls(int x) : this(x, 2) { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToImplicitBase",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    Cls(int x) { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ExpressionBodied",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    public int X;
+
+                    public Cls(IntPtr handle, Transfer ownership) : base() => X = 1;
+                }
+                """,
+                "handle",
+            ],
+            [
+                "PartialConstructor",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    public partial Cls(IntPtr handle, Transfer ownership);
+
+                    public partial Cls(IntPtr handle, Transfer ownership) : base() { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToPartial",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    partial Cls(int x);
+
+                    partial Cls(int x) : base() { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ParentHandleAndMore",
+                """
+                [GType]
+                partial class Parent4 : Object
+                {
+                    protected Parent4(PropertyValues values) : base(values) { }
+
+                    public Parent4(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                    protected Parent4(IntPtr handle, Transfer ownership, int x) : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent4
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 0) { }
+                }
+                """,
+                "wraps",
+            ],
+            [
+                "InheritedThisToPrimary",
+                """
+                sealed class Cls(int x) : Parent(PropertyValues.Empty)
+                {
+                    public int X => x;
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToPrimary",
+                """
+                [GType]
+                sealed partial class Cls(int x) : Parent(PropertyValues.Empty)
+                {
+                    public int X => x;
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToPrimaryWrapping",
+                """
+                [GType]
+                sealed partial class Cls(IntPtr ptr, Transfer own, int x) : Parent(ptr, own)
+                {
+                    public int X => x;
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(handle, ownership, 0) { }
+                }
+                """,
+                "wraps",
+            ],
+            [
+                "ParentWithoutHandle",
+                """
+                [GType]
+                partial class Parent5 : Object
+                {
+                    protected Parent5(PropertyValues values) : base(values) { }
+
+                    private Parent5(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent5
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "InheritedThisToProtected",
+                """
+                class Cls : Parent
+                {
+                    protected Cls(int x) : base(PropertyValues.Empty) { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "InheritedPrimaryExplicit",
+                """
+                sealed class Cls(IntPtr ptr, Transfer own) : Parent()
+                {
+                    public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
+                }
+                """,
+                "handle",
+            ],
+            [
+                "InheritedParentWithoutHandle",
+                """
+                [GType]
+                partial class Parent6 : Object
+                {
+                    public Parent6() : base(PropertyValues.Empty) { }
+
+                    protected Parent6(PropertyValues values) : base(values) { }
+
+                    private Parent6(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                sealed class Cls : Parent6
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base() { }
+                }
+                """,
+                null,
+            ],
+            [
+                "InheritedPrimaryParentWithoutHandle",
+                """
+                [GType]
+                partial class Parent6 : Object
+                {
+                    public Parent6() : base(PropertyValues.Empty) { }
+
+                    protected Parent6(PropertyValues values) : base(values) { }
+
+                    private Parent6(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                sealed class Cls(IntPtr ptr, Transfer own) : Parent6
+                {
+                    public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
+                }
+                """,
+                null,
+            ],
+            [
+                "ParentHandleAndMoreCreating",
+                """
+                [GType]
+                partial class Parent7 : Object
+                {
+                    protected Parent7(PropertyValues values) : base(values) { }
+
+                    public Parent7(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                    protected Parent7(IntPtr handle, Transfer ownership, int x) : base(PropertyValues.Empty) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent7
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 0) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "InheritedParentHandleAndMoreCreating",
+                """
+                [GType]
+                partial class Parent7 : Object
+                {
+                    protected Parent7(PropertyValues values) : base(values) { }
+
+                    public Parent7(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                    protected Parent7(IntPtr handle, Transfer ownership, int x) : base(PropertyValues.Empty) { }
+                }
+
+                sealed class Cls : Parent7
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 0) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToPrimaryImplicitBase",
+                """
+                [GType]
+                sealed partial class Cls(int x) : Parent
+                {
+                    public int X => x;
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToHandleAndMore",
+                """
+                [GType]
+                partial class Parent4 : Object
+                {
+                    protected Parent4(PropertyValues values) : base(values) { }
+
+                    public Parent4(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                    protected Parent4(IntPtr handle, Transfer ownership, int x) : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent4
+                {
+                    Cls(IntPtr handle, Transfer ownership, int x) : base(handle, ownership, x) { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(handle, ownership, 0) { }
+                }
+                """,
+                "wraps",
+            ],
+            [
+                "ThisParentWithoutHandle",
+                """
+                [GType]
+                partial class Parent5 : Object
+                {
+                    protected Parent5(PropertyValues values) : base(values) { }
+
+                    private Parent5(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent5
+                {
+                    Cls(int x) : base(PropertyValues.Empty) { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "InheritedThisParentWithoutHandle",
+                """
+                [GType]
+                partial class Parent6 : Object
+                {
+                    public Parent6() : base(PropertyValues.Empty) { }
+
+                    protected Parent6(PropertyValues values) : base(values) { }
+
+                    private Parent6(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                class Cls : Parent6
+                {
+                    protected Cls(int x) : base() { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "ThisToPrimaryInaccessibleParent",
+                """
+                [GType]
+                partial class Parent8 : Object
+                {
+                    private Parent8(IntPtr handle = 0, Transfer ownership = Transfer.None, int z = 0)
+                        : base(handle, ownership) { }
+
+                    protected Parent8(PropertyValues values) : base(values) { }
+
+                    public Parent8(int a = 0, int b = 0, int c = 0, int d = 0) : base(PropertyValues.Empty) { }
+
+                    public Parent8(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls(int x) : Parent8
+                {
+                    public int X => x;
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToBaseWithoutHandleAndMore",
+                """
+                [GType]
+                partial class Parent9 : Object
+                {
+                    protected Parent9(IntPtr handle = 0, Transfer ownership = Transfer.None, int z = 0)
+                        : base(handle, ownership) { }
+
+                    protected Parent9(PropertyValues values) : base(values) { }
+
+                    public Parent9(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent9
+                {
+                    Cls(int x) : base() { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToPrimaryWithoutHandleAndMore",
+                """
+                [GType]
+                partial class Parent9 : Object
+                {
+                    protected Parent9(IntPtr handle = 0, Transfer ownership = Transfer.None, int z = 0)
+                        : base(handle, ownership) { }
+
+                    protected Parent9(PropertyValues values) : base(values) { }
+
+                    public Parent9(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls(int x) : Parent9
+                {
+                    public int X => x;
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "PrimaryParamsLast",
+                """
+                [GType]
+                partial class Parent10 : Object
+                {
+                    public Parent10(params int[] a) : base(PropertyValues.Empty) { }
+
+                    public Parent10(IntPtr handle = 0, Transfer ownership = Transfer.None)
+                        : base(handle, ownership) { }
+
+                    protected Parent10(PropertyValues values) : base(values) { }
+                }
+
+                [GType]
+                sealed partial class Cls(IntPtr ptr, Transfer own) : Parent10
+                {
+                    public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ImplicitParamsLast",
+                """
+                [GType]
+                partial class Parent10 : Object
+                {
+                    public Parent10(params int[] a) : base(PropertyValues.Empty) { }
+
+                    public Parent10(IntPtr handle = 0, Transfer ownership = Transfer.None)
+                        : base(handle, ownership) { }
+
+                    protected Parent10(PropertyValues values) : base(values) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent10
+                {
+                    public Cls(IntPtr handle, Transfer ownership) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisDefaultHandle",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : this(ownership: ownership, x: 1) { }
+
+                    Cls(IntPtr handle = 0, Transfer ownership = Transfer.None, int x = 0)
+                        : base(handle, ownership) { }
+                }
+                """,
+                "handle, wraps",
+            ],
+            [
+                "ParentThisDefaultHandle",
+                """
+                [GType]
+                partial class Parent11 : Object
+                {
+                    protected Parent11(PropertyValues values) : base(values) { }
+
+                    public Parent11(IntPtr handle = 0, Transfer ownership = Transfer.None)
+                        : base(handle, ownership) { }
+
+                    protected Parent11(IntPtr handle, Transfer ownership, int x) : this() { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent11
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 0) { }
+                }
+                """,
+                "handle, wraps",
+            ],
+            [
+                "ParentHandleAndMoreCreatingOnly",
+                """
+                [GType("TestHandleParent14")]
+                class Parent14 : Object
+                {
+                    protected Parent14(PropertyValues values) : base(values) { }
+
+                    public Parent14(IntPtr handle, Transfer ownership, int x = 0)
+                        : base(PropertyValues.Empty) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent14
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "ParentHandleAndMoreOnly",
+                """
+                [GType("TestHandleParent15")]
+                class Parent15 : Object
+                {
+                    protected Parent15(PropertyValues values) : base(values) { }
+
+                    public Parent15(IntPtr handle, Transfer ownership, int x = 0)
+                        : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent15
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                "handle, wraps",
+            ],
+            [
+                "ParentHandleAndMoreRequired",
+                """
+                [GType("TestHandleParent17")]
+                class Parent17 : Object
+                {
+                    protected Parent17(PropertyValues values) : base(values) { }
+
+                    public Parent17(IntPtr handle, Transfer ownership, int x)
+                        : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent17
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                "handle, wraps",
+            ],
+            [
+                "ParentInAnotherFile",
+                """
+                [GType]
+                sealed partial class Cls : Parent16
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 1) { }
+                }
+
+                // (another file)
+                [GType]
+                partial class Parent16 : Object
+                {
+                    protected Parent16(PropertyValues values) : base(values) { }
+
+                    public Parent16(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                    public Parent16(IntPtr handle, Transfer ownership, int x)
+                        : base(PropertyValues.Empty) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToAnotherFile",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : this(1) { }
+                }
+
+                // (another file)
+                partial class Cls
+                {
+                    Cls(int x) : base(PropertyValues.Empty) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToPrimaryHandleAndMore",
+                """
+                [GType]
+                sealed partial class Cls(IntPtr ptr = 0, Transfer own = Transfer.None, int x = 0)
+                    : Parent(ptr, own)
+                {
+                    public int X => x;
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(own: ownership, x: 1) { }
+                }
+                """,
+                "handle, wraps",
+            ],
+            [
+                "PrimaryParamsOnly",
+                """
+                [GType]
+                partial class Parent21 : Object
+                {
+                    public Parent21(int x = 0, params int[] a) : base(PropertyValues.Empty) { }
+
+                    public Parent21(params int[] a) : base(PropertyValues.Empty) { }
+
+                    protected Parent21(PropertyValues values) : base(values) { }
+                }
+
+                [GType]
+                sealed partial class Cls(IntPtr ptr, Transfer own) : Parent21
+                {
+                    public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
+                }
+                """,
+                "handle",
+            ],
+            [
+                "ThisToOwnHandleAndMoreCreating",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    Cls(IntPtr handle, Transfer ownership, int x) : base(PropertyValues.Empty) { }
+
+                    public Cls(IntPtr handle, Transfer ownership) : this(handle, ownership, 0) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "GeneratedParentHandle",
+                """
+                [GType]
+                partial class Parent22 : Object
+                {
+                    protected Parent22(PropertyValues values) : base(values) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent22
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "GeneratedParentHandleWrapping",
+                """
+                [GType]
+                partial class Parent22 : Object
+                {
+                    protected Parent22(PropertyValues values) : base(values) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent22
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+                """,
+                null,
+            ],
+            [
+                "ParentHandleAndParams",
+                """
+                [GType("TestHandleParent23")]
+                class Parent23 : Object
+                {
+                    protected Parent23(PropertyValues values) : base(values) { }
+
+                    public Parent23(IntPtr handle, Transfer ownership, params object[] more)
+                        : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent23
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                "handle, wraps",
+            ],
+            [
+                "ParentHandleAndMoreThis",
+                """
+                [GType("TestHandleParent24")]
+                class Parent24 : Object
+                {
+                    protected Parent24(PropertyValues values) : base(values) { }
+
+                    public Parent24(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                    public Parent24(IntPtr handle, Transfer ownership, int x)
+                        : this(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class Cls : Parent24
+                {
+                    public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 1) { }
+                }
+                """,
+                "wraps",
+            ],
+            [
+                "InheritedAbstract",
+                """
+                abstract class Cls : Parent
+                {
+                    protected Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "PrimaryOnAnotherPart",
+                """
+                partial class Cls : Parent
+                {
+                    public int Y => 1;
+                }
+
+                [GType]
+                sealed partial class Cls(IntPtr ptr, Transfer own)
+                {
+                    public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
+                }
+                """,
+                "handle",
+            ],
+            [
+                "SealedPrivate",
+                """
+                [GType]
+                sealed partial class Cls : Parent
+                {
+                    private Cls(IntPtr handle, Transfer ownership) : base() { }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "NestedSubclassPrivate",
+                """
+                [GType]
+                partial class Cls : Parent
+                {
+                    private Cls(IntPtr handle, Transfer ownership) : base() { }
+
+                    [GType]
+                    public sealed partial class Inner : Cls
+                    {
+                        public Inner(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+                }
+                """,
+                "handle",
+            ],
+            [
+                "NotSealedProtected",
+                """
+                [GType]
+                partial class Cls : Parent
+                {
+                    protected Cls(IntPtr handle, Transfer ownership) : base() { }
+                }
+                """,
+                "handle",
+            ],
+        ];
+
+        [TestCaseSource(nameof(wrongBaseConstructorOfHandleConstructor))]
+        public void TestWrongBaseConstructorOfHandleConstructor(
+            string row,
+            string cls,
+            string? expected
+        )
+        {
+            var diagnostics = Run(
+                Usings
+                    + """
+                    using Object = GISharp.Lib.GObject.Object;
+                    using Gio = GISharp.Lib.Gio;
+
+                    [GType]
+                    partial class Parent : Object
+                    {
+                        public Parent() : base(PropertyValues.Empty) { }
+
+                        protected Parent(PropertyValues values) : base(values) { }
+
+                        public Parent(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType]
+                    partial class Parent2 : Object
+                    {
+                        protected Parent2(PropertyValues values) : base(values) { }
+
+                        public Parent2(IntPtr handle = 0, Transfer ownership = Transfer.None)
+                            : base(handle, ownership) { }
+                    }
+
+                    [GType]
+                    partial class Parent3 : Object
+                    {
+                        protected Parent3(PropertyValues values) : base(values) { }
+
+                        public Parent3(IntPtr handle, Transfer ownership = Transfer.None)
+                            : base(handle, ownership) { }
+                    }
+
+                    [GType("TestHandleNamed")]
+                    partial class Named : Object
+                    {
+                        public Named() : base(PropertyValues.Empty) { }
+
+                        protected Named(PropertyValues values) : base(values) { }
+
+                        public Named(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    """
+                    + cls.Split(AnotherFile)[0],
+                [
+                    .. cls.Split(AnotherFile)
+                        .Skip(1)
+                        .Select(x => Usings + "using Object = GISharp.Lib.GObject.Object;\n\n" + x),
+                ]
+            );
+            // (of source that compiles)
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+            // (and no GI1101: the constructor for a handle of a class registered
+            // by a parent's [GType] gets GI1102 instead, primary or not; but of
+            // InheritedOwnCreating's Cls(int), which creates an object, and
+            // InheritedThisToPrimary's primary one, of UnderNamed, not
+            // registered, whose base() creates one of Named's GType, and of a
+            // class whose parent's constructor for a handle it can't chain to,
+            // as before)
+            Assert.That(
+                diagnostics.Count(x => x.StartsWith("GI1101", StringComparison.Ordinal)),
+                Is.EqualTo(
+                    row
+                        is "InheritedOwnCreating"
+                            or "UnderNamed"
+                            or "InheritedThisToPrimary"
+                            or "InheritedParentWithoutHandle"
+                            or "InheritedPrimaryParentWithoutHandle"
+                            or "InheritedThisParentWithoutHandle"
+                        ? 1
+                        : 0
+                ),
+                row
+            );
+            // (and GI1102 of Parent8's and Parent9's constructors that take a
+            // handle and more and wrap it, as of any constructor but the one
+            // for a handle: Parent8's, private, that
+            // ThisToPrimaryInaccessibleParent's primary constructor can't
+            // call, and Parent9's, protected, to which Cls(int) passes no handle)
+            static bool OfParent(string x) =>
+                x.StartsWith("GI1102: This constructor of 'Parent8'", StringComparison.Ordinal)
+                || x.StartsWith("GI1102: This constructor of 'Parent9'", StringComparison.Ordinal);
+            Assert.That(
+                diagnostics.Count(OfParent),
+                Is.EqualTo(
+                    row
+                        is "ThisToPrimaryInaccessibleParent"
+                            or "ThisToBaseWithoutHandleAndMore"
+                            or "ThisToPrimaryWithoutHandleAndMore"
+                        ? 1
+                        : 0
+                ),
+                row
+            );
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.Contains("for a handle chains to", StringComparison.Ordinal)
+                    && x.Contains("declare no primary constructor", StringComparison.Ordinal)
+                        != cls.Contains("class Cls(int x)", StringComparison.Ordinal)
+                ),
+                Is.Empty,
+                row
+            );
+            // (the advice: to the parent's constructor that wraps a handle, by
+            // its name where base(handle, ownership) can't call it, or to a
+            // primary constructor that wraps it)
+            if (row is "ParentHandleAndMoreRequired")
+            {
+                Assert.That(
+                    diagnostics.Where(x =>
+                        x.Contains("for a handle chains to", StringComparison.Ordinal)
+                    ),
+                    Has.All.Contains(
+                        "chain to 'Parent17.Parent17(nint, GISharp.Runtime.Transfer, int)' with its handle"
+                    ),
+                    row
+                );
+            }
+            if (row is "ThisToPrimaryHandleAndMore")
+            {
+                Assert.That(
+                    diagnostics.Where(x =>
+                        x.Contains("for a handle chains to", StringComparison.Ordinal)
+                    ),
+                    Has.All.Contains("chain to the primary constructor with its handle"),
+                    row
+                );
+            }
+            if (row is "ParentHandleAndParams")
+            {
+                Assert.That(
+                    diagnostics.Where(x =>
+                        x.Contains("for a handle chains to", StringComparison.Ordinal)
+                    ),
+                    Has.All.Contains("; chain to base(handle, ownership)"),
+                    row
+                );
+            }
+            if (row is "PrimaryParamsOnly")
+            {
+                Assert.That(
+                    diagnostics.Where(x => x.StartsWith("GI1102", StringComparison.Ordinal)),
+                    Has.All.Contains("'Parent21.Parent21(params int[])'"),
+                    row
+                );
+            }
+            // (the constructor that C# calls without arguments, not one with a
+            // params array)
+            if (row is "PrimaryParamsLast" or "ImplicitParamsLast")
+            {
+                Assert.That(
+                    diagnostics.Where(x => x.StartsWith("GI1102", StringComparison.Ordinal)),
+                    Has.All.Contains("'Parent10.Parent10(nint, GISharp.Runtime.Transfer)'"),
+                    row
+                );
+            }
+            Assert.That(
+                diagnostics
+                    .Where(x => x.StartsWith("GI1102", StringComparison.Ordinal) && !OfParent(x))
+                    .Select(x =>
+                        x.Contains("for a handle chains to", StringComparison.Ordinal) ? "handle"
+                        : x.Contains("which wraps a handle", StringComparison.Ordinal) ? "wraps"
+                        : x
+                    ),
+                Is.EquivalentTo(expected?.Split(", ") ?? []),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestNoGTypeThisToPartial()
+        {
+            // (Object(PropertyValues) refuses a class without [GType] of its
+            // own: a this() to a protected partial constructor that chains
+            // to it, from a public one, is followed to its implementation)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    using Object = GISharp.Lib.GObject.Object;
+
+                    [GType]
+                    partial class Parent : Object
+                    {
+                        protected Parent(PropertyValues values) : base(values) { }
+
+                        public Parent(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class Cls : Parent
+                    {
+                        protected partial Cls(int x);
+
+                        protected partial Cls(int x) : base(PropertyValues.Empty) { }
+
+                        public Cls(string s) : this(1) { }
+
+                        public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+                    """
+            );
+            Assert.That(
+                Of(diagnostics, "GI1101"),
+                Is.EqualTo(new[] { "Cls: GI1101" }),
+                string.Join("\n", diagnostics)
             );
         }
 
