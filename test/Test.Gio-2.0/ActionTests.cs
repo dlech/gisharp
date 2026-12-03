@@ -343,7 +343,9 @@ namespace GISharp.Test.Gio
 
     // (not partial: by reflection)
     [GType]
+#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
     sealed class TestExplicitActionByReflection : Object, IActionImplementation
+#pragma warning restore GI1001
     {
         readonly Utf8 name = new("explicit");
 

@@ -226,17 +226,33 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestWrongBaseConstructorNotPartial()
         {
-            // (the constructor that the compiler declares)
+            // (the constructor that the compiler declares; also with GI1001,
+            // since making it partial doesn't always fix it)
             var diagnostics = Ids(
                 Usings
                     + """
-                    [GType]
+                    [GType("TestNotPartialClass")]
                     sealed class A : GISharp.Lib.GObject.Object
+                    {
+                    }
+
+                    [GType("TestNotPartialGeneric")]
+                    sealed class B<T> : GISharp.Lib.GObject.Object
+                    {
+                    }
+
+                    [GType("TestNotPartialPrimary")]
+                    sealed class C() : GISharp.Lib.GObject.Object
                     {
                     }
                     """
             );
-            Assert.That(diagnostics, Does.Contain("GI1102"));
+            Assert.That(
+                diagnostics,
+                Is.EquivalentTo(
+                    new[] { "GI1001", "GI1102", "GI1005", "GI1102", "GI1001", "GI1004", "GI1102" }
+                )
+            );
         }
 
         [TestCase("ab", true)]

@@ -40,10 +40,10 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor NotPartial = new(
             "GI1001",
-            "A class defined in C# with [GType] should be partial",
-            "The class '{0}' (and any class that it is nested in) should be partial, and not file-local, so that its constructor for an object that GLib creates and its ConstructProperties are generated",
+            "A class defined in C# with [GType] must be partial",
+            "The class '{0}' (and any class that it is nested in) must be partial, and not file-local, so that the source generator can generate its code for GLib",
             "Usage",
-            DiagnosticSeverity.Warning,
+            DiagnosticSeverity.Error,
             isEnabledByDefault: true
         );
 
@@ -59,7 +59,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor NoParentConstructor = new(
             "GI1003",
             "The parent of a class defined in C# with [GType] has no constructor for the generated ones",
-            "Constructors of '{0}' are not generated: its parent '{1}' has none that they can call (it should be partial, or have the constructors for a handle and for PropertyValues)",
+            "Not all constructors of '{0}' are generated, as its parent '{1}' lacks {2}",
             "Usage",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -67,10 +67,10 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor PrimaryConstructor = new(
             "GI1004",
-            "A class defined in C# with [GType] should not have a primary constructor",
-            "The class '{0}' has a primary constructor, which every other constructor must call: its constructors are not generated, and GLib can't create an object of it, as GtkBuilder does",
+            "A class defined in C# with [GType] must not have a primary constructor",
+            "The class '{0}' has a primary constructor, which every other constructor must call, so no constructors are generated for it: neither the one for an object that GLib creates (as GtkBuilder does), nor those that take its ConstructProperties",
             "Usage",
-            DiagnosticSeverity.Warning,
+            DiagnosticSeverity.Error,
             isEnabledByDefault: true
         );
 
@@ -349,15 +349,7 @@ namespace GISharp.Analyzers
             // (declared in the source, not generated: the analyzer sees the
             // compilation with the generated ones)
             var constructors = type
-                .InstanceConstructors.Where(x =>
-                    !x.IsImplicitlyDeclared
-                    && !x.DeclaringSyntaxReferences.Any(r =>
-                        r.SyntaxTree.FilePath.EndsWith(
-                            ".GType.g.cs",
-                            System.StringComparison.Ordinal
-                        )
-                    )
-                )
+                .InstanceConstructors.Where(x => !x.IsImplicitlyDeclared && !IsGeneratedHere(x))
                 .ToList();
             var hasHandleConstructor = constructors.Any(IsHandleConstructor);
             foreach (var constructor in constructors.Where(IsHandleConstructor))
@@ -382,33 +374,13 @@ namespace GISharp.Analyzers
                     );
                 }
             }
-            if (!IsPartial(type))
-            {
-                // (it works without, if it has a constructor for a handle)
-                if (!hasHandleConstructor)
-                {
-                    diagnostics?.Add(
-                        Diagnostic.Create(NotPartial, type.Locations.FirstOrDefault(), type.Name)
-                    );
-                }
-                return null;
-            }
-
-            var hasValuesConstructor = constructors.Any(IsValuesConstructor);
-            var hasParameterless = constructors.Any(x => x.Parameters.Length == 0);
-            // (also the one for a handle, which a class declares to initialize
-            // something, which a constructor without parameters would not)
-            var declaresConstructors = constructors.Count > 0;
-            // (a member of its own by the name)
-            var hasOwnStruct =
-                type.GetMembers("ConstructProperties").Length > 0
-                || type.Name == "ConstructProperties";
-
             // (every other constructor must call its primary constructor:
-            // none is generated)
+            // none is generated; also with GI1001, which partial doesn't fix)
             var primary = HasPrimaryConstructor(type);
             if (primary)
             {
+                // (also for an abstract class: without its generated
+                // constructors, a subclass has none to chain to)
                 diagnostics?.Add(
                     Diagnostic.Create(
                         PrimaryConstructor,
@@ -417,14 +389,40 @@ namespace GISharp.Analyzers
                     )
                 );
             }
+            if (!IsPartial(type))
+            {
+                // (an error even with a constructor for a handle, with which
+                // it works today: the runtime sets and gets its properties
+                // by reflection, which is to go)
+                diagnostics?.Add(
+                    Diagnostic.Create(NotPartial, type.Locations.FirstOrDefault(), type.Name)
+                );
+                return null;
+            }
+
+            var hasValuesConstructor = constructors.Any(IsValuesConstructor);
+            var hasParameterless = constructors.Any(x => x.Parameters.Length == 0);
+            // (also the one for a handle, which a class declares to initialize
+            // something, which a constructor without parameters would not)
+            var declaresConstructors = constructors.Count > 0;
+            // (a member of its own by the name, not the generated struct)
+            var hasOwnStruct =
+                type.GetMembers("ConstructProperties").Any(x => !IsGeneratedHere(x))
+                || type.Name == "ConstructProperties";
+
+            var hasStructConstructor = constructors.Any(x =>
+                x.Parameters.Length == 1 && IsGeneratedStruct(x.Parameters[0], type)
+            );
             var generateHandleConstructor = !primary && !hasHandleConstructor;
             var generateConstructors = !primary;
             var parent = type.BaseType!;
-            var noParentConstructor = false;
+            var missing = new List<string>();
             if (generateHandleConstructor && !HasConstructor(parent, type, handle: true))
             {
                 generateHandleConstructor = false;
-                noParentConstructor = true;
+                missing.Add(
+                    "an accessible constructor for a handle, which the one for an object that GLib creates calls"
+                );
             }
             if (
                 generateConstructors
@@ -433,16 +431,45 @@ namespace GISharp.Analyzers
             )
             {
                 generateConstructors = false;
-                noParentConstructor = true;
+                // (the ones that it would generate; one without parameters
+                // exists anyway where the parent has one that base() can
+                // call: the one that C# declares, or the generated one that
+                // replaces it)
+                var dropped = new List<string>();
+                if (!type.IsSealed)
+                {
+                    dropped.Add("with PropertyValues");
+                }
+                if (!hasOwnStruct && !hasStructConstructor)
+                {
+                    dropped.Add("with ConstructProperties");
+                }
+                if (!declaresConstructors && !HasParameterless(parent, type, declared: false))
+                {
+                    dropped.Add("without parameters");
+                }
+                if (dropped.Count > 0)
+                {
+                    missing.Add(
+                        (missing.Count == 0 ? "an accessible constructor" : "one")
+                            + " for PropertyValues, which "
+                            + (dropped.Count == 1 ? "the one " : "the ones ")
+                            + string.Join(", ", dropped.Take(dropped.Count - 1))
+                            + (dropped.Count > 1 ? " and " : "")
+                            + dropped[dropped.Count - 1]
+                            + (dropped.Count == 1 ? " calls" : " call")
+                    );
+                }
             }
-            if (noParentConstructor)
+            if (missing.Count > 0)
             {
                 diagnostics?.Add(
                     Diagnostic.Create(
                         NoParentConstructor,
                         type.Locations.FirstOrDefault(),
                         type.Name,
-                        parent.Name
+                        parent.Name,
+                        string.Join(", and ", missing)
                     )
                 );
             }
@@ -557,9 +584,6 @@ namespace GISharp.Analyzers
                 valuesConstructor = true;
             }
             var chain = valuesConstructor ? "this" : "base";
-            var hasStructConstructor = constructors.Any(x =>
-                x.Parameters.Length == 1 && IsGeneratedStruct(x.Parameters[0], type)
-            );
             // (its own constructors, but for a handle: the ones to make it
             // with, which may call this one)
             if (generateConstructors && !hasOwnStruct && !hasStructConstructor)
@@ -1349,17 +1373,50 @@ namespace GISharp.Analyzers
 
         // a constructor of the parent that base() calls: accessible, and not
         // ambiguous (one without parameters, or one with optional ones only)
-        static bool HasParameterless(INamedTypeSymbol parent, INamedTypeSymbol type, bool declared)
+        static bool HasParameterless(
+            INamedTypeSymbol parent,
+            INamedTypeSymbol type,
+            bool declared,
+            int depth = 0
+        )
         {
+            // (as the generated code leaves the parent: the generator sees it
+            // without that code, with the one that C# declares, which the
+            // generated one for a handle removes, and the analyzer with it;
+            // of one that declares none, one is generated where it has one
+            // with PropertyValues to call, or else as C# would declare it,
+            // by base())
+            if (
+                !declared
+                && depth < 32
+                && IsGeneratedFor(parent)
+                && !parent.InstanceConstructors.Any(x =>
+                    !x.IsImplicitlyDeclared && !IsGeneratedHere(x)
+                )
+            )
+            {
+                return HasConstructor(parent.BaseType, parent, handle: false)
+                    || parent.BaseType is INamedTypeSymbol grandparent
+                        && HasParameterless(grandparent, parent, declared: false, depth + 1);
+            }
             var candidates = parent
                 .InstanceConstructors.Where(x =>
                     (!declared || !x.IsImplicitlyDeclared)
+                    && !IsGeneratedHere(x)
                     && IsCallableWithoutArguments(x)
                     && IsAccessible(x, type)
                 )
                 .ToList();
             return candidates.Any(x => x.Parameters.Length == 0) || candidates.Count == 1;
         }
+
+        // (a class that this generator generates constructors for)
+        static bool IsGeneratedFor(INamedTypeSymbol type) =>
+            IsDefinedInCSharp(type)
+            && IsObject(type)
+            && !IsGeneric(type)
+            && IsPartial(type)
+            && !HasPrimaryConstructor(type);
 
         // the members that a constructor may have to initialize (that can't
         // be null), and that are not initialized where they are declared
@@ -1447,6 +1504,13 @@ namespace GISharp.Analyzers
         // the parameter is of the generated ConstructProperties of the class
         // (not visible here: as the code names it, which binds to it, or to
         // the one of a parent)
+        // (declared by this generator: the analyzer sees the compilation with
+        // the generated code)
+        static bool IsGeneratedHere(ISymbol symbol) =>
+            symbol.DeclaringSyntaxReferences.Any(r =>
+                r.SyntaxTree.FilePath.EndsWith(".GType.g.cs", System.StringComparison.Ordinal)
+            );
+
         static bool IsGeneratedStruct(IParameterSymbol parameter, INamedTypeSymbol type)
         {
             if (parameter.Type.Name != "ConstructProperties")
@@ -1575,13 +1639,7 @@ namespace GISharp.Analyzers
             {
                 return declared.Any(x => IsAccessible(x, from));
             }
-            if (
-                !IsDefinedInCSharp(type)
-                || !IsObject(type)
-                || IsGeneric(type)
-                || !IsPartial(type)
-                || HasPrimaryConstructor(type)
-            )
+            if (!IsGeneratedFor(type))
             {
                 return false;
             }

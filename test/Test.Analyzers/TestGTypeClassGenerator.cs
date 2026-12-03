@@ -315,7 +315,7 @@ namespace GISharp.Test.Analyzers
                     public NoHandle() : base(PropertyValues.Empty) { }
                 }
 
-                // (it works without the generated members)
+                // (it works without the generated members, but by reflection)
                 [GType]
                 sealed class WithHandle : Object
                 {
@@ -343,8 +343,18 @@ namespace GISharp.Test.Analyzers
                     (x.Id, x.GetMessage(CultureInfo.InvariantCulture).Split('\'')[1])
                 ),
                 Is.EquivalentTo(
-                    new[] { ("GI1001", "NoHandle"), ("GI1001", "Nested"), ("GI1001", "Local") }
+                    new[]
+                    {
+                        ("GI1001", "NoHandle"),
+                        ("GI1001", "WithHandle"),
+                        ("GI1001", "Nested"),
+                        ("GI1001", "Local"),
+                    }
                 )
+            );
+            Assert.That(
+                diagnostics.Select(x => x.Severity),
+                Is.All.EqualTo(DiagnosticSeverity.Error)
             );
         }
 
@@ -438,6 +448,42 @@ namespace GISharp.Test.Analyzers
         }
 
         [Test]
+        public void TestPrimaryConstructorAbstract()
+        {
+            // (an error too: a subclass gets no constructor for a handle,
+            // so GLib can't create an object of it)
+            var (source, diagnostics) = Run(
+                """
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+
+                [GType]
+                abstract partial class P(int x) : GISharp.Lib.GObject.Object(PropertyValues.Empty)
+                {
+                    public int X { get; } = x;
+                }
+
+                [GType]
+                sealed partial class C : P
+                {
+                    public C() : base(1) { }
+                }
+                """
+            );
+            Assert.That(
+                diagnostics.Select(x => (x.Id, x.Severity)),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        ("GI1004", DiagnosticSeverity.Error),
+                        ("GI1003", DiagnosticSeverity.Warning),
+                    }
+                )
+            );
+            Assert.That(Strip(source), Does.Not.Contain(Strip("C(global::System.IntPtr handle")));
+        }
+
+        [Test]
         public void TestPrimaryConstructor()
         {
             // (every other constructor must call it: none, and a warning)
@@ -455,6 +501,7 @@ namespace GISharp.Test.Analyzers
                 """
             );
             Assert.That(diagnostics.Select(x => x.Id), Is.EquivalentTo(new[] { "GI1004" }));
+            Assert.That(diagnostics[0].Severity, Is.EqualTo(DiagnosticSeverity.Error));
             var s = Strip(source);
             Assert.That(s, Does.Not.Contain(Strip("public P(")));
             Assert.That(s, Does.Contain(Strip("public struct ConstructProperties")));
@@ -491,13 +538,165 @@ namespace GISharp.Test.Analyzers
                 diagnostics.Select(x =>
                     (x.Id, x.GetMessage(CultureInfo.InvariantCulture).Split('\'')[1])
                 ),
-                Is.EquivalentTo(new[] { ("GI1003", "Child") })
+                Is.EquivalentTo(new[] { ("GI1001", "Base"), ("GI1003", "Child") })
+            );
+            Assert.That(
+                diagnostics.Single(x => x.Id == "GI1003").GetMessage(CultureInfo.InvariantCulture),
+                Is.EqualTo(
+                    "Not all constructors of 'Child' are generated, as its parent 'Base' lacks an accessible constructor for PropertyValues, which the one with ConstructProperties calls"
+                )
             );
             var s = Strip(source);
             Assert.That(s, Does.Contain(Strip("public Child(global::System.IntPtr handle")));
             Assert.That(s, Does.Not.Contain(Strip("Child(ConstructProperties")));
             // (but the one that C# would declare, which the one for a handle replaces)
             Assert.That(s, Does.Contain(Strip("public Child() : base()")));
+        }
+
+        [Test]
+        public void TestNoParentConstructorMessages()
+        {
+            // (the constructor for a handle missing, both, and one for
+            // PropertyValues missing where nothing would call it)
+            var (_, diagnostics) = Run(
+                """
+                using System;
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+                using Object = GISharp.Lib.GObject.Object;
+
+                [GType]
+                partial class NoHandle : Object
+                {
+                    protected NoHandle(PropertyValues values) : base(values) { }
+
+                    private NoHandle(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                partial class HandleChild : NoHandle
+                {
+                }
+
+                [GType]
+                partial class Neither : Object
+                {
+                    private Neither(PropertyValues values) : base(values) { }
+
+                    private Neither(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                partial class BothChild : Neither
+                {
+                }
+
+                #pragma warning disable GI1001
+                [GType]
+                class Base : Object
+                {
+                    public Base() : base(PropertyValues.Empty) { }
+
+                    public Base(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+                #pragma warning restore GI1001
+
+                [GType]
+                sealed partial class OwnStruct : Base
+                {
+                    public struct ConstructProperties { }
+                }
+
+                // (C# declares the one without parameters, as no other is
+                // generated)
+                [GType]
+                partial class NoHandleChild : Base2
+                {
+                }
+
+                #pragma warning disable GI1001
+                [GType]
+                class HandleOnly : Object
+                {
+                    public HandleOnly(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+                #pragma warning restore GI1001
+
+                [GType]
+                partial class Middle : HandleOnly
+                {
+                }
+
+                [GType]
+                partial class Grandchild : Middle
+                {
+                }
+
+                #pragma warning disable GI1001
+                [GType]
+                class Base2 : Object
+                {
+                    public Base2() : base(PropertyValues.Empty) { }
+                }
+                #pragma warning restore GI1001
+                """
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.Id == "GI1003")
+                    .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "Not all constructors of 'HandleChild' are generated, as its parent 'NoHandle' lacks an accessible constructor for a handle, which the one for an object that GLib creates calls",
+                        "Not all constructors of 'NoHandleChild' are generated, as its parent 'Base2' lacks an accessible constructor for a handle, which the one for an object that GLib creates calls, and one for PropertyValues, which the ones with PropertyValues and with ConstructProperties call",
+                        "Not all constructors of 'Middle' are generated, as its parent 'HandleOnly' lacks an accessible constructor for PropertyValues, which the ones with PropertyValues, with ConstructProperties and without parameters call",
+                        "Not all constructors of 'Grandchild' are generated, as its parent 'Middle' lacks an accessible constructor for PropertyValues, which the ones with PropertyValues, with ConstructProperties and without parameters call",
+                        "Not all constructors of 'BothChild' are generated, as its parent 'Neither' lacks an accessible constructor for a handle, which the one for an object that GLib creates calls, and one for PropertyValues, which the ones with PropertyValues, with ConstructProperties and without parameters call",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestNoParentConstructorGrandparent()
+        {
+            // (the generated constructor for a handle of the parent removes
+            // the one without parameters that C# would declare: none is
+            // generated that calls base())
+            var (source, diagnostics) = Run(
+                """
+                using System;
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+                using Object = GISharp.Lib.GObject.Object;
+
+                #pragma warning disable GI1001
+                [GType]
+                class HandleOnly : Object
+                {
+                    public HandleOnly(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+                #pragma warning restore GI1001
+
+                [GType]
+                partial class Middle : HandleOnly
+                {
+                }
+
+                [GType]
+                sealed partial class Grandchild : Middle
+                {
+                }
+                """
+            );
+            Assert.That(
+                diagnostics.Where(x => x.Severity == DiagnosticSeverity.Error),
+                Is.Empty,
+                string.Join("\n", diagnostics)
+            );
+            Assert.That(Strip(source), Does.Not.Contain(Strip("Grandchild() : base()")));
         }
 
         [Test]
@@ -929,7 +1128,10 @@ namespace GISharp.Test.Analyzers
                 }
                 """
             );
-            Assert.That(diagnostics.Select(x => x.Id), Is.EquivalentTo(new[] { "GI1003" }));
+            Assert.That(
+                diagnostics.Select(x => x.Id),
+                Is.EquivalentTo(new[] { "GI1001", "GI1003" })
+            );
         }
 
         [Test]
@@ -1201,7 +1403,10 @@ namespace GISharp.Test.Analyzers
                 }
                 """
             );
-            Assert.That(diagnostics.Select(x => x.Id), Is.EquivalentTo(new[] { "GI1003" }));
+            Assert.That(
+                diagnostics.Select(x => x.Id),
+                Is.EquivalentTo(new[] { "GI1001", "GI1003" })
+            );
             var s = Strip(source);
             Assert.That(s, Does.Contain(Strip("public C() : base()")));
             Assert.That(s, Does.Contain(Strip("public D() : base()")));
@@ -1920,8 +2125,10 @@ namespace GISharp.Test.Analyzers
                 using GISharp.Lib.GObject;
                 using GISharp.Runtime;
 
+                #pragma warning disable GI1001
                 [GType]
                 public class A : GISharp.Lib.GObject.Object
+                #pragma warning restore GI1001
                 {
                     public class ConstructProperties { }
 

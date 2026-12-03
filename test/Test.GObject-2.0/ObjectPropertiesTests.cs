@@ -204,7 +204,9 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
+#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
         class TestHideA : Object
+#pragma warning restore GI1001
         {
             [GProperty("count")]
             public int Count { get; set; }
@@ -239,7 +241,9 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
+#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
         sealed class TestHideB : TestHideA
+#pragma warning restore GI1001
         {
             [GProperty("count")]
             public new int Count { get; set; }
@@ -251,7 +255,9 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
+#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
         sealed class TestDispatch : Object
+#pragma warning restore GI1001
         {
             public List<string> Events { get; } = [];
 
@@ -358,7 +364,9 @@ namespace GISharp.Test.GObject
 
         // (not partial: by reflection)
         [GType]
+#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
         sealed class TestUnderscoreByReflection : Object
+#pragma warning restore GI1001
         {
             [GProperty("my_prop")]
             public int MyProp { get; set; }
@@ -369,7 +377,9 @@ namespace GISharp.Test.GObject
 
         // (not partial: by reflection)
         [GType]
+#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
         sealed class TestObjectWithPropertiesByReflection : Object
+#pragma warning restore GI1001
         {
             public List<string> Events { get; } = ["field"];
 
