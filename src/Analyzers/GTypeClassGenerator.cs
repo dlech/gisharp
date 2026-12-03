@@ -27,9 +27,6 @@ namespace GISharp.Analyzers
     [Generator(LanguageNames.CSharp)]
     public sealed class GTypeClassGenerator : IIncrementalGenerator
     {
-        const string GTypeAttribute = "GISharp.Runtime.GTypeAttribute";
-        const string GPropertyAttribute = "GISharp.Runtime.GPropertyAttribute";
-        const string ObjectType = "GISharp.Lib.GObject.Object";
         const string ObsoleteAttribute = "System.ObsoleteAttribute";
         const string ExperimentalAttribute =
             "System.Diagnostics.CodeAnalysis.ExperimentalAttribute";
@@ -109,7 +106,7 @@ namespace GISharp.Analyzers
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
             var classes = context.SyntaxProvider.ForAttributeWithMetadataName(
-                GTypeAttribute,
+                GTypeModel.GTypeAttribute,
                 static (node, _) => node is ClassDeclarationSyntax,
                 static (ctx, _) => Generate((INamedTypeSymbol)ctx.TargetSymbol, null)
             );
@@ -235,7 +232,7 @@ namespace GISharp.Analyzers
             GeneratedCode code
         )
         {
-            if (!IsDefinedInCSharp(type) || !IsObject(type))
+            if (!GTypeModel.IsDefinedInCSharp(type) || !GTypeModel.IsObject(type))
             {
                 return;
             }
@@ -297,27 +294,11 @@ namespace GISharp.Analyzers
             + $".{Hash(type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)):x8}"
             + ".GType.g.cs";
 
-        // a property of the class with [GProperty] (or implementing a
-        // property of an interface that has it)
-        sealed class GProperty
-        {
-            public IPropertySymbol Symbol = null!;
-            public string Name = "";
-
-            // (registered as a GObject property, see GetGProperties())
-            public bool IsRegistered;
-            public IMethodSymbol? SetMethod;
-            public IMethodSymbol? GetMethod;
-
-            // (an explicit implementation is accessed through its interface)
-            public string Access = "";
-        }
-
         // the generated code of the class, or (with diagnostics) its
         // diagnostics only
         static Result? Generate(INamedTypeSymbol type, List<Diagnostic>? diagnostics)
         {
-            if (!IsDefinedInCSharp(type) || !IsObject(type))
+            if (GTypeModel.Of(type, gtypeInterfaceFirst: false) is not { IsInherited: false } model)
             {
                 return null;
             }
@@ -348,9 +329,7 @@ namespace GISharp.Analyzers
 
             // (declared in the source, not generated: the analyzer sees the
             // compilation with the generated ones)
-            var constructors = type
-                .InstanceConstructors.Where(x => !x.IsImplicitlyDeclared && !IsGeneratedHere(x))
-                .ToList();
+            var constructors = model.Constructors.ToList();
             var hasHandleConstructor = constructors.Any(IsHandleConstructor);
             foreach (var constructor in constructors.Where(IsHandleConstructor))
             {
@@ -492,7 +471,7 @@ namespace GISharp.Analyzers
                 return null;
             }
 
-            var properties = GetGProperties(type);
+            var properties = GetGProperties(model.Properties);
 
             var name = Escape(type.Name);
             var sb = new StringBuilder();
@@ -643,7 +622,8 @@ namespace GISharp.Analyzers
                 // its own type)
                 var access = type.IsAbstract ? "protected" : "public";
                 var initializer =
-                    IsDefinedInCSharp(parent) && HasParameterless(parent, type, declared: true)
+                    GTypeModel.IsDefinedInCSharp(parent)
+                    && HasParameterless(parent, type, declared: true)
                         ? "base()"
                         : $"{chain}({PropertyValues}.Empty)";
                 sb.AppendLine(
@@ -681,7 +661,7 @@ namespace GISharp.Analyzers
         static void AppendConstructProperties(
             StringBuilder sb,
             INamedTypeSymbol type,
-            List<GProperty> properties,
+            List<GPropertyModel> properties,
             ISet<string> ids
         )
         {
@@ -763,7 +743,7 @@ namespace GISharp.Analyzers
                     break;
                 }
                 if (
-                    IsDefinedInCSharp(parent)
+                    GTypeModel.IsDefinedInCSharp(parent)
                     && IsPartial(parent)
                     && parent.GetMembers("ConstructProperties").Length == 0
                     && parent.Name != "ConstructProperties"
@@ -773,18 +753,23 @@ namespace GISharp.Analyzers
                 {
                     hides = true;
                 }
-                if (!IsDefinedInCSharp(parent))
+                if (!GTypeModel.IsDefinedInCSharp(parent))
                 {
                     // (e.g. GObject.Object, which has none)
                     continue;
                 }
-                foreach (var p in GetGProperties(parent).Where(x => x.IsRegistered))
+                foreach (
+                    var p in GetGProperties(
+                            GPropertyModel.AllOf(parent, gtypeInterfaceFirst: false)
+                        )
+                        .Where(x => x.IsRegistered)
+                )
                 {
                     AddOwn(p);
                 }
             }
 
-            void AddOwn(GProperty p)
+            void AddOwn(GPropertyModel p)
             {
                 // (an explicit implementation by the property of its
                 // interface, which has the doc)
@@ -862,7 +847,7 @@ namespace GISharp.Analyzers
         static void AppendDispatch(
             StringBuilder sb,
             INamedTypeSymbol type,
-            List<GProperty> properties
+            List<GPropertyModel> properties
         )
         {
             // (unless the class has its own)
@@ -907,7 +892,7 @@ namespace GISharp.Analyzers
                     sb.AppendLine(
                         $$"""
                         case {{Literal(p.Name)}}:
-                        {{p.Access}} = value.Get<{{propertyType}}>();
+                        {{Access(p)}} = value.Get<{{propertyType}}>();
                         return true;
                         """
                     );
@@ -943,7 +928,7 @@ namespace GISharp.Analyzers
                     sb.AppendLine(
                         $$"""
                         case {{Literal(p.Name)}}:
-                        value.Set({{p.Access}});
+                        value.Set({{Access(p)}});
                         return true;
                         """
                     );
@@ -958,83 +943,27 @@ namespace GISharp.Analyzers
             }
         }
 
-        // the properties that GObject.ObjectClass registers for the class (see
-        // InitManagedClass()): its public ones, and its explicit
-        // implementations of properties of interfaces, with [GProperty] (or
-        // implementing a property of an interface that has it), by the name
-        // that it registers (see TryGetGPropertyName())
-        static List<GProperty> GetGProperties(INamedTypeSymbol type)
+        // the properties that GObject.ObjectClass registers for the class
+        // (see InitManagedClass()) of its properties with [GProperty]: its
+        // instance ones, by the name that it registers (see
+        // TryGetGPropertyName()), the registered ones first; not a second
+        // of a name (the runtime throws)
+        static List<GPropertyModel> GetGProperties(IEnumerable<GPropertyModel> all)
         {
-            var ret = new List<GProperty>();
             var names = new HashSet<string>();
-            foreach (var property in type.GetMembers().OfType<IPropertySymbol>())
-            {
-                if (property.IsStatic || property.IsIndexer)
-                {
-                    continue;
-                }
-                var isExplicit = property.ExplicitInterfaceImplementations.Length > 0;
-                // (one that is not registered, but that the runtime finds by
-                // its name: by reflection)
-                var isRegistered =
-                    property.DeclaredAccessibility == Accessibility.Public || isExplicit;
-                var ifaceProperty = GetInterfaceProperty(type, property);
-                var attribute = GetGPropertyAttribute(property)
-                    ?? (ifaceProperty is null ? null : GetGPropertyAttribute(ifaceProperty));
-                if (attribute is null)
-                {
-                    continue;
-                }
-                // (canonical, as GLib has it, and the runtime registers it:
-                // e.g. "my-prop" for "my_prop")
-                var gname = (
-                    attribute.ConstructorArguments.FirstOrDefault().Value as string
-                    ?? ifaceProperty?.Name
-                    ?? property.Name
-                ).Replace('_', '-');
-                if (!names.Add(gname))
-                {
-                    // (the runtime throws for a second one)
-                    continue;
-                }
-                var access = isExplicit
-                    ? $"(({property.ExplicitInterfaceImplementations[0].ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)})this).@{property.ExplicitInterfaceImplementations[0].Name}"
-                    : $"this.@{property.Name}";
-                ret.Add(
-                    new GProperty
-                    {
-                        Symbol = property,
-                        Name = gname,
-                        Access = access,
-                        // (an init accessor can't be called here: by reflection)
-                        IsRegistered = isRegistered,
-                        // (also of the property that it overrides, as C# has
-                        // it; an init accessor can't be called here)
-                        SetMethod = Accessor(property, set: true, type),
-                        GetMethod = Accessor(property, set: false, type),
-                    }
-                );
-            }
-            // (the registered ones first, by the names)
-            return ret.OrderBy(x => x.IsRegistered ? 0 : 1).ToList();
+            return all.Where(x => x.IsInstance && names.Add(x.Name))
+                .OrderBy(x => x.IsRegistered ? 0 : 1)
+                .ToList();
         }
 
-        // (one that the class can access: e.g. not a private one of the
-        // property that it overrides)
-        static IMethodSymbol? Accessor(IPropertySymbol property, bool set, INamedTypeSymbol type)
-        {
-            for (var p = property; p is not null; p = p.OverriddenProperty)
-            {
-                var accessor = set ? p.SetMethod : p.GetMethod;
-                if (accessor is not null)
-                {
-                    return CanAccess(accessor, type) ? accessor : null;
-                }
-            }
-            return null;
-        }
+        // the code that sets or gets the property (an explicit
+        // implementation is accessed through its interface)
+        static string Access(GPropertyModel p) =>
+            p.Symbol.ExplicitInterfaceImplementations.Length > 0
+                ? $"(({p.Symbol.ExplicitInterfaceImplementations[0].ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)})this).@{p.Symbol.ExplicitInterfaceImplementations[0].Name}"
+                : $"this.@{p.Symbol.Name}";
 
-        static bool CanAccess(ISymbol member, INamedTypeSymbol type) =>
+        internal static bool CanAccess(ISymbol member, INamedTypeSymbol type) =>
             SymbolEqualityComparer.Default.Equals(member.ContainingType, type)
             || member.DeclaredAccessibility switch
             {
@@ -1168,82 +1097,6 @@ namespace GISharp.Analyzers
                 ? "new "
                 : "";
 
-        // the property of an interface that a property implements: the one
-        // that it implements explicitly, or the first with [GProperty], by
-        // the order of the interfaces, as ObjectClass finds it
-        // (TryGetMatchingInterfacePropertyInfo(): by Type.GetInterfaceMap(),
-        // which has a class's override of its parent's implementation, in
-        // the order of Type.GetInterfaces())
-        static IPropertySymbol? GetInterfaceProperty(
-            INamedTypeSymbol type,
-            IPropertySymbol property
-        )
-        {
-            foreach (var explicitImplementation in property.ExplicitInterfaceImplementations)
-            {
-                return explicitImplementation;
-            }
-            foreach (var iface in type.AllInterfaces)
-            {
-                foreach (var member in iface.GetMembers().OfType<IPropertySymbol>())
-                {
-                    var implementation = type.FindImplementationForInterfaceMember(member);
-                    if (GetGPropertyAttribute(member) is null || implementation is null)
-                    {
-                        continue;
-                    }
-                    for (var p = property; p is not null; p = p.OverriddenProperty)
-                    {
-                        if (SymbolEqualityComparer.Default.Equals(implementation, p))
-                        {
-                            return member;
-                        }
-                    }
-                }
-            }
-            return null;
-        }
-
-        // (also of a property that it overrides, as the runtime gets it)
-        static AttributeData? GetGPropertyAttribute(IPropertySymbol property)
-        {
-            for (var p = property; p is not null; p = p.OverriddenProperty)
-            {
-                var attribute = p.GetAttributes()
-                    .FirstOrDefault(x => x.AttributeClass?.ToDisplayString() == GPropertyAttribute);
-                if (attribute is not null)
-                {
-                    return attribute;
-                }
-            }
-            return null;
-        }
-
-        static bool IsDefinedInCSharp(INamedTypeSymbol type)
-        {
-            var attribute = type.GetAttributes()
-                .FirstOrDefault(x => x.AttributeClass?.ToDisplayString() == GTypeAttribute);
-            if (attribute is null)
-            {
-                return false;
-            }
-            return !attribute.NamedArguments.Any(x =>
-                x.Key == "IsProxyForUnmanagedType" && x.Value.Value is true
-            );
-        }
-
-        static bool IsObject(INamedTypeSymbol type)
-        {
-            for (var t = type.BaseType; t is not null; t = t.BaseType)
-            {
-                if (t.ToDisplayString() == ObjectType)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
         // the [Obsolete] and [Experimental] of a property, for the member of
         // ConstructProperties that sets it (so its use is reported, as of the
         // property, and the member's code is not a use of them)
@@ -1362,7 +1215,7 @@ namespace GISharp.Analyzers
             {
                 foreach (var property in t.GetMembers(name).OfType<IPropertySymbol>())
                 {
-                    if (GetGPropertyAttribute(property) is { } attribute)
+                    if (GTypeModel.GPropertyOf(property) is { } attribute)
                     {
                         return (
                             attribute.ConstructorArguments.FirstOrDefault().Value as string
@@ -1380,7 +1233,8 @@ namespace GISharp.Analyzers
         // metadata has it only so: e.g. "xalign" of Alignment)
         internal static string? StructMemberGPropertyName(IPropertySymbol member) =>
             (
-                GetGPropertyAttribute(member)?.ConstructorArguments.FirstOrDefault().Value as string
+                GTypeModel.GPropertyOf(member)?.ConstructorArguments.FirstOrDefault().Value
+                as string
             )?.Replace('_', '-');
 
         // [GProperty] of a member of a ConstructProperties, with the name of
@@ -1433,8 +1287,8 @@ namespace GISharp.Analyzers
 
         // (a class that this generator generates constructors for)
         static bool IsGeneratedFor(INamedTypeSymbol type) =>
-            IsDefinedInCSharp(type)
-            && IsObject(type)
+            GTypeModel.IsDefinedInCSharp(type)
+            && GTypeModel.IsObject(type)
             && !IsGeneric(type)
             && IsPartial(type)
             && !HasPrimaryConstructor(type);
@@ -1527,7 +1381,7 @@ namespace GISharp.Analyzers
         // the one of a parent)
         // (declared by this generator: the analyzer sees the compilation with
         // the generated code)
-        static bool IsGeneratedHere(ISymbol symbol) =>
+        internal static bool IsGeneratedHere(ISymbol symbol) =>
             symbol.DeclaringSyntaxReferences.Any(r =>
                 r.SyntaxTree.FilePath.EndsWith(".GType.g.cs", System.StringComparison.Ordinal)
             );
@@ -1584,7 +1438,7 @@ namespace GISharp.Analyzers
         // the code can use the property (and its accessor, and its type, and
         // the property of the interface that it implements explicitly): not
         // obsolete as an error, or with a diagnostic ID, or experimental
-        static bool CanUse(GProperty p, IMethodSymbol? accessor)
+        static bool CanUse(GPropertyModel p, IMethodSymbol? accessor)
         {
             var symbols = new List<ISymbol?> { accessor };
             symbols.AddRange(UsedTypes(p.Symbol.Type));

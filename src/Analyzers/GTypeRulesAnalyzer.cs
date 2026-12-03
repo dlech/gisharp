@@ -339,6 +339,13 @@ namespace GISharp.Analyzers
             "GISharp.Lib.GLib.Variant"
         );
 
+        // (GISharp's [GType], [GProperty], [GSignal] and Object are found by
+        // their names, as GTypeModel finds them for GTypeClassGenerator too;
+        // the other types here by their symbols, and the symbols of GType
+        // and Object only tell whether the compilation references GISharp,
+        // and GType's the assembly of GISharp.Runtime, as
+        // GetTypeByMetadataName() finds them: of the compilation itself if
+        // it has a class of the same name)
         sealed class Context(Compilation compilation)
         {
             public readonly INamedTypeSymbol? DefaultValue = compilation.GetTypeByMetadataName(
@@ -367,12 +374,6 @@ namespace GISharp.Analyzers
             public readonly INamedTypeSymbol? GType = compilation.GetTypeByMetadataName(
                 "GISharp.Runtime.GTypeAttribute"
             );
-            public readonly INamedTypeSymbol? GProperty = compilation.GetTypeByMetadataName(
-                "GISharp.Runtime.GPropertyAttribute"
-            );
-            public readonly INamedTypeSymbol? GSignal = compilation.GetTypeByMetadataName(
-                "GISharp.Runtime.GSignalAttribute"
-            );
             public readonly INamedTypeSymbol? GInterfaceImplementation =
                 compilation.GetTypeByMetadataName(
                     "GISharp.Runtime.GInterfaceImplementationAttribute"
@@ -396,80 +397,9 @@ namespace GISharp.Analyzers
                             SymbolEqualityComparer.Default.Equals(x.AttributeClass, attributeClass)
                         );
 
-            public bool IsObject(ITypeSymbol type)
-            {
-                for (var t = type.BaseType; t is not null; t = t.BaseType)
-                {
-                    if (SymbolEqualityComparer.Default.Equals(t, Object))
-                    {
-                        return true;
-                    }
-                }
-                return false;
-            }
-
-            // (with [GType], not a proxy for an unmanaged type)
-            public bool IsDefinedInCSharp(ITypeSymbol type) =>
-                Attribute(type, GType) is AttributeData attribute && !IsProxy(attribute);
-
-            // the [GType] of its nearest parent that has one, if the runtime
-            // registers a subclass of Object without [GType] of its own by it
-            // (the attribute is inherited): one defined in C# without a name
-            // (by a proxy's, it finds no GType of its own; by a name, it
-            // registers the name again)
-            public AttributeData? InheritedGType(ITypeSymbol type)
-            {
-                if (Attribute(type, GType) is not null || !IsObject(type))
-                {
-                    return null;
-                }
-                for (var t = type.BaseType; t is not null; t = t.BaseType)
-                {
-                    if (Attribute(t, GType) is AttributeData attribute)
-                    {
-                        return
-                            !IsProxy(attribute)
-                            && attribute.ConstructorArguments.FirstOrDefault().Value is null
-                            ? attribute
-                            : null;
-                    }
-                }
-                return null;
-            }
-
-            // (that the runtime registers as a class defined in C#)
-            public bool IsRegisteredInCSharp(ITypeSymbol type) =>
-                IsDefinedInCSharp(type) || InheritedGType(type) is not null;
-
-            // its own, or of a property that it overrides (as the runtime gets
-            // it: the attribute is inherited)
-            public AttributeData? GPropertyOf(IPropertySymbol property)
-            {
-                for (var p = property; p is not null; p = p.OverriddenProperty)
-                {
-                    if (Attribute(p, GProperty) is AttributeData attribute)
-                    {
-                        return attribute;
-                    }
-                }
-                return null;
-            }
-
-            public AttributeData? GSignalOf(IEventSymbol @event)
-            {
-                for (var e = @event; e is not null; e = e.OverriddenEvent)
-                {
-                    if (Attribute(e, GSignal) is AttributeData attribute)
-                    {
-                        return attribute;
-                    }
-                }
-                return null;
-            }
-
-            public bool IsObjectConstructor(IMethodSymbol constructor) =>
+            public static bool IsObjectConstructor(IMethodSymbol constructor) =>
                 constructor.Parameters.Length == 0
-                && SymbolEqualityComparer.Default.Equals(constructor.ContainingType, Object);
+                && GTypeModel.IsObjectType(constructor.ContainingType);
         }
 
         public override void Initialize(AnalysisContext context)
@@ -501,17 +431,17 @@ namespace GISharp.Analyzers
         static void AnalyzeType(SymbolAnalysisContext ctx, Context c)
         {
             var type = (INamedTypeSymbol)ctx.Symbol;
-            var attribute = Context.Attribute(type, c.GType);
+            var attribute = GTypeModel.AttributeOf(type, GTypeModel.GTypeAttribute);
             var inherited = false;
             if (attribute is null)
             {
-                if (type.TypeKind != TypeKind.Class || !c.IsObject(type))
+                if (type.TypeKind != TypeKind.Class || !GTypeModel.IsObject(type))
                 {
                     return;
                 }
                 // (registered by the [GType] of a parent: Object(PropertyValues)
                 // still refuses to create it, unless it is abstract)
-                attribute = c.InheritedGType(type);
+                attribute = GTypeModel.InheritedGType(type);
                 inherited = attribute is not null;
                 // (members to register, or the constructor that the compiler
                 // declares, or a primary constructor, by an implicit base() to
@@ -528,7 +458,7 @@ namespace GISharp.Analyzers
                             && HasParentHandleConstructor(type, c, ctx.CancellationToken)
                         )
                         && ImplicitBaseConstructor(type, c) is IMethodSymbol target
-                        && (CreatesObject(target, c) || c.IsObjectConstructor(target))
+                        && (CreatesObject(target, c) || Context.IsObjectConstructor(target))
                 )
                 {
                     ctx.ReportDiagnostic(Diagnostic.Create(NoGType, type.Locations[0], type.Name));
@@ -538,7 +468,7 @@ namespace GISharp.Analyzers
                     return;
                 }
             }
-            if (IsProxy(attribute))
+            if (GTypeModel.IsProxy(attribute))
             {
                 return;
             }
@@ -549,7 +479,7 @@ namespace GISharp.Analyzers
                     .ApplicationSyntaxReference?.GetSyntax(ctx.CancellationToken)
                     .GetLocation()
                     ?? type.Locations[0];
-            if (GTypeName(type, attribute) is string name)
+            if (GTypeModel.GTypeName(type, attribute) is string name)
             {
                 if (!gtypeName.IsMatch(name))
                 {
@@ -583,7 +513,7 @@ namespace GISharp.Analyzers
                 return;
             }
 
-            if (type.TypeKind != TypeKind.Class || !c.IsObject(type))
+            if (type.TypeKind != TypeKind.Class || !GTypeModel.IsObject(type))
             {
                 ctx.ReportDiagnostic(Diagnostic.Create(NotObject, type.Locations[0], type.Name));
                 return;
@@ -594,13 +524,13 @@ namespace GISharp.Analyzers
             // without [GType] of a proxy, by the proxy's GType)
             for (
                 var t = type.BaseType;
-                t is not null && !SymbolEqualityComparer.Default.Equals(t, c.Object);
+                t is not null && !GTypeModel.IsObjectType(t);
                 t = t.BaseType
             )
             {
                 if (
-                    Context.Attribute(t, c.GType) is null
-                    && c.InheritedGType(t) is null
+                    GTypeModel.AttributeOf(t, GTypeModel.GTypeAttribute) is null
+                    && GTypeModel.InheritedGType(t) is null
                     && !IsGenericOfProxy(t, c)
                 )
                 {
@@ -613,8 +543,10 @@ namespace GISharp.Analyzers
 
             AnalyzeInterfaces(ctx, c, type);
             AnalyzeImplicitConstructor(ctx, c, type, inherited);
-            AnalyzeProperties(ctx, c, type);
-            AnalyzeEvents(ctx, c, type);
+            // (of a class registered in C#, a subclass of Object)
+            var model = GTypeModel.Of(type, gtypeInterfaceFirst: true)!;
+            AnalyzeProperties(ctx, c, model);
+            AnalyzeEvents(ctx, c, model);
         }
 
         // (a subclass of Object without [GType] with members to register,
@@ -626,91 +558,26 @@ namespace GISharp.Analyzers
                 .Any(x =>
                     x switch
                     {
-                        IPropertySymbol p => !p.IsOverride && c.GPropertyOf(p) is not null,
-                        IEventSymbol e => !e.IsOverride && c.GSignalOf(e) is not null,
+                        IPropertySymbol p => !p.IsOverride && GTypeModel.GPropertyOf(p) is not null,
+                        IEventSymbol e => !e.IsOverride && GTypeModel.GSignalOf(e) is not null,
                         _ => false,
                     }
                 );
-
-        // the name that GTypeExtensions.GetGTypeName() gives it: of
-        // [GType], or of Type.ToString() (e.g. "Ns-Outer+Inner"), or null
-        // for a generic type (GI1005)
-        static string? GTypeName(INamedTypeSymbol type, AttributeData attribute) =>
-            attribute.ConstructorArguments.FirstOrDefault().Value as string
-            ?? (GTypeClassGenerator.IsGeneric(type) ? null : RuntimeGTypeName(type));
-
-        // the name that GTypeExtensions.GetGTypeName() gives a class without
-        // a name in [GType] (its own, or one that it inherits): of its
-        // Type.ToString() (e.g. "Ns.Outer`1+Inner[System.Int32]" as
-        // "Ns-Outer--of--1+InnerSystem-Int32"), with System.Int32 for a type
-        // parameter (as of some type argument of a valid name)
-        static string RuntimeGTypeName(INamedTypeSymbol type) =>
-            RuntimeTypeName(type)
-                .Replace('.', '-')
-                .Replace("[]", "--Array--")
-                .Replace("`", "--of--")
-                .Replace("[", "")
-                .Replace("]", "");
 
         // (a generic class without [GType] of a proxy, or one nested in a
         // generic class, a generic type to the runtime, which takes the
         // GType of its parent's _GType, as TypeExtensions.Register(); not of
         // a parent without [GType], which has no _GType of its own)
         static bool IsGenericOfProxy(INamedTypeSymbol type, Context c) =>
-            Context.Attribute(type, c.GType) is null
+            GTypeModel.AttributeOf(type, GTypeModel.GTypeAttribute) is null
             && GTypeClassGenerator.IsGeneric(type)
             && type.BaseType is INamedTypeSymbol parent
             && IsProxyClass(parent, c);
 
         // (with [GType] of its own, for an unmanaged type)
         static bool IsProxyClass(INamedTypeSymbol type, Context c) =>
-            Context.Attribute(type, c.GType) is AttributeData attribute && IsProxy(attribute);
-
-        // as Type.ToString() (by the names without '@'), with System.Int32
-        // for a type parameter
-        static string RuntimeTypeName(ITypeSymbol type)
-        {
-            switch (type)
-            {
-                case ITypeParameterSymbol:
-                    return "System.Int32";
-                case IDynamicTypeSymbol:
-                    return "System.Object";
-                case IPointerTypeSymbol pointer:
-                    return RuntimeTypeName(pointer.PointedAtType) + "*";
-                case IArrayTypeSymbol array:
-                    return RuntimeTypeName(array.ElementType)
-                        + "["
-                        + new string(',', array.Rank - 1)
-                        + "]";
-                case INamedTypeSymbol named:
-                    var names = new List<string>();
-                    var arguments = new List<ITypeSymbol>();
-                    for (var t = named; t is not null; t = t.ContainingType)
-                    {
-                        names.Insert(0, t.MetadataName);
-                        arguments.InsertRange(0, t.TypeArguments);
-                    }
-                    var full = string.Join("+", names);
-                    for (
-                        var ns = named.ContainingNamespace;
-                        ns is not null && !ns.IsGlobalNamespace;
-                        ns = ns.ContainingNamespace
-                    )
-                    {
-                        full = ns.MetadataName + "." + full;
-                    }
-                    if (arguments.Count > 0)
-                    {
-                        full += "[" + string.Join(",", arguments.Select(RuntimeTypeName)) + "]";
-                    }
-                    return full;
-                default:
-                    // (e.g. a function pointer, as "System.Void()": not of a
-                    // valid name)
-                    return "()";
-            }
-        }
+            GTypeModel.AttributeOf(type, GTypeModel.GTypeAttribute) is AttributeData attribute
+            && GTypeModel.IsProxy(attribute);
 
         // whether the runtime can register the GType of a class registered in
         // C# (of some type arguments, of a generic one), and so of its
@@ -731,13 +598,9 @@ namespace GISharp.Analyzers
         {
             for (INamedTypeSymbol? t = type; t is not null; t = t.BaseType)
             {
-                if (!c.IsRegisteredInCSharp(t))
+                if (!GTypeModel.IsRegisteredInCSharp(t))
                 {
-                    if (
-                        SymbolEqualityComparer.Default.Equals(t, c.Object)
-                        || IsProxyClass(t, c)
-                        || IsGenericOfProxy(t, c)
-                    )
+                    if (GTypeModel.IsObjectType(t) || IsProxyClass(t, c) || IsGenericOfProxy(t, c))
                     {
                         return true;
                     }
@@ -750,9 +613,11 @@ namespace GISharp.Analyzers
                     return false;
                 }
                 var explicitName =
-                    Context.Attribute(t, c.GType)?.ConstructorArguments.FirstOrDefault().Value
-                    as string;
-                var name = explicitName ?? RuntimeGTypeName(t);
+                    GTypeModel
+                        .AttributeOf(t, GTypeModel.GTypeAttribute)
+                        ?.ConstructorArguments.FirstOrDefault()
+                        .Value as string;
+                var name = explicitName ?? GTypeModel.RuntimeGTypeName(t);
                 if (
                     byTypeArguments
                         ? explicitName is null && name.IndexOfAny([',', '*', '(']) >= 0
@@ -1163,13 +1028,13 @@ namespace GISharp.Analyzers
                         ContainingType: INamedTypeSymbol type,
                     } constructor
                 || type.TypeKind != TypeKind.Class
-                || !c.IsObject(type)
+                || !GTypeModel.IsObject(type)
             )
             {
                 return;
             }
-            var attribute = Context.Attribute(type, c.GType);
-            if (attribute is not null && IsProxy(attribute))
+            var attribute = GTypeModel.AttributeOf(type, GTypeModel.GTypeAttribute);
+            if (attribute is not null && GTypeModel.IsProxy(attribute))
             {
                 return;
             }
@@ -1205,8 +1070,8 @@ namespace GISharp.Analyzers
                     || body.ExpressionBody is not null
                 )
                 && (
-                    c.IsDefinedInCSharp(type)
-                    || c.InheritedGType(type) is not null
+                    GTypeModel.IsDefinedInCSharp(type)
+                    || GTypeModel.InheritedGType(type) is not null
                         && (type.IsAbstract || IsSubclassOnly(constructor))
                 )
                 && CanRegister(type, c)
@@ -1281,7 +1146,7 @@ namespace GISharp.Analyzers
                 if (
                     GTypeClassGenerator.IsHandleConstructor(target)
                     && !GTypeClassGenerator.IsHandleConstructor(constructor)
-                    && (attribute is not null || c.InheritedGType(type) is not null)
+                    && (attribute is not null || GTypeModel.InheritedGType(type) is not null)
                 )
                 {
                     ReportWrapping(
@@ -1302,7 +1167,7 @@ namespace GISharp.Analyzers
                 else if (
                     isHandleConstructor
                     && !GTypeClassGenerator.IsHandleConstructor(target)
-                    && (attribute is not null || c.InheritedGType(type) is not null)
+                    && (attribute is not null || GTypeModel.InheritedGType(type) is not null)
                     && canWrap
                     && ChainedParentConstructor(target, c, ctx.CancellationToken, out var noHandle)
                         is IMethodSymbol chained
@@ -1332,10 +1197,10 @@ namespace GISharp.Analyzers
                     && !IsSubclassOnly(constructor)
                     && IsSubclassOnly(target)
                     && !GTypeClassGenerator.IsHandleConstructor(target)
-                    && c.InheritedGType(type) is not null
+                    && GTypeModel.InheritedGType(type) is not null
                     && ChainedParentConstructor(target, c, ctx.CancellationToken, out _)
                         is IMethodSymbol next
-                    && (CreatesObject(next, c) || c.IsObjectConstructor(next))
+                    && (CreatesObject(next, c) || Context.IsObjectConstructor(next))
                 )
                 {
                     ctx.ReportDiagnostic(Diagnostic.Create(NoGType, location, type.Name));
@@ -1344,7 +1209,7 @@ namespace GISharp.Analyzers
             }
             if (
                 attribute is null
-                && c.InheritedGType(type) is not null
+                && GTypeModel.InheritedGType(type) is not null
                 && isHandleConstructor
                 && canWrap
             )
@@ -1366,7 +1231,7 @@ namespace GISharp.Analyzers
             }
             if (
                 attribute is null
-                && c.InheritedGType(type) is not null
+                && GTypeModel.InheritedGType(type) is not null
                 && !isHandleConstructor
                 && GTypeClassGenerator.IsHandleConstructor(target)
             )
@@ -1391,11 +1256,11 @@ namespace GISharp.Analyzers
                 // protected), and Object() any subclass; one that only wraps a
                 // handle is a proxy; AnalyzeType() reports one with members to
                 // register)
-                var inherited = c.InheritedGType(type) is not null;
+                var inherited = GTypeModel.InheritedGType(type) is not null;
                 var subclassOnly = type.IsAbstract || IsSubclassOnly(constructor);
                 if (
-                    (CreatesObject(target, c) || c.IsObjectConstructor(target))
-                    && !(inherited && subclassOnly && !c.IsObjectConstructor(target))
+                    (CreatesObject(target, c) || Context.IsObjectConstructor(target))
+                    && !(inherited && subclassOnly && !Context.IsObjectConstructor(target))
                     && !(!inherited && NeedsGType(type, c))
                 )
                 {
@@ -1585,9 +1450,9 @@ namespace GISharp.Analyzers
             || constructor.Parameters.Length == 1
                 && constructor.Parameters[0].Type
                     is INamedTypeSymbol { Name: "ConstructProperties", ContainingType: { } t }
-                && (SymbolEqualityComparer.Default.Equals(t, c.Object) || c.IsObject(t))
+                && (GTypeModel.IsObjectType(t) || GTypeModel.IsObject(t))
             || (
-                c.IsRegisteredInCSharp(constructor.ContainingType)
+                GTypeModel.IsRegisteredInCSharp(constructor.ContainingType)
                 && !GTypeClassGenerator.IsHandleConstructor(constructor)
             );
 
@@ -1601,7 +1466,7 @@ namespace GISharp.Analyzers
             {
                 return;
             }
-            if (!c.IsRegisteredInCSharp(method.ContainingType))
+            if (!GTypeModel.IsRegisteredInCSharp(method.ContainingType))
             {
                 // (GLib calls the overrides of a class defined in C# only)
                 return;
@@ -1611,7 +1476,7 @@ namespace GISharp.Analyzers
             {
                 root = root.OverriddenMethod;
             }
-            if (!SymbolEqualityComparer.Default.Equals(root?.ContainingType, c.Object))
+            if (!GTypeModel.IsObjectType(root?.ContainingType))
             {
                 return;
             }
@@ -1656,22 +1521,17 @@ namespace GISharp.Analyzers
             }
         }
 
-        static void AnalyzeProperties(SymbolAnalysisContext ctx, Context c, INamedTypeSymbol type)
+        static void AnalyzeProperties(SymbolAnalysisContext ctx, Context c, GTypeModel model)
         {
             // (FindPropertyInfo() refuses two with the name of a registered
             // one, registered or not)
             var names = new Dictionary<string, List<(IPropertySymbol Property, bool Registered)>>();
-            foreach (var property in type.GetMembers().OfType<IPropertySymbol>())
+            foreach (var p in model.Properties)
             {
-                var ifaceProperty = InterfaceProperty(property, c);
-                var attribute = c.GPropertyOf(property)
-                    ?? (ifaceProperty is null ? null : c.GPropertyOf(ifaceProperty));
-                if (attribute is null)
-                {
-                    continue;
-                }
+                var property = p.Symbol;
+                var ifaceProperty = p.InterfaceProperty;
 
-                if (property.IsStatic || property.IsIndexer)
+                if (!p.IsInstance)
                 {
                     ctx.ReportDiagnostic(
                         Diagnostic.Create(PropertyKind, property.Locations[0], property.Name)
@@ -1679,17 +1539,8 @@ namespace GISharp.Analyzers
                     continue;
                 }
 
-                // (canonical, as GLib has it)
-                var name = (
-                    attribute.ConstructorArguments.FirstOrDefault().Value as string
-                    ?? ifaceProperty?.Name
-                    ?? property.Name
-                ).Replace('_', '-');
-                // (as ObjectClass: public, or non-public with a matching
-                // property of an interface)
-                var registered =
-                    property.DeclaredAccessibility == Accessibility.Public
-                    || ifaceProperty is not null;
+                var name = p.Name;
+                var registered = p.IsRegistered;
                 if (!names.TryGetValue(name, out var same))
                 {
                     names.Add(name, same = []);
@@ -1732,13 +1583,17 @@ namespace GISharp.Analyzers
                 // its name, so it must be a GObject property: the parent's
                 // with [GProperty], unless the class implements an interface's
                 // by it, or an interface's with [GType])
-                var ifaceGProperty = IsInterfaceGProperty(property, ifaceProperty, c);
+                var ifaceGProperty = p.ImplementsInterfaceGProperty;
                 var notGProperty = ifaceGProperty
-                    ? Context.Attribute(ifaceProperty!.ContainingType, c.GType) is null
+                    ? GTypeModel.AttributeOf(
+                        ifaceProperty!.ContainingType,
+                        GTypeModel.GTypeAttribute
+                    )
+                        is null
                         ? ifaceProperty
                         : null
                     : property.OverriddenProperty is IPropertySymbol overridden
-                    && GObjectName(overridden, c) is null
+                    && GPropertyModel.GObjectName(overridden, gtypeInterfaceFirst: true) is null
                         ? overridden
                         : null;
                 if (notGProperty is not null)
@@ -1757,7 +1612,8 @@ namespace GISharp.Analyzers
                 if (
                     notGProperty is null
                     && original is not null
-                    && GObjectName(original, c) is string originalName
+                    && GPropertyModel.GObjectName(original, gtypeInterfaceFirst: true)
+                        is string originalName
                     && originalName != name
                 )
                 {
@@ -1778,7 +1634,7 @@ namespace GISharp.Analyzers
                 {
                     continue;
                 }
-                if (IsConstruct(attribute) && property.SetMethod is null)
+                if (p.IsConstruct && property.SetMethod is null)
                 {
                     ctx.ReportDiagnostic(
                         Diagnostic.Create(ConstructNoSetter, property.Locations[0], property.Name)
@@ -1791,7 +1647,7 @@ namespace GISharp.Analyzers
                 var same = entry.Value;
                 if (
                     same.Count < 2
-                    || !same.Any(x => x.Registered) && !InheritedNames(type, c).Contains(entry.Key)
+                    || !same.Any(x => x.Registered) && !InheritedNames(model).Contains(entry.Key)
                 )
                 {
                     continue;
@@ -1814,15 +1670,11 @@ namespace GISharp.Analyzers
         // the GObject names of the properties that a class has from its
         // parents and its GType interfaces, by [GProperty] (not of a proxy's
         // properties: they have none)
-        static HashSet<string> InheritedNames(INamedTypeSymbol type, Context c)
+        static HashSet<string> InheritedNames(GTypeModel model)
         {
             var names = new HashSet<string>();
-            var members = type
-                .AllInterfaces.Where(x =>
-                    Context.Attribute(x.OriginalDefinition, c.GType) is not null
-                )
-                .SelectMany(x => x.GetMembers());
-            for (var t = type.BaseType; t is not null; t = t.BaseType)
+            var members = model.Interfaces.SelectMany(x => x.GetMembers());
+            for (var t = model.Parent; t is not null; t = t.BaseType)
             {
                 members = members.Concat(t.GetMembers());
             }
@@ -1834,9 +1686,11 @@ namespace GISharp.Analyzers
                     && (
                         property.ContainingType.TypeKind == TypeKind.Interface
                         || property.DeclaredAccessibility == Accessibility.Public
-                        || InterfaceProperty(property, c) is not null
+                        || GPropertyModel.InterfacePropertyOf(property, gtypeInterfaceFirst: true)
+                            is not null
                     )
-                    && GObjectName(property, c) is string name
+                    && GPropertyModel.GObjectName(property, gtypeInterfaceFirst: true)
+                        is string name
                 )
                 {
                     names.Add(name);
@@ -1844,44 +1698,6 @@ namespace GISharp.Analyzers
             }
             return names;
         }
-
-        static bool IsConstruct(AttributeData attribute) =>
-            attribute.NamedArguments.FirstOrDefault(x => x.Key == "Construct").Value.Value
-                is int value
-            && value != 0;
-
-        // the canonical GObject name of a property with [GProperty] (of its
-        // own, of a property that it overrides, or of an interface's that it
-        // implements), as ReflectionExtensions.TryGetGPropertyName()
-        static string? GObjectName(IPropertySymbol property, Context c)
-        {
-            var ifaceProperty = InterfaceProperty(property, c);
-            var attribute = c.GPropertyOf(property)
-                ?? (ifaceProperty is null ? null : c.GPropertyOf(ifaceProperty));
-            return attribute is null
-                ? null
-                : (
-                    attribute.ConstructorArguments.FirstOrDefault().Value as string
-                    ?? ifaceProperty?.Name
-                    ?? property.Name
-                ).Replace('_', '-');
-        }
-
-        // (that it implements an interface's GObject property by: not a plain
-        // interface's if it overrides the parent's GObject property, which
-        // GLib overrides by its name)
-        static bool IsInterfaceGProperty(
-            IPropertySymbol property,
-            IPropertySymbol? ifaceProperty,
-            Context c
-        ) =>
-            ifaceProperty is not null
-            && c.GPropertyOf(ifaceProperty) is not null
-            && !(
-                Context.Attribute(ifaceProperty.ContainingType, c.GType) is null
-                && property.OverriddenProperty is IPropertySymbol parentGProperty
-                && GObjectName(parentGProperty, c) is not null
-            );
 
         // the property whose [GProperty] and [DefaultValue] make the ParamSpec
         // of a construct property of a class defined in C#, which GLib sets
@@ -1893,29 +1709,28 @@ namespace GISharp.Analyzers
             if (
                 property.IsStatic
                 || property.IsIndexer
-                || !c.IsObject(type)
-                || !c.IsRegisteredInCSharp(type)
+                || !GTypeModel.IsObject(type)
+                || !GTypeModel.IsRegisteredInCSharp(type)
             )
             {
                 return null;
             }
-            var ifaceProperty = InterfaceProperty(property, c);
-            var attribute = c.GPropertyOf(property)
-                ?? (ifaceProperty is null ? null : c.GPropertyOf(ifaceProperty));
             if (
-                attribute is null
-                || property.DeclaredAccessibility != Accessibility.Public && ifaceProperty is null
+                GPropertyModel.Of(property, gtypeInterfaceFirst: true)
+                is not { IsRegistered: true } p
             )
             {
                 return null;
             }
-            if (IsInterfaceGProperty(property, ifaceProperty, c))
+            var ifaceProperty = p.InterfaceProperty;
+            if (p.ImplementsInterfaceGProperty)
             {
                 // (GLib copies the flags of a GType interface's)
                 return
-                    Context.Attribute(ifaceProperty!.ContainingType, c.GType) is not null
+                    GTypeModel.AttributeOf(ifaceProperty!.ContainingType, GTypeModel.GTypeAttribute)
+                        is not null
                     && property.SetMethod is not null
-                    && IsConstruct(c.GPropertyOf(ifaceProperty)!)
+                    && GPropertyModel.IsConstructAttribute(GTypeModel.GPropertyOf(ifaceProperty)!)
                     ? ifaceProperty
                     : null;
             }
@@ -1929,12 +1744,13 @@ namespace GISharp.Analyzers
                     root = overridden;
                 }
                 return
-                    Context.Attribute(root, c.GProperty) is AttributeData rootAttribute
-                    && IsConstruct(rootAttribute)
+                    GTypeModel.AttributeOf(root, GTypeModel.GPropertyAttribute)
+                        is AttributeData rootAttribute
+                    && GPropertyModel.IsConstructAttribute(rootAttribute)
                     ? root
                     : null;
             }
-            return IsConstruct(attribute) && property.SetMethod is not null ? property : null;
+            return p.IsConstruct && property.SetMethod is not null ? property : null;
         }
 
         // GI1204: not of the default value (of [DefaultValue], or of the
@@ -2053,41 +1869,7 @@ namespace GISharp.Analyzers
 
         // the property of an interface that it implements (with
         // [GProperty], as ReflectionExtensions.TryGetMatchingInterfacePropertyInfo())
-        static IPropertySymbol? InterfaceProperty(IPropertySymbol property, Context c)
-        {
-            foreach (var explicitImplementation in property.ExplicitInterfaceImplementations)
-            {
-                return explicitImplementation;
-            }
-            // (of a GType interface first: GLib overrides it by its name)
-            var ifaces = property.ContainingType.AllInterfaces.OrderBy(x =>
-                Context.Attribute(x.OriginalDefinition, c.GType) is null
-            );
-            foreach (var iface in ifaces)
-            {
-                foreach (var member in iface.GetMembers().OfType<IPropertySymbol>())
-                {
-                    // (or a property that overrides it: GetInterfaceMap()
-                    // has the override)
-                    var implementation =
-                        property.ContainingType.FindImplementationForInterfaceMember(member);
-                    if (Context.Attribute(member, c.GProperty) is null || implementation is null)
-                    {
-                        continue;
-                    }
-                    for (var p = property; p is not null; p = p.OverriddenProperty)
-                    {
-                        if (SymbolEqualityComparer.Default.Equals(implementation, p))
-                        {
-                            return member;
-                        }
-                    }
-                }
-            }
-            return null;
-        }
-
-        static void AnalyzeEvents(SymbolAnalysisContext ctx, Context c, INamedTypeSymbol type)
+        static void AnalyzeEvents(SymbolAnalysisContext ctx, Context c, GTypeModel model)
         {
             // the signal names of the parents (of the [GSignal] events of the
             // classes defined in C# and of the proxies) and of the GType
@@ -2095,15 +1877,11 @@ namespace GISharp.Analyzers
             // looks them up), as an override of one of their events
             var names = new Dictionary<string, IEventSymbol>();
             var others = new List<INamedTypeSymbol>();
-            for (var t = type.BaseType; t is not null; t = t.BaseType)
+            for (var t = model.Parent; t is not null; t = t.BaseType)
             {
                 others.Add(t);
             }
-            others.AddRange(
-                type.AllInterfaces.Where(x =>
-                    Context.Attribute(x.OriginalDefinition, c.GType) is not null
-                )
-            );
+            others.AddRange(model.Interfaces);
             foreach (var t in others)
             {
                 // (as GetEvents(): public, static ones too)
@@ -2113,24 +1891,20 @@ namespace GISharp.Analyzers
                         .Where(x => x.DeclaredAccessibility == Accessibility.Public)
                 )
                 {
-                    if (c.GSignalOf(@event) is AttributeData parentAttribute)
+                    if (
+                        GSignalModel.Of(@event) is GSignalModel parentSignal
+                        && !names.ContainsKey(parentSignal.Name)
+                    )
                     {
-                        var parentName = SignalNameOf(@event, parentAttribute);
-                        if (!names.ContainsKey(parentName))
-                        {
-                            names.Add(parentName, @event);
-                        }
+                        names.Add(parentSignal.Name, @event);
                     }
                 }
             }
 
-            foreach (var @event in type.GetMembers().OfType<IEventSymbol>())
+            foreach (var signal in model.Signals)
             {
-                var attribute = c.GSignalOf(@event);
-                if (attribute is null)
-                {
-                    continue;
-                }
+                var @event = signal.Symbol;
+                var attribute = signal.Attribute;
                 // (with a field of its name, which the signal's closure gets:
                 // not partial, whose implementation has accessors)
                 var fieldLike = @event.DeclaringSyntaxReferences.Any(x =>
@@ -2141,18 +1915,13 @@ namespace GISharp.Analyzers
                         }
                     && !declaration.Modifiers.Any(m => m.ValueText == "partial")
                 );
-                if (
-                    @event.DeclaredAccessibility != Accessibility.Public
-                    || @event.IsStatic
-                    || @event.IsAbstract
-                    || !fieldLike
-                )
+                if (!signal.IsRegistered || @event.IsStatic || @event.IsAbstract || !fieldLike)
                 {
                     ctx.ReportDiagnostic(
                         Diagnostic.Create(SignalEvent, @event.Locations[0], @event.Name)
                     );
                     // (not registered if not public)
-                    if (@event.DeclaredAccessibility != Accessibility.Public)
+                    if (!signal.IsRegistered)
                     {
                         continue;
                     }
@@ -2160,13 +1929,13 @@ namespace GISharp.Analyzers
 
                 // (validated as it is, as Signal.ValidateName() does; then
                 // canonical)
-                var rawName =
-                    attribute.ConstructorArguments.FirstOrDefault().Value as string ?? @event.Name;
-                var name = SignalNameOf(@event, attribute);
+                var rawName = signal.RawName;
+                var name = signal.Name;
                 if (!signalName.IsMatch(rawName))
                 {
                     // (of its own [GSignal], or of the event that it overrides)
-                    var own = Context.Attribute(@event, c.GSignal) is not null;
+                    var own =
+                        GTypeModel.AttributeOf(@event, GTypeModel.GSignalAttribute) is not null;
                     ctx.ReportDiagnostic(
                         Diagnostic.Create(
                             SignalName,
@@ -2229,12 +1998,6 @@ namespace GISharp.Analyzers
             }
         }
 
-        // (canonical, as GLib has it: GLib looks a signal up by it)
-        static string SignalNameOf(IEventSymbol @event, AttributeData attribute) =>
-            (
-                attribute.ConstructorArguments.FirstOrDefault().Value as string ?? @event.Name
-            ).Replace('_', '-');
-
         // as ObjectClass.InitManagedClass(), which makes a ParamSpec of the
         // fundamental GType of the property's type
         static bool IsPropertyType(ITypeSymbol type, Context c)
@@ -2267,12 +2030,12 @@ namespace GISharp.Analyzers
             {
                 return true;
             }
-            if (c.InheritedGType(definition) is not null)
+            if (GTypeModel.InheritedGType(definition) is not null)
             {
                 // (one without [GType] of its own has its parent's, inherited)
                 return true;
             }
-            if (Context.Attribute(definition, c.GType) is null)
+            if (GTypeModel.AttributeOf(definition, GTypeModel.GTypeAttribute) is null)
             {
                 return false;
             }
@@ -2280,7 +2043,7 @@ namespace GISharp.Analyzers
             {
                 TypeKind.Enum => true,
                 TypeKind.Struct => true,
-                TypeKind.Class => c.IsObject(definition) || IsBoxed(definition, c),
+                TypeKind.Class => GTypeModel.IsObject(definition) || IsBoxed(definition, c),
                 _ => false,
             };
         }
@@ -2336,8 +2099,9 @@ namespace GISharp.Analyzers
             // (a subclass of Object without [GType] of its own has its
             // parent's, which is inherited)
             return mappedTypes.Contains(named.OriginalDefinition.ToDisplayString())
-                || Context.Attribute(named.OriginalDefinition, c.GType) is not null
-                || c.InheritedGType(named.OriginalDefinition) is not null
+                || GTypeModel.AttributeOf(named.OriginalDefinition, GTypeModel.GTypeAttribute)
+                    is not null
+                || GTypeModel.InheritedGType(named.OriginalDefinition) is not null
                 || GenericProxyBase(named.OriginalDefinition, c) is not null;
         }
 
@@ -2346,11 +2110,11 @@ namespace GISharp.Analyzers
         // of a proxy's [GType], inherited, not Boxed's
         static INamedTypeSymbol? GenericProxyBase(INamedTypeSymbol definition, Context c) =>
             definition.IsGenericType
-            && Context.Attribute(definition, c.GType) is null
+            && GTypeModel.AttributeOf(definition, GTypeModel.GTypeAttribute) is null
             && definition.BaseType?.OriginalDefinition is INamedTypeSymbol parent
             && !SymbolEqualityComparer.Default.Equals(parent, c.Boxed)
-            && Context.Attribute(parent, c.GType) is AttributeData attribute
-            && IsProxy(attribute)
+            && GTypeModel.AttributeOf(parent, GTypeModel.GTypeAttribute) is AttributeData attribute
+            && GTypeModel.IsProxy(attribute)
                 ? parent
                 : null;
 
@@ -2478,9 +2242,10 @@ namespace GISharp.Analyzers
                 else if (member is INamedTypeSymbol type)
                 {
                     if (
-                        Context.Attribute(type, c.GType) is AttributeData attribute
-                        && (IsProxy(attribute) || all)
-                        && GTypeName(type, attribute) is string name
+                        GTypeModel.AttributeOf(type, GTypeModel.GTypeAttribute)
+                            is AttributeData attribute
+                        && (GTypeModel.IsProxy(attribute) || all)
+                        && GTypeModel.GTypeName(type, attribute) is string name
                         && !proxies.ContainsKey(name)
                     )
                     {
@@ -2490,10 +2255,5 @@ namespace GISharp.Analyzers
                 }
             }
         }
-
-        static bool IsProxy(AttributeData attribute) =>
-            attribute.NamedArguments.Any(x =>
-                x.Key == "IsProxyForUnmanagedType" && x.Value.Value is true
-            );
     }
 }

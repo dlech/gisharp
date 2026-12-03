@@ -3339,6 +3339,178 @@ namespace GISharp.Test.Analyzers
             Assert.That(actual, Is.EquivalentTo(expected), row);
         }
 
+        // the attributes of GISharp.Runtime found by the attribute class's
+        // name (as GTypeClassGenerator finds them, by GTypeModel): also those
+        // of a second assembly with classes of the same names, which only
+        // an extern alias reaches (lib::). The diagnostics of GTypeRules
+        // (GI1xxx, GI12xx) and AD0001 (an analyzer's exception).
+        //
+        // | source                                                       | diagnostics | why |
+        // |--------------------------------------------------------------|-------------|-----|
+        // | [lib::GType(IsProxyForUnmanagedType = true)] [GType] class A  | none | the first [GType] by name, a proxy's: not registered in C# (no AD0001) |
+        // | [lib::GType] partial class B, class K : B with [GProperty] P, static Q | GI1101 K, GI1211 Q | K is registered by B's [GType], which is B's own (no GI1109); GI1101 of K's implicit constructor, as of any parent with [GType] |
+        // | [GType] class A, [lib::GProperty] static S, [lib::GSignal] internal event | GI1211 S, GI1206 E | the same as of [GProperty] and [GSignal] |
+        // | class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1101 C | the same as of a subclass of Object (ObjectReal) |
+        // | [GType] class C : lib::GISharp.Lib.GObject.Object, [GProperty] static Q | GI1003 C, GI1102 C, GI1211 Q | registered as a subclass of Object (no GI1109), whose constructors the lib::Object lacks |
+        // | class C : Object, [GProperty] static Q                         | GI1101 C | (ObjectReal) |
+        static readonly object[][] attributeByNameCases =
+        [
+            [
+                "ProxyFirst",
+                """
+                [lib::GISharp.Runtime.GType(IsProxyForUnmanagedType = true)]
+                [GType]
+                public partial class A : Object
+                {
+                    [GProperty] public int P { get; set; }
+                }
+                """,
+                Array.Empty<string>(),
+            ],
+            [
+                "ParentByName",
+                """
+                [lib::GISharp.Runtime.GType]
+                public partial class B : Object { }
+                public class K : B
+                {
+                    [GProperty] public int P { get; set; }
+                    [GProperty] public static int Q { get; set; }
+                }
+                """,
+                new string[]
+                {
+                    "GI1101: 'K' is a subclass of Object without [GType] of its own, which a class defined in C# needs, for its constructors and its [GProperty] and [GSignal] members; add [GType]",
+                    "GI1211: 'Q' has [GProperty], but it is static or an indexer, which GLib can't get or set",
+                },
+            ],
+            [
+                "PropertyAndSignalByName",
+                """
+                [GType]
+                public partial class A : Object
+                {
+                    [lib::GISharp.Runtime.GProperty] public static int S { get; set; }
+                    [lib::GISharp.Runtime.GSignal] internal event Action? E;
+                }
+                """,
+                new string[]
+                {
+                    "GI1211: 'S' has [GProperty], but it is static or an indexer, which GLib can't get or set",
+                    "GI1206: The event 'E' has [GSignal], but it is not a public field-like instance event (with no add and remove accessors), which GLib's signal calls",
+                },
+            ],
+            [
+                "ObjectByName",
+                """
+                public class C : lib::GISharp.Lib.GObject.Object
+                {
+                    [GProperty] public static int Q { get; set; }
+                }
+                """,
+                new[]
+                {
+                    "GI1101: 'C' is a subclass of Object without [GType] of its own, which a class defined in C# needs, for its constructors and its [GProperty] and [GSignal] members; add [GType]",
+                },
+            ],
+            [
+                "ObjectByNameGType",
+                """
+                [GType]
+                public partial class C : lib::GISharp.Lib.GObject.Object
+                {
+                    [GProperty] public static int Q { get; set; }
+                }
+                """,
+                new[]
+                {
+                    "GI1003: Not all constructors of 'C' are generated, as its parent 'Object' lacks an accessible constructor for a handle, which the one for an object that GLib creates calls, and one for PropertyValues, which the ones with PropertyValues and with ConstructProperties call",
+                    "GI1102: This constructor of 'C' chains to 'GISharp.Lib.GObject.Object.Object()', which creates an object of the parent's GType (or none); chain to base(PropertyValues), as base(PropertyValues.Empty), or to another constructor of 'C'",
+                    "GI1211: 'Q' has [GProperty], but it is static or an indexer, which GLib can't get or set",
+                },
+            ],
+            [
+                "ObjectReal",
+                """
+                public class C : Object
+                {
+                    [GProperty] public static int Q { get; set; }
+                }
+                """,
+                new[]
+                {
+                    "GI1101: 'C' is a subclass of Object without [GType] of its own, which a class defined in C# needs, for its constructors and its [GProperty] and [GSignal] members; add [GType]",
+                },
+            ],
+        ];
+
+        [TestCaseSource(nameof(attributeByNameCases))]
+        public void TestAttributeByName(string row, string source, string[] expected)
+        {
+            var lib = TestGTypeClassGenerator
+                .Library(
+                    """
+                    namespace GISharp.Lib.GObject
+                    {
+                        public class Object { }
+                    }
+                    namespace GISharp.Runtime
+                    {
+                        public sealed class GTypeAttribute : System.Attribute
+                        {
+                            public GTypeAttribute(string? name = null) { }
+                            public bool IsProxyForUnmanagedType { get; init; }
+                        }
+                        public sealed class GPropertyAttribute : System.Attribute
+                        {
+                            public GPropertyAttribute(string? name = null) { }
+                        }
+                        public sealed class GSignalAttribute : System.Attribute
+                        {
+                            public GSignalAttribute(string? name = null) { }
+                        }
+                    }
+                    """
+                )
+                .WithAliases(["lib"]);
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    "extern alias lib;\n"
+                        + Usings
+                        + $$"""
+                        using Object = GISharp.Lib.GObject.Object;
+
+                        namespace Ns
+                        {
+                            {{source}}
+                        }
+                        """,
+                    [lib]
+                )
+                .Diagnostics;
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.Id.StartsWith("CS", StringComparison.Ordinal)
+                    && x.Severity == DiagnosticSeverity.Error
+                    // (of the generated code: of the lib::Object, which has
+                    // no constructors that it calls)
+                    && x.Location.SourceTree?.FilePath.EndsWith(".g.cs", StringComparison.Ordinal)
+                        != true
+                ),
+                Is.Empty,
+                row
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x =>
+                        x.Id.StartsWith("GI1", StringComparison.Ordinal) || x.Id == "AD0001"
+                    )
+                    .Select(x => $"{x.Id}: {x.GetMessage(CultureInfo.InvariantCulture)}"),
+                Is.EquivalentTo(expected),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
         [Test]
         public void TestNotObject()
         {
