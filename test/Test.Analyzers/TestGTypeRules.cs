@@ -3133,6 +3133,212 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1107 of an override of DoConstructed(), DoDispose() or
+        // DoFinalize() (the virtual methods of Object whose overrides must
+        // chain up), by how it calls the parent's, in a class registered in
+        // C# (with [GType], or inheriting one registered in C#) but where
+        // the row says. A call anywhere in the override's body counts,
+        // whether it runs or not. "Can't call" names the class whose
+        // abstract override drops the parent's implementation.
+        //
+        // | override                                            | GI1107                    | why |
+        // |-----------------------------------------------------|---------------------------|-----|
+        // | DoDispose() { }                                     | should call               | GLib's dispose of the parent isn't called |
+        // | DoConstructed() { }                                 | should call               | the same |
+        // | DoFinalize() { }                                    | should call               | the same |
+        // | DoDispose() { base.DoDispose(); }                   | none                      | chains up |
+        // | DoDispose() => base.DoDispose();                    | none                      | the same |
+        // | DoDispose() { if (C) base.DoDispose(); }            | none                      | a call in the body |
+        // | DoDispose() { Action a = () => base.DoDispose(); }  | none                      | the same (whether it runs isn't followed) |
+        // | DoDispose() { this.DoDispose(); }                   | should call               | a virtual call, not the parent's |
+        // | DoDispose() { DoConstructed(); }                    | should call               | another method |
+        // | sealed override DoDispose() { }                     | should call               | the same as an override |
+        // | L : M, M chains up, L doesn't                       | should call (L)           | L's override is the one GLib calls |
+        // | L : M, M abstract override DoDispose(); L { }       | can't call (L), of M      | base.DoDispose() is abstract (CS0205): M drops the parent's |
+        // | L : K : M, K and M abstract overrides; L { }        | can't call (L), of M      | the same: M drops it, K overrides M's abstract one |
+        // | L : K : M : N, N chains up, M and K abstract        | can't call (L), of M      | the same, of N's |
+        // | L : K : M, M abstract, K { }, L { }                 | can't (K), should (L)     | K's base is abstract; L's base is K's |
+        // | L : M<int>, M<T> abstract override, no [GType]      | can't call (L), of M<int> | the same, of a generic parent (registered by none: a proxy-like parent with a handle constructor) |
+        // | M abstract override DoDispose(), alone              | none                      | no body: its overrides are checked |
+        // | L : M, M new virtual DoDispose(); L overrides       | none                      | not Object's DoDispose() |
+        // | DoDispatchPropertiesChanged() { }                   | none                      | not one of the three |
+        // | not registered (a proxy class)                      | none                      | GLib doesn't call its overrides |
+        // | class without [GType] of a registered parent        | should call               | registered in C#, by its parent's [GType] |
+        // | [GType] class of a proxy parent (SimpleActionGroup) | should call               | the parent's is GLib's own |
+        static readonly object[][] chainUpByOverride =
+        [
+            [
+                "NoCall",
+                "[GType] partial class A : Object { protected override void DoDispose() { } }",
+                new[] { "A.DoDispose: should" },
+            ],
+            [
+                "Constructed",
+                "[GType] partial class A : Object { protected override void DoConstructed() { } }",
+                new[] { "A.DoConstructed: should" },
+            ],
+            [
+                "Finalize",
+                "[GType] partial class A : Object { protected override void DoFinalize() { } }",
+                new[] { "A.DoFinalize: should" },
+            ],
+            [
+                "Call",
+                "[GType] partial class A : Object { protected override void DoDispose() { base.DoDispose(); } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "ExpressionBody",
+                "[GType] partial class A : Object { protected override void DoDispose() => base.DoDispose(); }",
+                Array.Empty<string>(),
+            ],
+            [
+                "CallInBranch",
+                "[GType] partial class A : Object { bool C => GetHashCode() > 0; protected override void DoDispose() { if (C) { base.DoDispose(); } } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "CallInLambda",
+                "[GType] partial class A : Object { protected override void DoDispose() { Action a = () => base.DoDispose(); } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "VirtualCall",
+                "[GType] partial class A : Object { protected override void DoDispose() { this.DoDispose(); } }",
+                new[] { "A.DoDispose: should" },
+            ],
+            [
+                "OtherCall",
+                "[GType] partial class A : Object { protected override void DoDispose() { DoConstructed(); } }",
+                new[] { "A.DoDispose: should" },
+            ],
+            [
+                "Sealed",
+                "[GType] partial class A : Object { protected sealed override void DoDispose() { } }",
+                new[] { "A.DoDispose: should" },
+            ],
+            [
+                "ParentChains",
+                "[GType] partial class M : Object { protected override void DoDispose() { base.DoDispose(); } } [GType] sealed partial class L : M { protected override void DoDispose() { } }",
+                new[] { "L.DoDispose: should" },
+            ],
+            [
+                "ReAbstracted",
+                "[GType] abstract partial class M : Object { protected abstract override void DoDispose(); } [GType] sealed partial class L : M { protected override void DoDispose() { } }",
+                new[] { "L.DoDispose: can't, M" },
+            ],
+            [
+                "ReAbstractedTwice",
+                "[GType] abstract partial class M : Object { protected abstract override void DoDispose(); } [GType] abstract partial class K : M { protected abstract override void DoDispose(); } [GType] sealed partial class L : K { protected override void DoDispose() { } }",
+                new[] { "L.DoDispose: can't, M" },
+            ],
+            [
+                "ReAbstractedTwiceAfterChain",
+                "[GType] partial class N : Object { protected override void DoDispose() { base.DoDispose(); } } [GType] abstract partial class M : N { protected abstract override void DoDispose(); } [GType] abstract partial class K : M { protected abstract override void DoDispose(); } [GType] sealed partial class L : K { protected override void DoDispose() { } }",
+                new[] { "L.DoDispose: can't, M" },
+            ],
+            [
+                "ReAbstractedThenConcrete",
+                "[GType] abstract partial class M : Object { protected abstract override void DoDispose(); } [GType] partial class K : M { protected override void DoDispose() { } } [GType] sealed partial class L : K { protected override void DoDispose() { } }",
+                new[] { "K.DoDispose: can't, M", "L.DoDispose: should" },
+            ],
+            [
+                "ReAbstractedGeneric",
+                "abstract class M<T> : Object { protected M(IntPtr handle, Transfer ownership) : base(handle, ownership) { } protected abstract override void DoDispose(); } [GType] sealed partial class L : M<int> { protected override void DoDispose() { } }",
+                new[] { "L.DoDispose: can't, M<int>" },
+            ],
+            [
+                "ReAbstractedAlone",
+                "[GType] abstract partial class M : Object { protected abstract override void DoDispose(); }",
+                Array.Empty<string>(),
+            ],
+            [
+                "NewVirtual",
+                "[GType] partial class M : Object { protected new virtual void DoDispose() { } } [GType] sealed partial class L : M { protected override void DoDispose() { } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "DispatchPropertiesChanged",
+                "[GType] partial class A : Object { protected override void DoDispatchPropertiesChanged(uint nPspecs, ParamSpec pspecs) { } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "NotRegistered",
+                "class A : Object { public A(IntPtr handle, Transfer ownership) : base(handle, ownership) { } protected override void DoDispose() { } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "InheritsRegistered",
+                "[GType] partial class N : Object { } class A : N { public A(IntPtr handle, Transfer ownership) : base(handle, ownership) { } protected override void DoDispose() { } }",
+                new[] { "A.DoDispose: should" },
+            ],
+            [
+                "ProxyParent",
+                "[GType] sealed partial class A : GISharp.Lib.Gio.SimpleActionGroup { protected override void DoDispose() { } }",
+                new[] { "A.DoDispose: should" },
+            ],
+        ];
+
+        [TestCaseSource(nameof(chainUpByOverride))]
+        public void TestChainUpByOverride(string row, string source, string[] expected)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        using Object = GISharp.Lib.GObject.Object;
+
+                        {{source}}
+                        """
+                )
+                .Diagnostics;
+            // (of source that compiles)
+            Assert.That(
+                diagnostics.Where(x => x.Id.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+            // (by the class of the override, and by the message: "should
+            // call", or "can't call" of the class that it names, whose whole
+            // message is checked)
+            var actual = diagnostics
+                .Where(x => x.Id == "GI1107")
+                .Select(x =>
+                {
+                    var message = x.GetMessage(CultureInfo.InvariantCulture);
+                    var method = x
+                        .Location.SourceTree!.GetRoot()
+                        .FindToken(x.Location.SourceSpan.Start)
+                        .Parent!.AncestorsAndSelf()
+                        .OfType<Microsoft.CodeAnalysis.CSharp.Syntax.MethodDeclarationSyntax>()
+                        .First();
+                    var name = method.Identifier.Text;
+                    var type = method
+                        .Ancestors()
+                        .OfType<Microsoft.CodeAnalysis.CSharp.Syntax.ClassDeclarationSyntax>()
+                        .First()
+                        .Identifier.Text;
+                    if (
+                        message
+                        == $"'{name}' should call base.{name}(): GLib needs the parent's implementation"
+                    )
+                    {
+                        return $"{type}.{name}: should";
+                    }
+                    var abstracting = message.Split('\'')[3];
+                    Assert.That(
+                        message,
+                        Is.EqualTo(
+                            $"'{name}' cannot call base.{name}(), which '{abstracting}' makes abstract: GLib needs the implementation of {name}() that '{abstracting}' overrides"
+                        ),
+                        row
+                    );
+                    return $"{type}.{name}: can't, {abstracting}";
+                })
+                .ToArray();
+            Assert.That(actual, Is.EquivalentTo(expected), row);
+        }
+
         [Test]
         public void TestNotObject()
         {
