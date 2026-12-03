@@ -31,20 +31,114 @@ namespace GISharp.Lib.GObject
         /// Gets the value as <paramref name="type"/>, which may also be a
         /// native string type for a string (<see cref="Utf8"/> or
         /// <see cref="Filename"/>), which <see cref="Get()"/> returns as
-        /// <see cref="string"/>.
+        /// <see cref="string"/>, or a generic proxy of a generic container
+        /// (e.g. <see cref="PtrArray{T}"/> of a GPtrArray), which
+        /// <see cref="Get()"/> can't choose.
         /// </summary>
+        /// <remarks>
+        /// GLib doesn't know the types of the elements of a container, so
+        /// they must be those of the proxy: e.g. a GPtrArray of objects read
+        /// as a <see cref="PtrArray{T}"/> of <see cref="Utf8"/> is read
+        /// wrongly. Only the size of the elements of a GArray is checked.
+        /// </remarks>
         public object? Get(Type type)
         {
             ArgumentNullException.ThrowIfNull(type);
+            AssertInitialized();
+            if (IsBoxedProxy(ValueGType, type))
+            {
+                CheckElementSize(type);
+                return GetBoxed(type);
+            }
             return ConvertString(Get(), type);
         }
 
+        [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern uint g_array_get_element_size(IntPtr array);
+
+        /// <summary>
+        /// Throws if <paramref name="type"/> is an <see cref="Array{T}"/>
+        /// whose T is not of the size of the elements of the GArray of this
+        /// value, which it would read wrongly, or past its end.
+        /// </summary>
+        void CheckElementSize(Type type)
+        {
+            if (type.GetGenericTypeDefinition() != typeof(Array<>))
+            {
+                // (a PtrArray<T> or HashTable<TKey, TValue> holds pointers,
+                // whose types GLib doesn't know)
+                return;
+            }
+            fixed (Value* value_ = &this)
+            {
+                var array_ = g_value_get_boxed(value_);
+                GMarshal.PopUnhandledException();
+                if (array_ == IntPtr.Zero)
+                {
+                    return;
+                }
+                var elementSize = g_array_get_element_size(array_);
+                var elementType = type.GetGenericArguments()[0];
+                var size = RuntimeHelpers.SizeOf(elementType.TypeHandle);
+                if (elementSize != size)
+                {
+                    throw new InvalidCastException(
+                        $"The GArray has elements of {elementSize} bytes, which can't be read as {type}, of {size} bytes."
+                    );
+                }
+            }
+        }
+
+        /// <summary>
+        /// Whether a value of <paramref name="gtype"/> is read as
+        /// <paramref name="type"/>, a generic proxy of a generic container
+        /// (e.g. <see cref="PtrArray{T}"/>, of any T, of a GPtrArray) that can
+        /// wrap a handle.
+        /// </summary>
+        static bool IsBoxedProxy(GType gtype, Type type) =>
+            gtype.Fundamental == GType.Boxed
+            && type.IsGenericType
+            && boxedProxies.GetOrAdd((gtype, type), static key =>
+                !key.Type.IsAbstract
+                && !key.Type.ContainsGenericParameters
+                && TypeExtensions.TryToType(key.GType, out var managedType)
+                && IsGenericContainer(managedType)
+                && key.Type.IsSubclassOf(managedType)
+                && key.Type.GetConstructor([typeof(IntPtr), typeof(Transfer)]) is not null
+            );
+
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<
+            (GType GType, Type Type),
+            bool
+        > boxedProxies = new();
+
+        /// <summary>
+        /// Whether <paramref name="type"/> is the abstract managed type of a
+        /// generic container, which only a generic proxy of it (as
+        /// <see cref="PtrArray{T}"/>), of the declared T, can wrap.
+        /// </summary>
+        static bool IsGenericContainer(Type type) =>
+            type == typeof(PtrArray)
+            || type == typeof(GISharp.Lib.GLib.Array)
+            || type == typeof(HashTable);
+
         /// <summary>
         /// Converts a string (as returned by <see cref="Get()"/>) to a native
-        /// string type if <paramref name="type"/> is one.
+        /// string type if <paramref name="type"/> is one, and a boxed value
+        /// that has no other managed representation (an
+        /// <see cref="OwnedValue"/>, e.g. a GPtrArray) to
+        /// <paramref name="type"/> if it is a generic proxy of it (e.g.
+        /// <see cref="PtrArray{T}"/>).
         /// </summary>
         internal static object? ConvertString(object? value, Type type)
         {
+            if (
+                value is OwnedValue { IsDisposed: false } owned
+                && IsBoxedProxy(owned.ValueGType, type)
+            )
+            {
+                return owned.Get(type);
+            }
             if (value is string str)
             {
                 if (type == typeof(Utf8))
@@ -69,7 +163,9 @@ namespace GISharp.Lib.GObject
         /// a managed type as its <see cref="int"/> or <see cref="uint"/>
         /// value, a GStrv as a <see cref="string"/> array, and a value that
         /// has no other managed representation (e.g. a boxed type without a
-        /// managed type) as an <see cref="OwnedValue"/> (a copy).
+        /// managed type, or a generic container, as a GPtrArray, which
+        /// <see cref="Get(Type)"/> reads as a <see cref="PtrArray{T}"/>) as
+        /// an <see cref="OwnedValue"/> (a copy).
         /// </remarks>
         public object? Get()
         {
@@ -180,7 +276,11 @@ namespace GISharp.Lib.GObject
         /// converted (checked) to the requested numeric type, e.g.
         /// <c>Get&lt;int&gt;()</c> of a guint, and enums and flags to and
         /// from integers. A string is converted to <see cref="Utf8"/> or
-        /// <see cref="Filename"/> if <typeparamref name="T"/> is one.
+        /// <see cref="Filename"/> if <typeparamref name="T"/> is one. A
+        /// generic container (e.g. a GPtrArray) is read only as a generic
+        /// proxy of it (e.g. <see cref="PtrArray{T}"/>, see
+        /// <see cref="Get(Type)"/>), not as its abstract type or an
+        /// interface.
         /// </remarks>
         /// <exception cref="InvalidCastException">
         /// The value can't be converted to <typeparamref name="T"/>.
@@ -188,7 +288,21 @@ namespace GISharp.Lib.GObject
         /// <exception cref="OverflowException">
         /// The number doesn't fit in <typeparamref name="T"/>.
         /// </exception>
-        public T Get<T>() => ConvertTo<T>(Get(), gType);
+        public T Get<T>()
+        {
+            var value = Get(typeof(T));
+            try
+            {
+                return ConvertTo<T>(value, gType);
+            }
+            catch
+            {
+                // (a copy that isn't returned, e.g. of a generic container
+                // for a type that isn't a generic proxy of it)
+                (value as OwnedValue)?.Dispose();
+                throw;
+            }
+        }
 
         /// <summary>
         /// Converts a value as returned by <see cref="Get()"/> (e.g. of
@@ -258,8 +372,16 @@ namespace GISharp.Lib.GObject
             {
                 // (the message below says more)
             }
+            // (a generic container, e.g. a GPtrArray, is read only as a
+            // generic proxy of it, of the declared T)
+            var hint =
+                value is OwnedValue { IsDisposed: false } owned
+                && TypeExtensions.TryToType(owned.ValueGType, out var managedType)
+                && IsGenericContainer(managedType)
+                    ? $"; read it as a generic {managedType} of the type of its elements (that can wrap a handle)"
+                    : "";
             throw new InvalidCastException(
-                $"The value{of} is a {value.GetType()}, which can't be converted to {typeof(T)}."
+                $"The value{of} is a {value.GetType()}, which can't be converted to {typeof(T)}{hint}."
             );
         }
 
@@ -884,9 +1006,15 @@ namespace GISharp.Lib.GObject
             get
             {
                 AssertType(GType.Boxed);
-                if (!TypeExtensions.TryToType(ValueGType, out var managedType))
+                if (
+                    !TypeExtensions.TryToType(ValueGType, out var managedType)
+                    || IsGenericContainer(managedType)
+                )
                 {
-                    // (no managed type: a copy that keeps the value, or null)
+                    // (no managed type, or that of a generic container, as
+                    // PtrArray, of which only the declared type, as
+                    // PtrArray<T>, can wrap the value: a copy that keeps the
+                    // value, or null)
                     fixed (Value* value_ = &this)
                     {
                         var boxed_ = g_value_get_boxed(value_);
@@ -900,7 +1028,7 @@ namespace GISharp.Lib.GObject
                 }
                 if (!managedType.IsValueType)
                 {
-                    return Boxed;
+                    return GetBoxed(managedType);
                 }
                 fixed (Value* value_ = &this)
                 {
@@ -1054,6 +1182,38 @@ namespace GISharp.Lib.GObject
             }
         }
 
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern void g_boxed_free(GType boxedType, IntPtr boxed);
+
+        /// <summary>
+        /// Gets the contents of a %G_TYPE_BOXED derived #GValue, wrapped in
+        /// <paramref name="managedType"/>.
+        /// </summary>
+        Boxed? GetBoxed(Type managedType)
+        {
+            AssertType(GType.Boxed);
+            fixed (Value* value_ = &this)
+            {
+                var ret_ = g_value_dup_boxed(value_);
+                GMarshal.PopUnhandledException();
+                try
+                {
+                    return (Boxed?)Opaque.GetInstance(managedType, ret_, Transfer.Full);
+                }
+                catch
+                {
+                    // (the copy that nothing took, e.g. if the static
+                    // constructor of PtrArray<T> threw)
+                    if (ret_ != IntPtr.Zero)
+                    {
+                        g_boxed_free(ValueGType, ret_);
+                        GMarshal.PopUnhandledException();
+                    }
+                    throw;
+                }
+            }
+        }
+
         /// <summary>
         /// Get the contents of a %G_TYPE_BOXED derived #GValue.
         /// </summary>
@@ -1063,12 +1223,23 @@ namespace GISharp.Lib.GObject
             {
                 AssertType(GType.Boxed);
                 var managedType = ValueGType.ToType();
-                fixed (Value* value_ = &this)
+                if (IsGenericContainer(managedType))
                 {
-                    var ret_ = g_value_dup_boxed(value_);
-                    GMarshal.PopUnhandledException();
-                    return (Boxed?)Opaque.GetInstance(managedType, ret_, Transfer.Full);
+                    fixed (Value* value_ = &this)
+                    {
+                        // (none: null, as Get() of it)
+                        var boxed_ = g_value_get_boxed(value_);
+                        GMarshal.PopUnhandledException();
+                        if (boxed_ == IntPtr.Zero)
+                        {
+                            return null;
+                        }
+                    }
+                    throw new InvalidCastException(
+                        $"A value of {ValueGType.Name} is read only as a generic {managedType} of the type of its elements (see Get(Type))."
+                    );
                 }
+                return GetBoxed(managedType);
             }
             set
             {

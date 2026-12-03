@@ -5,6 +5,7 @@ using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using GISharp.Lib.GIRepository;
+using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
 using NUnit.Framework;
@@ -431,6 +432,45 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestGenericBoxedPropertyAndSignal()
+        {
+            // a GPtrArray is read as the declared PtrArray<T> of a property or
+            // a signal parameter, whichever PtrArray<T> was registered last
+            using var obj = TestPtrArrayObject.New();
+            using var array = new PtrArray<Utf8> { new Utf8("x") };
+            _ = typeof(PtrArray<TestPtrArrayObject>).ToGType();
+
+            obj.SetProperty("array", array);
+            Assert.That(obj.Array, Has.Count.EqualTo(1));
+            using var got = obj.GetProperty<PtrArray<Utf8>>("array");
+            Assert.That(got[0].ToString(), Is.EqualTo("x"));
+
+            // (by reflection, of a class without the generated code)
+            using var reflected = Object.CreateInstance<TestReflectionPropertyObject>();
+            reflected.SetProperty("array", array);
+            Assert.That(reflected.Array, Has.Count.EqualTo(1));
+            using var gotReflected = reflected.GetProperty<PtrArray<Utf8>>("array");
+            Assert.That(gotReflected, Has.Count.EqualTo(1));
+
+            PtrArray<Utf8>? arg = null;
+            obj.ArrayHappened += x => arg = x;
+            obj.Emit(Signal.Lookup<TestPtrArrayObject>(nameof(obj.ArrayHappened)), default, array);
+            Assert.That(arg, Has.Count.EqualTo(1));
+        }
+
+        [GType]
+        sealed partial class TestPtrArrayObject : Object
+        {
+            public static TestPtrArrayObject New() => CreateInstance<TestPtrArrayObject>();
+
+            [GProperty("array")]
+            public PtrArray<Utf8>? Array { get; set; }
+
+            [GSignal]
+            public event Action<PtrArray<Utf8>>? ArrayHappened;
+        }
+
+        [Test]
         public void TestUtf8AndFilenamePropertiesByReflection()
         {
             // (as above, of a class without the generated code)
@@ -455,6 +495,9 @@ namespace GISharp.Test.GObject
 
             [GProperty("filename")]
             public Filename? Filename { get; set; }
+
+            [GProperty("array")]
+            public PtrArray<Utf8>? Array { get; set; }
 
             public TestReflectionPropertyObject(IntPtr handle, Transfer ownership)
                 : base(handle, ownership) { }

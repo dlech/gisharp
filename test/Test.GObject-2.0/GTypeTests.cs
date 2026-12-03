@@ -360,6 +360,145 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestGenericBoxedProxyKeepsTheManagedTypeOfItsGType()
+        {
+            // each PtrArray<T> (Array<T>, HashTable<TKey, TValue>) maps to the
+            // GType, which keeps its own managed type (not the last one
+            // registered)
+            var gtype = typeof(PtrArray).ToGType();
+            Assert.That(typeof(PtrArray<Utf8>).ToGType(), Is.EqualTo(gtype));
+            Assert.That(typeof(PtrArray<TestGenericSubclass<int>>).ToGType(), Is.EqualTo(gtype));
+            Assert.That(gtype.ToType(), Is.EqualTo(typeof(PtrArray)));
+
+            var arrayGType = typeof(GISharp.Lib.GLib.Array).ToGType();
+            Assert.That(typeof(GISharp.Lib.GLib.Array<int>).ToGType(), Is.EqualTo(arrayGType));
+            Assert.That(typeof(GISharp.Lib.GLib.Array<long>).ToGType(), Is.EqualTo(arrayGType));
+            Assert.That(arrayGType.ToType(), Is.EqualTo(typeof(GISharp.Lib.GLib.Array)));
+
+            var hashTableGType = typeof(HashTable).ToGType();
+            Assert.That(typeof(HashTable<Utf8, Utf8>).ToGType(), Is.EqualTo(hashTableGType));
+            Assert.That(
+                typeof(HashTable<Utf8, TestGenericSubclass<int>>).ToGType(),
+                Is.EqualTo(hashTableGType)
+            );
+            Assert.That(hashTableGType.ToType(), Is.EqualTo(typeof(HashTable)));
+        }
+
+        [Test]
+        public void TestGenericBoxedProxyInValue()
+        {
+            // a value is read as the declared type, whichever PtrArray<T> was
+            // registered last
+            using var array = new PtrArray<Utf8> { new Utf8("x") };
+            var value = new Value(typeof(PtrArray<Utf8>).ToGType());
+            try
+            {
+                value.Set(array);
+                _ = typeof(PtrArray<TestGenericSubclass<int>>).ToGType();
+                using var got = value.Get<PtrArray<Utf8>>();
+                Assert.That(got, Has.Count.EqualTo(1));
+                Assert.That(got[0].ToString(), Is.EqualTo("x"));
+                // (as by reflection, of a property's type)
+                var type = typeof(PtrArray<Utf8>);
+                using var gotByType = (PtrArray<Utf8>)value.Get(type)!;
+                Assert.That(gotByType, Has.Count.EqualTo(1));
+                // (without a declared type, it has no other managed
+                // representation: PtrArray is abstract)
+                using var owned = (OwnedValue)value.Get()!;
+                using var gotOwned = owned.Get<PtrArray<Utf8>>();
+                Assert.That(gotOwned, Has.Count.EqualTo(1));
+                using var converted = Value.ConvertTo<PtrArray<Utf8>>(owned);
+                Assert.That(converted, Has.Count.EqualTo(1));
+                // (not a proxy that can wrap a handle, nor the abstract type)
+                Assert.That(
+                    () => value.Get<WeakPtrArray<Utf8>>(),
+                    Throws.TypeOf<InvalidCastException>()
+                );
+                Assert.That(
+                    () => value.Get<PtrArray>(),
+                    Throws
+                        .TypeOf<InvalidCastException>()
+                        .With.Message.Contains("read it as a generic")
+                );
+                Assert.That(() => (Boxed?)value, Throws.TypeOf<InvalidCastException>());
+                // (not initialized: as before, not a lookup of no GType)
+                Assert.That(
+                    () => (Boxed?)default(Value),
+                    Throws
+                        .TypeOf<InvalidCastException>()
+                        .With.InnerException.TypeOf<InvalidOperationException>()
+                );
+                // (none: null, as Get() of it)
+                var none = new Value(typeof(PtrArray).ToGType());
+                Assert.That((Boxed?)none, Is.Null);
+                none.Unset();
+                // (a disposed copy is not a GPtrArray any more)
+                var disposed = (OwnedValue)value.Get()!;
+                disposed.Dispose();
+                Assert.That(
+                    () => Value.ConvertTo<PtrArray<Utf8>>(disposed),
+                    Throws.TypeOf<InvalidCastException>()
+                );
+                var open = typeof(PtrArray<>);
+                using var notOpen = (OwnedValue)value.Get(open)!;
+            }
+            finally
+            {
+                value.Unset();
+            }
+        }
+
+        [Test]
+        public void TestGenericArrayOfOtherElementSizeInValue()
+        {
+            // (an Array<T> of the wrong T would read past the end of the GArray)
+            using var array = new GISharp.Lib.GLib.Array<int> { 1, 2 };
+            var value = new Value(typeof(GISharp.Lib.GLib.Array<int>).ToGType());
+            try
+            {
+                value.Set(array);
+                Assert.That(
+                    () => value.Get<GISharp.Lib.GLib.Array<long>>(),
+                    Throws.TypeOf<InvalidCastException>().With.Message.Contains("4 bytes")
+                );
+                using var got = value.Get<GISharp.Lib.GLib.Array<int>>();
+                Assert.That(got.Data.ToArray(), Is.EqualTo(new[] { 1, 2 }));
+            }
+            finally
+            {
+                value.Unset();
+            }
+        }
+
+        [Test]
+        public void TestAbstractBoxedTypeWithTypeResolverInValue()
+        {
+            // (an abstract boxed type with a type resolver, as GIBaseInfo, is
+            // read as its subclass, unlike a generic container)
+            var info = GISharp.Lib.GIRepository.Repository.Default.FindByGtype(
+                typeof(GISharp.Lib.GObject.Object).ToGType()
+            );
+            var value = new Value(typeof(GISharp.Lib.GIRepository.BaseInfo).ToGType());
+            try
+            {
+                value.Set(info);
+                Assert.That(value.Get(), Is.InstanceOf<GISharp.Lib.GIRepository.ObjectInfo>());
+                Assert.That(
+                    value.Get<GISharp.Lib.GIRepository.BaseInfo>(),
+                    Is.InstanceOf<GISharp.Lib.GIRepository.ObjectInfo>()
+                );
+                Assert.That(
+                    value.Get<GISharp.Lib.GIRepository.ObjectInfo>(),
+                    Is.InstanceOf<GISharp.Lib.GIRepository.ObjectInfo>()
+                );
+            }
+            finally
+            {
+                value.Unset();
+            }
+        }
+
+        [Test]
         public void TestGenericSubclassOfProxyKeepsTheManagedTypeOfItsGType()
         {
             var gtype = typeof(InitiallyUnowned).ToGType();
