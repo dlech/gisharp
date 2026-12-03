@@ -450,8 +450,9 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestPrimaryConstructorAbstract()
         {
-            // (a warning: GLib creates no object of an abstract class anyway)
-            var (_, diagnostics) = Run(
+            // (an error too: a subclass gets no constructor for a handle,
+            // so GLib can't create an object of it)
+            var (source, diagnostics) = Run(
                 """
                 using GISharp.Lib.GObject;
                 using GISharp.Runtime;
@@ -461,10 +462,25 @@ namespace GISharp.Test.Analyzers
                 {
                     public int X { get; } = x;
                 }
+
+                [GType]
+                sealed partial class C : P
+                {
+                    public C() : base(1) { }
+                }
                 """
             );
-            Assert.That(diagnostics.Select(x => x.Id), Is.EquivalentTo(new[] { "GI1004" }));
-            Assert.That(diagnostics[0].Severity, Is.EqualTo(DiagnosticSeverity.Warning));
+            Assert.That(
+                diagnostics.Select(x => (x.Id, x.Severity)),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        ("GI1004", DiagnosticSeverity.Error),
+                        ("GI1003", DiagnosticSeverity.Warning),
+                    }
+                )
+            );
+            Assert.That(Strip(source), Does.Not.Contain(Strip("C(global::System.IntPtr handle")));
         }
 
         [Test]

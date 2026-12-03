@@ -68,7 +68,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor PrimaryConstructor = new(
             "GI1004",
             "A class defined in C# with [GType] must not have a primary constructor",
-            "The class '{0}' has a primary constructor, which every other constructor must call: its constructors are not generated, and GLib can't create an object of it, as GtkBuilder does",
+            "The class '{0}' has a primary constructor, which every other constructor must call: its constructors are not generated, and GLib can't create an object of it or of a subclass, as GtkBuilder does",
             "Usage",
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -408,15 +408,12 @@ namespace GISharp.Analyzers
             var primary = HasPrimaryConstructor(type);
             if (primary)
             {
-                // (a warning for an abstract class, of which GLib creates
-                // no object anyway)
+                // (also for an abstract class: without its constructors, a
+                // subclass has none for a handle either)
                 diagnostics?.Add(
                     Diagnostic.Create(
                         PrimaryConstructor,
                         type.Locations.FirstOrDefault(),
-                        type.IsAbstract ? DiagnosticSeverity.Warning : DiagnosticSeverity.Error,
-                        additionalLocations: null,
-                        properties: null,
                         type.Name
                     )
                 );
