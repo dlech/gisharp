@@ -30,8 +30,10 @@ namespace GISharp.Test.Analyzers
 
         // (and the diagnostics of GTypeRulesAnalyzer, which these tests leave
         // out: e.g. their classes have names too short for a GType name)
-        internal static (string Source, Diagnostic[] Diagnostics) RunWithRules(string source) =>
-            Run(source, false, LanguageVersion.Latest, [], rules: true);
+        internal static (string Source, Diagnostic[] Diagnostics) RunWithRules(
+            string source,
+            params string[] files
+        ) => Run(source, false, LanguageVersion.Latest, [], rules: true, files);
 
         // (of a language version)
         static (string Source, Diagnostic[] Diagnostics) Run(
@@ -39,22 +41,26 @@ namespace GISharp.Test.Analyzers
             bool documentation,
             LanguageVersion version,
             MetadataReference[] more,
-            bool rules = false
+            bool rules = false,
+            string[]? files = null
         )
         {
+            files ??= [];
+            var options = new CSharpParseOptions(
+                version,
+                documentation ? DocumentationMode.Diagnose : DocumentationMode.Parse
+            );
             // (the framework and GISharp, which this project references)
             var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
                 .Split(Path.PathSeparator)
                 .Select(x => MetadataReference.CreateFromFile(x));
             var compilation = CSharpCompilation.Create(
                 "Test",
+                // (and more files, each a tree of its own)
                 [
-                    CSharpSyntaxTree.ParseText(
-                        source,
-                        new CSharpParseOptions(
-                            version,
-                            documentation ? DocumentationMode.Diagnose : DocumentationMode.Parse
-                        )
+                    CSharpSyntaxTree.ParseText(source, options),
+                    .. files.Select(
+                        (x, i) => CSharpSyntaxTree.ParseText(x, options, path: $"File{i}.cs")
                     ),
                 ],
                 references.Concat(more),
@@ -74,7 +80,10 @@ namespace GISharp.Test.Analyzers
                     out var output,
                     out var diagnostics
                 );
-            var generated = string.Join("\n", output.SyntaxTrees.Skip(1).Select(x => x.ToString()));
+            var generated = string.Join(
+                "\n",
+                output.SyntaxTrees.Skip(1 + files.Length).Select(x => x.ToString())
+            );
             // (and of GTypeClassAnalyzer, which reports the generator's)
             DiagnosticAnalyzer[] analyzers = rules
                 ? [new GTypeClassAnalyzer(), new GTypeRulesAnalyzer(), new ObjectUsageAnalyzer()]

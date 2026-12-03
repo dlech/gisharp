@@ -52,6 +52,16 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        // (GI1102 of the constructor for a handle)
+        internal static readonly DiagnosticDescriptor HandleConstructorNotWrapping = new(
+            "GI1102",
+            "The constructor for a handle of a class registered in C# must chain to the parent's constructor for a handle",
+            "This constructor of '{0}' for a handle chains to '{1}', not to the parent's constructor for a handle with its handle: it is to wrap the handle of an object that exists (GLib makes the proxy of an object of '{0}' by a public one, or of a subclass by the subclass's, which chains to it), and another constructor creates another object, or wraps none; {2}",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor InvalidGTypeName = new(
             "GI1103",
             "A GType name must be valid",
@@ -247,6 +257,7 @@ namespace GISharp.Analyzers
             NoGType,
             WrongBaseConstructor,
             WrappingConstructor,
+            HandleConstructorNotWrapping,
             InvalidGTypeName,
             DuplicateGTypeName,
             EnumType,
@@ -325,6 +336,15 @@ namespace GISharp.Analyzers
             // (from a subclass)
             public bool IsAccessible(ISymbol symbol, INamedTypeSymbol within) =>
                 compilation.IsSymbolAccessibleWithin(symbol, within);
+
+            // (of a tree of the compilation, to follow a constructor's
+            // initializer in any; none of one in another assembly)
+            public SemanticModel? ModelOf(SyntaxTree tree) =>
+                compilation.ContainsSyntaxTree(tree)
+                    ? models.GetOrAdd(tree, x => compilation.GetSemanticModel(x))
+                    : null;
+
+            readonly ConcurrentDictionary<SyntaxTree, SemanticModel> models = new();
 
             public readonly INamedTypeSymbol? Boxed = compilation.GetTypeByMetadataName(
                 "GISharp.Runtime.Boxed"
@@ -488,6 +508,13 @@ namespace GISharp.Analyzers
                 if (
                     !inherited && NeedsGType(type, c)
                     || !(inherited && type.IsAbstract)
+                        // (an inherited primary constructor for a handle gets
+                        // GI1102 instead, as an explicit one)
+                        && !(
+                            inherited
+                            && IsPrimaryHandleConstructor(type)
+                            && HasParentHandleConstructor(type, c, ctx.CancellationToken)
+                        )
                         && ImplicitBaseConstructor(type, c) is IMethodSymbol target
                         && (CreatesObject(target, c) || c.IsObjectConstructor(target))
                 )
@@ -819,16 +846,121 @@ namespace GISharp.Analyzers
             return implicitBase ? ParameterlessConstructor(type, c) : null;
         }
 
-        // (of its parent, that base() calls)
-        static IMethodSymbol? ParameterlessConstructor(INamedTypeSymbol type, Context c)
-        {
-            var accessible = type.BaseType?.InstanceConstructors.Where(x =>
-                c.IsAccessible(x, type)
-            );
-            return accessible?.FirstOrDefault(x => x.Parameters.Length == 0)
-                ?? accessible?.FirstOrDefault(x =>
-                    x.Parameters.All(p => p.IsOptional || p.IsParams)
+        // (whether a parent's constructor wraps the handle that it is passed:
+        // the one for a handle, or one that takes a handle and more,
+        // (IntPtr, Transfer, ...), that chains to one that does with a
+        // handle, followed in the compilation, else taken to;
+        // it gets GI1102 of its own, of a class registered in C#)
+        static bool WrapsHandle(
+            IMethodSymbol constructor,
+            Context c,
+            System.Threading.CancellationToken cancellationToken,
+            int depth = 0
+        ) =>
+            GTypeClassGenerator.IsHandleConstructor(constructor)
+            || TakesHandleAndMore(constructor)
+                && (
+                    depth > 16
+                    // (a chain that passes no handle wraps none, to its own
+                    // constructor for a handle too)
+                    || ChainedParentConstructor(constructor, c, cancellationToken, out var noHandle)
+                        is var next
+                        && !noHandle
+                        && (next is null || WrapsHandle(next, c, cancellationToken, depth + 1))
                 );
+
+        // (whether the parent has a constructor that wraps a handle that
+        // the class can chain to)
+        static bool HasParentHandleConstructor(
+            INamedTypeSymbol type,
+            Context c,
+            System.Threading.CancellationToken cancellationToken
+        ) => ParentWrappingConstructor(type, c, cancellationToken) is not null;
+
+        // (the parent's constructor that wraps a handle that the class can
+        // chain to: the one for a handle, or else one that takes a handle and
+        // more that wraps it, of default values first)
+        static IMethodSymbol? ParentWrappingConstructor(
+            INamedTypeSymbol type,
+            Context c,
+            System.Threading.CancellationToken cancellationToken
+        ) =>
+            type
+                .BaseType?.InstanceConstructors.Where(x =>
+                    c.IsAccessible(x, type)
+                    && (
+                        GTypeClassGenerator.IsHandleConstructor(x)
+                        || TakesHandleAndMore(x) && WrapsHandle(x, c, cancellationToken)
+                    )
+                )
+                .OrderBy(x =>
+                    GTypeClassGenerator.IsHandleConstructor(x) ? 0
+                    : OfDefaultValues(x) ? 1
+                    : 2
+                )
+                .FirstOrDefault();
+
+        // (whether base(handle, ownership) can call it: its parameters after
+        // the handle and ownership have default values)
+        static bool OfDefaultValues(IMethodSymbol constructor) =>
+            constructor.Parameters.Skip(2).All(p => p.IsOptional || p.IsParams);
+
+        static bool TakesHandleAndMore(IMethodSymbol constructor) =>
+            constructor.Parameters.Length > 2
+            && constructor.Parameters[0].Type.SpecialType == SpecialType.System_IntPtr
+            && constructor.Parameters[1].Type.ToDisplayString() == "GISharp.Runtime.Transfer";
+
+        // (whether its primary constructor is the one for a handle)
+        static bool IsPrimaryHandleConstructor(INamedTypeSymbol type) =>
+            type.InstanceConstructors.FirstOrDefault(x =>
+                x.DeclaringSyntaxReferences.Any(r => r.GetSyntax() is TypeDeclarationSyntax)
+            )
+                is IMethodSymbol primary
+            && GTypeClassGenerator.IsHandleConstructor(primary);
+
+        // (of its parent, that base() calls)
+        static IMethodSymbol? ParameterlessConstructor(INamedTypeSymbol type, Context c) =>
+            CallableWithoutArguments(
+                type.BaseType?.InstanceConstructors.Where(x => c.IsAccessible(x, type))
+            );
+
+        // (of constructors, the one that C# calls without arguments: of
+        // those of the highest [OverloadResolutionPriority], one without
+        // parameters, or else one whose parameters all have default values,
+        // or else one with a params array, in its expanded form, of no
+        // default values first)
+        static IMethodSymbol? CallableWithoutArguments(IEnumerable<IMethodSymbol>? constructors)
+        {
+            var callable = constructors
+                ?.Where(x => x.Parameters.All(p => p.IsOptional || p.IsParams))
+                .ToList();
+            if (callable is null || callable.Count == 0)
+            {
+                return null;
+            }
+            var priority = callable.Max(Priority);
+            return callable
+                .Where(x => Priority(x) == priority)
+                .OrderBy(x =>
+                    x.Parameters.Length == 0 ? 0
+                    : x.Parameters.All(p => p.IsOptional) ? 1
+                    : x.Parameters.All(p => p.IsParams) ? 2
+                    : 3
+                )
+                .FirstOrDefault();
+
+            static int Priority(IMethodSymbol constructor) =>
+                constructor
+                    .GetAttributes()
+                    .FirstOrDefault(x =>
+                        x.AttributeClass?.ToDisplayString()
+                        == "System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute"
+                    )
+                    ?.ConstructorArguments.FirstOrDefault()
+                    .Value
+                    is int x
+                    ? x
+                    : 0;
         }
 
         static void AnalyzeImplicitConstructor(
@@ -848,6 +980,23 @@ namespace GISharp.Analyzers
             {
                 return;
             }
+            // (a primary constructor for a handle, whose base() passes no
+            // handle: the other constructors chain to it)
+            if (
+                IsPrimaryHandleConstructor(type)
+                && HasParentHandleConstructor(type, c, ctx.CancellationToken)
+            )
+            {
+                ReportNotWrapping(
+                    ctx.ReportDiagnostic,
+                    c,
+                    type.Locations[0],
+                    type,
+                    target,
+                    ctx.CancellationToken
+                );
+                return;
+            }
             if (GTypeClassGenerator.IsHandleConstructor(target))
             {
                 // (only a subclass calls the implicit or primary constructor of an
@@ -861,7 +1010,7 @@ namespace GISharp.Analyzers
                     needsGType: inherited && !type.IsAbstract
                 );
             }
-            else if (!inherited && !IsAllowed(target, c, fromHandle: false))
+            else if (!inherited && !CreatesObject(target, c))
             {
                 ctx.ReportDiagnostic(
                     Diagnostic.Create(
@@ -872,6 +1021,55 @@ namespace GISharp.Analyzers
                     )
                 );
             }
+        }
+
+        // GI1102 of a constructor for a handle that doesn't chain to the
+        // parent's, with its handle (whatever its access: one that GLib
+        // doesn't call, by C#, wraps no handle either); none of a class
+        // whose GType can't be registered by its type arguments, of which
+        // GLib makes no proxies
+        static void ReportNotWrapping(
+            System.Action<Diagnostic> report,
+            Context c,
+            Location location,
+            INamedTypeSymbol type,
+            IMethodSymbol target,
+            System.Threading.CancellationToken cancellationToken
+        )
+        {
+            if (!CanRegister(type, c, byTypeArguments: true))
+            {
+                return;
+            }
+            // (to the parent's that wraps a handle: by base(handle,
+            // ownership), or by its name, of more parameters without default
+            // values)
+            var wrapping = ParentWrappingConstructor(type, c, cancellationToken);
+            var chain =
+                wrapping is null
+                || GTypeClassGenerator.IsHandleConstructor(wrapping)
+                || OfDefaultValues(wrapping)
+                    ? "chain to base(handle, ownership)"
+                    : $"chain to '{wrapping.ToDisplayString()}' with its handle, as base(handle, ownership, ...)";
+            // (of a class with a primary constructor, which every other
+            // constructor must call, by this(), not base(): to it, if it
+            // wraps a handle, else none)
+            var primary = type.InstanceConstructors.FirstOrDefault(x =>
+                !GTypeClassGenerator.IsHandleConstructor(x)
+                && x.DeclaringSyntaxReferences.Any(r => r.GetSyntax() is TypeDeclarationSyntax)
+            );
+            report(
+                Diagnostic.Create(
+                    HandleConstructorNotWrapping,
+                    location,
+                    type.Name,
+                    target.ToDisplayString(),
+                    primary is null ? chain
+                        : TakesHandleAndMore(primary) && WrapsHandle(primary, c, cancellationToken)
+                            ? "chain to the primary constructor with its handle, as this(handle, ownership, ...)"
+                        : $"declare no primary constructor, which every other constructor must call, and {chain}"
+                )
+            );
         }
 
         // GI1102 of a constructor that chains to one for a handle, with the
@@ -974,6 +1172,11 @@ namespace GISharp.Analyzers
             }
             IMethodSymbol? target;
             Location location;
+            // (of a base() that passes no handle: to a parent's constructor
+            // for a handle with a default value of it, implicitly or not)
+            bool defaultArguments;
+            // (of a this() that passes no handle to one that takes one)
+            var defaultHandle = false;
             if (
                 body.Initializer is IExpressionStatementOperation
                 {
@@ -982,6 +1185,13 @@ namespace GISharp.Analyzers
             )
             {
                 target = invocation.TargetMethod;
+                defaultArguments = invocation.Arguments.Any(x =>
+                    x.ArgumentKind == ArgumentKind.DefaultValue && x.Parameter?.Ordinal == 0
+                );
+                defaultHandle = invocation.Arguments.Any(x =>
+                    x.ArgumentKind == ArgumentKind.DefaultValue
+                    && x.Parameter is { Ordinal: 0, Type.SpecialType: SpecialType.System_IntPtr }
+                );
                 location = invocation.IsImplicit
                     ? constructor.Locations[0]
                     : invocation.Syntax.GetLocation();
@@ -993,6 +1203,7 @@ namespace GISharp.Analyzers
             {
                 // (an implicit base())
                 target = ParameterlessConstructor(type, c);
+                defaultArguments = true;
                 location = constructor.Locations[0];
             }
             else
@@ -1003,6 +1214,14 @@ namespace GISharp.Analyzers
             {
                 return;
             }
+            var isHandleConstructor = GTypeClassGenerator.IsHandleConstructor(constructor);
+            // (to the parent's constructor for a handle, with a handle, or
+            // to one that takes a handle and more)
+            var wraps = !defaultArguments && WrapsHandle(target, c, ctx.CancellationToken);
+            // (none, of a class whose parent has no constructor for a handle
+            // that it can chain to, which none can wrap: as before)
+            var canWrap =
+                isHandleConstructor && HasParentHandleConstructor(type, c, ctx.CancellationToken);
             if (SymbolEqualityComparer.Default.Equals(target.ContainingType, type))
             {
                 // (this(): to its own constructor for a handle, from another
@@ -1024,6 +1243,36 @@ namespace GISharp.Analyzers
                         needsGType: attribute is null && NeedsOwnGType(type, constructor)
                     );
                 }
+                // (from its own for a handle, to another one that doesn't
+                // chain to the parent's for a handle with a handle: it
+                // creates an object, or none; followed in any tree of the
+                // compilation, the generator's too; one that chains to the
+                // parent's for a handle gets GI1102 of its own, the values of
+                // its arguments not followed)
+                else if (
+                    isHandleConstructor
+                    && !GTypeClassGenerator.IsHandleConstructor(target)
+                    && (attribute is not null || c.InheritedGType(type) is not null)
+                    && canWrap
+                    && ChainedParentConstructor(target, c, ctx.CancellationToken, out var noHandle)
+                        is IMethodSymbol chained
+                    // (or that passes it no handle, as base() to one for a
+                    // handle with a default value of it, or this() to one of
+                    // its own that takes a handle)
+                    && (
+                        defaultHandle || noHandle || !WrapsHandle(chained, c, ctx.CancellationToken)
+                    )
+                )
+                {
+                    ReportNotWrapping(
+                        ctx.ReportDiagnostic,
+                        c,
+                        location,
+                        type,
+                        target,
+                        ctx.CancellationToken
+                    );
+                }
                 // (to a protected one, which creates an object of the class:
                 // Object(PropertyValues) refuses a class without [GType] of
                 // its own, AnalyzeConstructor() of the protected one doesn't)
@@ -1034,11 +1283,7 @@ namespace GISharp.Analyzers
                     && IsSubclassOnly(target)
                     && !GTypeClassGenerator.IsHandleConstructor(target)
                     && c.InheritedGType(type) is not null
-                    && ChainedParentConstructor(
-                        target,
-                        ctx.Operation.SemanticModel,
-                        ctx.CancellationToken
-                    )
+                    && ChainedParentConstructor(target, c, ctx.CancellationToken, out _)
                         is IMethodSymbol next
                     && (CreatesObject(next, c) || c.IsObjectConstructor(next))
                 )
@@ -1050,7 +1295,29 @@ namespace GISharp.Analyzers
             if (
                 attribute is null
                 && c.InheritedGType(type) is not null
-                && !GTypeClassGenerator.IsHandleConstructor(constructor)
+                && isHandleConstructor
+                && canWrap
+            )
+            {
+                // (the one for a handle, of a class registered by a parent's
+                // [GType], whose proxies GLib makes by it)
+                if (!wraps)
+                {
+                    ReportNotWrapping(
+                        ctx.ReportDiagnostic,
+                        c,
+                        location,
+                        type,
+                        target,
+                        ctx.CancellationToken
+                    );
+                }
+                return;
+            }
+            if (
+                attribute is null
+                && c.InheritedGType(type) is not null
+                && !isHandleConstructor
                 && GTypeClassGenerator.IsHandleConstructor(target)
             )
             {
@@ -1086,7 +1353,22 @@ namespace GISharp.Analyzers
                 }
                 return;
             }
-            if (IsAllowed(target, c, GTypeClassGenerator.IsHandleConstructor(constructor)))
+            if (isHandleConstructor && canWrap)
+            {
+                if (!wraps)
+                {
+                    ReportNotWrapping(
+                        ctx.ReportDiagnostic,
+                        c,
+                        location,
+                        type,
+                        target,
+                        ctx.CancellationToken
+                    );
+                }
+                return;
+            }
+            if (CreatesObject(target, c))
             {
                 return;
             }
@@ -1110,20 +1392,31 @@ namespace GISharp.Analyzers
             }
         }
 
-        // the constructor that a constructor's initializer chains to (in the
-        // tree of the semantic model only)
+        // the constructor that a constructor's initializer chains to (of
+        // the compilation's trees only), and whether it passes it no
+        // handle: the default value of one, (IntPtr = 0, ...)
         static IMethodSymbol? ChainedConstructor(
             IMethodSymbol constructor,
-            SemanticModel? model,
-            System.Threading.CancellationToken cancellationToken
+            Context c,
+            System.Threading.CancellationToken cancellationToken,
+            out bool noHandle
         )
         {
-            foreach (var reference in constructor.DeclaringSyntaxReferences)
+            noHandle = false;
+            // (of a partial constructor, the implementation has the initializer)
+            var implementation = constructor.PartialImplementationPart ?? constructor;
+            foreach (var reference in implementation.DeclaringSyntaxReferences)
             {
+                var model = c.ModelOf(reference.SyntaxTree);
                 if (
                     model is not null
-                    && reference.SyntaxTree == model.SyntaxTree
-                    && reference.GetSyntax(cancellationToken) is ConstructorDeclarationSyntax syntax
+                    // (or a primary constructor, of its type's declaration)
+                    && reference.GetSyntax(cancellationToken)
+                        is (
+                                ConstructorDeclarationSyntax
+                                or TypeDeclarationSyntax { ParameterList: not null }
+                            )
+                            and var syntax
                     && model.GetOperation(syntax, cancellationToken)
                         is IConstructorBodyOperation
                         {
@@ -1134,24 +1427,52 @@ namespace GISharp.Analyzers
                         }
                 )
                 {
+                    noHandle = invocation.Arguments.Any(x =>
+                        x.ArgumentKind == ArgumentKind.DefaultValue
+                        && x.Parameter
+                            is { Ordinal: 0, Type.SpecialType: SpecialType.System_IntPtr }
+                    );
                     return invocation.TargetMethod;
+                }
+                // (a primary constructor with an implicit base(): the
+                // parent's that it can call without arguments)
+                if (
+                    model is not null
+                    && reference.GetSyntax(cancellationToken)
+                        is TypeDeclarationSyntax { ParameterList: not null, BaseList: var baseList }
+                    && baseList?.Types.FirstOrDefault() is not PrimaryConstructorBaseTypeSyntax
+                )
+                {
+                    var target = CallableWithoutArguments(
+                        implementation.ContainingType.BaseType?.InstanceConstructors.Where(x =>
+                            c.IsAccessible(x, implementation.ContainingType)
+                        )
+                    );
+                    noHandle =
+                        target?.Parameters.FirstOrDefault()?.Type.SpecialType
+                        == SpecialType.System_IntPtr;
+                    return target;
                 }
             }
             return null;
         }
 
         // the parent's constructor that a constructor chains to, through
-        // this() to others of the class, not to the one for a handle
+        // this() to others of the class, not to the one for a handle, and
+        // whether a step passes no handle
         static IMethodSymbol? ChainedParentConstructor(
             IMethodSymbol constructor,
-            SemanticModel? model,
-            System.Threading.CancellationToken cancellationToken
+            Context c,
+            System.Threading.CancellationToken cancellationToken,
+            out bool noHandle
         )
         {
+            noHandle = false;
             var next = constructor;
             for (var i = 0; i < 16; i++)
             {
-                next = ChainedConstructor(next, model, cancellationToken);
+                next = ChainedConstructor(next, c, cancellationToken, out var none);
+                noHandle |= none;
                 if (
                     next is null
                     || GTypeClassGenerator.IsHandleConstructor(next)
@@ -1204,15 +1525,6 @@ namespace GISharp.Analyzers
             constructor.DeclaredAccessibility
                 is Accessibility.Protected
                     or Accessibility.ProtectedAndInternal;
-
-        // a parent's constructor that a class defined in C# can chain to: one
-        // that creates an object of the class's GType, or the one for a
-        // handle from the class's own (another one would wrap a handle of an
-        // object of the parent's GType, which Object(IntPtr, Transfer)
-        // refuses)
-        static bool IsAllowed(IMethodSymbol constructor, Context c, bool fromHandle) =>
-            fromHandle && GTypeClassGenerator.IsHandleConstructor(constructor)
-            || CreatesObject(constructor, c);
 
         // a parent's constructor that creates an object of the GType of the
         // C# object: the one for PropertyValues, one for ConstructProperties
