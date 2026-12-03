@@ -2586,5 +2586,152 @@ namespace GISharp.Test.Analyzers
             Assert.That(source, Does.Contain("\"my-prop\""));
             Assert.That(source, Does.Not.Contain("my_prop"));
         }
+
+        // The GObject properties of a class defined in C# that implement a
+        // property of an interface with [GProperty], by the cases of D's
+        // generated TrySetGProperty(): by the interface property that
+        // ObjectClass registers D's by (TryGetMatchingInterfacePropertyInfo():
+        // the first with [GProperty], by Type.GetInterfaceMap(), which has a
+        // class's override of its parent's implementation, in the order of
+        // the interfaces). IBar is a GType interface (a proxy) and IFoo a
+        // plain interface, each with P with [GProperty]; IQux a plain one
+        // with P without. (GLib has no property "foo-p" to override: a class
+        // that implements IFoo.P by it fails to register.)
+        //
+        // | class                                            | cases of D | why |
+        // |--------------------------------------------------|------------|-----|
+        // | D : IBar, P                                      | bar-p      | implements IBar.P |
+        // | D : IBar, explicit IBar.P                        | bar-p      | the same, explicitly |
+        // | D : B, B : IBar, D overrides P                   | bar-p      | the map's P is D's override |
+        // | D : C : B, B : IBar, C and D override P          | bar-p      | the same, two levels down |
+        // | D : B, B : IBar, D without P                     | none       | inherited: B's case |
+        // | D : B, B : IBar, D hides P (new P)               | none       | the map's P is B's, and D's P has no [GProperty] |
+        // | D : B, B's P with [GProperty("b-p")], D overrides | b-p       | of the property that it overrides (no interface) |
+        // | D : IQux, IBar, P                                | bar-p      | the first with [GProperty] |
+        // | D : IBar, IFoo, P                                | bar-p      | the first with [GProperty], by the order of the interfaces |
+        // | D : IFoo, IBar, P                                | foo-p      | the same (which GTypeRulesAnalyzer, taking IBar.P, doesn't report) |
+        // | D : IFoo, P                                      | foo-p      | implements IFoo.P (GI1212) |
+        static readonly object[][] interfacePropertyCases =
+        [
+            [
+                "Implicit",
+                "[GType] sealed partial class D : Object, IBar { public int P { get; set; } }",
+                new[] { "bar-p" },
+            ],
+            [
+                "Explicit",
+                "[GType] sealed partial class D : Object, IBar { int IBar.P { get; set; } }",
+                new[] { "bar-p" },
+            ],
+            [
+                "Override",
+                "[GType] partial class B : Object, IBar { public virtual int P { get; set; } } [GType] sealed partial class D : B { public override int P { get; set; } }",
+                new[] { "bar-p" },
+            ],
+            [
+                "OverrideTwoLevels",
+                "[GType] partial class B : Object, IBar { public virtual int P { get; set; } } [GType] partial class C : B { public override int P { get; set; } } [GType] sealed partial class D : C { public override int P { get; set; } }",
+                new[] { "bar-p" },
+            ],
+            [
+                "Inherited",
+                "[GType] partial class B : Object, IBar { public virtual int P { get; set; } } [GType] sealed partial class D : B { }",
+                Array.Empty<string>(),
+            ],
+            [
+                "Hidden",
+                "[GType] partial class B : Object, IBar { public virtual int P { get; set; } } [GType] sealed partial class D : B { public new int P { get; set; } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "OverrideOwnAttribute",
+                "[GType] partial class B : Object { [GProperty(\"b-p\")] public virtual int P { get; set; } } [GType] sealed partial class D : B { public override int P { get; set; } }",
+                new[] { "b-p" },
+            ],
+            [
+                "WithoutAttributeFirst",
+                "[GType] sealed partial class D : Object, IQux, IBar { public int P { get; set; } }",
+                new[] { "bar-p" },
+            ],
+            [
+                "GTypeInterfaceFirst",
+                "[GType] sealed partial class D : Object, IBar, IFoo { public int P { get; set; } }",
+                new[] { "bar-p" },
+            ],
+            [
+                "PlainInterfaceFirst",
+                "[GType] sealed partial class D : Object, IFoo, IBar { public int P { get; set; } }",
+                new[] { "foo-p" },
+            ],
+            [
+                "PlainInterface",
+                "[GType] sealed partial class D : Object, IFoo { public int P { get; set; } }",
+                new[] { "foo-p" },
+            ],
+        ];
+
+        [TestCaseSource(nameof(interfacePropertyCases))]
+        public void TestInterfacePropertyCases(string row, string source, string[] expected)
+        {
+            var (generated, diagnostics) = Run(
+                $$"""
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+                using Object = GISharp.Lib.GObject.Object;
+
+                [GType("Bar", IsProxyForUnmanagedType = true)]
+                interface IBar
+                {
+                    [GProperty("bar-p")]
+                    int P { get; set; }
+                }
+
+                interface IFoo
+                {
+                    [GProperty("foo-p")]
+                    int P { get; set; }
+                }
+
+                interface IQux
+                {
+                    int P { get; set; }
+                }
+
+                {{source}}
+                """
+            );
+            Assert.That(
+                diagnostics.Where(x => x.Severity == DiagnosticSeverity.Error),
+                Is.Empty,
+                row
+            );
+            // (of D's TrySetGProperty())
+            var of = generated.IndexOf("partial class D", StringComparison.Ordinal);
+            Assert.That(of, Is.GreaterThanOrEqualTo(0), row);
+            var set = generated.IndexOf(
+                "TrySetGProperty(string name",
+                of,
+                StringComparison.Ordinal
+            );
+            var cases = new System.Collections.Generic.List<string>();
+            if (set >= 0)
+            {
+                var end = generated.IndexOf(
+                    "return base.TrySetGProperty",
+                    set,
+                    StringComparison.Ordinal
+                );
+                Assert.That(end, Is.GreaterThan(set), row + "\n" + generated);
+                foreach (var line in generated.Substring(set, end - set).Split('\n'))
+                {
+                    var trimmed = line.Trim();
+                    if (trimmed.StartsWith("case \"", StringComparison.Ordinal))
+                    {
+                        cases.Add(trimmed.Substring(6, trimmed.IndexOf('"', 6) - 6));
+                    }
+                }
+            }
+            Assert.That(cases, Is.EqualTo(expected), row + "\n" + generated);
+        }
     }
 }

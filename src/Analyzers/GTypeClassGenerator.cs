@@ -1168,34 +1168,40 @@ namespace GISharp.Analyzers
                 ? "new "
                 : "";
 
-        // the property of a GObject interface that a property implements
+        // the property of an interface that a property implements: the one
+        // that it implements explicitly, or the first with [GProperty], by
+        // the order of the interfaces, as ObjectClass finds it
+        // (TryGetMatchingInterfacePropertyInfo(): by Type.GetInterfaceMap(),
+        // which has a class's override of its parent's implementation, in
+        // the order of Type.GetInterfaces())
         static IPropertySymbol? GetInterfaceProperty(
             INamedTypeSymbol type,
             IPropertySymbol property
         )
         {
-            IPropertySymbol? first = null;
+            foreach (var explicitImplementation in property.ExplicitInterfaceImplementations)
+            {
+                return explicitImplementation;
+            }
             foreach (var iface in type.AllInterfaces)
             {
                 foreach (var member in iface.GetMembers().OfType<IPropertySymbol>())
                 {
-                    if (
-                        !SymbolEqualityComparer.Default.Equals(
-                            type.FindImplementationForInterfaceMember(member),
-                            property
-                        )
-                    )
+                    var implementation = type.FindImplementationForInterfaceMember(member);
+                    if (GetGPropertyAttribute(member) is null || implementation is null)
                     {
                         continue;
                     }
-                    if (GetGPropertyAttribute(member) is not null)
+                    for (var p = property; p is not null; p = p.OverriddenProperty)
                     {
-                        return member;
+                        if (SymbolEqualityComparer.Default.Equals(implementation, p))
+                        {
+                            return member;
+                        }
                     }
-                    first ??= member;
                 }
             }
-            return first;
+            return null;
         }
 
         // (also of a property that it overrides, as the runtime gets it)
