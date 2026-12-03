@@ -777,10 +777,10 @@ namespace GISharp.Analyzers
             // too; one with parameters to pass is for what only C# can pass;
             // a class without [GType] of its own gets GI1101 instead, unless
             // only a subclass calls the constructor; of a generic class too,
-            // where it declares a constructor for a handle that is not
-            // private, by which GLib creates an object of it (g_object_new(),
-            // if public) or of a subclass (none is generated for a generic
-            // class); of a partial
+            // where it declares a constructor for a handle by which GLib
+            // creates an object of it (g_object_new(): a public one) or of a
+            // subclass (one that is not private, of a class that is not
+            // sealed; none is generated for a generic class); of a partial
             // constructor, the declaration has the default values)
             var declared = constructor.PartialDefinitionPart ?? constructor;
             if (
@@ -790,7 +790,10 @@ namespace GISharp.Analyzers
                     !GTypeClassGenerator.IsGeneric(type)
                     || type.InstanceConstructors.Any(x =>
                         GTypeClassGenerator.IsHandleConstructor(x)
-                        && x.DeclaredAccessibility != Accessibility.Private
+                        && (
+                            x.DeclaredAccessibility == Accessibility.Public
+                            || !type.IsSealed && x.DeclaredAccessibility != Accessibility.Private
+                        )
                     )
                 )
                 && body.Syntax is ConstructorDeclarationSyntax

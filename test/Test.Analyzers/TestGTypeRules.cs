@@ -2358,6 +2358,22 @@ namespace GISharp.Test.Analyzers
                     {
                     }
 
+                    // (generic, with a protected constructor for a handle: a
+                    // subclass's calls it)
+                    [GType]
+                    partial class ProtectedHandleGeneric<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public ProtectedHandleGeneric() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+
+                        protected ProtectedHandleGeneric(IntPtr handle, Transfer ownership)
+                            : base(handle, ownership) { }
+                    }
+
                     // (nested in a generic class)
                     partial class Outer<T>
                     {
@@ -2404,6 +2420,7 @@ namespace GISharp.Test.Analyzers
                         "Labeled: GI1110",
                         "Generic: GI1110",
                         "Inner: GI1110",
+                        "ProtectedHandleGeneric: GI1110",
                         "Values: GI1110",
                     }
                 ),
@@ -2477,6 +2494,22 @@ namespace GISharp.Test.Analyzers
                     [GType]
                     sealed partial class Generated : GISharp.Lib.GObject.Object
                     {
+                    }
+
+                    // (generic and sealed, with an internal constructor for a
+                    // handle: GLib can't call it, and there is no subclass)
+                    [GType]
+                    sealed partial class SealedInternalGeneric<T> : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public SealedInternalGeneric() : base(PropertyValues.Empty)
+                        {
+                            X = 1;
+                        }
+
+                        internal SealedInternalGeneric(IntPtr handle, Transfer ownership)
+                            : base(handle, ownership) { }
                     }
 
                     // (generic, with a private constructor for a handle: GLib
