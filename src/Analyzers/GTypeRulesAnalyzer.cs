@@ -630,7 +630,7 @@ namespace GISharp.Analyzers
                 // Object(), which refuses a subclass, or to one that creates
                 // an object, which Object(PropertyValues) refuses)
                 if (
-                    !inherited && NeedsGType(type, c)
+                    !inherited && NeedsGType(type, c, ctx.CancellationToken)
                     || !(inherited && type.IsAbstract)
                         // (an inherited primary constructor for a handle gets
                         // GI1102 instead, as an explicit one)
@@ -647,6 +647,37 @@ namespace GISharp.Analyzers
                 }
                 if (attribute is null)
                 {
+                    // (of no model: its members of another shape, or that
+                    // implement interfaces' properties that GI1212 rejects,
+                    // which NeedsGType() doesn't count, get their own error,
+                    // as of a class with [GType])
+                    foreach (var member in type.GetMembers())
+                    {
+                        if (
+                            member is IPropertySymbol { IsOverride: false } property
+                            && GTypeModel.GPropertyOf(property) is not null
+                            && GPropertyModel.Of(property) is GPropertyModel p
+                        )
+                        {
+                            if (
+                                !ReportPropertyShape(ctx, p)
+                                && InterfacesDiagnostic(p) is Diagnostic interfaces
+                            )
+                            {
+                                ctx.ReportDiagnostic(interfaces);
+                            }
+                        }
+                        else if (
+                            member is IEventSymbol { IsOverride: false } @event
+                            && GSignalModel.Of(@event) is GSignalModel signal
+                            && !IsSignalShape(signal, ctx.CancellationToken)
+                        )
+                        {
+                            ctx.ReportDiagnostic(
+                                Diagnostic.Create(SignalEvent, @event.Locations[0], @event.Name)
+                            );
+                        }
+                    }
                     return;
                 }
             }
@@ -747,19 +778,74 @@ namespace GISharp.Analyzers
         }
 
         // (a subclass of Object without [GType] with members to register,
-        // not overrides, which are used by the object's type;
+        // not overrides, which are used by the object's type, nor members of
+        // another shape, which get their own error (GI1201, GI1206), nor
+        // implementations of interfaces' properties that GI1212 rejects;
         // AnalyzeConstructor() reports one whose constructor creates an
         // object of its GType)
-        static bool NeedsGType(INamedTypeSymbol type, Context c) =>
+        static bool NeedsGType(
+            INamedTypeSymbol type,
+            Context c,
+            System.Threading.CancellationToken cancellationToken
+        ) =>
             type.GetMembers()
                 .Any(x =>
                     x switch
                     {
-                        IPropertySymbol p => !p.IsOverride && GTypeModel.GPropertyOf(p) is not null,
-                        IEventSymbol e => !e.IsOverride && GTypeModel.GSignalOf(e) is not null,
+                        IPropertySymbol p => !p.IsOverride
+                            && GTypeModel.GPropertyOf(p) is not null
+                            && GPropertyModel.Of(p)
+                                is { IsInstance: true, IsRegistered: true } model
+                            && InterfacesDiagnostic(model) is null,
+                        IEventSymbol e => !e.IsOverride
+                            && GSignalModel.Of(e) is GSignalModel signal
+                            && IsSignalShape(signal, cancellationToken),
                         _ => false,
                     }
                 );
+
+        // GI1201 of a [GProperty] of another shape than a public instance
+        // property that is not an indexer, or an explicit implementation of
+        // an interface's property (one diagnostic, of the first of static,
+        // an indexer, not public); whether it reported one
+        static bool ReportPropertyShape(SymbolAnalysisContext ctx, GPropertyModel p)
+        {
+            var property = p.Symbol;
+            var what =
+                !p.IsInstance ? (property.IsStatic ? "static" : "an indexer")
+                : !p.IsRegistered ? "not public"
+                : null;
+            if (what is null)
+            {
+                return false;
+            }
+            ctx.ReportDiagnostic(
+                Diagnostic.Create(PropertyShape, property.Locations[0], property.Name, what)
+            );
+            return true;
+        }
+
+        // (GI1206: a public field-like instance event, with a field of its
+        // name, which the signal's closure gets: not partial, whose
+        // implementation has accessors)
+        static bool IsSignalShape(
+            GSignalModel signal,
+            System.Threading.CancellationToken cancellationToken
+        )
+        {
+            var @event = signal.Symbol;
+            return signal.IsRegistered
+                && !@event.IsStatic
+                && !@event.IsAbstract
+                && @event.DeclaringSyntaxReferences.Any(x =>
+                    x.GetSyntax(cancellationToken)
+                        is VariableDeclaratorSyntax
+                        {
+                            Parent.Parent: EventFieldDeclarationSyntax declaration,
+                        }
+                    && !declaration.Modifiers.Any(m => m.ValueText == "partial")
+                );
+        }
 
         // (a generic class without [GType] of a proxy, or one nested in a
         // generic class, a generic type to the runtime, which takes the
@@ -1421,7 +1507,7 @@ namespace GISharp.Analyzers
                 if (
                     (CreatesObject(target, c) || Context.IsObjectConstructor(target))
                     && !(inherited && subclassOnly && !Context.IsObjectConstructor(target))
-                    && !(!inherited && NeedsGType(type, c))
+                    && !(!inherited && NeedsGType(type, c, ctx.CancellationToken))
                 )
                 {
                     ctx.ReportDiagnostic(Diagnostic.Create(NoGType, location, type.Name));
@@ -1772,6 +1858,61 @@ namespace GISharp.Analyzers
             return false;
         }
 
+        // GI1212 of the interfaces' properties that a [GProperty] implements,
+        // or null: of an interface without [GType], GLib has no property to
+        // override, and the runtime overrides one of the name, if the
+        // property has [GProperty], or registers its own, which a GType
+        // interface of the name makes depend on the order of the interfaces;
+        // of two GType interfaces, the runtime overrides the first with
+        // [GProperty], by the order of Type.GetInterfaces(); not of what the
+        // parent implements by the property that this one overrides, which is
+        // the parent's
+        static Diagnostic? InterfacesDiagnostic(GPropertyModel p)
+        {
+            var property = p.Symbol;
+            var own = p
+                .ImplementedProperties.Where(x => !ImplementedByParent(property, x))
+                .ToList();
+            if (
+                own.FirstOrDefault(x => !GPropertyModel.IsGTypeInterface(x.ContainingType))
+                is IPropertySymbol plain
+            )
+            {
+                var descriptor = GTypeModel.GPropertyOf(property) is not null
+                    ? property.ExplicitInterfaceImplementations.Length > 0
+                        ? ExplicitlyImplementsPlainInterface
+                        : ImplementsPlainInterface
+                    : SymbolEqualityComparer.Default.Equals(p.InterfaceProperty, plain)
+                        ? GPropertyOfPlainInterface
+                        : ImplementsPlainInterface;
+                return Diagnostic.Create(
+                    descriptor,
+                    property.Locations[0],
+                    property.Name,
+                    InterfacePropertyName(plain)
+                );
+            }
+            var gtypeProperties = p
+                .ImplementedProperties.Where(x =>
+                    GPropertyModel.IsGTypeInterface(x.ContainingType)
+                    && GTypeModel.GPropertyOf(x) is not null
+                )
+                // (one of the class's own first, to name)
+                .OrderBy(x => own.Contains(x) ? 0 : 1)
+                .ToList();
+            if (gtypeProperties.Count > 1 && gtypeProperties.Any(own.Contains))
+            {
+                return Diagnostic.Create(
+                    ImplementsTwoGTypeInterfaces,
+                    property.Locations[0],
+                    property.Name,
+                    InterfacePropertyName(gtypeProperties[0]),
+                    InterfacePropertyName(gtypeProperties[1])
+                );
+            }
+            return null;
+        }
+
         static void AnalyzeProperties(SymbolAnalysisContext ctx, Context c, GTypeModel model)
         {
             // (FindPropertyInfo() refuses two with the name of a registered
@@ -1780,20 +1921,11 @@ namespace GISharp.Analyzers
             foreach (var p in model.Properties)
             {
                 var property = p.Symbol;
-                var ifaceProperty = p.InterfaceProperty;
 
-                // (GI1201 of a member of another shape: one diagnostic, of
-                // the first of static, an indexer, not public)
+                // (GI1201 of a member of another shape)
                 if (!p.IsInstance)
                 {
-                    ctx.ReportDiagnostic(
-                        Diagnostic.Create(
-                            PropertyShape,
-                            property.Locations[0],
-                            property.Name,
-                            property.IsStatic ? "static" : "an indexer"
-                        )
-                    );
+                    ReportPropertyShape(ctx, p);
                     continue;
                 }
 
@@ -1805,16 +1937,8 @@ namespace GISharp.Analyzers
                 }
                 same.Add((property, registered));
 
-                if (!registered)
+                if (ReportPropertyShape(ctx, p))
                 {
-                    ctx.ReportDiagnostic(
-                        Diagnostic.Create(
-                            PropertyShape,
-                            property.Locations[0],
-                            property.Name,
-                            "not public"
-                        )
-                    );
                     continue;
                 }
 
@@ -1844,59 +1968,9 @@ namespace GISharp.Analyzers
                     AnalyzeDefaultValue(ctx, property, p.Kind.Value);
                 }
 
-                // (an implementation of a property of an interface without
-                // [GType]: GLib has no property of it to override, and the
-                // runtime overrides one of the name, if the property has
-                // [GProperty], or registers its own, which a GType interface
-                // of the name makes depend on the order of the interfaces;
-                // not of what the parent implements by the property that this
-                // one overrides, which is the parent's)
-                var own = p
-                    .ImplementedProperties.Where(x => !ImplementedByParent(property, x))
-                    .ToList();
-                if (
-                    own.FirstOrDefault(x => !GPropertyModel.IsGTypeInterface(x.ContainingType))
-                    is IPropertySymbol plain
-                )
+                if (InterfacesDiagnostic(p) is Diagnostic interfaces)
                 {
-                    var descriptor = GTypeModel.GPropertyOf(property) is not null
-                        ? property.ExplicitInterfaceImplementations.Length > 0
-                            ? ExplicitlyImplementsPlainInterface
-                            : ImplementsPlainInterface
-                        : SymbolEqualityComparer.Default.Equals(ifaceProperty, plain)
-                            ? GPropertyOfPlainInterface
-                            : ImplementsPlainInterface;
-                    ctx.ReportDiagnostic(
-                        Diagnostic.Create(
-                            descriptor,
-                            property.Locations[0],
-                            property.Name,
-                            InterfacePropertyName(plain)
-                        )
-                    );
-                    continue;
-                }
-                // (of two GType interfaces: the runtime overrides the first
-                // with [GProperty], by the order of Type.GetInterfaces())
-                var gtypeProperties = p
-                    .ImplementedProperties.Where(x =>
-                        GPropertyModel.IsGTypeInterface(x.ContainingType)
-                        && GTypeModel.GPropertyOf(x) is not null
-                    )
-                    // (one of the class's own first, to name)
-                    .OrderBy(x => own.Contains(x) ? 0 : 1)
-                    .ToList();
-                if (gtypeProperties.Count > 1 && gtypeProperties.Any(own.Contains))
-                {
-                    ctx.ReportDiagnostic(
-                        Diagnostic.Create(
-                            ImplementsTwoGTypeInterfaces,
-                            property.Locations[0],
-                            property.Name,
-                            InterfacePropertyName(gtypeProperties[0]),
-                            InterfacePropertyName(gtypeProperties[1])
-                        )
-                    );
+                    ctx.ReportDiagnostic(interfaces);
                     continue;
                 }
 
@@ -2480,17 +2554,7 @@ namespace GISharp.Analyzers
             {
                 var @event = signal.Symbol;
                 var attribute = signal.Attribute;
-                // (with a field of its name, which the signal's closure gets:
-                // not partial, whose implementation has accessors)
-                var fieldLike = @event.DeclaringSyntaxReferences.Any(x =>
-                    x.GetSyntax(ctx.CancellationToken)
-                        is VariableDeclaratorSyntax
-                        {
-                            Parent.Parent: EventFieldDeclarationSyntax declaration,
-                        }
-                    && !declaration.Modifiers.Any(m => m.ValueText == "partial")
-                );
-                if (!signal.IsRegistered || @event.IsStatic || @event.IsAbstract || !fieldLike)
+                if (!IsSignalShape(signal, ctx.CancellationToken))
                 {
                     ctx.ReportDiagnostic(
                         Diagnostic.Create(SignalEvent, @event.Locations[0], @event.Name)
