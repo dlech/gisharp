@@ -32,3 +32,9 @@
   name: gs:pinvoke-only
   value: 1
   xpath: gi:repository/gi:namespace/gi:record[@name='Source']/gi:method[@name='set_static_name']
+
+# GLib keeps the pointer, which a ref parameter doesn't pin: not bound (AddUnixFd() is the way)
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='Source']/gi:method[@name='add_poll' or @name='remove_poll']

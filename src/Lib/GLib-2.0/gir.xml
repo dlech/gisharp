@@ -10356,7 +10356,7 @@ main context.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="add_poll" c:identifier="g_main_context_add_poll" gs:dll-name="glib-2.0" gs:managed-name="AddPoll">
+      <method name="add_poll" c:identifier="g_main_context_add_poll" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="AddPoll">
         <doc xml:space="preserve" filename="glib/gmain.c" line="4905">Adds a file descriptor to the set of file descriptors polled for
 this context.
 
@@ -10988,7 +10988,7 @@ You must have successfully acquired the context with
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="remove_poll" c:identifier="g_main_context_remove_poll" gs:dll-name="glib-2.0" gs:managed-name="RemovePoll">
+      <method name="remove_poll" c:identifier="g_main_context_remove_poll" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="RemovePoll">
         <doc xml:space="preserve" filename="glib/gmain.c" line="4982">Removes file descriptor from the set of file descriptors to be
 polled for a particular context.</doc>
         <source-position filename="glib/gmain.h" line="566" />
@@ -15839,7 +15839,7 @@ Do not call this API on a [struct@GLib.Source] that you did not create.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="add_poll" c:identifier="g_source_add_poll" gs:dll-name="glib-2.0" gs:managed-name="AddPoll">
+      <method name="add_poll" c:identifier="g_source_add_poll" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="AddPoll">
         <doc xml:space="preserve" filename="glib/gmain.c" line="1537">Adds a file descriptor to the set of file descriptors polled for
 this source.
 
@@ -16624,7 +16624,7 @@ Do not call this API on a [struct@GLib.Source] that you did not create.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="remove_poll" c:identifier="g_source_remove_poll" gs:dll-name="glib-2.0" gs:managed-name="RemovePoll">
+      <method name="remove_poll" c:identifier="g_source_remove_poll" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="RemovePoll">
         <doc xml:space="preserve" filename="glib/gmain.c" line="1585">Removes a file descriptor from the set of file descriptors polled for
 this source.
 

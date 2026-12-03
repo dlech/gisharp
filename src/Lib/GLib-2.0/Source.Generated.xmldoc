@@ -425,34 +425,6 @@ a second source that this instance should ‘poll’
 </param>
 </member>
 
-<member name='Source.AddPoll(GISharp.Lib.GLib.PollFD)'>
-<summary>
-Adds a file descriptor to the set of file descriptors polled for
-this source.
-</summary>
-<remarks>
-<para>
-This is usually combined with <see cref="Source.Source(ref GISharp.Lib.GLib.SourceFuncs,uint)"/> to add an
-event source. The event source’s check function will typically test
-the <c>revents</c> field in the <see cref="PollFD"/> struct and return true if
-events need to be processed.
-</para>
-<para>
-This API is only intended to be used by implementations of <see cref="Source"/>.
-Do not call this API on a <see cref="Source"/> that you did not create.
-</para>
-<para>
-Using this API forces the linear scanning of event sources on each
-main loop iteration.  Newly-written event sources should try to use
-`<see cref="Source.AddUnixFd(int,GISharp.Lib.GLib.IOCondition)"/>` instead of this API.
-</para>
-</remarks>
-<param name="fd">
-a <see cref="PollFD"/> structure holding information about a file
-  descriptor to watch
-</param>
-</member>
-
 <member name='Source.AddUnixFd(int,GISharp.Lib.GLib.IOCondition)'>
 <summary>
 Monitors <paramref name="fd"/> for the IO events in <paramref name="events"/>.
@@ -634,23 +606,6 @@ Do not call this API on a <see cref="Source"/> that you did not create.
 <param name="childSource">
 a source previously passed to
   <see cref="Source.AddChildSource(GISharp.Lib.GLib.Source)"/>
-</param>
-</member>
-
-<member name='Source.RemovePoll(GISharp.Lib.GLib.PollFD)'>
-<summary>
-Removes a file descriptor from the set of file descriptors polled for
-this source.
-</summary>
-<remarks>
-<para>
-This API is only intended to be used by implementations of <see cref="Source"/>.
-Do not call this API on a <see cref="Source"/> that you did not create.
-</para>
-</remarks>
-<param name="fd">
-a <see cref="PollFD"/> structure previously passed to
-  <see cref="Source.AddPoll(ref GISharp.Lib.GLib.PollFD)"/>
 </param>
 </member>
 

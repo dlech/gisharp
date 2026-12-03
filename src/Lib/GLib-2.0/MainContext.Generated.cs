@@ -452,21 +452,6 @@ namespace GISharp.Lib.GLib
         /* <type name="gint" type="gint" /> */
         /* transfer-ownership:none direction:in */
         int priority);
-        partial void CheckAddPollArgs(ref GISharp.Lib.GLib.PollFD fd, int priority = GISharp.Lib.GLib.Priority.Default);
-
-        /// <include file="MainContext.xmldoc" path="declaration/member[@name='MainContext.AddPoll(GISharp.Lib.GLib.PollFD,int)']/*" />
-        public void AddPoll(ref GISharp.Lib.GLib.PollFD fd, int priority = GISharp.Lib.GLib.Priority.Default)
-        {
-            fixed (GISharp.Lib.GLib.PollFD* fd_ = &fd)
-            {
-                CheckAddPollArgs(ref fd, priority);
-                var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
-                var priority_ = (int)priority;
-                g_main_context_add_poll(context_, fd_, priority_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
-            }
-        }
 
         /// <summary>
         /// Passes the results of polling back to the main loop.
@@ -1199,20 +1184,6 @@ namespace GISharp.Lib.GLib
         /* <type name="PollFD" type="GPollFD*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.PollFD* fd);
-        partial void CheckRemovePollArgs(ref GISharp.Lib.GLib.PollFD fd);
-
-        /// <include file="MainContext.xmldoc" path="declaration/member[@name='MainContext.RemovePoll(GISharp.Lib.GLib.PollFD)']/*" />
-        public void RemovePoll(ref GISharp.Lib.GLib.PollFD fd)
-        {
-            fixed (GISharp.Lib.GLib.PollFD* fd_ = &fd)
-            {
-                CheckRemovePollArgs(ref fd);
-                var context_ = (GISharp.Lib.GLib.MainContext.UnmanagedStruct*)UnsafeHandle;
-                g_main_context_remove_poll(context_, fd_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                System.GC.KeepAlive(this);
-            }
-        }
 
         /// <summary>
         /// Decreases the reference count on a [struct@GLib.MainContext] object by one.

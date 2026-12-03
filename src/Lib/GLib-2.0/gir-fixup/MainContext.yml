@@ -83,3 +83,9 @@
   name: gs:pinvoke-only
   value: 1
   xpath: gi:repository/gi:namespace/gi:record[@name='MainContext']/gi:method[@name='check' or @name='query']
+
+# GLib keeps the pointer, which a ref parameter doesn't pin: not bound
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='MainContext']/gi:method[@name='add_poll' or @name='remove_poll']
