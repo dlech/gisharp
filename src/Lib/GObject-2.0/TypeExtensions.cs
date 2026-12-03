@@ -199,6 +199,9 @@ namespace GISharp.Lib.GObject
                 if (gtypeAttribute.IsProxyForUnmanagedType)
                 {
                     GType gtype;
+                    // a generic type with the GType of its parent (e.g.
+                    // PtrArray<T>, or a subclass defined in C# of a proxy)
+                    var isParentGType = false;
                     if (GTypeRegistry.TryGet(type, out var entry) && entry.GetGType is not null)
                     {
                         gtype = entry.GetGType();
@@ -227,6 +230,7 @@ namespace GISharp.Lib.GObject
                                     "generic type without base type",
                                     nameof(type)
                                 );
+                            isParentGType = true;
                         }
                         var gtypeField = implementationType.GetField("_GType", Static | NonPublic);
                         if (gtypeField is null)
@@ -249,7 +253,16 @@ namespace GISharp.Lib.GObject
                         MapPropertyInfo(gtype, type);
                     }
 
-                    Add(gtype, type);
+                    if (isParentGType)
+                    {
+                        // it maps to the GType, but the GType keeps its own
+                        // managed type: its instances aren't of this type
+                        typeMap.Add(type, gtype);
+                    }
+                    else
+                    {
+                        Add(gtype, type);
+                    }
 
                     return gtype;
                 }

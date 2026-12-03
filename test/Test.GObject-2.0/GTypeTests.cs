@@ -345,6 +345,34 @@ namespace GISharp.Test.GObject
             Assert.That(gtype.ToType(), Is.EqualTo(typeof(TestRegisteredLater)));
         }
 
+        [Test]
+        public void TestGenericProxyKeepsTheManagedTypeOfItsGType()
+        {
+            // a generic type with the GType of its parent (PtrArray<T>) maps
+            // to that GType, but doesn't become the managed type of the GType
+            var gtype = typeof(PtrArray).ToGType();
+            Assert.That(typeof(PtrArray<Binding>).ToGType(), Is.EqualTo(gtype));
+            Assert.That(gtype.ToType(), Is.EqualTo(typeof(PtrArray)));
+        }
+
+        [Test]
+        public void TestGenericSubclassOfProxyKeepsTheManagedTypeOfItsGType()
+        {
+            var gtype = typeof(InitiallyUnowned).ToGType();
+            Assert.That(typeof(TestGenericSubclass<int>).ToGType(), Is.EqualTo(gtype));
+            Assert.That(gtype.ToType(), Is.EqualTo(typeof(InitiallyUnowned)));
+        }
+
+        // (the analyzer reports it: GLib can't register it, but it can map
+        // to its parent's GType)
+#pragma warning disable GI1101, GI1102, GI1109
+        sealed class TestGenericSubclass<T> : InitiallyUnowned
+        {
+            public TestGenericSubclass(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+#pragma warning restore GI1101, GI1102, GI1109
+
         const string registeredLaterTypeName = "GTypeTestRegisteredLaterType";
 
         // not public, so the search of the loaded assemblies doesn't find it
