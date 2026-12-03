@@ -2273,6 +2273,40 @@ namespace GISharp.Test.Analyzers
                             X = x.Length;
                         }
                     }
+
+                    // (the default value is on the declaration)
+                    [GType]
+                    partial class PartialOptional : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        public partial PartialOptional(int x = 1);
+
+                        public partial PartialOptional(int x) : base(PropertyValues.Empty)
+                        {
+                            X = x;
+                        }
+                    }
+
+                    // (without [GType] of its own, but only a subclass calls
+                    // it, so it gets no GI1101; the subclass's constructors
+                    // chain to the one with PropertyValues)
+                    abstract class Mid : Abstract
+                    {
+                        protected Mid()
+                        {
+                            X = 2;
+                        }
+
+                        protected Mid(PropertyValues values) : base(values) { }
+
+                        public Mid(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType]
+                    sealed partial class Leaf : Mid
+                    {
+                    }
                     """
             );
             Assert.That(
@@ -2285,6 +2319,8 @@ namespace GISharp.Test.Analyzers
                         "Abstract: GI1110",
                         "Optional: GI1110",
                         "Params: GI1110",
+                        "PartialOptional: GI1110",
+                        "Mid: GI1110",
                     }
                 ),
                 string.Join("\n", diagnostics)
@@ -2311,7 +2347,24 @@ namespace GISharp.Test.Analyzers
                         public NoEffect() : base(PropertyValues.Empty)
                         {
                             ;
+                            { }
+                            int unused;
                             static void F() { }
+                            return;
+                        }
+                    }
+
+                    // (the one with PropertyValues, with a default value: a
+                    // subclass's ConstructProperties constructor runs it)
+                    [GType]
+                    partial class Values : GISharp.Lib.GObject.Object
+                    {
+                        public int X { get; set; }
+
+                        protected Values(PropertyValues? values = null)
+                            : base(values ?? PropertyValues.Empty)
+                        {
+                            X = 1;
                         }
                     }
 

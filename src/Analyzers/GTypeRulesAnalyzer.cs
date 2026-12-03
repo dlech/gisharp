@@ -776,17 +776,24 @@ namespace GISharp.Analyzers
             // subclass's ConstructProperties constructor chains to the one
             // with PropertyValues: neither runs this one; one with parameters
             // to pass is for what only C# can pass; a class without [GType]
-            // of its own gets GI1101 instead)
+            // of its own gets GI1101 instead, unless only a subclass calls
+            // the constructor; of a partial constructor, the declaration has
+            // the default values)
+            var declared = constructor.PartialDefinitionPart ?? constructor;
             if (
-                GTypeClassGenerator.IsCallableWithoutArguments(constructor)
+                GTypeClassGenerator.IsCallableWithoutArguments(declared)
+                && !GTypeClassGenerator.IsValuesConstructor(declared)
+                && !GTypeClassGenerator.IsHandleConstructor(declared)
                 && body.Syntax is ConstructorDeclarationSyntax
                 && (
-                    body.BlockBody?.Operations.Any(x =>
-                        x is not (IEmptyOperation or ILocalFunctionOperation)
-                    ) == true
+                    body.BlockBody is not null && DoesWork(body.BlockBody)
                     || body.ExpressionBody is not null
                 )
-                && c.IsDefinedInCSharp(type)
+                && (
+                    c.IsDefinedInCSharp(type)
+                    || c.InheritedGType(type) is not null
+                        && (type.IsAbstract || IsSubclassOnly(constructor))
+                )
             )
             {
                 ctx.ReportDiagnostic(
@@ -972,6 +979,21 @@ namespace GISharp.Analyzers
         }
 
         // (that only a subclass calls)
+        // (a statement that does something: not an empty one, a block of
+        // those, a return without a value, a local function, or a local
+        // declared without a value)
+        static bool DoesWork(IOperation operation) =>
+            operation switch
+            {
+                IEmptyOperation or ILocalFunctionOperation => false,
+                IReturnOperation { ReturnedValue: null } => false,
+                IBlockOperation block => block.Operations.Any(DoesWork),
+                IVariableDeclarationGroupOperation group => group.Declarations.Any(x =>
+                    x.Initializer is not null || x.Declarators.Any(y => y.Initializer is not null)
+                ),
+                _ => true,
+            };
+
         static bool IsSubclassOnly(IMethodSymbol constructor) =>
             constructor.DeclaredAccessibility
                 is Accessibility.Protected
