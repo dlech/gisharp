@@ -1,4 +1,6 @@
+using System;
 using System.Threading;
+using GISharp.Runtime;
 
 namespace GISharp.Lib.GLib
 {
@@ -68,5 +70,178 @@ namespace GISharp.Lib.GLib
             }
         }
         GSynchronizationContext? _SynchronizationContext;
+
+        // (stackalloc up to this many elements of the C layout)
+        const int MaxStackPollFDs = 64;
+
+        /// <summary>
+        /// Polls <paramref name="fds"/>, as with the poll() system call, but
+        /// portably, to block until a file descriptor is ready without running
+        /// the full main loop.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Each element of <paramref name="fds"/> is a file descriptor and the
+        /// events to poll for; on return, its <see cref="PollFD.Revents"/> is
+        /// set to the events that occurred.
+        /// </para>
+        /// <para>
+        /// On Windows, the file descriptors are <c>HANDLE</c>s, and polling
+        /// them is more complicated than on POSIX systems; making all of them
+        /// with g_io_channel_win32_make_pollfd() is the easiest way.
+        /// </para>
+        /// </remarks>
+        /// <param name="fds">
+        /// the file descriptors to poll
+        /// </param>
+        /// <param name="timeout">
+        /// how long to wait, in milliseconds, or -1 to wait forever
+        /// </param>
+        /// <returns>
+        /// the number of elements of <paramref name="fds"/> whose
+        /// <see cref="PollFD.Revents"/> was set, 0 on timeout, or -1 on error
+        /// or if the call was interrupted
+        /// </returns>
+        [Since("2.20")]
+        public static unsafe int Poll(Span<PollFD> fds, int timeout = -1)
+        {
+            int ret;
+            if (PollFD.IsWin64Layout)
+            {
+                fixed (PollFD* fds_ = fds)
+                {
+                    ret = g_poll(fds_, (uint)fds.Length, timeout);
+                }
+                GMarshal.PopUnhandledException();
+                return ret;
+            }
+            var native =
+                fds.Length <= MaxStackPollFDs ? stackalloc long[fds.Length] : new long[fds.Length];
+            PollFD.ToNative(fds, native);
+            fixed (long* native_ = native)
+            {
+                ret = g_poll((PollFD*)native_, (uint)fds.Length, timeout);
+            }
+            GMarshal.PopUnhandledException();
+            PollFD.FromNative(native, fds);
+            return ret;
+        }
+
+        /// <summary>
+        /// Passes the results of polling back to the main loop.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// <paramref name="fds"/> must be the elements that the last
+        /// <see cref="Query(int, out int, Span{PollFD})"/> filled, as they
+        /// were then (except for <see cref="PollFD.Revents"/>), since this
+        /// relies on how they were filled.
+        /// </para>
+        /// <para>
+        /// The context must have been acquired with <see cref="Acquire()"/>.
+        /// </para>
+        /// </remarks>
+        /// <param name="maxPriority">
+        /// the maximum numerical priority of sources to check
+        /// </param>
+        /// <param name="fds">
+        /// the file descriptors from the last
+        /// <see cref="Query(int, out int, Span{PollFD})"/>, after polling
+        /// </param>
+        /// <returns>
+        /// true if some sources are ready to be dispatched
+        /// </returns>
+        public unsafe bool Check(int maxPriority, ReadOnlySpan<PollFD> fds)
+        {
+            var context_ = (UnmanagedStruct*)UnsafeHandle;
+            Runtime.Boolean ret;
+            if (PollFD.IsWin64Layout)
+            {
+                fixed (PollFD* fds_ = fds)
+                {
+                    ret = g_main_context_check(context_, maxPriority, fds_, fds.Length);
+                }
+            }
+            else
+            {
+                var native =
+                    fds.Length <= MaxStackPollFDs
+                        ? stackalloc long[fds.Length]
+                        : new long[fds.Length];
+                PollFD.ToNative(fds, native);
+                fixed (long* native_ = native)
+                {
+                    ret = g_main_context_check(context_, maxPriority, (PollFD*)native_, fds.Length);
+                }
+            }
+            GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
+            return ret.IsTrue();
+        }
+
+        /// <summary>
+        /// Determines what is needed to poll this main loop.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Pass the elements of <paramref name="fds"/> that this fills to
+        /// <see cref="Check(int, ReadOnlySpan{PollFD})"/> as they are, since
+        /// it relies on how they were filled.
+        /// </para>
+        /// <para>
+        /// The context must have been acquired with <see cref="Acquire()"/>.
+        /// </para>
+        /// </remarks>
+        /// <param name="maxPriority">
+        /// the maximum priority of sources to check
+        /// </param>
+        /// <param name="timeout">
+        /// the timeout to use in polling
+        /// </param>
+        /// <param name="fds">
+        /// set to the file descriptors that need to be polled
+        /// </param>
+        /// <returns>
+        /// the number of elements of <paramref name="fds"/> set, or, if more
+        /// than its length are needed, the number needed
+        /// </returns>
+        public unsafe int Query(int maxPriority, out int timeout, Span<PollFD> fds)
+        {
+            var context_ = (UnmanagedStruct*)UnsafeHandle;
+            int ret;
+            int timeout_;
+            if (PollFD.IsWin64Layout)
+            {
+                fixed (PollFD* fds_ = fds)
+                {
+                    ret = g_main_context_query(context_, maxPriority, &timeout_, fds_, fds.Length);
+                }
+                GMarshal.PopUnhandledException();
+            }
+            else
+            {
+                var native =
+                    fds.Length <= MaxStackPollFDs
+                        ? stackalloc long[fds.Length]
+                        : new long[fds.Length];
+                // (copied in too: elements that GLib doesn't fill stay as they were)
+                PollFD.ToNative(fds, native);
+                fixed (long* native_ = native)
+                {
+                    ret = g_main_context_query(
+                        context_,
+                        maxPriority,
+                        &timeout_,
+                        (PollFD*)native_,
+                        fds.Length
+                    );
+                }
+                GMarshal.PopUnhandledException();
+                PollFD.FromNative(native, fds);
+            }
+            timeout = timeout_;
+            GC.KeepAlive(this);
+            return ret;
+        }
     }
 }

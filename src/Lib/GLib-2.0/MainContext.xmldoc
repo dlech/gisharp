@@ -173,43 +173,6 @@ a bitwise-OR combination of <see cref="MainContextFlags"/> flags that can only b
 </param>
 </member>
 
-<member name='MainContext.Poll(System.ReadOnlySpan&lt;GISharp.Lib.GLib.PollFD&gt;,int)'>
-<summary>
-Polls <paramref name="fds"/>, as with the poll() system call, but portably. (On
-systems that don't have poll(), it is emulated using select().)
-This is used internally by <see cref="MainContext"/>, but it can be called
-directly if you need to block until a file descriptor is ready, but
-don't want to run the full main loop.
-</summary>
-<remarks>
-<para>
-Each element of <paramref name="fds"/> is a <see cref="PollFD"/> describing a single file
-descriptor to poll. The <c>fd</c> field indicates the file descriptor,
-and the <c>events</c> field indicates the events to poll for. On return,
-the <c>revents</c> fields will be filled with the events that actually
-occurred.
-</para>
-<para>
-On POSIX systems, the file descriptors in <paramref name="fds"/> can be any sort of
-file descriptor, but the situation is much more complicated on
-Windows. If you need to use <see cref="MainContext.Poll(System.ReadOnlySpan{GISharp.Lib.GLib.PollFD},int)"/> in code that has to run on
-Windows, the easiest solution is to construct all of your
-<see cref="PollFD"/>s with g_io_channel_win32_make_pollfd().
-</para>
-</remarks>
-<param name="fds">
-file descriptors to poll
-</param>
-<param name="timeout">
-amount of time to wait, in milliseconds, or -1 to wait forever
-</param>
-<returns>
-the number of entries in <paramref name="fds"/> whose <c>revents</c> fields
-were filled in, or 0 if the operation timed out, or -1 on error or
-if the call was interrupted.
-</returns>
-</member>
-
 <member name='MainContext.Acquire()'>
 <summary>
 Tries to become the owner of the specified context.
@@ -251,35 +214,6 @@ the priority for this file descriptor which should be
      the same as the priority used for <see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/> to ensure that the
      file descriptor is polled whenever the results may be needed.
 </param>
-</member>
-
-<member name='MainContext.Check(int,System.ReadOnlySpan&lt;GISharp.Lib.GLib.PollFD&gt;)'>
-<summary>
-Passes the results of polling back to the main loop. You should be
-careful to pass <paramref name="fds"/> and its length the length of <paramref name="fds"/> as received from
-<see cref="MainContext.Query(int,out int,System.Span{GISharp.Lib.GLib.PollFD})"/>, as this functions relies on assumptions
-on how <paramref name="fds"/> is filled.
-</summary>
-<remarks>
-<para>
-You must have successfully acquired the context with
-<see cref="MainContext.Acquire()"/> before you may call this function.
-</para>
-<para>
-Since 2.76 this instance can be <c>null</c> to use the global-default
-main context.
-</para>
-</remarks>
-<param name="maxPriority">
-the maximum numerical priority of sources to check
-</param>
-<param name="fds">
-array of <see cref="PollFD"/>'s that was passed to
-      the last call to <see cref="MainContext.Query(int,out int,System.Span{GISharp.Lib.GLib.PollFD})"/>
-</param>
-<returns>
-<c>true</c> if some sources are ready to be dispatched.
-</returns>
 </member>
 
 <member name='MainContext.Dispatch()'>
@@ -470,36 +404,6 @@ handle being used from a thread with a thread-default context. Eg,
 see g_file_supports_thread_contexts().
 </para>
 </remarks>
-</member>
-
-<member name='MainContext.Query(int,int,System.Span&lt;GISharp.Lib.GLib.PollFD&gt;)'>
-<summary>
-Determines information necessary to poll this main loop. You should
-be careful to pass the resulting <paramref name="fds"/> array and its length the length of <paramref name="fds"/>
-as is when calling <see cref="MainContext.Check(int,System.ReadOnlySpan{GISharp.Lib.GLib.PollFD})"/>, as this function relies
-on assumptions made when the array is filled.
-</summary>
-<remarks>
-<para>
-You must have successfully acquired the context with
-<see cref="MainContext.Acquire()"/> before you may call this function.
-</para>
-</remarks>
-<param name="maxPriority">
-maximum priority source to check
-</param>
-<param name="timeout">
-location to store timeout to be used in polling
-</param>
-<param name="fds">
-location to
-      store <see cref="PollFD"/> records that need to be polled.
-</param>
-<returns>
-the number of records actually stored in <paramref name="fds"/>,
-  or, if more than the length of <paramref name="fds"/> records need to be stored, the number
-  of records that need to be stored.
-</returns>
 </member>
 
 <member name='MainContext.Release()'>

@@ -10398,7 +10398,7 @@ a typical event source will use `g_source_add_unix_fd()` instead.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="check" c:identifier="g_main_context_check" gs:dll-name="glib-2.0" gs:managed-name="Check">
+      <method name="check" c:identifier="g_main_context_check" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="Check">
         <doc xml:space="preserve" filename="glib/gmain.c" line="4195">Passes the results of polling back to the main loop.
 
 You should be
@@ -10889,7 +10889,7 @@ my_object_do_stuff (MyObject *self)
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="query" c:identifier="g_main_context_query" gs:dll-name="glib-2.0" gs:managed-name="Query">
+      <method name="query" c:identifier="g_main_context_query" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="Query">
         <doc xml:space="preserve" filename="glib/gmain.c" line="4076">Determines information necessary to poll this main loop.
 
 You should
@@ -11366,7 +11366,7 @@ following techniques:
         <parameters />
         <gs:managed-parameters />
       </function>
-      <function name="poll" c:identifier="g_poll" version="2.20" gs:dll-name="glib-2.0" gs:managed-name="Poll">
+      <function name="poll" c:identifier="g_poll" version="2.20" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="Poll">
         <doc xml:space="preserve" filename="glib/gpoll.c" line="96">Polls @fds, as with the poll() system call, but portably. (On
 systems that don't have poll(), it is emulated using select().)
 This is used internally by #GMainContext, but it can be called
@@ -12957,22 +12957,6 @@ and all memory allocated by the @group is released.</doc>
       <doc xml:space="preserve" filename="glib/gpoll.h" line="80">Represents a file descriptor, which events to poll for, and which events
 occurred.</doc>
       <source-position filename="glib/gpoll.h" line="104" />
-      <field name="fd" writable="1" gs:managed-name="Fd">
-        <doc xml:space="preserve" filename="glib/gpoll.h" line="82">the file descriptor to poll (or a HANDLE on Win32)</doc>
-        <type name="gint" c:type="gint" />
-      </field>
-      <field name="events" writable="1" gs:managed-name="Events">
-        <doc xml:space="preserve" filename="glib/gpoll.h" line="83">a bitwise combination from #GIOCondition, specifying which
-    events should be polled for. Typically for reading from a file
-    descriptor you would use %G_IO_IN | %G_IO_HUP | %G_IO_ERR, and
-    for writing you would use %G_IO_OUT | %G_IO_ERR.</doc>
-        <type name="gushort" c:type="gushort" />
-      </field>
-      <field name="revents" writable="1" gs:managed-name="Revents">
-        <doc xml:space="preserve" filename="glib/gpoll.h" line="87">a bitwise combination of flags from #GIOCondition, returned
-    from the poll() function to indicate which events occurred.</doc>
-        <type name="gushort" c:type="gushort" />
-      </field>
       <function name="get_g_type" gs:pinvoke-only="1" c:identifier="g_pollfd_get_type" gs:access-modifiers="private" gs:dll-name="gobject-2.0" gs:managed-name="GetGType">
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
           <type name="GType" c:type="GType" />

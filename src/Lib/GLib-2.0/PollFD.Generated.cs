@@ -9,16 +9,7 @@ namespace GISharp.Lib.GLib
     public unsafe partial struct PollFD
     {
         internal static readonly GISharp.Runtime.GType _GType = g_pollfd_get_type();
-#pragma warning disable CS0169, CS0414, CS0649
-        /// <include file="PollFD.xmldoc" path="declaration/member[@name='PollFD.fd']/*" />
-        private int fd;
 
-        /// <include file="PollFD.xmldoc" path="declaration/member[@name='PollFD.events']/*" />
-        private ushort events;
-
-        /// <include file="PollFD.xmldoc" path="declaration/member[@name='PollFD.revents']/*" />
-        private ushort revents;
-#pragma warning restore CS0169, CS0414, CS0649
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
