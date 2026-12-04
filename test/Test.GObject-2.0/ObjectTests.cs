@@ -745,6 +745,25 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestPropertyOfOwnType()
+        {
+            // (its class init, which installs the property, gets the GType of
+            // the class that it registers)
+            var gtype = typeof(TestSelfPropertyObject).ToGType();
+            using var objClass = (ObjectClass)TypeClass.Get(gtype);
+            using var pspec = objClass.FindProperty("other");
+            Assert.That(pspec, Is.Not.Null);
+            Assert.That(pspec!.ValueType, Is.EqualTo(gtype));
+        }
+
+        [GType]
+        sealed partial class TestSelfPropertyObject : Object
+        {
+            [GProperty("other")]
+            public TestSelfPropertyObject? Other { get; set; }
+        }
+
+        [Test]
         public void TestRegisteredPrivateNestedClass()
         {
             // (the module initializer, in the outermost type, registers a

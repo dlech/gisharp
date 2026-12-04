@@ -289,8 +289,11 @@ namespace GISharp.Lib.GObject
                         // GTypeClassGenerator, with its class init and
                         // interface init)
                         var generatedGType = register();
-                        MapPropertyInfo(generatedGType, type);
+                        // (mapped before its class init, which
+                        // MapPropertyInfo() runs: the ParamSpec of a property
+                        // of the class's own type gets its GType)
                         Add(generatedGType, type);
+                        MapPropertyInfo(generatedGType, type);
                         return generatedGType;
                     }
                     CheckImplementationInterfaces(type);
