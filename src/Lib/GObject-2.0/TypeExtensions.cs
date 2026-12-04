@@ -283,6 +283,16 @@ namespace GISharp.Lib.GObject
                         );
                         throw new ArgumentException(message, nameof(type));
                     }
+                    if (ObjectClass.TryGetManagedClass(type, out var register))
+                    {
+                        // (registered by its generated code, of
+                        // GTypeClassGenerator, with its class init and
+                        // interface init)
+                        var generatedGType = register();
+                        MapPropertyInfo(generatedGType, type);
+                        Add(generatedGType, type);
+                        return generatedGType;
+                    }
                     CheckImplementationInterfaces(type);
 
                     var parentGType = type.BaseType?.ToGType()

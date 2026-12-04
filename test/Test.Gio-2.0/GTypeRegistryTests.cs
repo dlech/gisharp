@@ -35,11 +35,22 @@ namespace GISharp.Test.Gio
 
             foreach (var entry in entries)
             {
+                // (of a class defined in C#, which GTypeClassGenerator
+                // registers, its GType name)
                 var attribute = entry.Type.GetCustomAttribute<GTypeAttribute>();
-                Assert.That(attribute?.Name, Is.EqualTo(entry.Name), entry.Name);
+                var name = attribute is { IsProxyForUnmanagedType: false }
+                    ? entry.Type.GetGTypeName()
+                    : attribute?.Name;
+                Assert.That(name, Is.EqualTo(entry.Name), entry.Name);
 
                 // the generated getter returns the GType it was registered for
-                if (entry.GetGType is not null)
+                // (of a binding: that of a class defined in C# registers it,
+                // which other tests do, and which fails for a class that is
+                // wrong on purpose, as TestIncompleteAction)
+                if (
+                    entry.GetGType is not null
+                    && attribute is not { IsProxyForUnmanagedType: false }
+                )
                 {
                     Assert.That(entry.GetGType().Name, Is.EqualTo(entry.Name), entry.Name);
                 }

@@ -825,6 +825,55 @@ namespace GISharp.Test.Analyzers
         }
 
         [Test]
+        public void TestTypeNamedVar()
+        {
+            // (the generated code declares no variable with var, which a
+            // type named var would be)
+            var (_, diagnostics) = Run(
+                """
+                using System;
+                using System.ComponentModel;
+                using GISharp.Runtime;
+
+                public partial class @var { }
+
+                [GType]
+                sealed partial class C : GISharp.Lib.GObject.Object, GISharp.Lib.Gio.IActionImplementation
+                {
+                    [GProperty("number"), DefaultValue(3)]
+                    public int Number { get; set; }
+
+                    [GSignal("happened")]
+                    public event Func<int, string>? Happened;
+
+                    public string Raise() => Happened?.Invoke(1) ?? "";
+
+                    protected override void DoConstructed() => base.DoConstructed();
+
+                    bool GISharp.Lib.Gio.IAction.Enabled => true;
+                    string? GISharp.Lib.Gio.IAction.Name => "c";
+                    GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IAction.ParameterType => null;
+                    GISharp.Lib.GLib.Variant? GISharp.Lib.Gio.IAction.State => null;
+                    GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IAction.StateType => null;
+                    void GISharp.Lib.Gio.IActionImplementation.DoActivate(GISharp.Lib.GLib.Variant? parameter) { }
+                    void GISharp.Lib.Gio.IActionImplementation.DoChangeState(GISharp.Lib.GLib.Variant value) { }
+                    bool GISharp.Lib.Gio.IActionImplementation.DoGetEnabled() => true;
+                    GISharp.Runtime.UnownedUtf8 GISharp.Lib.Gio.IActionImplementation.DoGetName() => default;
+                    GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IActionImplementation.DoGetParameterType() => null;
+                    GISharp.Lib.GLib.Variant GISharp.Lib.Gio.IActionImplementation.DoGetState() => null!;
+                    GISharp.Lib.GLib.Variant? GISharp.Lib.Gio.IActionImplementation.DoGetStateHint() => null;
+                    GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IActionImplementation.DoGetStateType() => null;
+                }
+                """
+            );
+            Assert.That(
+                diagnostics.Where(x => x.Severity == DiagnosticSeverity.Error),
+                Is.Empty,
+                string.Join("\n", diagnostics.Select(x => x.ToString()))
+            );
+        }
+
+        [Test]
         public void TestGenericParent()
         {
             // (an error too: of a generic parent without a constructor that
@@ -2252,6 +2301,109 @@ namespace GISharp.Test.Analyzers
                 diagnostics,
                 Is.Empty,
                 string.Join("\n", diagnostics.Select(x => x.ToString()))
+            );
+        }
+
+        [Test]
+        public void TestClassInit()
+        {
+            // the class init, from the model, which a module initializer
+            // registers: the ParamSpec of a property, with its default value,
+            // a signal, and the override of a virtual method of a binding, by
+            // the marshal class of its [GVirtualMethod]
+            var (source, diagnostics) = Run(
+                """
+                using System;
+                using System.ComponentModel;
+                using GISharp.Runtime;
+
+                [GType]
+                sealed partial class C : GISharp.Lib.GObject.Object
+                {
+                    [GProperty("number"), DefaultValue(3)]
+                    public int Number { get; set; }
+
+                    [GSignal("happened")]
+                    public event Action<int>? Happened;
+
+                    public void Raise() => Happened?.Invoke(1);
+
+                    protected override void DoConstructed() => base.DoConstructed();
+                }
+                """
+            );
+            Assert.That(
+                diagnostics,
+                Is.Empty,
+                string.Join("\n", diagnostics.Select(x => x.ToString()))
+            );
+            Assert.That(
+                source,
+                Does.Contain("[global::System.Runtime.CompilerServices.ModuleInitializer]")
+            );
+            Assert.That(source, Does.Contain("ObjectClass.AddManagedClass("));
+            Assert.That(
+                source,
+                Does.Contain(
+                    "new global::GISharp.Lib.GObject.ParamSpecInt(\"number\", \"number\", \"number\", int.MinValue, int.MaxValue, (int)(3), "
+                )
+            );
+            Assert.That(source, Does.Contain("ObjectClass.NewManagedSignal("));
+            Assert.That(source, Does.Contain("\"happened\""));
+            Assert.That(source, Does.Match(@"\.\w+Marshal\.Override\(class_\);"));
+        }
+
+        [Test]
+        public void TestModuleInitializerOfNestedClass()
+        {
+            // (the module initializer, in the outermost type, can register a
+            // class that only the type it is nested in can use, an obsolete
+            // one (as an error) and an experimental one)
+            var (source, diagnostics) = Run(
+                """
+                using System;
+                using System.Diagnostics.CodeAnalysis;
+                using GISharp.Runtime;
+
+                partial class Outer
+                {
+                    private partial class Mid
+                    {
+                        [GType]
+                        private sealed partial class Private : GISharp.Lib.GObject.Object { }
+
+                        [GType]
+                        protected sealed partial class Protected : GISharp.Lib.GObject.Object { }
+                    }
+
+                    [Obsolete("x", true), GType]
+                    sealed partial class Gone : GISharp.Lib.GObject.Object { }
+
+                    [Experimental("EXPX1"), GType]
+                    sealed partial class Fresh : GISharp.Lib.GObject.Object { }
+
+                    [Obsolete("x", true)]
+                    partial class GoneOuter
+                    {
+                        [GType]
+                        public sealed partial class Inner : GISharp.Lib.GObject.Object { }
+                    }
+                }
+                """
+            );
+            Assert.That(
+                diagnostics,
+                Is.Empty,
+                string.Join("\n", diagnostics.Select(x => x.ToString()))
+            );
+            Assert.That(
+                System
+                    .Text.RegularExpressions.Regex.Matches(
+                        source,
+                        @"\[global::System\.Runtime\.CompilerServices\.ModuleInitializer\]"
+                    )
+                    .Count,
+                Is.EqualTo(5)
             );
         }
 

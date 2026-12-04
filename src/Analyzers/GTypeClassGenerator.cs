@@ -410,13 +410,39 @@ namespace GISharp.Analyzers
             {
                 containing.Insert(0, t);
             }
-            foreach (var t in containing)
+            // (the module initializer, in the outermost type, calls the class's
+            // registration through each type that it is nested in, which can
+            // use the next, e.g. a private class; in an obsolete context, if
+            // one of them is obsolete, and without the diagnostics of an
+            // experimental one)
+            AddIds(type, ids);
+            var hash = Hash(type.ToDisplayString(typeofFormat));
+            var obsolete = UsedTypes(type)
+                .Any(t =>
+                    t.GetAttributes()
+                        .Any(x => x.AttributeClass?.ToDisplayString() == ObsoleteAttribute)
+                )
+                ? "[global::System.Obsolete]\n"
+                : "";
+            for (var i = 0; i < containing.Count; i++)
             {
+                var t = containing[i];
                 sb.Append("partial ").Append(Keyword(t)).Append(' ').AppendLine(Escape(t.Name));
                 sb.AppendLine("{");
+                var next = i + 1 < containing.Count ? Escape(containing[i + 1].Name) : name;
+                var entry =
+                    i == 0 ? "[global::System.Runtime.CompilerServices.ModuleInitializer]\n" : "";
+                sb.AppendLine(
+                    $$"""
+                    {{Never}}
+                    {{obsolete}}{{entry}}internal static void __ModuleInit_{{hash:x8}}() => {{next}}.__ModuleInit_{{hash:x8}}();
+
+                    """
+                );
             }
             sb.Append("partial class ").AppendLine(name);
             sb.AppendLine("{");
+            AppendModuleInitializer(sb, type, model, generateConstructors, containing.Count == 0);
 
             if (generateConstructors)
             {
@@ -433,6 +459,23 @@ namespace GISharp.Analyzers
 
                     """
                 );
+                if (!type.IsAbstract && HasRequiredMembers(type))
+                {
+                    sb.AppendLine(
+                        $$"""
+                        /// <summary>
+                        /// The constructor for a handle, which sets no required
+                        /// member: for the runtime only.
+                        /// </summary>
+                        {{Never}}
+                        [global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Constructor)]
+                        internal static extern {{type.ToDisplayString(typeofFormat)}} __New_{{Hash(
+                            type.ToDisplayString(typeofFormat)
+                        ):x8}}(global::System.IntPtr handle, global::GISharp.Runtime.Transfer ownership);
+
+                        """
+                    );
+                }
             }
 
             if (!hasOwnStruct)
@@ -503,6 +546,7 @@ namespace GISharp.Analyzers
             }
 
             AppendDispatch(sb, type, properties);
+            AppendClassInit(sb, type, model, properties, ids);
 
             sb.AppendLine("}");
             foreach (var _ in containing)
@@ -519,6 +563,669 @@ namespace GISharp.Analyzers
             header.Append("#pragma warning disable ").AppendLine(string.Join(", ", ids));
             result.Source = header.Append(sb).ToString();
             return result;
+        }
+
+        const string GObject = "global::GISharp.Lib.GObject.";
+        const string ToGType = "global::GISharp.Lib.GObject.TypeExtensions.ToGType";
+
+        // (typeof() of a type: without the annotation of a nullable reference
+        // type, which typeof() can't have)
+        static readonly SymbolDisplayFormat typeofFormat = SymbolDisplayFormat.FullyQualifiedFormat;
+
+        // registers the class in GTypeRegistry when the assembly is loaded:
+        // its GType name, its GType, which registers it with GLib by its
+        // generated class init when the runtime first needs it, and (of a
+        // class that isn't abstract) its factory for an object that GLib
+        // creates
+        // (of the class, or a parent)
+        static bool HasRequiredMembers(INamedTypeSymbol type)
+        {
+            for (INamedTypeSymbol? t = type; t is not null; t = t.BaseType)
+            {
+                if (
+                    t.GetMembers()
+                        .Any(x =>
+                            x
+                                is IPropertySymbol { IsRequired: true }
+                                    or IFieldSymbol { IsRequired: true }
+                        )
+                )
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        static void AppendModuleInitializer(
+            StringBuilder sb,
+            INamedTypeSymbol type,
+            GTypeModel model,
+            bool generateConstructors,
+            bool isEntry
+        )
+        {
+            var typeName = type.ToDisplayString(typeofFormat);
+            var hash = Hash(typeName);
+            // (else, called by the types that it is nested in)
+            var entry = isEntry
+                ? "[global::System.Runtime.CompilerServices.ModuleInitializer]\n"
+                : "";
+            // (of a class with a required member, its own or a parent's, by
+            // its constructor for a handle, which sets none: as an object
+            // creation can't, CS9035)
+            var factory =
+                !generateConstructors || type.IsAbstract ? "null"
+                : HasRequiredMembers(type)
+                    ? $"static (handle, ownership) => {typeName}.__New_{hash:x8}(handle, ownership)"
+                : $"static (handle, ownership) => new {typeName}(handle, ownership)";
+            sb.AppendLine(
+                $$"""
+                {{Never}}
+                {{entry}}internal static void __ModuleInit_{{hash:x8}}() =>
+                    global::GISharp.Lib.GObject.ObjectClass.AddManagedClass(
+                        {{Literal(model.Name!)}},
+                        typeof({{typeName}}),
+                        static () => {{typeName}}.__RegisterGType_{{hash:x8}}(),
+                        {{factory}}
+                    );
+
+                """
+            );
+        }
+
+        // the code that registers the class with GLib (__RegisterGType_*()),
+        // and its class init and interface init, from the model: what
+        // ObjectClass.InitManagedClass() and TypeInterface.InterfaceInit()
+        // did by reflection
+        static void AppendClassInit(
+            StringBuilder sb,
+            INamedTypeSymbol type,
+            GTypeModel model,
+            List<GPropertyModel> properties,
+            ISet<string> ids
+        )
+        {
+            var typeName = type.ToDisplayString(typeofFormat);
+            // (by its name, which hides no parent's)
+            var hash = Hash(typeName);
+            var interfaces = InterfacesToAdd(type, out var missing);
+            sb.AppendLine(
+                $$"""
+
+                /// <summary>
+                /// Registers the class with GLib: for the runtime only.
+                /// </summary>
+                {{Never}}
+                internal static global::GISharp.Runtime.GType __RegisterGType_{{hash:x8}}()
+                {
+                """
+            );
+            if (missing is not null)
+            {
+                // (as TypeExtensions.Register() threw)
+                ids.Add("CS0162");
+                sb.AppendLine(
+                    $"throw new global::System.ArgumentException({Literal(missing)}, \"type\");"
+                );
+            }
+            sb.AppendLine(
+                $$"""
+                global::GISharp.Runtime.GType gtype = {{GObject}}ObjectClass.RegisterManaged(
+                    {{Literal(model.Name!)}},
+                    {{ToGType}}(typeof({{type.BaseType!.ToDisplayString(typeofFormat)}})),
+                    __ClassInit
+                );
+                """
+            );
+            for (var i = 0; i < interfaces.Count; i++)
+            {
+                sb.AppendLine(
+                    $"{GObject}ObjectClass.AddManagedInterface(typeof({typeName}), gtype, {ToGType}(typeof({interfaces[i].Interface.ToDisplayString(typeofFormat)})), __InterfaceInit{i});"
+                );
+            }
+            sb.AppendLine("return gtype;");
+            sb.AppendLine("}");
+            sb.AppendLine();
+
+            sb.AppendLine("static void __ClassInit(global::System.IntPtr class_)");
+            sb.AppendLine("{");
+            var id = 0;
+            foreach (var p in properties)
+            {
+                if (!p.IsRegistered || p.Kind is null)
+                {
+                    // (GI1201, GI1202)
+                    continue;
+                }
+                id++;
+                if (p.Overridden is not null || p.ImplementsInterfaceGProperty)
+                {
+                    // (GLib overrides it by its name, with its ParamSpec)
+                    sb.AppendLine(
+                        $"{GObject}ObjectClass.OverrideManagedProperty(class_, {id}, {Literal(p.Name)});"
+                    );
+                    continue;
+                }
+                AddIds(p.Symbol.Type, ids);
+                if (DefaultValueError(p) is string error)
+                {
+                    // (as ObjectClass.InitManagedClass() threw: GLib makes no
+                    // ParamSpec of it)
+                    ids.Add("CS0162");
+                    sb.AppendLine(
+                        $"throw new global::GISharp.Runtime.GTypeException({Literal(error)});"
+                    );
+                    continue;
+                }
+                sb.AppendLine(
+                    $"{GObject}ObjectClass.InstallManagedProperty(class_, {id}, {ParamSpecOf(p)});"
+                );
+            }
+            foreach (var signal in model.Signals)
+            {
+                var @event = signal.Symbol;
+                if (
+                    !GTypeRulesAnalyzer.IsSignalShape(signal, default)
+                    || @event.Type is not INamedTypeSymbol { DelegateInvokeMethod: { } invoke }
+                )
+                {
+                    // (GI1206)
+                    continue;
+                }
+                AddIds(@event.Type, ids);
+                sb.AppendLine(SignalOf(signal, invoke, typeName));
+            }
+            foreach (var method in type.GetMembers().OfType<IMethodSymbol>())
+            {
+                if (!method.IsOverride || method.IsStatic)
+                {
+                    continue;
+                }
+                var root = method;
+                while (root.OverriddenMethod is IMethodSymbol overridden)
+                {
+                    root = overridden;
+                }
+                if (VirtualMethodMarshal(root) is string marshal)
+                {
+                    sb.AppendLine($"{marshal}.Override(class_);");
+                }
+            }
+            sb.AppendLine("}");
+
+            for (var i = 0; i < interfaces.Count; i++)
+            {
+                sb.AppendLine();
+                sb.AppendLine($"static void __InterfaceInit{i}(global::System.IntPtr iface)");
+                sb.AppendLine("{");
+                foreach (var marshal in interfaces[i].Marshals)
+                {
+                    sb.AppendLine($"{marshal}.Override(iface);");
+                }
+                sb.AppendLine("}");
+            }
+        }
+
+        // the marshal class of a virtual method of a binding (the Marshal of
+        // its [GVirtualMethod]), or null
+        static string? VirtualMethodMarshal(IMethodSymbol method) =>
+            method
+                .GetAttributes()
+                .FirstOrDefault(x =>
+                    x.AttributeClass?.ToDisplayString() == "GISharp.Runtime.GVirtualMethodAttribute"
+                )
+                ?.NamedArguments.FirstOrDefault(x => x.Key == "Marshal")
+                .Value.Value
+                is ITypeSymbol marshal
+                ? marshal.ToDisplayString(typeofFormat)
+                : null;
+
+        // the GType interfaces that the class adds (as TypeExtensions.Register()
+        // did): not those that it gets from its parent only, which GLib copies
+        // from the parent's class; the prerequisites of an interface first
+        // (an interface has more interfaces than its prerequisites); with the
+        // marshal classes of the virtual methods of each, of the interface and
+        // its implementation interface
+        static List<(INamedTypeSymbol Interface, List<string> Marshals)> InterfacesToAdd(
+            INamedTypeSymbol type,
+            out string? missing
+        )
+        {
+            missing = null;
+            var list = new List<(INamedTypeSymbol, List<string>)>();
+            foreach (var iface in type.AllInterfaces.OrderBy(x => x.AllInterfaces.Length))
+            {
+                if (GTypeModel.AttributeOf(iface, GTypeModel.GTypeAttribute) is null)
+                {
+                    continue;
+                }
+                var implementation =
+                    GTypeModel
+                        .AttributeOf(iface, "GISharp.Runtime.GInterfaceImplementationAttribute")
+                        ?.ConstructorArguments.FirstOrDefault()
+                        .Value as INamedTypeSymbol;
+                if (
+                    implementation is not null
+                    && !type.AllInterfaces.Contains(implementation, SymbolEqualityComparer.Default)
+                )
+                {
+                    if (!IsInherited(type, iface, null))
+                    {
+                        // (GI1106: the message of TypeExtensions.Register())
+                        missing ??=
+                            $"Type {ClrName(type)} implements {ClrName(iface)} but not {ClrName(implementation)}";
+                    }
+                    implementation = null;
+                }
+                if (IsInherited(type, iface, implementation))
+                {
+                    continue;
+                }
+                var marshals = new List<string>();
+                foreach (
+                    var declaring in implementation is null
+                        ? new[] { iface }
+                        : new[] { iface, implementation }
+                )
+                {
+                    foreach (var method in declaring.GetMembers().OfType<IMethodSymbol>())
+                    {
+                        if (VirtualMethodMarshal(method) is string marshal)
+                        {
+                            marshals.Add(marshal);
+                        }
+                    }
+                }
+                list.Add((iface, marshals));
+            }
+            return list;
+        }
+
+        // the class gets the interface from its parent only: it implements
+        // neither the interface nor its implementation interface itself
+        static bool IsInherited(
+            INamedTypeSymbol type,
+            INamedTypeSymbol iface,
+            INamedTypeSymbol? implementation
+        )
+        {
+            if (
+                type.BaseType is not INamedTypeSymbol parent
+                || !parent.AllInterfaces.Contains(iface, SymbolEqualityComparer.Default)
+            )
+            {
+                return false;
+            }
+            return !ImplementsItself(iface)
+                && !(implementation is not null && ImplementsItself(implementation));
+
+            // (a member of the interface whose implementation the class
+            // declares; not one that it re-abstracts)
+            bool ImplementsItself(INamedTypeSymbol i) =>
+                i.GetMembers()
+                    .Where(x => x is IMethodSymbol or IPropertySymbol or IEventSymbol)
+                    .Any(x =>
+                        type.FindImplementationForInterfaceMember(x) is ISymbol target
+                        && SymbolEqualityComparer.Default.Equals(target.ContainingType, type)
+                    );
+        }
+
+        // the name of a type as Type.FullName has it (of a nested type, after
+        // a '+')
+        static string ClrName(ITypeSymbol type)
+        {
+            if (type is IArrayTypeSymbol array)
+            {
+                return ClrName(array.ElementType) + "[]";
+            }
+            var names = new List<string>();
+            for (var t = type as INamedTypeSymbol; t is not null; t = t.ContainingType)
+            {
+                names.Insert(0, t.MetadataName);
+            }
+            if (names.Count == 0)
+            {
+                return type.ToDisplayString();
+            }
+            var ns = type.ContainingNamespace is { IsGlobalNamespace: false } n
+                ? n.ToDisplayString() + "."
+                : "";
+            return ns + string.Join("+", names);
+        }
+
+        // the error of the default value of a property, which the runtime
+        // threw (ObjectClass.CheckDefaultValue()), with its message, or null:
+        // a [DefaultValue] not of the property's type (GI1214), and of an
+        // enum, a value that isn't one of it, of flags, bits that none of
+        // them has (not of the ParamSpecs without a default value: of a
+        // pointer, GType, boxed type or object)
+        static string? DefaultValueError(GPropertyModel p)
+        {
+            var expected = p.Kind switch
+            {
+                ParamKind.Boolean => "System.Boolean",
+                ParamKind.Char => "System.SByte",
+                ParamKind.UChar => "System.Byte",
+                ParamKind.Int => "System.Int32",
+                ParamKind.UInt => "System.UInt32",
+                ParamKind.Long => "System.Runtime.InteropServices.CLong",
+                ParamKind.ULong => "System.Runtime.InteropServices.CULong",
+                ParamKind.Int64 => "System.Int64",
+                ParamKind.UInt64 => "System.UInt64",
+                ParamKind.Float => "System.Single",
+                ParamKind.Double => "System.Double",
+                ParamKind.String => "System.String",
+                ParamKind.Variant => "GISharp.Lib.GLib.Variant",
+                ParamKind.Enum or ParamKind.Flags => ClrName(p.Symbol.Type),
+                _ => null,
+            };
+            if (expected is null)
+            {
+                return null;
+            }
+            var property = $"{ClrName(p.Symbol.ContainingType)}.{p.Symbol.Name}";
+            var attribute = GTypeModel.AttributeOf(
+                p.Symbol,
+                "System.ComponentModel.DefaultValueAttribute"
+            );
+            var argument = attribute is { ConstructorArguments.Length: 1 }
+                ? attribute.ConstructorArguments[0]
+                : default;
+            var value =
+                argument.Kind is not TypedConstantKind.Error and not TypedConstantKind.Array
+                && !argument.IsNull
+                    ? argument.Value
+                    : null;
+            if (value is not null && argument.Type is ITypeSymbol valueType)
+            {
+                var actual = ClrName(valueType);
+                if (actual != expected)
+                {
+                    return $"The [DefaultValue] of the property {property} is a {actual}, not a {expected}: the default value of a property must be of its type";
+                }
+            }
+            if (p.Symbol.Type is not INamedTypeSymbol { TypeKind: TypeKind.Enum } enumType)
+            {
+                return null;
+            }
+            var values = enumType
+                .GetMembers()
+                .OfType<IFieldSymbol>()
+                .Where(x => x.HasConstantValue)
+                .Select(x => System.Convert.ToInt64(x.ConstantValue, CultureInfo.InvariantCulture))
+                .ToList();
+            var number = System.Convert.ToInt64(value ?? 0, CultureInfo.InvariantCulture);
+            if (p.Kind == ParamKind.Enum && !values.Contains(number))
+            {
+                return $"The default value of the property {property}, {number}, is not a value of the enum {expected}: GLib makes no property of it";
+            }
+            if (p.Kind == ParamKind.Flags && value is not null)
+            {
+                var mask = 0u;
+                foreach (var x in values)
+                {
+                    mask |= unchecked((uint)x);
+                }
+                if ((unchecked((uint)number) & ~mask) != 0)
+                {
+                    return $"The default value of the property {property}, {number}, has bits that no value of the flags {expected} has: GLib makes no property of it";
+                }
+            }
+            return null;
+        }
+
+        // the ParamSpec of a property, as ObjectClass.InitManagedClass() made
+        // it
+        static string ParamSpecOf(GPropertyModel p)
+        {
+            var property = p.Symbol;
+            var name = Literal(p.Name);
+            var nick = AttributeArgument(property, "System.ComponentModel.DisplayNameAttribute")
+                is string n
+                ? Literal(n)
+                : name;
+            var blurb = AttributeArgument(property, "System.ComponentModel.DescriptionAttribute")
+                is string b
+                ? Literal(b)
+                : nick;
+            var flags = new List<string>();
+            if (property.GetMethod is not null)
+            {
+                flags.Add("Readable");
+            }
+            if (property.SetMethod is not null)
+            {
+                flags.Add("Writable");
+                switch (GPropertyModel.ConstructOf(p.Attribute))
+                {
+                    case 1:
+                        flags.Add("Construct");
+                        break;
+                    case 2:
+                        flags.Add("ConstructOnly");
+                        break;
+                }
+            }
+            // (GLib doesn't notify of a property that C# sets: the C# code
+            // does, as of one that C sets)
+            flags.Add("ExplicitNotify");
+            if (
+                property
+                    .GetAttributes()
+                    .Any(x => x.AttributeClass?.ToDisplayString() == ObsoleteAttribute)
+            )
+            {
+                flags.Add("Deprecated");
+            }
+            var flagsExpression = string.Join(
+                " | ",
+                flags.Select(x => GObject + "ParamFlags." + x)
+            );
+            var head = $"{name}, {nick}, {blurb}";
+            var type = property.Type.ToDisplayString(typeofFormat);
+            var gtype = $"{ToGType}(typeof({type}))";
+            var spec = GObject + "ParamSpec";
+            string Number(string t, string min, string max) =>
+                $"new {spec}{t}({head}, {min}, {max}, {DefaultOf(p, NumberType(t))}, {flagsExpression})";
+            return p.Kind switch
+            {
+                ParamKind.GType =>
+                    $"new {spec}GType({head}, global::GISharp.Runtime.GType.None, {flagsExpression})",
+                ParamKind.Boolean =>
+                    $"new {spec}Boolean({head}, {DefaultOf(p, "bool")}, {flagsExpression})",
+                ParamKind.Boxed => $"new {spec}Boxed({head}, {gtype}, {flagsExpression})",
+                ParamKind.Char => Number("Char", "sbyte.MinValue", "sbyte.MaxValue"),
+                ParamKind.UChar => Number("UChar", "byte.MinValue", "byte.MaxValue"),
+                ParamKind.Double => Number("Double", "double.MinValue", "double.MaxValue"),
+                ParamKind.Float => Number("Float", "float.MinValue", "float.MaxValue"),
+                ParamKind.Int => Number("Int", "int.MinValue", "int.MaxValue"),
+                ParamKind.UInt => Number("UInt", "uint.MinValue", "uint.MaxValue"),
+                ParamKind.Int64 => Number("Int64", "long.MinValue", "long.MaxValue"),
+                ParamKind.UInt64 => Number("UInt64", "ulong.MinValue", "ulong.MaxValue"),
+                ParamKind.Long =>
+                    $"new {spec}Long({head}, new global::System.Runtime.InteropServices.CLong(int.MinValue), new global::System.Runtime.InteropServices.CLong(int.MaxValue), default, {flagsExpression})",
+                ParamKind.ULong =>
+                    $"new {spec}ULong({head}, new global::System.Runtime.InteropServices.CULong(uint.MinValue), new global::System.Runtime.InteropServices.CULong(uint.MaxValue), default, {flagsExpression})",
+                ParamKind.Enum =>
+                    $"new {spec}Enum({head}, {gtype}, (global::System.Enum){DefaultOf(p, type)}, {flagsExpression})",
+                ParamKind.Flags =>
+                    $"new {spec}Flags({head}, {gtype}, (global::System.Enum){DefaultOf(p, type)}, {flagsExpression})",
+                ParamKind.Object => $"new {spec}Object({head}, {gtype}, {flagsExpression})",
+                ParamKind.Pointer => $"new {spec}Pointer({head}, {flagsExpression})",
+                ParamKind.String =>
+                    $"new {spec}String({head}, {DefaultOf(p, "string")}, {flagsExpression})",
+                ParamKind.Variant =>
+                    $"new {spec}Variant({head}, global::GISharp.Lib.GLib.VariantType.Any, null, {flagsExpression})",
+                _ => throw new System.InvalidOperationException(p.Kind.ToString()),
+            };
+        }
+
+        static string NumberType(string kind) =>
+            kind switch
+            {
+                "Char" => "sbyte",
+                "UChar" => "byte",
+                "Double" => "double",
+                "Float" => "float",
+                "Int" => "int",
+                "UInt" => "uint",
+                "Int64" => "long",
+                _ => "ulong",
+            };
+
+        // the first argument of an attribute of a symbol, if it is a string
+        static string? AttributeArgument(ISymbol symbol, string attributeClass) =>
+            GTypeModel
+                .AttributeOf(symbol, attributeClass)
+                ?.ConstructorArguments.FirstOrDefault()
+                .Value as string;
+
+        // the default value of a property as an expression of the type (its
+        // [DefaultValue] of the property's type, as GI1214 has it, else the
+        // type's default)
+        static string DefaultOf(GPropertyModel p, string type)
+        {
+            var fallback = type == "string" ? "null" : $"default({type})";
+            var attribute = GTypeModel.AttributeOf(
+                p.Symbol,
+                "System.ComponentModel.DefaultValueAttribute"
+            );
+            if (attribute is not { ConstructorArguments.Length: 1 })
+            {
+                return fallback;
+            }
+            var argument = attribute.ConstructorArguments[0];
+            if (argument.IsNull || argument.Kind == TypedConstantKind.Array)
+            {
+                return fallback;
+            }
+            var expected = p.Symbol.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated);
+            var matches =
+                argument.Kind == TypedConstantKind.Enum
+                    ? SymbolEqualityComparer.Default.Equals(
+                        argument.Type,
+                        expected.OriginalDefinition
+                    ) || SymbolEqualityComparer.Default.Equals(argument.Type, expected)
+                    : argument.Type?.SpecialType is SpecialType t
+                        && t != SpecialType.None
+                        && (
+                            t == expected.SpecialType
+                            || type == "string" && t == SpecialType.System_String
+                        );
+            if (!matches)
+            {
+                // (GI1214)
+                return fallback;
+            }
+            return argument.Value switch
+            {
+                string s => Literal(s),
+                bool b => b ? "true" : "false",
+                float f when float.IsNaN(f) => "float.NaN",
+                float f when float.IsPositiveInfinity(f) => "float.PositiveInfinity",
+                float f when float.IsNegativeInfinity(f) => "float.NegativeInfinity",
+                double d when double.IsNaN(d) => "double.NaN",
+                double d when double.IsPositiveInfinity(d) => "double.PositiveInfinity",
+                double d when double.IsNegativeInfinity(d) => "double.NegativeInfinity",
+                float f => $"({type})({f.ToString("R", CultureInfo.InvariantCulture)}F)",
+                double d => $"({type})({d.ToString("R", CultureInfo.InvariantCulture)}D)",
+                object o => $"({type})({System.Convert.ToString(o, CultureInfo.InvariantCulture)})",
+                _ => fallback,
+            };
+        }
+
+        // the registration of a signal (as ObjectClass.InitManagedClass() did):
+        // its class closure calls the event's delegate, with the parameters
+        // read as declared
+        static string SignalOf(GSignalModel signal, IMethodSymbol invoke, string typeName)
+        {
+            var attribute = signal.Attribute;
+            bool Named(string key) =>
+                attribute.NamedArguments.FirstOrDefault(x => x.Key == key).Value.Value is true;
+            var when = attribute.NamedArguments.FirstOrDefault(x => x.Key == "When").Value.Value;
+            var flags = new List<string>
+            {
+                // (without When, its default: EmissionStage.First)
+                when switch
+                {
+                    null or 0 => "RunFirst",
+                    2 => "RunCleanup",
+                    _ => "RunLast",
+                },
+            };
+            if (Named("IsNoRecurse"))
+            {
+                flags.Add("NoRecurse");
+            }
+            if (Named("IsDetailed"))
+            {
+                flags.Add("Detailed");
+            }
+            if (Named("IsAction"))
+            {
+                flags.Add("Action");
+            }
+            if (Named("IsNoHooks"))
+            {
+                flags.Add("NoHooks");
+            }
+            if (
+                signal
+                    .Symbol.GetAttributes()
+                    .Any(x => x.AttributeClass?.ToDisplayString() == ObsoleteAttribute)
+            )
+            {
+                flags.Add("Deprecated");
+            }
+            var parameters = invoke.Parameters;
+            var arguments = string.Join(
+                ", ",
+                parameters.Select((x, i) => $"({x.Type.ToDisplayString(typeFormat)})p[{i + 1}]!")
+            );
+            var returnsVoid = invoke.ReturnsVoid;
+            var noHandler = GObject + "ObjectClass.ManagedSignalNoReturnValue";
+            var call = returnsVoid
+                ? $"handler({arguments}); return null;"
+                : $"return handler({arguments});";
+            var types = string.Join(
+                "",
+                parameters.Select(x => $", typeof({x.Type.ToDisplayString(typeofFormat)})")
+            );
+            var gtypes =
+                parameters.Length == 0
+                    ? "global::System.Array.Empty<global::GISharp.Runtime.GType>()"
+                    : "new[] { "
+                        + string.Join(
+                            ", ",
+                            parameters.Select(x =>
+                                $"{ToGType}(typeof({x.Type.ToDisplayString(typeofFormat)}))"
+                            )
+                        )
+                        + " }";
+            var returnGType = returnsVoid
+                ? "global::GISharp.Runtime.GType.None"
+                : $"{ToGType}(typeof({invoke.ReturnType.ToDisplayString(typeofFormat)}))";
+            return $$"""
+                {{GObject}}ObjectClass.NewManagedSignal(
+                    class_,
+                    {{Literal(signal.RawName)}},
+                    {{string.Join(" | ", flags.Select(x => GObject + "SignalFlags." + x))}},
+                    static p =>
+                    {
+                        // (the event has no handler: the signal is emitted
+                        // all the same, e.g. from C)
+                        if (((({{typeName}})p[0]!).@{{signal.Symbol.Name}}) is not { } handler)
+                        {
+                            return {{noHandler}};
+                        }
+                        {{call}}
+                    },
+                    new global::System.Type?[] { null{{types}} },
+                    {{returnGType}},
+                    {{gtypes}}
+                );
+                """;
         }
 
         static void AppendConstructProperties(

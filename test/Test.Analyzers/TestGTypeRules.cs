@@ -4278,7 +4278,7 @@ namespace GISharp.Test.Analyzers
                     [GType]
                     sealed partial class B : A
                     {
-                        // (an override: registered again)
+                        // (an override: A registers the signal, B not again)
                         public override event Action? Virtual;
 
                         void Raise() => Virtual?.Invoke();
@@ -4287,7 +4287,7 @@ namespace GISharp.Test.Analyzers
             );
             Assert.That(
                 Of(diagnostics, "GI1210"),
-                Is.EquivalentTo(new[] { "MyNotify: GI1210", "Second: GI1210", "Virtual: GI1210" }),
+                Is.EquivalentTo(new[] { "MyNotify: GI1210", "Second: GI1210" }),
                 string.Join("\n", diagnostics)
             );
         }
@@ -5945,7 +5945,8 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestSignalNameOfOverride()
         {
-            // (on the override, not again on the parent's [GSignal])
+            // (on the parent's [GSignal] only: the override's signal is the
+            // parent's, which B doesn't register again)
             var diagnostics = TestGTypeClassGenerator
                 .RunWithRules(
                     Usings
@@ -5972,8 +5973,107 @@ namespace GISharp.Test.Analyzers
                 .ToArray();
             Assert.That(
                 diagnostics.Select(x => x.Location.SourceSpan.Start).Distinct().Count(),
-                Is.EqualTo(2),
+                Is.EqualTo(1),
                 string.Join(Environment.NewLine, diagnostics.Select(x => x.ToString()))
+            );
+        }
+
+        [Test]
+        public void TestSignalNameOfOverrideOfOverride()
+        {
+            // (C's signal is A's, which A registers, not B's: C doesn't
+            // register it again)
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + """
+                        [GType]
+                        partial class A : GISharp.Lib.GObject.Object
+                        {
+                            [GSignal("bad.name")]
+                            public virtual event Action? Sig;
+
+                            protected void Raise() => Sig?.Invoke();
+                        }
+
+                        [GType]
+                        partial class B : A
+                        {
+                            [GSignal("other")]
+                            public override event Action? Sig;
+
+                            protected void RaiseB() => Sig?.Invoke();
+                        }
+
+                        [GType]
+                        sealed partial class C : B
+                        {
+                            [GSignal("bad.name")]
+                            public override event Action? Sig;
+
+                            void RaiseC() => Sig?.Invoke();
+                        }
+                        """
+                )
+                .Diagnostics.Where(x => x.Id is "GI1207" or "GI1210")
+                .ToArray();
+            Assert.That(
+                diagnostics.Select(x => (x.Id, x.Location.SourceSpan.Start)).Distinct().Count(),
+                Is.EqualTo(1),
+                string.Join(Environment.NewLine, diagnostics.Select(x => x.ToString()))
+            );
+        }
+
+        [Test]
+        public void TestSignalOfOverrideOfPlainEvent()
+        {
+            // (B registers the signal of its override, with [GSignal], of an
+            // event without it: its name is checked)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    partial class A : GISharp.Lib.GObject.Object
+                    {
+                        public virtual event Action? Sig;
+
+                        protected void Raise() => Sig?.Invoke();
+                    }
+
+                    [GType]
+                    sealed partial class B : A
+                    {
+                        [GSignal("bad.name")]
+                        public override event Action? Sig;
+
+                        void RaiseB() => Sig?.Invoke();
+                    }
+
+                    // (of an event with [GSignal]: with a name of its own,
+                    // C registers it too)
+                    [GType]
+                    partial class C : GISharp.Lib.GObject.Object
+                    {
+                        [GSignal("good-name")]
+                        public virtual event Action? Sig;
+
+                        protected void Raise() => Sig?.Invoke();
+                    }
+
+                    [GType]
+                    sealed partial class D : C
+                    {
+                        [GSignal("bad,name")]
+                        public override event Action? Sig;
+
+                        void RaiseD() => Sig?.Invoke();
+                    }
+                    """
+            );
+            Assert.That(
+                Of(diagnostics, "GI1207"),
+                Is.EquivalentTo(new[] { "bad.name: GI1207", "bad,name: GI1207" }),
+                string.Join("\n", diagnostics)
             );
         }
 

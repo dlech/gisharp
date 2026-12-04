@@ -674,6 +674,38 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestRegisteredByGeneratedCode()
+        {
+            // a class defined in C# is in the registry by its generated module
+            // initializer, whose GetGType gets its GType, registering it with
+            // GLib once (by its generated class init)
+            Assert.That(
+                GTypeRegistry.TryGet(typeof(TestNoHandlerSignalObject), out var entry),
+                Is.True
+            );
+            Assert.That(entry!.Name, Is.EqualTo(typeof(TestNoHandlerSignalObject).GetGTypeName()));
+            var gtype = entry.GetGType!();
+            Assert.That(entry.GetGType(), Is.EqualTo(gtype));
+            Assert.That(typeof(TestNoHandlerSignalObject).ToGType(), Is.EqualTo(gtype));
+            Assert.That(entry.Factory, Is.Not.Null);
+        }
+
+        [Test]
+        public void TestSignalEmissionStage()
+        {
+            // (without When, the stage is EmissionStage.First, its default)
+            static SignalFlags Flags(string name) =>
+                Signal.Query(Signal.Lookup<TestNoHandlerSignalObject>(name)).SignalFlags;
+            Assert.That(Flags("happened") & SignalFlags.RunFirst, Is.EqualTo(SignalFlags.RunFirst));
+            Assert.That(Flags("happened") & SignalFlags.RunLast, Is.EqualTo(default(SignalFlags)));
+            Assert.That(Flags("asked-last") & SignalFlags.RunLast, Is.EqualTo(SignalFlags.RunLast));
+            Assert.That(
+                Flags("asked-last") & SignalFlags.RunFirst,
+                Is.EqualTo(default(SignalFlags))
+            );
+        }
+
+        [Test]
         public void TestEmitWithoutHandler()
         {
             // a signal of an event without a handler is emitted all the same
@@ -711,6 +743,103 @@ namespace GISharp.Test.GObject
             obj.Emit(Signal.Lookup<TestNoHandlerSignalObject>("asked"));
             Assert.That(asked, Is.EqualTo(1));
         }
+
+        [Test]
+        public void TestRegisteredPrivateNestedClass()
+        {
+            // (the module initializer, in the outermost type, registers a
+            // class that only the type it is nested in can use)
+            Assert.That(TestMid.IsRegistered(), Is.True);
+        }
+
+        private sealed partial class TestMid
+        {
+            [GType]
+            private sealed partial class TestPrivateObject : Object { }
+
+            public static bool IsRegistered() =>
+                GTypeRegistry.TryGet(typeof(TestPrivateObject), out var entry)
+                && entry.GetGType!() == typeof(TestPrivateObject).ToGType()
+                && typeof(TestPrivateObject).ToGType().IsA(GType.Object);
+        }
+
+        [Test]
+        public void TestProxyOfClassWithRequiredMembers()
+        {
+            // (the factory of a class with a required member, its own or a
+            // parent's, makes a proxy of an object that GLib creates)
+            var gtype = typeof(TestRequiredDerivedObject).ToGType();
+            Assert.That(
+                GTypeRegistry.TryGet(typeof(TestRequiredDerivedObject), out var entry),
+                Is.True
+            );
+            Assert.That(entry!.Factory, Is.Not.Null);
+            Assert.That(GTypeRegistry.TryGet(typeof(TestRequiredObject), out entry), Is.True);
+            Assert.That(entry!.Factory, Is.Not.Null);
+#pragma warning disable GI1302 // (on purpose: by g_object_new(), as GtkBuilder)
+            using var obj = Object.CreateInstance<TestRequiredDerivedObject>();
+#pragma warning restore GI1302
+            Assert.That(obj, Is.InstanceOf<TestRequiredDerivedObject>());
+            Assert.That(obj.GetGType(), Is.EqualTo(gtype));
+        }
+
+        [GType]
+        partial class TestRequiredObject : Object
+        {
+            public required string Name { get; init; } = "";
+        }
+
+        [GType]
+        sealed partial class TestRequiredDerivedObject : TestRequiredObject { }
+
+        [Test]
+        public void TestSignalOfOverrideEvent()
+        {
+            // (an override with [GSignal] of an event without it registers
+            // the signal; one of an event with it doesn't, its parent does)
+            Assert.That(Signal.Lookup<TestOverrideEventObject>("overriding"), Is.Not.Zero);
+            Assert.That(Signal.Lookup<TestVirtualEventObject>("overriding"), Is.Zero);
+            Assert.That(Signal.Lookup<TestVirtualEventObject>("virtual"), Is.Not.Zero);
+            Assert.That(Signal.Lookup<TestOverrideEventObject>("virtual"), Is.Not.Zero);
+            // (one with a [GSignal] of its own of another name registers it)
+            Assert.That(Signal.Lookup<TestOverrideEventObject>("renamed"), Is.Not.Zero);
+            Assert.That(Signal.Lookup<TestVirtualEventObject>("renamed"), Is.Zero);
+
+            var raised = 0;
+            using var obj = TestOverrideEventObject.New();
+            obj.Overriding += () => ++raised;
+            obj.Emit(Signal.Lookup<TestOverrideEventObject>("overriding"));
+            Assert.That(raised, Is.EqualTo(1));
+        }
+
+#pragma warning disable CS0067 // (emitted by GLib only)
+        [GType]
+        partial class TestVirtualEventObject : Object
+        {
+            public virtual event Action? Overriding;
+
+            [GSignal("virtual")]
+            public virtual event Action? Virtual;
+
+            [GSignal("to-rename")]
+            public virtual event Action? Renamed;
+        }
+
+        [GType]
+        sealed partial class TestOverrideEventObject : TestVirtualEventObject
+        {
+            [GSignal("overriding")]
+            public override event Action? Overriding;
+
+            public override event Action? Virtual;
+
+            [GSignal("renamed")]
+            public override event Action? Renamed;
+
+            public static TestOverrideEventObject New() =>
+                CreateInstance<TestOverrideEventObject>();
+        }
+#pragma warning restore CS0067
 
         [GType]
         sealed partial class TestNoHandlerSignalObject : Object

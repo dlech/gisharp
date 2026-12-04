@@ -708,7 +708,8 @@ namespace GISharp.Analyzers
                             }
                         }
                         else if (
-                            member is IEventSymbol { IsOverride: false } @event
+                            member is IEventSymbol @event
+                            && !GTypeModel.IsSignalOfParent(@event)
                             && GSignalModel.Of(@event) is GSignalModel signal
                             && !IsSignalShape(signal, ctx.CancellationToken)
                         )
@@ -837,7 +838,7 @@ namespace GISharp.Analyzers
                             && GPropertyModel.Of(p)
                                 is { IsInstance: true, IsRegistered: true } model
                             && InterfacesDiagnostic(model) is null,
-                        IEventSymbol e => !e.IsOverride
+                        IEventSymbol e => !GTypeModel.IsSignalOfParent(e)
                             && GSignalModel.Of(e) is GSignalModel signal
                             && IsSignalShape(signal, cancellationToken),
                         _ => false,
@@ -868,7 +869,7 @@ namespace GISharp.Analyzers
         // (GI1206: a public field-like instance event, with a field of its
         // name, which the signal's closure gets: not partial, whose
         // implementation has accessors)
-        static bool IsSignalShape(
+        internal static bool IsSignalShape(
             GSignalModel signal,
             System.Threading.CancellationToken cancellationToken
         )

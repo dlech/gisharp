@@ -356,6 +356,27 @@ namespace GISharp.Analyzers
             return null;
         }
 
+        // (of an override of an event with [GSignal], whose signal a parent
+        // registers: GLib can't register it again; not of one with a
+        // [GSignal] of its own of another name than each event that it
+        // overrides, which registers that signal, as the runtime's
+        // reflection did)
+        internal static bool IsSignalOfParent(IEventSymbol @event)
+        {
+            if (GSignalModel.Of(@event)?.Name is not string name)
+            {
+                return false;
+            }
+            for (var e = @event.OverriddenEvent; e is not null; e = e.OverriddenEvent)
+            {
+                if (GSignalModel.Of(e)?.Name == name)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         internal static AttributeData? GSignalOf(IEventSymbol @event)
         {
             for (var e = @event; e is not null; e = e.OverriddenEvent)
@@ -768,10 +789,12 @@ namespace GISharp.Analyzers
         /// The models of the events of a type with <c>[GSignal]</c>, in the
         /// order of its members.
         /// </summary>
+        // (not of an override of an event whose signal the parent registers)
         public static ImmutableArray<GSignalModel> AllOf(INamedTypeSymbol type) =>
             [
                 .. type.GetMembers()
                     .OfType<IEventSymbol>()
+                    .Where(x => !GTypeModel.IsSignalOfParent(x))
                     .Select(Of)
                     .Where(x => x is not null)
                     .Select(x => x!),

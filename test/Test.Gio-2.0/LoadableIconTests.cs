@@ -75,24 +75,17 @@ namespace GISharp.Test.Gio
         {
             using var icon = TestLoadableIcon.New();
 
-            // InterfaceInit must only install the virtual methods of the
-            // interface being initialized (from it and its implementation
-            // interface), not those of another GType interface of the class
-            var virtualMethods = (System.Collections.IDictionary)
-                typeof(TypeClass)
-                    .GetField("virtualMethods", BindingFlags.NonPublic | BindingFlags.Static)!
-                    .GetValue(null)!;
-            System.Collections.IDictionary Overloads(Type delegateType)
-            {
-                var info = virtualMethods[delegateType]!;
-                return (System.Collections.IDictionary)
-                    info.GetType().GetField("Overloads")!.GetValue(info)!;
-            }
-            var iconVtables = Overloads(typeof(IconIface.UnmanagedHash)).Keys.Cast<IntPtr>();
-            var loadableIconVtables = Overloads(typeof(LoadableIconIface.UnmanagedLoad))
-                .Keys.Cast<IntPtr>();
-            Assert.That(loadableIconVtables, Is.Not.Empty);
-            Assert.That(loadableIconVtables.Intersect(iconVtables), Is.Empty);
+            // the interface init of each GType interface of the class installs
+            // the virtual methods of that interface (from it and its
+            // implementation interface) in its own vtable, not those of
+            // another: GLoadableIcon's load and GIcon's hash both call the
+            // class's methods
+            using var stream = icon.Load(16, out var type);
+            Assert.That<string>(type, Is.EqualTo("test"));
+            Assert.That(
+                () => Icon.GetHashCode(icon),
+                Throws.Exception.With.InnerException.InstanceOf<NotImplementedException>()
+            );
         }
     }
 
