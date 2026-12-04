@@ -4,7 +4,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using GISharp.Runtime;
@@ -97,20 +96,6 @@ namespace GISharp.Lib.GObject
         {
             virtualMethods.Add(typeof(T), offset);
         }
-
-        /// <summary>
-        /// Registers a virtual method (<paramref name="create"/> is not
-        /// used)
-        /// </summary>
-        /// <param name="offset">
-        /// The offset to the virtual function pointer in <see cref="UnmanagedStruct"/>
-        /// </param>
-        /// <param name="create">not used</param>
-        protected internal static void RegisterVirtualMethod<T>(
-            int offset,
-            Func<MethodInfo, T> create
-        )
-            where T : Delegate => RegisterVirtualMethod<T>(offset);
 
         /// <summary>
         /// Gets a delegate for the unmanaged virtual function pointer.
