@@ -222,8 +222,8 @@ namespace GISharp.Analyzers
             IsDefinedInCSharp(type) || InheritedGType(type) is not null;
 
         /// <summary>
-        /// The ParamSpec that the runtime makes for a property of the type
-        /// (ObjectClass.InitManagedClass(), by the type's GType), or
+        /// The ParamSpec that the generated class init makes for a property
+        /// of the type (by the type's GType), or
         /// <c>null</c> for a type that a property can't have: the one list of
         /// the types of properties.
         /// </summary>
@@ -359,8 +359,7 @@ namespace GISharp.Analyzers
         // (of an override of an event with [GSignal], whose signal a parent
         // registers: GLib can't register it again; not of one with a
         // [GSignal] of its own of another name than each event that it
-        // overrides, which registers that signal, as the runtime's
-        // reflection did)
+        // overrides, which registers that signal)
         internal static bool IsSignalOfParent(IEventSymbol @event)
         {
             if (GSignalModel.Of(@event)?.Name is not string name)
@@ -486,7 +485,7 @@ namespace GISharp.Analyzers
     /// <summary>
     /// A property with <c>[GProperty]</c> (its own, of a property that it
     /// overrides, or of the interface's property that it implements), as
-    /// the runtime registers it (see ObjectClass.InitManagedClass()).
+    /// the generated class init installs it.
     /// </summary>
     sealed class GPropertyModel
     {

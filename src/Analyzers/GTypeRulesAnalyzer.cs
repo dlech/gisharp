@@ -648,7 +648,6 @@ namespace GISharp.Analyzers
         {
             var type = (INamedTypeSymbol)ctx.Symbol;
             var attribute = GTypeModel.AttributeOf(type, GTypeModel.GTypeAttribute);
-            var inherited = false;
             if (attribute is null)
             {
                 if (type.TypeKind != TypeKind.Class || !GTypeModel.IsObject(type))
@@ -671,78 +670,61 @@ namespace GISharp.Analyzers
                     );
                     return;
                 }
-                // (registered by the [GType] of a parent: Object(PropertyValues)
-                // still refuses to create it, unless it is abstract)
-                attribute = GTypeModel.InheritedGType(type);
-                inherited = attribute is not null;
                 // (members to register, or the constructor that the compiler
                 // declares, or a primary constructor, by an implicit base() to
                 // Object(), which refuses a subclass, or to one that creates
                 // an object, which Object(PropertyValues) refuses)
                 if (
-                    !inherited && NeedsGType(type, c, ctx.CancellationToken)
-                    || !(inherited && type.IsAbstract)
-                        // (an inherited primary constructor for a handle gets
-                        // GI1102 instead, as an explicit one)
-                        && !(
-                            inherited
-                            && IsPrimaryHandleConstructor(type)
-                            && HasParentHandleConstructor(type, c, ctx.CancellationToken)
-                        )
-                        && ImplicitBaseConstructor(type, c) is IMethodSymbol target
+                    NeedsGType(type, c, ctx.CancellationToken)
+                    || ImplicitBaseConstructor(type, c) is IMethodSymbol target
                         && (CreatesObject(target, c) || Context.IsObjectConstructor(target))
                 )
                 {
                     ctx.ReportDiagnostic(Diagnostic.Create(NoGType, type.Locations[0], type.Name));
                 }
-                if (attribute is null)
+                // (of no model: its members of another shape, or that
+                // implement interfaces' properties that GI1212 rejects,
+                // which NeedsGType() doesn't count, get their own error,
+                // as of a class with [GType])
+                foreach (var member in type.GetMembers())
                 {
-                    // (of no model: its members of another shape, or that
-                    // implement interfaces' properties that GI1212 rejects,
-                    // which NeedsGType() doesn't count, get their own error,
-                    // as of a class with [GType])
-                    foreach (var member in type.GetMembers())
+                    if (
+                        member is IPropertySymbol { IsOverride: false } property
+                        && GTypeModel.GPropertyOf(property) is not null
+                        && GPropertyModel.Of(property) is GPropertyModel p
+                    )
                     {
                         if (
-                            member is IPropertySymbol { IsOverride: false } property
-                            && GTypeModel.GPropertyOf(property) is not null
-                            && GPropertyModel.Of(property) is GPropertyModel p
+                            !ReportPropertyShape(ctx, p)
+                            && InterfacesDiagnostic(p) is Diagnostic interfaces
                         )
                         {
-                            if (
-                                !ReportPropertyShape(ctx, p)
-                                && InterfacesDiagnostic(p) is Diagnostic interfaces
-                            )
-                            {
-                                ctx.ReportDiagnostic(interfaces);
-                            }
-                        }
-                        else if (
-                            member is IEventSymbol @event
-                            && !GTypeModel.IsSignalOfParent(@event)
-                            && GSignalModel.Of(@event) is GSignalModel signal
-                            && !IsSignalShape(signal, ctx.CancellationToken)
-                        )
-                        {
-                            ctx.ReportDiagnostic(
-                                Diagnostic.Create(SignalEvent, @event.Locations[0], @event.Name)
-                            );
+                            ctx.ReportDiagnostic(interfaces);
                         }
                     }
-                    return;
+                    else if (
+                        member is IEventSymbol @event
+                        && !GTypeModel.IsSignalOfParent(@event)
+                        && GSignalModel.Of(@event) is GSignalModel signal
+                        && !IsSignalShape(signal, ctx.CancellationToken)
+                    )
+                    {
+                        ctx.ReportDiagnostic(
+                            Diagnostic.Create(SignalEvent, @event.Locations[0], @event.Name)
+                        );
+                    }
                 }
+                return;
             }
             if (GTypeModel.IsProxy(attribute))
             {
                 return;
             }
 
-            var location = inherited
-                ? type.Locations[0]
-                : attribute
-                    .ApplicationSyntaxReference?.GetSyntax(ctx.CancellationToken)
-                    .GetLocation()
-                    ?? type.Locations[0];
+            var location = attribute
+                .ApplicationSyntaxReference?.GetSyntax(ctx.CancellationToken)
+                .GetLocation()
+                ?? type.Locations[0];
             // (GI1104 checks the name of a type that the runtime registers,
             // below: an enum of int or uint, or a class of a model, by the
             // model's)
@@ -817,7 +799,7 @@ namespace GISharp.Analyzers
             }
 
             AnalyzeInterfaces(ctx, c, type);
-            AnalyzeImplicitConstructor(ctx, c, type, inherited);
+            AnalyzeImplicitConstructor(ctx, c, type);
             // (of a class registered in C#, a subclass of Object)
             var model = GTypeModel.Of(type)!;
             // (also of a class that the runtime doesn't register for an
@@ -1027,7 +1009,8 @@ namespace GISharp.Analyzers
             }
         }
 
-        // as TypeExtensions.CheckImplementationInterfaces()
+        // (GI1106: the generated registration throws, see
+        // GTypeClassGenerator.InterfacesToAdd())
         static void AnalyzeInterfaces(SymbolAnalysisContext ctx, Context c, INamedTypeSymbol type)
         {
             foreach (var iface in type.AllInterfaces)
@@ -1066,7 +1049,7 @@ namespace GISharp.Analyzers
                 )
             );
 
-        // (as TypeExtensions.IsInherited(): implemented by the parent class,
+        // (as GTypeClassGenerator.IsInherited(): implemented by the parent class,
         // and not again by the class itself)
         static bool IsInherited(
             INamedTypeSymbol type,
@@ -1278,16 +1261,13 @@ namespace GISharp.Analyzers
         static void AnalyzeImplicitConstructor(
             SymbolAnalysisContext ctx,
             Context c,
-            INamedTypeSymbol type,
-            bool inherited
+            INamedTypeSymbol type
         )
         {
             // (also of a class that isn't partial, with GI1001: making it
             // partial doesn't fix it if no constructors are generated for it,
-            // e.g. for a primary constructor, or for a generic class; of a
-            // class registered by a parent's [GType], only to a constructor
-            // for a handle, whose proxies GLib makes by its own too)
-            if (!inherited && GTypeClassGenerator.GeneratesConstructors(type))
+            // e.g. for a primary constructor, or for a generic class)
+            if (GTypeClassGenerator.GeneratesConstructors(type))
             {
                 return;
             }
@@ -1323,10 +1303,10 @@ namespace GISharp.Analyzers
                     type.Locations[0],
                     type,
                     target,
-                    needsGType: inherited && !type.IsAbstract
+                    needsGType: false
                 );
             }
-            else if (!inherited && !CreatesObject(target, c))
+            else if (!CreatesObject(target, c))
             {
                 ctx.ReportDiagnostic(
                     Diagnostic.Create(

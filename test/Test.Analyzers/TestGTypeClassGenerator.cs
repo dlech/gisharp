@@ -360,7 +360,8 @@ namespace GISharp.Test.Analyzers
                     public NoHandle() : base(PropertyValues.Empty) { }
                 }
 
-                // (it works without the generated members, but by reflection)
+                // (an error even with a constructor for a handle: the runtime
+                // registers a class defined in C# by its generated code only)
                 [GType]
                 sealed class WithHandle : Object
                 {

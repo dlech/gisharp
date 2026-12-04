@@ -245,7 +245,6 @@ namespace GISharp.Lib.GObject
                     return gtype;
                 }
 
-                var gtypeName = type.GetGTypeName();
                 if (type.IsClass)
                 {
                     if (!type.IsSubclassOf(typeof(Object)))
@@ -301,6 +300,7 @@ namespace GISharp.Lib.GObject
                 }
                 if (type.IsEnum)
                 {
+                    var gtypeName = type.GetGTypeName();
                     var underlyingType = type.GetEnumUnderlyingType();
                     if (underlyingType != typeof(int) && underlyingType != typeof(uint))
                     {

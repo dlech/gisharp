@@ -330,9 +330,8 @@ namespace GISharp.Analyzers
             }
             if (!IsPartial(type))
             {
-                // (an error even with a constructor for a handle, with which
-                // it works today: the runtime sets and gets its properties
-                // by reflection, which is to go)
+                // (the runtime registers a class defined in C# by its
+                // generated code only)
                 diagnostics?.Add(
                     Diagnostic.Create(NotPartial, type.Locations.FirstOrDefault(), type.Name)
                 );
@@ -572,11 +571,6 @@ namespace GISharp.Analyzers
         // type, which typeof() can't have)
         static readonly SymbolDisplayFormat typeofFormat = SymbolDisplayFormat.FullyQualifiedFormat;
 
-        // registers the class in GTypeRegistry when the assembly is loaded:
-        // its GType name, its GType, which registers it with GLib by its
-        // generated class init when the runtime first needs it, and (of a
-        // class that isn't abstract) its factory for an object that GLib
-        // creates
         // (of the class, or a parent)
         static bool HasRequiredMembers(INamedTypeSymbol type)
         {
@@ -597,6 +591,11 @@ namespace GISharp.Analyzers
             return false;
         }
 
+        // registers the class in GTypeRegistry when the assembly is loaded:
+        // its GType name, its GType, which registers it with GLib by its
+        // generated class init when the runtime first needs it, and (of a
+        // class that isn't abstract) its factory for an object that GLib
+        // creates
         static void AppendModuleInitializer(
             StringBuilder sb,
             INamedTypeSymbol type,
@@ -636,8 +635,7 @@ namespace GISharp.Analyzers
 
         // the code that registers the class with GLib (__RegisterGType_*()),
         // and its class init and interface init, from the model: what
-        // ObjectClass.InitManagedClass() and TypeInterface.InterfaceInit()
-        // did by reflection
+        // the runtime did by reflection before
         static void AppendClassInit(
             StringBuilder sb,
             INamedTypeSymbol type,
@@ -710,8 +708,7 @@ namespace GISharp.Analyzers
                 AddIds(p.Symbol.Type, ids);
                 if (DefaultValueError(p) is string error)
                 {
-                    // (as ObjectClass.InitManagedClass() threw: GLib makes no
-                    // ParamSpec of it)
+                    // (GLib makes no ParamSpec of it: the class fails)
                     ids.Add("CS0162");
                     sb.AppendLine(
                         $"throw new global::GISharp.Runtime.GTypeException({Literal(error)});"
@@ -894,8 +891,8 @@ namespace GISharp.Analyzers
             return ns + string.Join("+", names);
         }
 
-        // the error of the default value of a property, which the runtime
-        // threw (ObjectClass.CheckDefaultValue()), with its message, or null:
+        // the error of the default value of a property, which the class
+        // init throws, with its message, or null:
         // a [DefaultValue] not of the property's type (GI1214), and of an
         // enum, a value that isn't one of it, of flags, bits that none of
         // them has (not of the ParamSpecs without a default value: of a
@@ -975,8 +972,7 @@ namespace GISharp.Analyzers
             return null;
         }
 
-        // the ParamSpec of a property, as ObjectClass.InitManagedClass() made
-        // it
+        // the ParamSpec of a property
         static string ParamSpecOf(GPropertyModel p)
         {
             var property = p.Symbol;
@@ -1135,8 +1131,7 @@ namespace GISharp.Analyzers
             };
         }
 
-        // the registration of a signal (as ObjectClass.InitManagedClass() did):
-        // its class closure calls the event's delegate, with the parameters
+        // the registration of a signal: its class closure calls the event's delegate, with the parameters
         // read as declared
         static string SignalOf(GSignalModel signal, IMethodSymbol invoke, string typeName)
         {
@@ -1510,8 +1505,8 @@ namespace GISharp.Analyzers
             }
         }
 
-        // the properties that GObject.ObjectClass registers for the class
-        // (see InitManagedClass()) of its properties with [GProperty]: its
+        // the properties that the class init installs for the class, of its
+        // properties with [GProperty]: its
         // instance ones, by the name that it registers (see
         // TryGetGPropertyName()), the registered ones first; not a second
         // of a name (the runtime throws)
