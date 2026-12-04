@@ -157,6 +157,30 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 
                 return unmanagedStartup;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    application!.DoStartup();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoStartup</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Startup = &Callback;
+            }
         }
 
         /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_Activate']/*" />
@@ -199,6 +223,30 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
                 }
 
                 return unmanagedActivate;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    application!.DoActivate();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActivate</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Activate = &Callback;
             }
         }
 
@@ -256,6 +304,32 @@ byte* hint);
 
                 return unmanagedOpen;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.Gio.File.UnmanagedStruct** files_, int nFiles_, byte* hint_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    var files = new GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile>(files_, (int)nFiles_);
+                    var hint = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)hint_)!;
+                    application!.DoOpen(files, hint);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoOpen</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, GISharp.Lib.Gio.File.UnmanagedStruct**, int, byte*, void>*)&((UnmanagedStruct*)struct_)->Open = &Callback;
+            }
         }
 
         /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_CommandLine']/*" />
@@ -306,6 +380,35 @@ GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* commandLine);
                 }
 
                 return unmanagedCommandLine;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static int Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* commandLine_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    var commandLine = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)commandLine_, GISharp.Runtime.Transfer.None)!;
+                    var ret = application!.DoCommandLine(commandLine);
+                    var ret_ = (int)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(int);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoCommandLine</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*, int>*)&((UnmanagedStruct*)struct_)->CommandLine = &Callback;
             }
         }
 
@@ -373,6 +476,45 @@ int* exitStatus);
 
                 return unmanagedLocalCommandLine;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, byte*** arguments_, int* exitStatus_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    var arguments = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)arguments_, -1, GISharp.Runtime.Transfer.Full);
+                    var ret = application!.DoTryLocalCommandLine(ref arguments,out var exitStatus);
+                    if (arguments_ is not null)
+                    {
+                        *arguments_ = (byte**)arguments.Take();
+                    }
+
+                    if (exitStatus_ is not null)
+                    {
+                        *exitStatus_ = (int)exitStatus;
+                    }
+
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoTryLocalCommandLine</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, byte***, int*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->LocalCommandLine = &Callback;
+            }
         }
 
         /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_BeforeEmit']/*" />
@@ -419,6 +561,31 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData);
                 }
 
                 return unmanagedBeforeEmit;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    var platformData = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)platformData_, GISharp.Runtime.Transfer.None)!;
+                    application!.DoBeforeEmit(platformData);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoBeforeEmit</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, GISharp.Lib.GLib.Variant.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->BeforeEmit = &Callback;
             }
         }
 
@@ -467,6 +634,31 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData);
 
                 return unmanagedAfterEmit;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    var platformData = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)platformData_, GISharp.Runtime.Transfer.None)!;
+                    application!.DoAfterEmit(platformData);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoAfterEmit</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, GISharp.Lib.GLib.Variant.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->AfterEmit = &Callback;
+            }
         }
 
         /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_AddPlatformData']/*" />
@@ -514,6 +706,31 @@ GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct* builder);
 
                 return unmanagedAddPlatformData;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct* builder_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    var builder = GISharp.Lib.GLib.VariantBuilder.GetInstance<GISharp.Lib.GLib.VariantBuilder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
+                    application!.DoAddPlatformData(builder);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoAddPlatformData</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->AddPlatformData = &Callback;
+            }
         }
 
         /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_QuitMainloop']/*" />
@@ -556,6 +773,30 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
                 }
 
                 return unmanagedQuitMainloop;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    application!.DoQuitMainloop();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoQuitMainloop</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->QuitMainloop = &Callback;
             }
         }
 
@@ -600,6 +841,30 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 
                 return unmanagedRunMainloop;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    application!.DoRunMainloop();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRunMainloop</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->RunMainloop = &Callback;
+            }
         }
 
         /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_Shutdown']/*" />
@@ -642,6 +907,30 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
                 }
 
                 return unmanagedShutdown;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    application!.DoShutdown();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoShutdown</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Shutdown = &Callback;
             }
         }
 
@@ -694,6 +983,35 @@ GISharp.Lib.GLib.VariantDict.UnmanagedStruct* options);
 
                 return unmanagedHandleLocalOptions;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static int Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.VariantDict.UnmanagedStruct* options_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    var options = GISharp.Lib.GLib.VariantDict.GetInstance<GISharp.Lib.GLib.VariantDict>((System.IntPtr)options_, GISharp.Runtime.Transfer.None)!;
+                    var ret = application!.DoHandleLocalOptions(options);
+                    var ret_ = (int)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(int);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoHandleLocalOptions</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, GISharp.Lib.GLib.VariantDict.UnmanagedStruct*, int>*)&((UnmanagedStruct*)struct_)->HandleLocalOptions = &Callback;
+            }
         }
 
         /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_NameLost']/*" />
@@ -740,6 +1058,34 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
                 }
 
                 return unmanagedNameLost;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    var ret = application!.DoNameLost();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoNameLost</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->NameLost = &Callback;
             }
         }
 

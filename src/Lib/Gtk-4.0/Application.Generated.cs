@@ -1033,8 +1033,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoWindowAdded(GISharp.Lib.Gtk.Window)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedWindowAdded))]
-        protected virtual void DoWindowAdded(GISharp.Lib.Gtk.Window window)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedWindowAdded), Marshal = typeof(ApplicationClass.WindowAddedMarshal))]
+        protected internal virtual void DoWindowAdded(GISharp.Lib.Gtk.Window window)
         {
             var application_ = (GISharp.Lib.Gtk.Application.UnmanagedStruct*)UnsafeHandle;
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)window.UnsafeHandle;
@@ -1045,8 +1045,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoWindowRemoved(GISharp.Lib.Gtk.Window)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedWindowRemoved))]
-        protected virtual void DoWindowRemoved(GISharp.Lib.Gtk.Window window)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedWindowRemoved), Marshal = typeof(ApplicationClass.WindowRemovedMarshal))]
+        protected internal virtual void DoWindowRemoved(GISharp.Lib.Gtk.Window window)
         {
             var application_ = (GISharp.Lib.Gtk.Application.UnmanagedStruct*)UnsafeHandle;
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)window.UnsafeHandle;

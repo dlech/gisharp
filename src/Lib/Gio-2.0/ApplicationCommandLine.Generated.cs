@@ -800,8 +800,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoDone()']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedDone))]
-        protected virtual void DoDone()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedDone), Marshal = typeof(ApplicationCommandLineClass.DoneMarshal))]
+        protected internal virtual void DoDone()
         {
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedDone>(_GType)!(cmdline_);
@@ -811,8 +811,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoGetStdin()']/*" />
         [GISharp.Runtime.SinceAttribute("2.34")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedGetStdin))]
-        protected virtual GISharp.Lib.Gio.InputStream? DoGetStdin()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedGetStdin), Marshal = typeof(ApplicationCommandLineClass.GetStdinMarshal))]
+        protected internal virtual GISharp.Lib.Gio.InputStream? DoGetStdin()
         {
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedGetStdin>(_GType)!(cmdline_);
@@ -824,8 +824,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoPrintLiteral(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedPrintLiteral))]
-        protected virtual void DoPrintLiteral(string message)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedPrintLiteral), Marshal = typeof(ApplicationCommandLineClass.PrintLiteralMarshal))]
+        protected internal virtual void DoPrintLiteral(string message)
         {
             System.ArgumentNullException.ThrowIfNull(message, nameof(message));
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
@@ -846,8 +846,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="ApplicationCommandLine.xmldoc" path="declaration/member[@name='ApplicationCommandLine.DoPrinterrLiteral(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.80")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedPrinterrLiteral))]
-        protected virtual void DoPrinterrLiteral(string message)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedPrinterrLiteral), Marshal = typeof(ApplicationCommandLineClass.PrinterrLiteralMarshal))]
+        protected internal virtual void DoPrinterrLiteral(string message)
         {
             System.ArgumentNullException.ThrowIfNull(message, nameof(message));
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;

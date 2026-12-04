@@ -86,6 +86,30 @@ GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment);
 
                 return unmanagedChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment_)
+            {
+                try
+                {
+                    var adjustment = GISharp.Lib.Gtk.Adjustment.GetInstance<GISharp.Lib.Gtk.Adjustment>((System.IntPtr)adjustment_, GISharp.Runtime.Transfer.None)!;
+                    adjustment!.DoChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Adjustment.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Changed = &Callback;
+            }
         }
 
         /// <include file="AdjustmentClass.xmldoc" path="declaration/member[@name='_ValueChanged']/*" />
@@ -128,6 +152,30 @@ GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment);
                 }
 
                 return unmanagedValueChanged;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment_)
+            {
+                try
+                {
+                    var adjustment = GISharp.Lib.Gtk.Adjustment.GetInstance<GISharp.Lib.Gtk.Adjustment>((System.IntPtr)adjustment_, GISharp.Runtime.Transfer.None)!;
+                    adjustment!.DoValueChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoValueChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Adjustment.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ValueChanged = &Callback;
             }
         }
 

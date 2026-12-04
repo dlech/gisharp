@@ -98,6 +98,30 @@ GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover);
 
                 return unmanagedClosed;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover_)
+            {
+                try
+                {
+                    var popover = GISharp.Lib.Gtk.Popover.GetInstance<GISharp.Lib.Gtk.Popover>((System.IntPtr)popover_, GISharp.Runtime.Transfer.None)!;
+                    popover!.DoClosed();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoClosed</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Popover.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Closed = &Callback;
+            }
         }
 
         /// <include file="PopoverClass.xmldoc" path="declaration/member[@name='_ActivateDefault']/*" />
@@ -140,6 +164,30 @@ GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover);
                 }
 
                 return unmanagedActivateDefault;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover_)
+            {
+                try
+                {
+                    var popover = GISharp.Lib.Gtk.Popover.GetInstance<GISharp.Lib.Gtk.Popover>((System.IntPtr)popover_, GISharp.Runtime.Transfer.None)!;
+                    popover!.DoActivateDefault();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActivateDefault</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Popover.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ActivateDefault = &Callback;
             }
         }
 

@@ -114,6 +114,31 @@ byte* id);
 
                 return unmanagedSetId;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, byte* id_)
+            {
+                try
+                {
+                    var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
+                    var id = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)id_)!;
+                    ((GISharp.Lib.Gtk.IBuildableImplementation)buildable!).DoSetId(id);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetId</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Buildable.UnmanagedStruct*, byte*, void>*)&((UnmanagedStruct*)struct_)->SetId = &Callback;
+            }
         }
 
         /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_GetId']/*" />
@@ -160,6 +185,34 @@ GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable);
                 }
 
                 return unmanagedGetId;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static byte* Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_)
+            {
+                try
+                {
+                    var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IBuildableImplementation)buildable!).DoGetId();
+                    var ret_ = (byte*)ret.UnsafeHandle;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(byte*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetId</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Buildable.UnmanagedStruct*, byte*>*)&((UnmanagedStruct*)struct_)->GetId = &Callback;
             }
         }
 
@@ -216,6 +269,33 @@ byte* type);
 
                 return unmanagedAddChild;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, GISharp.Lib.GObject.Object.UnmanagedStruct* child_, byte* type_)
+            {
+                try
+                {
+                    var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
+                    var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
+                    var child = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)child_, GISharp.Runtime.Transfer.None)!;
+                    var type = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)type_);
+                    ((GISharp.Lib.Gtk.IBuildableImplementation)buildable!).DoAddChild(builder, child, type);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoAddChild</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Buildable.UnmanagedStruct*, GISharp.Lib.Gtk.Builder.UnmanagedStruct*, GISharp.Lib.GObject.Object.UnmanagedStruct*, byte*, void>*)&((UnmanagedStruct*)struct_)->AddChild = &Callback;
+            }
         }
 
         /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_SetBuildableProperty']/*" />
@@ -270,6 +350,33 @@ GISharp.Lib.GObject.Value* value);
                 }
 
                 return unmanagedSetBuildableProperty;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* name_, GISharp.Lib.GObject.Value* value_)
+            {
+                try
+                {
+                    var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
+                    var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
+                    var name = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)name_)!;
+                    ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
+                    ((GISharp.Lib.Gtk.IBuildableImplementation)buildable!).DoSetBuildableProperty(builder, name, value);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetBuildableProperty</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Buildable.UnmanagedStruct*, GISharp.Lib.Gtk.Builder.UnmanagedStruct*, byte*, GISharp.Lib.GObject.Value*, void>*)&((UnmanagedStruct*)struct_)->SetBuildableProperty = &Callback;
             }
         }
 
@@ -330,6 +437,34 @@ System.IntPtr data);
 
                 return unmanagedCustomTagEnd;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, GISharp.Lib.GObject.Object.UnmanagedStruct* child_, byte* tagname_, System.IntPtr data_)
+            {
+                try
+                {
+                    var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
+                    var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
+                    var child = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)child_, GISharp.Runtime.Transfer.None);
+                    var tagname = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)tagname_)!;
+                    var data = (System.IntPtr)data_;
+                    ((GISharp.Lib.Gtk.IBuildableImplementation)buildable!).DoCustomTagEnd(builder, child, tagname, data);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoCustomTagEnd</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Buildable.UnmanagedStruct*, GISharp.Lib.Gtk.Builder.UnmanagedStruct*, GISharp.Lib.GObject.Object.UnmanagedStruct*, byte*, System.IntPtr, void>*)&((UnmanagedStruct*)struct_)->CustomTagEnd = &Callback;
+            }
         }
 
         /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_CustomFinished']/*" />
@@ -389,6 +524,34 @@ System.IntPtr data);
 
                 return unmanagedCustomFinished;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, GISharp.Lib.GObject.Object.UnmanagedStruct* child_, byte* tagname_, System.IntPtr data_)
+            {
+                try
+                {
+                    var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
+                    var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
+                    var child = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)child_, GISharp.Runtime.Transfer.None);
+                    var tagname = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)tagname_)!;
+                    var data = (System.IntPtr)data_;
+                    ((GISharp.Lib.Gtk.IBuildableImplementation)buildable!).DoCustomFinished(builder, child, tagname, data);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoCustomFinished</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Buildable.UnmanagedStruct*, GISharp.Lib.Gtk.Builder.UnmanagedStruct*, GISharp.Lib.GObject.Object.UnmanagedStruct*, byte*, System.IntPtr, void>*)&((UnmanagedStruct*)struct_)->CustomFinished = &Callback;
+            }
         }
 
         /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_ParserFinished']/*" />
@@ -435,6 +598,31 @@ GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder);
                 }
 
                 return unmanagedParserFinished;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_)
+            {
+                try
+                {
+                    var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
+                    var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.IBuildableImplementation)buildable!).DoParserFinished(builder);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoParserFinished</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Buildable.UnmanagedStruct*, GISharp.Lib.Gtk.Builder.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ParserFinished = &Callback;
             }
         }
 
@@ -490,6 +678,36 @@ byte* childname);
                 }
 
                 return unmanagedGetInternalChild;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GObject.Object.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* childname_)
+            {
+                try
+                {
+                    var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
+                    var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
+                    var childname = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)childname_)!;
+                    var ret = ((GISharp.Lib.Gtk.IBuildableImplementation)buildable!).DoGetInternalChild(builder, childname);
+                    var ret_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GObject.Object.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetInternalChild</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Buildable.UnmanagedStruct*, GISharp.Lib.Gtk.Builder.UnmanagedStruct*, byte*, GISharp.Lib.GObject.Object.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetInternalChild = &Callback;
             }
         }
 

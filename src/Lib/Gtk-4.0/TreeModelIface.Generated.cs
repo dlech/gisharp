@@ -162,6 +162,32 @@ GISharp.Lib.Gtk.TreeIter* iter);
 
                 return unmanagedRowChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeIter* iter_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoRowChanged(path, iter);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRowChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, void>*)&((UnmanagedStruct*)struct_)->RowChanged = &Callback;
+            }
         }
 
         /// <include file="TreeModelIface.xmldoc" path="declaration/member[@name='_RowInserted']/*" />
@@ -212,6 +238,32 @@ GISharp.Lib.Gtk.TreeIter* iter);
                 }
 
                 return unmanagedRowInserted;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeIter* iter_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoRowInserted(path, iter);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRowInserted</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, void>*)&((UnmanagedStruct*)struct_)->RowInserted = &Callback;
             }
         }
 
@@ -264,6 +316,32 @@ GISharp.Lib.Gtk.TreeIter* iter);
 
                 return unmanagedRowHasChildToggled;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeIter* iter_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoRowHasChildToggled(path, iter);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRowHasChildToggled</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, void>*)&((UnmanagedStruct*)struct_)->RowHasChildToggled = &Callback;
+            }
         }
 
         /// <include file="TreeModelIface.xmldoc" path="declaration/member[@name='_RowDeleted']/*" />
@@ -310,6 +388,31 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 }
 
                 return unmanagedRowDeleted;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoRowDeleted(path);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRowDeleted</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->RowDeleted = &Callback;
             }
         }
 
@@ -413,6 +516,34 @@ GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel);
 
                 return unmanagedGetFlags;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gtk.TreeModelFlags Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoGetFlags();
+                    var ret_ = (GISharp.Lib.Gtk.TreeModelFlags)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gtk.TreeModelFlags);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetFlags</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModelFlags>*)&((UnmanagedStruct*)struct_)->GetFlags = &Callback;
+            }
         }
 
         /// <include file="TreeModelIface.xmldoc" path="declaration/member[@name='_GetNColumns']/*" />
@@ -459,6 +590,34 @@ GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel);
                 }
 
                 return unmanagedGetNColumns;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static int Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoGetNColumns();
+                    var ret_ = (int)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(int);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetNColumns</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, int>*)&((UnmanagedStruct*)struct_)->GetNColumns = &Callback;
             }
         }
 
@@ -511,6 +670,35 @@ int index);
 
                 return unmanagedGetColumnType;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.GType Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, int index_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    var index = (int)index_;
+                    var ret = ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoGetColumnType(index);
+                    var ret_ = (GISharp.Runtime.GType)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.GType);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetColumnType</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, int, GISharp.Runtime.GType>*)&((UnmanagedStruct*)struct_)->GetColumnType = &Callback;
+            }
         }
 
         /// <include file="TreeModelIface.xmldoc" path="declaration/member[@name='_GetPath']/*" />
@@ -561,6 +749,35 @@ GISharp.Lib.Gtk.TreeIter* iter);
                 }
 
                 return unmanagedGetPath;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gtk.TreePath.UnmanagedStruct* Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter* iter_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    var ret = ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoGetPath(iter);
+                    var ret_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gtk.TreePath.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetPath</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetPath = &Callback;
             }
         }
 
@@ -613,6 +830,35 @@ GISharp.Lib.Gtk.TreeIter* iter);
 
                 return unmanagedIterNext;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter* iter_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    var ret = ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoIterNext(ref iter);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoIterNext</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->IterNext = &Callback;
+            }
         }
 
         /// <include file="TreeModelIface.xmldoc" path="declaration/member[@name='_IterPrevious']/*" />
@@ -663,6 +909,35 @@ GISharp.Lib.Gtk.TreeIter* iter);
                 }
 
                 return unmanagedIterPrevious;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter* iter_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    var ret = ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoIterPrevious(ref iter);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoIterPrevious</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->IterPrevious = &Callback;
             }
         }
 
@@ -715,6 +990,35 @@ GISharp.Lib.Gtk.TreeIter* iter);
 
                 return unmanagedIterHasChild;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter* iter_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    var ret = ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoIterHasChild(iter);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoIterHasChild</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->IterHasChild = &Callback;
+            }
         }
 
         /// <include file="TreeModelIface.xmldoc" path="declaration/member[@name='_IterNChildren']/*" />
@@ -766,6 +1070,35 @@ GISharp.Lib.Gtk.TreeIter* iter);
 
                 return unmanagedIterNChildren;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static int Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter* iter_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    var iter = iter_ is null ? null : (GISharp.Lib.Gtk.TreeIter?)(*iter_);
+                    var ret = ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoIterNChildren(iter);
+                    var ret_ = (int)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(int);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoIterNChildren</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, int>*)&((UnmanagedStruct*)struct_)->IterNChildren = &Callback;
+            }
         }
 
         /// <include file="TreeModelIface.xmldoc" path="declaration/member[@name='_RefNode']/*" />
@@ -813,6 +1146,31 @@ GISharp.Lib.Gtk.TreeIter* iter);
 
                 return unmanagedRefNode;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter* iter_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoRefNode(iter);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRefNode</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, void>*)&((UnmanagedStruct*)struct_)->RefNode = &Callback;
+            }
         }
 
         /// <include file="TreeModelIface.xmldoc" path="declaration/member[@name='_UnrefNode']/*" />
@@ -859,6 +1217,31 @@ GISharp.Lib.Gtk.TreeIter* iter);
                 }
 
                 return unmanagedUnrefNode;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* treeModel_, GISharp.Lib.Gtk.TreeIter* iter_)
+            {
+                try
+                {
+                    var treeModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel>((System.IntPtr)treeModel_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    ((GISharp.Lib.Gtk.ITreeModelImplementation)treeModel!).DoUnrefNode(iter);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoUnrefNode</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, void>*)&((UnmanagedStruct*)struct_)->UnrefNode = &Callback;
             }
         }
 

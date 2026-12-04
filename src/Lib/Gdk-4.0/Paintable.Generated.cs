@@ -127,27 +127,27 @@ namespace GISharp.Lib.Gdk
     public unsafe partial interface IPaintableImplementation : GISharp.Lib.Gdk.IPaintable
     {
         /// <include file="Paintable.xmldoc" path="declaration/member[@name='IPaintableImplementation.DoGetCurrentImage()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetCurrentImage))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetCurrentImage), Marshal = typeof(PaintableInterface.GetCurrentImageMarshal))]
         GISharp.Lib.Gdk.IPaintable DoGetCurrentImage();
 
         /// <include file="Paintable.xmldoc" path="declaration/member[@name='IPaintableImplementation.DoGetFlags()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetFlags))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetFlags), Marshal = typeof(PaintableInterface.GetFlagsMarshal))]
         GISharp.Lib.Gdk.PaintableFlags DoGetFlags();
 
         /// <include file="Paintable.xmldoc" path="declaration/member[@name='IPaintableImplementation.DoGetIntrinsicAspectRatio()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetIntrinsicAspectRatio))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetIntrinsicAspectRatio), Marshal = typeof(PaintableInterface.GetIntrinsicAspectRatioMarshal))]
         double DoGetIntrinsicAspectRatio();
 
         /// <include file="Paintable.xmldoc" path="declaration/member[@name='IPaintableImplementation.DoGetIntrinsicHeight()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetIntrinsicHeight))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetIntrinsicHeight), Marshal = typeof(PaintableInterface.GetIntrinsicHeightMarshal))]
         int DoGetIntrinsicHeight();
 
         /// <include file="Paintable.xmldoc" path="declaration/member[@name='IPaintableImplementation.DoGetIntrinsicWidth()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetIntrinsicWidth))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedGetIntrinsicWidth), Marshal = typeof(PaintableInterface.GetIntrinsicWidthMarshal))]
         int DoGetIntrinsicWidth();
 
         /// <include file="Paintable.xmldoc" path="declaration/member[@name='IPaintableImplementation.DoSnapshot(GISharp.Lib.Gdk.Snapshot,double,double)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedSnapshot))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PaintableInterface.UnmanagedSnapshot), Marshal = typeof(PaintableInterface.SnapshotMarshal))]
         void DoSnapshot(GISharp.Lib.Gdk.Snapshot snapshot, double width, double height);
     }
 

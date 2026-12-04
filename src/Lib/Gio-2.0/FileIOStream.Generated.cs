@@ -353,8 +353,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="FileIOStream.xmldoc" path="declaration/member[@name='FileIOStream.DoCanSeek()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedCanSeek))]
-        protected virtual bool DoCanSeek()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedCanSeek), Marshal = typeof(FileIOStreamClass.CanSeekMarshal))]
+        protected internal virtual bool DoCanSeek()
         {
             var stream_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileIOStreamClass.UnmanagedCanSeek>(_GType)!(stream_);
@@ -365,8 +365,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="FileIOStream.xmldoc" path="declaration/member[@name='FileIOStream.DoCanTruncate()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedCanTruncate))]
-        protected virtual bool DoCanTruncate()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedCanTruncate), Marshal = typeof(FileIOStreamClass.CanTruncateMarshal))]
+        protected internal virtual bool DoCanTruncate()
         {
             var stream_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileIOStreamClass.UnmanagedCanTruncate>(_GType)!(stream_);
@@ -378,8 +378,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="FileIOStream.xmldoc" path="declaration/member[@name='FileIOStream.DoGetEtag()']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedGetEtag))]
-        protected virtual string? DoGetEtag()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedGetEtag), Marshal = typeof(FileIOStreamClass.GetEtagMarshal))]
+        protected internal virtual string? DoGetEtag()
         {
             var stream_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileIOStreamClass.UnmanagedGetEtag>(_GType)!(stream_);
@@ -391,8 +391,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="FileIOStream.xmldoc" path="declaration/member[@name='FileIOStream.DoQueryInfo(string,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedQueryInfo))]
-        protected virtual GISharp.Lib.Gio.FileInfo DoQueryInfo(string attributes, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedQueryInfo), Marshal = typeof(FileIOStreamClass.QueryInfoMarshal))]
+        protected internal virtual GISharp.Lib.Gio.FileInfo DoQueryInfo(string attributes, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             System.ArgumentNullException.ThrowIfNull(attributes, nameof(attributes));
             var stream_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)UnsafeHandle;
@@ -424,8 +424,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="FileIOStream.xmldoc" path="declaration/member[@name='FileIOStream.DoQueryInfoAsync(string,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedQueryInfoAsync))]
-        protected virtual void DoQueryInfoAsync(string attributes, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedQueryInfoAsync), Marshal = typeof(FileIOStreamClass.QueryInfoAsyncMarshal))]
+        protected internal virtual void DoQueryInfoAsync(string attributes, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             System.ArgumentNullException.ThrowIfNull(attributes, nameof(attributes));
             var stream_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)UnsafeHandle;
@@ -452,8 +452,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="FileIOStream.xmldoc" path="declaration/member[@name='FileIOStream.DoQueryInfoFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedQueryInfoFinish))]
-        protected virtual GISharp.Lib.Gio.FileInfo DoQueryInfoFinish(GISharp.Lib.Gio.IAsyncResult result)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedQueryInfoFinish), Marshal = typeof(FileIOStreamClass.QueryInfoFinishMarshal))]
+        protected internal virtual GISharp.Lib.Gio.FileInfo DoQueryInfoFinish(GISharp.Lib.Gio.IAsyncResult result)
         {
             var stream_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
@@ -473,8 +473,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="FileIOStream.xmldoc" path="declaration/member[@name='FileIOStream.DoSeek(long,GISharp.Lib.GLib.SeekType,GISharp.Lib.Gio.Cancellable?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedSeek))]
-        protected virtual void DoSeek(long offset, GISharp.Lib.GLib.SeekType type, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedSeek), Marshal = typeof(FileIOStreamClass.SeekMarshal))]
+        protected internal virtual void DoSeek(long offset, GISharp.Lib.GLib.SeekType type, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             var stream_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)UnsafeHandle;
             var offset_ = (long)offset;
@@ -494,8 +494,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="FileIOStream.xmldoc" path="declaration/member[@name='FileIOStream.DoTell()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedTell))]
-        protected virtual long DoTell()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedTell), Marshal = typeof(FileIOStreamClass.TellMarshal))]
+        protected internal virtual long DoTell()
         {
             var stream_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileIOStreamClass.UnmanagedTell>(_GType)!(stream_);
@@ -506,8 +506,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="FileIOStream.xmldoc" path="declaration/member[@name='FileIOStream.DoTruncateFn(long,GISharp.Lib.Gio.Cancellable?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedTruncateFn))]
-        protected virtual void DoTruncateFn(long size, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIOStreamClass.UnmanagedTruncateFn), Marshal = typeof(FileIOStreamClass.TruncateFnMarshal))]
+        protected internal virtual void DoTruncateFn(long size, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             var stream_ = (GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*)UnsafeHandle;
             var size_ = (long)size;

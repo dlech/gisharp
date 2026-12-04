@@ -36,11 +36,11 @@ namespace GISharp.Lib.Gtk
     public unsafe partial interface IShortcutManagerImplementation : GISharp.Lib.Gtk.IShortcutManager
     {
         /// <include file="ShortcutManager.xmldoc" path="declaration/member[@name='IShortcutManagerImplementation.DoAddController(GISharp.Lib.Gtk.ShortcutController)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ShortcutManagerInterface.UnmanagedAddController))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ShortcutManagerInterface.UnmanagedAddController), Marshal = typeof(ShortcutManagerInterface.AddControllerMarshal))]
         void DoAddController(GISharp.Lib.Gtk.ShortcutController controller);
 
         /// <include file="ShortcutManager.xmldoc" path="declaration/member[@name='IShortcutManagerImplementation.DoRemoveController(GISharp.Lib.Gtk.ShortcutController)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ShortcutManagerInterface.UnmanagedRemoveController))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ShortcutManagerInterface.UnmanagedRemoveController), Marshal = typeof(ShortcutManagerInterface.RemoveControllerMarshal))]
         void DoRemoveController(GISharp.Lib.Gtk.ShortcutController controller);
     }
 

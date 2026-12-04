@@ -3801,8 +3801,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoBackspace()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedBackspace))]
-        protected virtual void DoBackspace()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedBackspace), Marshal = typeof(TextViewClass.BackspaceMarshal))]
+        protected internal virtual void DoBackspace()
         {
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedBackspace>(_GType)!(textView_);
@@ -3811,8 +3811,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoCopyClipboard()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedCopyClipboard))]
-        protected virtual void DoCopyClipboard()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedCopyClipboard), Marshal = typeof(TextViewClass.CopyClipboardMarshal))]
+        protected internal virtual void DoCopyClipboard()
         {
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedCopyClipboard>(_GType)!(textView_);
@@ -3821,8 +3821,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoCutClipboard()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedCutClipboard))]
-        protected virtual void DoCutClipboard()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedCutClipboard), Marshal = typeof(TextViewClass.CutClipboardMarshal))]
+        protected internal virtual void DoCutClipboard()
         {
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedCutClipboard>(_GType)!(textView_);
@@ -3831,8 +3831,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoDeleteFromCursor(GISharp.Lib.Gtk.DeleteType,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedDeleteFromCursor))]
-        protected virtual void DoDeleteFromCursor(GISharp.Lib.Gtk.DeleteType type, int count)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedDeleteFromCursor), Marshal = typeof(TextViewClass.DeleteFromCursorMarshal))]
+        protected internal virtual void DoDeleteFromCursor(GISharp.Lib.Gtk.DeleteType type, int count)
         {
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             var type_ = (GISharp.Lib.Gtk.DeleteType)type;
@@ -3843,8 +3843,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoExtendSelection(GISharp.Lib.Gtk.TextExtendSelection,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedExtendSelection))]
-        protected virtual bool DoExtendSelection(GISharp.Lib.Gtk.TextExtendSelection granularity, in GISharp.Lib.Gtk.TextIter location, ref GISharp.Lib.Gtk.TextIter start, ref GISharp.Lib.Gtk.TextIter end)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedExtendSelection), Marshal = typeof(TextViewClass.ExtendSelectionMarshal))]
+        protected internal virtual bool DoExtendSelection(GISharp.Lib.Gtk.TextExtendSelection granularity, in GISharp.Lib.Gtk.TextIter location, ref GISharp.Lib.Gtk.TextIter start, ref GISharp.Lib.Gtk.TextIter end)
         {
             fixed (GISharp.Lib.Gtk.TextIter* end_ = &end)
             {
@@ -3868,8 +3868,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoInsertAtCursor(string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedInsertAtCursor))]
-        protected virtual void DoInsertAtCursor(string str)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedInsertAtCursor), Marshal = typeof(TextViewClass.InsertAtCursorMarshal))]
+        protected internal virtual void DoInsertAtCursor(string str)
         {
             System.ArgumentNullException.ThrowIfNull(str, nameof(str));
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
@@ -3889,8 +3889,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoInsertEmoji()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedInsertEmoji))]
-        protected virtual void DoInsertEmoji()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedInsertEmoji), Marshal = typeof(TextViewClass.InsertEmojiMarshal))]
+        protected internal virtual void DoInsertEmoji()
         {
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedInsertEmoji>(_GType)!(textView_);
@@ -3899,8 +3899,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoMoveCursor(GISharp.Lib.Gtk.MovementStep,int,bool)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedMoveCursor))]
-        protected virtual void DoMoveCursor(GISharp.Lib.Gtk.MovementStep step, int count, bool extendSelection)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedMoveCursor), Marshal = typeof(TextViewClass.MoveCursorMarshal))]
+        protected internal virtual void DoMoveCursor(GISharp.Lib.Gtk.MovementStep step, int count, bool extendSelection)
         {
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             var step_ = (GISharp.Lib.Gtk.MovementStep)step;
@@ -3912,8 +3912,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoPasteClipboard()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedPasteClipboard))]
-        protected virtual void DoPasteClipboard()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedPasteClipboard), Marshal = typeof(TextViewClass.PasteClipboardMarshal))]
+        protected internal virtual void DoPasteClipboard()
         {
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedPasteClipboard>(_GType)!(textView_);
@@ -3922,8 +3922,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoSetAnchor()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedSetAnchor))]
-        protected virtual void DoSetAnchor()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedSetAnchor), Marshal = typeof(TextViewClass.SetAnchorMarshal))]
+        protected internal virtual void DoSetAnchor()
         {
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedSetAnchor>(_GType)!(textView_);
@@ -3932,8 +3932,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoSnapshotLayer(GISharp.Lib.Gtk.TextViewLayer,GISharp.Lib.Gtk.Snapshot)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedSnapshotLayer))]
-        protected virtual void DoSnapshotLayer(GISharp.Lib.Gtk.TextViewLayer layer, GISharp.Lib.Gtk.Snapshot snapshot)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedSnapshotLayer), Marshal = typeof(TextViewClass.SnapshotLayerMarshal))]
+        protected internal virtual void DoSnapshotLayer(GISharp.Lib.Gtk.TextViewLayer layer, GISharp.Lib.Gtk.Snapshot snapshot)
         {
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             var layer_ = (GISharp.Lib.Gtk.TextViewLayer)layer;
@@ -3945,8 +3945,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.DoToggleOverwrite()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedToggleOverwrite))]
-        protected virtual void DoToggleOverwrite()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedToggleOverwrite), Marshal = typeof(TextViewClass.ToggleOverwriteMarshal))]
+        protected internal virtual void DoToggleOverwrite()
         {
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedToggleOverwrite>(_GType)!(textView_);

@@ -905,8 +905,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="StyleContext.xmldoc" path="declaration/member[@name='StyleContext.DoChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(StyleContextClass.UnmanagedChanged))]
-        protected virtual void DoChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(StyleContextClass.UnmanagedChanged), Marshal = typeof(StyleContextClass.ChangedMarshal))]
+        protected internal virtual void DoChanged()
         {
             var context_ = (GISharp.Lib.Gtk.StyleContext.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<StyleContextClass.UnmanagedChanged>(_GType)!(context_);

@@ -195,6 +195,33 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
 
                 return unmanagedSetProperty;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, uint propertyId_, GISharp.Lib.GObject.Value* value_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
+            {
+                try
+                {
+                    var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
+                    var propertyId = (uint)propertyId_;
+                    ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
+                    var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
+                    @object!.DoSetProperty(propertyId, value, pspec);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetProperty</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, uint, GISharp.Lib.GObject.Value*, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->SetProperty = &Callback;
+            }
         }
 
         /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_GetProperty']/*" />
@@ -250,6 +277,33 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
 
                 return unmanagedGetProperty;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, uint propertyId_, GISharp.Lib.GObject.Value* value_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
+            {
+                try
+                {
+                    var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
+                    var propertyId = (uint)propertyId_;
+                    ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
+                    var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
+                    @object!.DoGetProperty(propertyId, ref value, pspec);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetProperty</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, uint, GISharp.Lib.GObject.Value*, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->GetProperty = &Callback;
+            }
         }
 
         /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_Dispose']/*" />
@@ -293,6 +347,30 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
 
                 return unmanagedDispose;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_)
+            {
+                try
+                {
+                    var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
+                    @object!.DoDispose();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDispose</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Dispose = &Callback;
+            }
         }
 
         /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_Finalize']/*" />
@@ -335,6 +413,30 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
                 }
 
                 return unmanagedFinalize;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_)
+            {
+                try
+                {
+                    var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
+                    @object!.DoFinalize();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoFinalize</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Finalize = &Callback;
             }
         }
 
@@ -387,6 +489,32 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspecs);
 
                 return unmanagedDispatchPropertiesChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, uint nPspecs_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspecs_)
+            {
+                try
+                {
+                    var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
+                    var nPspecs = (uint)nPspecs_;
+                    var pspecs = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspecs_, GISharp.Runtime.Transfer.None)!;
+                    @object!.DoDispatchPropertiesChanged(nPspecs, pspecs);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDispatchPropertiesChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, uint, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->DispatchPropertiesChanged = &Callback;
+            }
         }
 
         /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_Notify']/*" />
@@ -434,6 +562,31 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
 
                 return unmanagedNotify;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
+            {
+                try
+                {
+                    var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
+                    var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
+                    @object!.DoNotify(pspec);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoNotify</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Notify = &Callback;
+            }
         }
 
         /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_Constructed']/*" />
@@ -476,6 +629,30 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
                 }
 
                 return unmanagedConstructed;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_)
+            {
+                try
+                {
+                    var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
+                    @object!.DoConstructed();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoConstructed</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Constructed = &Callback;
             }
         }
 

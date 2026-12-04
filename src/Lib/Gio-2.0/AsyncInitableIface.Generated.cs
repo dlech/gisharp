@@ -90,6 +90,33 @@ System.IntPtr userData);
 
                 return unmanagedInitAsync;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.AsyncInitable.UnmanagedStruct* initable_, int ioPriority_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
+            {
+                try
+                {
+                    var initable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncInitable>((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
+                    var ioPriority = (int)ioPriority_;
+                    var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    ((GISharp.Lib.Gio.IAsyncInitableImplementation)initable!).DoInitAsync(ioPriority, callback, cancellable);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoInitAsync</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.AsyncInitable.UnmanagedStruct*, int, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>, System.IntPtr, void>*)&((UnmanagedStruct*)struct_)->InitAsync = &Callback;
+            }
         }
 
         /// <include file="AsyncInitableIface.xmldoc" path="declaration/member[@name='_InitFinish']/*" />
@@ -146,6 +173,38 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 }
 
                 return unmanagedInitFinish;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.AsyncInitable.UnmanagedStruct* initable_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                try
+                {
+                    var initable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncInitable>((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
+                    var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gio.IAsyncInitableImplementation)initable!).DoInitFinish(res);
+                    return GISharp.Runtime.Boolean.True;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoInitFinish</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.AsyncInitable.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->InitFinish = &Callback;
             }
         }
 

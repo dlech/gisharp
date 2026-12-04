@@ -2377,8 +2377,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoActivate()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedActivate))]
-        protected virtual void DoActivate()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedActivate), Marshal = typeof(ApplicationClass.ActivateMarshal))]
+        protected internal virtual void DoActivate()
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedActivate>(_GType)!(application_);
@@ -2387,8 +2387,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoAddPlatformData(GISharp.Lib.GLib.VariantBuilder)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedAddPlatformData))]
-        protected virtual void DoAddPlatformData(GISharp.Lib.GLib.VariantBuilder builder)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedAddPlatformData), Marshal = typeof(ApplicationClass.AddPlatformDataMarshal))]
+        protected internal virtual void DoAddPlatformData(GISharp.Lib.GLib.VariantBuilder builder)
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var builder_ = (GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct*)builder.UnsafeHandle;
@@ -2399,8 +2399,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoAfterEmit(GISharp.Lib.GLib.Variant)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedAfterEmit))]
-        protected virtual void DoAfterEmit(GISharp.Lib.GLib.Variant platformData)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedAfterEmit), Marshal = typeof(ApplicationClass.AfterEmitMarshal))]
+        protected internal virtual void DoAfterEmit(GISharp.Lib.GLib.Variant platformData)
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var platformData_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)platformData.UnsafeHandle;
@@ -2411,8 +2411,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoBeforeEmit(GISharp.Lib.GLib.Variant)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedBeforeEmit))]
-        protected virtual void DoBeforeEmit(GISharp.Lib.GLib.Variant platformData)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedBeforeEmit), Marshal = typeof(ApplicationClass.BeforeEmitMarshal))]
+        protected internal virtual void DoBeforeEmit(GISharp.Lib.GLib.Variant platformData)
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var platformData_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)platformData.UnsafeHandle;
@@ -2423,8 +2423,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoCommandLine(GISharp.Lib.Gio.ApplicationCommandLine)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedCommandLine))]
-        protected virtual int DoCommandLine(GISharp.Lib.Gio.ApplicationCommandLine commandLine)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedCommandLine), Marshal = typeof(ApplicationClass.CommandLineMarshal))]
+        protected internal virtual int DoCommandLine(GISharp.Lib.Gio.ApplicationCommandLine commandLine)
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var commandLine_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)commandLine.UnsafeHandle;
@@ -2437,8 +2437,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoHandleLocalOptions(GISharp.Lib.GLib.VariantDict)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedHandleLocalOptions))]
-        protected virtual int DoHandleLocalOptions(GISharp.Lib.GLib.VariantDict options)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedHandleLocalOptions), Marshal = typeof(ApplicationClass.HandleLocalOptionsMarshal))]
+        protected internal virtual int DoHandleLocalOptions(GISharp.Lib.GLib.VariantDict options)
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var options_ = (GISharp.Lib.GLib.VariantDict.UnmanagedStruct*)options.UnsafeHandle;
@@ -2451,8 +2451,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoTryLocalCommandLine(GISharp.Lib.GLib.Strv&lt;GISharp.Runtime.Utf8&gt;,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedLocalCommandLine))]
-        protected virtual bool DoTryLocalCommandLine(ref GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> arguments, out int exitStatus)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedLocalCommandLine), Marshal = typeof(ApplicationClass.LocalCommandLineMarshal))]
+        protected internal virtual bool DoTryLocalCommandLine(ref GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> arguments, out int exitStatus)
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var arguments_ = (byte**)arguments.Take();
@@ -2467,8 +2467,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoNameLost()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedNameLost))]
-        protected virtual bool DoNameLost()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedNameLost), Marshal = typeof(ApplicationClass.NameLostMarshal))]
+        protected internal virtual bool DoNameLost()
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedNameLost>(_GType)!(application_);
@@ -2480,8 +2480,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoOpen(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.Gio.IFile&gt;,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedOpen))]
-        protected virtual void DoOpen(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, string hint)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedOpen), Marshal = typeof(ApplicationClass.OpenMarshal))]
+        protected internal virtual void DoOpen(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, string hint)
         {
             fixed (System.IntPtr* filesData_ = files)
             {
@@ -2506,8 +2506,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoQuitMainloop()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedQuitMainloop))]
-        protected virtual void DoQuitMainloop()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedQuitMainloop), Marshal = typeof(ApplicationClass.QuitMainloopMarshal))]
+        protected internal virtual void DoQuitMainloop()
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedQuitMainloop>(_GType)!(application_);
@@ -2516,8 +2516,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoRunMainloop()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedRunMainloop))]
-        protected virtual void DoRunMainloop()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedRunMainloop), Marshal = typeof(ApplicationClass.RunMainloopMarshal))]
+        protected internal virtual void DoRunMainloop()
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedRunMainloop>(_GType)!(application_);
@@ -2526,8 +2526,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoShutdown()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedShutdown))]
-        protected virtual void DoShutdown()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedShutdown), Marshal = typeof(ApplicationClass.ShutdownMarshal))]
+        protected internal virtual void DoShutdown()
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedShutdown>(_GType)!(application_);
@@ -2536,8 +2536,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Application.xmldoc" path="declaration/member[@name='Application.DoStartup()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedStartup))]
-        protected virtual void DoStartup()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedStartup), Marshal = typeof(ApplicationClass.StartupMarshal))]
+        protected internal virtual void DoStartup()
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedStartup>(_GType)!(application_);

@@ -3194,8 +3194,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Entry.xmldoc" path="declaration/member[@name='Entry.DoActivate()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EntryClass.UnmanagedActivate))]
-        protected virtual void DoActivate()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EntryClass.UnmanagedActivate), Marshal = typeof(EntryClass.ActivateMarshal))]
+        protected internal virtual void DoActivate()
         {
             var entry_ = (GISharp.Lib.Gtk.Entry.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<EntryClass.UnmanagedActivate>(_GType)!(entry_);

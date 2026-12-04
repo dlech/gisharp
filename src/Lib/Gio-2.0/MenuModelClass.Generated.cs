@@ -108,6 +108,34 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
 
                 return unmanagedIsMutable;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_)
+            {
+                try
+                {
+                    var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
+                    var ret = model!.DoIsMutable();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoIsMutable</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.MenuModel.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->IsMutable = &Callback;
+            }
         }
 
         /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_GetNItems']/*" />
@@ -154,6 +182,34 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
                 }
 
                 return unmanagedGetNItems;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static int Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_)
+            {
+                try
+                {
+                    var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
+                    var ret = model!.DoGetNItems();
+                    var ret_ = (int)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(int);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetNItems</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.MenuModel.UnmanagedStruct*, int>*)&((UnmanagedStruct*)struct_)->GetNItems = &Callback;
             }
         }
 
@@ -212,6 +268,35 @@ GISharp.Lib.GLib.HashTable.UnmanagedStruct** attributes);
 
                 return unmanagedGetItemAttributes;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, GISharp.Lib.GLib.HashTable.UnmanagedStruct** attributes_)
+            {
+                try
+                {
+                    var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
+                    var itemIndex = (int)itemIndex_;
+                    model!.DoGetItemAttributes(itemIndex,out var attributes);
+                    if (attributes_ is not null)
+                    {
+                        *attributes_ = (GISharp.Lib.GLib.HashTable.UnmanagedStruct*)attributes.Take();
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetItemAttributes</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.MenuModel.UnmanagedStruct*, int, GISharp.Lib.GLib.HashTable.UnmanagedStruct**, void>*)&((UnmanagedStruct*)struct_)->GetItemAttributes = &Callback;
+            }
         }
 
         /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_IterateItemAttributes']/*" />
@@ -262,6 +347,35 @@ int itemIndex);
                 }
 
                 return unmanagedIterateItemAttributes;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_)
+            {
+                try
+                {
+                    var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
+                    var itemIndex = (int)itemIndex_;
+                    var ret = model!.DoIterateItemAttributes(itemIndex);
+                    var ret_ = (GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoIterateItemAttributes</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.MenuModel.UnmanagedStruct*, int, GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->IterateItemAttributes = &Callback;
             }
         }
 
@@ -322,6 +436,37 @@ GISharp.Lib.GLib.VariantType.UnmanagedStruct* expectedType);
 
                 return unmanagedGetItemAttributeValue;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, byte* attribute_, GISharp.Lib.GLib.VariantType.UnmanagedStruct* expectedType_)
+            {
+                try
+                {
+                    var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
+                    var itemIndex = (int)itemIndex_;
+                    var attribute = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)attribute_)!;
+                    var expectedType = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)expectedType_, GISharp.Runtime.Transfer.None);
+                    var ret = model!.DoGetItemAttributeValue(itemIndex, attribute, expectedType);
+                    var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetItemAttributeValue</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.MenuModel.UnmanagedStruct*, int, byte*, GISharp.Lib.GLib.VariantType.UnmanagedStruct*, GISharp.Lib.GLib.Variant.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetItemAttributeValue = &Callback;
+            }
         }
 
         /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_GetItemLinks']/*" />
@@ -379,6 +524,35 @@ GISharp.Lib.GLib.HashTable.UnmanagedStruct** links);
 
                 return unmanagedGetItemLinks;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, GISharp.Lib.GLib.HashTable.UnmanagedStruct** links_)
+            {
+                try
+                {
+                    var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
+                    var itemIndex = (int)itemIndex_;
+                    model!.DoGetItemLinks(itemIndex,out var links);
+                    if (links_ is not null)
+                    {
+                        *links_ = (GISharp.Lib.GLib.HashTable.UnmanagedStruct*)links.Take();
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetItemLinks</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.MenuModel.UnmanagedStruct*, int, GISharp.Lib.GLib.HashTable.UnmanagedStruct**, void>*)&((UnmanagedStruct*)struct_)->GetItemLinks = &Callback;
+            }
         }
 
         /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_IterateItemLinks']/*" />
@@ -429,6 +603,35 @@ int itemIndex);
                 }
 
                 return unmanagedIterateItemLinks;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_)
+            {
+                try
+                {
+                    var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
+                    var itemIndex = (int)itemIndex_;
+                    var ret = model!.DoIterateItemLinks(itemIndex);
+                    var ret_ = (GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoIterateItemLinks</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.MenuModel.UnmanagedStruct*, int, GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->IterateItemLinks = &Callback;
             }
         }
 
@@ -484,6 +687,36 @@ byte* link);
                 }
 
                 return unmanagedGetItemLink;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.MenuModel.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, byte* link_)
+            {
+                try
+                {
+                    var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
+                    var itemIndex = (int)itemIndex_;
+                    var link = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)link_)!;
+                    var ret = model!.DoGetItemLink(itemIndex, link);
+                    var ret_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gio.MenuModel.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetItemLink</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.MenuModel.UnmanagedStruct*, int, byte*, GISharp.Lib.Gio.MenuModel.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetItemLink = &Callback;
             }
         }
 

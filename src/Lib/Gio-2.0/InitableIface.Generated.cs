@@ -84,6 +84,38 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
                 return unmanagedInit;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Initable.UnmanagedStruct* initable_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                try
+                {
+                    var initable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IInitable>((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    ((GISharp.Lib.Gio.IInitableImplementation)initable!).DoInit(cancellable);
+                    return GISharp.Runtime.Boolean.True;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoInit</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Initable.UnmanagedStruct*, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->Init = &Callback;
+            }
         }
 
         /// <summary>

@@ -666,8 +666,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.DoEdited(string,string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererTextClass.UnmanagedEdited))]
-        protected virtual void DoEdited(string path, string newText)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererTextClass.UnmanagedEdited), Marshal = typeof(CellRendererTextClass.EditedMarshal))]
+        protected internal virtual void DoEdited(string path, string newText)
         {
             System.ArgumentNullException.ThrowIfNull(path, nameof(path));
             System.ArgumentNullException.ThrowIfNull(newText, nameof(newText));

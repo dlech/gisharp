@@ -36,35 +36,35 @@ namespace GISharp.Lib.Gtk
     public unsafe partial interface IBuildableImplementation : GISharp.Lib.Gtk.IBuildable
     {
         /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoAddChild(GISharp.Lib.Gtk.Builder,GISharp.Lib.GObject.Object,string?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedAddChild))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedAddChild), Marshal = typeof(BuildableIface.AddChildMarshal))]
         void DoAddChild(GISharp.Lib.Gtk.Builder builder, GISharp.Lib.GObject.Object child, string? type);
 
         /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoCustomFinished(GISharp.Lib.Gtk.Builder,GISharp.Lib.GObject.Object?,string,System.IntPtr)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedCustomFinished))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedCustomFinished), Marshal = typeof(BuildableIface.CustomFinishedMarshal))]
         void DoCustomFinished(GISharp.Lib.Gtk.Builder builder, GISharp.Lib.GObject.Object? child, string tagname, System.IntPtr data);
 
         /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoCustomTagEnd(GISharp.Lib.Gtk.Builder,GISharp.Lib.GObject.Object?,string,System.IntPtr)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedCustomTagEnd))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedCustomTagEnd), Marshal = typeof(BuildableIface.CustomTagEndMarshal))]
         void DoCustomTagEnd(GISharp.Lib.Gtk.Builder builder, GISharp.Lib.GObject.Object? child, string tagname, System.IntPtr data);
 
         /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoGetId()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedGetId))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedGetId), Marshal = typeof(BuildableIface.GetIdMarshal))]
         GISharp.Runtime.UnownedUtf8 DoGetId();
 
         /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoGetInternalChild(GISharp.Lib.Gtk.Builder,string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedGetInternalChild))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedGetInternalChild), Marshal = typeof(BuildableIface.GetInternalChildMarshal))]
         GISharp.Lib.GObject.Object? DoGetInternalChild(GISharp.Lib.Gtk.Builder builder, string childname);
 
         /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoParserFinished(GISharp.Lib.Gtk.Builder)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedParserFinished))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedParserFinished), Marshal = typeof(BuildableIface.ParserFinishedMarshal))]
         void DoParserFinished(GISharp.Lib.Gtk.Builder builder);
 
         /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoSetBuildableProperty(GISharp.Lib.Gtk.Builder,string,GISharp.Lib.GObject.Value)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedSetBuildableProperty))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedSetBuildableProperty), Marshal = typeof(BuildableIface.SetBuildablePropertyMarshal))]
         void DoSetBuildableProperty(GISharp.Lib.Gtk.Builder builder, string name, in GISharp.Lib.GObject.Value value);
 
         /// <include file="Buildable.xmldoc" path="declaration/member[@name='IBuildableImplementation.DoSetId(string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedSetId))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuildableIface.UnmanagedSetId), Marshal = typeof(BuildableIface.SetIdMarshal))]
         void DoSetId(string id);
     }
 

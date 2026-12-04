@@ -160,6 +160,32 @@ int newTextLength);
 
                 return unmanagedInsertText;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* pos_, byte* newText_, int newTextLength_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    ref var pos = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(pos_);
+                    var newText = (newTextLength_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_) : newTextLength_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_, checked((int)newTextLength_)))!;
+                    buffer!.DoInsertText(ref pos, newText);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoInsertText</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, byte*, int, void>*)&((UnmanagedStruct*)struct_)->InsertText = &Callback;
+            }
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_InsertPaintable']/*" />
@@ -210,6 +236,32 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
                 }
 
                 return unmanagedInsertPaintable;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* iter_, GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(iter_);
+                    var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoInsertPaintable(ref iter, paintable);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoInsertPaintable</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->InsertPaintable = &Callback;
             }
         }
 
@@ -262,6 +314,32 @@ GISharp.Lib.Gtk.TextIter* end);
 
                 return unmanagedDeleteRange;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
+                    ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
+                    buffer!.DoDeleteRange(ref start, ref end);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDeleteRange</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, void>*)&((UnmanagedStruct*)struct_)->DeleteRange = &Callback;
+            }
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_Changed']/*" />
@@ -305,6 +383,30 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 
                 return unmanagedChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Changed = &Callback;
+            }
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_ModifiedChanged']/*" />
@@ -347,6 +449,30 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
                 }
 
                 return unmanagedModifiedChanged;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoModifiedChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoModifiedChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ModifiedChanged = &Callback;
             }
         }
 
@@ -399,6 +525,32 @@ GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
 
                 return unmanagedMarkSet;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    ref var location = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(location_);
+                    var mark = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)mark_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoMarkSet(location, mark);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoMarkSet</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextMark.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->MarkSet = &Callback;
+            }
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_MarkDeleted']/*" />
@@ -445,6 +597,31 @@ GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
                 }
 
                 return unmanagedMarkDeleted;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    var mark = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)mark_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoMarkDeleted(mark);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoMarkDeleted</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextMark.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->MarkDeleted = &Callback;
             }
         }
 
@@ -501,6 +678,33 @@ GISharp.Lib.Gtk.TextIter* end);
 
                 return unmanagedApplyTag;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    var tag = GISharp.Lib.Gtk.TextTag.GetInstance<GISharp.Lib.Gtk.TextTag>((System.IntPtr)tag_, GISharp.Runtime.Transfer.None)!;
+                    ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
+                    ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
+                    buffer!.DoApplyTag(tag, start, end);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoApplyTag</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, void>*)&((UnmanagedStruct*)struct_)->ApplyTag = &Callback;
+            }
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_RemoveTag']/*" />
@@ -556,6 +760,33 @@ GISharp.Lib.Gtk.TextIter* end);
 
                 return unmanagedRemoveTag;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    var tag = GISharp.Lib.Gtk.TextTag.GetInstance<GISharp.Lib.Gtk.TextTag>((System.IntPtr)tag_, GISharp.Runtime.Transfer.None)!;
+                    ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
+                    ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
+                    buffer!.DoRemoveTag(tag, start, end);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRemoveTag</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, void>*)&((UnmanagedStruct*)struct_)->RemoveTag = &Callback;
+            }
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_BeginUserAction']/*" />
@@ -599,6 +830,30 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 
                 return unmanagedBeginUserAction;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoBeginUserAction();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoBeginUserAction</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->BeginUserAction = &Callback;
+            }
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_EndUserAction']/*" />
@@ -641,6 +896,30 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
                 }
 
                 return unmanagedEndUserAction;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoEndUserAction();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoEndUserAction</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->EndUserAction = &Callback;
             }
         }
 
@@ -689,6 +968,31 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
 
                 return unmanagedPasteDone;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    var clipboard = GISharp.Lib.Gdk.Clipboard.GetInstance<GISharp.Lib.Gdk.Clipboard>((System.IntPtr)clipboard_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoPasteDone(clipboard);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoPasteDone</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->PasteDone = &Callback;
+            }
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_Undo']/*" />
@@ -732,6 +1036,30 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 
                 return unmanagedUndo;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoUndo();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoUndo</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Undo = &Callback;
+            }
         }
 
         /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_Redo']/*" />
@@ -774,6 +1102,30 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
                 }
 
                 return unmanagedRedo;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoRedo();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRedo</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Redo = &Callback;
             }
         }
 

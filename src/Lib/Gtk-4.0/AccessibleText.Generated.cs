@@ -38,22 +38,22 @@ namespace GISharp.Lib.Gtk
     {
         /// <include file="AccessibleText.xmldoc" path="declaration/member[@name='IAccessibleTextImplementation.DoGetCaretPosition()']/*" />
         [GISharp.Runtime.SinceAttribute("4.14")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleTextInterface.UnmanagedGetCaretPosition))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleTextInterface.UnmanagedGetCaretPosition), Marshal = typeof(AccessibleTextInterface.GetCaretPositionMarshal))]
         uint DoGetCaretPosition();
 
         /// <include file="AccessibleText.xmldoc" path="declaration/member[@name='IAccessibleTextImplementation.DoGetContents(uint,uint)']/*" />
         [GISharp.Runtime.SinceAttribute("4.14")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleTextInterface.UnmanagedGetContents))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleTextInterface.UnmanagedGetContents), Marshal = typeof(AccessibleTextInterface.GetContentsMarshal))]
         GISharp.Lib.GLib.Bytes DoGetContents(uint start, uint end);
 
         /// <include file="AccessibleText.xmldoc" path="declaration/member[@name='IAccessibleTextImplementation.DoGetDefaultAttributes(GISharp.Lib.GLib.Strv&lt;GISharp.Runtime.Utf8&gt;,GISharp.Lib.GLib.Strv&lt;GISharp.Runtime.Utf8&gt;)']/*" />
         [GISharp.Runtime.SinceAttribute("4.14")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleTextInterface.UnmanagedGetDefaultAttributes))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleTextInterface.UnmanagedGetDefaultAttributes), Marshal = typeof(AccessibleTextInterface.GetDefaultAttributesMarshal))]
         void DoGetDefaultAttributes(out GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> attributeNames, out GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> attributeValues);
 
         /// <include file="AccessibleText.xmldoc" path="declaration/member[@name='IAccessibleTextImplementation.DoSetCaretPosition(uint)']/*" />
         [GISharp.Runtime.SinceAttribute("4.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleTextInterface.UnmanagedSetCaretPosition))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleTextInterface.UnmanagedSetCaretPosition), Marshal = typeof(AccessibleTextInterface.SetCaretPositionMarshal))]
         bool DoSetCaretPosition(uint offset);
     }
 

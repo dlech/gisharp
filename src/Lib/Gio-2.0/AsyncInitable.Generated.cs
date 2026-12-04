@@ -185,12 +185,12 @@ namespace GISharp.Lib.Gio
     {
         /// <include file="AsyncInitable.xmldoc" path="declaration/member[@name='IAsyncInitableImplementation.DoInitAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncInitableIface.UnmanagedInitAsync))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncInitableIface.UnmanagedInitAsync), Marshal = typeof(AsyncInitableIface.InitAsyncMarshal))]
         void DoInitAsync(int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <include file="AsyncInitable.xmldoc" path="declaration/member[@name='IAsyncInitableImplementation.DoInitFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncInitableIface.UnmanagedInitFinish))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncInitableIface.UnmanagedInitFinish), Marshal = typeof(AsyncInitableIface.InitFinishMarshal))]
         void DoInitFinish(GISharp.Lib.Gio.IAsyncResult res);
     }
 

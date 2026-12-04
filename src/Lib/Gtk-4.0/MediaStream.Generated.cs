@@ -1247,8 +1247,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="MediaStream.xmldoc" path="declaration/member[@name='MediaStream.DoPause()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedPause))]
-        protected virtual void DoPause()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedPause), Marshal = typeof(MediaStreamClass.PauseMarshal))]
+        protected internal virtual void DoPause()
         {
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MediaStreamClass.UnmanagedPause>(_GType)!(self_);
@@ -1257,8 +1257,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="MediaStream.xmldoc" path="declaration/member[@name='MediaStream.DoPlay()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedPlay))]
-        protected virtual bool DoPlay()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedPlay), Marshal = typeof(MediaStreamClass.PlayMarshal))]
+        protected internal virtual bool DoPlay()
         {
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MediaStreamClass.UnmanagedPlay>(_GType)!(self_);
@@ -1269,8 +1269,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="MediaStream.xmldoc" path="declaration/member[@name='MediaStream.DoRealize(GISharp.Lib.Gdk.Surface)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedRealize))]
-        protected virtual void DoRealize(GISharp.Lib.Gdk.Surface surface)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedRealize), Marshal = typeof(MediaStreamClass.RealizeMarshal))]
+        protected internal virtual void DoRealize(GISharp.Lib.Gdk.Surface surface)
         {
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
             var surface_ = (GISharp.Lib.Gdk.Surface.UnmanagedStruct*)surface.UnsafeHandle;
@@ -1281,8 +1281,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="MediaStream.xmldoc" path="declaration/member[@name='MediaStream.DoSeek(long)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedSeek))]
-        protected virtual void DoSeek(long timestamp)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedSeek), Marshal = typeof(MediaStreamClass.SeekMarshal))]
+        protected internal virtual void DoSeek(long timestamp)
         {
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
             var timestamp_ = (long)timestamp;
@@ -1292,8 +1292,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="MediaStream.xmldoc" path="declaration/member[@name='MediaStream.DoUnrealize(GISharp.Lib.Gdk.Surface)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedUnrealize))]
-        protected virtual void DoUnrealize(GISharp.Lib.Gdk.Surface surface)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedUnrealize), Marshal = typeof(MediaStreamClass.UnrealizeMarshal))]
+        protected internal virtual void DoUnrealize(GISharp.Lib.Gdk.Surface surface)
         {
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
             var surface_ = (GISharp.Lib.Gdk.Surface.UnmanagedStruct*)surface.UnsafeHandle;
@@ -1304,8 +1304,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="MediaStream.xmldoc" path="declaration/member[@name='MediaStream.DoUpdateAudio(bool,double)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedUpdateAudio))]
-        protected virtual void DoUpdateAudio(bool muted, double volume)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedUpdateAudio), Marshal = typeof(MediaStreamClass.UpdateAudioMarshal))]
+        protected internal virtual void DoUpdateAudio(bool muted, double volume)
         {
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
             var muted_ = GISharp.Runtime.BooleanExtensions.ToBoolean(muted);

@@ -1208,8 +1208,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='CellRenderer.DoEditingCanceled()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedEditingCanceled))]
-        protected virtual void DoEditingCanceled()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedEditingCanceled), Marshal = typeof(CellRendererClass.EditingCanceledMarshal))]
+        protected internal virtual void DoEditingCanceled()
         {
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellRendererClass.UnmanagedEditingCanceled>(_GType)!(cell_);
@@ -1218,8 +1218,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='CellRenderer.DoEditingStarted(GISharp.Lib.Gtk.ICellEditable,string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedEditingStarted))]
-        protected virtual void DoEditingStarted(GISharp.Lib.Gtk.ICellEditable editable, string path)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedEditingStarted), Marshal = typeof(CellRendererClass.EditingStartedMarshal))]
+        protected internal virtual void DoEditingStarted(GISharp.Lib.Gtk.ICellEditable editable, string path)
         {
             System.ArgumentNullException.ThrowIfNull(path, nameof(path));
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
@@ -1243,8 +1243,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='CellRenderer.DoGetPreferredHeight(GISharp.Lib.Gtk.Widget,int,int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedGetPreferredHeight))]
-        protected virtual void DoGetPreferredHeight(GISharp.Lib.Gtk.Widget widget, out int minimumSize, out int naturalSize)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedGetPreferredHeight), Marshal = typeof(CellRendererClass.GetPreferredHeightMarshal))]
+        protected internal virtual void DoGetPreferredHeight(GISharp.Lib.Gtk.Widget widget, out int minimumSize, out int naturalSize)
         {
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
@@ -1261,8 +1261,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='CellRenderer.DoGetPreferredHeightForWidth(GISharp.Lib.Gtk.Widget,int,int,int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedGetPreferredHeightForWidth))]
-        protected virtual void DoGetPreferredHeightForWidth(GISharp.Lib.Gtk.Widget widget, int width, out int minimumHeight, out int naturalHeight)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedGetPreferredHeightForWidth), Marshal = typeof(CellRendererClass.GetPreferredHeightForWidthMarshal))]
+        protected internal virtual void DoGetPreferredHeightForWidth(GISharp.Lib.Gtk.Widget widget, int width, out int minimumHeight, out int naturalHeight)
         {
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
@@ -1280,8 +1280,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='CellRenderer.DoGetPreferredWidth(GISharp.Lib.Gtk.Widget,int,int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedGetPreferredWidth))]
-        protected virtual void DoGetPreferredWidth(GISharp.Lib.Gtk.Widget widget, out int minimumSize, out int naturalSize)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedGetPreferredWidth), Marshal = typeof(CellRendererClass.GetPreferredWidthMarshal))]
+        protected internal virtual void DoGetPreferredWidth(GISharp.Lib.Gtk.Widget widget, out int minimumSize, out int naturalSize)
         {
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
@@ -1298,8 +1298,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='CellRenderer.DoGetPreferredWidthForHeight(GISharp.Lib.Gtk.Widget,int,int,int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedGetPreferredWidthForHeight))]
-        protected virtual void DoGetPreferredWidthForHeight(GISharp.Lib.Gtk.Widget widget, int height, out int minimumWidth, out int naturalWidth)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedGetPreferredWidthForHeight), Marshal = typeof(CellRendererClass.GetPreferredWidthForHeightMarshal))]
+        protected internal virtual void DoGetPreferredWidthForHeight(GISharp.Lib.Gtk.Widget widget, int height, out int minimumWidth, out int naturalWidth)
         {
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
@@ -1317,8 +1317,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='CellRenderer.DoGetRequestMode()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedGetRequestMode))]
-        protected virtual GISharp.Lib.Gtk.SizeRequestMode DoGetRequestMode()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedGetRequestMode), Marshal = typeof(CellRendererClass.GetRequestModeMarshal))]
+        protected internal virtual GISharp.Lib.Gtk.SizeRequestMode DoGetRequestMode()
         {
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellRendererClass.UnmanagedGetRequestMode>(_GType)!(cell_);

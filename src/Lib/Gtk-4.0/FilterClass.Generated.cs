@@ -106,6 +106,35 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* item);
 
                 return unmanagedMatch;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Filter.UnmanagedStruct* self_, GISharp.Lib.GObject.Object.UnmanagedStruct* item_)
+            {
+                try
+                {
+                    var self = GISharp.Lib.Gtk.Filter.GetInstance<GISharp.Lib.Gtk.Filter>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var item = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)item_, GISharp.Runtime.Transfer.None);
+                    var ret = self!.DoMatch(item);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoMatch</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Filter.UnmanagedStruct*, GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->Match = &Callback;
+            }
         }
 
         /// <include file="FilterClass.xmldoc" path="declaration/member[@name='_GetStrictness']/*" />
@@ -152,6 +181,34 @@ GISharp.Lib.Gtk.Filter.UnmanagedStruct* self);
                 }
 
                 return unmanagedGetStrictness;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gtk.FilterMatch Callback(GISharp.Lib.Gtk.Filter.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Lib.Gtk.Filter.GetInstance<GISharp.Lib.Gtk.Filter>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var ret = self!.DoGetStrictness();
+                    var ret_ = (GISharp.Lib.Gtk.FilterMatch)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gtk.FilterMatch);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetStrictness</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Filter.UnmanagedStruct*, GISharp.Lib.Gtk.FilterMatch>*)&((UnmanagedStruct*)struct_)->GetStrictness = &Callback;
             }
         }
 

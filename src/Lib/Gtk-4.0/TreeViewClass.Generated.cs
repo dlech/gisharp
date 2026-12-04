@@ -195,6 +195,32 @@ GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column);
 
                 return unmanagedRowActivated;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    var column = GISharp.Lib.Gtk.TreeViewColumn.GetInstance<GISharp.Lib.Gtk.TreeViewColumn>((System.IntPtr)column_, GISharp.Runtime.Transfer.None);
+                    treeView!.DoRowActivated(path, column);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRowActivated</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->RowActivated = &Callback;
+            }
         }
 
         /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_TestExpandRow']/*" />
@@ -249,6 +275,36 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 }
 
                 return unmanagedTestExpandRow;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    var ret = treeView!.DoTestExpandRow(iter, path);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoTestExpandRow</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->TestExpandRow = &Callback;
             }
         }
 
@@ -305,6 +361,36 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
                 return unmanagedTestCollapseRow;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    var ret = treeView!.DoTestCollapseRow(iter, path);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoTestCollapseRow</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->TestCollapseRow = &Callback;
+            }
         }
 
         /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_RowExpanded']/*" />
@@ -355,6 +441,32 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 }
 
                 return unmanagedRowExpanded;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    treeView!.DoRowExpanded(iter, path);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRowExpanded</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->RowExpanded = &Callback;
             }
         }
 
@@ -407,6 +519,32 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
                 return unmanagedRowCollapsed;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    treeView!.DoRowCollapsed(iter, path);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRowCollapsed</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->RowCollapsed = &Callback;
+            }
         }
 
         /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_ColumnsChanged']/*" />
@@ -450,6 +588,30 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 
                 return unmanagedColumnsChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    treeView!.DoColumnsChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoColumnsChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ColumnsChanged = &Callback;
+            }
         }
 
         /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_CursorChanged']/*" />
@@ -492,6 +654,30 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 }
 
                 return unmanagedCursorChanged;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    treeView!.DoCursorChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoCursorChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->CursorChanged = &Callback;
             }
         }
 
@@ -556,6 +742,38 @@ GISharp.Runtime.Boolean modify);
 
                 return unmanagedMoveCursor;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extend_, GISharp.Runtime.Boolean modify_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    var step = (GISharp.Lib.Gtk.MovementStep)step_;
+                    var count = (int)count_;
+                    var extend = GISharp.Runtime.BooleanExtensions.IsTrue(extend_);
+                    var modify = GISharp.Runtime.BooleanExtensions.IsTrue(modify_);
+                    var ret = treeView!.DoMoveCursor(step, count, extend, modify);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoMoveCursor</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.MovementStep, int, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->MoveCursor = &Callback;
+            }
         }
 
         /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_SelectAll']/*" />
@@ -603,6 +821,34 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 
                 return unmanagedSelectAll;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    var ret = treeView!.DoSelectAll();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSelectAll</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->SelectAll = &Callback;
+            }
         }
 
         /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_UnselectAll']/*" />
@@ -649,6 +895,34 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 }
 
                 return unmanagedUnselectAll;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    var ret = treeView!.DoUnselectAll();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoUnselectAll</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->UnselectAll = &Callback;
             }
         }
 
@@ -701,6 +975,35 @@ GISharp.Runtime.Boolean startEditing);
 
                 return unmanagedSelectCursorRow;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Runtime.Boolean startEditing_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    var startEditing = GISharp.Runtime.BooleanExtensions.IsTrue(startEditing_);
+                    var ret = treeView!.DoSelectCursorRow(startEditing);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSelectCursorRow</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->SelectCursorRow = &Callback;
+            }
         }
 
         /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_ToggleCursorRow']/*" />
@@ -747,6 +1050,34 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 }
 
                 return unmanagedToggleCursorRow;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    var ret = treeView!.DoToggleCursorRow();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoToggleCursorRow</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->ToggleCursorRow = &Callback;
             }
         }
 
@@ -807,6 +1138,37 @@ GISharp.Runtime.Boolean openAll);
 
                 return unmanagedExpandCollapseCursorRow;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Runtime.Boolean logical_, GISharp.Runtime.Boolean expand_, GISharp.Runtime.Boolean openAll_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    var logical = GISharp.Runtime.BooleanExtensions.IsTrue(logical_);
+                    var expand = GISharp.Runtime.BooleanExtensions.IsTrue(expand_);
+                    var openAll = GISharp.Runtime.BooleanExtensions.IsTrue(openAll_);
+                    var ret = treeView!.DoExpandCollapseCursorRow(logical, expand, openAll);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoExpandCollapseCursorRow</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->ExpandCollapseCursorRow = &Callback;
+            }
         }
 
         /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_SelectCursorParent']/*" />
@@ -854,6 +1216,34 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 
                 return unmanagedSelectCursorParent;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    var ret = treeView!.DoSelectCursorParent();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSelectCursorParent</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->SelectCursorParent = &Callback;
+            }
         }
 
         /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_StartInteractiveSearch']/*" />
@@ -900,6 +1290,34 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 }
 
                 return unmanagedStartInteractiveSearch;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
+            {
+                try
+                {
+                    var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
+                    var ret = treeView!.DoStartInteractiveSearch();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoStartInteractiveSearch</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->StartInteractiveSearch = &Callback;
             }
         }
 

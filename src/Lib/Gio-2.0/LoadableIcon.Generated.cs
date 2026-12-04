@@ -36,15 +36,15 @@ namespace GISharp.Lib.Gio
     public unsafe partial interface ILoadableIconImplementation : GISharp.Lib.Gio.ILoadableIcon
     {
         /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoad(int,string,GISharp.Lib.Gio.Cancellable?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoad))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoad), Marshal = typeof(LoadableIconIface.LoadMarshal))]
         GISharp.Lib.Gio.InputStream DoLoad(int size, out string type, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoadAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoadAsync))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoadAsync), Marshal = typeof(LoadableIconIface.LoadAsyncMarshal))]
         void DoLoadAsync(int size, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <include file="LoadableIcon.xmldoc" path="declaration/member[@name='ILoadableIconImplementation.DoLoadFinish(GISharp.Lib.Gio.IAsyncResult,string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoadFinish))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(LoadableIconIface.UnmanagedLoadFinish), Marshal = typeof(LoadableIconIface.LoadFinishMarshal))]
         GISharp.Lib.Gio.InputStream DoLoadFinish(GISharp.Lib.Gio.IAsyncResult res, out string type);
     }
 

@@ -86,6 +86,30 @@ GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self);
 
                 return unmanagedOpen;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Lib.Gtk.MediaFile.GetInstance<GISharp.Lib.Gtk.MediaFile>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    self!.DoOpen();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoOpen</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.MediaFile.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Open = &Callback;
+            }
         }
 
         /// <include file="MediaFileClass.xmldoc" path="declaration/member[@name='_Close']/*" />
@@ -128,6 +152,30 @@ GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self);
                 }
 
                 return unmanagedClose;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Lib.Gtk.MediaFile.GetInstance<GISharp.Lib.Gtk.MediaFile>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    self!.DoClose();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoClose</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.MediaFile.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Close = &Callback;
             }
         }
 

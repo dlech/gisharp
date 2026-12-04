@@ -82,6 +82,34 @@ GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self);
 
                 return unmanagedGetNLinks;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static uint Callback(GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleHypertext>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleHypertextImplementation)self!).DoGetNLinks();
+                    var ret_ = (uint)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(uint);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetNLinks</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct*, uint>*)&((UnmanagedStruct*)struct_)->GetNLinks = &Callback;
+            }
         }
 
         /// <include file="AccessibleHypertextInterface.xmldoc" path="declaration/member[@name='_GetLinkAt']/*" />
@@ -132,6 +160,35 @@ uint offset);
                 }
 
                 return unmanagedGetLinkAt;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static uint Callback(GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self_, uint offset_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleHypertext>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var offset = (uint)offset_;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleHypertextImplementation)self!).DoGetLinkAt(offset);
+                    var ret_ = (uint)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(uint);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetLinkAt</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct*, uint, uint>*)&((UnmanagedStruct*)struct_)->GetLinkAt = &Callback;
             }
         }
 

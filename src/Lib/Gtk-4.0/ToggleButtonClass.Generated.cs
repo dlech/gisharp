@@ -93,6 +93,30 @@ GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct* toggleButton);
 
                 return unmanagedToggled;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct* toggleButton_)
+            {
+                try
+                {
+                    var toggleButton = GISharp.Lib.Gtk.ToggleButton.GetInstance<GISharp.Lib.Gtk.ToggleButton>((System.IntPtr)toggleButton_, GISharp.Runtime.Transfer.None)!;
+                    toggleButton!.DoToggled();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoToggled</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Toggled = &Callback;
+            }
         }
 
         /// <summary>

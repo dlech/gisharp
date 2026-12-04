@@ -84,6 +84,34 @@ GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
 
                 return unmanagedGetItemType;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.GType Callback(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_)
+            {
+                try
+                {
+                    var list = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)list_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.IListModelImplementation)list!).DoGetItemType();
+                    var ret_ = (GISharp.Runtime.GType)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.GType);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetItemType</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ListModel.UnmanagedStruct*, GISharp.Runtime.GType>*)&((UnmanagedStruct*)struct_)->GetItemType = &Callback;
+            }
         }
 
         /// <include file="ListModelInterface.xmldoc" path="declaration/member[@name='_GetNItems']/*" />
@@ -130,6 +158,34 @@ GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
                 }
 
                 return unmanagedGetNItems;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static uint Callback(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_)
+            {
+                try
+                {
+                    var list = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)list_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.IListModelImplementation)list!).DoGetNItems();
+                    var ret_ = (uint)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(uint);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetNItems</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ListModel.UnmanagedStruct*, uint>*)&((UnmanagedStruct*)struct_)->GetNItems = &Callback;
             }
         }
 
@@ -181,6 +237,35 @@ uint position);
                 }
 
                 return unmanagedGetItem;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GObject.Object.UnmanagedStruct* Callback(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_, uint position_)
+            {
+                try
+                {
+                    var list = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)list_, GISharp.Runtime.Transfer.None)!;
+                    var position = (uint)position_;
+                    var ret = ((GISharp.Lib.Gio.IListModelImplementation)list!).DoGetItem(position);
+                    var ret_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GObject.Object.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetItem</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ListModel.UnmanagedStruct*, uint, GISharp.Lib.GObject.Object.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetItem = &Callback;
             }
         }
 

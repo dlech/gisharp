@@ -325,39 +325,39 @@ namespace GISharp.Lib.Gtk
         abstract int GISharp.Lib.Gtk.IEditable.WidthChars { get; set; }
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedChanged))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedChanged), Marshal = typeof(EditableInterface.ChangedMarshal))]
         void DoChanged();
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoDeleteText(int,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedDeleteText))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedDeleteText), Marshal = typeof(EditableInterface.DeleteTextMarshal))]
         void DoDeleteText(int startPos, int endPos);
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoDoDeleteText(int,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedDoDeleteText))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedDoDeleteText), Marshal = typeof(EditableInterface.DoDeleteTextMarshal))]
         void DoDoDeleteText(int startPos, int endPos);
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoDoInsertText(string,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedDoInsertText))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedDoInsertText), Marshal = typeof(EditableInterface.DoInsertTextMarshal))]
         void DoDoInsertText(string text, ref int position);
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoGetDelegate()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedGetDelegate))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedGetDelegate), Marshal = typeof(EditableInterface.GetDelegateMarshal))]
         GISharp.Lib.Gtk.IEditable? DoGetDelegate();
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoTryGetSelectionBounds(int,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedGetSelectionBounds))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedGetSelectionBounds), Marshal = typeof(EditableInterface.GetSelectionBoundsMarshal))]
         bool DoTryGetSelectionBounds(out int startPos, out int endPos);
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoGetText()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedGetText))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedGetText), Marshal = typeof(EditableInterface.GetTextMarshal))]
         GISharp.Runtime.UnownedUtf8 DoGetText();
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoInsertText(string,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedInsertText))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedInsertText), Marshal = typeof(EditableInterface.InsertTextMarshal))]
         void DoInsertText(string text, ref int position);
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoSetSelectionBounds(int,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedSetSelectionBounds))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(EditableInterface.UnmanagedSetSelectionBounds), Marshal = typeof(EditableInterface.SetSelectionBoundsMarshal))]
         void DoSetSelectionBounds(int startPos, int endPos);
     }
 

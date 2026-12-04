@@ -63,37 +63,37 @@ namespace GISharp.Lib.Gtk
         /// <include file="TreeSortable.xmldoc" path="declaration/member[@name='ITreeSortableImplementation.DoTryGetSortColumnId(int,GISharp.Lib.Gtk.SortType)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedGetSortColumnId))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedGetSortColumnId), Marshal = typeof(TreeSortableIface.GetSortColumnIdMarshal))]
         bool DoTryGetSortColumnId(out int sortColumnId, out GISharp.Lib.Gtk.SortType order);
 
         /// <include file="TreeSortable.xmldoc" path="declaration/member[@name='ITreeSortableImplementation.DoHasDefaultSortFunc()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedHasDefaultSortFunc))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedHasDefaultSortFunc), Marshal = typeof(TreeSortableIface.HasDefaultSortFuncMarshal))]
         bool DoHasDefaultSortFunc();
 
         /// <include file="TreeSortable.xmldoc" path="declaration/member[@name='ITreeSortableImplementation.DoSetDefaultSortFunc(GISharp.Lib.Gtk.TreeIterCompareFunc)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedSetDefaultSortFunc))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedSetDefaultSortFunc), Marshal = typeof(TreeSortableIface.SetDefaultSortFuncMarshal))]
         void DoSetDefaultSortFunc(GISharp.Lib.Gtk.TreeIterCompareFunc sortFunc);
 
         /// <include file="TreeSortable.xmldoc" path="declaration/member[@name='ITreeSortableImplementation.DoSetSortColumnId(int,GISharp.Lib.Gtk.SortType)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedSetSortColumnId))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedSetSortColumnId), Marshal = typeof(TreeSortableIface.SetSortColumnIdMarshal))]
         void DoSetSortColumnId(int sortColumnId, GISharp.Lib.Gtk.SortType order);
 
         /// <include file="TreeSortable.xmldoc" path="declaration/member[@name='ITreeSortableImplementation.DoSetSortFunc(int,GISharp.Lib.Gtk.TreeIterCompareFunc)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedSetSortFunc))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedSetSortFunc), Marshal = typeof(TreeSortableIface.SetSortFuncMarshal))]
         void DoSetSortFunc(int sortColumnId, GISharp.Lib.Gtk.TreeIterCompareFunc sortFunc);
 
         /// <include file="TreeSortable.xmldoc" path="declaration/member[@name='ITreeSortableImplementation.DoSortColumnChanged()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedSortColumnChanged))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeSortableIface.UnmanagedSortColumnChanged), Marshal = typeof(TreeSortableIface.SortColumnChangedMarshal))]
         void DoSortColumnChanged();
     }
 

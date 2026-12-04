@@ -3144,8 +3144,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Window.xmldoc" path="declaration/member[@name='Window.DoActivateDefault()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedActivateDefault))]
-        protected virtual void DoActivateDefault()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedActivateDefault), Marshal = typeof(WindowClass.ActivateDefaultMarshal))]
+        protected internal virtual void DoActivateDefault()
         {
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WindowClass.UnmanagedActivateDefault>(_GType)!(window_);
@@ -3154,8 +3154,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Window.xmldoc" path="declaration/member[@name='Window.DoActivateFocus()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedActivateFocus))]
-        protected virtual void DoActivateFocus()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedActivateFocus), Marshal = typeof(WindowClass.ActivateFocusMarshal))]
+        protected internal virtual void DoActivateFocus()
         {
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WindowClass.UnmanagedActivateFocus>(_GType)!(window_);
@@ -3164,8 +3164,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Window.xmldoc" path="declaration/member[@name='Window.DoCloseRequest()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedCloseRequest))]
-        protected virtual bool DoCloseRequest()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedCloseRequest), Marshal = typeof(WindowClass.CloseRequestMarshal))]
+        protected internal virtual bool DoCloseRequest()
         {
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WindowClass.UnmanagedCloseRequest>(_GType)!(window_);
@@ -3176,8 +3176,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Window.xmldoc" path="declaration/member[@name='Window.DoEnableDebugging(bool)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedEnableDebugging))]
-        protected virtual bool DoEnableDebugging(bool toggle)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedEnableDebugging), Marshal = typeof(WindowClass.EnableDebuggingMarshal))]
+        protected internal virtual bool DoEnableDebugging(bool toggle)
         {
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)UnsafeHandle;
             var toggle_ = GISharp.Runtime.BooleanExtensions.ToBoolean(toggle);
@@ -3189,8 +3189,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Window.xmldoc" path="declaration/member[@name='Window.DoKeysChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedKeysChanged))]
-        protected virtual void DoKeysChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedKeysChanged), Marshal = typeof(WindowClass.KeysChangedMarshal))]
+        protected internal virtual void DoKeysChanged()
         {
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WindowClass.UnmanagedKeysChanged>(_GType)!(window_);

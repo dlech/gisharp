@@ -1006,8 +1006,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="ScaleButton.xmldoc" path="declaration/member[@name='ScaleButton.DoValueChanged(double)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ScaleButtonClass.UnmanagedValueChanged))]
-        protected virtual void DoValueChanged(double value)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ScaleButtonClass.UnmanagedValueChanged), Marshal = typeof(ScaleButtonClass.ValueChangedMarshal))]
+        protected internal virtual void DoValueChanged(double value)
         {
             var button_ = (GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct*)UnsafeHandle;
             var value_ = (double)value;

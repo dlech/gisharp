@@ -642,8 +642,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.DoCloseAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(IOStreamClass.UnmanagedCloseAsync))]
-        protected virtual void DoCloseAsync(int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(IOStreamClass.UnmanagedCloseAsync), Marshal = typeof(IOStreamClass.CloseAsyncMarshal))]
+        protected internal virtual void DoCloseAsync(int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             var stream_ = (GISharp.Lib.Gio.IOStream.UnmanagedStruct*)UnsafeHandle;
             var ioPriority_ = (int)ioPriority;
@@ -659,8 +659,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.DoCloseFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(IOStreamClass.UnmanagedCloseFinish))]
-        protected virtual void DoCloseFinish(GISharp.Lib.Gio.IAsyncResult result)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(IOStreamClass.UnmanagedCloseFinish), Marshal = typeof(IOStreamClass.CloseFinishMarshal))]
+        protected internal virtual void DoCloseFinish(GISharp.Lib.Gio.IAsyncResult result)
         {
             var stream_ = (GISharp.Lib.Gio.IOStream.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
@@ -678,8 +678,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.DoCloseFn(GISharp.Lib.Gio.Cancellable?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(IOStreamClass.UnmanagedCloseFn))]
-        protected virtual void DoCloseFn(GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(IOStreamClass.UnmanagedCloseFn), Marshal = typeof(IOStreamClass.CloseFnMarshal))]
+        protected internal virtual void DoCloseFn(GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             var stream_ = (GISharp.Lib.Gio.IOStream.UnmanagedStruct*)UnsafeHandle;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -698,8 +698,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.DoGetInputStream()']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(IOStreamClass.UnmanagedGetInputStream))]
-        protected virtual GISharp.Lib.Gio.InputStream DoGetInputStream()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(IOStreamClass.UnmanagedGetInputStream), Marshal = typeof(IOStreamClass.GetInputStreamMarshal))]
+        protected internal virtual GISharp.Lib.Gio.InputStream DoGetInputStream()
         {
             var stream_ = (GISharp.Lib.Gio.IOStream.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<IOStreamClass.UnmanagedGetInputStream>(_GType)!(stream_);
@@ -711,8 +711,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="IOStream.xmldoc" path="declaration/member[@name='IOStream.DoGetOutputStream()']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(IOStreamClass.UnmanagedGetOutputStream))]
-        protected virtual GISharp.Lib.Gio.OutputStream DoGetOutputStream()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(IOStreamClass.UnmanagedGetOutputStream), Marshal = typeof(IOStreamClass.GetOutputStreamMarshal))]
+        protected internal virtual GISharp.Lib.Gio.OutputStream DoGetOutputStream()
         {
             var stream_ = (GISharp.Lib.Gio.IOStream.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<IOStreamClass.UnmanagedGetOutputStream>(_GType)!(stream_);

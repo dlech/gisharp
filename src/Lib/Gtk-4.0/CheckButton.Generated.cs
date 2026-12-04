@@ -1058,8 +1058,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="CheckButton.xmldoc" path="declaration/member[@name='CheckButton.DoActivate()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CheckButtonClass.UnmanagedActivate))]
-        protected virtual void DoActivate()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CheckButtonClass.UnmanagedActivate), Marshal = typeof(CheckButtonClass.ActivateMarshal))]
+        protected internal virtual void DoActivate()
         {
             var checkButton_ = (GISharp.Lib.Gtk.CheckButton.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CheckButtonClass.UnmanagedActivate>(_GType)!(checkButton_);
@@ -1068,8 +1068,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="CheckButton.xmldoc" path="declaration/member[@name='CheckButton.DoToggled()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CheckButtonClass.UnmanagedToggled))]
-        protected virtual void DoToggled()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CheckButtonClass.UnmanagedToggled), Marshal = typeof(CheckButtonClass.ToggledMarshal))]
+        protected internal virtual void DoToggled()
         {
             var checkButton_ = (GISharp.Lib.Gtk.CheckButton.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CheckButtonClass.UnmanagedToggled>(_GType)!(checkButton_);

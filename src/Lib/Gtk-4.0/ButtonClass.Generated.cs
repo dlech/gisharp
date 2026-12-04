@@ -98,6 +98,30 @@ GISharp.Lib.Gtk.Button.UnmanagedStruct* button);
 
                 return unmanagedClicked;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Button.UnmanagedStruct* button_)
+            {
+                try
+                {
+                    var button = GISharp.Lib.Gtk.Button.GetInstance<GISharp.Lib.Gtk.Button>((System.IntPtr)button_, GISharp.Runtime.Transfer.None)!;
+                    button!.DoClicked();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoClicked</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Button.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Clicked = &Callback;
+            }
         }
 
         /// <include file="ButtonClass.xmldoc" path="declaration/member[@name='_Activate']/*" />
@@ -140,6 +164,30 @@ GISharp.Lib.Gtk.Button.UnmanagedStruct* button);
                 }
 
                 return unmanagedActivate;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Button.UnmanagedStruct* button_)
+            {
+                try
+                {
+                    var button = GISharp.Lib.Gtk.Button.GetInstance<GISharp.Lib.Gtk.Button>((System.IntPtr)button_, GISharp.Runtime.Transfer.None)!;
+                    button!.DoActivate();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActivate</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Button.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Activate = &Callback;
             }
         }
 

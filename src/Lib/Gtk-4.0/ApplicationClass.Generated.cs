@@ -102,6 +102,31 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 
                 return unmanagedWindowAdded;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Application.UnmanagedStruct* application_, GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gtk.Application.GetInstance<GISharp.Lib.Gtk.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
+                    application!.DoWindowAdded(window);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoWindowAdded</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Application.UnmanagedStruct*, GISharp.Lib.Gtk.Window.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->WindowAdded = &Callback;
+            }
         }
 
         /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_WindowRemoved']/*" />
@@ -148,6 +173,31 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
                 }
 
                 return unmanagedWindowRemoved;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Application.UnmanagedStruct* application_, GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
+            {
+                try
+                {
+                    var application = GISharp.Lib.Gtk.Application.GetInstance<GISharp.Lib.Gtk.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
+                    var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
+                    application!.DoWindowRemoved(window);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoWindowRemoved</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Application.UnmanagedStruct*, GISharp.Lib.Gtk.Window.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->WindowRemoved = &Callback;
             }
         }
 

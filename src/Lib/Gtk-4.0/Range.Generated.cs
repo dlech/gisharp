@@ -1396,8 +1396,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Range.xmldoc" path="declaration/member[@name='Range.DoAdjustBounds(double)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedAdjustBounds))]
-        protected virtual void DoAdjustBounds(double newValue)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedAdjustBounds), Marshal = typeof(RangeClass.AdjustBoundsMarshal))]
+        protected internal virtual void DoAdjustBounds(double newValue)
         {
             var range_ = (GISharp.Lib.Gtk.Range.UnmanagedStruct*)UnsafeHandle;
             var newValue_ = (double)newValue;
@@ -1407,8 +1407,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Range.xmldoc" path="declaration/member[@name='Range.DoChangeValue(GISharp.Lib.Gtk.ScrollType,double)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedChangeValue))]
-        protected virtual bool DoChangeValue(GISharp.Lib.Gtk.ScrollType scroll, double newValue)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedChangeValue), Marshal = typeof(RangeClass.ChangeValueMarshal))]
+        protected internal virtual bool DoChangeValue(GISharp.Lib.Gtk.ScrollType scroll, double newValue)
         {
             var range_ = (GISharp.Lib.Gtk.Range.UnmanagedStruct*)UnsafeHandle;
             var scroll_ = (GISharp.Lib.Gtk.ScrollType)scroll;
@@ -1421,8 +1421,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Range.xmldoc" path="declaration/member[@name='Range.DoMoveSlider(GISharp.Lib.Gtk.ScrollType)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedMoveSlider))]
-        protected virtual void DoMoveSlider(GISharp.Lib.Gtk.ScrollType scroll)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedMoveSlider), Marshal = typeof(RangeClass.MoveSliderMarshal))]
+        protected internal virtual void DoMoveSlider(GISharp.Lib.Gtk.ScrollType scroll)
         {
             var range_ = (GISharp.Lib.Gtk.Range.UnmanagedStruct*)UnsafeHandle;
             var scroll_ = (GISharp.Lib.Gtk.ScrollType)scroll;
@@ -1432,8 +1432,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Range.xmldoc" path="declaration/member[@name='Range.DoValueChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedValueChanged))]
-        protected virtual void DoValueChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedValueChanged), Marshal = typeof(RangeClass.ValueChangedMarshal))]
+        protected internal virtual void DoValueChanged()
         {
             var range_ = (GISharp.Lib.Gtk.Range.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<RangeClass.UnmanagedValueChanged>(_GType)!(range_);

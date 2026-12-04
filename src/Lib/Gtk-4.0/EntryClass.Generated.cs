@@ -93,6 +93,30 @@ GISharp.Lib.Gtk.Entry.UnmanagedStruct* entry);
 
                 return unmanagedActivate;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Entry.UnmanagedStruct* entry_)
+            {
+                try
+                {
+                    var entry = GISharp.Lib.Gtk.Entry.GetInstance<GISharp.Lib.Gtk.Entry>((System.IntPtr)entry_, GISharp.Runtime.Transfer.None)!;
+                    entry!.DoActivate();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActivate</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Entry.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Activate = &Callback;
+            }
         }
 
         /// <summary>

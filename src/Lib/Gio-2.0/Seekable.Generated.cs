@@ -36,23 +36,23 @@ namespace GISharp.Lib.Gio
     public unsafe partial interface ISeekableImplementation : GISharp.Lib.Gio.ISeekable
     {
         /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekableImplementation.DoCanSeek()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedCanSeek))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedCanSeek), Marshal = typeof(SeekableIface.CanSeekMarshal))]
         bool DoCanSeek();
 
         /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekableImplementation.DoCanTruncate()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedCanTruncate))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedCanTruncate), Marshal = typeof(SeekableIface.CanTruncateMarshal))]
         bool DoCanTruncate();
 
         /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekableImplementation.DoSeek(long,GISharp.Lib.GLib.SeekType,GISharp.Lib.Gio.Cancellable?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedSeek))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedSeek), Marshal = typeof(SeekableIface.SeekMarshal))]
         void DoSeek(long offset, GISharp.Lib.GLib.SeekType type, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekableImplementation.DoTell()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedTell))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedTell), Marshal = typeof(SeekableIface.TellMarshal))]
         long DoTell();
 
         /// <include file="Seekable.xmldoc" path="declaration/member[@name='ISeekableImplementation.DoTruncateFn(long,GISharp.Lib.Gio.Cancellable?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedTruncateFn))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(SeekableIface.UnmanagedTruncateFn), Marshal = typeof(SeekableIface.TruncateFnMarshal))]
         void DoTruncateFn(long offset, GISharp.Lib.Gio.Cancellable? cancellable = null);
     }
 

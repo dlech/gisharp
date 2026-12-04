@@ -106,6 +106,45 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
                 return unmanagedLoad;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.InputStream.UnmanagedStruct* Callback(GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct* icon_, int size_, byte** type_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                try
+                {
+                    var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ILoadableIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                    var size = (int)size_;
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    var ret = ((GISharp.Lib.Gio.ILoadableIconImplementation)icon!).DoLoad(size,out var type, cancellable);
+                    if (type_ is not null)
+                    {
+                        *type_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(type);
+                    }
+
+                    var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gio.InputStream.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoLoad</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct*, int, byte**, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.InputStream.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->Load = &Callback;
+            }
         }
 
         /// <include file="LoadableIconIface.xmldoc" path="declaration/member[@name='_LoadAsync']/*" />
@@ -163,6 +202,33 @@ System.IntPtr userData);
                 }
 
                 return unmanagedLoadAsync;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct* icon_, int size_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
+            {
+                try
+                {
+                    var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ILoadableIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                    var size = (int)size_;
+                    var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    ((GISharp.Lib.Gio.ILoadableIconImplementation)icon!).DoLoadAsync(size, callback, cancellable);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoLoadAsync</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct*, int, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>, System.IntPtr, void>*)&((UnmanagedStruct*)struct_)->LoadAsync = &Callback;
             }
         }
 
@@ -229,6 +295,44 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 }
 
                 return unmanagedLoadFinish;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.InputStream.UnmanagedStruct* Callback(GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct* icon_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, byte** type_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                try
+                {
+                    var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ILoadableIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                    var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.ILoadableIconImplementation)icon!).DoLoadFinish(res,out var type);
+                    if (type_ is not null)
+                    {
+                        *type_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(type);
+                    }
+
+                    var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gio.InputStream.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoLoadFinish</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, byte**, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.InputStream.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->LoadFinish = &Callback;
             }
         }
 

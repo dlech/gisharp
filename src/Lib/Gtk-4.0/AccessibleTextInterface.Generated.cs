@@ -115,6 +115,36 @@ uint end);
 
                 return unmanagedGetContents;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GLib.Bytes.UnmanagedStruct* Callback(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_, uint start_, uint end_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleText>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var start = (uint)start_;
+                    var end = (uint)end_;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleTextImplementation)self!).DoGetContents(start, end);
+                    var ret_ = (GISharp.Lib.GLib.Bytes.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GLib.Bytes.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetContents</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct*, uint, uint, GISharp.Lib.GLib.Bytes.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetContents = &Callback;
+            }
         }
 
         /// <include file="AccessibleTextInterface.xmldoc" path="declaration/member[@name='_GetCaretPosition']/*" />
@@ -161,6 +191,34 @@ GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self);
                 }
 
                 return unmanagedGetCaretPosition;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static uint Callback(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleText>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleTextImplementation)self!).DoGetCaretPosition();
+                    var ret_ = (uint)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(uint);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetCaretPosition</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct*, uint>*)&((UnmanagedStruct*)struct_)->GetCaretPosition = &Callback;
             }
         }
 
@@ -224,6 +282,39 @@ byte*** attributeValues);
 
                 return unmanagedGetDefaultAttributes;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_, byte*** attributeNames_, byte*** attributeValues_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleText>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.IAccessibleTextImplementation)self!).DoGetDefaultAttributes(out var attributeNames,out var attributeValues);
+                    if (attributeNames_ is not null)
+                    {
+                        *attributeNames_ = (byte**)attributeNames.Take();
+                    }
+
+                    if (attributeValues_ is not null)
+                    {
+                        *attributeValues_ = (byte**)attributeValues.Take();
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetDefaultAttributes</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct*, byte***, byte***, void>*)&((UnmanagedStruct*)struct_)->GetDefaultAttributes = &Callback;
+            }
         }
 
         /// <include file="AccessibleTextInterface.xmldoc" path="declaration/member[@name='_SetCaretPosition']/*" />
@@ -274,6 +365,35 @@ uint offset);
                 }
 
                 return unmanagedSetCaretPosition;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_, uint offset_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleText>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var offset = (uint)offset_;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleTextImplementation)self!).DoSetCaretPosition(offset);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetCaretPosition</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct*, uint, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->SetCaretPosition = &Callback;
             }
         }
 

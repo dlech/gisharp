@@ -43,32 +43,32 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="Accessible.xmldoc" path="declaration/member[@name='IAccessibleImplementation.DoGetAccessibleId()']/*" />
         [GISharp.Runtime.SinceAttribute("4.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetAccessibleId))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetAccessibleId), Marshal = typeof(AccessibleInterface.GetAccessibleIdMarshal))]
         string? DoGetAccessibleId();
 
         /// <include file="Accessible.xmldoc" path="declaration/member[@name='IAccessibleImplementation.DoGetAccessibleParent()']/*" />
         [GISharp.Runtime.SinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetAccessibleParent))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetAccessibleParent), Marshal = typeof(AccessibleInterface.GetAccessibleParentMarshal))]
         GISharp.Lib.Gtk.IAccessible? DoGetAccessibleParent();
 
         /// <include file="Accessible.xmldoc" path="declaration/member[@name='IAccessibleImplementation.DoTryGetBounds(int,int,int,int)']/*" />
         [GISharp.Runtime.SinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetBounds))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetBounds), Marshal = typeof(AccessibleInterface.GetBoundsMarshal))]
         bool DoTryGetBounds(out int x, out int y, out int width, out int height);
 
         /// <include file="Accessible.xmldoc" path="declaration/member[@name='IAccessibleImplementation.DoGetFirstAccessibleChild()']/*" />
         [GISharp.Runtime.SinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetFirstAccessibleChild))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetFirstAccessibleChild), Marshal = typeof(AccessibleInterface.GetFirstAccessibleChildMarshal))]
         GISharp.Lib.Gtk.IAccessible? DoGetFirstAccessibleChild();
 
         /// <include file="Accessible.xmldoc" path="declaration/member[@name='IAccessibleImplementation.DoGetNextAccessibleSibling()']/*" />
         [GISharp.Runtime.SinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetNextAccessibleSibling))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetNextAccessibleSibling), Marshal = typeof(AccessibleInterface.GetNextAccessibleSiblingMarshal))]
         GISharp.Lib.Gtk.IAccessible? DoGetNextAccessibleSibling();
 
         /// <include file="Accessible.xmldoc" path="declaration/member[@name='IAccessibleImplementation.DoGetPlatformState(GISharp.Lib.Gtk.AccessiblePlatformState)']/*" />
         [GISharp.Runtime.SinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetPlatformState))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleInterface.UnmanagedGetPlatformState), Marshal = typeof(AccessibleInterface.GetPlatformStateMarshal))]
         bool DoGetPlatformState(GISharp.Lib.Gtk.AccessiblePlatformState state);
     }
 

@@ -123,6 +123,34 @@ GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser);
 
                 return unmanagedGetFontSize;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static int Callback(GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser_)
+            {
+                try
+                {
+                    var fontchooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IFontChooser>((System.IntPtr)fontchooser_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IFontChooserImplementation)fontchooser!).DoGetFontSize();
+                    var ret_ = (int)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(int);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetFontSize</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FontChooser.UnmanagedStruct*, int>*)&((UnmanagedStruct*)struct_)->GetFontSize = &Callback;
+            }
         }
 
         /// <include file="FontChooserIface.xmldoc" path="declaration/member[@name='_FontActivated']/*" />
@@ -169,6 +197,31 @@ byte* fontname);
                 }
 
                 return unmanagedFontActivated;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* chooser_, byte* fontname_)
+            {
+                try
+                {
+                    var chooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IFontChooser>((System.IntPtr)chooser_, GISharp.Runtime.Transfer.None)!;
+                    var fontname = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)fontname_)!;
+                    ((GISharp.Lib.Gtk.IFontChooserImplementation)chooser!).DoFontActivated(fontname);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoFontActivated</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FontChooser.UnmanagedStruct*, byte*, void>*)&((UnmanagedStruct*)struct_)->FontActivated = &Callback;
             }
         }
 

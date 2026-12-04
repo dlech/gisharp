@@ -119,6 +119,31 @@ byte* message);
 
                 return unmanagedPrintLiteral;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_, byte* message_)
+            {
+                try
+                {
+                    var cmdline = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)cmdline_, GISharp.Runtime.Transfer.None)!;
+                    var message = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)message_)!;
+                    cmdline!.DoPrintLiteral(message);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoPrintLiteral</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*, byte*, void>*)&((UnmanagedStruct*)struct_)->PrintLiteral = &Callback;
+            }
         }
 
         /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='_PrinterrLiteral']/*" />
@@ -165,6 +190,31 @@ byte* message);
                 }
 
                 return unmanagedPrinterrLiteral;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_, byte* message_)
+            {
+                try
+                {
+                    var cmdline = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)cmdline_, GISharp.Runtime.Transfer.None)!;
+                    var message = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)message_)!;
+                    cmdline!.DoPrinterrLiteral(message);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoPrinterrLiteral</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*, byte*, void>*)&((UnmanagedStruct*)struct_)->PrinterrLiteral = &Callback;
             }
         }
 
@@ -213,6 +263,34 @@ GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline);
 
                 return unmanagedGetStdin;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.InputStream.UnmanagedStruct* Callback(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_)
+            {
+                try
+                {
+                    var cmdline = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)cmdline_, GISharp.Runtime.Transfer.None)!;
+                    var ret = cmdline!.DoGetStdin();
+                    var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gio.InputStream.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetStdin</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*, GISharp.Lib.Gio.InputStream.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetStdin = &Callback;
+            }
         }
 
         /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='_Done']/*" />
@@ -255,6 +333,30 @@ GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline);
                 }
 
                 return unmanagedDone;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_)
+            {
+                try
+                {
+                    var cmdline = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)cmdline_, GISharp.Runtime.Transfer.None)!;
+                    cmdline!.DoDone();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDone</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Done = &Callback;
             }
         }
 

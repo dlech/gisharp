@@ -232,8 +232,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Filter.xmldoc" path="declaration/member[@name='Filter.DoGetStrictness()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FilterClass.UnmanagedGetStrictness))]
-        protected virtual GISharp.Lib.Gtk.FilterMatch DoGetStrictness()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FilterClass.UnmanagedGetStrictness), Marshal = typeof(FilterClass.GetStrictnessMarshal))]
+        protected internal virtual GISharp.Lib.Gtk.FilterMatch DoGetStrictness()
         {
             var self_ = (GISharp.Lib.Gtk.Filter.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FilterClass.UnmanagedGetStrictness>(_GType)!(self_);
@@ -244,8 +244,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Filter.xmldoc" path="declaration/member[@name='Filter.DoMatch(GISharp.Lib.GObject.Object?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FilterClass.UnmanagedMatch))]
-        protected virtual bool DoMatch(GISharp.Lib.GObject.Object? item)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FilterClass.UnmanagedMatch), Marshal = typeof(FilterClass.MatchMarshal))]
+        protected internal virtual bool DoMatch(GISharp.Lib.GObject.Object? item)
         {
             var self_ = (GISharp.Lib.Gtk.Filter.UnmanagedStruct*)UnsafeHandle;
             var item_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(item?.UnsafeHandle ?? System.IntPtr.Zero);

@@ -38,17 +38,17 @@ namespace GISharp.Lib.Gio
     {
         /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMapImplementation.DoAddAction(GISharp.Lib.Gio.IAction)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedAddAction))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedAddAction), Marshal = typeof(ActionMapInterface.AddActionMarshal))]
         void DoAddAction(GISharp.Lib.Gio.IAction action);
 
         /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMapImplementation.DoLookupAction(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedLookupAction))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedLookupAction), Marshal = typeof(ActionMapInterface.LookupActionMarshal))]
         GISharp.Lib.Gio.IAction? DoLookupAction(string actionName);
 
         /// <include file="ActionMap.xmldoc" path="declaration/member[@name='IActionMapImplementation.DoRemoveAction(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedRemoveAction))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionMapInterface.UnmanagedRemoveAction), Marshal = typeof(ActionMapInterface.RemoveActionMarshal))]
         void DoRemoveAction(string actionName);
     }
 

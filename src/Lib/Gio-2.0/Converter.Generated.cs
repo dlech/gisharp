@@ -38,12 +38,12 @@ namespace GISharp.Lib.Gio
     {
         /// <include file="Converter.xmldoc" path="declaration/member[@name='IConverterImplementation.DoConvert(System.ReadOnlySpan&lt;byte&gt;,System.Span&lt;byte&gt;,GISharp.Lib.Gio.ConverterFlags,int,int)']/*" />
         [GISharp.Runtime.SinceAttribute("2.24")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ConverterIface.UnmanagedConvert))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ConverterIface.UnmanagedConvert), Marshal = typeof(ConverterIface.ConvertMarshal))]
         GISharp.Lib.Gio.ConverterResult DoConvert(System.ReadOnlySpan<byte> inbuf, System.Span<byte> outbuf, GISharp.Lib.Gio.ConverterFlags flags, out int bytesRead, out int bytesWritten);
 
         /// <include file="Converter.xmldoc" path="declaration/member[@name='IConverterImplementation.DoReset()']/*" />
         [GISharp.Runtime.SinceAttribute("2.24")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ConverterIface.UnmanagedReset))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ConverterIface.UnmanagedReset), Marshal = typeof(ConverterIface.ResetMarshal))]
         void DoReset();
     }
 

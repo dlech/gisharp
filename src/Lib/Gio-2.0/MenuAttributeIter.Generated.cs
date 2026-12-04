@@ -263,8 +263,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="MenuAttributeIter.xmldoc" path="declaration/member[@name='MenuAttributeIter.DoTryGetNext(GISharp.Runtime.UnownedUtf8,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuAttributeIterClass.UnmanagedGetNext))]
-        protected virtual bool DoTryGetNext(out GISharp.Runtime.UnownedUtf8 outName, out GISharp.Lib.GLib.Variant value)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuAttributeIterClass.UnmanagedGetNext), Marshal = typeof(MenuAttributeIterClass.GetNextMarshal))]
+        protected internal virtual bool DoTryGetNext(out GISharp.Runtime.UnownedUtf8 outName, out GISharp.Lib.GLib.Variant value)
         {
             var iter_ = (GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct*)UnsafeHandle;
             byte* outName_;

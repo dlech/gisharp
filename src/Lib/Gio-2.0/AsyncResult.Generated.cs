@@ -36,16 +36,16 @@ namespace GISharp.Lib.Gio
     public unsafe partial interface IAsyncResultImplementation : GISharp.Lib.Gio.IAsyncResult
     {
         /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='IAsyncResultImplementation.DoGetSourceObject()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncResultIface.UnmanagedGetSourceObject))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncResultIface.UnmanagedGetSourceObject), Marshal = typeof(AsyncResultIface.GetSourceObjectMarshal))]
         GISharp.Lib.GObject.Object? DoGetSourceObject();
 
         /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='IAsyncResultImplementation.DoGetUserData()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncResultIface.UnmanagedGetUserData))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncResultIface.UnmanagedGetUserData), Marshal = typeof(AsyncResultIface.GetUserDataMarshal))]
         System.IntPtr DoGetUserData();
 
         /// <include file="AsyncResult.xmldoc" path="declaration/member[@name='IAsyncResultImplementation.DoIsTagged(System.IntPtr)']/*" />
         [GISharp.Runtime.SinceAttribute("2.34")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncResultIface.UnmanagedIsTagged))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AsyncResultIface.UnmanagedIsTagged), Marshal = typeof(AsyncResultIface.IsTaggedMarshal))]
         bool DoIsTagged(System.IntPtr sourceTag);
     }
 

@@ -40,55 +40,55 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellLayout.xmldoc" path="declaration/member[@name='ICellLayoutImplementation.DoAddAttribute(GISharp.Lib.Gtk.CellRenderer,string,int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedAddAttribute))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedAddAttribute), Marshal = typeof(CellLayoutIface.AddAttributeMarshal))]
         void DoAddAttribute(GISharp.Lib.Gtk.CellRenderer cell, string attribute, int column);
 
         /// <include file="CellLayout.xmldoc" path="declaration/member[@name='ICellLayoutImplementation.DoClear()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedClear))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedClear), Marshal = typeof(CellLayoutIface.ClearMarshal))]
         void DoClear();
 
         /// <include file="CellLayout.xmldoc" path="declaration/member[@name='ICellLayoutImplementation.DoClearAttributes(GISharp.Lib.Gtk.CellRenderer)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedClearAttributes))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedClearAttributes), Marshal = typeof(CellLayoutIface.ClearAttributesMarshal))]
         void DoClearAttributes(GISharp.Lib.Gtk.CellRenderer cell);
 
         /// <include file="CellLayout.xmldoc" path="declaration/member[@name='ICellLayoutImplementation.DoGetArea()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedGetArea))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedGetArea), Marshal = typeof(CellLayoutIface.GetAreaMarshal))]
         GISharp.Lib.Gtk.CellArea? DoGetArea();
 
         /// <include file="CellLayout.xmldoc" path="declaration/member[@name='ICellLayoutImplementation.DoGetCells()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedGetCells))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedGetCells), Marshal = typeof(CellLayoutIface.GetCellsMarshal))]
         GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.CellRenderer> DoGetCells();
 
         /// <include file="CellLayout.xmldoc" path="declaration/member[@name='ICellLayoutImplementation.DoPackEnd(GISharp.Lib.Gtk.CellRenderer,bool)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedPackEnd))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedPackEnd), Marshal = typeof(CellLayoutIface.PackEndMarshal))]
         void DoPackEnd(GISharp.Lib.Gtk.CellRenderer cell, bool expand);
 
         /// <include file="CellLayout.xmldoc" path="declaration/member[@name='ICellLayoutImplementation.DoPackStart(GISharp.Lib.Gtk.CellRenderer,bool)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedPackStart))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedPackStart), Marshal = typeof(CellLayoutIface.PackStartMarshal))]
         void DoPackStart(GISharp.Lib.Gtk.CellRenderer cell, bool expand);
 
         /// <include file="CellLayout.xmldoc" path="declaration/member[@name='ICellLayoutImplementation.DoReorder(GISharp.Lib.Gtk.CellRenderer,int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedReorder))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedReorder), Marshal = typeof(CellLayoutIface.ReorderMarshal))]
         void DoReorder(GISharp.Lib.Gtk.CellRenderer cell, int position);
 
         /// <include file="CellLayout.xmldoc" path="declaration/member[@name='ICellLayoutImplementation.DoSetCellDataFunc(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.CellLayoutDataFunc?)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedSetCellDataFunc))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellLayoutIface.UnmanagedSetCellDataFunc), Marshal = typeof(CellLayoutIface.SetCellDataFuncMarshal))]
         void DoSetCellDataFunc(GISharp.Lib.Gtk.CellRenderer cell, GISharp.Lib.Gtk.CellLayoutDataFunc? func);
     }
 

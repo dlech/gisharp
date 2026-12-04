@@ -546,8 +546,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="MediaFile.xmldoc" path="declaration/member[@name='MediaFile.DoClose()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaFileClass.UnmanagedClose))]
-        protected virtual void DoClose()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaFileClass.UnmanagedClose), Marshal = typeof(MediaFileClass.CloseMarshal))]
+        protected internal virtual void DoClose()
         {
             var self_ = (GISharp.Lib.Gtk.MediaFile.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MediaFileClass.UnmanagedClose>(_GType)!(self_);
@@ -556,8 +556,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="MediaFile.xmldoc" path="declaration/member[@name='MediaFile.DoOpen()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaFileClass.UnmanagedOpen))]
-        protected virtual void DoOpen()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaFileClass.UnmanagedOpen), Marshal = typeof(MediaFileClass.OpenMarshal))]
+        protected internal virtual void DoOpen()
         {
             var self_ = (GISharp.Lib.Gtk.MediaFile.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MediaFileClass.UnmanagedOpen>(_GType)!(self_);

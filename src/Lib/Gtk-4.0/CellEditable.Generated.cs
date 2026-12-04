@@ -92,13 +92,13 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellEditable.xmldoc" path="declaration/member[@name='ICellEditableImplementation.DoEditingDone()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellEditableIface.UnmanagedEditingDone))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellEditableIface.UnmanagedEditingDone), Marshal = typeof(CellEditableIface.EditingDoneMarshal))]
         void DoEditingDone();
 
         /// <include file="CellEditable.xmldoc" path="declaration/member[@name='ICellEditableImplementation.DoRemoveWidget()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellEditableIface.UnmanagedRemoveWidget))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellEditableIface.UnmanagedRemoveWidget), Marshal = typeof(CellEditableIface.RemoveWidgetMarshal))]
         void DoRemoveWidget();
     }
 

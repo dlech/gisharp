@@ -88,6 +88,34 @@ GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable);
 
                 return unmanagedGetActionName;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static byte* Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_)
+            {
+                try
+                {
+                    var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IActionableImplementation)actionable!).DoGetActionName();
+                    var ret_ = (byte*)ret.UnsafeHandle;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(byte*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetActionName</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Actionable.UnmanagedStruct*, byte*>*)&((UnmanagedStruct*)struct_)->GetActionName = &Callback;
+            }
         }
 
         /// <include file="ActionableInterface.xmldoc" path="declaration/member[@name='_SetActionName']/*" />
@@ -134,6 +162,31 @@ byte* actionName);
                 }
 
                 return unmanagedSetActionName;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_, byte* actionName_)
+            {
+                try
+                {
+                    var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_);
+                    ((GISharp.Lib.Gtk.IActionableImplementation)actionable!).DoSetActionName(actionName);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetActionName</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Actionable.UnmanagedStruct*, byte*, void>*)&((UnmanagedStruct*)struct_)->SetActionName = &Callback;
             }
         }
 
@@ -182,6 +235,34 @@ GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable);
 
                 return unmanagedGetActionTargetValue;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_)
+            {
+                try
+                {
+                    var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IActionableImplementation)actionable!).DoGetActionTargetValue();
+                    var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetActionTargetValue</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Actionable.UnmanagedStruct*, GISharp.Lib.GLib.Variant.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetActionTargetValue = &Callback;
+            }
         }
 
         /// <include file="ActionableInterface.xmldoc" path="declaration/member[@name='_SetActionTargetValue']/*" />
@@ -228,6 +309,31 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* targetValue);
                 }
 
                 return unmanagedSetActionTargetValue;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_, GISharp.Lib.GLib.Variant.UnmanagedStruct* targetValue_)
+            {
+                try
+                {
+                    var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
+                    var targetValue = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)targetValue_, GISharp.Runtime.Transfer.None);
+                    ((GISharp.Lib.Gtk.IActionableImplementation)actionable!).DoSetActionTargetValue(targetValue);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetActionTargetValue</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Actionable.UnmanagedStruct*, GISharp.Lib.GLib.Variant.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->SetActionTargetValue = &Callback;
             }
         }
 

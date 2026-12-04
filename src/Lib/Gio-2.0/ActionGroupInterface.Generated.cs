@@ -141,6 +141,35 @@ byte* actionName);
 
                 return unmanagedHasAction;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    var ret = ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoHasAction(actionName);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoHasAction</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->HasAction = &Callback;
+            }
         }
 
         /// <include file="ActionGroupInterface.xmldoc" path="declaration/member[@name='_ListActions']/*" />
@@ -189,6 +218,34 @@ GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup);
                 }
 
                 return unmanagedListActions;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static byte** Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoListActions();
+                    var ret_ = (byte**)ret.Take();
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(byte**);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoListActions</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte**>*)&((UnmanagedStruct*)struct_)->ListActions = &Callback;
             }
         }
 
@@ -241,6 +298,35 @@ byte* actionName);
 
                 return unmanagedGetActionEnabled;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    var ret = ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoGetActionEnabled(actionName);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetActionEnabled</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->GetActionEnabled = &Callback;
+            }
         }
 
         /// <include file="ActionGroupInterface.xmldoc" path="declaration/member[@name='_GetActionParameterType']/*" />
@@ -291,6 +377,35 @@ byte* actionName);
                 }
 
                 return unmanagedGetActionParameterType;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GLib.VariantType.UnmanagedStruct* Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    var ret = ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoGetActionParameterType(actionName);
+                    var ret_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GLib.VariantType.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetActionParameterType</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Lib.GLib.VariantType.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetActionParameterType = &Callback;
             }
         }
 
@@ -343,6 +458,35 @@ byte* actionName);
 
                 return unmanagedGetActionStateType;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GLib.VariantType.UnmanagedStruct* Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    var ret = ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoGetActionStateType(actionName);
+                    var ret_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GLib.VariantType.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetActionStateType</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Lib.GLib.VariantType.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetActionStateType = &Callback;
+            }
         }
 
         /// <include file="ActionGroupInterface.xmldoc" path="declaration/member[@name='_GetActionStateHint']/*" />
@@ -393,6 +537,35 @@ byte* actionName);
                 }
 
                 return unmanagedGetActionStateHint;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    var ret = ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoGetActionStateHint(actionName);
+                    var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetActionStateHint</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Lib.GLib.Variant.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetActionStateHint = &Callback;
             }
         }
 
@@ -445,6 +618,35 @@ byte* actionName);
 
                 return unmanagedGetActionState;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    var ret = ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoGetActionState(actionName);
+                    var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetActionState</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Lib.GLib.Variant.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetActionState = &Callback;
+            }
         }
 
         /// <include file="ActionGroupInterface.xmldoc" path="declaration/member[@name='_ChangeActionState']/*" />
@@ -495,6 +697,32 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* value);
                 }
 
                 return unmanagedChangeActionState;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_, GISharp.Lib.GLib.Variant.UnmanagedStruct* value_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    var value = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)value_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoChangeActionState(actionName, value);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoChangeActionState</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Lib.GLib.Variant.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ChangeActionState = &Callback;
             }
         }
 
@@ -547,6 +775,32 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* parameter);
 
                 return unmanagedActivateAction;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_, GISharp.Lib.GLib.Variant.UnmanagedStruct* parameter_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    var parameter = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)parameter_, GISharp.Runtime.Transfer.None);
+                    ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoActivateAction(actionName, parameter);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActivateAction</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Lib.GLib.Variant.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ActivateAction = &Callback;
+            }
         }
 
         /// <include file="ActionGroupInterface.xmldoc" path="declaration/member[@name='_ActionAdded']/*" />
@@ -594,6 +848,31 @@ byte* actionName);
 
                 return unmanagedActionAdded;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoActionAdded(actionName);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActionAdded</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, void>*)&((UnmanagedStruct*)struct_)->ActionAdded = &Callback;
+            }
         }
 
         /// <include file="ActionGroupInterface.xmldoc" path="declaration/member[@name='_ActionRemoved']/*" />
@@ -640,6 +919,31 @@ byte* actionName);
                 }
 
                 return unmanagedActionRemoved;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoActionRemoved(actionName);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActionRemoved</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, void>*)&((UnmanagedStruct*)struct_)->ActionRemoved = &Callback;
             }
         }
 
@@ -692,6 +996,32 @@ GISharp.Runtime.Boolean enabled);
 
                 return unmanagedActionEnabledChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_, GISharp.Runtime.Boolean enabled_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    var enabled = GISharp.Runtime.BooleanExtensions.IsTrue(enabled_);
+                    ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoActionEnabledChanged(actionName, enabled);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActionEnabledChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Runtime.Boolean, void>*)&((UnmanagedStruct*)struct_)->ActionEnabledChanged = &Callback;
+            }
         }
 
         /// <include file="ActionGroupInterface.xmldoc" path="declaration/member[@name='_ActionStateChanged']/*" />
@@ -742,6 +1072,32 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* state);
                 }
 
                 return unmanagedActionStateChanged;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.ActionGroup.UnmanagedStruct* actionGroup_, byte* actionName_, GISharp.Lib.GLib.Variant.UnmanagedStruct* state_)
+            {
+                try
+                {
+                    var actionGroup = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionGroup>((System.IntPtr)actionGroup_, GISharp.Runtime.Transfer.None)!;
+                    var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
+                    var state = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)state_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gio.IActionGroupImplementation)actionGroup!).DoActionStateChanged(actionName, state);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActionStateChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Lib.GLib.Variant.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ActionStateChanged = &Callback;
             }
         }
 

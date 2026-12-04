@@ -1058,8 +1058,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Scale.xmldoc" path="declaration/member[@name='Scale.DoGetLayoutOffsets(int,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ScaleClass.UnmanagedGetLayoutOffsets))]
-        protected virtual void DoGetLayoutOffsets(out int x, out int y)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ScaleClass.UnmanagedGetLayoutOffsets), Marshal = typeof(ScaleClass.GetLayoutOffsetsMarshal))]
+        protected internal virtual void DoGetLayoutOffsets(out int x, out int y)
         {
             var scale_ = (GISharp.Lib.Gtk.Scale.UnmanagedStruct*)UnsafeHandle;
             int x_;

@@ -1785,8 +1785,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoAdd(GISharp.Lib.Gtk.CellRenderer)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedAdd))]
-        protected virtual void DoAdd(GISharp.Lib.Gtk.CellRenderer renderer)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedAdd), Marshal = typeof(CellAreaClass.AddMarshal))]
+        protected internal virtual void DoAdd(GISharp.Lib.Gtk.CellRenderer renderer)
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var renderer_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)renderer.UnsafeHandle;
@@ -1799,8 +1799,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoApplyAttributes(GISharp.Lib.Gtk.ITreeModel,GISharp.Lib.Gtk.TreeIter,bool,bool)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedApplyAttributes))]
-        protected virtual void DoApplyAttributes(GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter, bool isExpander, bool isExpanded)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedApplyAttributes), Marshal = typeof(CellAreaClass.ApplyAttributesMarshal))]
+        protected internal virtual void DoApplyAttributes(GISharp.Lib.Gtk.ITreeModel treeModel, in GISharp.Lib.Gtk.TreeIter iter, bool isExpander, bool isExpanded)
         {
             fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
             {
@@ -1818,8 +1818,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoCopyContext(GISharp.Lib.Gtk.CellAreaContext)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedCopyContext))]
-        protected virtual GISharp.Lib.Gtk.CellAreaContext DoCopyContext(GISharp.Lib.Gtk.CellAreaContext context)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedCopyContext), Marshal = typeof(CellAreaClass.CopyContextMarshal))]
+        protected internal virtual GISharp.Lib.Gtk.CellAreaContext DoCopyContext(GISharp.Lib.Gtk.CellAreaContext context)
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)context.UnsafeHandle;
@@ -1834,8 +1834,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoCreateContext()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedCreateContext))]
-        protected virtual GISharp.Lib.Gtk.CellAreaContext DoCreateContext()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedCreateContext), Marshal = typeof(CellAreaClass.CreateContextMarshal))]
+        protected internal virtual GISharp.Lib.Gtk.CellAreaContext DoCreateContext()
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedCreateContext>(_GType)!(area_);
@@ -1848,8 +1848,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoFocus(GISharp.Lib.Gtk.DirectionType)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedFocus))]
-        protected virtual bool DoFocus(GISharp.Lib.Gtk.DirectionType direction)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedFocus), Marshal = typeof(CellAreaClass.FocusMarshal))]
+        protected internal virtual bool DoFocus(GISharp.Lib.Gtk.DirectionType direction)
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var direction_ = (GISharp.Lib.Gtk.DirectionType)direction;
@@ -1863,8 +1863,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoForeach(GISharp.Lib.Gtk.CellCallback)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedForeach))]
-        protected virtual void DoForeach(GISharp.Lib.Gtk.CellCallback callback)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedForeach), Marshal = typeof(CellAreaClass.ForeachMarshal))]
+        protected internal virtual void DoForeach(GISharp.Lib.Gtk.CellCallback callback)
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var callback_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.CellCallbackMarshal.Callback;
@@ -1877,8 +1877,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoGetCellProperty(GISharp.Lib.Gtk.CellRenderer,uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetCellProperty))]
-        protected virtual void DoGetCellProperty(GISharp.Lib.Gtk.CellRenderer renderer, uint propertyId, ref GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetCellProperty), Marshal = typeof(CellAreaClass.GetCellPropertyMarshal))]
+        protected internal virtual void DoGetCellProperty(GISharp.Lib.Gtk.CellRenderer renderer, uint propertyId, ref GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
@@ -1897,8 +1897,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoGetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetPreferredHeight))]
-        protected virtual void DoGetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext context, GISharp.Lib.Gtk.Widget widget, out int minimumHeight, out int naturalHeight)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetPreferredHeight), Marshal = typeof(CellAreaClass.GetPreferredHeightMarshal))]
+        protected internal virtual void DoGetPreferredHeight(GISharp.Lib.Gtk.CellAreaContext context, GISharp.Lib.Gtk.Widget widget, out int minimumHeight, out int naturalHeight)
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)context.UnsafeHandle;
@@ -1917,8 +1917,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoGetPreferredHeightForWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int,int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetPreferredHeightForWidth))]
-        protected virtual void DoGetPreferredHeightForWidth(GISharp.Lib.Gtk.CellAreaContext context, GISharp.Lib.Gtk.Widget widget, int width, out int minimumHeight, out int naturalHeight)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetPreferredHeightForWidth), Marshal = typeof(CellAreaClass.GetPreferredHeightForWidthMarshal))]
+        protected internal virtual void DoGetPreferredHeightForWidth(GISharp.Lib.Gtk.CellAreaContext context, GISharp.Lib.Gtk.Widget widget, int width, out int minimumHeight, out int naturalHeight)
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)context.UnsafeHandle;
@@ -1938,8 +1938,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoGetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetPreferredWidth))]
-        protected virtual void DoGetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext context, GISharp.Lib.Gtk.Widget widget, out int minimumWidth, out int naturalWidth)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetPreferredWidth), Marshal = typeof(CellAreaClass.GetPreferredWidthMarshal))]
+        protected internal virtual void DoGetPreferredWidth(GISharp.Lib.Gtk.CellAreaContext context, GISharp.Lib.Gtk.Widget widget, out int minimumWidth, out int naturalWidth)
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)context.UnsafeHandle;
@@ -1958,8 +1958,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoGetPreferredWidthForHeight(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,int,int,int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetPreferredWidthForHeight))]
-        protected virtual void DoGetPreferredWidthForHeight(GISharp.Lib.Gtk.CellAreaContext context, GISharp.Lib.Gtk.Widget widget, int height, out int minimumWidth, out int naturalWidth)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetPreferredWidthForHeight), Marshal = typeof(CellAreaClass.GetPreferredWidthForHeightMarshal))]
+        protected internal virtual void DoGetPreferredWidthForHeight(GISharp.Lib.Gtk.CellAreaContext context, GISharp.Lib.Gtk.Widget widget, int height, out int minimumWidth, out int naturalWidth)
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)context.UnsafeHandle;
@@ -1977,8 +1977,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoGetRequestMode()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetRequestMode))]
-        protected virtual GISharp.Lib.Gtk.SizeRequestMode DoGetRequestMode()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedGetRequestMode), Marshal = typeof(CellAreaClass.GetRequestModeMarshal))]
+        protected internal virtual GISharp.Lib.Gtk.SizeRequestMode DoGetRequestMode()
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedGetRequestMode>(_GType)!(area_);
@@ -1991,8 +1991,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoIsActivatable()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedIsActivatable))]
-        protected virtual bool DoIsActivatable()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedIsActivatable), Marshal = typeof(CellAreaClass.IsActivatableMarshal))]
+        protected internal virtual bool DoIsActivatable()
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedIsActivatable>(_GType)!(area_);
@@ -2005,8 +2005,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoRemove(GISharp.Lib.Gtk.CellRenderer)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedRemove))]
-        protected virtual void DoRemove(GISharp.Lib.Gtk.CellRenderer renderer)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedRemove), Marshal = typeof(CellAreaClass.RemoveMarshal))]
+        protected internal virtual void DoRemove(GISharp.Lib.Gtk.CellRenderer renderer)
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var renderer_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)renderer.UnsafeHandle;
@@ -2017,8 +2017,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.DoSetCellProperty(GISharp.Lib.Gtk.CellRenderer,uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedSetCellProperty))]
-        protected virtual void DoSetCellProperty(GISharp.Lib.Gtk.CellRenderer renderer, uint propertyId, in GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedSetCellProperty), Marshal = typeof(CellAreaClass.SetCellPropertyMarshal))]
+        protected internal virtual void DoSetCellProperty(GISharp.Lib.Gtk.CellRenderer renderer, uint propertyId, in GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {

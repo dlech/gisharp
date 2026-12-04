@@ -102,6 +102,31 @@ int responseId);
 
                 return unmanagedResponse;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog_, int responseId_)
+            {
+                try
+                {
+                    var dialog = GISharp.Lib.Gtk.Dialog.GetInstance<GISharp.Lib.Gtk.Dialog>((System.IntPtr)dialog_, GISharp.Runtime.Transfer.None)!;
+                    var responseId = (int)responseId_;
+                    dialog!.DoResponse(responseId);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoResponse</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Dialog.UnmanagedStruct*, int, void>*)&((UnmanagedStruct*)struct_)->Response = &Callback;
+            }
         }
 
         /// <include file="DialogClass.xmldoc" path="declaration/member[@name='_Close']/*" />
@@ -144,6 +169,30 @@ GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog);
                 }
 
                 return unmanagedClose;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog_)
+            {
+                try
+                {
+                    var dialog = GISharp.Lib.Gtk.Dialog.GetInstance<GISharp.Lib.Gtk.Dialog>((System.IntPtr)dialog_, GISharp.Runtime.Transfer.None)!;
+                    dialog!.DoClose();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoClose</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Dialog.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Close = &Callback;
             }
         }
 

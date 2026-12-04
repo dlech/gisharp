@@ -705,8 +705,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="Cancellable.xmldoc" path="declaration/member[@name='Cancellable.DoCancelled()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CancellableClass.UnmanagedCancelled))]
-        protected virtual void DoCancelled()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CancellableClass.UnmanagedCancelled), Marshal = typeof(CancellableClass.CancelledMarshal))]
+        protected internal virtual void DoCancelled()
         {
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CancellableClass.UnmanagedCancelled>(_GType)!(cancellable_);

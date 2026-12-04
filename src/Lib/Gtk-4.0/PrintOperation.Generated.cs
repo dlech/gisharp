@@ -1633,8 +1633,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="PrintOperation.xmldoc" path="declaration/member[@name='PrintOperation.DoBeginPrint(GISharp.Lib.Gtk.PrintContext)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedBeginPrint))]
-        protected virtual void DoBeginPrint(GISharp.Lib.Gtk.PrintContext context)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedBeginPrint), Marshal = typeof(PrintOperationClass.BeginPrintMarshal))]
+        protected internal virtual void DoBeginPrint(GISharp.Lib.Gtk.PrintContext context)
         {
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)context.UnsafeHandle;
@@ -1645,8 +1645,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="PrintOperation.xmldoc" path="declaration/member[@name='PrintOperation.DoCustomWidgetApply(GISharp.Lib.Gtk.Widget)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedCustomWidgetApply))]
-        protected virtual void DoCustomWidgetApply(GISharp.Lib.Gtk.Widget widget)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedCustomWidgetApply), Marshal = typeof(PrintOperationClass.CustomWidgetApplyMarshal))]
+        protected internal virtual void DoCustomWidgetApply(GISharp.Lib.Gtk.Widget widget)
         {
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
@@ -1657,8 +1657,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="PrintOperation.xmldoc" path="declaration/member[@name='PrintOperation.DoDone(GISharp.Lib.Gtk.PrintOperationResult)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedDone))]
-        protected virtual void DoDone(GISharp.Lib.Gtk.PrintOperationResult result)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedDone), Marshal = typeof(PrintOperationClass.DoneMarshal))]
+        protected internal virtual void DoDone(GISharp.Lib.Gtk.PrintOperationResult result)
         {
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gtk.PrintOperationResult)result;
@@ -1668,8 +1668,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="PrintOperation.xmldoc" path="declaration/member[@name='PrintOperation.DoDrawPage(GISharp.Lib.Gtk.PrintContext,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedDrawPage))]
-        protected virtual void DoDrawPage(GISharp.Lib.Gtk.PrintContext context, int pageNr)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedDrawPage), Marshal = typeof(PrintOperationClass.DrawPageMarshal))]
+        protected internal virtual void DoDrawPage(GISharp.Lib.Gtk.PrintContext context, int pageNr)
         {
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)context.UnsafeHandle;
@@ -1681,8 +1681,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="PrintOperation.xmldoc" path="declaration/member[@name='PrintOperation.DoEndPrint(GISharp.Lib.Gtk.PrintContext)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedEndPrint))]
-        protected virtual void DoEndPrint(GISharp.Lib.Gtk.PrintContext context)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedEndPrint), Marshal = typeof(PrintOperationClass.EndPrintMarshal))]
+        protected internal virtual void DoEndPrint(GISharp.Lib.Gtk.PrintContext context)
         {
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)context.UnsafeHandle;
@@ -1693,8 +1693,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="PrintOperation.xmldoc" path="declaration/member[@name='PrintOperation.DoPaginate(GISharp.Lib.Gtk.PrintContext)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedPaginate))]
-        protected virtual bool DoPaginate(GISharp.Lib.Gtk.PrintContext context)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedPaginate), Marshal = typeof(PrintOperationClass.PaginateMarshal))]
+        protected internal virtual bool DoPaginate(GISharp.Lib.Gtk.PrintContext context)
         {
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)context.UnsafeHandle;
@@ -1707,8 +1707,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="PrintOperation.xmldoc" path="declaration/member[@name='PrintOperation.DoPreview(GISharp.Lib.Gtk.IPrintOperationPreview,GISharp.Lib.Gtk.PrintContext,GISharp.Lib.Gtk.Window)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedPreview))]
-        protected virtual bool DoPreview(GISharp.Lib.Gtk.IPrintOperationPreview preview, GISharp.Lib.Gtk.PrintContext context, GISharp.Lib.Gtk.Window parent)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedPreview), Marshal = typeof(PrintOperationClass.PreviewMarshal))]
+        protected internal virtual bool DoPreview(GISharp.Lib.Gtk.IPrintOperationPreview preview, GISharp.Lib.Gtk.PrintContext context, GISharp.Lib.Gtk.Window parent)
         {
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var preview_ = (GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct*)preview.UnsafeHandle;
@@ -1725,8 +1725,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="PrintOperation.xmldoc" path="declaration/member[@name='PrintOperation.DoStatusChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedStatusChanged))]
-        protected virtual void DoStatusChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedStatusChanged), Marshal = typeof(PrintOperationClass.StatusChangedMarshal))]
+        protected internal virtual void DoStatusChanged()
         {
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PrintOperationClass.UnmanagedStatusChanged>(_GType)!(operation_);

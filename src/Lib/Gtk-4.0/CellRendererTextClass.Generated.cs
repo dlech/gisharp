@@ -101,6 +101,32 @@ byte* newText);
 
                 return unmanagedEdited;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellRendererText.UnmanagedStruct* cellRendererText_, byte* path_, byte* newText_)
+            {
+                try
+                {
+                    var cellRendererText = GISharp.Lib.Gtk.CellRendererText.GetInstance<GISharp.Lib.Gtk.CellRendererText>((System.IntPtr)cellRendererText_, GISharp.Runtime.Transfer.None)!;
+                    var path = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)path_)!;
+                    var newText = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_)!;
+                    cellRendererText!.DoEdited(path, newText);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoEdited</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRendererText.UnmanagedStruct*, byte*, byte*, void>*)&((UnmanagedStruct*)struct_)->Edited = &Callback;
+            }
         }
 
         /// <summary>

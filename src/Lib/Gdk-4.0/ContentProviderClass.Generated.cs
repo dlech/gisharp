@@ -126,6 +126,30 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
 
                 return unmanagedContentChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
+            {
+                try
+                {
+                    var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
+                    provider!.DoContentChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoContentChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ContentChanged = &Callback;
+            }
         }
 
         /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_AttachClipboard']/*" />
@@ -172,6 +196,31 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
                 }
 
                 return unmanagedAttachClipboard;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
+            {
+                try
+                {
+                    var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
+                    var clipboard = GISharp.Lib.Gdk.Clipboard.GetInstance<GISharp.Lib.Gdk.Clipboard>((System.IntPtr)clipboard_, GISharp.Runtime.Transfer.None)!;
+                    provider!.DoAttachClipboard(clipboard);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoAttachClipboard</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->AttachClipboard = &Callback;
             }
         }
 
@@ -220,6 +269,31 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
 
                 return unmanagedDetachClipboard;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
+            {
+                try
+                {
+                    var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
+                    var clipboard = GISharp.Lib.Gdk.Clipboard.GetInstance<GISharp.Lib.Gdk.Clipboard>((System.IntPtr)clipboard_, GISharp.Runtime.Transfer.None)!;
+                    provider!.DoDetachClipboard(clipboard);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDetachClipboard</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->DetachClipboard = &Callback;
+            }
         }
 
         /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_RefFormats']/*" />
@@ -267,6 +341,34 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
 
                 return unmanagedRefFormats;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct* Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
+            {
+                try
+                {
+                    var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
+                    var ret = provider!.DoRefFormats();
+                    var ret_ = (GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRefFormats</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*, GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->RefFormats = &Callback;
+            }
         }
 
         /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_RefStorableFormats']/*" />
@@ -313,6 +415,34 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
                 }
 
                 return unmanagedRefStorableFormats;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct* Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
+            {
+                try
+                {
+                    var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
+                    var ret = provider!.DoRefStorableFormats();
+                    var ret_ = (GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRefStorableFormats</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*, GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->RefStorableFormats = &Callback;
             }
         }
 
@@ -380,6 +510,35 @@ System.IntPtr userData);
 
                 return unmanagedWriteMimeTypeAsync;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, byte* mimeType_, GISharp.Lib.Gio.OutputStream.UnmanagedStruct* stream_, int ioPriority_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
+            {
+                try
+                {
+                    var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
+                    var mimeType = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)mimeType_)!;
+                    var stream = GISharp.Lib.Gio.OutputStream.GetInstance<GISharp.Lib.Gio.OutputStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
+                    var ioPriority = (int)ioPriority_;
+                    var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    provider!.DoWriteMimeTypeAsync(mimeType, stream, ioPriority, callback, cancellable);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoWriteMimeTypeAsync</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*, byte*, GISharp.Lib.Gio.OutputStream.UnmanagedStruct*, int, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>, System.IntPtr, void>*)&((UnmanagedStruct*)struct_)->WriteMimeTypeAsync = &Callback;
+            }
         }
 
         /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_WriteMimeTypeFinish']/*" />
@@ -436,6 +595,38 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 }
 
                 return unmanagedWriteMimeTypeFinish;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                try
+                {
+                    var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
+                    var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
+                    provider!.DoWriteMimeTypeFinish(result);
+                    return GISharp.Runtime.Boolean.True;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoWriteMimeTypeFinish</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->WriteMimeTypeFinish = &Callback;
             }
         }
 

@@ -1720,8 +1720,8 @@ System.IntPtr data);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoConstructed()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedConstructed))]
-        protected virtual void DoConstructed()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedConstructed), Marshal = typeof(ObjectClass.ConstructedMarshal))]
+        protected internal virtual void DoConstructed()
         {
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedConstructed>(_GType)!(@object_);
@@ -1730,8 +1730,8 @@ System.IntPtr data);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoDispatchPropertiesChanged(uint,GISharp.Lib.GObject.ParamSpec)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedDispatchPropertiesChanged))]
-        protected virtual void DoDispatchPropertiesChanged(uint nPspecs, GISharp.Lib.GObject.ParamSpec pspecs)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedDispatchPropertiesChanged), Marshal = typeof(ObjectClass.DispatchPropertiesChangedMarshal))]
+        protected internal virtual void DoDispatchPropertiesChanged(uint nPspecs, GISharp.Lib.GObject.ParamSpec pspecs)
         {
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             var nPspecs_ = (uint)nPspecs;
@@ -1743,8 +1743,8 @@ System.IntPtr data);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoDispose()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedDispose))]
-        protected virtual void DoDispose()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedDispose), Marshal = typeof(ObjectClass.DisposeMarshal))]
+        protected internal virtual void DoDispose()
         {
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedDispose>(_GType)!(@object_);
@@ -1753,8 +1753,8 @@ System.IntPtr data);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoFinalize()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedFinalize))]
-        protected virtual void DoFinalize()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedFinalize), Marshal = typeof(ObjectClass.FinalizeMarshal))]
+        protected internal virtual void DoFinalize()
         {
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedFinalize>(_GType)!(@object_);
@@ -1763,8 +1763,8 @@ System.IntPtr data);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoGetProperty(uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedGetProperty))]
-        protected virtual void DoGetProperty(uint propertyId, ref GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedGetProperty), Marshal = typeof(ObjectClass.GetPropertyMarshal))]
+        protected internal virtual void DoGetProperty(uint propertyId, ref GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
@@ -1779,8 +1779,8 @@ System.IntPtr data);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoNotify(GISharp.Lib.GObject.ParamSpec)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedNotify))]
-        protected virtual void DoNotify(GISharp.Lib.GObject.ParamSpec pspec)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedNotify), Marshal = typeof(ObjectClass.NotifyMarshal))]
+        protected internal virtual void DoNotify(GISharp.Lib.GObject.ParamSpec pspec)
         {
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
@@ -1791,8 +1791,8 @@ System.IntPtr data);
         }
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.DoSetProperty(uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedSetProperty))]
-        protected virtual void DoSetProperty(uint propertyId, in GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedSetProperty), Marshal = typeof(ObjectClass.SetPropertyMarshal))]
+        protected internal virtual void DoSetProperty(uint propertyId, in GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {

@@ -111,6 +111,30 @@ GISharp.Lib.Gtk.Range.UnmanagedStruct* range);
 
                 return unmanagedValueChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_)
+            {
+                try
+                {
+                    var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
+                    range!.DoValueChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoValueChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Range.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ValueChanged = &Callback;
+            }
         }
 
         /// <include file="RangeClass.xmldoc" path="declaration/member[@name='_AdjustBounds']/*" />
@@ -158,6 +182,31 @@ double newValue);
 
                 return unmanagedAdjustBounds;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, double newValue_)
+            {
+                try
+                {
+                    var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
+                    var newValue = (double)newValue_;
+                    range!.DoAdjustBounds(newValue);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoAdjustBounds</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Range.UnmanagedStruct*, double, void>*)&((UnmanagedStruct*)struct_)->AdjustBounds = &Callback;
+            }
         }
 
         /// <include file="RangeClass.xmldoc" path="declaration/member[@name='_MoveSlider']/*" />
@@ -204,6 +253,31 @@ GISharp.Lib.Gtk.ScrollType scroll);
                 }
 
                 return unmanagedMoveSlider;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, GISharp.Lib.Gtk.ScrollType scroll_)
+            {
+                try
+                {
+                    var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
+                    var scroll = (GISharp.Lib.Gtk.ScrollType)scroll_;
+                    range!.DoMoveSlider(scroll);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoMoveSlider</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Range.UnmanagedStruct*, GISharp.Lib.Gtk.ScrollType, void>*)&((UnmanagedStruct*)struct_)->MoveSlider = &Callback;
             }
         }
 
@@ -259,6 +333,36 @@ double newValue);
                 }
 
                 return unmanagedChangeValue;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, GISharp.Lib.Gtk.ScrollType scroll_, double newValue_)
+            {
+                try
+                {
+                    var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
+                    var scroll = (GISharp.Lib.Gtk.ScrollType)scroll_;
+                    var newValue = (double)newValue_;
+                    var ret = range!.DoChangeValue(scroll, newValue);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoChangeValue</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Range.UnmanagedStruct*, GISharp.Lib.Gtk.ScrollType, double, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->ChangeValue = &Callback;
             }
         }
 

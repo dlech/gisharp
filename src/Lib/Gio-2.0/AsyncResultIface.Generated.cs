@@ -83,6 +83,34 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
 
                 return unmanagedGetUserData;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static System.IntPtr Callback(GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_)
+            {
+                try
+                {
+                    var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.IAsyncResultImplementation)res!).DoGetUserData();
+                    var ret_ = (System.IntPtr)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(System.IntPtr);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetUserData</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr>*)&((UnmanagedStruct*)struct_)->GetUserData = &Callback;
+            }
         }
 
         /// <include file="AsyncResultIface.xmldoc" path="declaration/member[@name='_GetSourceObject']/*" />
@@ -129,6 +157,34 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
                 }
 
                 return unmanagedGetSourceObject;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GObject.Object.UnmanagedStruct* Callback(GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_)
+            {
+                try
+                {
+                    var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.IAsyncResultImplementation)res!).DoGetSourceObject();
+                    var ret_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GObject.Object.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetSourceObject</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, GISharp.Lib.GObject.Object.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetSourceObject = &Callback;
             }
         }
 
@@ -180,6 +236,35 @@ System.IntPtr sourceTag);
                 }
 
                 return unmanagedIsTagged;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, System.IntPtr sourceTag_)
+            {
+                try
+                {
+                    var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                    var sourceTag = (System.IntPtr)sourceTag_;
+                    var ret = ((GISharp.Lib.Gio.IAsyncResultImplementation)res!).DoIsTagged(sourceTag);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoIsTagged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->IsTagged = &Callback;
             }
         }
 

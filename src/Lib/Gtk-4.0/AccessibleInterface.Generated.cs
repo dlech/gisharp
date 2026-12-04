@@ -106,6 +106,35 @@ GISharp.Lib.Gtk.AccessiblePlatformState state);
 
                 return unmanagedGetPlatformState;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_, GISharp.Lib.Gtk.AccessiblePlatformState state_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var state = (GISharp.Lib.Gtk.AccessiblePlatformState)state_;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleImplementation)self!).DoGetPlatformState(state);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetPlatformState</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Accessible.UnmanagedStruct*, GISharp.Lib.Gtk.AccessiblePlatformState, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->GetPlatformState = &Callback;
+            }
         }
 
         /// <include file="AccessibleInterface.xmldoc" path="declaration/member[@name='_GetAccessibleParent']/*" />
@@ -152,6 +181,34 @@ GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
                 }
 
                 return unmanagedGetAccessibleParent;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gtk.Accessible.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleImplementation)self!).DoGetAccessibleParent();
+                    var ret_ = (GISharp.Lib.Gtk.Accessible.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gtk.Accessible.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetAccessibleParent</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Accessible.UnmanagedStruct*, GISharp.Lib.Gtk.Accessible.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetAccessibleParent = &Callback;
             }
         }
 
@@ -200,6 +257,34 @@ GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
 
                 return unmanagedGetFirstAccessibleChild;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gtk.Accessible.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleImplementation)self!).DoGetFirstAccessibleChild();
+                    var ret_ = (GISharp.Lib.Gtk.Accessible.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gtk.Accessible.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetFirstAccessibleChild</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Accessible.UnmanagedStruct*, GISharp.Lib.Gtk.Accessible.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetFirstAccessibleChild = &Callback;
+            }
         }
 
         /// <include file="AccessibleInterface.xmldoc" path="declaration/member[@name='_GetNextAccessibleSibling']/*" />
@@ -246,6 +331,34 @@ GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
                 }
 
                 return unmanagedGetNextAccessibleSibling;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gtk.Accessible.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleImplementation)self!).DoGetNextAccessibleSibling();
+                    var ret_ = (GISharp.Lib.Gtk.Accessible.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gtk.Accessible.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetNextAccessibleSibling</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Accessible.UnmanagedStruct*, GISharp.Lib.Gtk.Accessible.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetNextAccessibleSibling = &Callback;
             }
         }
 
@@ -326,6 +439,54 @@ int* height);
 
                 return unmanagedGetBounds;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_, int* x_, int* y_, int* width_, int* height_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleImplementation)self!).DoTryGetBounds(out var x,out var y,out var width,out var height);
+                    if (x_ is not null)
+                    {
+                        *x_ = (int)x;
+                    }
+
+                    if (y_ is not null)
+                    {
+                        *y_ = (int)y;
+                    }
+
+                    if (width_ is not null)
+                    {
+                        *width_ = (int)width;
+                    }
+
+                    if (height_ is not null)
+                    {
+                        *height_ = (int)height;
+                    }
+
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoTryGetBounds</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Accessible.UnmanagedStruct*, int*, int*, int*, int*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->GetBounds = &Callback;
+            }
         }
 
         /// <include file="AccessibleInterface.xmldoc" path="declaration/member[@name='_GetAccessibleId']/*" />
@@ -372,6 +533,34 @@ GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
                 }
 
                 return unmanagedGetAccessibleId;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static byte* Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleImplementation)self!).DoGetAccessibleId();
+                    var ret_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(byte*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetAccessibleId</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Accessible.UnmanagedStruct*, byte*>*)&((UnmanagedStruct*)struct_)->GetAccessibleId = &Callback;
             }
         }
 

@@ -107,13 +107,13 @@ namespace GISharp.Lib.Gtk
         abstract bool GISharp.Lib.Gtk.IFontChooser.ShowPreviewEntry { get; set; }
 
         /// <include file="FontChooser.xmldoc" path="declaration/member[@name='IFontChooserImplementation.DoFontActivated(string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FontChooserIface.UnmanagedFontActivated))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FontChooserIface.UnmanagedFontActivated), Marshal = typeof(FontChooserIface.FontActivatedMarshal))]
         void DoFontActivated(string fontname);
 
         /// <include file="FontChooser.xmldoc" path="declaration/member[@name='IFontChooserImplementation.DoGetFontSize()']/*" />
         [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton]\ninstead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FontChooserIface.UnmanagedGetFontSize))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FontChooserIface.UnmanagedGetFontSize), Marshal = typeof(FontChooserIface.GetFontSizeMarshal))]
         int DoGetFontSize();
     }
 

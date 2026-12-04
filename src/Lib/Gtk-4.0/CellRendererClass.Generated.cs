@@ -139,6 +139,34 @@ GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
 
                 return unmanagedGetRequestMode;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gtk.SizeRequestMode Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_)
+            {
+                try
+                {
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var ret = cell!.DoGetRequestMode();
+                    var ret_ = (GISharp.Lib.Gtk.SizeRequestMode)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gtk.SizeRequestMode);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetRequestMode</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.SizeRequestMode>*)&((UnmanagedStruct*)struct_)->GetRequestMode = &Callback;
+            }
         }
 
         /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='_GetPreferredWidth']/*" />
@@ -200,6 +228,40 @@ int* naturalSize);
                 }
 
                 return unmanagedGetPreferredWidth;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int* minimumSize_, int* naturalSize_)
+            {
+                try
+                {
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                    cell!.DoGetPreferredWidth(widget,out var minimumSize,out var naturalSize);
+                    if (minimumSize_ is not null)
+                    {
+                        *minimumSize_ = (int)minimumSize;
+                    }
+
+                    if (naturalSize_ is not null)
+                    {
+                        *naturalSize_ = (int)naturalSize;
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetPreferredWidth</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, int*, int*, void>*)&((UnmanagedStruct*)struct_)->GetPreferredWidth = &Callback;
             }
         }
 
@@ -267,6 +329,41 @@ int* naturalHeight);
 
                 return unmanagedGetPreferredHeightForWidth;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int width_, int* minimumHeight_, int* naturalHeight_)
+            {
+                try
+                {
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                    var width = (int)width_;
+                    cell!.DoGetPreferredHeightForWidth(widget, width,out var minimumHeight,out var naturalHeight);
+                    if (minimumHeight_ is not null)
+                    {
+                        *minimumHeight_ = (int)minimumHeight;
+                    }
+
+                    if (naturalHeight_ is not null)
+                    {
+                        *naturalHeight_ = (int)naturalHeight;
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetPreferredHeightForWidth</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, int, int*, int*, void>*)&((UnmanagedStruct*)struct_)->GetPreferredHeightForWidth = &Callback;
+            }
         }
 
         /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='_GetPreferredHeight']/*" />
@@ -328,6 +425,40 @@ int* naturalSize);
                 }
 
                 return unmanagedGetPreferredHeight;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int* minimumSize_, int* naturalSize_)
+            {
+                try
+                {
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                    cell!.DoGetPreferredHeight(widget,out var minimumSize,out var naturalSize);
+                    if (minimumSize_ is not null)
+                    {
+                        *minimumSize_ = (int)minimumSize;
+                    }
+
+                    if (naturalSize_ is not null)
+                    {
+                        *naturalSize_ = (int)naturalSize;
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetPreferredHeight</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, int*, int*, void>*)&((UnmanagedStruct*)struct_)->GetPreferredHeight = &Callback;
             }
         }
 
@@ -395,6 +526,41 @@ int* naturalWidth);
 
                 return unmanagedGetPreferredWidthForHeight;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int height_, int* minimumWidth_, int* naturalWidth_)
+            {
+                try
+                {
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                    var height = (int)height_;
+                    cell!.DoGetPreferredWidthForHeight(widget, height,out var minimumWidth,out var naturalWidth);
+                    if (minimumWidth_ is not null)
+                    {
+                        *minimumWidth_ = (int)minimumWidth;
+                    }
+
+                    if (naturalWidth_ is not null)
+                    {
+                        *naturalWidth_ = (int)naturalWidth;
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetPreferredWidthForHeight</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, int, int*, int*, void>*)&((UnmanagedStruct*)struct_)->GetPreferredWidthForHeight = &Callback;
+            }
         }
 
         /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='_EditingCanceled']/*" />
@@ -437,6 +603,30 @@ GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
                 }
 
                 return unmanagedEditingCanceled;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_)
+            {
+                try
+                {
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    cell!.DoEditingCanceled();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoEditingCanceled</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->EditingCanceled = &Callback;
             }
         }
 
@@ -488,6 +678,32 @@ byte* path);
                 }
 
                 return unmanagedEditingStarted;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* editable_, byte* path_)
+            {
+                try
+                {
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
+                    var path = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)path_)!;
+                    cell!.DoEditingStarted(editable, path);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoEditingStarted</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.CellEditable.UnmanagedStruct*, byte*, void>*)&((UnmanagedStruct*)struct_)->EditingStarted = &Callback;
             }
         }
 

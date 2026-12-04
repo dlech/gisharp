@@ -656,8 +656,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellAreaContext.xmldoc" path="declaration/member[@name='CellAreaContext.DoAllocate(int,int)']/*" />
         [System.ObsoleteAttribute("This object will be removed in GTK 5")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaContextClass.UnmanagedAllocate))]
-        protected virtual void DoAllocate(int width, int height)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaContextClass.UnmanagedAllocate), Marshal = typeof(CellAreaContextClass.AllocateMarshal))]
+        protected internal virtual void DoAllocate(int width, int height)
         {
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)UnsafeHandle;
             var width_ = (int)width;
@@ -670,8 +670,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellAreaContext.xmldoc" path="declaration/member[@name='CellAreaContext.DoGetPreferredHeightForWidth(int,int,int)']/*" />
         [System.ObsoleteAttribute("This object will be removed in GTK 5")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaContextClass.UnmanagedGetPreferredHeightForWidth))]
-        protected virtual void DoGetPreferredHeightForWidth(int width, out int minimumHeight, out int naturalHeight)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaContextClass.UnmanagedGetPreferredHeightForWidth), Marshal = typeof(CellAreaContextClass.GetPreferredHeightForWidthMarshal))]
+        protected internal virtual void DoGetPreferredHeightForWidth(int width, out int minimumHeight, out int naturalHeight)
         {
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)UnsafeHandle;
             var width_ = (int)width;
@@ -687,8 +687,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellAreaContext.xmldoc" path="declaration/member[@name='CellAreaContext.DoGetPreferredWidthForHeight(int,int,int)']/*" />
         [System.ObsoleteAttribute("This object will be removed in GTK 5")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaContextClass.UnmanagedGetPreferredWidthForHeight))]
-        protected virtual void DoGetPreferredWidthForHeight(int height, out int minimumWidth, out int naturalWidth)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaContextClass.UnmanagedGetPreferredWidthForHeight), Marshal = typeof(CellAreaContextClass.GetPreferredWidthForHeightMarshal))]
+        protected internal virtual void DoGetPreferredWidthForHeight(int height, out int minimumWidth, out int naturalWidth)
         {
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)UnsafeHandle;
             var height_ = (int)height;
@@ -704,8 +704,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellAreaContext.xmldoc" path="declaration/member[@name='CellAreaContext.DoReset()']/*" />
         [System.ObsoleteAttribute("This object will be removed in GTK 5")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaContextClass.UnmanagedReset))]
-        protected virtual void DoReset()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaContextClass.UnmanagedReset), Marshal = typeof(CellAreaContextClass.ResetMarshal))]
+        protected internal virtual void DoReset()
         {
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaContextClass.UnmanagedReset>(_GType)!(context_);

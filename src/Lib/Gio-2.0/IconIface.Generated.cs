@@ -91,6 +91,34 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
 
                 return unmanagedHash;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static uint Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_)
+            {
+                try
+                {
+                    var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.IIconImplementation)icon!).DoHash();
+                    var ret_ = (uint)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(uint);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoHash</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Icon.UnmanagedStruct*, uint>*)&((UnmanagedStruct*)struct_)->Hash = &Callback;
+            }
         }
 
         /// <include file="IconIface.xmldoc" path="declaration/member[@name='_Equal']/*" />
@@ -141,6 +169,35 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon2);
                 }
 
                 return unmanagedEqual;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon1_, GISharp.Lib.Gio.Icon.UnmanagedStruct* icon2_)
+            {
+                try
+                {
+                    var icon1 = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon?>((System.IntPtr)icon1_, GISharp.Runtime.Transfer.None);
+                    var icon2 = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon?>((System.IntPtr)icon2_, GISharp.Runtime.Transfer.None);
+                    var ret = ((GISharp.Lib.Gio.IIconImplementation)icon1!).DoEqual(icon2);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoEqual</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Icon.UnmanagedStruct*, GISharp.Lib.Gio.Icon.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->Equal = &Callback;
             }
         }
 
@@ -203,6 +260,40 @@ int* outVersion);
 
                 return unmanagedToTokens;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_, GISharp.Lib.GLib.PtrArray.UnmanagedStruct* tokens_, int* outVersion_)
+            {
+                try
+                {
+                    var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                    var tokens = GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8>.GetInstance<GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8>>((System.IntPtr)tokens_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.IIconImplementation)icon!).DoTryToTokens(tokens,out var outVersion);
+                    if (outVersion_ is not null)
+                    {
+                        *outVersion_ = (int)outVersion;
+                    }
+
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoTryToTokens</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Icon.UnmanagedStruct*, GISharp.Lib.GLib.PtrArray.UnmanagedStruct*, int*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->ToTokens = &Callback;
+            }
         }
 
         /// <include file="IconIface.xmldoc" path="declaration/member[@name='_Serialize']/*" />
@@ -249,6 +340,34 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
                 }
 
                 return unmanagedSerialize;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_)
+            {
+                try
+                {
+                    var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.IIconImplementation)icon!).DoSerialize();
+                    var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSerialize</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Icon.UnmanagedStruct*, GISharp.Lib.GLib.Variant.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->Serialize = &Callback;
             }
         }
 

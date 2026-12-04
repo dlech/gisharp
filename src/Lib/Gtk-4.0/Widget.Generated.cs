@@ -7092,8 +7092,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoContains(double,double)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedContains))]
-        protected virtual bool DoContains(double x, double y)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedContains), Marshal = typeof(WidgetClass.ContainsMarshal))]
+        protected internal virtual bool DoContains(double x, double y)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var x_ = (double)x;
@@ -7106,8 +7106,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoDirectionChanged(GISharp.Lib.Gtk.TextDirection)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedDirectionChanged))]
-        protected virtual void DoDirectionChanged(GISharp.Lib.Gtk.TextDirection previousDirection)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedDirectionChanged), Marshal = typeof(WidgetClass.DirectionChangedMarshal))]
+        protected internal virtual void DoDirectionChanged(GISharp.Lib.Gtk.TextDirection previousDirection)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var previousDirection_ = (GISharp.Lib.Gtk.TextDirection)previousDirection;
@@ -7117,8 +7117,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoFocus(GISharp.Lib.Gtk.DirectionType)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedFocus))]
-        protected virtual bool DoFocus(GISharp.Lib.Gtk.DirectionType direction)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedFocus), Marshal = typeof(WidgetClass.FocusMarshal))]
+        protected internal virtual bool DoFocus(GISharp.Lib.Gtk.DirectionType direction)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var direction_ = (GISharp.Lib.Gtk.DirectionType)direction;
@@ -7130,8 +7130,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoGetRequestMode()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedGetRequestMode))]
-        protected virtual GISharp.Lib.Gtk.SizeRequestMode DoGetRequestMode()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedGetRequestMode), Marshal = typeof(WidgetClass.GetRequestModeMarshal))]
+        protected internal virtual GISharp.Lib.Gtk.SizeRequestMode DoGetRequestMode()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedGetRequestMode>(_GType)!(widget_);
@@ -7142,8 +7142,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoGrabFocus()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedGrabFocus))]
-        protected virtual bool DoGrabFocus()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedGrabFocus), Marshal = typeof(WidgetClass.GrabFocusMarshal))]
+        protected internal virtual bool DoGrabFocus()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedGrabFocus>(_GType)!(widget_);
@@ -7156,8 +7156,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoHide()']/*" />
         [System.ObsoleteAttribute("Use [method@Gtk.Widget.set_visible] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedHide))]
-        protected virtual void DoHide()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedHide), Marshal = typeof(WidgetClass.HideMarshal))]
+        protected internal virtual void DoHide()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedHide>(_GType)!(widget_);
@@ -7166,8 +7166,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoKeynavFailed(GISharp.Lib.Gtk.DirectionType)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedKeynavFailed))]
-        protected virtual bool DoKeynavFailed(GISharp.Lib.Gtk.DirectionType direction)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedKeynavFailed), Marshal = typeof(WidgetClass.KeynavFailedMarshal))]
+        protected internal virtual bool DoKeynavFailed(GISharp.Lib.Gtk.DirectionType direction)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var direction_ = (GISharp.Lib.Gtk.DirectionType)direction;
@@ -7179,8 +7179,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoMap()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedMap))]
-        protected virtual void DoMap()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedMap), Marshal = typeof(WidgetClass.MapMarshal))]
+        protected internal virtual void DoMap()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedMap>(_GType)!(widget_);
@@ -7189,8 +7189,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoMeasure(GISharp.Lib.Gtk.Orientation,int,int,int,int,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedMeasure))]
-        protected virtual void DoMeasure(GISharp.Lib.Gtk.Orientation orientation, int forSize, out int minimum, out int natural, out int minimumBaseline, out int naturalBaseline)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedMeasure), Marshal = typeof(WidgetClass.MeasureMarshal))]
+        protected internal virtual void DoMeasure(GISharp.Lib.Gtk.Orientation orientation, int forSize, out int minimum, out int natural, out int minimumBaseline, out int naturalBaseline)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var orientation_ = (GISharp.Lib.Gtk.Orientation)orientation;
@@ -7209,8 +7209,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoMnemonicActivate(bool)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedMnemonicActivate))]
-        protected virtual bool DoMnemonicActivate(bool groupCycling)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedMnemonicActivate), Marshal = typeof(WidgetClass.MnemonicActivateMarshal))]
+        protected internal virtual bool DoMnemonicActivate(bool groupCycling)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var groupCycling_ = GISharp.Runtime.BooleanExtensions.ToBoolean(groupCycling);
@@ -7222,8 +7222,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoMoveFocus(GISharp.Lib.Gtk.DirectionType)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedMoveFocus))]
-        protected virtual void DoMoveFocus(GISharp.Lib.Gtk.DirectionType direction)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedMoveFocus), Marshal = typeof(WidgetClass.MoveFocusMarshal))]
+        protected internal virtual void DoMoveFocus(GISharp.Lib.Gtk.DirectionType direction)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var direction_ = (GISharp.Lib.Gtk.DirectionType)direction;
@@ -7233,8 +7233,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoQueryTooltip(int,int,bool,GISharp.Lib.Gtk.Tooltip)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedQueryTooltip))]
-        protected virtual bool DoQueryTooltip(int x, int y, bool keyboardTooltip, GISharp.Lib.Gtk.Tooltip tooltip)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedQueryTooltip), Marshal = typeof(WidgetClass.QueryTooltipMarshal))]
+        protected internal virtual bool DoQueryTooltip(int x, int y, bool keyboardTooltip, GISharp.Lib.Gtk.Tooltip tooltip)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var x_ = (int)x;
@@ -7250,8 +7250,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoRealize()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedRealize))]
-        protected virtual void DoRealize()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedRealize), Marshal = typeof(WidgetClass.RealizeMarshal))]
+        protected internal virtual void DoRealize()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedRealize>(_GType)!(widget_);
@@ -7260,8 +7260,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoRoot()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedRoot))]
-        protected virtual void DoRoot()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedRoot), Marshal = typeof(WidgetClass.RootMarshal))]
+        protected internal virtual void DoRoot()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedRoot>(_GType)!(widget_);
@@ -7270,8 +7270,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoSetFocusChild(GISharp.Lib.Gtk.Widget?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSetFocusChild))]
-        protected virtual void DoSetFocusChild(GISharp.Lib.Gtk.Widget? child)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSetFocusChild), Marshal = typeof(WidgetClass.SetFocusChildMarshal))]
+        protected internal virtual void DoSetFocusChild(GISharp.Lib.Gtk.Widget? child)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var child_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)(child?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -7284,8 +7284,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoShow()']/*" />
         [System.ObsoleteAttribute("Use [method@Gtk.Widget.set_visible] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedShow))]
-        protected virtual void DoShow()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedShow), Marshal = typeof(WidgetClass.ShowMarshal))]
+        protected internal virtual void DoShow()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedShow>(_GType)!(widget_);
@@ -7294,8 +7294,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoSizeAllocate(int,int,int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSizeAllocate))]
-        protected virtual void DoSizeAllocate(int width, int height, int baseline)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSizeAllocate), Marshal = typeof(WidgetClass.SizeAllocateMarshal))]
+        protected internal virtual void DoSizeAllocate(int width, int height, int baseline)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var width_ = (int)width;
@@ -7307,8 +7307,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoSnapshot(GISharp.Lib.Gtk.Snapshot)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSnapshot))]
-        protected virtual void DoSnapshot(GISharp.Lib.Gtk.Snapshot snapshot)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSnapshot), Marshal = typeof(WidgetClass.SnapshotMarshal))]
+        protected internal virtual void DoSnapshot(GISharp.Lib.Gtk.Snapshot snapshot)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var snapshot_ = (GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*)snapshot.UnsafeHandle;
@@ -7319,8 +7319,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoStateFlagsChanged(GISharp.Lib.Gtk.StateFlags)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedStateFlagsChanged))]
-        protected virtual void DoStateFlagsChanged(GISharp.Lib.Gtk.StateFlags previousStateFlags)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedStateFlagsChanged), Marshal = typeof(WidgetClass.StateFlagsChangedMarshal))]
+        protected internal virtual void DoStateFlagsChanged(GISharp.Lib.Gtk.StateFlags previousStateFlags)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var previousStateFlags_ = (GISharp.Lib.Gtk.StateFlags)previousStateFlags;
@@ -7330,8 +7330,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoSystemSettingChanged(GISharp.Lib.Gtk.SystemSetting)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSystemSettingChanged))]
-        protected virtual void DoSystemSettingChanged(GISharp.Lib.Gtk.SystemSetting settings)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSystemSettingChanged), Marshal = typeof(WidgetClass.SystemSettingChangedMarshal))]
+        protected internal virtual void DoSystemSettingChanged(GISharp.Lib.Gtk.SystemSetting settings)
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var settings_ = (GISharp.Lib.Gtk.SystemSetting)settings;
@@ -7341,8 +7341,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoUnmap()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedUnmap))]
-        protected virtual void DoUnmap()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedUnmap), Marshal = typeof(WidgetClass.UnmapMarshal))]
+        protected internal virtual void DoUnmap()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedUnmap>(_GType)!(widget_);
@@ -7351,8 +7351,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoUnrealize()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedUnrealize))]
-        protected virtual void DoUnrealize()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedUnrealize), Marshal = typeof(WidgetClass.UnrealizeMarshal))]
+        protected internal virtual void DoUnrealize()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedUnrealize>(_GType)!(widget_);
@@ -7361,8 +7361,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.DoUnroot()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedUnroot))]
-        protected virtual void DoUnroot()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedUnroot), Marshal = typeof(WidgetClass.UnrootMarshal))]
+        protected internal virtual void DoUnroot()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedUnroot>(_GType)!(widget_);

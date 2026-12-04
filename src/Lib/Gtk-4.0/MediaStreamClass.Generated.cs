@@ -122,6 +122,34 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
 
                 return unmanagedPlay;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var ret = self!.DoPlay();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoPlay</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->Play = &Callback;
+            }
         }
 
         /// <include file="MediaStreamClass.xmldoc" path="declaration/member[@name='_Pause']/*" />
@@ -164,6 +192,30 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
                 }
 
                 return unmanagedPause;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_)
+            {
+                try
+                {
+                    var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    self!.DoPause();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoPause</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Pause = &Callback;
             }
         }
 
@@ -211,6 +263,31 @@ long timestamp);
                 }
 
                 return unmanagedSeek;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, long timestamp_)
+            {
+                try
+                {
+                    var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var timestamp = (long)timestamp_;
+                    self!.DoSeek(timestamp);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSeek</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*, long, void>*)&((UnmanagedStruct*)struct_)->Seek = &Callback;
             }
         }
 
@@ -263,6 +340,32 @@ double volume);
 
                 return unmanagedUpdateAudio;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Runtime.Boolean muted_, double volume_)
+            {
+                try
+                {
+                    var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var muted = GISharp.Runtime.BooleanExtensions.IsTrue(muted_);
+                    var volume = (double)volume_;
+                    self!.DoUpdateAudio(muted, volume);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoUpdateAudio</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*, GISharp.Runtime.Boolean, double, void>*)&((UnmanagedStruct*)struct_)->UpdateAudio = &Callback;
+            }
         }
 
         /// <include file="MediaStreamClass.xmldoc" path="declaration/member[@name='_Realize']/*" />
@@ -310,6 +413,31 @@ GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface);
 
                 return unmanagedRealize;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface_)
+            {
+                try
+                {
+                    var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var surface = GISharp.Lib.Gdk.Surface.GetInstance<GISharp.Lib.Gdk.Surface>((System.IntPtr)surface_, GISharp.Runtime.Transfer.None)!;
+                    self!.DoRealize(surface);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRealize</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*, GISharp.Lib.Gdk.Surface.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Realize = &Callback;
+            }
         }
 
         /// <include file="MediaStreamClass.xmldoc" path="declaration/member[@name='_Unrealize']/*" />
@@ -356,6 +484,31 @@ GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface);
                 }
 
                 return unmanagedUnrealize;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface_)
+            {
+                try
+                {
+                    var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var surface = GISharp.Lib.Gdk.Surface.GetInstance<GISharp.Lib.Gdk.Surface>((System.IntPtr)surface_, GISharp.Runtime.Transfer.None)!;
+                    self!.DoUnrealize(surface);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoUnrealize</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*, GISharp.Lib.Gdk.Surface.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Unrealize = &Callback;
             }
         }
 

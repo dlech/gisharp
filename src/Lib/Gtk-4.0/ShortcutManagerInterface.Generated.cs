@@ -78,6 +78,31 @@ GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller);
 
                 return unmanagedAddController;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.ShortcutManager.UnmanagedStruct* self_, GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IShortcutManager>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var controller = GISharp.Lib.Gtk.ShortcutController.GetInstance<GISharp.Lib.Gtk.ShortcutController>((System.IntPtr)controller_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.IShortcutManagerImplementation)self!).DoAddController(controller);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoAddController</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ShortcutManager.UnmanagedStruct*, GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->AddController = &Callback;
+            }
         }
 
         /// <include file="ShortcutManagerInterface.xmldoc" path="declaration/member[@name='_RemoveController']/*" />
@@ -124,6 +149,31 @@ GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller);
                 }
 
                 return unmanagedRemoveController;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.ShortcutManager.UnmanagedStruct* self_, GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IShortcutManager>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var controller = GISharp.Lib.Gtk.ShortcutController.GetInstance<GISharp.Lib.Gtk.ShortcutController>((System.IntPtr)controller_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.IShortcutManagerImplementation)self!).DoRemoveController(controller);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRemoveController</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ShortcutManager.UnmanagedStruct*, GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->RemoveController = &Callback;
             }
         }
 

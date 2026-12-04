@@ -139,67 +139,67 @@ namespace GISharp.Lib.Gio
     {
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionAdded(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionAdded))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionAdded), Marshal = typeof(ActionGroupInterface.ActionAddedMarshal))]
         void DoActionAdded(string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionEnabledChanged(string,bool)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionEnabledChanged))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionEnabledChanged), Marshal = typeof(ActionGroupInterface.ActionEnabledChangedMarshal))]
         void DoActionEnabledChanged(string actionName, bool enabled);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionRemoved(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionRemoved))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionRemoved), Marshal = typeof(ActionGroupInterface.ActionRemovedMarshal))]
         void DoActionRemoved(string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActionStateChanged(string,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionStateChanged))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActionStateChanged), Marshal = typeof(ActionGroupInterface.ActionStateChangedMarshal))]
         void DoActionStateChanged(string actionName, GISharp.Lib.GLib.Variant state);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoActivateAction(string,GISharp.Lib.GLib.Variant?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActivateAction))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedActivateAction), Marshal = typeof(ActionGroupInterface.ActivateActionMarshal))]
         void DoActivateAction(string actionName, GISharp.Lib.GLib.Variant? parameter);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoChangeActionState(string,GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedChangeActionState))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedChangeActionState), Marshal = typeof(ActionGroupInterface.ChangeActionStateMarshal))]
         void DoChangeActionState(string actionName, GISharp.Lib.GLib.Variant value);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionEnabled(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionEnabled))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionEnabled), Marshal = typeof(ActionGroupInterface.GetActionEnabledMarshal))]
         bool DoGetActionEnabled(string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionParameterType(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionParameterType))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionParameterType), Marshal = typeof(ActionGroupInterface.GetActionParameterTypeMarshal))]
         GISharp.Lib.GLib.VariantType? DoGetActionParameterType(string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionState(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionState))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionState), Marshal = typeof(ActionGroupInterface.GetActionStateMarshal))]
         GISharp.Lib.GLib.Variant? DoGetActionState(string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionStateHint(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionStateHint))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionStateHint), Marshal = typeof(ActionGroupInterface.GetActionStateHintMarshal))]
         GISharp.Lib.GLib.Variant? DoGetActionStateHint(string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoGetActionStateType(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionStateType))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedGetActionStateType), Marshal = typeof(ActionGroupInterface.GetActionStateTypeMarshal))]
         GISharp.Lib.GLib.VariantType? DoGetActionStateType(string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoHasAction(string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedHasAction))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedHasAction), Marshal = typeof(ActionGroupInterface.HasActionMarshal))]
         bool DoHasAction(string actionName);
 
         /// <include file="ActionGroup.xmldoc" path="declaration/member[@name='IActionGroupImplementation.DoListActions()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedListActions))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionGroupInterface.UnmanagedListActions), Marshal = typeof(ActionGroupInterface.ListActionsMarshal))]
         GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> DoListActions();
     }
 

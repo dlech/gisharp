@@ -892,8 +892,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="ListBoxRow.xmldoc" path="declaration/member[@name='ListBoxRow.DoActivate()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ListBoxRowClass.UnmanagedActivate))]
-        protected virtual void DoActivate()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ListBoxRowClass.UnmanagedActivate), Marshal = typeof(ListBoxRowClass.ActivateMarshal))]
+        protected internal virtual void DoActivate()
         {
             var row_ = (GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ListBoxRowClass.UnmanagedActivate>(_GType)!(row_);

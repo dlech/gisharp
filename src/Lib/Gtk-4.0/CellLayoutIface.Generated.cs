@@ -117,6 +117,32 @@ GISharp.Runtime.Boolean expand);
 
                 return unmanagedPackStart;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Runtime.Boolean expand_)
+            {
+                try
+                {
+                    var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var expand = GISharp.Runtime.BooleanExtensions.IsTrue(expand_);
+                    ((GISharp.Lib.Gtk.ICellLayoutImplementation)cellLayout!).DoPackStart(cell, expand);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoPackStart</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Runtime.Boolean, void>*)&((UnmanagedStruct*)struct_)->PackStart = &Callback;
+            }
         }
 
         /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_PackEnd']/*" />
@@ -168,6 +194,32 @@ GISharp.Runtime.Boolean expand);
 
                 return unmanagedPackEnd;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Runtime.Boolean expand_)
+            {
+                try
+                {
+                    var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var expand = GISharp.Runtime.BooleanExtensions.IsTrue(expand_);
+                    ((GISharp.Lib.Gtk.ICellLayoutImplementation)cellLayout!).DoPackEnd(cell, expand);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoPackEnd</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Runtime.Boolean, void>*)&((UnmanagedStruct*)struct_)->PackEnd = &Callback;
+            }
         }
 
         /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_Clear']/*" />
@@ -210,6 +262,30 @@ GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout);
                 }
 
                 return unmanagedClear;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_)
+            {
+                try
+                {
+                    var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.ICellLayoutImplementation)cellLayout!).DoClear();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoClear</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Clear = &Callback;
             }
         }
 
@@ -265,6 +341,33 @@ int column);
                 }
 
                 return unmanagedAddAttribute;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, byte* attribute_, int column_)
+            {
+                try
+                {
+                    var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var attribute = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)attribute_)!;
+                    var column = (int)column_;
+                    ((GISharp.Lib.Gtk.ICellLayoutImplementation)cellLayout!).DoAddAttribute(cell, attribute, column);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoAddAttribute</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, byte*, int, void>*)&((UnmanagedStruct*)struct_)->AddAttribute = &Callback;
             }
         }
 
@@ -323,6 +426,32 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
 
                 return unmanagedSetCellDataFunc;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void> func_, System.IntPtr funcData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
+            {
+                try
+                {
+                    var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var func = func_ is null ? default(GISharp.Lib.Gtk.CellLayoutDataFunc) : GISharp.Lib.Gtk.CellLayoutDataFuncMarshal.FromPointer(func_, funcData_);
+                    ((GISharp.Lib.Gtk.ICellLayoutImplementation)cellLayout!).DoSetCellDataFunc(cell, func);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetCellDataFunc</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void>, System.IntPtr, delegate* unmanaged[Cdecl]<System.IntPtr, void>, void>*)&((UnmanagedStruct*)struct_)->SetCellDataFunc = &Callback;
+            }
         }
 
         /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_ClearAttributes']/*" />
@@ -369,6 +498,31 @@ GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
                 }
 
                 return unmanagedClearAttributes;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_)
+            {
+                try
+                {
+                    var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.ICellLayoutImplementation)cellLayout!).DoClearAttributes(cell);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoClearAttributes</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ClearAttributes = &Callback;
             }
         }
 
@@ -421,6 +575,32 @@ int position);
 
                 return unmanagedReorder;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, int position_)
+            {
+                try
+                {
+                    var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var position = (int)position_;
+                    ((GISharp.Lib.Gtk.ICellLayoutImplementation)cellLayout!).DoReorder(cell, position);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoReorder</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, int, void>*)&((UnmanagedStruct*)struct_)->Reorder = &Callback;
+            }
         }
 
         /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_GetCells']/*" />
@@ -470,6 +650,34 @@ GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout);
 
                 return unmanagedGetCells;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.GLib.List.UnmanagedStruct* Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_)
+            {
+                try
+                {
+                    var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.ICellLayoutImplementation)cellLayout!).DoGetCells();
+                    var ret_ = (GISharp.Lib.GLib.List.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.GLib.List.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetCells</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.GLib.List.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetCells = &Callback;
+            }
         }
 
         /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_GetArea']/*" />
@@ -516,6 +724,34 @@ GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout);
                 }
 
                 return unmanagedGetArea;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gtk.CellArea.UnmanagedStruct* Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_)
+            {
+                try
+                {
+                    var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.ICellLayoutImplementation)cellLayout!).DoGetArea();
+                    var ret_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gtk.CellArea.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetArea</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellArea.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetArea = &Callback;
             }
         }
 

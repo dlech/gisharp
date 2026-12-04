@@ -473,8 +473,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="MenuModel.xmldoc" path="declaration/member[@name='MenuModel.DoGetItemAttributeValue(int,string,GISharp.Lib.GLib.VariantType?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedGetItemAttributeValue))]
-        protected virtual GISharp.Lib.GLib.Variant? DoGetItemAttributeValue(int itemIndex, string attribute, GISharp.Lib.GLib.VariantType? expectedType)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedGetItemAttributeValue), Marshal = typeof(MenuModelClass.GetItemAttributeValueMarshal))]
+        protected internal virtual GISharp.Lib.GLib.Variant? DoGetItemAttributeValue(int itemIndex, string attribute, GISharp.Lib.GLib.VariantType? expectedType)
         {
             System.ArgumentNullException.ThrowIfNull(attribute, nameof(attribute));
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
@@ -499,8 +499,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="MenuModel.xmldoc" path="declaration/member[@name='MenuModel.DoGetItemAttributes(int,GISharp.Lib.GLib.HashTable&lt;GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant&gt;)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedGetItemAttributes))]
-        protected virtual void DoGetItemAttributes(int itemIndex, out GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant> attributes)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedGetItemAttributes), Marshal = typeof(MenuModelClass.GetItemAttributesMarshal))]
+        protected internal virtual void DoGetItemAttributes(int itemIndex, out GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant> attributes)
         {
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
             var itemIndex_ = (int)itemIndex;
@@ -513,8 +513,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="MenuModel.xmldoc" path="declaration/member[@name='MenuModel.DoGetItemLink(int,string)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedGetItemLink))]
-        protected virtual GISharp.Lib.Gio.MenuModel? DoGetItemLink(int itemIndex, string link)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedGetItemLink), Marshal = typeof(MenuModelClass.GetItemLinkMarshal))]
+        protected internal virtual GISharp.Lib.Gio.MenuModel? DoGetItemLink(int itemIndex, string link)
         {
             System.ArgumentNullException.ThrowIfNull(link, nameof(link));
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
@@ -537,8 +537,8 @@ namespace GISharp.Lib.Gio
         }
 
         /// <include file="MenuModel.xmldoc" path="declaration/member[@name='MenuModel.DoGetItemLinks(int,GISharp.Lib.GLib.HashTable&lt;GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel&gt;)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedGetItemLinks))]
-        protected virtual void DoGetItemLinks(int itemIndex, out GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel> links)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedGetItemLinks), Marshal = typeof(MenuModelClass.GetItemLinksMarshal))]
+        protected internal virtual void DoGetItemLinks(int itemIndex, out GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel> links)
         {
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
             var itemIndex_ = (int)itemIndex;
@@ -551,8 +551,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="MenuModel.xmldoc" path="declaration/member[@name='MenuModel.DoGetNItems()']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedGetNItems))]
-        protected virtual int DoGetNItems()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedGetNItems), Marshal = typeof(MenuModelClass.GetNItemsMarshal))]
+        protected internal virtual int DoGetNItems()
         {
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuModelClass.UnmanagedGetNItems>(_GType)!(model_);
@@ -564,8 +564,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="MenuModel.xmldoc" path="declaration/member[@name='MenuModel.DoIsMutable()']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedIsMutable))]
-        protected virtual bool DoIsMutable()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedIsMutable), Marshal = typeof(MenuModelClass.IsMutableMarshal))]
+        protected internal virtual bool DoIsMutable()
         {
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuModelClass.UnmanagedIsMutable>(_GType)!(model_);
@@ -577,8 +577,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="MenuModel.xmldoc" path="declaration/member[@name='MenuModel.DoIterateItemAttributes(int)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedIterateItemAttributes))]
-        protected virtual GISharp.Lib.Gio.MenuAttributeIter DoIterateItemAttributes(int itemIndex)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedIterateItemAttributes), Marshal = typeof(MenuModelClass.IterateItemAttributesMarshal))]
+        protected internal virtual GISharp.Lib.Gio.MenuAttributeIter DoIterateItemAttributes(int itemIndex)
         {
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
             var itemIndex_ = (int)itemIndex;
@@ -591,8 +591,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="MenuModel.xmldoc" path="declaration/member[@name='MenuModel.DoIterateItemLinks(int)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedIterateItemLinks))]
-        protected virtual GISharp.Lib.Gio.MenuLinkIter DoIterateItemLinks(int itemIndex)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuModelClass.UnmanagedIterateItemLinks), Marshal = typeof(MenuModelClass.IterateItemLinksMarshal))]
+        protected internal virtual GISharp.Lib.Gio.MenuLinkIter DoIterateItemLinks(int itemIndex)
         {
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
             var itemIndex_ = (int)itemIndex;

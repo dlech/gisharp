@@ -1178,8 +1178,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Dialog.xmldoc" path="declaration/member[@name='Dialog.DoClose()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(DialogClass.UnmanagedClose))]
-        protected virtual void DoClose()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(DialogClass.UnmanagedClose), Marshal = typeof(DialogClass.CloseMarshal))]
+        protected internal virtual void DoClose()
         {
             var dialog_ = (GISharp.Lib.Gtk.Dialog.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<DialogClass.UnmanagedClose>(_GType)!(dialog_);
@@ -1190,8 +1190,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="Dialog.xmldoc" path="declaration/member[@name='Dialog.DoResponse(int)']/*" />
         [System.ObsoleteAttribute("Use [class@Gtk.Window] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(DialogClass.UnmanagedResponse))]
-        protected virtual void DoResponse(int responseId)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(DialogClass.UnmanagedResponse), Marshal = typeof(DialogClass.ResponseMarshal))]
+        protected internal virtual void DoResponse(int responseId)
         {
             var dialog_ = (GISharp.Lib.Gtk.Dialog.UnmanagedStruct*)UnsafeHandle;
             var responseId_ = (int)responseId;

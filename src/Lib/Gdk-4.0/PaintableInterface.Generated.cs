@@ -106,6 +106,33 @@ double height);
 
                 return unmanagedSnapshot;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_, GISharp.Lib.Gdk.Snapshot.UnmanagedStruct* snapshot_, double width_, double height_)
+            {
+                try
+                {
+                    var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
+                    var snapshot = GISharp.Lib.Gdk.Snapshot.GetInstance<GISharp.Lib.Gdk.Snapshot>((System.IntPtr)snapshot_, GISharp.Runtime.Transfer.None)!;
+                    var width = (double)width_;
+                    var height = (double)height_;
+                    ((GISharp.Lib.Gdk.IPaintableImplementation)paintable!).DoSnapshot(snapshot, width, height);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSnapshot</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, GISharp.Lib.Gdk.Snapshot.UnmanagedStruct*, double, double, void>*)&((UnmanagedStruct*)struct_)->Snapshot = &Callback;
+            }
         }
 
         /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_GetCurrentImage']/*" />
@@ -152,6 +179,34 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
                 }
 
                 return unmanagedGetCurrentImage;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gdk.Paintable.UnmanagedStruct* Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
+            {
+                try
+                {
+                    var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gdk.IPaintableImplementation)paintable!).DoGetCurrentImage();
+                    var ret_ = (GISharp.Lib.Gdk.Paintable.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gdk.Paintable.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetCurrentImage</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, GISharp.Lib.Gdk.Paintable.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetCurrentImage = &Callback;
             }
         }
 
@@ -200,6 +255,34 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 
                 return unmanagedGetFlags;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gdk.PaintableFlags Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
+            {
+                try
+                {
+                    var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gdk.IPaintableImplementation)paintable!).DoGetFlags();
+                    var ret_ = (GISharp.Lib.Gdk.PaintableFlags)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gdk.PaintableFlags);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetFlags</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, GISharp.Lib.Gdk.PaintableFlags>*)&((UnmanagedStruct*)struct_)->GetFlags = &Callback;
+            }
         }
 
         /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_GetIntrinsicWidth']/*" />
@@ -246,6 +329,34 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
                 }
 
                 return unmanagedGetIntrinsicWidth;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static int Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
+            {
+                try
+                {
+                    var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gdk.IPaintableImplementation)paintable!).DoGetIntrinsicWidth();
+                    var ret_ = (int)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(int);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetIntrinsicWidth</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, int>*)&((UnmanagedStruct*)struct_)->GetIntrinsicWidth = &Callback;
             }
         }
 
@@ -294,6 +405,34 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 
                 return unmanagedGetIntrinsicHeight;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static int Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
+            {
+                try
+                {
+                    var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gdk.IPaintableImplementation)paintable!).DoGetIntrinsicHeight();
+                    var ret_ = (int)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(int);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetIntrinsicHeight</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, int>*)&((UnmanagedStruct*)struct_)->GetIntrinsicHeight = &Callback;
+            }
         }
 
         /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_GetIntrinsicAspectRatio']/*" />
@@ -340,6 +479,34 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
                 }
 
                 return unmanagedGetIntrinsicAspectRatio;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static double Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
+            {
+                try
+                {
+                    var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gdk.IPaintableImplementation)paintable!).DoGetIntrinsicAspectRatio();
+                    var ret_ = (double)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(double);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetIntrinsicAspectRatio</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, double>*)&((UnmanagedStruct*)struct_)->GetIntrinsicAspectRatio = &Callback;
             }
         }
 

@@ -77,6 +77,30 @@ GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable);
 
                 return unmanagedEditingDone;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable_)
+            {
+                try
+                {
+                    var cellEditable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellEditable>((System.IntPtr)cellEditable_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.ICellEditableImplementation)cellEditable!).DoEditingDone();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoEditingDone</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellEditable.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->EditingDone = &Callback;
+            }
         }
 
         /// <include file="CellEditableIface.xmldoc" path="declaration/member[@name='_RemoveWidget']/*" />
@@ -119,6 +143,30 @@ GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable);
                 }
 
                 return unmanagedRemoveWidget;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable_)
+            {
+                try
+                {
+                    var cellEditable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellEditable>((System.IntPtr)cellEditable_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.ICellEditableImplementation)cellEditable!).DoRemoveWidget();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRemoveWidget</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellEditable.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->RemoveWidget = &Callback;
             }
         }
 

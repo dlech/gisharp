@@ -40,19 +40,19 @@ namespace GISharp.Lib.Gtk
         /// <include file="TreeDragSource.xmldoc" path="declaration/member[@name='ITreeDragSourceImplementation.DoDragDataDelete(GISharp.Lib.Gtk.TreePath)']/*" />
         [System.ObsoleteAttribute("Use list models instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeDragSourceIface.UnmanagedDragDataDelete))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeDragSourceIface.UnmanagedDragDataDelete), Marshal = typeof(TreeDragSourceIface.DragDataDeleteMarshal))]
         bool DoDragDataDelete(GISharp.Lib.Gtk.TreePath path);
 
         /// <include file="TreeDragSource.xmldoc" path="declaration/member[@name='ITreeDragSourceImplementation.DoDragDataGet(GISharp.Lib.Gtk.TreePath)']/*" />
         [System.ObsoleteAttribute("Use list models instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeDragSourceIface.UnmanagedDragDataGet))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeDragSourceIface.UnmanagedDragDataGet), Marshal = typeof(TreeDragSourceIface.DragDataGetMarshal))]
         GISharp.Lib.Gdk.ContentProvider? DoDragDataGet(GISharp.Lib.Gtk.TreePath path);
 
         /// <include file="TreeDragSource.xmldoc" path="declaration/member[@name='ITreeDragSourceImplementation.DoRowDraggable(GISharp.Lib.Gtk.TreePath)']/*" />
         [System.ObsoleteAttribute("Use list models instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeDragSourceIface.UnmanagedRowDraggable))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeDragSourceIface.UnmanagedRowDraggable), Marshal = typeof(TreeDragSourceIface.RowDraggableMarshal))]
         bool DoRowDraggable(GISharp.Lib.Gtk.TreePath path);
     }
 

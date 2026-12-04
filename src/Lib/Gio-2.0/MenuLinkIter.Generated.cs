@@ -259,8 +259,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="MenuLinkIter.xmldoc" path="declaration/member[@name='MenuLinkIter.DoTryGetNext(GISharp.Runtime.UnownedUtf8,GISharp.Lib.Gio.MenuModel)']/*" />
         [GISharp.Runtime.SinceAttribute("2.32")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuLinkIterClass.UnmanagedGetNext))]
-        protected virtual bool DoTryGetNext(out GISharp.Runtime.UnownedUtf8 outLink, out GISharp.Lib.Gio.MenuModel value)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(MenuLinkIterClass.UnmanagedGetNext), Marshal = typeof(MenuLinkIterClass.GetNextMarshal))]
+        protected internal virtual bool DoTryGetNext(out GISharp.Runtime.UnownedUtf8 outLink, out GISharp.Lib.Gio.MenuModel value)
         {
             var iter_ = (GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct*)UnsafeHandle;
             byte* outLink_;

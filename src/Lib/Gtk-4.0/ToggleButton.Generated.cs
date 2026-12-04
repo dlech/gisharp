@@ -800,8 +800,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="ToggleButton.xmldoc" path="declaration/member[@name='ToggleButton.DoToggled()']/*" />
         [System.ObsoleteAttribute("There is no good reason for an application ever to call this function.")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ToggleButtonClass.UnmanagedToggled))]
-        protected virtual void DoToggled()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ToggleButtonClass.UnmanagedToggled), Marshal = typeof(ToggleButtonClass.ToggledMarshal))]
+        protected internal virtual void DoToggled()
         {
             var toggleButton_ = (GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ToggleButtonClass.UnmanagedToggled>(_GType)!(toggleButton_);

@@ -108,6 +108,39 @@ int* y);
 
                 return unmanagedGetLayoutOffsets;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Scale.UnmanagedStruct* scale_, int* x_, int* y_)
+            {
+                try
+                {
+                    var scale = GISharp.Lib.Gtk.Scale.GetInstance<GISharp.Lib.Gtk.Scale>((System.IntPtr)scale_, GISharp.Runtime.Transfer.None)!;
+                    scale!.DoGetLayoutOffsets(out var x,out var y);
+                    if (x_ is not null)
+                    {
+                        *x_ = (int)x;
+                    }
+
+                    if (y_ is not null)
+                    {
+                        *y_ = (int)y;
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetLayoutOffsets</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Scale.UnmanagedStruct*, int*, int*, void>*)&((UnmanagedStruct*)struct_)->GetLayoutOffsets = &Callback;
+            }
         }
 
         /// <summary>

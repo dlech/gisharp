@@ -568,8 +568,8 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <include file="ContentProvider.xmldoc" path="declaration/member[@name='ContentProvider.DoAttachClipboard(GISharp.Lib.Gdk.Clipboard)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedAttachClipboard))]
-        protected virtual void DoAttachClipboard(GISharp.Lib.Gdk.Clipboard clipboard)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedAttachClipboard), Marshal = typeof(ContentProviderClass.AttachClipboardMarshal))]
+        protected internal virtual void DoAttachClipboard(GISharp.Lib.Gdk.Clipboard clipboard)
         {
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
             var clipboard_ = (GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*)clipboard.UnsafeHandle;
@@ -580,8 +580,8 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <include file="ContentProvider.xmldoc" path="declaration/member[@name='ContentProvider.DoContentChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedContentChanged))]
-        protected virtual void DoContentChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedContentChanged), Marshal = typeof(ContentProviderClass.ContentChangedMarshal))]
+        protected internal virtual void DoContentChanged()
         {
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ContentProviderClass.UnmanagedContentChanged>(_GType)!(provider_);
@@ -590,8 +590,8 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <include file="ContentProvider.xmldoc" path="declaration/member[@name='ContentProvider.DoDetachClipboard(GISharp.Lib.Gdk.Clipboard)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedDetachClipboard))]
-        protected virtual void DoDetachClipboard(GISharp.Lib.Gdk.Clipboard clipboard)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedDetachClipboard), Marshal = typeof(ContentProviderClass.DetachClipboardMarshal))]
+        protected internal virtual void DoDetachClipboard(GISharp.Lib.Gdk.Clipboard clipboard)
         {
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
             var clipboard_ = (GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*)clipboard.UnsafeHandle;
@@ -602,8 +602,8 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <include file="ContentProvider.xmldoc" path="declaration/member[@name='ContentProvider.DoRefFormats()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedRefFormats))]
-        protected virtual GISharp.Lib.Gdk.ContentFormats DoRefFormats()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedRefFormats), Marshal = typeof(ContentProviderClass.RefFormatsMarshal))]
+        protected internal virtual GISharp.Lib.Gdk.ContentFormats DoRefFormats()
         {
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ContentProviderClass.UnmanagedRefFormats>(_GType)!(provider_);
@@ -614,8 +614,8 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <include file="ContentProvider.xmldoc" path="declaration/member[@name='ContentProvider.DoRefStorableFormats()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedRefStorableFormats))]
-        protected virtual GISharp.Lib.Gdk.ContentFormats DoRefStorableFormats()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedRefStorableFormats), Marshal = typeof(ContentProviderClass.RefStorableFormatsMarshal))]
+        protected internal virtual GISharp.Lib.Gdk.ContentFormats DoRefStorableFormats()
         {
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ContentProviderClass.UnmanagedRefStorableFormats>(_GType)!(provider_);
@@ -626,8 +626,8 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <include file="ContentProvider.xmldoc" path="declaration/member[@name='ContentProvider.DoWriteMimeTypeAsync(string,GISharp.Lib.Gio.OutputStream,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedWriteMimeTypeAsync))]
-        protected virtual void DoWriteMimeTypeAsync(string mimeType, GISharp.Lib.Gio.OutputStream stream, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedWriteMimeTypeAsync), Marshal = typeof(ContentProviderClass.WriteMimeTypeAsyncMarshal))]
+        protected internal virtual void DoWriteMimeTypeAsync(string mimeType, GISharp.Lib.Gio.OutputStream stream, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             System.ArgumentNullException.ThrowIfNull(mimeType, nameof(mimeType));
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
@@ -655,8 +655,8 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <include file="ContentProvider.xmldoc" path="declaration/member[@name='ContentProvider.DoWriteMimeTypeFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedWriteMimeTypeFinish))]
-        protected virtual void DoWriteMimeTypeFinish(GISharp.Lib.Gio.IAsyncResult result)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedWriteMimeTypeFinish), Marshal = typeof(ContentProviderClass.WriteMimeTypeFinishMarshal))]
+        protected internal virtual void DoWriteMimeTypeFinish(GISharp.Lib.Gio.IAsyncResult result)
         {
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;

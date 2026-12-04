@@ -113,6 +113,30 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 
                 return unmanagedActivateFocus;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
+            {
+                try
+                {
+                    var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
+                    window!.DoActivateFocus();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActivateFocus</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Window.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ActivateFocus = &Callback;
+            }
         }
 
         /// <include file="WindowClass.xmldoc" path="declaration/member[@name='_ActivateDefault']/*" />
@@ -156,6 +180,30 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 
                 return unmanagedActivateDefault;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
+            {
+                try
+                {
+                    var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
+                    window!.DoActivateDefault();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActivateDefault</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Window.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ActivateDefault = &Callback;
+            }
         }
 
         /// <include file="WindowClass.xmldoc" path="declaration/member[@name='_KeysChanged']/*" />
@@ -198,6 +246,30 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
                 }
 
                 return unmanagedKeysChanged;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
+            {
+                try
+                {
+                    var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
+                    window!.DoKeysChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoKeysChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Window.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->KeysChanged = &Callback;
             }
         }
 
@@ -250,6 +322,35 @@ GISharp.Runtime.Boolean toggle);
 
                 return unmanagedEnableDebugging;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_, GISharp.Runtime.Boolean toggle_)
+            {
+                try
+                {
+                    var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
+                    var toggle = GISharp.Runtime.BooleanExtensions.IsTrue(toggle_);
+                    var ret = window!.DoEnableDebugging(toggle);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoEnableDebugging</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Window.UnmanagedStruct*, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->EnableDebugging = &Callback;
+            }
         }
 
         /// <include file="WindowClass.xmldoc" path="declaration/member[@name='_CloseRequest']/*" />
@@ -296,6 +397,34 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
                 }
 
                 return unmanagedCloseRequest;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
+            {
+                try
+                {
+                    var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
+                    var ret = window!.DoCloseRequest();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoCloseRequest</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Window.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->CloseRequest = &Callback;
             }
         }
 

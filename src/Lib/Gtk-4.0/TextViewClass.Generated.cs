@@ -163,6 +163,33 @@ GISharp.Runtime.Boolean extendSelection);
 
                 return unmanagedMoveCursor;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extendSelection_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    var step = (GISharp.Lib.Gtk.MovementStep)step_;
+                    var count = (int)count_;
+                    var extendSelection = GISharp.Runtime.BooleanExtensions.IsTrue(extendSelection_);
+                    textView!.DoMoveCursor(step, count, extendSelection);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoMoveCursor</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.MovementStep, int, GISharp.Runtime.Boolean, void>*)&((UnmanagedStruct*)struct_)->MoveCursor = &Callback;
+            }
         }
 
         /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_SetAnchor']/*" />
@@ -205,6 +232,30 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 }
 
                 return unmanagedSetAnchor;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    textView!.DoSetAnchor();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetAnchor</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->SetAnchor = &Callback;
             }
         }
 
@@ -252,6 +303,31 @@ byte* str);
                 }
 
                 return unmanagedInsertAtCursor;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, byte* str_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    var str = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)str_)!;
+                    textView!.DoInsertAtCursor(str);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoInsertAtCursor</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, byte*, void>*)&((UnmanagedStruct*)struct_)->InsertAtCursor = &Callback;
             }
         }
 
@@ -304,6 +380,32 @@ int count);
 
                 return unmanagedDeleteFromCursor;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.DeleteType type_, int count_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    var type = (GISharp.Lib.Gtk.DeleteType)type_;
+                    var count = (int)count_;
+                    textView!.DoDeleteFromCursor(type, count);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDeleteFromCursor</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.DeleteType, int, void>*)&((UnmanagedStruct*)struct_)->DeleteFromCursor = &Callback;
+            }
         }
 
         /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_Backspace']/*" />
@@ -346,6 +448,30 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 }
 
                 return unmanagedBackspace;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    textView!.DoBackspace();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoBackspace</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Backspace = &Callback;
             }
         }
 
@@ -390,6 +516,30 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 
                 return unmanagedCutClipboard;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    textView!.DoCutClipboard();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoCutClipboard</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->CutClipboard = &Callback;
+            }
         }
 
         /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_CopyClipboard']/*" />
@@ -432,6 +582,30 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 }
 
                 return unmanagedCopyClipboard;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    textView!.DoCopyClipboard();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoCopyClipboard</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->CopyClipboard = &Callback;
             }
         }
 
@@ -476,6 +650,30 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 
                 return unmanagedPasteClipboard;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    textView!.DoPasteClipboard();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoPasteClipboard</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->PasteClipboard = &Callback;
+            }
         }
 
         /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_ToggleOverwrite']/*" />
@@ -518,6 +716,30 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 }
 
                 return unmanagedToggleOverwrite;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    textView!.DoToggleOverwrite();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoToggleOverwrite</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ToggleOverwrite = &Callback;
             }
         }
 
@@ -569,6 +791,32 @@ GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot);
                 }
 
                 return unmanagedSnapshotLayer;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextViewLayer layer_, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    var layer = (GISharp.Lib.Gtk.TextViewLayer)layer_;
+                    var snapshot = GISharp.Lib.Gtk.Snapshot.GetInstance<GISharp.Lib.Gtk.Snapshot>((System.IntPtr)snapshot_, GISharp.Runtime.Transfer.None)!;
+                    textView!.DoSnapshotLayer(layer, snapshot);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSnapshotLayer</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.TextViewLayer, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->SnapshotLayer = &Callback;
             }
         }
 
@@ -633,6 +881,38 @@ GISharp.Lib.Gtk.TextIter* end);
 
                 return unmanagedExtendSelection;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextExtendSelection granularity_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    var granularity = (GISharp.Lib.Gtk.TextExtendSelection)granularity_;
+                    ref var location = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(location_);
+                    ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
+                    ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
+                    var ret = textView!.DoExtendSelection(granularity, location, ref start, ref end);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoExtendSelection</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.TextExtendSelection, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->ExtendSelection = &Callback;
+            }
         }
 
         /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_InsertEmoji']/*" />
@@ -675,6 +955,30 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 }
 
                 return unmanagedInsertEmoji;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
+            {
+                try
+                {
+                    var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
+                    textView!.DoInsertEmoji();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoInsertEmoji</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->InsertEmoji = &Callback;
             }
         }
 

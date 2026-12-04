@@ -100,6 +100,30 @@ GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox);
 
                 return unmanagedChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_)
+            {
+                try
+                {
+                    var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
+                    comboBox!.DoChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Changed = &Callback;
+            }
         }
 
         /// <include file="ComboBoxClass.xmldoc" path="declaration/member[@name='_FormatEntryText']/*" />
@@ -151,6 +175,35 @@ byte* path);
 
                 return unmanagedFormatEntryText;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static byte* Callback(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_, byte* path_)
+            {
+                try
+                {
+                    var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
+                    var path = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)path_)!;
+                    var ret = comboBox!.DoFormatEntryText(path);
+                    var ret_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(byte*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoFormatEntryText</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*, byte*, byte*>*)&((UnmanagedStruct*)struct_)->FormatEntryText = &Callback;
+            }
         }
 
         /// <include file="ComboBoxClass.xmldoc" path="declaration/member[@name='_Activate']/*" />
@@ -193,6 +246,30 @@ GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox);
                 }
 
                 return unmanagedActivate;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_)
+            {
+                try
+                {
+                    var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
+                    comboBox!.DoActivate();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActivate</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Activate = &Callback;
             }
         }
 

@@ -123,6 +123,36 @@ int* position);
 
                 return unmanagedInsertText;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, byte* text_, int length_, int* position_)
+            {
+                try
+                {
+                    var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
+                    var text = (length_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_) : length_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_, checked((int)length_)))!;
+                    var position = position_ is null ? default(int) : (int)(*position_);
+                    ((GISharp.Lib.Gtk.IEditableImplementation)editable!).DoInsertText(text, ref position);
+                    if (position_ is not null)
+                    {
+                        *position_ = (int)position;
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoInsertText</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, byte*, int, int*, void>*)&((UnmanagedStruct*)struct_)->InsertText = &Callback;
+            }
         }
 
         /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_DeleteText']/*" />
@@ -174,6 +204,32 @@ int endPos);
 
                 return unmanagedDeleteText;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int startPos_, int endPos_)
+            {
+                try
+                {
+                    var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
+                    var startPos = (int)startPos_;
+                    var endPos = (int)endPos_;
+                    ((GISharp.Lib.Gtk.IEditableImplementation)editable!).DoDeleteText(startPos, endPos);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDeleteText</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, int, int, void>*)&((UnmanagedStruct*)struct_)->DeleteText = &Callback;
+            }
         }
 
         /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_Changed']/*" />
@@ -216,6 +272,30 @@ GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable);
                 }
 
                 return unmanagedChanged;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_)
+            {
+                try
+                {
+                    var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.IEditableImplementation)editable!).DoChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Changed = &Callback;
             }
         }
 
@@ -263,6 +343,34 @@ GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable);
                 }
 
                 return unmanagedGetText;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static byte* Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_)
+            {
+                try
+                {
+                    var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IEditableImplementation)editable!).DoGetText();
+                    var ret_ = (byte*)ret.UnsafeHandle;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(byte*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetText</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, byte*>*)&((UnmanagedStruct*)struct_)->GetText = &Callback;
             }
         }
 
@@ -321,6 +429,36 @@ int* position);
 
                 return unmanagedDoInsertText;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, byte* text_, int length_, int* position_)
+            {
+                try
+                {
+                    var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
+                    var text = (length_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_) : length_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_, checked((int)length_)))!;
+                    var position = position_ is null ? default(int) : (int)(*position_);
+                    ((GISharp.Lib.Gtk.IEditableImplementation)editable!).DoDoInsertText(text, ref position);
+                    if (position_ is not null)
+                    {
+                        *position_ = (int)position;
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDoInsertText</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, byte*, int, int*, void>*)&((UnmanagedStruct*)struct_)->DoInsertText = &Callback;
+            }
         }
 
         /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_DoDeleteText']/*" />
@@ -371,6 +509,32 @@ int endPos);
                 }
 
                 return unmanagedDoDeleteText;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int startPos_, int endPos_)
+            {
+                try
+                {
+                    var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
+                    var startPos = (int)startPos_;
+                    var endPos = (int)endPos_;
+                    ((GISharp.Lib.Gtk.IEditableImplementation)editable!).DoDoDeleteText(startPos, endPos);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDoDeleteText</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, int, int, void>*)&((UnmanagedStruct*)struct_)->DoDeleteText = &Callback;
             }
         }
 
@@ -435,6 +599,44 @@ int* endPos);
 
                 return unmanagedGetSelectionBounds;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int* startPos_, int* endPos_)
+            {
+                try
+                {
+                    var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IEditableImplementation)editable!).DoTryGetSelectionBounds(out var startPos,out var endPos);
+                    if (startPos_ is not null)
+                    {
+                        *startPos_ = (int)startPos;
+                    }
+
+                    if (endPos_ is not null)
+                    {
+                        *endPos_ = (int)endPos;
+                    }
+
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoTryGetSelectionBounds</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, int*, int*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->GetSelectionBounds = &Callback;
+            }
         }
 
         /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_SetSelectionBounds']/*" />
@@ -486,6 +688,32 @@ int endPos);
 
                 return unmanagedSetSelectionBounds;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int startPos_, int endPos_)
+            {
+                try
+                {
+                    var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
+                    var startPos = (int)startPos_;
+                    var endPos = (int)endPos_;
+                    ((GISharp.Lib.Gtk.IEditableImplementation)editable!).DoSetSelectionBounds(startPos, endPos);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetSelectionBounds</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, int, int, void>*)&((UnmanagedStruct*)struct_)->SetSelectionBounds = &Callback;
+            }
         }
 
         /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_GetDelegate']/*" />
@@ -532,6 +760,34 @@ GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable);
                 }
 
                 return unmanagedGetDelegate;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gtk.Editable.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_)
+            {
+                try
+                {
+                    var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.IEditableImplementation)editable!).DoGetDelegate();
+                    var ret_ = (GISharp.Lib.Gtk.Editable.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gtk.Editable.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoGetDelegate</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, GISharp.Lib.Gtk.Editable.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->GetDelegate = &Callback;
             }
         }
 

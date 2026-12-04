@@ -87,6 +87,35 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
                 return unmanagedRowDraggable;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
+            {
+                try
+                {
+                    var dragSource = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.ITreeDragSourceImplementation)dragSource!).DoRowDraggable(path);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRowDraggable</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->RowDraggable = &Callback;
+            }
         }
 
         /// <include file="TreeDragSourceIface.xmldoc" path="declaration/member[@name='_DragDataGet']/*" />
@@ -138,6 +167,35 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
                 return unmanagedDragDataGet;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* Callback(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
+            {
+                try
+                {
+                    var dragSource = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.ITreeDragSourceImplementation)dragSource!).DoDragDataGet(path);
+                    var ret_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDragDataGet</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->DragDataGet = &Callback;
+            }
         }
 
         /// <include file="TreeDragSourceIface.xmldoc" path="declaration/member[@name='_DragDataDelete']/*" />
@@ -188,6 +246,35 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 }
 
                 return unmanagedDragDataDelete;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
+            {
+                try
+                {
+                    var dragSource = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
+                    var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.ITreeDragSourceImplementation)dragSource!).DoDragDataDelete(path);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDragDataDelete</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->DragDataDelete = &Callback;
             }
         }
 

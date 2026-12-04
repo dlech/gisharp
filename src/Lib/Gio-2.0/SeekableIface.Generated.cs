@@ -93,6 +93,34 @@ GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
 
                 return unmanagedTell;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static long Callback(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_)
+            {
+                try
+                {
+                    var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.ISeekableImplementation)seekable!).DoTell();
+                    var ret_ = (long)ret;
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(long);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoTell</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Seekable.UnmanagedStruct*, long>*)&((UnmanagedStruct*)struct_)->Tell = &Callback;
+            }
         }
 
         /// <include file="SeekableIface.xmldoc" path="declaration/member[@name='_CanSeek']/*" />
@@ -139,6 +167,34 @@ GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
                 }
 
                 return unmanagedCanSeek;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_)
+            {
+                try
+                {
+                    var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.ISeekableImplementation)seekable!).DoCanSeek();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoCanSeek</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Seekable.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->CanSeek = &Callback;
             }
         }
 
@@ -205,6 +261,40 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
                 return unmanagedSeek;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_, long offset_, GISharp.Lib.GLib.SeekType type_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                try
+                {
+                    var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
+                    var offset = (long)offset_;
+                    var type = (GISharp.Lib.GLib.SeekType)type_;
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    ((GISharp.Lib.Gio.ISeekableImplementation)seekable!).DoSeek(offset, type, cancellable);
+                    return GISharp.Runtime.Boolean.True;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSeek</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Seekable.UnmanagedStruct*, long, GISharp.Lib.GLib.SeekType, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->Seek = &Callback;
+            }
         }
 
         /// <include file="SeekableIface.xmldoc" path="declaration/member[@name='_CanTruncate']/*" />
@@ -251,6 +341,34 @@ GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
                 }
 
                 return unmanagedCanTruncate;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_)
+            {
+                try
+                {
+                    var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.ISeekableImplementation)seekable!).DoCanTruncate();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoCanTruncate</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Seekable.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->CanTruncate = &Callback;
             }
         }
 
@@ -312,6 +430,39 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 }
 
                 return unmanagedTruncateFn;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_, long offset_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                try
+                {
+                    var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
+                    var offset = (long)offset_;
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    ((GISharp.Lib.Gio.ISeekableImplementation)seekable!).DoTruncateFn(offset, cancellable);
+                    return GISharp.Runtime.Boolean.True;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoTruncateFn</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Seekable.UnmanagedStruct*, long, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->TruncateFn = &Callback;
             }
         }
 

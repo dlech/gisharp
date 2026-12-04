@@ -40,13 +40,13 @@ namespace GISharp.Lib.Gtk
         /// <include file="TreeDragDest.xmldoc" path="declaration/member[@name='ITreeDragDestImplementation.DoDragDataReceived(GISharp.Lib.Gtk.TreePath,GISharp.Lib.GObject.Value)']/*" />
         [System.ObsoleteAttribute("Use list models instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeDragDestIface.UnmanagedDragDataReceived))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeDragDestIface.UnmanagedDragDataReceived), Marshal = typeof(TreeDragDestIface.DragDataReceivedMarshal))]
         bool DoDragDataReceived(GISharp.Lib.Gtk.TreePath dest, in GISharp.Lib.GObject.Value value);
 
         /// <include file="TreeDragDest.xmldoc" path="declaration/member[@name='ITreeDragDestImplementation.DoRowDropPossible(GISharp.Lib.Gtk.TreePath,GISharp.Lib.GObject.Value)']/*" />
         [System.ObsoleteAttribute("Use list models instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeDragDestIface.UnmanagedRowDropPossible))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeDragDestIface.UnmanagedRowDropPossible), Marshal = typeof(TreeDragDestIface.RowDropPossibleMarshal))]
         bool DoRowDropPossible(GISharp.Lib.Gtk.TreePath destPath, in GISharp.Lib.GObject.Value value);
     }
 

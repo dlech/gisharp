@@ -47,19 +47,19 @@ namespace GISharp.Lib.Gtk
         abstract GISharp.Lib.GLib.Variant? GISharp.Lib.Gtk.IActionable.ActionTarget { get; set; }
 
         /// <include file="Actionable.xmldoc" path="declaration/member[@name='IActionableImplementation.DoGetActionName()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionableInterface.UnmanagedGetActionName))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionableInterface.UnmanagedGetActionName), Marshal = typeof(ActionableInterface.GetActionNameMarshal))]
         GISharp.Runtime.NullableUnownedUtf8 DoGetActionName();
 
         /// <include file="Actionable.xmldoc" path="declaration/member[@name='IActionableImplementation.DoGetActionTargetValue()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionableInterface.UnmanagedGetActionTargetValue))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionableInterface.UnmanagedGetActionTargetValue), Marshal = typeof(ActionableInterface.GetActionTargetValueMarshal))]
         GISharp.Lib.GLib.Variant? DoGetActionTargetValue();
 
         /// <include file="Actionable.xmldoc" path="declaration/member[@name='IActionableImplementation.DoSetActionName(string?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionableInterface.UnmanagedSetActionName))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionableInterface.UnmanagedSetActionName), Marshal = typeof(ActionableInterface.SetActionNameMarshal))]
         void DoSetActionName(string? actionName);
 
         /// <include file="Actionable.xmldoc" path="declaration/member[@name='IActionableImplementation.DoSetActionTargetValue(GISharp.Lib.GLib.Variant?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionableInterface.UnmanagedSetActionTargetValue))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionableInterface.UnmanagedSetActionTargetValue), Marshal = typeof(ActionableInterface.SetActionTargetValueMarshal))]
         void DoSetActionTargetValue(GISharp.Lib.GLib.Variant? targetValue);
     }
 

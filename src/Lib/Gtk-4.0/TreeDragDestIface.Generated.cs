@@ -86,6 +86,36 @@ GISharp.Lib.GObject.Value* value);
 
                 return unmanagedDragDataReceived;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragDest.UnmanagedStruct* dragDest_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* dest_, GISharp.Lib.GObject.Value* value_)
+            {
+                try
+                {
+                    var dragDest = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragDest>((System.IntPtr)dragDest_, GISharp.Runtime.Transfer.None)!;
+                    var dest = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)dest_, GISharp.Runtime.Transfer.None)!;
+                    ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
+                    var ret = ((GISharp.Lib.Gtk.ITreeDragDestImplementation)dragDest!).DoDragDataReceived(dest, value);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoDragDataReceived</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeDragDest.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.GObject.Value*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->DragDataReceived = &Callback;
+            }
         }
 
         /// <include file="TreeDragDestIface.xmldoc" path="declaration/member[@name='_RowDropPossible']/*" />
@@ -140,6 +170,36 @@ GISharp.Lib.GObject.Value* value);
                 }
 
                 return unmanagedRowDropPossible;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragDest.UnmanagedStruct* dragDest_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* destPath_, GISharp.Lib.GObject.Value* value_)
+            {
+                try
+                {
+                    var dragDest = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragDest>((System.IntPtr)dragDest_, GISharp.Runtime.Transfer.None)!;
+                    var destPath = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)destPath_, GISharp.Runtime.Transfer.None)!;
+                    ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
+                    var ret = ((GISharp.Lib.Gtk.ITreeDragDestImplementation)dragDest!).DoRowDropPossible(destPath, value);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRowDropPossible</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeDragDest.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.GObject.Value*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->RowDropPossible = &Callback;
             }
         }
 

@@ -60,19 +60,19 @@ namespace GISharp.Lib.Gtk
     public unsafe partial interface IPrintOperationPreviewImplementation : GISharp.Lib.Gtk.IPrintOperationPreview
     {
         /// <include file="PrintOperationPreview.xmldoc" path="declaration/member[@name='IPrintOperationPreviewImplementation.DoEndPreview()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationPreviewIface.UnmanagedEndPreview))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationPreviewIface.UnmanagedEndPreview), Marshal = typeof(PrintOperationPreviewIface.EndPreviewMarshal))]
         void DoEndPreview();
 
         /// <include file="PrintOperationPreview.xmldoc" path="declaration/member[@name='IPrintOperationPreviewImplementation.DoIsSelected(int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationPreviewIface.UnmanagedIsSelected))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationPreviewIface.UnmanagedIsSelected), Marshal = typeof(PrintOperationPreviewIface.IsSelectedMarshal))]
         bool DoIsSelected(int pageNr);
 
         /// <include file="PrintOperationPreview.xmldoc" path="declaration/member[@name='IPrintOperationPreviewImplementation.DoReady(GISharp.Lib.Gtk.PrintContext)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationPreviewIface.UnmanagedReady))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationPreviewIface.UnmanagedReady), Marshal = typeof(PrintOperationPreviewIface.ReadyMarshal))]
         void DoReady(GISharp.Lib.Gtk.PrintContext context);
 
         /// <include file="PrintOperationPreview.xmldoc" path="declaration/member[@name='IPrintOperationPreviewImplementation.DoRenderPage(int)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationPreviewIface.UnmanagedRenderPage))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationPreviewIface.UnmanagedRenderPage), Marshal = typeof(PrintOperationPreviewIface.RenderPageMarshal))]
         void DoRenderPage(int pageNr);
     }
 

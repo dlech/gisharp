@@ -94,6 +94,30 @@ GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable);
 
                 return unmanagedSortColumnChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_)
+            {
+                try
+                {
+                    var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.ITreeSortableImplementation)sortable!).DoSortColumnChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSortColumnChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->SortColumnChanged = &Callback;
+            }
         }
 
         /// <include file="TreeSortableIface.xmldoc" path="declaration/member[@name='_GetSortColumnId']/*" />
@@ -157,6 +181,44 @@ GISharp.Lib.Gtk.SortType* order);
 
                 return unmanagedGetSortColumnId;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int* sortColumnId_, GISharp.Lib.Gtk.SortType* order_)
+            {
+                try
+                {
+                    var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.ITreeSortableImplementation)sortable!).DoTryGetSortColumnId(out var sortColumnId,out var order);
+                    if (sortColumnId_ is not null)
+                    {
+                        *sortColumnId_ = (int)sortColumnId;
+                    }
+
+                    if (order_ is not null)
+                    {
+                        *order_ = (GISharp.Lib.Gtk.SortType)order;
+                    }
+
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoTryGetSortColumnId</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct*, int*, GISharp.Lib.Gtk.SortType*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->GetSortColumnId = &Callback;
+            }
         }
 
         /// <include file="TreeSortableIface.xmldoc" path="declaration/member[@name='_SetSortColumnId']/*" />
@@ -207,6 +269,32 @@ GISharp.Lib.Gtk.SortType order);
                 }
 
                 return unmanagedSetSortColumnId;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int sortColumnId_, GISharp.Lib.Gtk.SortType order_)
+            {
+                try
+                {
+                    var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
+                    var sortColumnId = (int)sortColumnId_;
+                    var order = (GISharp.Lib.Gtk.SortType)order_;
+                    ((GISharp.Lib.Gtk.ITreeSortableImplementation)sortable!).DoSetSortColumnId(sortColumnId, order);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetSortColumnId</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct*, int, GISharp.Lib.Gtk.SortType, void>*)&((UnmanagedStruct*)struct_)->SetSortColumnId = &Callback;
             }
         }
 
@@ -265,6 +353,32 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
 
                 return unmanagedSetSortFunc;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int sortColumnId_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> sortFunc_, System.IntPtr userData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
+            {
+                try
+                {
+                    var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
+                    var sortColumnId = (int)sortColumnId_;
+                    var sortFunc = GISharp.Lib.Gtk.TreeIterCompareFuncMarshal.FromPointer(sortFunc_, userData_);
+                    ((GISharp.Lib.Gtk.ITreeSortableImplementation)sortable!).DoSetSortFunc(sortColumnId, sortFunc);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetSortFunc</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct*, int, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int>, System.IntPtr, delegate* unmanaged[Cdecl]<System.IntPtr, void>, void>*)&((UnmanagedStruct*)struct_)->SetSortFunc = &Callback;
+            }
         }
 
         /// <include file="TreeSortableIface.xmldoc" path="declaration/member[@name='_SetDefaultSortFunc']/*" />
@@ -318,6 +432,31 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
 
                 return unmanagedSetDefaultSortFunc;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> sortFunc_, System.IntPtr userData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
+            {
+                try
+                {
+                    var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
+                    var sortFunc = GISharp.Lib.Gtk.TreeIterCompareFuncMarshal.FromPointer(sortFunc_, userData_);
+                    ((GISharp.Lib.Gtk.ITreeSortableImplementation)sortable!).DoSetDefaultSortFunc(sortFunc);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetDefaultSortFunc</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int>, System.IntPtr, delegate* unmanaged[Cdecl]<System.IntPtr, void>, void>*)&((UnmanagedStruct*)struct_)->SetDefaultSortFunc = &Callback;
+            }
         }
 
         /// <include file="TreeSortableIface.xmldoc" path="declaration/member[@name='_HasDefaultSortFunc']/*" />
@@ -364,6 +503,34 @@ GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable);
                 }
 
                 return unmanagedHasDefaultSortFunc;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_)
+            {
+                try
+                {
+                    var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gtk.ITreeSortableImplementation)sortable!).DoHasDefaultSortFunc();
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoHasDefaultSortFunc</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->HasDefaultSortFunc = &Callback;
             }
         }
 

@@ -139,85 +139,85 @@ namespace GISharp.Lib.Gtk
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoGetColumnType(int)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedGetColumnType))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedGetColumnType), Marshal = typeof(TreeModelIface.GetColumnTypeMarshal))]
         GISharp.Runtime.GType DoGetColumnType(int index);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoGetFlags()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedGetFlags))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedGetFlags), Marshal = typeof(TreeModelIface.GetFlagsMarshal))]
         GISharp.Lib.Gtk.TreeModelFlags DoGetFlags();
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoGetNColumns()']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedGetNColumns))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedGetNColumns), Marshal = typeof(TreeModelIface.GetNColumnsMarshal))]
         int DoGetNColumns();
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoGetPath(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedGetPath))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedGetPath), Marshal = typeof(TreeModelIface.GetPathMarshal))]
         GISharp.Lib.Gtk.TreePath DoGetPath(in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoIterHasChild(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterHasChild))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterHasChild), Marshal = typeof(TreeModelIface.IterHasChildMarshal))]
         bool DoIterHasChild(in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoIterNChildren(GISharp.Lib.Gtk.TreeIter?)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterNChildren))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterNChildren), Marshal = typeof(TreeModelIface.IterNChildrenMarshal))]
         int DoIterNChildren(GISharp.Lib.Gtk.TreeIter? iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoIterNext(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterNext))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterNext), Marshal = typeof(TreeModelIface.IterNextMarshal))]
         bool DoIterNext(ref GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoIterPrevious(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterPrevious))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedIterPrevious), Marshal = typeof(TreeModelIface.IterPreviousMarshal))]
         bool DoIterPrevious(ref GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoRefNode(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRefNode))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRefNode), Marshal = typeof(TreeModelIface.RefNodeMarshal))]
         void DoRefNode(in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoRowChanged(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowChanged))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowChanged), Marshal = typeof(TreeModelIface.RowChangedMarshal))]
         void DoRowChanged(GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoRowDeleted(GISharp.Lib.Gtk.TreePath)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowDeleted))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowDeleted), Marshal = typeof(TreeModelIface.RowDeletedMarshal))]
         void DoRowDeleted(GISharp.Lib.Gtk.TreePath path);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoRowHasChildToggled(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowHasChildToggled))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowHasChildToggled), Marshal = typeof(TreeModelIface.RowHasChildToggledMarshal))]
         void DoRowHasChildToggled(GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoRowInserted(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowInserted))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedRowInserted), Marshal = typeof(TreeModelIface.RowInsertedMarshal))]
         void DoRowInserted(GISharp.Lib.Gtk.TreePath path, in GISharp.Lib.Gtk.TreeIter iter);
 
         /// <include file="TreeModel.xmldoc" path="declaration/member[@name='ITreeModelImplementation.DoUnrefNode(GISharp.Lib.Gtk.TreeIter)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedUnrefNode))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeModelIface.UnmanagedUnrefNode), Marshal = typeof(TreeModelIface.UnrefNodeMarshal))]
         void DoUnrefNode(in GISharp.Lib.Gtk.TreeIter iter);
     }
 

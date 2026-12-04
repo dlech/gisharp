@@ -86,7 +86,7 @@ namespace GISharp.Lib.Gio
     {
         /// <include file="Initable.xmldoc" path="declaration/member[@name='IInitableImplementation.DoInit(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(InitableIface.UnmanagedInit))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(InitableIface.UnmanagedInit), Marshal = typeof(InitableIface.InitMarshal))]
         void DoInit(GISharp.Lib.Gio.Cancellable? cancellable = null);
     }
 

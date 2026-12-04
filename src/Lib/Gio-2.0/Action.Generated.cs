@@ -288,42 +288,42 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoActivate(GISharp.Lib.GLib.Variant?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedActivate))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedActivate), Marshal = typeof(ActionInterface.ActivateMarshal))]
         void DoActivate(GISharp.Lib.GLib.Variant? parameter);
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoChangeState(GISharp.Lib.GLib.Variant)']/*" />
         [GISharp.Runtime.SinceAttribute("2.30")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedChangeState))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedChangeState), Marshal = typeof(ActionInterface.ChangeStateMarshal))]
         void DoChangeState(GISharp.Lib.GLib.Variant value);
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetEnabled()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetEnabled))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetEnabled), Marshal = typeof(ActionInterface.GetEnabledMarshal))]
         bool DoGetEnabled();
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetName()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetName))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetName), Marshal = typeof(ActionInterface.GetNameMarshal))]
         GISharp.Runtime.UnownedUtf8 DoGetName();
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetParameterType()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetParameterType))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetParameterType), Marshal = typeof(ActionInterface.GetParameterTypeMarshal))]
         GISharp.Lib.GLib.VariantType? DoGetParameterType();
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetState()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetState))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetState), Marshal = typeof(ActionInterface.GetStateMarshal))]
         GISharp.Lib.GLib.Variant? DoGetState();
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetStateHint()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetStateHint))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetStateHint), Marshal = typeof(ActionInterface.GetStateHintMarshal))]
         GISharp.Lib.GLib.Variant? DoGetStateHint();
 
         /// <include file="Action.xmldoc" path="declaration/member[@name='IActionImplementation.DoGetStateType()']/*" />
         [GISharp.Runtime.SinceAttribute("2.28")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetStateType))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ActionInterface.UnmanagedGetStateType), Marshal = typeof(ActionInterface.GetStateTypeMarshal))]
         GISharp.Lib.GLib.VariantType? DoGetStateType();
     }
 

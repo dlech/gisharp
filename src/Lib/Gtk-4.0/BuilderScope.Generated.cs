@@ -36,15 +36,15 @@ namespace GISharp.Lib.Gtk
     public unsafe partial interface IBuilderScopeImplementation : GISharp.Lib.Gtk.IBuilderScope
     {
         /// <include file="BuilderScope.xmldoc" path="declaration/member[@name='IBuilderScopeImplementation.DoCreateClosure(GISharp.Lib.Gtk.Builder,string,GISharp.Lib.Gtk.BuilderClosureFlags,GISharp.Lib.GObject.Object?)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuilderScopeInterface.UnmanagedCreateClosure))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuilderScopeInterface.UnmanagedCreateClosure), Marshal = typeof(BuilderScopeInterface.CreateClosureMarshal))]
         GISharp.Lib.GObject.Closure DoCreateClosure(GISharp.Lib.Gtk.Builder builder, string functionName, GISharp.Lib.Gtk.BuilderClosureFlags flags, GISharp.Lib.GObject.Object? @object);
 
         /// <include file="BuilderScope.xmldoc" path="declaration/member[@name='IBuilderScopeImplementation.DoGetTypeFromFunction(GISharp.Lib.Gtk.Builder,string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuilderScopeInterface.UnmanagedGetTypeFromFunction))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuilderScopeInterface.UnmanagedGetTypeFromFunction), Marshal = typeof(BuilderScopeInterface.GetTypeFromFunctionMarshal))]
         GISharp.Runtime.GType DoGetTypeFromFunction(GISharp.Lib.Gtk.Builder builder, string functionName);
 
         /// <include file="BuilderScope.xmldoc" path="declaration/member[@name='IBuilderScopeImplementation.DoGetTypeFromName(GISharp.Lib.Gtk.Builder,string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuilderScopeInterface.UnmanagedGetTypeFromName))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(BuilderScopeInterface.UnmanagedGetTypeFromName), Marshal = typeof(BuilderScopeInterface.GetTypeFromNameMarshal))]
         GISharp.Runtime.GType DoGetTypeFromName(GISharp.Lib.Gtk.Builder builder, string typeName);
     }
 

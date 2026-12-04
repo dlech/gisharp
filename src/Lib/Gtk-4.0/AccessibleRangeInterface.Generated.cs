@@ -77,6 +77,35 @@ double value);
 
                 return unmanagedSetCurrentValue;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.AccessibleRange.UnmanagedStruct* self_, double value_)
+            {
+                try
+                {
+                    var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleRange>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
+                    var value = (double)value_;
+                    var ret = ((GISharp.Lib.Gtk.IAccessibleRangeImplementation)self!).DoSetCurrentValue(value);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetCurrentValue</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.AccessibleRange.UnmanagedStruct*, double, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->SetCurrentValue = &Callback;
+            }
         }
 
         /// <summary>

@@ -120,6 +120,31 @@ GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color);
 
                 return unmanagedSetRgba;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct* chooser_, GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color_)
+            {
+                try
+                {
+                    var chooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IColorChooser>((System.IntPtr)chooser_, GISharp.Runtime.Transfer.None)!;
+                    var color = GISharp.Lib.Gdk.Rgba.GetInstance<GISharp.Lib.Gdk.Rgba>((System.IntPtr)color_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.IColorChooserImplementation)chooser!).DoSetRgba(color);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSetRgba</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct*, GISharp.Lib.Gdk.Rgba.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->SetRgba = &Callback;
+            }
         }
 
         /// <include file="ColorChooserInterface.xmldoc" path="declaration/member[@name='_ColorActivated']/*" />
@@ -166,6 +191,31 @@ GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color);
                 }
 
                 return unmanagedColorActivated;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct* chooser_, GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color_)
+            {
+                try
+                {
+                    var chooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IColorChooser>((System.IntPtr)chooser_, GISharp.Runtime.Transfer.None)!;
+                    var color = GISharp.Lib.Gdk.Rgba.GetInstance<GISharp.Lib.Gdk.Rgba>((System.IntPtr)color_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.IColorChooserImplementation)chooser!).DoColorActivated(color);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoColorActivated</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct*, GISharp.Lib.Gdk.Rgba.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->ColorActivated = &Callback;
             }
         }
 

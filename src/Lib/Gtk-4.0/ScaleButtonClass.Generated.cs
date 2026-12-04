@@ -97,6 +97,31 @@ double value);
 
                 return unmanagedValueChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct* button_, double value_)
+            {
+                try
+                {
+                    var button = GISharp.Lib.Gtk.ScaleButton.GetInstance<GISharp.Lib.Gtk.ScaleButton>((System.IntPtr)button_, GISharp.Runtime.Transfer.None)!;
+                    var value = (double)value_;
+                    button!.DoValueChanged(value);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoValueChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct*, double, void>*)&((UnmanagedStruct*)struct_)->ValueChanged = &Callback;
+            }
         }
 
         /// <summary>

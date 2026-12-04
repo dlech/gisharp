@@ -1170,8 +1170,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Button.xmldoc" path="declaration/member[@name='Button.DoActivate()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ButtonClass.UnmanagedActivate))]
-        protected virtual void DoActivate()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ButtonClass.UnmanagedActivate), Marshal = typeof(ButtonClass.ActivateMarshal))]
+        protected internal virtual void DoActivate()
         {
             var button_ = (GISharp.Lib.Gtk.Button.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ButtonClass.UnmanagedActivate>(_GType)!(button_);
@@ -1180,8 +1180,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Button.xmldoc" path="declaration/member[@name='Button.DoClicked()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ButtonClass.UnmanagedClicked))]
-        protected virtual void DoClicked()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ButtonClass.UnmanagedClicked), Marshal = typeof(ButtonClass.ClickedMarshal))]
+        protected internal virtual void DoClicked()
         {
             var button_ = (GISharp.Lib.Gtk.Button.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ButtonClass.UnmanagedClicked>(_GType)!(button_);

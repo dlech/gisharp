@@ -37,12 +37,12 @@ namespace GISharp.Lib.Gtk
     public unsafe partial interface IAccessibleHypertextImplementation : GISharp.Lib.Gtk.IAccessibleHypertext
     {
         /// <include file="AccessibleHypertext.xmldoc" path="declaration/member[@name='IAccessibleHypertextImplementation.DoGetLinkAt(uint)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleHypertextInterface.UnmanagedGetLinkAt))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleHypertextInterface.UnmanagedGetLinkAt), Marshal = typeof(AccessibleHypertextInterface.GetLinkAtMarshal))]
         uint DoGetLinkAt(uint offset);
 
         /// <include file="AccessibleHypertext.xmldoc" path="declaration/member[@name='IAccessibleHypertextImplementation.DoGetNLinks()']/*" />
         [GISharp.Runtime.SinceAttribute("4.22")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleHypertextInterface.UnmanagedGetNLinks))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleHypertextInterface.UnmanagedGetNLinks), Marshal = typeof(AccessibleHypertextInterface.GetNLinksMarshal))]
         uint DoGetNLinks();
     }
 

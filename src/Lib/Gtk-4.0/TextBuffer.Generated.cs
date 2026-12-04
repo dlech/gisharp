@@ -3816,8 +3816,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoApplyTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedApplyTag))]
-        protected virtual void DoApplyTag(GISharp.Lib.Gtk.TextTag tag, in GISharp.Lib.Gtk.TextIter start, in GISharp.Lib.Gtk.TextIter end)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedApplyTag), Marshal = typeof(TextBufferClass.ApplyTagMarshal))]
+        protected internal virtual void DoApplyTag(GISharp.Lib.Gtk.TextTag tag, in GISharp.Lib.Gtk.TextIter start, in GISharp.Lib.Gtk.TextIter end)
         {
             fixed (GISharp.Lib.Gtk.TextIter* end_ = &end)
             {
@@ -3836,8 +3836,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoBeginUserAction()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedBeginUserAction))]
-        protected virtual void DoBeginUserAction()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedBeginUserAction), Marshal = typeof(TextBufferClass.BeginUserActionMarshal))]
+        protected internal virtual void DoBeginUserAction()
         {
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedBeginUserAction>(_GType)!(buffer_);
@@ -3846,8 +3846,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedChanged))]
-        protected virtual void DoChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedChanged), Marshal = typeof(TextBufferClass.ChangedMarshal))]
+        protected internal virtual void DoChanged()
         {
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedChanged>(_GType)!(buffer_);
@@ -3856,8 +3856,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoDeleteRange(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedDeleteRange))]
-        protected virtual void DoDeleteRange(ref GISharp.Lib.Gtk.TextIter start, ref GISharp.Lib.Gtk.TextIter end)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedDeleteRange), Marshal = typeof(TextBufferClass.DeleteRangeMarshal))]
+        protected internal virtual void DoDeleteRange(ref GISharp.Lib.Gtk.TextIter start, ref GISharp.Lib.Gtk.TextIter end)
         {
             fixed (GISharp.Lib.Gtk.TextIter* end_ = &end)
             {
@@ -3874,8 +3874,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoEndUserAction()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedEndUserAction))]
-        protected virtual void DoEndUserAction()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedEndUserAction), Marshal = typeof(TextBufferClass.EndUserActionMarshal))]
+        protected internal virtual void DoEndUserAction()
         {
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedEndUserAction>(_GType)!(buffer_);
@@ -3884,8 +3884,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoInsertPaintable(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gdk.IPaintable)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedInsertPaintable))]
-        protected virtual void DoInsertPaintable(ref GISharp.Lib.Gtk.TextIter iter, GISharp.Lib.Gdk.IPaintable paintable)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedInsertPaintable), Marshal = typeof(TextBufferClass.InsertPaintableMarshal))]
+        protected internal virtual void DoInsertPaintable(ref GISharp.Lib.Gtk.TextIter iter, GISharp.Lib.Gdk.IPaintable paintable)
         {
             fixed (GISharp.Lib.Gtk.TextIter* iter_ = &iter)
             {
@@ -3900,8 +3900,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoInsertText(GISharp.Lib.Gtk.TextIter,string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedInsertText))]
-        protected virtual void DoInsertText(ref GISharp.Lib.Gtk.TextIter pos, string newText)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedInsertText), Marshal = typeof(TextBufferClass.InsertTextMarshal))]
+        protected internal virtual void DoInsertText(ref GISharp.Lib.Gtk.TextIter pos, string newText)
         {
             fixed (GISharp.Lib.Gtk.TextIter* pos_ = &pos)
             {
@@ -3926,8 +3926,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoMarkDeleted(GISharp.Lib.Gtk.TextMark)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedMarkDeleted))]
-        protected virtual void DoMarkDeleted(GISharp.Lib.Gtk.TextMark mark)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedMarkDeleted), Marshal = typeof(TextBufferClass.MarkDeletedMarshal))]
+        protected internal virtual void DoMarkDeleted(GISharp.Lib.Gtk.TextMark mark)
         {
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
@@ -3938,8 +3938,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoMarkSet(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextMark)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedMarkSet))]
-        protected virtual void DoMarkSet(in GISharp.Lib.Gtk.TextIter location, GISharp.Lib.Gtk.TextMark mark)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedMarkSet), Marshal = typeof(TextBufferClass.MarkSetMarshal))]
+        protected internal virtual void DoMarkSet(in GISharp.Lib.Gtk.TextIter location, GISharp.Lib.Gtk.TextMark mark)
         {
             fixed (GISharp.Lib.Gtk.TextIter* location_ = &location)
             {
@@ -3954,8 +3954,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoModifiedChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedModifiedChanged))]
-        protected virtual void DoModifiedChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedModifiedChanged), Marshal = typeof(TextBufferClass.ModifiedChangedMarshal))]
+        protected internal virtual void DoModifiedChanged()
         {
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedModifiedChanged>(_GType)!(buffer_);
@@ -3964,8 +3964,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoPasteDone(GISharp.Lib.Gdk.Clipboard)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedPasteDone))]
-        protected virtual void DoPasteDone(GISharp.Lib.Gdk.Clipboard clipboard)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedPasteDone), Marshal = typeof(TextBufferClass.PasteDoneMarshal))]
+        protected internal virtual void DoPasteDone(GISharp.Lib.Gdk.Clipboard clipboard)
         {
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             var clipboard_ = (GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*)clipboard.UnsafeHandle;
@@ -3976,8 +3976,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoRedo()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedRedo))]
-        protected virtual void DoRedo()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedRedo), Marshal = typeof(TextBufferClass.RedoMarshal))]
+        protected internal virtual void DoRedo()
         {
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedRedo>(_GType)!(buffer_);
@@ -3986,8 +3986,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoRemoveTag(GISharp.Lib.Gtk.TextTag,GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextIter)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedRemoveTag))]
-        protected virtual void DoRemoveTag(GISharp.Lib.Gtk.TextTag tag, in GISharp.Lib.Gtk.TextIter start, in GISharp.Lib.Gtk.TextIter end)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedRemoveTag), Marshal = typeof(TextBufferClass.RemoveTagMarshal))]
+        protected internal virtual void DoRemoveTag(GISharp.Lib.Gtk.TextTag tag, in GISharp.Lib.Gtk.TextIter start, in GISharp.Lib.Gtk.TextIter end)
         {
             fixed (GISharp.Lib.Gtk.TextIter* end_ = &end)
             {
@@ -4006,8 +4006,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoUndo()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedUndo))]
-        protected virtual void DoUndo()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedUndo), Marshal = typeof(TextBufferClass.UndoMarshal))]
+        protected internal virtual void DoUndo()
         {
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedUndo>(_GType)!(buffer_);

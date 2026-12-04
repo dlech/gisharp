@@ -124,6 +124,51 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
                 return unmanagedConvert;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.ConverterResult Callback(GISharp.Lib.Gio.Converter.UnmanagedStruct* converter_, byte* inbuf_, nuint inbufSize_, byte* outbuf_, nuint outbufSize_, GISharp.Lib.Gio.ConverterFlags flags_, nuint* bytesRead_, nuint* bytesWritten_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                try
+                {
+                    var converter = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IConverter>((System.IntPtr)converter_, GISharp.Runtime.Transfer.None)!;
+                    var inbuf = new System.ReadOnlySpan<byte>(inbuf_, (int)inbufSize_);
+                    var outbuf = new System.Span<byte>(outbuf_, (int)outbufSize_);
+                    var flags = (GISharp.Lib.Gio.ConverterFlags)flags_;
+                    var ret = ((GISharp.Lib.Gio.IConverterImplementation)converter!).DoConvert(inbuf, outbuf, flags,out var bytesRead,out var bytesWritten);
+                    if (bytesRead_ is not null)
+                    {
+                        *bytesRead_ = (nuint)bytesRead;
+                    }
+
+                    if (bytesWritten_ is not null)
+                    {
+                        *bytesWritten_ = (nuint)bytesWritten;
+                    }
+
+                    var ret_ = (GISharp.Lib.Gio.ConverterResult)ret;
+                    return ret_;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Lib.Gio.ConverterResult);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoConvert</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Converter.UnmanagedStruct*, byte*, nuint, byte*, nuint, GISharp.Lib.Gio.ConverterFlags, nuint*, nuint*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.ConverterResult>*)&((UnmanagedStruct*)struct_)->Convert = &Callback;
+            }
         }
 
         /// <include file="ConverterIface.xmldoc" path="declaration/member[@name='_Reset']/*" />
@@ -166,6 +211,30 @@ GISharp.Lib.Gio.Converter.UnmanagedStruct* converter);
                 }
 
                 return unmanagedReset;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gio.Converter.UnmanagedStruct* converter_)
+            {
+                try
+                {
+                    var converter = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IConverter>((System.IntPtr)converter_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gio.IConverterImplementation)converter!).DoReset();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoReset</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Converter.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Reset = &Callback;
             }
         }
 

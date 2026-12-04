@@ -38,7 +38,7 @@ namespace GISharp.Lib.Gtk
     {
         /// <include file="AccessibleRange.xmldoc" path="declaration/member[@name='IAccessibleRangeImplementation.DoSetCurrentValue(double)']/*" />
         [GISharp.Runtime.SinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleRangeInterface.UnmanagedSetCurrentValue))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AccessibleRangeInterface.UnmanagedSetCurrentValue), Marshal = typeof(AccessibleRangeInterface.SetCurrentValueMarshal))]
         bool DoSetCurrentValue(double value);
     }
 

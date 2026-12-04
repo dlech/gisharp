@@ -544,8 +544,8 @@ namespace GISharp.Lib.GObject
         GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.DoFinalize()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedFinalize))]
-        protected virtual void DoFinalize()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedFinalize), Marshal = typeof(ParamSpecClass.FinalizeMarshal))]
+        protected internal virtual void DoFinalize()
         {
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedFinalize>(_GType)!(pspec_);
@@ -554,8 +554,8 @@ namespace GISharp.Lib.GObject
         }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.DoValueIsValid(GISharp.Lib.GObject.Value)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedValueIsValid))]
-        protected virtual bool DoValueIsValid(in GISharp.Lib.GObject.Value value)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedValueIsValid), Marshal = typeof(ParamSpecClass.ValueIsValidMarshal))]
+        protected internal virtual bool DoValueIsValid(in GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
@@ -569,8 +569,8 @@ namespace GISharp.Lib.GObject
         }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.DoValueSetDefault(GISharp.Lib.GObject.Value)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedValueSetDefault))]
-        protected virtual void DoValueSetDefault(ref GISharp.Lib.GObject.Value value)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedValueSetDefault), Marshal = typeof(ParamSpecClass.ValueSetDefaultMarshal))]
+        protected internal virtual void DoValueSetDefault(ref GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
@@ -582,8 +582,8 @@ namespace GISharp.Lib.GObject
         }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.DoValueValidate(GISharp.Lib.GObject.Value)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedValueValidate))]
-        protected virtual bool DoValueValidate(ref GISharp.Lib.GObject.Value value)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedValueValidate), Marshal = typeof(ParamSpecClass.ValueValidateMarshal))]
+        protected internal virtual bool DoValueValidate(ref GISharp.Lib.GObject.Value value)
         {
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
@@ -597,8 +597,8 @@ namespace GISharp.Lib.GObject
         }
 
         /// <include file="ParamSpec.xmldoc" path="declaration/member[@name='ParamSpec.DoValuesCmp(GISharp.Lib.GObject.Value,GISharp.Lib.GObject.Value)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedValuesCmp))]
-        protected virtual int DoValuesCmp(in GISharp.Lib.GObject.Value value1, in GISharp.Lib.GObject.Value value2)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedValuesCmp), Marshal = typeof(ParamSpecClass.ValuesCmpMarshal))]
+        protected internal virtual int DoValuesCmp(in GISharp.Lib.GObject.Value value1, in GISharp.Lib.GObject.Value value2)
         {
             fixed (GISharp.Lib.GObject.Value* value2_ = &value2)
             {

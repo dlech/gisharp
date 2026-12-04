@@ -79,13 +79,13 @@ namespace GISharp.Lib.Gtk
         abstract bool GISharp.Lib.Gtk.IColorChooser.UseAlpha { get; set; }
 
         /// <include file="ColorChooser.xmldoc" path="declaration/member[@name='IColorChooserImplementation.DoColorActivated(GISharp.Lib.Gdk.Rgba)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ColorChooserInterface.UnmanagedColorActivated))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ColorChooserInterface.UnmanagedColorActivated), Marshal = typeof(ColorChooserInterface.ColorActivatedMarshal))]
         void DoColorActivated(GISharp.Lib.Gdk.Rgba color);
 
         /// <include file="ColorChooser.xmldoc" path="declaration/member[@name='IColorChooserImplementation.DoSetRgba(GISharp.Lib.Gdk.Rgba)']/*" />
         [System.ObsoleteAttribute("Use [class@Gtk.ColorDialog] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ColorChooserInterface.UnmanagedSetRgba))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ColorChooserInterface.UnmanagedSetRgba), Marshal = typeof(ColorChooserInterface.SetRgbaMarshal))]
         void DoSetRgba(GISharp.Lib.Gdk.Rgba color);
     }
 

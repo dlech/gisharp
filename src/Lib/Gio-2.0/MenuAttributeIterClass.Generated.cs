@@ -89,6 +89,44 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct** value);
 
                 return unmanagedGetNext;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct* iter_, byte** outName_, GISharp.Lib.GLib.Variant.UnmanagedStruct** value_)
+            {
+                try
+                {
+                    var iter = GISharp.Lib.Gio.MenuAttributeIter.GetInstance<GISharp.Lib.Gio.MenuAttributeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
+                    var ret = iter!.DoTryGetNext(out var outName,out var value);
+                    if (outName_ is not null)
+                    {
+                        *outName_ = (byte*)outName.UnsafeHandle;
+                    }
+
+                    if (value_ is not null)
+                    {
+                        *value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.Take();
+                    }
+
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoTryGetNext</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct*, byte**, GISharp.Lib.GLib.Variant.UnmanagedStruct**, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->GetNext = &Callback;
+            }
         }
 
         /// <summary>

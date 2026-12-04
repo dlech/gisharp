@@ -624,8 +624,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Permission.xmldoc" path="declaration/member[@name='Permission.DoAcquire(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedAcquire))]
-        protected virtual void DoAcquire(GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedAcquire), Marshal = typeof(PermissionClass.AcquireMarshal))]
+        protected internal virtual void DoAcquire(GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)UnsafeHandle;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -644,8 +644,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Permission.xmldoc" path="declaration/member[@name='Permission.DoAcquireAsync(GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedAcquireAsync))]
-        protected virtual void DoAcquireAsync(GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedAcquireAsync), Marshal = typeof(PermissionClass.AcquireAsyncMarshal))]
+        protected internal virtual void DoAcquireAsync(GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)UnsafeHandle;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -660,8 +660,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Permission.xmldoc" path="declaration/member[@name='Permission.DoAcquireFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedAcquireFinish))]
-        protected virtual void DoAcquireFinish(GISharp.Lib.Gio.IAsyncResult result)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedAcquireFinish), Marshal = typeof(PermissionClass.AcquireFinishMarshal))]
+        protected internal virtual void DoAcquireFinish(GISharp.Lib.Gio.IAsyncResult result)
         {
             var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
@@ -680,8 +680,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Permission.xmldoc" path="declaration/member[@name='Permission.DoRelease(GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedRelease))]
-        protected virtual void DoRelease(GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedRelease), Marshal = typeof(PermissionClass.ReleaseMarshal))]
+        protected internal virtual void DoRelease(GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)UnsafeHandle;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -700,8 +700,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Permission.xmldoc" path="declaration/member[@name='Permission.DoReleaseAsync(GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedReleaseAsync))]
-        protected virtual void DoReleaseAsync(GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedReleaseAsync), Marshal = typeof(PermissionClass.ReleaseAsyncMarshal))]
+        protected internal virtual void DoReleaseAsync(GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null)
         {
             var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)UnsafeHandle;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
@@ -716,8 +716,8 @@ namespace GISharp.Lib.Gio
 
         /// <include file="Permission.xmldoc" path="declaration/member[@name='Permission.DoReleaseFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.SinceAttribute("2.26")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedReleaseFinish))]
-        protected virtual void DoReleaseFinish(GISharp.Lib.Gio.IAsyncResult result)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(PermissionClass.UnmanagedReleaseFinish), Marshal = typeof(PermissionClass.ReleaseFinishMarshal))]
+        protected internal virtual void DoReleaseFinish(GISharp.Lib.Gio.IAsyncResult result)
         {
             var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;

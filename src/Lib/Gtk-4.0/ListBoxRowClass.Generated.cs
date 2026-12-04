@@ -93,6 +93,30 @@ GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct* row);
 
                 return unmanagedActivate;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct* row_)
+            {
+                try
+                {
+                    var row = GISharp.Lib.Gtk.ListBoxRow.GetInstance<GISharp.Lib.Gtk.ListBoxRow>((System.IntPtr)row_, GISharp.Runtime.Transfer.None)!;
+                    row!.DoActivate();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActivate</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Activate = &Callback;
+            }
         }
 
         /// <summary>

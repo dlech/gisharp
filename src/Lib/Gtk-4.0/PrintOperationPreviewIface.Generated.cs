@@ -115,6 +115,31 @@ GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context);
 
                 return unmanagedReady;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context_)
+            {
+                try
+                {
+                    var preview = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IPrintOperationPreview>((System.IntPtr)preview_, GISharp.Runtime.Transfer.None)!;
+                    var context = GISharp.Lib.Gtk.PrintContext.GetInstance<GISharp.Lib.Gtk.PrintContext>((System.IntPtr)context_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.IPrintOperationPreviewImplementation)preview!).DoReady(context);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoReady</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct*, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Ready = &Callback;
+            }
         }
 
         /// <include file="PrintOperationPreviewIface.xmldoc" path="declaration/member[@name='_RenderPage']/*" />
@@ -161,6 +186,31 @@ int pageNr);
                 }
 
                 return unmanagedRenderPage;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_, int pageNr_)
+            {
+                try
+                {
+                    var preview = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IPrintOperationPreview>((System.IntPtr)preview_, GISharp.Runtime.Transfer.None)!;
+                    var pageNr = (int)pageNr_;
+                    ((GISharp.Lib.Gtk.IPrintOperationPreviewImplementation)preview!).DoRenderPage(pageNr);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoRenderPage</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct*, int, void>*)&((UnmanagedStruct*)struct_)->RenderPage = &Callback;
             }
         }
 
@@ -213,6 +263,35 @@ int pageNr);
 
                 return unmanagedIsSelected;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_, int pageNr_)
+            {
+                try
+                {
+                    var preview = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IPrintOperationPreview>((System.IntPtr)preview_, GISharp.Runtime.Transfer.None)!;
+                    var pageNr = (int)pageNr_;
+                    var ret = ((GISharp.Lib.Gtk.IPrintOperationPreviewImplementation)preview!).DoIsSelected(pageNr);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoIsSelected</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct*, int, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->IsSelected = &Callback;
+            }
         }
 
         /// <include file="PrintOperationPreviewIface.xmldoc" path="declaration/member[@name='_EndPreview']/*" />
@@ -255,6 +334,30 @@ GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview);
                 }
 
                 return unmanagedEndPreview;
+            }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_)
+            {
+                try
+                {
+                    var preview = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IPrintOperationPreview>((System.IntPtr)preview_, GISharp.Runtime.Transfer.None)!;
+                    ((GISharp.Lib.Gtk.IPrintOperationPreviewImplementation)preview!).DoEndPreview();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoEndPreview</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->EndPreview = &Callback;
             }
         }
 

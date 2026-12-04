@@ -843,8 +843,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Adjustment.xmldoc" path="declaration/member[@name='Adjustment.DoChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AdjustmentClass.UnmanagedChanged))]
-        protected virtual void DoChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AdjustmentClass.UnmanagedChanged), Marshal = typeof(AdjustmentClass.ChangedMarshal))]
+        protected internal virtual void DoChanged()
         {
             var adjustment_ = (GISharp.Lib.Gtk.Adjustment.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<AdjustmentClass.UnmanagedChanged>(_GType)!(adjustment_);
@@ -853,8 +853,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="Adjustment.xmldoc" path="declaration/member[@name='Adjustment.DoValueChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AdjustmentClass.UnmanagedValueChanged))]
-        protected virtual void DoValueChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(AdjustmentClass.UnmanagedValueChanged), Marshal = typeof(AdjustmentClass.ValueChangedMarshal))]
+        protected internal virtual void DoValueChanged()
         {
             var adjustment_ = (GISharp.Lib.Gtk.Adjustment.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<AdjustmentClass.UnmanagedValueChanged>(_GType)!(adjustment_);

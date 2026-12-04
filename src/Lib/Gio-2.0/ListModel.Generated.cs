@@ -64,17 +64,17 @@ namespace GISharp.Lib.Gio
     {
         /// <include file="ListModel.xmldoc" path="declaration/member[@name='IListModelImplementation.DoGetItem(uint)']/*" />
         [GISharp.Runtime.SinceAttribute("2.44")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ListModelInterface.UnmanagedGetItem))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ListModelInterface.UnmanagedGetItem), Marshal = typeof(ListModelInterface.GetItemMarshal))]
         GISharp.Lib.GObject.Object? DoGetItem(uint position);
 
         /// <include file="ListModel.xmldoc" path="declaration/member[@name='IListModelImplementation.DoGetItemType()']/*" />
         [GISharp.Runtime.SinceAttribute("2.44")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ListModelInterface.UnmanagedGetItemType))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ListModelInterface.UnmanagedGetItemType), Marshal = typeof(ListModelInterface.GetItemTypeMarshal))]
         GISharp.Runtime.GType DoGetItemType();
 
         /// <include file="ListModel.xmldoc" path="declaration/member[@name='IListModelImplementation.DoGetNItems()']/*" />
         [GISharp.Runtime.SinceAttribute("2.44")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ListModelInterface.UnmanagedGetNItems))]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ListModelInterface.UnmanagedGetNItems), Marshal = typeof(ListModelInterface.GetNItemsMarshal))]
         uint DoGetNItems();
     }
 

@@ -1789,8 +1789,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="ComboBox.xmldoc" path="declaration/member[@name='ComboBox.DoActivate()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ComboBoxClass.UnmanagedActivate))]
-        protected virtual void DoActivate()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ComboBoxClass.UnmanagedActivate), Marshal = typeof(ComboBoxClass.ActivateMarshal))]
+        protected internal virtual void DoActivate()
         {
             var comboBox_ = (GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ComboBoxClass.UnmanagedActivate>(_GType)!(comboBox_);
@@ -1799,8 +1799,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="ComboBox.xmldoc" path="declaration/member[@name='ComboBox.DoChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ComboBoxClass.UnmanagedChanged))]
-        protected virtual void DoChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ComboBoxClass.UnmanagedChanged), Marshal = typeof(ComboBoxClass.ChangedMarshal))]
+        protected internal virtual void DoChanged()
         {
             var comboBox_ = (GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ComboBoxClass.UnmanagedChanged>(_GType)!(comboBox_);
@@ -1809,8 +1809,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="ComboBox.xmldoc" path="declaration/member[@name='ComboBox.DoFormatEntryText(string)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ComboBoxClass.UnmanagedFormatEntryText))]
-        protected virtual string DoFormatEntryText(string path)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(ComboBoxClass.UnmanagedFormatEntryText), Marshal = typeof(ComboBoxClass.FormatEntryTextMarshal))]
+        protected internal virtual string DoFormatEntryText(string path)
         {
             System.ArgumentNullException.ThrowIfNull(path, nameof(path));
             var comboBox_ = (GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*)UnsafeHandle;

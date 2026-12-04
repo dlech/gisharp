@@ -5021,8 +5021,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoColumnsChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedColumnsChanged))]
-        protected virtual void DoColumnsChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedColumnsChanged), Marshal = typeof(TreeViewClass.ColumnsChangedMarshal))]
+        protected internal virtual void DoColumnsChanged()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedColumnsChanged>(_GType)!(treeView_);
@@ -5031,8 +5031,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoCursorChanged()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedCursorChanged))]
-        protected virtual void DoCursorChanged()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedCursorChanged), Marshal = typeof(TreeViewClass.CursorChangedMarshal))]
+        protected internal virtual void DoCursorChanged()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedCursorChanged>(_GType)!(treeView_);
@@ -5041,8 +5041,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoExpandCollapseCursorRow(bool,bool,bool)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedExpandCollapseCursorRow))]
-        protected virtual bool DoExpandCollapseCursorRow(bool logical, bool expand, bool openAll)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedExpandCollapseCursorRow), Marshal = typeof(TreeViewClass.ExpandCollapseCursorRowMarshal))]
+        protected internal virtual bool DoExpandCollapseCursorRow(bool logical, bool expand, bool openAll)
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var logical_ = GISharp.Runtime.BooleanExtensions.ToBoolean(logical);
@@ -5056,8 +5056,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoMoveCursor(GISharp.Lib.Gtk.MovementStep,int,bool,bool)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedMoveCursor))]
-        protected virtual bool DoMoveCursor(GISharp.Lib.Gtk.MovementStep step, int count, bool extend, bool modify)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedMoveCursor), Marshal = typeof(TreeViewClass.MoveCursorMarshal))]
+        protected internal virtual bool DoMoveCursor(GISharp.Lib.Gtk.MovementStep step, int count, bool extend, bool modify)
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var step_ = (GISharp.Lib.Gtk.MovementStep)step;
@@ -5074,8 +5074,8 @@ namespace GISharp.Lib.Gtk
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoRowActivated(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn?)']/*" />
         [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedRowActivated))]
-        protected virtual void DoRowActivated(GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeViewColumn? column)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedRowActivated), Marshal = typeof(TreeViewClass.RowActivatedMarshal))]
+        protected internal virtual void DoRowActivated(GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeViewColumn? column)
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
@@ -5088,8 +5088,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoRowCollapsed(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedRowCollapsed))]
-        protected virtual void DoRowCollapsed(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedRowCollapsed), Marshal = typeof(TreeViewClass.RowCollapsedMarshal))]
+        protected internal virtual void DoRowCollapsed(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
         {
             fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
             {
@@ -5103,8 +5103,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoRowExpanded(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedRowExpanded))]
-        protected virtual void DoRowExpanded(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedRowExpanded), Marshal = typeof(TreeViewClass.RowExpandedMarshal))]
+        protected internal virtual void DoRowExpanded(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
         {
             fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
             {
@@ -5118,8 +5118,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoSelectAll()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedSelectAll))]
-        protected virtual bool DoSelectAll()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedSelectAll), Marshal = typeof(TreeViewClass.SelectAllMarshal))]
+        protected internal virtual bool DoSelectAll()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedSelectAll>(_GType)!(treeView_);
@@ -5130,8 +5130,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoSelectCursorParent()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedSelectCursorParent))]
-        protected virtual bool DoSelectCursorParent()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedSelectCursorParent), Marshal = typeof(TreeViewClass.SelectCursorParentMarshal))]
+        protected internal virtual bool DoSelectCursorParent()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedSelectCursorParent>(_GType)!(treeView_);
@@ -5142,8 +5142,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoSelectCursorRow(bool)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedSelectCursorRow))]
-        protected virtual bool DoSelectCursorRow(bool startEditing)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedSelectCursorRow), Marshal = typeof(TreeViewClass.SelectCursorRowMarshal))]
+        protected internal virtual bool DoSelectCursorRow(bool startEditing)
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var startEditing_ = GISharp.Runtime.BooleanExtensions.ToBoolean(startEditing);
@@ -5155,8 +5155,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoStartInteractiveSearch()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedStartInteractiveSearch))]
-        protected virtual bool DoStartInteractiveSearch()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedStartInteractiveSearch), Marshal = typeof(TreeViewClass.StartInteractiveSearchMarshal))]
+        protected internal virtual bool DoStartInteractiveSearch()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedStartInteractiveSearch>(_GType)!(treeView_);
@@ -5167,8 +5167,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoTestCollapseRow(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedTestCollapseRow))]
-        protected virtual bool DoTestCollapseRow(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedTestCollapseRow), Marshal = typeof(TreeViewClass.TestCollapseRowMarshal))]
+        protected internal virtual bool DoTestCollapseRow(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
         {
             fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
             {
@@ -5184,8 +5184,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoTestExpandRow(GISharp.Lib.Gtk.TreeIter,GISharp.Lib.Gtk.TreePath)']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedTestExpandRow))]
-        protected virtual bool DoTestExpandRow(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedTestExpandRow), Marshal = typeof(TreeViewClass.TestExpandRowMarshal))]
+        protected internal virtual bool DoTestExpandRow(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path)
         {
             fixed (GISharp.Lib.Gtk.TreeIter* iter_ = &iter)
             {
@@ -5201,8 +5201,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoToggleCursorRow()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedToggleCursorRow))]
-        protected virtual bool DoToggleCursorRow()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedToggleCursorRow), Marshal = typeof(TreeViewClass.ToggleCursorRowMarshal))]
+        protected internal virtual bool DoToggleCursorRow()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedToggleCursorRow>(_GType)!(treeView_);
@@ -5213,8 +5213,8 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.DoUnselectAll()']/*" />
-        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedUnselectAll))]
-        protected virtual bool DoUnselectAll()
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedUnselectAll), Marshal = typeof(TreeViewClass.UnselectAllMarshal))]
+        protected internal virtual bool DoUnselectAll()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedUnselectAll>(_GType)!(treeView_);

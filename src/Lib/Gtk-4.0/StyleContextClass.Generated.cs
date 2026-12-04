@@ -81,6 +81,30 @@ GISharp.Lib.Gtk.StyleContext.UnmanagedStruct* context);
 
                 return unmanagedChanged;
             }
+
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.StyleContext.UnmanagedStruct* context_)
+            {
+                try
+                {
+                    var context = GISharp.Lib.Gtk.StyleContext.GetInstance<GISharp.Lib.Gtk.StyleContext>((System.IntPtr)context_, GISharp.Runtime.Transfer.None)!;
+                    context!.DoChanged();
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoChanged</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.StyleContext.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->Changed = &Callback;
+            }
         }
 
         /// <summary>
