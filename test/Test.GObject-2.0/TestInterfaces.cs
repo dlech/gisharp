@@ -40,7 +40,7 @@ namespace GISharp.Test
         static InitableIface()
         {
             var initOffset = (int)Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.Init));
-            RegisterVirtualMethod(initOffset, InitFactory.Create);
+            RegisterVirtualMethod<UnmanagedInit>(initOffset);
         }
 
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -60,35 +60,6 @@ namespace GISharp.Test
         );
 
         public delegate void Init(IntPtr cancellable);
-
-        public static class InitFactory
-        {
-            public static UnmanagedInit Create(MethodInfo methodInfo)
-            {
-                bool init(IntPtr initable_, IntPtr cancellable_, Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var initable = (IInitable)Object.GetInstance(initable_, Transfer.None)!;
-                        var doInit = methodInfo.CreateDelegate<Init>(initable);
-                        doInit(cancellable_);
-                        return true;
-                    }
-                    catch (Error.Exception ex)
-                    {
-                        Error.Propagate(error_, ex.Error);
-                    }
-                    catch (Exception ex)
-                    {
-                        // FIXME: we should convert managed exception to GError
-                        GMarshal.PushUnhandledException(ex);
-                    }
-                    return false;
-                }
-
-                return init;
-            }
-        }
 
         // (as the generated bindings' marshal classes: the callback, which
         // calls the method of the instance, and Override(), which the
@@ -241,16 +212,16 @@ namespace GISharp.Test
         {
             var networkChangedOffset = (int)
                 Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.NetworkChanged));
-            RegisterVirtualMethod(networkChangedOffset, NetworkChangedFactory.Create);
+            RegisterVirtualMethod<UnmanagedNetworkChanged>(networkChangedOffset);
             var canReachOffset = (int)
                 Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CanReach));
-            RegisterVirtualMethod(canReachOffset, CanReachFactory.Create);
+            RegisterVirtualMethod<UnmanagedCanReach>(canReachOffset);
             var canReachAsyncOffset = (int)
                 Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CanReachAsync));
-            RegisterVirtualMethod(canReachAsyncOffset, CanReachAsyncFactory.Create);
+            RegisterVirtualMethod<UnmanagedCanReachAsync>(canReachAsyncOffset);
             var canReachAsyncFinishOffset = (int)
                 Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.CanReachAsyncFinish));
-            RegisterVirtualMethod(canReachAsyncFinishOffset, CanReachAsyncFinishFactory.Create);
+            RegisterVirtualMethod<UnmanagedCanReachAsyncFinish>(canReachAsyncFinishOffset);
         }
 
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -270,28 +241,6 @@ namespace GISharp.Test
 
         public delegate void NetworkChanged(bool available);
 
-        public static class NetworkChangedFactory
-        {
-            public static UnmanagedNetworkChanged Create(MethodInfo methodInfo)
-            {
-                void networkChanged(IntPtr monitor_, bool available)
-                {
-                    try
-                    {
-                        var monitor = (INetworkMonitor)Object.GetInstance(monitor_, Transfer.None)!;
-                        var doNetworkChanged = methodInfo.CreateDelegate<NetworkChanged>(monitor);
-                        doNetworkChanged(available);
-                    }
-                    catch (Exception ex)
-                    {
-                        GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return networkChanged;
-            }
-        }
-
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate bool UnmanagedCanReach(
             IntPtr monitor,
@@ -301,40 +250,6 @@ namespace GISharp.Test
         );
 
         public delegate bool CanReach(IntPtr connectable, IntPtr cancellable);
-
-        public static class CanReachFactory
-        {
-            public static UnmanagedCanReach Create(MethodInfo methodInfo)
-            {
-                bool canReach(
-                    IntPtr monitor_,
-                    IntPtr connectable_,
-                    IntPtr cancellable_,
-                    Error.UnmanagedStruct** error_
-                )
-                {
-                    try
-                    {
-                        var monitor = (INetworkMonitor)Object.GetInstance(monitor_, Transfer.None)!;
-                        var doCanReach = methodInfo.CreateDelegate<CanReach>(monitor);
-                        var ret = doCanReach(connectable_, cancellable_);
-                        return ret;
-                    }
-                    catch (Error.Exception ex)
-                    {
-                        Error.Propagate(error_, ex.Error);
-                    }
-                    catch (Exception ex)
-                    {
-                        // FIXME: convert managed exception to GError
-                        GMarshal.PushUnhandledException(ex);
-                    }
-                    return false;
-                }
-
-                return canReach;
-            }
-        }
 
         public delegate Task<bool> CanReachAsync(IntPtr connectable, IntPtr cancellable);
 
@@ -347,78 +262,12 @@ namespace GISharp.Test
             IntPtr userData
         );
 
-        public static class CanReachAsyncFactory
-        {
-            public static UnmanagedCanReachAsync Create(MethodInfo methodInfo)
-            {
-                void canReachAsync(
-                    IntPtr monitor_,
-                    IntPtr connectable_,
-                    IntPtr cancellable_,
-                    UnmanagedAsyncReadyCallback callback_,
-                    IntPtr userData_
-                )
-                {
-                    try
-                    {
-                        var task_ = GTask.g_task_new(monitor_, cancellable_, callback_, userData_);
-                        var monitor = Object.GetInstance(monitor_, Transfer.None);
-                        var doCanReachAsync = methodInfo.CreateDelegate<CanReachAsync>(monitor);
-                        var task = doCanReachAsync(connectable_, cancellable_);
-                        task.ContinueWith(x =>
-                        {
-                            GTask.g_task_return_boolean(task_, x.Result.ToBoolean());
-                        });
-                    }
-                    catch (Exception ex)
-                    {
-                        GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return canReachAsync;
-            }
-        }
-
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate bool UnmanagedCanReachAsyncFinish(
             IntPtr monitor,
             IntPtr result,
             Error.UnmanagedStruct** error
         );
-
-        public static class CanReachAsyncFinishFactory
-        {
-            public static UnmanagedCanReachAsyncFinish Create(MethodInfo methodInfo)
-            {
-                static bool canReachAsyncFinish(
-                    IntPtr monitor_,
-                    IntPtr result_,
-                    Error.UnmanagedStruct** error_
-                )
-                {
-                    try
-                    {
-                        var monitor = (INetworkMonitor)Object.GetInstance(monitor_, Transfer.None)!;
-                        var result = Object.GetInstance<GTask>(result_, Transfer.None)!;
-                        return result.PropagateBoolean();
-                    }
-                    catch (Error.Exception ex)
-                    {
-                        Error.Propagate(error_, ex.Error);
-                    }
-                    catch (Exception ex)
-                    {
-                        // FIXME: convert managed exception to GError
-                        GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default;
-                }
-
-                return canReachAsyncFinish;
-            }
-        }
 
         public static class NetworkChangedMarshal
         {
@@ -752,13 +601,13 @@ namespace GISharp.Test
         {
             var getUserDataOffset = (int)
                 Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetUserData));
-            RegisterVirtualMethod(getUserDataOffset, GetUserDataFactory.Create);
+            RegisterVirtualMethod<UnmanagedGetUserData>(getUserDataOffset);
             var getSourceObjectOffset = (int)
                 Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.GetSourceObject));
-            RegisterVirtualMethod(getSourceObjectOffset, GetSourceObjectFactory.Create);
+            RegisterVirtualMethod<UnmanagedGetSourceObject>(getSourceObjectOffset);
             var isTaggedOffset = (int)
                 Marshal.OffsetOf<UnmanagedStruct>(nameof(UnmanagedStruct.IsTagged));
-            RegisterVirtualMethod(isTaggedOffset, IsTaggedFactory.Create);
+            RegisterVirtualMethod<UnmanagedIsTagged>(isTaggedOffset);
         }
 
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -837,88 +686,15 @@ namespace GISharp.Test
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate IntPtr UnmanagedGetUserData(IntPtr res);
 
-        public static class GetUserDataFactory
-        {
-            public static UnmanagedGetUserData Create(MethodInfo methodInfo)
-            {
-                IntPtr getUserData(IntPtr res_)
-                {
-                    try
-                    {
-                        var res = Object.GetInstance(res_, Transfer.None);
-                        var doGetUserData = methodInfo.CreateDelegate<GetUserData>(res);
-                        var ret = doGetUserData();
-                        return ret;
-                    }
-                    catch (Exception ex)
-                    {
-                        GMarshal.PushUnhandledException(ex);
-                    }
-                    return default;
-                }
-
-                return getUserData;
-            }
-        }
-
         public delegate Object GetSourceObject();
 
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate IntPtr UnmanagedGetSourceObject(IntPtr res);
 
-        public static class GetSourceObjectFactory
-        {
-            public static UnmanagedGetSourceObject Create(MethodInfo methodInfo)
-            {
-                IntPtr getSourceObject(IntPtr res_)
-                {
-                    try
-                    {
-                        var res = Object.GetInstance(res_, Transfer.None);
-                        var doGetSourceObject = methodInfo.CreateDelegate<GetSourceObject>(res);
-                        var ret = doGetSourceObject();
-                        var ret_ = ret?.Take() ?? IntPtr.Zero;
-                        return ret_;
-                    }
-                    catch (Exception ex)
-                    {
-                        GMarshal.PushUnhandledException(ex);
-                    }
-                    return default;
-                }
-
-                return getSourceObject;
-            }
-        }
-
         public delegate bool IsTagged(IntPtr sourceTag);
 
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate bool UnmanagedIsTagged(IntPtr res, IntPtr sourceTag);
-
-        public static class IsTaggedFactory
-        {
-            public static UnmanagedIsTagged Create(MethodInfo methodInfo)
-            {
-                bool isTagged(IntPtr res_, IntPtr sourceTag_)
-                {
-                    try
-                    {
-                        var res = Object.GetInstance(res_, Transfer.None);
-                        var doIsTagged = methodInfo.CreateDelegate<IsTagged>(res);
-                        var ret = doIsTagged(sourceTag_);
-                        return ret;
-                    }
-                    catch (Exception ex)
-                    {
-                        GMarshal.PushUnhandledException(ex);
-                    }
-                    return default;
-                }
-
-                return isTagged;
-            }
-        }
     }
 
     [GType("GTask", IsProxyForUnmanagedType = true)]

@@ -165,8 +165,8 @@ namespace GISharp.CodeGen.Syntax
         static ExpressionSyntax GetRegisterVirtualFunctionExpression(this Field field)
         {
             var offset = field.ManagedName.ToCamelCase() + "Offset";
-            var marshal = field.Callback.ManagedName + "Marshal";
-            var expression = $"RegisterVirtualMethod({offset}, {marshal}.Create)";
+            var expression =
+                $"RegisterVirtualMethod<Unmanaged{field.Callback.ManagedName}>({offset})";
             return ParseExpression(expression);
         }
 

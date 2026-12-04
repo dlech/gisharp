@@ -13,24 +13,11 @@ namespace GISharp.Lib.GObject
 {
     unsafe partial class TypeClass
     {
-        sealed class VirtualMethodInfo
-        {
-            public readonly int Offset;
-            public readonly Func<MethodInfo, Delegate> Create;
-            public readonly Dictionary<IntPtr, Delegate> Overloads = new();
-
-            public VirtualMethodInfo(int offset, Func<MethodInfo, Delegate> create)
-            {
-                Offset = offset;
-                Create = create;
-            }
-        }
-
         /// <summary>
         /// A dictionary mapping virtual method delegate types to their offsets
         /// in Struct.
         /// </summary>
-        static readonly Dictionary<Type, VirtualMethodInfo> virtualMethods = new();
+        static readonly Dictionary<Type, int> virtualMethods = new();
 
         /// <summary>
         /// Gets the GType of this type.
@@ -99,23 +86,31 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Registers a virtual method
+        /// Registers a virtual method, of its unmanaged delegate type
+        /// <typeparamref name="T"/>, for <see cref="GetUnmanagedVirtualMethod{T}(GType)"/>
         /// </summary>
         /// <param name="offset">
         /// The offset to the virtual function pointer in <see cref="UnmanagedStruct"/>
         /// </param>
-        /// <param name="create">
-        /// The unmanged delegate factory create method
+        protected internal static void RegisterVirtualMethod<T>(int offset)
+            where T : Delegate
+        {
+            virtualMethods.Add(typeof(T), offset);
+        }
+
+        /// <summary>
+        /// Registers a virtual method (<paramref name="create"/> is not
+        /// used)
+        /// </summary>
+        /// <param name="offset">
+        /// The offset to the virtual function pointer in <see cref="UnmanagedStruct"/>
         /// </param>
+        /// <param name="create">not used</param>
         protected internal static void RegisterVirtualMethod<T>(
             int offset,
             Func<MethodInfo, T> create
         )
-            where T : Delegate
-        {
-            var info = new VirtualMethodInfo(offset, create);
-            virtualMethods.Add(typeof(T), info);
-        }
+            where T : Delegate => RegisterVirtualMethod<T>(offset);
 
         /// <summary>
         /// Gets a delegate for the unmanaged virtual function pointer.
@@ -127,8 +122,7 @@ namespace GISharp.Lib.GObject
             GMarshal.PopUnhandledException();
             try
             {
-                var info = virtualMethods[typeof(T)];
-                var ptr = Marshal.ReadIntPtr((IntPtr)class_, info.Offset);
+                var ptr = Marshal.ReadIntPtr((IntPtr)class_, virtualMethods[typeof(T)]);
                 if (ptr == IntPtr.Zero)
                 {
                     return default;

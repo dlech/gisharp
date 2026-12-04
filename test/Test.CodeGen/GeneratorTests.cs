@@ -235,6 +235,39 @@ namespace GISharp.Test.CodeGen
                           <parameter name="len" transfer-ownership="none"><type name="gint" c:type="gint"/></parameter>
                         </parameters>
                       </virtual-method>
+                      <!-- (the virtual methods of the fields of PaintableInterface
+                           whose parameters are passed by reference, which
+                           the marshal class's Callback reads and writes) -->
+                      <virtual-method name="expand">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                          <parameter name="expand_p" transfer-ownership="none"><type name="gboolean" c:type="gboolean*"/></parameter>
+                        </parameters>
+                      </virtual-method>
+                      <virtual-method name="get_point">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                          <parameter name="point" direction="out" caller-allocates="1" transfer-ownership="none"><type name="Point" c:type="TestPoint*"/></parameter>
+                        </parameters>
+                      </virtual-method>
+                      <virtual-method name="insert">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                          <parameter name="position" direction="inout" caller-allocates="0" transfer-ownership="full"><type name="gint" c:type="int*"/></parameter>
+                          <parameter name="value" direction="out" caller-allocates="0" transfer-ownership="full"><type name="gdouble" c:type="double*"/></parameter>
+                        </parameters>
+                      </virtual-method>
+                      <virtual-method name="query">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="paintable" transfer-ownership="none"><type name="Paintable" c:type="TestPaintable*"/></instance-parameter>
+                          <parameter name="enabled" direction="out" caller-allocates="0" transfer-ownership="full"><type name="gboolean" c:type="gboolean*"/></parameter>
+                          <parameter name="ch" direction="out" caller-allocates="0" transfer-ownership="full"><type name="gunichar" c:type="gunichar*"/></parameter>
+                        </parameters>
+                      </virtual-method>
                       <glib:signal name="typed" when="last">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
@@ -1372,7 +1405,12 @@ namespace GISharp.Test.CodeGen
             // NUL for -1), without the length
             var record = (Record)ns.AllTypes.Single(x => x.GirName == "PaintableInterface");
             var marshal = strip(Normalize(record.GetGTypeStructClassMembers()));
-            Assert.That(marshal, Does.Contain(strip("public delegate void _Label(string text);")));
+            Assert.That(marshal, Does.Not.Contain("MethodInfo"));
+            Assert.That(marshal, Does.Not.Contain("_Label"));
+            Assert.That(
+                marshal,
+                Does.Contain(strip("RegisterVirtualMethod<UnmanagedLabel>(labelOffset);"))
+            );
             Assert.That(
                 marshal,
                 Does.Contain(
@@ -1381,12 +1419,11 @@ namespace GISharp.Test.CodeGen
                     )
                 )
             );
-            Assert.That(marshal, Does.Contain(strip("doLabel(text);")));
+            Assert.That(marshal, Does.Contain(strip(".DoLabel(text);")));
             var paintable = (Interface)ns.AllTypes.Single(x => x.GirName == "Paintable");
             var iface = strip(Normalize(paintable.GetImplementationInterfaceMembers()));
             Assert.That(iface, Does.Contain(strip("void DoLabel(string text);")));
             // (also of the field, whose parameters have other names)
-            Assert.That(marshal, Does.Contain(strip("public delegate void _Caption(string str);")));
             Assert.That(iface, Does.Contain(strip("void DoCaption(string text);")));
             // a callback that managed code calls (from a pointer), which gets
             // the length in bytes of the string
@@ -1570,6 +1607,10 @@ namespace GISharp.Test.CodeGen
             Assert.That(getPoint.IsNotGenerated(), Is.True);
             // and it is not registered
             Assert.That(members, Does.Not.Contain("GetPointMarshal"));
+            Assert.That(members, Does.Not.Contain("RegisterVirtualMethod<UnmanagedGetPoint>"));
+            Assert.That(members, Does.Not.Contain("UnmanagedGetPoint("));
+            Assert.That(members, Does.Contain("UnmanagedInsert("));
+            Assert.That(members, Does.Contain("RegisterVirtualMethod<UnmanagedInsert>"));
         }
 
         [Test]
@@ -1759,7 +1800,10 @@ namespace GISharp.Test.CodeGen
                 members,
                 Does.Contain("var position = position_ is null ? default(int) : (int)(*position_);")
             );
-            Assert.That(members, Does.Match(@"doInsert\(ref position,\s+out\s+var\s+value\s*\);"));
+            Assert.That(
+                members,
+                Does.Match(@"\.DoInsert\(ref position,\s+out\s+var\s+value\s*\);")
+            );
             Assert.That(members, Does.Contain("*position_ = (int)position;"));
             // out: written after
             Assert.That(members, Does.Contain("*value_ = (double)value;"));

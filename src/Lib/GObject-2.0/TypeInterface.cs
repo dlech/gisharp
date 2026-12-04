@@ -10,19 +10,29 @@ namespace GISharp.Lib.GObject
     unsafe partial class TypeInterface
     {
         /// <summary>
-        /// Registers a virtual method
+        /// Registers a virtual method, of its unmanaged delegate type
+        /// <typeparamref name="T"/>, for
+        /// <see cref="TypeClass.GetUnmanagedVirtualMethod{T}(GType)"/>
         /// </summary>
         /// <param name="offset">
         /// The offset to the virtual function pointer in <see cref="UnmanagedStruct"/>
         /// </param>
-        /// <param name="create">
-        /// The unmanged delegate factory create method
-        /// </param>
-        protected static void RegisterVirtualMethod<T>(int offset, Func<MethodInfo, T> create)
+        protected static void RegisterVirtualMethod<T>(int offset)
             where T : Delegate
         {
-            TypeClass.RegisterVirtualMethod(offset, create);
+            TypeClass.RegisterVirtualMethod<T>(offset);
         }
+
+        /// <summary>
+        /// Registers a virtual method (<paramref name="create"/> is not
+        /// used)
+        /// </summary>
+        /// <param name="offset">
+        /// The offset to the virtual function pointer in <see cref="UnmanagedStruct"/>
+        /// </param>
+        /// <param name="create">not used</param>
+        protected static void RegisterVirtualMethod<T>(int offset, Func<MethodInfo, T> create)
+            where T : Delegate => TypeClass.RegisterVirtualMethod<T>(offset);
 
         /// <summary>
         /// Gets the instance type

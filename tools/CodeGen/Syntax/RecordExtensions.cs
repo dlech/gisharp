@@ -190,18 +190,24 @@ namespace GISharp.CodeGen.Syntax
                         instanceType is Interface
                             ? instanceType.GetManagedType() + "Implementation"
                             : null;
-                    delegates = delegates
-                        .Add(f.Callback.GetManagedDeclaration($"_{f.Callback.ManagedName}"))
-                        .Add(f.Callback.GetUnmanagedDeclaration())
-                        .Add(
-                            f.Callback.GetDelegateMarshalDeclaration()
-                                .WithMembers(
-                                    f.Callback.GetVirtualMethodDelegateMarshalMembers(
-                                        method,
-                                        implementationType
-                                    )
+                    // (the marshal class of the [GVirtualMethod] of the
+                    // method, first: if it can't be generated, neither is the
+                    // unmanaged delegate type)
+                    var marshal = method is null
+                        ? null
+                        : f
+                            .Callback.GetDelegateMarshalDeclaration()
+                            .WithMembers(
+                                f.Callback.GetVirtualMethodDelegateMarshalMembers(
+                                    method,
+                                    implementationType
                                 )
-                        );
+                            );
+                    delegates = delegates.Add(f.Callback.GetUnmanagedDeclaration());
+                    if (marshal is not null)
+                    {
+                        delegates = delegates.Add(marshal);
+                    }
                 }
                 catch (Exception ex)
                 {

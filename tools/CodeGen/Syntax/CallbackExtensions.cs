@@ -123,11 +123,10 @@ namespace GISharp.CodeGen.Syntax
                 );
         }
 
-        // (of a call of the method by a delegate from methodInfo, or, with
-        // target, of a call of target, e.g. "provider.DoContentChanged")
+        // (of a call of target, e.g. "provider.DoContentChanged")
         static IEnumerable<StatementSyntax> GetVirtualMethodStatements(
             this Callback callback,
-            string target = null
+            string target
         )
         {
             // e.g. the GValue of GdkContentProviderClass.get_value(), which the
@@ -156,18 +155,7 @@ namespace GISharp.CodeGen.Syntax
                 tryStatement = tryStatement.AddBlockStatements(marshalStatements.ToArray());
             }
 
-            var invokeMethod = target ?? $"do{callback.ManagedName}";
-            if (target is null)
-            {
-                var getDelegate = string.Format(
-                    "var {0} = (_{1})methodInfo.CreateDelegate(typeof(_{1}), {2})",
-                    invokeMethod,
-                    callback.ManagedName,
-                    callback.ManagedParameters.First().ManagedName
-                );
-                var getDelegateStatement = ExpressionStatement(ParseExpression(getDelegate));
-                tryStatement = tryStatement.AddBlockStatements(getDelegateStatement);
-            }
+            var invokeMethod = target;
 
             var returnsValue =
                 !callback.ReturnValue.IsSkip && callback.ReturnValue.Type.GirName != "none";
@@ -569,7 +557,7 @@ namespace GISharp.CodeGen.Syntax
         /// <param name="callback">The callback of the field</param>
         /// <param name="method">
         /// The managed method that the virtual method calls, e.g.
-        /// "DoContentChanged", or null if there is none
+        /// "DoContentChanged"
         /// </param>
         /// <param name="implementationType">
         /// For an interface, its implementation interface, which declares the
@@ -578,16 +566,11 @@ namespace GISharp.CodeGen.Syntax
         /// </param>
         public static SyntaxList<MemberDeclarationSyntax> GetVirtualMethodDelegateMarshalMembers(
             this Callback callback,
-            string method = null,
+            string method,
             string implementationType = null
         )
         {
-            var list = List<MemberDeclarationSyntax>()
-                .Add(callback.GetVirtualMethodDelegateMarshalToPointerMethod());
-            if (method is null)
-            {
-                return list;
-            }
+            var list = List<MemberDeclarationSyntax>();
             var instance = callback.ManagedParameters.First().ManagedName;
             // (the instance of a call of a virtual method is never null,
             // though GIR may annotate the parameter as nullable)
@@ -654,47 +637,6 @@ namespace GISharp.CodeGen.Syntax
                     )
                 );
             return list.Add(callbackMethod).Add(overrideMethod);
-        }
-
-        static MethodDeclarationSyntax GetVirtualMethodDelegateMarshalToPointerMethod(
-            this Callback callback
-        )
-        {
-            var type = ParseTypeName($"Unmanaged{callback.ManagedName}");
-            var methodInfoParam = Parameter(ParseToken("methodInfo"))
-                .WithType(ParseTypeName("System.Reflection.MethodInfo"));
-            return MethodDeclaration(type, "Create")
-                .AddModifiers(Token(PublicKeyword), Token(StaticKeyword))
-                .AddParameterListParameters(methodInfoParam)
-                .WithBody(Block(callback.GetUnmanagedDelegateCreateStatements()))
-                .WithLeadingTrivia(
-                    ParseLeadingTrivia(
-                        @"/// <summary>
-                /// Creates an unmanaged delegate from a managed delegate.
-                /// </summary>
-                "
-                    )
-                );
-        }
-
-        static IEnumerable<StatementSyntax> GetUnmanagedDelegateCreateStatements(
-            this Callback callback
-        )
-        {
-            var returnType = ParseTypeName(callback.ReturnValue.Type.GetUnmanagedType());
-            var identifier = $"unmanaged{callback.ManagedName.ToPascalCase()}";
-            yield return LocalFunctionStatement(returnType, identifier)
-                .WithParameterList(callback.Parameters.GetParameterList())
-                .WithBody(
-                    Block(
-                        callback
-                            .GetVirtualMethodStatements()
-                            // HACK: roslyn doesn't put newlines in local function blocks for some reason
-                            .Select(x => x.WithTrailingTrivia(EndOfLine("\n")))
-                    )
-                );
-
-            yield return ReturnStatement(ParseExpression(identifier));
         }
 
         /// <summary>
@@ -1008,7 +950,7 @@ namespace GISharp.CodeGen.Syntax
             string name = null
         )
         {
-            var fieldPrefix = callback.ParentNode is Field ? "_" : "";
+            var fieldPrefix = callback.ParentNode is Field ? "Unmanaged" : "";
             var comments =
                 $@"/// <summary>
 /// Class for marshalling <see cref=""{fieldPrefix}{name ?? callback.ManagedName}""/> methods.
