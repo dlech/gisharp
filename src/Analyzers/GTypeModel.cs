@@ -197,6 +197,26 @@ namespace GISharp.Analyzers
             return null;
         }
 
+        // the nearest parent with [GType], of a subclass of Object without
+        // [GType] of its own, if its [GType] is one defined in C# (named or
+        // not): the runtime registers such a subclass only by its own
+        // [GType] (GI1101)
+        internal static INamedTypeSymbol? CSharpGTypeParent(ITypeSymbol type)
+        {
+            if (AttributeOf(type, GTypeAttribute) is not null || !IsObject(type))
+            {
+                return null;
+            }
+            for (var t = type.BaseType; t is not null; t = t.BaseType)
+            {
+                if (AttributeOf(t, GTypeAttribute) is AttributeData attribute)
+                {
+                    return IsProxy(attribute) ? null : t;
+                }
+            }
+            return null;
+        }
+
         // (that the runtime registers as a class defined in C#)
         internal static bool IsRegisteredInCSharp(ITypeSymbol type) =>
             IsDefinedInCSharp(type) || InheritedGType(type) is not null;

@@ -796,6 +796,8 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestGeneric()
         {
+            // (an error: the runtime registers a class defined in C# only by
+            // its generated code)
             var (source, diagnostics) = Run(
                 """
                 using GISharp.Runtime;
@@ -815,7 +817,41 @@ namespace GISharp.Test.Analyzers
                 ),
                 Is.EquivalentTo(new[] { ("GI1005", "Inner") })
             );
+            Assert.That(
+                diagnostics.Select(x => x.Severity),
+                Is.All.EqualTo(DiagnosticSeverity.Error)
+            );
             Assert.That(source, Is.Empty);
+        }
+
+        [Test]
+        public void TestGenericParent()
+        {
+            // (an error too: of a generic parent without a constructor that
+            // the generated ones can call)
+            var (_, diagnostics) = Run(
+                """
+                using System;
+                using GISharp.Runtime;
+
+                class G<T> : GISharp.Lib.GObject.Object
+                {
+                    public G(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                }
+
+                [GType]
+                sealed partial class S : G<int>
+                {
+                }
+                """
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.Id.StartsWith("GI", StringComparison.Ordinal))
+                    .Select(x => (x.Id, x.Severity)),
+                Is.EquivalentTo(new[] { ("GI1005", DiagnosticSeverity.Error) }),
+                string.Join("\n", diagnostics.Select(x => x.ToString()))
+            );
         }
 
         [Test]

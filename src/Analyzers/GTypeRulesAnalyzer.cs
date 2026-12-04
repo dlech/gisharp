@@ -33,6 +33,28 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        // (GI1101 of a subclass of a class defined in C#, which inherits its
+        // [GType])
+        internal static readonly DiagnosticDescriptor NoGTypeInherited = new(
+            "GI1101",
+            "A subclass of Object with constructors, properties or signals needs [GType]",
+            "'{0}' has [GType] only by inheriting that of '{1}': the runtime registers a class defined in C# only by its own [GType], with the code generated for it; add [GType] (and make it, and any class that it is nested in, partial)",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1101 of such a class that is generic, which can't have [GType],
+        // GI1005)
+        internal static readonly DiagnosticDescriptor NoGTypeInheritedGeneric = new(
+            "GI1101",
+            "A subclass of Object with constructors, properties or signals needs [GType]",
+            "'{0}' is a subclass of '{1}', which is defined in C#, but is generic, or nested in a generic class: the runtime registers a class defined in C# only by its own [GType], with the code generated for it, which a generic class can't have",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor WrongBaseConstructor = new(
             "GI1102",
             "A constructor of a class defined in C# must chain to base(PropertyValues)",
@@ -450,6 +472,8 @@ namespace GISharp.Analyzers
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } =
         [
             NoGType,
+            NoGTypeInherited,
+            NoGTypeInheritedGeneric,
             WrongBaseConstructor,
             NotChainedToGenerated,
             ChainedToHandleConstructor,
@@ -619,6 +643,22 @@ namespace GISharp.Analyzers
             {
                 if (type.TypeKind != TypeKind.Class || !GTypeModel.IsObject(type))
                 {
+                    return;
+                }
+                // (a subclass of a class defined in C#, which the runtime
+                // registers by its own [GType] only: the rest is moot)
+                if (GTypeModel.CSharpGTypeParent(type) is INamedTypeSymbol parent)
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            GTypeClassGenerator.IsGeneric(type)
+                                ? NoGTypeInheritedGeneric
+                                : NoGTypeInherited,
+                            type.Locations[0],
+                            type.Name,
+                            parent.Name
+                        )
+                    );
                     return;
                 }
                 // (registered by the [GType] of a parent: Object(PropertyValues)
@@ -1321,7 +1361,11 @@ namespace GISharp.Analyzers
                 return;
             }
             var attribute = GTypeModel.AttributeOf(type, GTypeModel.GTypeAttribute);
-            if (attribute is not null && GTypeModel.IsProxy(attribute))
+            if (
+                attribute is not null && GTypeModel.IsProxy(attribute)
+                // (GI1101 of the class)
+                || GTypeModel.CSharpGTypeParent(type) is not null
+            )
             {
                 return;
             }
@@ -1774,9 +1818,10 @@ namespace GISharp.Analyzers
             {
                 return;
             }
-            if (!GTypeModel.IsRegisteredInCSharp(method.ContainingType))
+            if (!GTypeModel.IsDefinedInCSharp(method.ContainingType))
             {
-                // (GLib calls the overrides of a class defined in C# only)
+                // (GLib calls the overrides of a class defined in C# only; one
+                // with only an inherited [GType] gets GI1101 instead)
                 return;
             }
             var root = method.OverriddenMethod;
@@ -2362,7 +2407,8 @@ namespace GISharp.Analyzers
                 property.IsStatic
                 || property.IsIndexer
                 || !GTypeModel.IsObject(type)
-                || !GTypeModel.IsRegisteredInCSharp(type)
+                // (of a class with only an inherited [GType]: GI1101 instead)
+                || !GTypeModel.IsDefinedInCSharp(type)
             )
             {
                 return null;

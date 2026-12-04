@@ -138,7 +138,8 @@ namespace GISharp.Test.Analyzers
                         public virtual int P { get; set; }
                     }
 
-                    // (registered by the [GType] of I, inherited)
+                    // (only by the [GType] of I, inherited: the runtime
+                    // registers a class by its own [GType] only)
                     class J : I
                     {
                         public override int P { get; set; }
@@ -159,7 +160,7 @@ namespace GISharp.Test.Analyzers
                 diagnostics
                     .Where(x => x.StartsWith("GI1101", StringComparison.Ordinal))
                     .Select(x => x.Split('\'')[1]),
-                Is.EquivalentTo(new[] { "A", "B", "D", "E", "F", "G", "K", "L" }),
+                Is.EquivalentTo(new[] { "A", "B", "D", "E", "F", "G", "J", "K", "L" }),
                 string.Join("\n", diagnostics)
             );
         }
@@ -505,7 +506,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "InheritedOwnHandle",
@@ -517,14 +518,14 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
-            ["InheritedImplicit", "sealed class Cls : Parent2 { }", "wraps, add [GType]"],
-            ["InheritedAbstractImplicit", "abstract class Cls : Parent2 { }", "wraps"],
+            ["InheritedImplicit", "sealed class Cls : Parent2 { }", null],
+            ["InheritedAbstractImplicit", "abstract class Cls : Parent2 { }", null],
             [
                 "InheritedPrimary",
                 "sealed class Cls(IntPtr handle) : Parent(handle, Transfer.None) { }",
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "InheritedProtected",
@@ -536,7 +537,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                null,
             ],
             [
                 "InheritedAbstractPublic",
@@ -548,7 +549,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                null,
             ],
             [
                 "InheritedGeneric",
@@ -560,7 +561,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "InheritedUnregistrable",
@@ -651,7 +652,7 @@ namespace GISharp.Test.Analyzers
             [
                 "InheritedAbstractPrimary",
                 "abstract class Cls(IntPtr handle) : Parent(handle, Transfer.None) { }",
-                "wraps",
+                null,
             ],
             [
                 "InheritedProtectedOwnHandle",
@@ -663,7 +664,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                null,
             ],
             [
                 "InheritedProtectedInternal",
@@ -675,7 +676,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "InheritedPrivate",
@@ -689,7 +690,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "InheritedAbstractHandleAndMore",
@@ -701,7 +702,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                null,
             ],
             [
                 "UnderProxy",
@@ -736,7 +737,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "OwnPrimaryArguments",
@@ -769,7 +770,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                null,
             ],
             [
                 "InheritedSealedProtected",
@@ -781,7 +782,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "InheritedOfInherited",
@@ -798,7 +799,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "OwnOfCommaArgument",
@@ -869,7 +870,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps",
+                null,
             ],
             [
                 "InheritedInternal",
@@ -881,7 +882,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
                 }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "PartialConstructor",
@@ -994,7 +995,7 @@ namespace GISharp.Test.Analyzers
                 """
                 class Cls : Parent2 { }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "OfMidOfUnregistrable",
@@ -1107,7 +1108,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(int x) : base(IntPtr.Zero, Transfer.None) { }
                 }
                 """,
-                "wraps, add [GType]",
+                null,
             ],
             [
                 "UnderNamed",
@@ -1196,7 +1197,71 @@ namespace GISharp.Test.Analyzers
                 Is.EquivalentTo(expected?.Split("; ") ?? []),
                 row + "\n" + string.Join("\n", diagnostics)
             );
+            // (a class registered by a parent's [GType] only gets GI1101 of
+            // its own instead: the runtime registers a class by its own
+            // [GType] only)
+            Assert.That(
+                diagnostics.Count(x =>
+                    x.StartsWith(
+                        "GI1101: 'Cls' has [GType] only by inheriting",
+                        StringComparison.Ordinal
+                    )
+                    || x.StartsWith(
+                        // (of a generic class: a parent's name, not Object)
+                        "GI1101: 'Cls' is a subclass of '",
+                        StringComparison.Ordinal
+                    )
+                ),
+                Is.EqualTo(inheritedOnly.Contains(row) ? 1 : 0),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
         }
+
+        // (the rows of a class registered by a parent's [GType] only, which
+        // get GI1101 of their own, and no GI1102)
+        static readonly string[] inheritedOnly =
+        [
+            "InheritedHandleAndMore",
+            "InheritedOwnHandle",
+            "InheritedImplicit",
+            "InheritedAbstractImplicit",
+            "InheritedPrimary",
+            "InheritedProtected",
+            "InheritedAbstractPublic",
+            "InheritedGeneric",
+            "InheritedAbstractPrimary",
+            "InheritedProtectedOwnHandle",
+            "InheritedProtectedInternal",
+            "InheritedPrivate",
+            "InheritedAbstractHandleAndMore",
+            "InheritedNoInitializer",
+            "InheritedPrivateProtected",
+            "InheritedSealedProtected",
+            "InheritedOfInherited",
+            "InheritedProtectedByThis",
+            "InheritedInternal",
+            "InheritedNotSealedImplicit",
+            "InheritedWithoutHandleConstructor",
+            "InheritedValues",
+            "InheritedParentCreating",
+            "InheritedOwnCreating",
+            "InheritedUnregistrable",
+            "InheritedPrimaryImplicit",
+            "InheritedThisToPrimary",
+            "InheritedThisToProtected",
+            "InheritedPrimaryExplicit",
+            "InheritedParentHandleAndMoreCreating",
+            "InheritedAbstract",
+            "InheritedWrapping",
+            "InheritedUnregistrableImplicit",
+            "InheritedOfCommaArgument",
+            "InheritedNestedInUnregistrable",
+            "InheritedOfUnregistrableParent",
+            "InheritedOfPointerArgument",
+            "InheritedOfFunctionPointerArgument",
+            "UnderNamed",
+            "InheritedCreating",
+        ];
 
         // GI1102 of the constructor for a handle, (IntPtr, Transfer), of a
         // class registered in C# ('Cls', with [GType] or registered by a
@@ -1298,7 +1363,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
                 }
                 """,
-                "handle",
+                null,
             ],
             [
                 "InheritedParentCreating",
@@ -1308,7 +1373,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base() { }
                 }
                 """,
-                "handle",
+                null,
             ],
             [
                 "InheritedOwnCreating",
@@ -1320,7 +1385,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : this(1) { }
                 }
                 """,
-                "handle",
+                null,
             ],
             [
                 "Unregistrable",
@@ -1404,7 +1469,7 @@ namespace GISharp.Test.Analyzers
                     public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
                 }
                 """,
-                "handle",
+                null,
             ],
             [
                 "InheritedThisToPrimary",
@@ -1416,7 +1481,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : this(1) { }
                 }
                 """,
-                "handle",
+                null,
             ],
             [
                 "ThisToPrimary",
@@ -1454,7 +1519,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : this(1) { }
                 }
                 """,
-                "handle",
+                null,
             ],
             [
                 "InheritedPrimaryExplicit",
@@ -1464,7 +1529,7 @@ namespace GISharp.Test.Analyzers
                     public bool Owned => ptr != IntPtr.Zero && own == Transfer.Full;
                 }
                 """,
-                "handle",
+                null,
             ],
             [
                 "InheritedParentWithoutHandle",
@@ -1524,7 +1589,7 @@ namespace GISharp.Test.Analyzers
                     public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership, 0) { }
                 }
                 """,
-                "handle",
+                null,
             ],
             [
                 "ThisToPrimaryImplicitBase",
@@ -1758,7 +1823,7 @@ namespace GISharp.Test.Analyzers
                     protected Cls(IntPtr handle, Transfer ownership) : base(PropertyValues.Empty) { }
                 }
                 """,
-                "handle",
+                null,
             ],
             [
                 "PrimaryOnAnotherPart",
@@ -1828,12 +1893,11 @@ namespace GISharp.Test.Analyzers
                 diagnostics.Count(x => x.StartsWith("GI1101", StringComparison.Ordinal)),
                 Is.EqualTo(
                     row
-                        is "InheritedOwnCreating"
-                            or "UnderNamed"
-                            or "InheritedThisToPrimary"
+                        is "UnderNamed"
                             or "InheritedParentWithoutHandle"
                             or "InheritedPrimaryParentWithoutHandle"
                             or "InheritedThisParentWithoutHandle"
+                    || inheritedOnly.Contains(row)
                         ? 1
                         : 0
                 ),
@@ -2578,7 +2642,9 @@ namespace GISharp.Test.Analyzers
             [
                 "InheritsRegistered",
                 "[GType] partial class N : Object { } class A : N { public A(IntPtr handle, Transfer ownership) : base(handle, ownership) { } protected override void DoDispose() { } }",
-                new[] { "A.DoDispose: should" },
+                // (A gets GI1101 instead: the runtime registers a class by
+                // its own [GType] only)
+                Array.Empty<string>(),
             ],
             [
                 "ProxyParent",
@@ -2688,8 +2754,7 @@ namespace GISharp.Test.Analyzers
                 """,
                 new string[]
                 {
-                    "GI1101: 'K' is a subclass of Object without [GType] of its own, which a class defined in C# needs, for its constructors and its [GProperty] and [GSignal] members; add [GType]",
-                    "GI1201: 'Q' has [GProperty], but it is static: a GObject property is a public instance property, not an indexer, or an explicit implementation of an interface's property (the runtime doesn't register a property that is not public, and can't get or set a static one or an indexer)",
+                    "GI1101: 'K' has [GType] only by inheriting that of 'B': the runtime registers a class defined in C# only by its own [GType], with the code generated for it; add [GType] (and make it, and any class that it is nested in, partial)",
                 },
             ],
             [
@@ -2932,7 +2997,7 @@ namespace GISharp.Test.Analyzers
             [
                 "Inherited",
                 "[GType] partial class N : Object { } class Sub : N { public Sub(IntPtr h, Transfer t) : base(h, t) { } } [GType(\"Ns-Sub\")] enum E { X }",
-                new[] { "E", "Sub" },
+                Array.Empty<string>(),
             ],
             [
                 "Generic",
@@ -3998,7 +4063,7 @@ namespace GISharp.Test.Analyzers
                 "[GSignal] public event Action? E { add { } remove { } }",
                 "GI1206 E",
             ],
-            ["Override", "A", "", "public override int P { get; set; }", ""],
+            ["Override", "A", "", "public override int P { get; set; }", "GI1101 Cls"],
             ["OverrideOfPlain", "Plain", "", "public override int P { get; set; }", "GI1101 Plain"],
             [
                 "PublicAndPrivate",
@@ -4714,7 +4779,8 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestInheritedGType()
         {
-            // (the runtime registers it by its parent's [GType], inherited)
+            // (the runtime registers a class by its own [GType] only: GI1101
+            // of NoAttr only, at the class; none of Holder, which refers to it)
             var diagnostics = Run(
                 Usings
                     + """
@@ -4741,7 +4807,70 @@ namespace GISharp.Test.Analyzers
                     }
                     """
             );
-            Assert.That(diagnostics, Is.Empty, string.Join("\n", diagnostics));
+            Assert.That(
+                diagnostics,
+                Is.EqualTo(
+                    new[]
+                    {
+                        "GI1101: 'NoAttr' has [GType] only by inheriting that of 'Base': the runtime registers a class defined in C# only by its own [GType], with the code generated for it; add [GType] (and make it, and any class that it is nested in, partial)",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestInheritedGTypeOnly()
+        {
+            // (GI1101 only: not GI1107 of an override of DoDispose() without
+            // base.DoDispose(), nor GI1204 of a construct property's
+            // initializer, nor its [GType] by Base's; the message of a
+            // generic class, which can't have [GType])
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    partial class Base : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty(Construct = GPropertyConstruct.Yes)]
+                        public virtual int P { get; set; }
+                    }
+
+                    class Sub : Base
+                    {
+                        public override int P { get; set; } = 3;
+
+                        protected override void DoDispose() { }
+
+                        public Sub(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    class Generic<T> : Base
+                    {
+                        public Generic(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    partial class Outer<T>
+                    {
+                        class Inner : Base
+                        {
+                            public Inner(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                        }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Where(x => !x.StartsWith("GI1103", StringComparison.Ordinal)),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "GI1101: 'Sub' has [GType] only by inheriting that of 'Base': the runtime registers a class defined in C# only by its own [GType], with the code generated for it; add [GType] (and make it, and any class that it is nested in, partial)",
+                        "GI1101: 'Generic' is a subclass of 'Base', which is defined in C#, but is generic, or nested in a generic class: the runtime registers a class defined in C# only by its own [GType], with the code generated for it, which a generic class can't have",
+                        "GI1101: 'Inner' is a subclass of 'Base', which is defined in C#, but is generic, or nested in a generic class: the runtime registers a class defined in C# only by its own [GType], with the code generated for it, which a generic class can't have",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
         }
 
         [Test]
@@ -4824,8 +4953,8 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestAbstractParentWithoutOwnGType()
         {
-            // (registered by the [GType] of Base, inherited, with its
-            // [GProperty]; abstract: Object(PropertyValues) creates a Leaf)
+            // (abstract too: registering Leaf registers its parents, so Mid
+            // needs [GType] of its own; GI1101 only, and none of its members)
             var diagnostics = Run(
                 Usings
                     + """
@@ -4850,7 +4979,16 @@ namespace GISharp.Test.Analyzers
                     }
                     """
             );
-            Assert.That(diagnostics, Is.Empty, string.Join("\n", diagnostics));
+            Assert.That(
+                diagnostics,
+                Is.EqualTo(
+                    new[]
+                    {
+                        "GI1101: 'Mid' has [GType] only by inheriting that of 'Base': the runtime registers a class defined in C# only by its own [GType], with the code generated for it; add [GType] (and make it, and any class that it is nested in, partial)",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
         }
 
         // GI1213: what an override or implementation of a GObject property
@@ -5713,7 +5851,8 @@ namespace GISharp.Test.Analyzers
         [Test]
         public void TestOverrideWithoutGType()
         {
-            // (FindPropertyInfo() finds the override by the object's type)
+            // (of a parent whose [GType] has a name, which the runtime would
+            // register again: GI1101 too)
             var diagnostics = Run(
                 Usings
                     + """
@@ -5732,7 +5871,16 @@ namespace GISharp.Test.Analyzers
                     }
                     """
             );
-            Assert.That(Of(diagnostics, "GI1101"), Is.Empty, string.Join("\n", diagnostics));
+            Assert.That(
+                diagnostics,
+                Is.EqualTo(
+                    new[]
+                    {
+                        "GI1101: 'Wrap' has [GType] only by inheriting that of 'NamedBase': the runtime registers a class defined in C# only by its own [GType], with the code generated for it; add [GType] (and make it, and any class that it is nested in, partial)",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
         }
 
         [Test]
@@ -6029,36 +6177,6 @@ namespace GISharp.Test.Analyzers
         }
 
         [Test]
-        public void TestChainToOwnHandleConstructorWithoutOwnGType()
-        {
-            // (Object(IntPtr, Transfer) checks a class's own [GType] only, so
-            // it would make a proxy of Wrap for an object of another GType:
-            // GLib makes the proxies of Wrap, registered by Base's [GType],
-            // by its constructor for a handle, as of a class with its own)
-            var diagnostics = Run(
-                Usings
-                    + """
-                    [GType]
-                    partial class Base : GISharp.Lib.GObject.Object
-                    {
-                    }
-
-                    class Wrap : Base
-                    {
-                        public Wrap(int x) : this(IntPtr.Zero, Transfer.None) { }
-
-                        public Wrap(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-                    }
-                    """
-            );
-            Assert.That(
-                Of(diagnostics, "GI1102"),
-                Is.EqualTo(new[] { "Wrap: GI1102" }),
-                string.Join("\n", diagnostics)
-            );
-        }
-
-        [Test]
         public void TestConstructInitializerOfTypeDefault()
         {
             // (without [DefaultValue]: GLib sets the default of the type)
@@ -6248,31 +6366,6 @@ namespace GISharp.Test.Analyzers
                 Is.EqualTo(new[] { "P: GI1204" }),
                 string.Join("\n", diagnostics)
             );
-        }
-
-        [Test]
-        public void TestChainToProtectedHandleWrapper()
-        {
-            // (which wraps a handle: no object is created)
-            var diagnostics = Run(
-                Usings
-                    + """
-                    [GType]
-                    partial class Base : GISharp.Lib.GObject.Object
-                    {
-                    }
-
-                    class Thru : Base
-                    {
-                        public Thru(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
-
-                        protected Thru(IntPtr handle) : this(handle, Transfer.None) { }
-
-                        public Thru() : this(IntPtr.Zero) { }
-                    }
-                    """
-            );
-            Assert.That(Of(diagnostics, "GI1101"), Is.Empty, string.Join("\n", diagnostics));
         }
 
         [Test]
