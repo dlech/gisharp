@@ -672,7 +672,15 @@ namespace GISharp.Lib.GObject
                         {
                             // (the arguments are of the declared types: e.g.
                             // a Utf8, or a PtrArray<T> of a GPtrArray)
-                            var eventDelegate = (MulticastDelegate)fieldInfo.GetValue(p[0])!;
+                            if (fieldInfo.GetValue(p[0]) is not MulticastDelegate eventDelegate)
+                            {
+                                // (the event has no handler: the signal is
+                                // emitted all the same, e.g. from C; as a C
+                                // class closure without a class handler, it
+                                // leaves the return value alone, e.g. that of
+                                // a handler that ran before it)
+                                return Closure.NoReturnValue;
+                            }
                             return eventDelegate.DynamicInvoke(p.Skip(1).ToArray())!;
                         },
                         closureTypes

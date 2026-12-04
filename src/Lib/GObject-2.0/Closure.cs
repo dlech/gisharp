@@ -207,7 +207,7 @@ namespace GISharp.Lib.GObject
                     throw;
                 }
                 var ret = data.Callback.Invoke(managedParams);
-                if (returnValue_ != null)
+                if (returnValue_ != null && ret != NoReturnValue)
                 {
                     returnValue_->Set(ret);
                 }
@@ -217,6 +217,13 @@ namespace GISharp.Lib.GObject
                 GMarshal.PushUnhandledException(ex);
             }
         }
+
+        /// <summary>
+        /// What the callback of a managed closure returns to leave the return
+        /// value alone: e.g. as a class closure that calls no handler, which
+        /// leaves the return value of a handler that ran before it.
+        /// </summary>
+        internal static readonly object NoReturnValue = new();
 
         // the callback of a managed closure, and the types of its parameters,
         // if known

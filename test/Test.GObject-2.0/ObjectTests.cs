@@ -673,6 +673,66 @@ namespace GISharp.Test.GObject
             }
         }
 
+        [Test]
+        public void TestEmitWithoutHandler()
+        {
+            // a signal of an event without a handler is emitted all the same
+            // (e.g. from C): the class closure calls nothing, and a signal
+            // that returns a value returns the default
+            using var obj = TestNoHandlerSignalObject.New();
+            Assert.That(
+                () => obj.Emit(Signal.Lookup<TestNoHandlerSignalObject>("happened")),
+                Throws.Nothing
+            );
+            Assert.That(
+                () => obj.Emit(Signal.Lookup<TestNoHandlerSignalObject>("asked")),
+                Throws.Nothing
+            );
+            Assert.That(
+                () => obj.Emit(Signal.Lookup<TestNoHandlerSignalObject>("named")),
+                Throws.Nothing
+            );
+
+            // (the return value is left alone: GLib's, zeroed, if no handler
+            // ran, or that of a handler that ran before the class closure)
+            Assert.That(obj.Emit<int>(Signal.Lookup<TestNoHandlerSignalObject>("asked")), Is.Zero);
+            Assert.That(
+                obj.Emit<string>(Signal.Lookup<TestNoHandlerSignalObject>("named")),
+                Is.Null
+            );
+            Signal.Connect(obj, "asked-last", new Closure(_ => 5));
+            Assert.That(
+                obj.Emit<int>(Signal.Lookup<TestNoHandlerSignalObject>("asked-last")),
+                Is.EqualTo(5)
+            );
+
+            var asked = 0;
+            obj.Asked += () => ++asked;
+            obj.Emit(Signal.Lookup<TestNoHandlerSignalObject>("asked"));
+            Assert.That(asked, Is.EqualTo(1));
+        }
+
+        [GType]
+        sealed partial class TestNoHandlerSignalObject : Object
+        {
+#pragma warning disable CS0067 // (emitted by GLib only)
+            [GSignal("happened")]
+            public event Action? Happened;
+
+            [GSignal("asked")]
+            public event System.Func<int>? Asked;
+
+            [GSignal("named")]
+            public event System.Func<string>? Named;
+
+            [GSignal("asked-last", When = EmissionStage.Last)]
+            public event System.Func<int>? AskedLast;
+#pragma warning restore CS0067
+
+            public static TestNoHandlerSignalObject New() =>
+                CreateInstance<TestNoHandlerSignalObject>();
+        }
+
         [GType]
         sealed partial class TestObjectSignal : Object
         {
