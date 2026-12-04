@@ -743,6 +743,35 @@ namespace GISharp.Test.GObject
             Assert.That(pspec!.ValueType, Is.EqualTo(gtype));
         }
 
+        [Test]
+        public void TestPropertiesOfEachOther()
+        {
+            // (the class init of each registers the other, whose class init
+            // gets the GType of the first)
+            var a = typeof(TestMutualA).ToGType();
+            var b = typeof(TestMutualB).ToGType();
+            using var aClass = (ObjectClass)TypeClass.Get(a);
+            using var bClass = (ObjectClass)TypeClass.Get(b);
+            using var aProperty = aClass.FindProperty("b");
+            using var bProperty = bClass.FindProperty("a");
+            Assert.That(aProperty!.ValueType, Is.EqualTo(b));
+            Assert.That(bProperty!.ValueType, Is.EqualTo(a));
+        }
+
+        [GType]
+        sealed partial class TestMutualA : Object
+        {
+            [GProperty("b")]
+            public TestMutualB? B { get; set; }
+        }
+
+        [GType]
+        sealed partial class TestMutualB : Object
+        {
+            [GProperty("a")]
+            public TestMutualA? A { get; set; }
+        }
+
         [GType]
         sealed partial class TestSelfPropertyObject : Object
         {

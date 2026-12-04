@@ -103,6 +103,61 @@ namespace GISharp.Test.GObject
                     "The [DefaultValue] of the property GISharp.Test.GObject.ObjectPropertiesTests+WithDefaultValueOfAnotherType.Number is a System.Int32, not a System.Int64"
                 )
             );
+            // (and again: GLib keeps the class, which lacks the property)
+            var again = Assert.Catch(() => typeof(WithDefaultValueOfAnotherType).ToGType());
+            Assert.That(Messages(again), Does.Contain("is a System.Int32, not a System.Int64"));
+        }
+
+        [Test]
+        public void TestObjectOfFailedClass()
+        {
+            // (GLib creates no object of the class, by its GType, as
+            // GtkBuilder does: its C# object, which GetGType() would map,
+            // fails as the class)
+            Assert.Catch(() => typeof(WithDefaultValueOfAnotherType2).ToGType());
+            var gtype = GType.FromName(
+                "GISharp-Test-GObject-ObjectPropertiesTests+WithDefaultValueOfAnotherType2"
+            );
+            Assert.That(gtype, Is.Not.EqualTo(GType.Invalid));
+#pragma warning disable CS0618
+            var e = Assert.Catch(() => new Object(gtype, []));
+#pragma warning restore CS0618
+            Assert.That(Messages(e), Does.Contain("is a System.Int32, not a System.Int64"));
+        }
+
+        [Test]
+        public void TestPropertyOfFailedClass()
+        {
+            // (it fails by its own name, and that of the class that failed)
+            for (var i = 0; i < 2; i++)
+            {
+                var e = Assert.Catch(() => typeof(WithPropertyOfFailedClass).ToGType());
+                Assert.That(e!.Message, Does.Contain(nameof(WithPropertyOfFailedClass)));
+                Assert.That(e.Message, Does.Contain(nameof(WithDefaultValueOfAnotherType)));
+                Assert.That(Messages(e), Does.Contain("is a System.Int32, not a System.Int64"));
+            }
+        }
+
+        [Test]
+        public void TestSubclassOfFailedClass()
+        {
+            // (it fails, each time, by its own name and its parent's; a
+            // class that uses it, by its name)
+            for (var i = 0; i < 2; i++)
+            {
+                var e = Assert.Catch(() => typeof(SubclassOfFailedClass).ToGType());
+                Assert.That(e!.Message, Does.Contain(nameof(SubclassOfFailedClass)));
+                Assert.That(e.Message, Does.Contain(nameof(FailedParentClass)));
+                Assert.That(Messages(e), Does.Contain("is a System.Int32, not a System.Int64"));
+                var uses = Assert.Catch(() =>
+                    typeof(WithPropertyOfSubclassOfFailedClass).ToGType()
+                );
+                Assert.That(
+                    uses!.Message,
+                    Does.Contain(nameof(WithPropertyOfSubclassOfFailedClass))
+                );
+                Assert.That(uses.Message, Does.Contain(nameof(SubclassOfFailedClass)));
+            }
         }
 
         [Test]
@@ -422,6 +477,37 @@ namespace GISharp.Test.GObject
 #pragma warning disable GI1214
         [GType]
         sealed partial class WithDefaultValueOfAnotherType : Object
+        {
+            [GProperty, DefaultValue(1)]
+            public long Number { get; set; }
+        }
+
+        [GType]
+        partial class FailedParentClass : Object
+        {
+            [GProperty, DefaultValue(1)]
+            public long Number { get; set; }
+        }
+
+        [GType]
+        sealed partial class SubclassOfFailedClass : FailedParentClass { }
+
+        [GType]
+        sealed partial class WithPropertyOfSubclassOfFailedClass : Object
+        {
+            [GProperty]
+            public SubclassOfFailedClass? Other { get; set; }
+        }
+
+        [GType]
+        sealed partial class WithPropertyOfFailedClass : Object
+        {
+            [GProperty]
+            public WithDefaultValueOfAnotherType? Other { get; set; }
+        }
+
+        [GType]
+        sealed partial class WithDefaultValueOfAnotherType2 : Object
         {
             [GProperty, DefaultValue(1)]
             public long Number { get; set; }

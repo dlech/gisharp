@@ -7,6 +7,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using GISharp.Lib.GLib;
@@ -261,13 +262,35 @@ namespace GISharp.Lib.GObject
                         // (registered by its generated code, of
                         // GTypeClassGenerator, with its class init and
                         // interface init)
-                        var generatedGType = register();
-                        // (mapped before its class init, which
-                        // MapPropertyInfo() runs: the ParamSpec of a property
-                        // of the class's own type gets its GType)
-                        Add(generatedGType, type);
-                        MapPropertyInfo(generatedGType, type);
-                        return generatedGType;
+                        try
+                        {
+                            var generatedGType = register();
+                            // (mapped before its class init, which
+                            // MapPropertyInfo() runs: the ParamSpec of a
+                            // property of the class's own type gets its GType)
+                            Add(generatedGType, type);
+                            MapPropertyInfo(generatedGType, type);
+                            return generatedGType;
+                        }
+                        catch (Exception ex)
+                        {
+                            // (GLib keeps the class, initialized without
+                            // what failed, or its GType name: each later use
+                            // fails the same)
+                            if (FailedTypeOf(ex) is not Type other)
+                            {
+                                failedTypes.Add(type, ExceptionDispatchInfo.Capture(ex));
+                                throw;
+                            }
+                            // (by the failure of another class that it needs,
+                            // which is that class's)
+                            var failure = new GTypeException(
+                                $"The class '{type}' failed: it needs '{other}' (e.g. as its parent, or as the type of a property), which failed",
+                                ex
+                            );
+                            failedTypes.Add(type, ExceptionDispatchInfo.Capture(failure));
+                            throw failure;
+                        }
                     }
                     // (a class defined in C# is registered by its generated
                     // code only)
@@ -361,10 +384,34 @@ namespace GISharp.Lib.GObject
             throw new NotImplementedException();
         }
 
+        // the classes defined in C# whose registration (or class init)
+        // failed, by its exception
+        static readonly Dictionary<Type, ExceptionDispatchInfo> failedTypes = [];
+
+        // the class whose failure is the exception, or one that it wraps
+        static Type? FailedTypeOf(Exception exception)
+        {
+            for (var e = exception; e is not null; e = e.InnerException)
+            {
+                foreach (var (type, failure) in failedTypes)
+                {
+                    if (ReferenceEquals(failure.SourceException, e))
+                    {
+                        return type;
+                    }
+                }
+            }
+            return null;
+        }
+
         internal static GType FromType(Type type)
         {
             lock (mapLock)
             {
+                if (failedTypes.TryGetValue(type, out var failure))
+                {
+                    failure.Throw();
+                }
                 if (typeMap.TryGetValue(type, out GType gtype))
                 {
                     if (gtype == GType.Enum && type.GetCustomAttributes<FlagsAttribute>().Any())
