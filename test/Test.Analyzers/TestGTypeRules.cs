@@ -5979,6 +5979,129 @@ namespace GISharp.Test.Analyzers
         }
 
         [Test]
+        public void TestVirtualMethodWithoutMarshal()
+        {
+            // (the class init installs an override, or an implementation of
+            // an interface's virtual method, by the marshal class of its
+            // [GVirtualMethod]: of none, GLib never calls it)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType("TestProxyVirtual", IsProxyForUnmanagedType = true)]
+                    class B : Object, IFoo
+                    {
+                        public B(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                        protected B(PropertyValues values) : base(values) { }
+
+                        [GVirtualMethod(typeof(Action))]
+                        protected virtual void DoWithout() { }
+
+                        [GVirtualMethod(typeof(Action), Marshal = typeof(object))]
+                        protected virtual void DoWith() { }
+
+                        public virtual void Plain() { }
+
+                        void IFoo.DoFoo() { }
+
+                        void IFoo.DoFooWith() { }
+                    }
+
+                    [GType("TestIFoo", IsProxyForUnmanagedType = true)]
+                    interface IFoo
+                    {
+                        [GVirtualMethod(typeof(Action))]
+                        void DoFoo();
+
+                        [GVirtualMethod(typeof(Action), Marshal = typeof(object))]
+                        void DoFooWith();
+                    }
+
+                    [GType]
+                    sealed partial class C : B, IFoo
+                    {
+                        protected override void DoWithout() { }
+
+                        protected override void DoWith() { }
+
+                        public override void Plain() { }
+
+                        void IFoo.DoFoo() { }
+
+                        void IFoo.DoFooWith() { }
+                    }
+
+                    // (it overrides none of them itself)
+                    [GType]
+                    sealed partial class D : B { }
+                    """
+            );
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("GI1110")),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "GI1110: 'C' overrides 'B.DoWithout', whose [GVirtualMethod] has no Marshal, so the class init doesn't install it and GLib never calls it: the binding of 'B' needs to be generated again",
+                        "GI1110: 'C' overrides 'IFoo.DoFoo', whose [GVirtualMethod] has no Marshal, so the class init doesn't install it and GLib never calls it: the binding of 'IFoo' needs to be generated again",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestVirtualMethodWithoutMarshalOnce()
+        {
+            // (a method that overrides a virtual method without a marshal
+            // class and implements interfaces' is reported once)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType("TestProxyVirtualOnce", IsProxyForUnmanagedType = true)]
+                    class B : Object
+                    {
+                        public B(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+
+                        protected B(PropertyValues values) : base(values) { }
+
+                        [GVirtualMethod(typeof(Action))]
+                        public virtual void DoBoth() { }
+                    }
+
+                    [GType("TestIBar", IsProxyForUnmanagedType = true)]
+                    interface IBar
+                    {
+                        [GVirtualMethod(typeof(Action))]
+                        void DoBoth();
+                    }
+
+                    [GType("TestIBaz", IsProxyForUnmanagedType = true)]
+                    interface IBaz
+                    {
+                        [GVirtualMethod(typeof(Action))]
+                        void DoBoth();
+                    }
+
+                    [GType]
+                    sealed partial class C : B, IBar, IBaz
+                    {
+                        public override void DoBoth() { }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("GI1110", StringComparison.Ordinal)),
+                Is.EqualTo(
+                    new[]
+                    {
+                        "GI1110: 'C' overrides 'B.DoBoth', whose [GVirtualMethod] has no Marshal, so the class init doesn't install it and GLib never calls it: the binding of 'B' needs to be generated again",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
         public void TestSignalNameOfOverrideOfOverride()
         {
             // (C's signal is A's, which A registers, not B's: C doesn't

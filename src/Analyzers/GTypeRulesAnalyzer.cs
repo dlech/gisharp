@@ -246,6 +246,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor NoMarshal = new(
+            "GI1110",
+            "A virtual method of a binding that a class defined in C# overrides must have a marshal class",
+            "'{0}' overrides '{1}', whose [GVirtualMethod] has no Marshal, so the class init doesn't install it and GLib never calls it: the binding of '{2}' needs to be generated again",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor PropertyShape = new(
             "GI1201",
             "A property with [GProperty] must be a public instance property that is not an indexer, or else an explicit implementation of an interface's property",
@@ -488,6 +497,7 @@ namespace GISharp.Analyzers
             NoChainUpAbstract,
             NotObject,
             ParentNoGType,
+            NoMarshal,
             PropertyShape,
             PropertyType,
             ConstructNoSetter,
@@ -782,6 +792,8 @@ namespace GISharp.Analyzers
                 return;
             }
 
+            AnalyzeVirtualMethods(ctx, type);
+
             // (registering the class registers its parent, by its own
             // [GType], or a parent's that it inherits, or, of a generic class
             // without [GType] of a proxy, by the proxy's GType)
@@ -952,6 +964,67 @@ namespace GISharp.Analyzers
                 }
             }
             return true;
+        }
+
+        // the overrides of virtual methods of bindings, and the
+        // implementations of those of GType interfaces, that the generated
+        // class init installs by the marshal class of the [GVirtualMethod]
+        // (GTypeClassGenerator.AppendClassInit()): of none, GLib never calls
+        // them
+        static void AnalyzeVirtualMethods(SymbolAnalysisContext ctx, INamedTypeSymbol type)
+        {
+            // (once per method: one can override a virtual method and
+            // implement an interface's, or implement several interfaces')
+            var reported = new HashSet<IMethodSymbol>(SymbolEqualityComparer.Default);
+            foreach (var method in type.GetMembers().OfType<IMethodSymbol>())
+            {
+                if (!method.IsOverride || method.IsStatic)
+                {
+                    continue;
+                }
+                var root = method;
+                while (root.OverriddenMethod is IMethodSymbol overridden)
+                {
+                    root = overridden;
+                }
+                Report(method, root);
+            }
+            foreach (var iface in type.AllInterfaces)
+            {
+                foreach (var member in iface.GetMembers().OfType<IMethodSymbol>())
+                {
+                    if (
+                        type.FindImplementationForInterfaceMember(member) is IMethodSymbol method
+                        && SymbolEqualityComparer.Default.Equals(method.ContainingType, type)
+                    )
+                    {
+                        Report(method, member);
+                    }
+                }
+            }
+
+            void Report(IMethodSymbol method, IMethodSymbol virtualMethod)
+            {
+                if (
+                    GTypeModel.AttributeOf(virtualMethod, "GISharp.Runtime.GVirtualMethodAttribute")
+                        is AttributeData attribute
+                    && !attribute.NamedArguments.Any(x =>
+                        x.Key == "Marshal" && x.Value.Value is not null
+                    )
+                    && reported.Add(method)
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            NoMarshal,
+                            method.Locations[0],
+                            type.Name,
+                            $"{virtualMethod.ContainingType.Name}.{virtualMethod.Name}",
+                            virtualMethod.ContainingType.ToDisplayString()
+                        )
+                    );
+                }
+            }
         }
 
         // as TypeExtensions.CheckImplementationInterfaces()
