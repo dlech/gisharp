@@ -28,9 +28,10 @@ namespace GISharp.Lib.GObject
         /// Gets whether a GObject property of an object of a type is set (or
         /// got) by the code of the source generator: the class that declares
         /// its managed property (the most derived one) has its own
-        /// TrySetGProperty() (or TryGetGProperty()). Else, its generated code
-        /// would be that of a parent (e.g. for a property of the same name
-        /// that the class hides), and it is set by reflection.
+        /// TrySetGProperty() (or TryGetGProperty()). Else (e.g. a property of
+        /// an interface, by its default implementation), and if the
+        /// generated code doesn't (e.g. an [Obsolete] property, as an
+        /// error), it is set by reflection.
         /// </summary>
         static bool IsGeneratedAccess(Type type, string name, bool set) =>
             generatedAccess.GetOrAdd((type, name, set), static key =>

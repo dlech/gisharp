@@ -2397,12 +2397,10 @@ namespace GISharp.Test.Analyzers
                 string.Join("\n", diagnostics.Select(x => x.ToString()))
             );
             Assert.That(
-                System
-                    .Text.RegularExpressions.Regex.Matches(
-                        source,
-                        @"\[global::System\.Runtime\.CompilerServices\.ModuleInitializer\]"
-                    )
-                    .Count,
+                System.Text.RegularExpressions.Regex.Count(
+                    source,
+                    @"\[global::System\.Runtime\.CompilerServices\.ModuleInitializer\]"
+                ),
                 Is.EqualTo(5)
             );
         }

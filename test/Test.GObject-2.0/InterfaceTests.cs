@@ -46,22 +46,25 @@ namespace GISharp.Test.GObject
         public void TestAsyncVirtualMethodReleasesTask()
         {
             // (the GTask of each call, which refs the monitor, is released)
-            RunAsyncTest(async () =>
-            {
-                using var obj = TestNetworkMonitor.New();
-                var before = RefCount(obj);
-                for (var i = 0; i < 3; i++)
+            RunAsyncTest(
+                async () =>
                 {
-                    await obj.CanReachAsync(IntPtr.Zero);
-                }
-                // (the last one, after its callback has run: the continuation
-                // that returns its result releases it on another thread)
-                for (var i = 0; i < 500 && RefCount(obj) != before; i++)
-                {
-                    await Task.Delay(10);
-                }
-                Assert.That(RefCount(obj), Is.EqualTo(before));
-            });
+                    using var obj = TestNetworkMonitor.New();
+                    var before = RefCount(obj);
+                    for (var i = 0; i < 3; i++)
+                    {
+                        await obj.CanReachAsync(IntPtr.Zero);
+                    }
+                    // (the last one, after its callback has run: the continuation
+                    // that returns its result releases it on another thread)
+                    for (var i = 0; i < 500 && RefCount(obj) != before; i++)
+                    {
+                        await Task.Delay(10);
+                    }
+                    Assert.That(RefCount(obj), Is.EqualTo(before));
+                },
+                timeout: 10000
+            );
         }
 
         [Test]
@@ -71,39 +74,42 @@ namespace GISharp.Test.GObject
             // completes the call with a GError: a copy of that of an
             // Error.Exception, else G_IO_ERROR_FAILED, or
             // G_IO_ERROR_CANCELLED; and releases the GTask)
-            RunAsyncTest(async () =>
-            {
-                using var obj = TestNetworkMonitor.New();
-                var ioError = Quark.FromString("g-io-error-quark");
-                var before = RefCount(obj);
-
-                obj.CanReachAsyncResult = Task.FromException<bool>(
-                    new InvalidOperationException("no route")
-                );
-                Assert.That(await Error(obj), Is.EqualTo((ioError, 0, "no route")));
-
-                obj.CanReachAsyncResult = Task.FromCanceled<bool>(
-                    new System.Threading.CancellationToken(true)
-                );
-                var (domain, code, _) = await Error(obj);
-                Assert.That((domain, code), Is.EqualTo((ioError, 19)));
-
-                var probe = Quark.FromString("gisharp-test-probe");
-                obj.CanReachAsyncResult = Task.FromException<bool>(
-                    new Error.Exception(new Error(probe, 42, "probe message"))
-                );
-                Assert.That(await Error(obj), Is.EqualTo((probe, 42, "probe message")));
-
-                obj.CanReachAsyncResult = null;
-                obj.CanReachAsyncThrows = new InvalidOperationException("thrown");
-                Assert.That(await Error(obj), Is.EqualTo((ioError, 0, "thrown")));
-
-                for (var i = 0; i < 500 && RefCount(obj) != before; i++)
+            RunAsyncTest(
+                async () =>
                 {
-                    await Task.Delay(10);
-                }
-                Assert.That(RefCount(obj), Is.EqualTo(before));
-            });
+                    using var obj = TestNetworkMonitor.New();
+                    var ioError = Quark.FromString("g-io-error-quark");
+                    var before = RefCount(obj);
+
+                    obj.CanReachAsyncResult = Task.FromException<bool>(
+                        new InvalidOperationException("no route")
+                    );
+                    Assert.That(await Error(obj), Is.EqualTo((ioError, 0, "no route")));
+
+                    obj.CanReachAsyncResult = Task.FromCanceled<bool>(
+                        new System.Threading.CancellationToken(true)
+                    );
+                    var (domain, code, _) = await Error(obj);
+                    Assert.That((domain, code), Is.EqualTo((ioError, 19)));
+
+                    var probe = Quark.FromString("gisharp-test-probe");
+                    obj.CanReachAsyncResult = Task.FromException<bool>(
+                        new Error.Exception(new Error(probe, 42, "probe message"))
+                    );
+                    Assert.That(await Error(obj), Is.EqualTo((probe, 42, "probe message")));
+
+                    obj.CanReachAsyncResult = null;
+                    obj.CanReachAsyncThrows = new InvalidOperationException("thrown");
+                    Assert.That(await Error(obj), Is.EqualTo((ioError, 0, "thrown")));
+
+                    for (var i = 0; i < 500 && RefCount(obj) != before; i++)
+                    {
+                        await Task.Delay(10);
+                    }
+                    Assert.That(RefCount(obj), Is.EqualTo(before));
+                },
+                timeout: 10000
+            );
         }
 
         // (GObject's ref_count, after its GTypeInstance)
